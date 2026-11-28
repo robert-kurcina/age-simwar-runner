@@ -294,6 +294,30 @@ Read-only source inventory pinned to Great War revision `da7e1140e92d5450fd82393
 
 The reviewed material narrows possible participants but does not establish complete dated Domain ratings, opening resource balances, or a fully authorized roster. Do not replace unknowns with the present-day identity sheets. Later historical events must not be enforced as inevitable simulation outcomes. Continue private source reconciliation before promoting the scenario. No new generic engine mechanics in this increment.
 
+## Private quarterly opening delivery checkpoint
+
+A private, self-contained historical rehearsal draft has been prepared outside
+the public repository. It contains two perspective-specific scenario specs with
+identical opening conditions and different player/model routing, five independent
+actors, 29 accounted interventions, eight 90-day model quarters, distinct
+regional presence, affiliation, institutional pressure and independently enacted
+civic patronage. The private inventory and assumptions ledger accompany the
+downloadable archive; they are not committed to public Git. The source vaults
+remain read-only.
+
+The archive was checked for JSON structure, actor routing, accounted intervention
+coverage, visible effect/requirement keys and ZIP integrity. The runtime was not
+available in the artifact creation environment; no actual loader execution,
+replay, live inference or historical approval is claimed. Dated regional
+geography, native capability calibration and the exact historical opening
+remain unresolved. No canonical source compilation is implied.
+
+Next: execute both private opening configurations using the existing rehearsal
+loader; qualify opposing strategies, scoped observations, indirect pressure
+versus independent policy, and replay across eight quarters. Check whether
+unopposed positive contributions saturate too quickly before adding friction.
+Do not add generic mechanics or publish the private draft.
+
 ## Historical workbook reconciliation checkpoint
 
 The pinned workbook can now be read directly through encoded source retrieval and ZIP/XML decoding within the authorized connector context, without committing source bytes to the public runner. Selected worksheet cells and cached values were inspected; formulas were not recalculated. This is source review, not a new import pipeline.
