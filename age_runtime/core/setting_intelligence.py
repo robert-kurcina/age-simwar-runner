@@ -58,12 +58,12 @@ def discover(owners, revisions):
                     paths.append(record["path"])
             coverage[owner] = "exported-files-only"
         else:
-            records = git(root, "ls-tree", "-r", "-z", revision).split(b"\\0")
+            records = git(root, "ls-tree", "-r", "-z", revision).split(b"\0")
             paths = []
             for record in records:
                 if not record:
                     continue
-                metadata, encoded = record.split(b"\\t", 1)
+                metadata, encoded = record.split(b"\t", 1)
                 mode, kind, _blob = metadata.decode("ascii").split()
                 if kind == "blob" and mode in {"100644", "100755"}:
                     paths.append(encoded.decode("utf-8"))
@@ -96,9 +96,9 @@ def _read_document(owners, document):
         raise ValueError("invalid Markdown path")
     if not isinstance(root, dict):
         record = git(root, "--literal-pathspecs", "ls-tree", "-z", revision, "--", path)
-        if not record or record.count(b"\\0") != 1 or not record.startswith((b"100644 blob ", b"100755 blob ")):
+        if not record or record.count(b"\0") != 1 or not record.startswith((b"100644 blob ", b"100755 blob ")):
             raise ValueError("source is not a regular Markdown blob")
-        if record.split(b"\\t", 1)[1][:-1].decode("utf-8") != path:
+        if record.split(b"\t", 1)[1][:-1].decode("utf-8") != path:
             raise ValueError("source path mismatch")
     return read_pinned_source(owners, owner, revision, path)
 
@@ -224,7 +224,7 @@ def search_content(owners, catalog, query, *, limit=20, max_documents=10000):
                 continue
             if fence is not None:
                 continue
-            match = re.match(r"^ {0,3}#{1,6}\\s+(.+?)\\s*$", line)
+            match = re.match(r"^ {0,3}#{1,6}\s+(.+?)\s*$", line)
             if match:
                 heading = match.group(1)
             overlap = terms & set(t.casefold() for t in _TOKEN.findall(line))
@@ -250,7 +250,7 @@ def search_content(owners, catalog, query, *, limit=20, max_documents=10000):
 
 # Explicit Markdown links, Obsidian wiki links, and backticked Markdown paths.
 # Never resolve URLs, image embeds, or external repository names.
-_LINK = re.compile(r"(?<!!)\\[\\[([^\\]\\n]+)\\]\\]|(?<!!)\\[[^\\]\\n]*\\]\\(([^)\\n]+)\\)|`([^`\\n]+?\\.md(?:#[^`\\n]*)?)`")
+_LINK = re.compile(r"(?<!!)\[\[([^\]\n]+)\]\]|(?<!!)\[[^\]\n]*\]\(([^)\n]+)\)|`([^`\n]+?\.md(?:#[^`\n]*)?)`")
 
 
 def cross_references(owners, catalog, seeds, *, max_depth=2, max_documents=20, max_chars=12000):
@@ -303,7 +303,7 @@ def cross_references(owners, catalog, seeds, *, max_depth=2, max_documents=20, m
                 target = next(v for v in match.groups() if v is not None)
                 target = target.split("|", 1)[0].strip().strip("<>")
                 target = target.split("#", 1)[0]
-                if not target or ":" in target or target.startswith(("/", "\\\\")):
+                if not target or ":" in target or target.startswith(("/", "\\")):
                     continue
                 if match.group(1) is not None and not PurePosixPath(target).suffix:
                     target += ".md"
