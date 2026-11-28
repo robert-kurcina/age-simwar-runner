@@ -6,6 +6,14 @@ AGE SimWar Runner is a bounded executable testbed for Amazing Game Engine (AGE),
 
 **AGE Enterprise is an entirely separate, future effort.** It is outside the scope of this project and is not a deferred SimWar deliverable. Neither the ChatGPT runtime nor the eventual full-stack SimWar service constitutes an AGE Enterprise implementation. Testbed findings may inform that future effort, but its architecture, roadmap, requirements and implementation must be established independently. Do not introduce Enterprise requirements into SimWar or treat the testbed's completion as Enterprise acceptance.
 
+## Experimental sufficiency — author direction 2026-11-28
+
+The runner is an experiment for learning what should inform full AGE, not a production implementation of AGE or a complete implementation of any native ruleset. An increment must address a material gameplay distinction, a testable architectural or experiential question, a demonstrated defect, or an existing qualification requirement. Prefer the smallest representative implementation; do not port whole catalogs, character-generation pipelines or rules families merely to increase coverage. Native correctness for supported actions remains mandatory. Unsupported mechanics remain explicit limitations, not invented prose outcomes.
+
+**Narrative scope for this cycle:** Fear! first and Sarna Len second, both native DXD. SH44SER narrative gameplay, Mai Appollonia Yo! and Apocalyptic Seizure! are DEFERRED outside the current narrative exit gate. Preserve SH44SER strategic work, Great War strategic scope, shared provenance/retrieval and existing implementations. Cross-setting narrative qualification within one rules family is evidence of portability across those settings, not proof of support for arbitrary systems.
+
+**Experimental closure and transfer:** record in the existing track checkpoints the question or hypothesis, smallest representative test, actual observations and counterexamples, supported boundaries, unresolved defects, and recommendation for full AGE (adopt, refine, reject or investigate). Prioritize state off-loading/long-play continuity, meaningful choice and consequence, source/character/institution fidelity, independent developments, literary/strategic presentation and the division of responsibility between LLM and deterministic scripts. Stop expanding features once the agreed representative experiments and material corrections are sufficient; no required percentage of native corpus coverage, exhaustive parity or speculative production refactor. Existing mechanical verification, author-led UAT, P3 service and P4 Grand Tactical gates are unchanged. Transfer findings independently; no assumption that full AGE must reuse runner code or schema.
+
 ## Goal
 
 Play a complete game in one ordinary ChatGPT conversation, from authorized GitHub sources or an uploaded standalone ZIP. ChatGPT interprets decisions and presents results; Python validates and commits state. Frozen configuration, engine revision, seed and recorded inputs must replay exactly.
@@ -53,7 +61,7 @@ gate or an excuse to expand the current scenario scope.
 
 ## Scenario configuration ownership — 2026-11-27
 
-Author-approved: SimWar is a reusable testbed for multiple game systems, not a SH44SER-specific implementation. Expected source vaults include vault-sh44ser, vault-age, vault-fear, vault-may, vault-asrpg, vault-sarnalent, vault-great-war and vault-solo-city; additional vaults may be added. This list expresses intended compatibility, not verified current support.
+Author-approved: SimWar is a reusable testbed for multiple game systems, not a SH44SER-specific implementation. Expected source vaults include vault-sh44ser, vault-age, vault-fear, vault-may, vault-asrpg, vault-sarnalent, vault-great-war and vault-solo-city; additional vaults may be added. This list expresses potential future compatibility, not verified current support or a commitment to implement each setting in this cycle.
 
 The runner owns scenario definitions, minimal derived faction/character/location properties, scenario-specific tests and packaging. Vaults own the full rules and lore and remain read-only dependencies. Extract only gameplay-relevant information with dated source references and distinguish canon, derived values and hypothetical assumptions. Freeze a self-contained compiled scenario for play; no live vault access should be required during adjudication. Reuse existing compiler, runtime and schemas before introducing any adapter. Preserve native system differences. Do not require a separate content repository, duplicate lore database or blanket vault export.
 
@@ -148,7 +156,7 @@ Priority is independent of status: P0 = release/qualification blockers; P1 = cur
 
 Narrative and strategic phases run concurrently, not sequentially. Each has its own plan, priorities and acceptance criteria; neither must wait for the other to finish. Both exercise one shared engine and feed lessons back into AGE. Coordinate changes to shared contracts and regression-test both modes when affected. Prioritize the smallest useful vertical slices independently; shared blockers take precedence when they actually impede play. ChatGPT gameplay acceptance is the joint exit gate of these concurrent phases, not a separate infrastructure project. Record actual player feedback separately from deterministic execution and CI results.
 
-Narrative implementation follows the [current ordered roadmap](PLAN_NARRATIVE.md#current-ordered-implementation-roadmap--2026-11-27). Author-led narrative UAT is deferred for now by author direction; continue implementation and mechanical verification without claiming experiential acceptance. The final full-stack entry gate is unchanged.
+DXD-only narrative experimentation follows the [current ordered roadmap](PLAN_NARRATIVE.md#current-ordered-implementation-roadmap--2026-11-27). Author-led narrative UAT is deferred for now by author direction; continue implementation and mechanical verification without claiming experiential acceptance. The final full-stack entry gate is unchanged.
 
 ## Grand Tactical entry gate — lowest priority (P4)
 
