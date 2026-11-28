@@ -28,6 +28,25 @@ Before presentation, check what was actually established and what the player is 
 4. Execute through the runtime against the latest revision. Use the returned outcome, actual elapsed time and consequences. Do not pre-narrate success, reroll a completed Test, duplicate automatic Disability/Inspiration handling or award unearned effects. A failed method need not mean a failed objective.
 5. Draft and privately review consequential prose using the literary fidelity procedure, then present consequences and the next meaningful opportunity in natural prose. Respect uncertainty, interruptions and changed circumstances; do not recite the referee packet. Scenes and Spotlights are optional where projected; their target is advisory, not a plot quota.
 
+## Player-owned objectives and interiority
+
+When the player explicitly establishes or changes an enduring objective, use
+the existing establishment operation `{"pc_objective":{"id":"pcgoal:example","operation":"create","goal":"...","confirmation":"..."}}`.
+The confirmation must faithfully reflect actual player words, never a GM inference.
+Use the same ID for revise (with goal), defer, resume or abandon; achieve also
+requires an exact earned discovery string and player confirmation of completion.
+This is a bounded evidence pilot, not a general accomplishment verifier.
+Objectives are derived from the existing history and visible in inspect,
+recap, recall and GM context. They confer no mechanical effect, time advance,
+reward, access or permission. Do not automatically close an objective when
+a method succeeds or fails. Do not invent a goal to justify a prepared scene.
+Use current native capabilities, Hooks, prior shared experiences and earned
+information to identify feasible alternatives. Brief suggested internal dialogue
+may reflect those grounded anchors but must not impose PC beliefs, feelings,
+memories, commitments or decisions. Distinguish subjective possibilities from
+facts and never reveal private NPC knowledge. No new objective operations
+after terminal closure.
+
 ## NPC decisions and continuity
 
 - Reconcile established motivation, active/deferred objectives, actor-owned evidence, current Concerns, Demeanor, obligations and competing commitments before significant decisions. A goal is not execution; a claim is not truth; an apology is not automatic forgiveness. Priority is advisory.

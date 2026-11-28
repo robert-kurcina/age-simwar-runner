@@ -942,7 +942,8 @@ def _apply_establishment(state, rules, request):
         social_demeanor(state, rules, request["social_demeanor"])
     else:
         establishment.record(state, rules, request, npc_available)
-    npc_agenda.observe_boundary(state, rules)
+    if not (isinstance(request, dict) and set(request) == {"pc_objective"}):
+        npc_agenda.observe_boundary(state, rules)
     state["history"].append({"establish": copy.deepcopy(request)})
 
 

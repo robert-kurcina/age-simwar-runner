@@ -32,6 +32,38 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertNotIn("canon", review)
         self.assertIn("no further play", review["presentation"])
 
+    def test_player_objectives_are_confirmed_replayable_and_nonmechanical(self):
+        state = mythos.initial("boothbay", 42)
+        before = copy.deepcopy(state)
+
+        def change(s, operation, **fields):
+            return mythos.establish_step(s, {"pc_objective": {
+                "id": "pcgoal:investigate", "operation": operation,
+                "confirmation": "Player explicitly confirmed " + operation,
+                **fields}})
+
+        state = change(state, "create", goal="Learn what happened to the missing man.")
+        self.assertEqual(before, {**state, "history": before["history"]})
+        state = change(state, "defer")
+        self.assertEqual(mythos.view(state)["pc_objectives"][0]["status"], "deferred")
+        with self.assertRaises(ValueError):
+            change(state, "defer")
+        state = change(state, "revise", goal="Help his family find answers.")
+        state = change(state, "resume")
+        with self.assertRaises(ValueError):
+            change(state, "achieve", discovery="Invented evidence")
+        state = mythos.step(state, "move:Harbor Diner")
+        public = mythos.view(state)
+        self.assertEqual(public["pc_objectives"][0]["goal"], "Help his family find answers.")
+        self.assertEqual(public["pc_objectives"], player_recap.recap(public)["pc_objectives"])
+        self.assertEqual(player_recap.recall(public, "family")["matches"][-1]["kind"], "player_objective")
+        self.assertEqual(public["pc_objectives"], mythos.gm_context(state, compact=True)["player_surface"]["pc_objectives"])
+        state = change(state, "abandon")
+        with self.assertRaises(ValueError):
+            change(state, "resume")
+        mythos.verify(state)
+        self.assertEqual(mythos.view(state)["pc_objectives"][0]["status"], "abandoned")
+
     def test_short_local_work_prevents_premature_session_exhaustion(self):
         from datetime import datetime, timedelta
         from age_runtime.mythos import proposals

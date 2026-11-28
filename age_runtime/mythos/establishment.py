@@ -17,6 +17,8 @@ def record(state, rules, request, npc_available=None):
     if not isinstance(request, dict) or len(request) != 1:
         raise ValueError("invalid establishment request")
     operation, payload = next(iter(request.items()))
+    if operation == "pc_objective":
+        return record_pc_objective(state, payload)
     if operation == "details":
         return _record_details(state, rules, payload, npc_available)
     if operation == "npc_testimony":
@@ -263,3 +265,76 @@ def referee_projection(state):
         if transfers:
             e["custody_history"] = transfers
     return list(entities.values())
+
+
+def pc_objectives(state):
+    """Derive player-confirmed objectives from existing authoritative history."""
+    result = {}
+    for entry in state["history"]:
+        request = entry.get("establish", {}) if isinstance(entry, dict) else {}
+        if "pc_objective" not in request:
+            continue
+        event = request["pc_objective"]
+        ident, op = event["id"], event["operation"]
+        if op == "create":
+            result[ident] = {"id": ident, "goal": event["goal"], "status": "active",
+                             "confirmation": event["confirmation"]}
+        else:
+            row = result[ident]
+            if op == "revise":
+                row["goal"] = event["goal"]
+            else:
+                row["status"] = {"defer": "deferred", "resume": "active",
+                                 "abandon": "abandoned", "achieve": "achieved"}[op]
+            row["confirmation"] = event["confirmation"]
+            if op == "achieve":
+                row["discovery"] = event["discovery"]
+    return result
+
+
+def record_pc_objective(state, request):
+    """Validate an explicitly confirmed player objective, without effects.
+
+    Confirmation is supplied by the trusted facilitator from the player's
+    actual words; the script cannot authenticate that semantic assertion.
+    The existing establishment history records the accepted request.
+    """
+    from age_runtime.core import dxd_hitpoints
+    if dxd_hitpoints.incapacitated(state["dxd"]):
+        raise ValueError("player objective unavailable during incapacity")
+    if not isinstance(request, dict):
+        raise ValueError("invalid player objective")
+    op = request.get("operation")
+    if op not in ("create", "revise", "defer", "resume", "abandon", "achieve"):
+        raise ValueError("invalid objective operation")
+    fields = {"id", "operation", "confirmation"}
+    if op in ("create", "revise"):
+        fields.add("goal")
+    if op == "achieve":
+        fields.add("discovery")
+    if set(request) != fields:
+        raise ValueError("invalid objective fields")
+    ident = request["id"]
+    if not isinstance(ident, str) or not re.fullmatch(r"pcgoal:[a-z][a-z0-9_]{0,63}", ident):
+        raise ValueError("invalid objective identity")
+    text(request["confirmation"], 400)
+    if "goal" in request:
+        text(request["goal"], 240)
+    current = pc_objectives(state)
+    old = current.get(ident)
+    if op == "create":
+        if old or len(current) >= 32:
+            raise ValueError("duplicate objective or record limit")
+        return
+    if not old or old["status"] not in ("active", "deferred"):
+        raise ValueError("objective unavailable")
+    if op == "defer" and old["status"] != "active" or op == "resume" and old["status"] != "deferred":
+        raise ValueError("invalid objective status transition")
+    if op == "revise" and normalize(request["goal"]) == normalize(old["goal"]):
+        raise ValueError("unchanged objective")
+    if op == "achieve":
+        # Bounded pilot: only an actual earned discovery can substantiate
+        # achievement. Other accomplishments can remain active or be
+        # abandoned; never infer objective completion from a successful Test.
+        if not isinstance(request["discovery"], str) or request["discovery"] not in state["discoveries"]:
+            raise ValueError("achievement requires earned discovery evidence")

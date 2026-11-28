@@ -52,6 +52,8 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
     if rules.get("automatic_emphasis"):
         scene_view["character_emphasis_xp"] = state["dxd"].get("xp", 0)
         scene_view["latest_emphasis_award"] = next((copy.deepcopy(e) for e in reversed(state["dxd"].get("emphasis_awards", [])) if e["turn"] == state["turn"]), None)
+    if rules.get("narrative_establishment"):
+        scene_view["pc_objectives"] = list(establishment.pc_objectives(state).values())
     return copy.deepcopy(scene_view | {k: state[k] for k in ("scenario","time","location","turn","discoveries","observations","ending","last_result")} | {
         "inventory": [item for item in state["inventory"] if not item.startswith(("$", "Flask"))],
         "resources": state["resources"],
@@ -221,7 +223,7 @@ def fidelity_review(state):
         "configuration_protocol": "00_Meta/SCENARIO_GENERATION.md",
         "scope": "opening and material changes; reuse verified context for routine play",
         "canon": "Search applicable historical, geographic, cultural, technical, institutional, native rules and referee guidance. Inspect primary sections, follow relevant cross-references, verify date and pinned revision; path matches and summaries are not evidence.",
-        "character": "Reconcile actual native character definitions, capabilities, motivations, relationships, obligations, knowledge and voice. Retrieve omitted material when consequential; never invent Powers, permissions, experience or player decisions.",
+        "character": "Reconcile actual native character definitions, capabilities, motivations, relationships, obligations, knowledge and voice. Retrieve omitted material when consequential; never invent Powers, permissions, experience or player decisions. Use only player-confirmed objectives, earned perceptions and recorded character anchors for suggested internal dialogue; never infer a decision, emotion or new capability. A failed method need not end a goal. Offer supported alternatives when appropriate.",
         "institution": "Check relevant dated national and faction interests, authority, resources, commitments, relationships and actor-scoped information. Distinguish individual motives from organizational policy; do not invent strategic developments.",
         "mechanics": "Check native rules, prerequisites, time and resource exposure, and actual supported operations before committing effects. If required evidence is unavailable, defer the affected unsupported claim or action; respect offline source restrictions.",
         "literary": "Privately draft and review consequential prose at story, paragraph and sentence levels: causal coherence, character voice, emotional continuity, braided action/perception/dialogue, varied syntax, grounded consequences and agency. Preserve visibility and stop at the next decision.",
