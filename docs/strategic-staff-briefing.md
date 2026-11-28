@@ -114,3 +114,31 @@ can now explicitly approve a bounded mechanical specification, but independent
 model factions still use the existing action protocol. Truly new capabilities,
 different effect directions without precedent, persistent commitments, and
 multi-account costs remain outside this implementation.
+
+## Independent faction interventions
+
+The trusted referee may now return a reviewed novel intervention in the
+existing faction response, instead of an authored action ID or null:
+
+```json
+{"packet_id":"CURRENT_FACTION_PACKET_ID","action":{"intervention":{
+  "id":"limited-counter","intent":"Apply limited counterpressure",
+  "rationale":"Use existing counterpressure capability.",
+  "funding":{"kind":"reserve","account":"patron_b","amount":3},
+  "effects":{"transit_access":-1},"requirements":{}
+}}}
+```
+
+Use only the faction's own packet and decision brief when formulating the
+order. The same mechanical capability and expenditure checks apply to
+player and model factions. This counts as that faction's single decision
+for the interval, is replayed from the recorded specification, and enters
+the ordinary simultaneous resolution. No other faction receives the
+pending order or its rationale. Existing authored-action, abstention and
+negotiation responses remain supported.
+
+This supersedes the earlier limitation on model-faction novel interventions.
+The referee must still review plausibility and authority before submitting a
+response; accepting this JSON is not automatic LLM adjudication. Full action
+count symmetry is not yet achieved: human participants may submit multiple
+orders, while each model faction currently has one decision per interval.

@@ -81,7 +81,7 @@ def specification(s, actor, command):
 
 def overlay(s, records):
     """Temporary catalog for existing resolvers, never a new scenario identity."""
-    novel = [r for r in records if r.get("origin") == "novel"]
+    novel = [r for r in records if r.get("origin") in ("novel", "model") and "intervention" in r]
     if not novel:
         return s
     result = dict(s)

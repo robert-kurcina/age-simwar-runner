@@ -86,3 +86,50 @@ class NovelInterventionTests(unittest.TestCase):
             self.submit()
         self.command["requirements"] = copy.deepcopy(self.s["matrix_requirements"]["patron_a_routes"])
         runner.verify_checkpoint(self.s, self.submit())
+
+    def rival_command(self):
+        return {"id": "limited-counter", "intent": "Apply limited counterpressure",
+                "rationale": "Use existing counterpressure capability.",
+                "funding": {"kind": "reserve", "account": "patron_b", "amount": 3},
+                "effects": {"transit_access": -1}, "requirements": {}}
+
+    def test_independent_novel_orders_cancel_without_information_leak(self):
+        pending = self.submit()
+        rival = runner.faction_packet(self.s, pending, "patron_b")
+        other = runner.faction_packet(self.s, pending, "patron_c")
+        player = observe(self.s, pending, "patron_a")
+        pending = runner.accept_faction_choice(self.s, pending, "patron_b", rival,
+            {"packet_id": rival["packet_id"], "action": {"intervention": self.rival_command()}})
+        self.assertEqual(observe(self.s, pending, "patron_a"), player)
+        self.assertEqual(runner.faction_packet(self.s, pending, "patron_c"), other)
+        with self.assertRaises(ValueError):
+            runner.faction_packet(self.s, pending, "patron_b")
+        self.assertEqual(observe(self.s, pending, "patron_b")["reserve_accounts"]
+                         ["patron_b"]["pending_gross_allocations"], 3)
+        for actor in self.s["model_factions"]:
+            if actor == "patron_b":
+                continue
+            packet = runner.faction_packet(self.s, pending, actor)
+            pending = runner.accept_faction_choice(self.s, pending, actor, packet,
+                {"packet_id": packet["packet_id"], "action": None})
+        final = runner.advance(self.s, pending)
+        self.assertEqual(final["values"]["transit_access"], 5)
+        self.assertEqual(final["values"]["patron_a_free"], 5)
+        self.assertEqual(final["values"]["patron_b_free"], 5)
+        self.assertEqual(final["requests"][1]["origin"], "model")
+        self.assertEqual(final["requests"][1]["matrix_contribution"], {"transit_access": -1})
+        runner.verify_checkpoint(self.s, final)
+
+    def test_model_novel_requires_own_capability_and_packet(self):
+        packet = runner.faction_packet(self.s, self.state, "patron_b")
+        original = runner.digest(self.state)
+        for command in (self.command, {**self.rival_command(), "effects": {"transit_access": -3}}):
+            with self.assertRaises(ValueError):
+                runner.accept_faction_choice(self.s, self.state, "patron_b", packet,
+                    {"packet_id": packet["packet_id"], "action": {"intervention": command}})
+        with self.assertRaises(ValueError):
+            runner.accept_faction_choice(self.s, self.state, "patron_b", packet,
+                {"packet_id": "stale", "action": {"intervention": self.rival_command()}})
+        with self.assertRaises(ValueError):
+            runner.submit_novel(self.s, self.state, "patron_b", original, self.rival_command())
+        self.assertEqual(runner.digest(self.state), original)
