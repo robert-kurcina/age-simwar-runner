@@ -37,3 +37,43 @@ draft. Its regression test exercises two independent policy sets and eight
 turns, replay, reserve conservation, stock nonnegativity and observation
 scope. This is mechanical evidence only when tests pass, not historical
 validation, balance testing or experiential qualification.
+
+
+## Private session integration
+
+For a source-independent rehearsal, wrap the fixture (or a private
+self-contained draft) in the ordinary version-1 scenario spec with
+`effective_date`, `scenario` and empty `initial_refs`. Create an inventory
+entry with status `draft-unreviewed`, the spec's relative path, and explicit
+`player_factions` containing the default human actor and any other eligible
+perspectives. Do not list autonomous institutions as playable unless intended.
+Use a group with status `provisional`. Discovery and rehearsal use the
+existing commands:
+
+```sh
+python play.py private discover private/inventory.json
+python play.py private rehearse private/inventory.json quarterly-matrix-synthetic patron_a private/session.json
+python play.py private decision-brief private/session.json
+python play.py private pending-factions private/session.json
+python play.py private faction-brief private/session.json ACTOR
+python play.py private resolve-turn private/session.json private/responses.json --revision REVISION
+python play.py private briefing private/session.json
+```
+
+Submit or commit the player's confirmed decision before collecting independent
+faction responses. Each response uses the exact packet ID and a supported
+action or null for abstention; the responses object must cover exactly the
+pending factions. A failed response leaves the session unchanged. Resume
+from the saved session without re-reading source files. The briefing includes
+only actor-visible matrix conditions, owned accounts, costs and recent
+consequences. Terminal briefings report objective outcomes and no further
+orders. The existing reviewed start path still requires pinned source
+compilation and author-reviewed registration.
+
+This first adapter slice accepts accounted matrix scenarios with complete
+intervals and one human perspective, without scheduled or dependent events
+or constraints. Existing reserve/stock writer restrictions remain intact.
+Calendar dates in the adapter are elapsed-day labels, not historical quarter
+labels; the Great War opening must still bind the approved quarter schedule.
+The CLI supports offline manual/referee exchange; automatic local-model
+opposition in the interactive terminal is not yet implemented.

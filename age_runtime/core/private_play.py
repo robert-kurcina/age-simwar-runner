@@ -29,6 +29,16 @@ def inventory(path):
 
 
 def supported(s):
+    # Accounted matrix family: existing validators own all material effects.
+    if "matrix_effects" in s or "matrix_properties" in s:
+        from age_runtime.core.runner import validate
+        validate(s)
+        if (not s.get("model_factions") or len(set(s["actors"]) - set(s["model_factions"])) != 1
+                or not (s.get("reserve_accounts") or s.get("stock_accounts"))
+                or s["events"] or s["constraints"] or s.get("dependent_events")
+                or s["end_minute"] % s["turn_minutes"]):
+            raise ValueError("unsupported private matrix scenario")
+        return
     # Reuse reviewed civilian mechanics rather than scenario-specific identities.
     if "economy_projects" in s:
         # Reviewed civilian reconstruction projects only. No arbitrary
@@ -86,7 +96,7 @@ def eligible_perspectives(entry, scenario):
     if "player_factions" not in entry:
         return default
     allowed = entry["player_factions"]
-    if (not (scenario.get("economy_projects") or scenario.get("agreements")) or scenario.get("civic_agreement")
+    if (not (scenario.get("economy_projects") or scenario.get("agreements") or scenario.get("matrix_effects")) or scenario.get("civic_agreement")
             or len(default) != 1 or not isinstance(allowed, list) or not allowed
             or any(not isinstance(a, str) or a not in actors for a in allowed)
             or len(set(allowed)) != len(allowed) or default[0] not in allowed):
@@ -337,6 +347,7 @@ def briefing(session):
     elapsed = observation["minute"]
     context = h.get("briefing_context", [])
     from age_runtime.core.institutional_memory import reminder_index
+    from age_runtime.core.decision_support import matrix_choices
     return {
         **({"qualification": current["qualification"]} if "qualification" in current else {}),
         "opportunity_policy": latitude.policy(current["opportunity_latitude"]),
@@ -367,6 +378,9 @@ def briefing(session):
         **({"strategic_support": observation["strategic_support"]} if "strategic_support" in observation else {}),
         "revision": digest(session),
         **({"decision_pacing": observation["decision_pacing"]} if "decision_pacing" in observation else {}),
+        **({"matrix": observation["matrix"], "consequential_choices": matrix_choices(observation)} if "matrix" in observation else {}),
+        **({"reserve_accounts": observation["reserve_accounts"]} if "reserve_accounts" in observation else {}),
+        **({"stock_accounts": observation["stock_accounts"]} if "stock_accounts" in observation else {}),
         "reports": observation["reports"],
         "own_requests": observation["own_requests"],
         "available_requests": observation["available_requests"],
