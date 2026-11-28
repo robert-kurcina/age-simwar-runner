@@ -180,3 +180,47 @@ class MatrixEffectsTests(unittest.TestCase):
             "hidden_position": {"comparison": "equal", "threshold": 1}}}
         with self.assertRaises(ValueError):
             runner.initialize(s)
+
+
+    def test_conditional_development_after_opposition(self):
+        s = scenario()
+        s["dependent_events"] = [{
+            "id": "shortage", "minute": 10, "participant": "council",
+            "requires": [{"key": "grain", "at_most": 6}],
+            "updates": {"support": -8}}]
+        outcomes = []
+        for active in (False, True):
+            state = runner.submit_request(s, runner.initialize(s), "deity", {"action": "intervene"})
+            state = runner.advance(s, model_choice(s, state, "resist" if active else None))
+            runner.verify_checkpoint(s, state)
+            row = state["background_events"][0]
+            self.assertEqual(row["outcome"], "completed" if active else "prerequisite_unmet")
+            self.assertEqual(state["values"]["support"], 0 if active else 8)
+            self.assertEqual(state["values"]["grain"], 6 if active else 8)
+            self.assertEqual(observe(s, state, "deity")["matrix"]["recent_developments"], [])
+            report = observe(s, state, "council")["matrix"]["recent_developments"][0]
+            self.assertEqual(report["outcome"], row["outcome"])
+            self.assertEqual(report["realized_changes"],
+                             [{"key": "support", "delta": -5, "value": 0}] if active else [])
+            state = runner.advance(s, model_choice(s, state, None))
+            runner.verify_checkpoint(s, state)
+            self.assertEqual(len(state["background_events"]), 1)
+            outcomes.append(state["values"]["support"])
+        self.assertNotEqual(*outcomes)
+
+    def test_matrix_development_cannot_debit_stock_or_reserve(self):
+        for key in ("grain", "free"):
+            s = scenario()
+            s["dependent_events"] = [{
+                "id": "invalid", "minute": 10, "participant": "council",
+                "requires": [{"key": "grain", "at_least": 2}],
+                "updates": {key: -2}}]
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                runner.initialize(s)
+        s = scenario()
+        s["dependent_events"] = [{
+            "id": "invalid", "minute": 5, "participant": "council",
+            "requires": [{"key": "grain", "at_most": 6}],
+            "updates": {"support": -2}}]
+        with self.assertRaises(ValueError):
+            runner.initialize(s)

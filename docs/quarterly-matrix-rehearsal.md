@@ -71,7 +71,7 @@ orders. The existing reviewed start path still requires pinned source
 compilation and author-reviewed registration.
 
 This first adapter slice accepts accounted matrix scenarios with complete
-intervals and one human perspective, without scheduled or dependent events
+intervals and one human perspective, without unconditional scheduled events
 or constraints. Existing reserve/stock writer restrictions remain intact.
 Calendar dates in the adapter are elapsed-day labels, not historical quarter
 labels; the Great War opening must still bind the approved quarter schedule.
@@ -111,9 +111,25 @@ ineligible order is reviewed with fulfillment matrix_prerequisite_unmet,
 and pays no action cost. Ordinary interval recovery and production still
 occur. A competing or preparatory action can open or close an opportunity
 for the next interval, not retroactively change the current batch.
-The existing writer separation prevents scheduled or conditional events
-from changing guarded matrix properties within that interval.
+Scheduled events cannot write guarded matrix properties. Validated dependent events may change bounded conditions only after the order batch, so their effects change eligibility for the following interval.
 
 This is a bounded prerequisite mechanism, not a complete geography,
 permission or capability system. Scenario authoring must establish actual
 authority and appropriate property meanings separately.
+
+
+## Conditional strategic developments
+
+Reuse the existing dependent_events definition and one-shot records. In an
+accounted matrix, a due event must fall on an interval boundary. Its
+participant must have current visibility of every condition and target.
+Conditions may be at_least or at_most. After all orders, accounting flows
+and net matrix effects resolve, evaluate the conditions in authored event
+order. If met, apply the authored changes within existing matrix bounds;
+record the realized deltas in the existing ledger. A missed condition
+expires that one-shot event; no automatic retry. The participant sees the
+latest interval's outcome and actual visible deltas; other actors see
+only their normal reports. These events cannot debit stocks, alter reserve
+capacity, grant consent or establish new authority. No new scheduler or
+arbitrary model-supplied effect is introduced. Legacy dependent events
+retain their original guard and update semantics.

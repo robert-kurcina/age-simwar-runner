@@ -18,6 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 class PrivateMatrixTests(unittest.TestCase):
     def test_complete_matrix_session(self):
         s = json.loads((ROOT / "scenarios/quarterly-matrix-synthetic.json").read_text())
+        s["dependent_events"] = [{"id": "route-pressure", "minute": s["turn_minutes"],
+                                  "participant": "patron_a",
+                                  "requires": [{"key": "transit_access", "at_least": 7}],
+                                  "updates": {"regional_security": -1}}]
         sid = s["id"]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -54,6 +58,8 @@ class PrivateMatrixTests(unittest.TestCase):
                     self.assertNotIn("patron_b_free", info["reports"])
                     self.assertNotIn("patron_b", info["reserve_accounts"])
                     self.assertFalse(info["stock_accounts"])
+                    if turn == 1:
+                        self.assertEqual(info["matrix"]["recent_developments"][0]["id"], "route-pressure")
                     if turn == 0:
                         exchange = packet(session, "Support routes")
                         response = {"packet_id": exchange["packet_id"], "action": "patron_a_routes"}
