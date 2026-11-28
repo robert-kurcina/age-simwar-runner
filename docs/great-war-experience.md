@@ -51,6 +51,46 @@ effect is implied here. Each step needs an authorized, validated state change
 and an appropriate scoped report; consent cannot be inferred from the initial
 divine intervention.
 
+
+## Geographical and demographic source selection
+
+Author direction (2026-11-28): leverage the existing Sarna Len workbooks and
+structured map data rather than inventing geographical names, terrain,
+road networks or population baselines. All sources remain read-only.
+
+Source navigation is pinned to Sarna Len revision
+`fe2d4bcf16f1c127efd92ace8642f1cdd9c739e6` and Great War revision
+`da7e1140e92d5450fd82393acc2a15a3ff36a037`. Exact source inventory and
+use restrictions belong in [the strategic plan](../PLAN_STRATEGIC.md).
+The workbook paths were located, not newly decoded in this increment.
+
+Use the physical-feature topology IDs as candidate stable geographical
+references. Select only regions and links relevant to the opening dilemmas.
+Terrain and physical connectivity are candidates for historical continuity,
+not proof of unchanged coastlines, climate, traversability or infrastructure.
+A river or pass is not automatically a usable trade route. A modern road
+segment or sailing route does not establish ancient construction, traffic,
+permission, security or logistical capability.
+
+Join a dated historical settlement or polity record to a physical reference
+only when identity and continuity are supported. Keep the physical ID separate
+from period-specific names and aliases, jurisdiction, occupancy, population,
+roads, ports, production and control. Preserve uncertainty where a spatial
+join is ambiguous. Do not assign exact quantities merely because a later
+map contains them. Use historical population evidence or explicit, reviewed
+rehearsal assumptions; do not import 286 CE distributions, density totals or
+current settlement classes into the 1524 BCE opening.
+
+The scenario should retain only the small set of region, access, presence,
+capacity and resource properties that change actual decisions. Express
+regional eligibility through existing bounded matrix requirements when
+sufficient. Use the existing source compiler for supported references;
+workbook cells and geography joins currently require selective private
+review and staging, not an implied automatic compiler feature. Record
+revision, path, sheet/cell or physical-feature ID, applicable date,
+classification and derivation in the private assumption/evidence ledger.
+Do not copy restricted source values or maps into public Git.
+
 ## Dramatic contract
 
 Each consequential choice should expose a conflict between things the player
