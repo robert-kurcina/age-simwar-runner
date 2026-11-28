@@ -175,3 +175,47 @@ eight-order cap on human participants, who may submit multiple confirmations.
 A shared per-turn action limit, if required, belongs in scenario policy rather
 than being inferred from the exchange format. Automatic LLM adjudication
 remains separate.
+
+## Free-form referee exchange
+
+Use the existing private session interface. These are facilitator/operator
+commands, not required player-facing interactions.
+
+```sh
+python play.py private referee-interpret SESSION.json "Improve routes and cohesion"
+python play.py private referee-review SESSION.json "Improve routes and cohesion" RESPONSE.json
+python play.py private referee-confirm SESSION.json "Improve routes and cohesion" RESPONSE.json --approve APPROVAL_DIGEST
+```
+
+The first command produces an actor-local prompt and packet. The model returns
+the packet ID, assessment, risks and proposed simultaneous orders. Review is
+read-only and stages a detached candidate through the same authoritative
+admission path used for confirmation. Gross pending expenditure is reported
+against opening balances, including over-allocation warnings. Admission does
+not guarantee fulfillment, plausibility, consent or net benefit.
+
+The player or trusted facilitator must approve the exact reviewed proposal
+using its approval digest. Stale, altered, empty or unauthorized proposals
+cannot be confirmed. Confirmation records the original instruction, assessment,
+risks and intervention list together in the request ledger; it does not advance
+time. Continue with the existing independent faction exchange and resolve-turn
+operation. Replay reconstructs committed rulings without calling a model.
+
+For local inference, use:
+
+```sh
+python play.py private referee-local SESSION.json "Improve routes and cohesion" --model MODEL_ID
+```
+
+This uses the existing loopback-only OpenAI-compatible adapter, defaults to
+http://127.0.0.1:1234/v1 and returns a proposal for review, never automatic
+execution. Save the returned response object separately for confirmation.
+No provider fallback is performed.
+
+Current limits: the referee packet still carries the full actor-visible
+briefing; bounded historical context is the next distinct work item. The
+approval digest binds the reviewed content but does not authenticate a person.
+Semantic intent and historical plausibility remain trusted facilitator
+responsibilities. The exchange is not a complete automated conversational
+turn orchestrator. Deliberate waiting uses the existing explicit decision
+path, not an unresolved proposal.
