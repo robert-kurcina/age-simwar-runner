@@ -181,12 +181,12 @@ def submit_novel(s, state, actor_id, revision, command):
     return result
 
 
-def _append_novel(s, state, actor_id, command):
+def _append_novel(s, state, actor_id, command, *, model=False):
     from age_runtime.core.novel_interventions import specification
-    if state["minute"] >= s["end_minute"] or actor_id in s.get("model_factions", []):
-        raise ValueError("intervention requires an active human participant")
+    if state["minute"] >= s["end_minute"] or model != (actor_id in s.get("model_factions", [])):
+        raise ValueError("intervention requires an active authorized participant")
     spec = specification(s, actor_id, command)
-    if any(r.get("origin") == "novel" and r["actor"] == actor_id
+    if any(r.get("origin") in ("novel", "model") and "intervention" in r and r["actor"] == actor_id
            and r["intervention"]["id"] == spec["id"] for r in state["requests"]):
         raise ValueError("duplicate intervention ID")
     sequence = len(state["requests"]) + 1
@@ -195,7 +195,7 @@ def _append_novel(s, state, actor_id, command):
         raise ValueError("intervention action collision")
     result = copy.deepcopy(state)
     result["requests"].append({"actor": actor_id, "action": name,
-        "status": "validated_request", "origin": "novel", "turn": state["turn"],
+        "status": "validated_request", "origin": "model" if model else "novel", "turn": state["turn"],
         "minute": state["minute"], "sequence": sequence, "intervention": spec})
     return result
 
@@ -307,6 +307,8 @@ def _append_model_choice(s, state, actor_id, action):
     if any(r["actor"] == actor_id and r["turn"] == state["turn"] and r.get("origin") not in ("communication", "assessment", "diplomatic_record") for r in state["requests"]):
         raise ValueError("faction already decided this turn")
     if isinstance(action, dict):
+        if set(action) == {"intervention"}:
+            return _append_novel(s, state, actor_id, action["intervention"], model=True)
         return _append_negotiation(s, state, actor_id, action, "model")
     if action is None:
         result = copy.deepcopy(state)
@@ -417,7 +419,9 @@ def verify_checkpoint(s, state):
             elif record.get("origin") == "communication":
                 expected = communications.append(s, expected, record["actor"], record["communication"])
             elif record.get("origin") == "model":
-                expected = _append_model_choice(s, expected, record["actor"], record.get("negotiation", record["action"]))
+                action = ({"intervention": record["intervention"]} if "intervention" in record
+                          else record.get("negotiation", record["action"]))
+                expected = _append_model_choice(s, expected, record["actor"], action)
             elif record.get("origin") == "negotiation":
                 if record["actor"] in s.get("model_factions", []):
                     raise ValueError("model negotiation requires model origin")
