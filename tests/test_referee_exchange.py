@@ -101,3 +101,37 @@ class RefereeExchangeTests(unittest.TestCase):
         altered["state"]["requests"].pop()
         with self.assertRaises(ValueError):
             play.verify(altered)
+
+    def test_bounded_history_and_exact_recall(self):
+        session = self.session
+        for turn in range(6):
+            session = play.record_decision(session, digest(session), "q" + str(turn),
+                                           "Historical intention " + str(turn))
+            responses = {}
+            for actor in play.pending_factions(session):
+                packet = play.model_packet(session, actor)
+                responses[actor] = {"packet_id": packet["packet_id"], "action": None}
+            session = play.resolve_turn(session, digest(session), responses)
+        before = digest(session)
+        full = play.briefing(session)
+        compact = ref.exchange(session, "Review current position")
+        self.assertEqual(compact["briefing"]["history_scope"]["omitted_counts"]["own_requests"], 1)
+        self.assertNotIn("Historical intention 0", json.dumps(compact))
+        self.assertIn("Historical intention 0", json.dumps(full))
+        restored = ref.exchange(session, "Review current position", [0])
+        self.assertEqual(restored["recalled_orders"]["0"][0]["intent"], "Historical intention 0")
+        self.assertNotEqual(compact["packet_id"], restored["packet_id"])
+        packet = play.model_packet(session, "patron_b")
+        inference = play.model_inference(session, "patron_b", [0])
+        self.assertEqual(inference["packet_id"], packet["packet_id"])
+        self.assertNotIn("Historical intention 0", json.dumps(inference))
+        self.assertEqual(inference["recalled_orders"]["0"][0]["actor"], "patron_b")
+        self.assertEqual(digest(session), before)
+        chosen = play.model_choice(session, "patron_b", {"packet_id": inference["packet_id"], "action": None})
+        play.verify(chosen)
+        # Compare the complete legacy faction exchange with the new projection.
+        self.assertLess(len(json.dumps(inference)), len(json.dumps(play.model_decision_brief(session, "patron_b"))))
+        with self.assertRaises(ValueError):
+            ref.exchange(session, "Review", [7])
+        with self.assertRaises(ValueError):
+            play.model_inference(session, "patron_b", [0, 0])
