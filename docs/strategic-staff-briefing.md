@@ -142,3 +142,36 @@ The referee must still review plausibility and authority before submitting a
 response; accepting this JSON is not automatic LLM adjudication. Full action
 count symmetry is not yet achieved: human participants may submit multiple
 orders, while each model faction currently has one decision per interval.
+
+## Independent faction intervention packages
+
+A matrix faction may now use one decision to register two to eight simultaneous
+interventions, mixing authored accounted action IDs and reviewed novel
+intervention objects:
+
+```json
+{"packet_id":"CURRENT_FACTION_PACKET_ID","action":{"package":{
+  "intent":"Coordinate regional interventions",
+  "orders":["patron_b_security",{"intervention":{
+    "id":"limited-counter","intent":"Apply limited counterpressure",
+    "rationale":"Use existing counterpressure capability.",
+    "funding":{"kind":"reserve","account":"patron_b","amount":3},
+    "effects":{"transit_access":-1},"requirements":{}
+  }}]
+}}}
+```
+
+Packages are trusted referee submissions, subject to the same per-order
+capability, ownership and prerequisite checks as before. Registration is atomic;
+fulfillment is independent and uses the existing simultaneous batch. A package
+does not establish conditional sequencing, provide extra resources, or allow
+nested packages, abstentions, or negotiations inside a package. Duplicate
+authored IDs and duplicate novel intervention IDs are rejected. The existing
+single-order and abstention response forms remain available. The package counts
+as one faction decision and its component records replay together.
+
+This removes the single-intervention restriction but does not impose a global
+eight-order cap on human participants, who may submit multiple confirmations.
+A shared per-turn action limit, if required, belongs in scenario policy rather
+than being inferred from the exchange format. Automatic LLM adjudication
+remains separate.
