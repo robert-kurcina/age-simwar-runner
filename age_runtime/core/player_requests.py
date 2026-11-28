@@ -15,7 +15,7 @@ def packet(session, instruction):
 
 
 def prompt(exchange):
-    return ("Interpret the player's civilian administrative request using only the "
+    return ("Interpret the player's strategic request using only the "
             "available_requests in the briefing. Return JSON with exactly packet_id "
             "and action. Action must be an exact available action ID or null if unclear, "
             "unsupported, conditional, or multiple actions are requested. Never execute "
