@@ -112,7 +112,7 @@ class SettingIntelligenceTest(unittest.TestCase):
         def record(path, text):
             raw = text.encode()
             return {"revision": rev, "path": path,
-                    "blob_sha": hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\\0" + raw).hexdigest(),
+                    "blob_sha": hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(),
                     "content_base64": base64.b64encode(raw).decode()}
         owners = {"vault": {"kind": "connector-export-v1", "files": [
             record("Lore/A.md", "# A\n[history](../History/B.md)\n`Missing.md`\n[[Twin]]\n"),
