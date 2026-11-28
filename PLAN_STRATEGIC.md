@@ -66,6 +66,41 @@ Author directive: all AGE development, including historical scenario configurati
 
 Relevant source entry points: [Great War history](https://github.com/robert-kurcina/vault-great-war/blob/main/history/README.md), [historical dynamics](https://github.com/robert-kurcina/vault-great-war/blob/main/history/HISTORICAL_DYNAMICS.md), [event index](https://github.com/robert-kurcina/vault-great-war/blob/main/history/events/EVENT_INDEX.md), [scenario configuration](https://github.com/robert-kurcina/vault-great-war/blob/main/scenarios/README.md), [PR architecture](https://github.com/robert-kurcina/vault-great-war/blob/main/deities/PROMINENCE_LIMIT_RECOVERY.md). Pin exact revisions for implementation; these links are navigation, not a compiled source inventory.
 
+## Geographic and demographic source extension — 2026-11-28
+
+Author direction: use Sarna Len workbooks and structured geography as
+read-only inputs for the historical Great War opening. Inventory confirmed
+at pinned Sarna Len revision `fe2d4bcf16f1c127efd92ace8642f1cdd9c739e6`.
+Great War historical workbook and balance workbook are at the previously
+pinned Great War revision; their exact contents and applicability must be
+checked before use. These are navigation references, not a claim of newly
+verified cell values.
+
+| Source path (relative to owning vault) | Candidate use and qualification |
+|---|---|
+| Sarna Len: `_toponym-renaming/Naming.SarnaLen.xlsx` | Active authoritative naming workbook, per source ownership README. Verify date/name status; do not reuse proposed or later names as early canon. |
+| Sarna Len: `_source-material/calculations-and-tables.xlsx` | Candidate quantitative reference; inspect sheets selectively before attributing any formula or historical value. |
+| Sarna Len: `_source-material/Lineages.SarnaLen.xlsx` | Candidate lineage reference; confirm contents and relevant dates before assigning identities. |
+| Sarna Len: `_toponym-renaming/02_geography/sondgara-{land-water-topology,hydrology-topology,relief-features,biome-features}-v1.json` | Stable physical-feature IDs, land/water, rivers, passes and biomes. README inspected; detailed joins pending. Derived physical context only; historical continuity requires review. |
+| Sarna Len: `_generated_map/data/canonical/grid/sondgara-dayhex-grid-v1.json` | Candidate spatial reference, not a mandate for hex-level gameplay. |
+| Sarna Len: `_generated_map/data/canonical/settlements/sondgara-major-settlement-spatial-registry-v2.json`, `_generated_map/data/canonical/population/sondgara-settlement-network-v2.json` | Later settlement identity and spatial references; historical existence, names and occupancy require dated evidence. |
+| Sarna Len: `_generated_map/data/canonical/transport/sondgara-road-classification-v2.json` | Inspected road categories and infrastructure semantics; current network and engineering do not establish ancient roads. |
+| Sarna Len: `_generated_map/data/derived/navigation/seasonal/` | Candidate seasonal route models; verify applicable vessels, route availability and climate assumptions. |
+| Sarna Len: `_generated_map/data/canonical/population/sondgara-population-reconciliation-v4.json`, `_generated_map/data/canonical/sondgara-canonical-map-summary-v3.json` | Inspected; explicitly epoch 286 CE. Use as later reference and accounting example, never as historical opening totals. |
+| Great War: `history/Sondgaran_Historical_Model.xlsx` | Primary candidate for dated historical quantitative state; prior selected-cell audit retained below. |
+| Great War: `testing/Great_War_Balance_Model.xlsx` | Candidate native game-design cost/benefit and balance reference; workbook located, not yet inspected here. P0 copy has identical blob SHA at inventoried head; use one source, not both. |
+
+Opening extraction order: (1) identify dated actors and candidate locations
+from Great War history; (2) match physical IDs using Sarna Len topology and
+naming evidence; (3) establish only supported historical regional links,
+access and productive capacity; (4) map these to existing bounded matrix
+properties, prerequisites and accounts; (5) record unresolved joins and
+reviewable numerical assumptions privately. No comprehensive map import,
+workbook engine, new map database, automatic backward projection or duplicate
+canonical ownership. Use native design only for meaningful strategic
+relationships. Historical source-byte handoff and cell-level inspection
+remain separate from verified source inventory.
+
 ## Historical source acquisition checkpoint
 
 Read-only source inventory pinned to Great War revision `da7e1140e92d5450fd82393acc2a15a3ff36a037` and Sarna Len revision `fe2d4bcf16f1c127efd92ace8642f1cdd9c739e6`. The public runner must not reproduce restricted historical evidence, including hidden identities, relationships, source-derived starting rosters or private author commentary. The following is a navigation and readiness ledger only.
