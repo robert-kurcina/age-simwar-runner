@@ -10,17 +10,111 @@ Author direction: implement an internally consistent management simulation, not 
 |---|---|
 | DONE (mechanical) | Historical date support, eight-quarter boundary, reserve and stock accounting, aggregated matrix contributions, actor-local decision support and synthetic matrix rehearsal. Both main workflows passed at 17828c70. Preserve the isolated native Manafount/Experiment fixture and existing scenarios. |
 | DONE (mechanical, #317) | Connect the existing matrix scenario family to the private strategic play/session adapter, selectable eligible perspectives, actor-local briefing, model exchange, turn resolution, checkpoint/resume and terminal outcome. Reuse existing interfaces. Demonstrate the synthetic matrix through this path before introducing historical complexity. |
-| P0 WIP | Prepare the private Great War opening using a selective native-design review and pinned historical sources. Resolve only decision-relevant roster, regional positions, access, capabilities, objectives, balances and independent mortal interests. Label every consequential unverified value as an illustrative assumption; preserve FIXED/WORKING/OPEN distinctions and no 286 CE projection. |
-| P1 | Establish the minimal reusable management structures described below and in [strategic scenario authoring](docs/strategic-scenario-authoring.md). Map each required property to one existing authoritative mechanism or identify a concrete gap. Prefer scenario configuration, derived views and existing validation over new state or abstractions. |
-| P1 | Implement only missing mechanics demonstrated by Great War dilemmas: regional position/reach (bounded actor-visible action prerequisites merged #318; historical calibration pending), meaningful multi-property tradeoffs, independent consent and resource commitments, interval flows, conditional triggers and events (bounded post-order dependent developments submitted; verification pending). Validate all material changes; preserve native distinctions between divine and mortal resources. No arbitrary LLM effects, unconsented debits or duplicate ledgers. |
-| P1 | Integrate autonomous faction behavior and elevated strategic presentation: what changed, why it matters, competing interests, feasible costs/benefits, uncertainty, earlier commitments and consequences. No personal roleplay engine or forced dramatic crisis. |
-| P1 | Qualify complete eight-quarter Great War games against contrasting strategies, including restraint when credible, meaningful opposition, causal developments, persistent consequences, terminal outcomes, scope and exact replay. Verify Chat-first and offline delivery through the established adapter. |
+| P0 WIP | Construct the minimum private Great War opening using selective pinned sources, dated regional positions, independent actors, asymmetric objectives, and explicit calibration assumptions. No 286 CE projection. Use this opening as the testbed for the following work; do not delay it for exhaustive corpus ingestion. |
+| P0 NEXT | Implement the professional staff-exercise turn presentation described below, including scoped state summary, structured assessment, five scenario-appropriate domains, optional communication, and stop for player orders. Distinguish simultaneous resolution from the order of reporting. |
+| P0 | Flexible custom-order matrix adjudication: capture intention, rationale, authority, target, preparation, resources and relevant opposition; interpret to supported operations or an explicitly reviewed bounded ruling. Test a meaningful novel order, not just a synonym for a catalog ID. Keep unknown effects unresolved rather than inventing execution. Record accepted judgments for deterministic replay. |
+| P1 | Partial success and friction: distinguish execution, realized benefit, costs, opposition and unintended consequences; add only validated mechanisms needed by actual dilemmas. Preserve one accounting owner per resource and existing writer protections. |
+| P1 | Adaptive independent factions: use each actor's own goals, needs, constraints, intelligence and observed prior behavior; demonstrate a credible response to repetition without omniscience or a mandatory punishment rule. |
+| P1 | Active intelligence collection and fog of war: scoped reports, confidence/uncertainty, stale information and bounded collection opportunities with appropriate costs and delays. Never equate missing information with zero or expose referee truth. |
+| P1 | Escalation, consultation and independent consent: use explicit scenario conditions and commitments where they change decisions. Distinguish actual agreement from a proposal; no automatic ally compliance or resource debit. Reuse bounded prerequisites (#318), reserve/stock flows and dependent developments (#321). |
+| P1 | Qualify contrasting complete eight-quarter Great War games through Chat-first and offline interfaces against the staff-exercise acceptance checklist. Verify custom orders, independent opposition, friction, information scope, actual costs, causal developments, persistence and replay. |
+| P1 | Strategic verdict and debrief: evaluate asymmetric objectives, compare opening and final positions, explain realized costs and causal consequences, distinguish unknowns and unresolved obligations. No predetermined victory or canonical convergence. |
 | GATE — pending author UAT | Deliver the independent strategic engine for author-led UAT. Mechanical qualification and CI are not experiential acceptance. Stop strategic feature expansion after Great War delivery; fix accepted defects as warranted. |
 | DONE (mechanical) | Conflagration seven drafts / 25 perspectives and separate Production Accord one episode / four perspectives; integrated continuation, decision support and private staging. Preserve compatibility as a second structural reference, not a new campaign development task. |
 | BLOCKED (separate) | Actual pinned Conflagration canonical compilation: connector-to-runtime source-byte handoff unavailable. Private review packet, author approval and reviewed distribution remain outstanding; Hexaday catalog-only. |
 | DEFERRED | Wider Twilight Wars, variable-duration cross-scenario continuation, detailed native tabletop reproduction, full demographic/economic/combat models, and other new campaigns. No expansion to prove generality alone. |
 | P3 DEFERRED | Full-stack service under unchanged master gate. |
 | P4 DEFERRED — lowest | Grand Tactical follows [PLAN_GRAND.md](PLAN_GRAND.md) and the mandatory dual independent UAT gate in PLAN.md. No cross-scale work in this cycle. AGE Enterprise remains out of scope. |
+
+## Strategic matrix experience contract — author approved 2026-11-28
+
+The strategic engine is a time-skip command and management exercise, not
+personal roleplay. Player agency is the faction or office; decisions concern
+its objectives, resources, authority, position and independent counterparts.
+Consequences follow plausibility and recorded causality, never drama or
+player convenience. No character encounters, emotional vectors, scripted
+dramatic arcs, scene progression, forced escalation or cross-scale play.
+Narrative wording is a reporting aid only. The author-supplied three
+ClaudeAI configurations are the experiential comparison reference; their
+specific geopolitical scenario is not an AGE implementation target.
+
+### Turn presentation and stopping rule
+
+Opening: dated strategic situation, position, immediate pressures and scoped
+intelligence, then options and state summary. Subsequent turns present:
+
+1. Player results — what executed, succeeded, partly succeeded or failed,
+   actual costs and consequences, and counterpart perceptions only as known.
+2. Opponent and third-party activity — independent developments filtered
+   through actor-local intelligence, never reveal hidden orders or motives.
+3. Assessment — result (relative gains/losses), why, cost and main danger.
+4. Options — five numbered strategic domains, two genuinely distinct A/B
+   suggestions per domain where supported, optional sixth communication,
+   and explicit invitation to submit custom orders instead of or alongside
+   suggestions. If no two credible alternatives exist, disclose the constraint
+   rather than fabricate a choice. Do not force an order in every domain.
+
+Then give a compact actor-visible state summary (turn/date, escalation if
+modeled, posture, capabilities/assets, opponent picture, third-party stance,
+resources, open threads). End nonterminal briefings with “Your orders.” and
+stop. Never choose for the player, skip a turn or advance without confirmed
+orders or deliberate waiting. Clarify material ambiguity before commitment.
+Use concise professional staff register, approximately 400–800 words as a
+presentation target rather than a mandatory padding quota. Terminal briefings
+give verdict and debrief instead of inviting further orders.
+
+Domains are setting-configurable labels: warfare/security; intelligence/
+reconnaissance; diplomacy/alliances; political/institutional influence;
+economy/logistics/long-term undertakings. Communication is optional and
+requires explicit audience and authority. These labels are not five new
+mechanics or a mandatory number of tracked properties. Great War retains
+eight quarterly intervals, independent of Critical Decision pacing targets.
+The reporting sequence does not imply that opponents see the player's
+unrevealed current orders or that sequential debit priority changes.
+
+### Judgment and authority
+
+Catalog actions are reliable affordances, not the limit of strategic
+imagination. Accept custom intentions and reasons; distinguish supported
+operations, conditional prerequisites, unresolved proposals and bounded
+referee judgments. A novel intention is not permission for arbitrary state
+mutation. Any material ruling needs explicit actor authority, feasible
+costs, constraints, timing, opposition, bounded effects and recorded
+rationale; validate through existing owning mechanisms and bind to the
+current session revision. No fabricated probability, invented consent,
+hidden-state disclosure, or unreviewed automatic mutation. Judgment may be
+qualitative and need not use dice. Persist the accepted ruling and actual
+outcome so replay does not call the LLM again. Distinguish partial
+execution, successful contribution with opposed net outcome, and actual
+failure. Do not enforce friction or failure simply for entertainment.
+
+Difficulty, realism, fog of war and campaign length are separate authoring/
+configuration concerns. Do not introduce a new settings framework unless
+a concrete gameplay gap requires it. Difficulty changes credible opposing
+policy, not accounting truth; realism constrains plausibility; fog controls
+observable information, not referee truth; length governs pacing/horizon
+as configured. Preserve existing independent Critical Decision targets.
+
+### Acceptance checklist
+
+- Player receives scoped, dated staff reports, materially distinct options,
+  communication and genuine custom-order agency; no unsupported promise.
+- A novel order is assessed on merits with visible rationale and validated
+  effects or an explicit unresolved limitation; no automatic execution.
+- Opposition acts independently, responds to legitimately observed patterns,
+  and can pursue interests contrary to the player's without artificial drama.
+- Collection can change information quality; uncertainty and hidden state
+  remain protected across reporting, exchanges and saved sessions.
+- At least one credible partial outcome and one consequential cost/tradeoff
+  are demonstrated; quiet intervals and restraint remain legitimate.
+- Escalation and consultation matter only when supported by actual conditions
+  and recorded faction decisions; no forced historical ending.
+- The full private checkpoint (not the player-visible summary) is the
+  authoritative resume artifact; replay reproduces accepted rulings and
+  outcomes without re-inference.
+- Final debrief explains actual achievements, setbacks, costs and unresolved
+  consequences against actor objectives. Compare at least two distinct
+  strategies from the same opening. CI is necessary, not author UAT.
 
 ## Selective worldbuilding and faction construction
 
@@ -50,11 +144,18 @@ For each new scenario, start with two or more consequential dilemmas and work ba
 
 ## Great War experience refinement
 
-Author directive: Choices Matter must arise from tension, elevated narrative and gameplay, not merely divergent numbers. See [Great War experience design](docs/great-war-experience.md). The final cycle prioritizes actor-visible concrete stakes, conflicting goals, real costs, autonomous opposition, causal repercussions and earned closure. The matrix brief now derives opening affordability, isolated goal effects and observed recent consequences from existing state; it does not predict opponent behavior or add mutable state. Next integrate the private historical opening and only those consent/development mechanics needed for its consequential dilemmas. Qualify divergent eight-quarter play, not scripted historical convergence.
+Choices Matter arises from scarcity, competing objectives, uncertain intelligence,
+independent opposition and actual strategic consequences. See [Great War
+experience design](docs/great-war-experience.md). The actor-local brief derives
+opening affordability, isolated contributions, prerequisites and observed
+consequences, not predicted opponent behavior. The staff-exercise contract
+above supersedes earlier dramatic phase guidance; no scripted escalation or
+narrative pacing. Demonstrate actual strategic agency through the private
+opening, then repair concrete gaps rather than expanding the engine in isolation.
 
 ## Closure and stabilization gate
 
-Finish the Great War eight-quarter scenario, qualify its runtime and delivery, then stop strategic feature development for this cycle. Earlier historical-date and narrative regressions were cleared: both Tests and Chat runtime bundle passed on main revision 17828c7040091b3e8693ca43ea2148a2eea566ea. This establishes mechanical baseline only; the historical matrix session adapter, configuration and experiential qualification remain open. Recheck affected workflows after implementation. Do not claim historical gameplay approval from CI.
+Finish the Great War eight-quarter scenario, qualify its runtime and delivery, then stop strategic feature development for this cycle. Earlier historical-date and narrative regressions were cleared: both Tests and Chat runtime bundle passed on main revision 17828c7040091b3e8693ca43ea2148a2eea566ea. This establishes mechanical baseline only; historical configuration and experiential qualification remain open; the matrix session adapter is mechanically verified. Both Tests and Chat runtime bundle passed on main revision 33f4043a59bc712803359a4d3ddaec69b3dcb2c8, including the merged conditional development work. Recheck affected workflows after implementation. Do not claim historical gameplay approval from CI.
 
 ## Repository ownership correction
 
