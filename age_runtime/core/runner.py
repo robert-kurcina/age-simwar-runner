@@ -169,6 +169,41 @@ def submit_request(s, state, actor_id, proposal):
         raise ValueError("model faction requires its own decision exchange")
     return _append_request(s, state, actor_id, proposal)
 
+def submit_compound(s, state, actor_id, revision, order_id, intent, actions):
+    """Register reviewed same-interval interventions atomically; resolve normally."""
+    verify_checkpoint(s, state)
+    if digest(state) != revision:
+        raise ValueError("stale compound order revision")
+    result = _append_compound(s, state, actor_id, order_id, intent, actions)
+    verify_checkpoint(s, result)
+    return result
+
+
+def _append_compound(s, state, actor_id, order_id, intent, actions):
+    if not s.get("matrix_effects") or actor_id in s.get("model_factions", []):
+        raise ValueError("compound orders require a human matrix participant")
+    if not isinstance(order_id, str) or not order_id.strip() or len(order_id) > 128:
+        raise ValueError("invalid compound order ID")
+    if not isinstance(intent, str) or not intent.strip() or len(intent) > 2000:
+        raise ValueError("invalid compound intent")
+    if (not isinstance(actions, list) or not 2 <= len(actions) <= 8
+            or any(not isinstance(a, str) for a in actions)
+            or len(set(actions)) != len(actions)):
+        raise ValueError("compound order requires two to eight distinct actions")
+    if any(r.get("compound_id") == order_id and r["actor"] == actor_id
+           for r in state["requests"]):
+        raise ValueError("duplicate compound order ID")
+    accounted = set(s.get("reserve_actions", {})) | set(s.get("stock_actions", {}))
+    if any(a not in accounted for a in actions):
+        raise ValueError("compound component must be an accounted action")
+    result = state
+    for index, action in enumerate(actions):
+        result = _append_request(s, result, actor_id, {"action": action})
+        result["requests"][-1].update(origin="compound", compound_id=order_id,
+            compound_index=index, compound_actions=list(actions), intent=intent)
+    return result
+
+
 def commit_decision(s, state, actor_id, revision, decision_id, intent, action=None, *, negotiation_command=None):
     """Record a consequential commitment with one order, negotiation or abstention."""
     verify_checkpoint(s, state)
@@ -356,6 +391,14 @@ def verify_checkpoint(s, state):
                 if record["actor"] in s.get("model_factions", []):
                     raise ValueError("model negotiation requires model origin")
                 expected = _append_negotiation(s, expected, record["actor"], record["negotiation"], "negotiation")
+            elif record.get("origin") == "compound":
+                if record.get("compound_index") != 0:
+                    raise ValueError("compound ledger must start with first component")
+                actions = record["compound_actions"]
+                expected = _append_compound(s, expected, record["actor"],
+                                            record["compound_id"], record["intent"], actions)
+                index += len(actions)
+                continue
             elif record.get("origin") == "critical_decision":
                 expected = _append_decision(s, expected, record["actor"], record["decision_id"], record["intent"], record["action"], record.get("negotiation"))
             else:
