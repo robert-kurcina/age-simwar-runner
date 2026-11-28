@@ -179,9 +179,29 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     if "medical_supplies" in state:
         packet["referee"]["medical_supplies"] = copy.deepcopy(state["medical_supplies"])
     packet["referee"]["opportunity_policy"] = narrative_opportunity_policy(state)
+    packet["referee"]["fidelity_review"] = fidelity_review(state)
     if compact:
         compact_history(packet)
     return copy.deepcopy(packet)
+
+
+def fidelity_review(state):
+    """Private operational reminders, not evidence of review or new authority."""
+    if state["ending"]:
+        return {"protocol": "00_Meta/NARRATIVE_GM.md",
+                "scope": "terminal",
+                "presentation": "Give only the grounded short terminal epilogue; no further play."}
+    return {
+        "protocol": "00_Meta/NARRATIVE_GM.md",
+        "configuration_protocol": "00_Meta/SCENARIO_GENERATION.md",
+        "scope": "opening and material changes; reuse verified context for routine play",
+        "canon": "Search applicable historical, geographic, cultural, technical, institutional, native rules and referee guidance. Inspect primary sections, follow relevant cross-references, verify date and pinned revision; path matches and summaries are not evidence.",
+        "character": "Reconcile actual native character definitions, capabilities, motivations, relationships, obligations, knowledge and voice. Retrieve omitted material when consequential; never invent Powers, permissions, experience or player decisions.",
+        "institution": "Check relevant dated national and faction interests, authority, resources, commitments, relationships and actor-scoped information. Distinguish individual motives from organizational policy; do not invent strategic developments.",
+        "mechanics": "Check native rules, prerequisites, time and resource exposure, and actual supported operations before committing effects. If required evidence is unavailable, defer the affected unsupported claim or action; respect offline source restrictions.",
+        "literary": "Privately draft and review consequential prose at story, paragraph and sentence levels: causal coherence, character voice, emotional continuity, braided action/perception/dialogue, varied syntax, grounded consequences and agency. Preserve visibility and stop at the next decision.",
+        "authority": "Reminder only; not proof of source retrieval, semantic review, canon approval or mechanical legality."
+    }
 
 
 def narrative_opportunity_policy(state):
@@ -326,6 +346,7 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
         ref["npc_agency"] = {nid: context for nid, context in npc_agency.projection(state).items()
                              if nid in conversational}
     ref["opportunity_policy"] = narrative_opportunity_policy(state)
+    ref["fidelity_review"] = fidelity_review(state)
     if compact:
         compact_history(packet)
     return copy.deepcopy(packet)
