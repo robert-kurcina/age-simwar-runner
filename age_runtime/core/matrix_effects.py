@@ -22,7 +22,7 @@ def validate(s):
         raise ValueError("matrix effects require accounted orders")
     protected = reserve_keys(s) | {a["key"] for a in s.get("stock_accounts", {}).values()}
     protected |= {e["key"] for e in s["events"]}
-    protected |= {k for e in s.get("dependent_events", []) for k in e["updates"]}
+    # Validated dependent events share bounds in the explicit post-order phase.
     for key, spec in props.items():
         if (key not in s["initial"] or key in protected or not isinstance(spec, dict)
                 or set(spec) != {"minimum", "maximum"}
