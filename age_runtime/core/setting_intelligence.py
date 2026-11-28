@@ -4,13 +4,15 @@ This is a discovery index, not a canon interpretation or scenario compiler.
 Authorized local Git checkouts or bounded trusted connector exports and full commit IDs are accepted. Inspection
 reuses the existing pinned-source reader; neither stage changes game state.
 """
+import argparse
 import hashlib
-from pathlib import PurePosixPath
+import json
+from pathlib import Path, PurePosixPath
 import re
 import posixpath
 from collections import deque
 
-from age_runtime.core.source_compiler import git, read_pinned_source
+from age_runtime.core.source_compiler import git, read_pinned_source, parse_json
 
 _COMMIT = re.compile(r"[0-9a-f]{40}\Z")
 _TOKEN = re.compile(r"[^\W_]+", re.UNICODE)
@@ -335,3 +337,63 @@ def cross_references(owners, catalog, seeds, *, max_depth=2, max_documents=20, m
             "coverage": catalog.get("coverage", {}), "documents": visited,
             "references": edges, "omitted_reference_count": omitted,
             "max_depth": max_depth, "max_documents": max_documents}
+
+
+def main(argv=None):
+    """Trusted local referee CLI; JSON output contains private source material."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("owners", type=Path, help="Approved owner roots or connector exports JSON")
+    parser.add_argument("revisions", type=Path, help="Owner IDs to full pinned commit SHA JSON")
+    parser.add_argument("--prefix", action="append", default=[],
+                        help="Optional owner-relative directory prefix (repeatable)")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("discover")
+    lookup = sub.add_parser("search")
+    lookup.add_argument("query")
+    lookup.add_argument("--limit", type=int, default=20)
+    lookup.add_argument("--max-documents", type=int, default=10000)
+    for command in ("inspect", "references"):
+        reader = sub.add_parser(command)
+        reader.add_argument("owner")
+        reader.add_argument("path")
+        reader.add_argument("--max-chars", type=int, default=12000)
+        if command == "inspect":
+            reader.add_argument("--heading")
+        else:
+            reader.add_argument("--max-depth", type=int, default=2)
+            reader.add_argument("--max-documents", type=int, default=20)
+    args = parser.parse_args(argv)
+    try:
+        owners = parse_json(args.owners.read_bytes())
+        revisions = parse_json(args.revisions.read_bytes())
+        catalog = discover(owners, revisions)
+        if args.prefix:
+            prefixes = [p.rstrip("/") + "/" for p in args.prefix]
+            if any(p.startswith("/") or ".." in PurePosixPath(p).parts for p in prefixes):
+                raise ValueError("invalid catalog prefix")
+            catalog = {**catalog, "documents": [d for d in catalog["documents"]
+                       if any(d["path"].startswith(p) for p in prefixes)],
+                       "coverage": {k: v + ";prefix-filtered" for k, v in catalog["coverage"].items()}}
+        if args.command == "discover":
+            result = catalog
+        elif args.command == "search":
+            result = search_content(owners, catalog, args.query, limit=args.limit,
+                                    max_documents=args.max_documents)
+        else:
+            doc = next((d for d in catalog["documents"]
+                        if d["owner"] == args.owner and d["path"] == args.path), None)
+            if doc is None:
+                raise ValueError("source unavailable in selected catalog")
+            if args.command == "inspect":
+                result = inspect(owners, doc, heading=args.heading, max_chars=args.max_chars)
+            else:
+                result = cross_references(owners, catalog, [doc], max_depth=args.max_depth,
+                                          max_documents=args.max_documents, max_chars=args.max_chars)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    except (ValueError, TypeError, KeyError, OSError) as exc:
+        parser.error(str(exc))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
