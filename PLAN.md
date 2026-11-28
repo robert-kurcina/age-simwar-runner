@@ -12,6 +12,45 @@ Play a complete game in one ordinary ChatGPT conversation, from authorized GitHu
 
 Keep Python, JSON and existing CLI entry points. Favor playable vertical slices over infrastructure. Add a property or mechanic only when it changes a meaningful game decision, consequence or continuity requirement.
 
+## Shared persistence and inference-context contract — 2026-11-28
+
+Author-approved direction: the conversation is expendable, the simulation is
+persistent, and inference context is reconstructible. One ordinary ChatGPT
+conversation remains a usability target, not a persistence dependency. A
+different conversation, provider compaction or compatible replacement model
+must not invalidate a committed campaign.
+
+Keep canonical knowledge, frozen scenario configuration, current authoritative
+state, historical rulings/inputs/results and material institutional or character
+memory available outside transient inference context. These are logical
+responsibilities, not six new stores. Reuse the pinned compiled sources,
+existing checkpoints, ledgers and scoped recall mechanisms. Persist relevant
+qualitative intent, rationale, provenance and commitments as well as quantities
+where consequential; do not promise recovery of unrecorded utterances or
+unavailable source bytes. Derived summaries and compacted conversation text
+are projections, never replacements for authoritative records.
+
+Routine model exchanges should assemble current actor-scoped position,
+constraints, goals, unresolved obligations and relevant historical precedents,
+rather than retransmit the complete ledger or depend on conversation memory.
+Use bounded recent context plus targeted older recall, with explicit access
+checks and provenance. Permit additional retrieval when a consequential ruling
+requires it; missing necessary evidence means unresolved judgment, not
+fabrication or arbitrary truncation. Record model proposals only as appropriate;
+accepted rulings and executed consequences must survive without re-inference.
+Changing models may change future judgments, not prior committed outcomes.
+
+Qualification: resume a pinned session in a fresh context using only its
+authorized runtime artifacts; recover a material older fact omitted from the
+routine packet; verify scope isolation and exact replay; compare routine packet
+size and checkpoint verification cost at opening, intermediate and terminal
+positions. Report model substitution separately from actual model testing.
+Measure before optimizing; no fixed token ceiling, mandatory vector database,
+new persistence service, compaction algorithm or speculative replay rewrite.
+Use the existing narrative and strategic vertical slices and their native
+pacing. Longer campaigns are an architectural objective, not a new release
+gate or an excuse to expand the current scenario scope.
+
 ## Scenario configuration ownership — 2026-11-27
 
 Author-approved: SimWar is a reusable testbed for multiple game systems, not a SH44SER-specific implementation. Expected source vaults include vault-sh44ser, vault-age, vault-fear, vault-may, vault-asrpg, vault-sarnalent, vault-great-war and vault-solo-city; additional vaults may be added. This list expresses intended compatibility, not verified current support.
