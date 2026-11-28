@@ -12,7 +12,7 @@ _SUCCESS = frozenset({"reserved", "spent", "released", "consumed",
 
 
 def validate(s):
-    if "matrix_properties" not in s and "matrix_effects" not in s:
+    if not any(k in s for k in ("matrix_properties", "matrix_effects", "matrix_requirements")):
         return
     props, effects = s.get("matrix_properties"), s.get("matrix_effects")
     if not isinstance(props, dict) or not props or not isinstance(effects, dict) or not effects:
@@ -38,6 +38,53 @@ def validate(s):
         if any(k not in profile.get("visible_keys", []) or profile.get("report_delay_minutes", {}).get(k, 0)
                for k in changes):
             raise ValueError("effect target must be currently observable by acting faction")
+
+
+    requirements = s.get("matrix_requirements", {})
+    if not isinstance(requirements, dict):
+        raise ValueError("invalid matrix requirements")
+    for action, predicates in requirements.items():
+        if action not in actions or not isinstance(predicates, dict) or not predicates:
+            raise ValueError("requirements need an accounted action and conditions")
+        actor = s["action_catalog"][action]["actors"][0]
+        profile = s["actors"][actor]
+        for key, rule in predicates.items():
+            # Only currently observable bounded conditions may gate orders.
+            # This excludes resource balances and hidden rival intentions.
+            if (key not in props or key not in profile.get("visible_keys", [])
+                    or profile.get("report_delay_minutes", {}).get(key, 0)
+                    or not isinstance(rule, dict) or set(rule) != {"comparison", "threshold"}
+                    or rule["comparison"] not in ("at_least", "at_most", "equal")
+                    or type(rule["threshold"]) is not int
+                    or not props[key]["minimum"] <= rule["threshold"] <= props[key]["maximum"]):
+                raise ValueError("invalid or unobservable matrix requirement")
+
+
+def requirements(s, values, action):
+    """Evaluate authored positional/capability conditions on one snapshot."""
+    result = []
+    for key, rule in s.get("matrix_requirements", {}).get(action, {}).items():
+        value, threshold = values[key], rule["threshold"]
+        comparison = rule["comparison"]
+        met = {"at_least": value >= threshold, "at_most": value <= threshold,
+               "equal": value == threshold}[comparison]
+        result.append({"property": key, "comparison": comparison,
+                       "threshold": threshold, "value": value, "met": met})
+    return result
+
+
+def eligible_orders(s, state, reviewed):
+    """Reject ineligible orders before any debit; all see opening conditions."""
+    eligible = []
+    for record in reviewed:
+        checks = requirements(s, state["values"], record["action"])
+        if checks:
+            record["matrix_requirements"] = checks
+        if any(not row["met"] for row in checks):
+            record["fulfillment"] = "matrix_prerequisite_unmet"
+        else:
+            eligible.append(record)
+    return eligible
 
 
 def resolve(s, state, minute, reviewed):
