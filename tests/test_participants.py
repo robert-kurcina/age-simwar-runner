@@ -110,11 +110,11 @@ class ParticipantTests(unittest.TestCase):
                 # Use the existing projection entry point with the reviewed
                 # candidate rules, rather than reloading a catalog fixture.
                 public = projections.player_view(state, rules, [], mythos.npc_available,
-                                                  mythos.digest, mythos.DEMEANOR)
+                                                  mythos.digest, mythos.DEMEANORS)
                 self.assertNotIn("institution_context", public)
                 for compact in (False, True):
                     packet = projections.referee_view(state, story, rules, [], mythos.npc_available,
-                                                      mythos.digest, mythos.DEMEANOR, compact=compact)
+                                                      mythos.digest, mythos.DEMEANORS, compact=compact)
                     self.assertEqual(packet["referee"]["institution_context"]["effective_date"], date)
                     self.assertNotIn("institution_context", packet["player_surface"])
                 self.assertEqual(state, before)
