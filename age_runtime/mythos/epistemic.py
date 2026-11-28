@@ -97,7 +97,8 @@ def record(state, rules, request, npc_available):
         if not rules.get("relational_continuity"):
             raise ValueError("relational continuity unavailable")
         reaction = request["reaction"]
-        if not isinstance(reaction, dict) or not reaction or set(reaction) - {"emotion", "intention", "attachment", "tension", "significance"}:
+        if not isinstance(reaction, dict) or not reaction or set(reaction) - {"emotion", "intention", "attachment", "tension", "significance",
+                "trust", "loyalty"}:
             raise ValueError("invalid NPC reaction fields")
         # This is the NPC's subjective response to this actual exchange,
         # not a new fact, promise, mechanical modifier or PC inner state.
