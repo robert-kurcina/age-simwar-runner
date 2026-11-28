@@ -5,6 +5,7 @@ import json
 from datetime import datetime, timedelta
 from pathlib import Path
 from age_runtime.core import opportunity_latitude as latitude
+from age_runtime.core import participants as participant_profiles
 from age_runtime.core.runner import save
 from age_runtime.mythos import projections, resolution, npc_agenda, settlement_activity, incidental_people
 from age_runtime.mythos import spatial, pacing, events as narrative_events, proposals, beats, continuity, nominations, hooks, epistemic, establishment, agreements, locks, timed_details, emotions, reminders, npc_time, action_observations, behavior, expectations, npc_travel, npc_agency, medical
@@ -74,6 +75,10 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
             raise ValueError("invalid bounded waiting configuration")
     if rules.get("resolution") != "dxd":
         raise ValueError("unsupported narrative resolver")
+    if "institution_context" in rules:
+        participant_profiles.validate_narrative_institutions(
+            rules["institution_context"], datetime.fromisoformat(rules["start"]).date().isoformat(),
+            {"pc", *rules["npcs"]})
     state = {"scenario": sid, "seed": seed, "source": digest([story, rules]),
             "time": rules["start"], "location": rules["start_location"], "turn": 0,
             "inventory": story["protagonist"]["starting_inventory"],
