@@ -1,7 +1,8 @@
 # Great War experience — final-cycle design
 
-The aim is a memorable strategic tragedy or triumph shaped by the player, not
+The aim is a consequential strategic command and management exercise, not
 a sequence of optimization puzzles or a predetermined historical narrative.
+Plausibility and recorded causality govern outcomes; drama does not.
 This is AGE-owned design guidance, not a canonical historical source.
 
 ## Great War campaign abstraction
@@ -91,67 +92,69 @@ revision, path, sheet/cell or physical-feature ID, applicable date,
 classification and derivation in the private assumption/evidence ledger.
 Do not copy restricted source values or maps into public Git.
 
-## Dramatic contract
+## Staff-exercise contract
 
-Each consequential choice should expose a conflict between things the player
-has reason to value. A choice is not meaningful merely because a number
-changes. The briefing should establish a concrete stake, a credible reason
-to act now, materially different courses, and uncertainty about independent
-actors. Consequences should return later as changed relationships, access,
-resource availability, institutional decisions or opportunities. No outcome
-is narrated as achieved until the engine records it.
+Follow the author-approved strategic matrix experience contract in
+[PLAN_STRATEGIC.md](../PLAN_STRATEGIC.md). The player acts as a Deity in
+strategic capacity, not as an Embodiment in a personal scene. Mortal
+institutions and other Deities make independent decisions.
 
-Use the following authoring targets for the eight-quarter opening. These
-are pressure patterns, not mandatory scripted plot beats:
+There are no prescribed dramatic phases. A quiet quarter is legitimate;
+the severity and timing of developments follow the scenario conditions,
+independent decisions and recorded commitments. The eight-quarter horizon
+is not eight mandatory Critical Decisions. Preserve the independent 6/12/24
+decision pacing targets.
 
-| Phase | Dramatic purpose | Gameplay proof |
-|---|---|---|
-| Q1–2 | Establish rival interests, attachments and a contested opportunity | Two feasible approaches with different costs; restraint is viable |
-| Q3–4 | Bring the consequences of earlier commitments into conflict | At least one prior choice materially changes a subsequent opportunity |
-| Q5–6 | Escalate through autonomous institutional choices and resource pressure | A credible counterstrategy or independent development forces reassessment |
-| Q7–8 | Convergence of earlier decisions; resolution of outstanding stakes | Distinct endings with gains, losses and unresolved consequences explained |
+Opening briefing: dated situation, position, immediate pressures and scoped
+intelligence. After a resolved interval present player results, opponent
+and third-party activity as known, assessment (result, why, cost, main
+danger), and options. Use the five strategic domains with two meaningfully
+different suggestions where credible, optional communication and explicit
+custom-order invitation. Use a concise actor-visible state summary and
+end with “Your orders.” Stop; the player chooses. The terminal briefing
+instead evaluates objectives and actual consequences. This reporting
+sequence does not give opponents access to undisclosed current orders or
+change simultaneous accounting.
 
-A quiet quarter is legitimate. Do not artificially create a crisis when
-there is no supported cause, or force a betrayal, defeat or canonical ending.
-The 6/12/24 Critical Decision pacing targets remain independent of quarters.
+## Decision construction and adjudication
 
-## Briefing and choice construction
+Use concrete reports, not authored incidents or dramatic scene-setting.
+Explain actual conditions, material tradeoffs, uncertainty and outstanding
+commitments. The matrix decision brief exposes opening affordability,
+authored contributions, prerequisites, isolated goal tradeoffs, recent own
+resolutions, remaining turns and observed changes. An isolated effect is
+not an outcome forecast. Show actual costs even when the net result is
+unchanged. Never manufacture a crisis or imply hidden knowledge.
 
-Start with a short concrete incident or report grounded in actor-visible
-state, then explain its strategic significance. Prefer a specific institution,
-relationship, threatened commitment or opportunity over abstract global
-indices. Give a small set of meaningfully different feasible approaches,
-including restraint when relevant; invite a custom intention. Never
-promise an unsupported action or invent odds.
+Offer authored interventions as reliable mechanical affordances, not an
+exhaustive menu. Assess a custom intention on its merits: rationale,
+authority, preparation, target, costs, constraints, independent opposition,
+timing and feasible consequences. Map it to supported operations or an
+explicitly reviewed bounded ruling. Unsupported effects remain unresolved.
+Do not directly mutate state, infer another faction's consent or promise
+partial success without an accountable mechanism. Persist accepted
+adjudication inputs so replay does not require model inference.
 
-The matrix decision brief now exposes opening affordability, authored
-contributions, isolated goal tradeoffs, recent own resolutions, remaining
-turns and observed changes. An isolated effect is NOT an outcome forecast.
-Show the player the price paid even when the net result is unchanged.
-Unseen counterpart orders remain private. The LLM may interpret dramatic
-significance but may not manufacture ledger changes.
-
-Illustrative, noncanonical choice: an independent council is deciding whether
-to maintain a contested transit route. Protecting the route might preserve
-access but exhaust resources needed elsewhere; supporting local autonomy may
-cost short-term influence; abstaining preserves capacity but lets other
-actors determine the result. A council's acceptance cannot be assumed.
-This example is a target for scenario authoring, not a claim that consent
-mechanics are integrated into the matrix yet.
+Illustrative, noncanonical choice: an independent council controls a
+contested transit route. The player may expend divine reserves to support
+access, preserve capacity for another region, seek cooperation on alternate
+terms, or propose a different feasible approach. A council's acceptance
+cannot be assumed. The actual effect depends on validated commitments,
+position, opposition and state. This is a scenario design target, not a
+claim that negotiated consent or custom rulings are already integrated.
 
 ## Closure qualification
 
-Run at least two distinct player strategies against the same opening and
-independent opposition. Preserve the actual recorded choices and outcomes.
-Review whether the player could explain the stakes before committing, whether
-a later situation arose causally from an earlier decision, whether restraint
-was credible, whether opposing actors remained independent, and whether
-the ending reflects the player's gains and sacrifices rather than a forced
-plot. These are experiential review questions, not automated scores.
+Run at least two distinct strategies against the same opening with
+independent opposition. Use the strategic plan's acceptance checklist.
+Demonstrate custom-order agency, credible partial outcomes, adaptive
+opposition, scoped intelligence, actual costs, causal consequences and
+meaningful final objective assessment. Compare actual choices and outcomes,
+not prescribed plot beats. A compressed player state summary is not a
+complete resume artifact; keep the validated private checkpoint.
 
-The remaining concrete integration work is the private historical opening,
-bounded negotiated consent where required, scenario-authored developments,
-and quarter-specific presentation through the existing play adapter.
-Do not create a parallel narrative engine or a generic drama scoring system.
-Historical specifics stay in the AGE private workspace; vaults are read-only.
-Stop expanding after Great War delivery and qualification.
+The remaining concrete work is private historical opening, staff-briefing
+delivery, flexible adjudication and only those additional mechanisms that
+actual gameplay requires. Historical specifics stay in the AGE private
+workspace; vaults are read-only. Stop expanding after Great War delivery
+and independent qualification. Author-led UAT remains mandatory.
