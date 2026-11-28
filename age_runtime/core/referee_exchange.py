@@ -3,17 +3,24 @@ import json
 from copy import deepcopy
 from age_runtime.core.runner import digest, submit_reviewed
 from age_runtime.core.private_play import briefing, verify
+from age_runtime.core.inference_context import project, orders_at_turn
 
 
-def exchange(session, instruction):
+def exchange(session, instruction, recall_turns=()):
     verify(session)
     if not isinstance(instruction, str) or not instruction.strip() or len(instruction) > 2000:
         raise ValueError("invalid strategic instruction")
     brief = briefing(session)
     if brief["complete"] or "matrix" not in brief:
         raise ValueError("active matrix session required")
-    body = {"version": 1, "instruction": instruction, "revision": digest(session),
-            "briefing": brief}
+    if (not isinstance(recall_turns, (list, tuple)) or len(recall_turns) > 8
+            or any(type(turn) is not int for turn in recall_turns)
+            or len(set(recall_turns)) != len(recall_turns)):
+        raise ValueError("invalid historical recall selection")
+    body = {"version": 2, "instruction": instruction, "revision": digest(session),
+            "briefing": project(brief),
+            "recall_turns": list(recall_turns),
+            "recalled_orders": {str(turn): orders_at_turn(brief, turn) for turn in recall_turns}}
     return {"packet_id": digest(body), **body}
 
 
@@ -32,7 +39,8 @@ def prompt(packet):
         "stay within the actor's authored spending capabilities, preserve supporting "
         "prerequisites and respect owned balances. Distinguish intended contribution "
         "from actual outcome. Return empty orders if unresolved, conditional, unsupported "
-        "or ambiguous; explain why. Do not convert an unsupported part of an instruction "
+        "or ambiguous; explain why, including any older evidence that needs retrieval. "
+        "Do not assume omitted history never occurred. Do not convert an unsupported part of an instruction "
         "into silent partial approval. No order is executed without confirmation.\n"
         + json.dumps(packet, ensure_ascii=False)
     )
@@ -52,7 +60,7 @@ def _stage(session, packet, response):
 
 
 def review(session, packet, response):
-    if packet != exchange(session, packet["instruction"]):
+    if packet != exchange(session, packet["instruction"], packet["recall_turns"]):
         raise ValueError("stale or altered referee exchange")
     if (not isinstance(response, dict) or set(response) != {"packet_id", "assessment", "risks", "orders"}
             or response["packet_id"] != packet["packet_id"]):

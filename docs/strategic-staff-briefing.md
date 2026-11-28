@@ -219,3 +219,43 @@ Semantic intent and historical plausibility remain trusted facilitator
 responsibilities. The exchange is not a complete automated conversational
 turn orchestrator. Deliberate waiting uses the existing explicit decision
 path, not an unresolved proposal.
+
+## Bounded inference projections (version 2)
+
+Routine referee exchanges now project recent completed order history while
+retaining pending orders, complete multi-order groups, current resources,
+goals, obligations and capabilities. The default retains the last five
+order records plus current/previous-turn records and any complete groups
+intersecting that selection. Superseded assessment and establishment
+histories use the same recent-record rule. Communications, proposition
+sources and negotiation ancestry are deliberately retained until a separate
+evidence/receipt-sensitive projection is qualified. This is not a hard token
+budget or a claim of constant-size context.
+
+Use `--recall-turn 0` (repeat for up to eight distinct turns) on
+`referee-interpret`, `referee-local`, `referee-review` and
+`referee-confirm` to retrieve exact actor-visible order records from
+specified turns. Use the same selection throughout a reviewed exchange;
+the packet ID binds the selection and the session revision. Version 1
+unconfirmed proposals must be regenerated; committed rulings and saved
+checkpoints are unchanged.
+
+For independent matrix factions use:
+
+```sh
+python play.py private faction-inference SESSION.json FACTION --recall-turn 0
+```
+
+This returns a single compact observation, derived matrix choices and the
+original full-observation packet ID. Submit the usual packet_id/action
+response through existing faction-choice or resolve-turn paths. Full
+faction-packet, faction-brief, briefing and institutional recall remain
+available for authorized inspection. Never supply another actor's
+projection to the model. The caller must select the appropriate faction;
+these trusted operator commands do not authenticate users.
+
+No authoritative record is deleted or summarized by this projection.
+Omitted counts indicate incomplete historical views. If necessary evidence
+is missing, retrieve it before adjudicating. Regression cases compare
+serialized packet size and exercise retrieval and replay; live model token
+usage and long-campaign performance remain unqualified.

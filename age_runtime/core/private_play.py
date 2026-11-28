@@ -420,6 +420,26 @@ def model_decision_brief(session, actor):
             "scope": "Use only this faction's observation; choose independently."}
 
 
+def model_inference(session, actor, recall_turns=()):
+    """Transmit one scoped compact projection; retain the full packet digest."""
+    from age_runtime.core.inference_context import project, orders_at_turn
+    from age_runtime.core.decision_support import matrix_choices
+    packet = model_packet(session, actor)
+    observation = packet["observation"]
+    if "matrix" not in observation:
+        raise ValueError("matrix faction required")
+    if (not isinstance(recall_turns, (list, tuple)) or len(recall_turns) > 8
+            or any(type(turn) is not int for turn in recall_turns)
+            or len(set(recall_turns)) != len(recall_turns)):
+        raise ValueError("invalid historical recall selection")
+    return {"packet_id": packet["packet_id"], "actor": actor,
+            "observation": project(observation),
+            "consequential_choices": matrix_choices(observation),
+            "recalled_orders": {str(turn): orders_at_turn(observation, turn) for turn in recall_turns},
+            "scope": "Use only this faction's visible information; choose independently. "
+                     "Return the original packet_id and action. Request older evidence when necessary."}
+
+
 def model_choice(session, actor, response):
     packet = model_packet(session, actor)
     s = session["header"]["compiled"]["scenario"]
@@ -613,6 +633,7 @@ def main(argv=None):
         sub = commands.add_parser(name)
         sub.add_argument("session", type=Path)
         sub.add_argument("instruction")
+        sub.add_argument("--recall-turn", type=int, action="append", default=[])
         if name in ("referee-review", "referee-confirm"):
             sub.add_argument("response", type=Path)
         if name == "referee-confirm":
@@ -640,6 +661,10 @@ def main(argv=None):
         sub.add_argument("actor")
         if name == "faction-choice":
             sub.add_argument("response", type=Path)
+    faction_inference = commands.add_parser("faction-inference", help="Referee-only compact matrix faction exchange")
+    faction_inference.add_argument("session", type=Path)
+    faction_inference.add_argument("actor")
+    faction_inference.add_argument("--recall-turn", type=int, action="append", default=[])
     faction_brief = commands.add_parser("faction-brief", help="Referee-only contextual faction exchange")
     faction_brief.add_argument("session", type=Path)
     faction_brief.add_argument("actor")
@@ -823,6 +848,8 @@ def main(argv=None):
             session = resolve_turn(read(a.session), a.revision, read(a.responses))
             save(a.session, session)
             result = briefing(session)
+        elif a.command == "faction-inference":
+            result = model_inference(read(a.session), a.actor, a.recall_turn)
         elif a.command == "faction-brief":
             result = model_decision_brief(read(a.session), a.actor)
         elif a.command == "faction-packet":
@@ -856,9 +883,9 @@ def main(argv=None):
             session = verify(read(a.session))
             if a.command == "referee-local":
                 from age_runtime.interfaces.local_model import propose_referee
-                result = propose_referee(session, a.instruction, a.model, a.base)
+                result = propose_referee(session, a.instruction, a.model, a.base, recall_turns=a.recall_turn)
             else:
-                packet = exchange(session, a.instruction)
+                packet = exchange(session, a.instruction, a.recall_turn)
                 if a.command == "referee-interpret":
                     result = {"exchange": packet, "prompt": prompt(packet)}
                 elif a.command == "referee-review":
