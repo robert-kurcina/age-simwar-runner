@@ -137,3 +137,46 @@ class MatrixEffectsTests(unittest.TestCase):
         self.assertEqual(result["reported_changes"], {"support": {"before": 5, "value": 8, "delta": 3}})
         self.assertEqual([a["id"] for a in result["alternatives"]], ["resist"])
         self.assertNotIn("intervene", str(result))
+
+
+    def test_position_prerequisite_precedes_accounting_and_uses_opening_snapshot(self):
+        s = scenario()
+        s["matrix_requirements"] = {"intervene": {
+            "support": {"comparison": "at_least", "threshold": 7}}}
+        # An independent action opens the opportunity, but only next turn.
+        s["matrix_effects"]["resist"] = {"support": 3}
+        state = runner.initialize(s)
+        brief = decision_brief(observe(s, state, "deity"))
+        self.assertEqual(brief["consequential_choices"]["alternatives"][0]["opening_feasibility"],
+                         "prerequisite_unmet")
+        self.assertNotIn("intervene", observe(s, state, "council")["matrix"]["requirements"])
+        state = runner.submit_request(s, state, "deity", {"action": "intervene"})
+        state = runner.advance(s, model_choice(s, state, "resist"))
+        runner.verify_checkpoint(s, state)
+        self.assertEqual(state["values"]["free"], 6)
+        self.assertEqual(state["values"]["support"], 8)
+        self.assertEqual(state["requests"][0]["fulfillment"], "matrix_prerequisite_unmet")
+        self.assertNotIn("matrix_contribution", state["requests"][0])
+        brief = decision_brief(observe(s, state, "deity"))
+        self.assertEqual(brief["consequential_choices"]["alternatives"][0]["opening_feasibility"],
+                         "within_opening_limits")
+        state = runner.submit_request(s, state, "deity", {"action": "intervene"})
+        state = runner.advance(s, model_choice(s, state, None))
+        runner.verify_checkpoint(s, state)
+        self.assertEqual(state["values"]["free"], 3)
+        self.assertEqual(state["values"]["support"], 10)
+
+    def test_position_guard_rejects_hidden_or_out_of_range_conditions(self):
+        for key, threshold in (("grain", 1), ("support", 11), ("support", True)):
+            s = scenario()
+            s["matrix_requirements"] = {"intervene": {
+                key: {"comparison": "at_least", "threshold": threshold}}}
+            with self.subTest(key=key, threshold=threshold), self.assertRaises(ValueError):
+                runner.initialize(s)
+        s = scenario()
+        s["initial"]["hidden_position"] = 1
+        s["matrix_properties"]["hidden_position"] = {"minimum": 0, "maximum": 1}
+        s["matrix_requirements"] = {"intervene": {
+            "hidden_position": {"comparison": "equal", "threshold": 1}}}
+        with self.assertRaises(ValueError):
+            runner.initialize(s)

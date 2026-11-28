@@ -45,7 +45,8 @@ def matrix_choices(observation):
     """
     matrix = observation["matrix"]
     choices = []
-    for action, effects in matrix["own_options"].items():
+    for action in dict.fromkeys([*matrix["own_options"], *matrix.get("requirements", {})]):
+        effects = matrix["own_options"].get(action, {})
         row = {"id": action, "contributions": effects, "cost": None,
                "opening_feasibility": "unconfirmed", "goal_tradeoffs": []}
         for aid, account in observation.get("reserve_accounts", {}).items():
@@ -71,6 +72,10 @@ def matrix_choices(observation):
             row["opening_feasibility"] = ("within_opening_limits"
                 if spec["amount"] + account["pending_gross_debits"] <= account["balance"]
                 else "insufficient_unallocated_balance")
+        if action in matrix.get("requirements", {}):
+            row["requirements"] = matrix["requirements"][action]
+            if any(not check["met"] for check in row["requirements"]):
+                row["opening_feasibility"] = "prerequisite_unmet"
         for goal in observation.get("faction_strategy", {}).get("goals", []):
             key = goal["key"]
             prop = matrix["properties"].get(key)

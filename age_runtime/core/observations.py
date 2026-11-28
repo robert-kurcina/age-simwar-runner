@@ -3,6 +3,7 @@ from copy import deepcopy
 from age_runtime.core.communications import view as communication_view, observed_report
 from age_runtime.core.negotiation import view as negotiation_view
 from age_runtime.core.actions import available_requests
+from age_runtime.core.matrix_effects import requirements as matrix_requirements
 from age_runtime.core.actors import evaluate
 from age_runtime.core.economy import bottleneck, dependency_status, permission_status
 from age_runtime.core.diplomacy import history as diplomatic_history
@@ -240,6 +241,9 @@ def observe(s, state, actor_id):
               "own_options": {name: deepcopy(changes)
                               for name, changes in s.get("matrix_effects", {}).items()
                               if name in requests},
+              **({"requirements": {name: matrix_requirements(s, values, name)
+                                   for name in requests if name in s["matrix_requirements"]}}
+                 if "matrix_requirements" in s else {}),
               "basis": "Authored contributions require successful accounting; independent opposition and bounds may change the net outcome."}
     observation = {
         **({"matrix": matrix} if "matrix_effects" in s else {}),
