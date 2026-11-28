@@ -77,3 +77,43 @@ Calendar dates in the adapter are elapsed-day labels, not historical quarter
 labels; the Great War opening must still bind the approved quarter schedule.
 The CLI supports offline manual/referee exchange; automatic local-model
 opposition in the interactive terminal is not yet implemented.
+
+
+## Positional and capability prerequisites
+
+An optional `matrix_requirements` map binds accounted action IDs to
+currently observable bounded matrix properties. For example, a scenario
+may require sufficient regional access before an intervention:
+
+```json
+{
+  "matrix_requirements": {
+    "intervene": {
+      "regional_access": {"comparison": "at_least", "threshold": 3}
+    }
+  }
+}
+```
+
+The example assumes that the action and property already exist. Supported
+comparisons are at_least, at_most and equal. All conditions must pass.
+The acting faction must have a current report of every condition; hidden
+rival resources or intentions cannot serve as implicit eligibility tests.
+Use distinct regional properties only where a decision depends on them.
+No map topology, automatic adjacency inference, or native PL conversion
+is introduced.
+
+The briefing identifies unmet conditions and retains the authored action
+as a potential future opportunity. Submitting a request does not guarantee
+fulfillment. All requirements are evaluated against the common opening
+matrix conditions before any resource debit or matrix contribution. An
+ineligible order is reviewed with fulfillment matrix_prerequisite_unmet,
+and pays no action cost. Ordinary interval recovery and production still
+occur. A competing or preparatory action can open or close an opportunity
+for the next interval, not retroactively change the current batch.
+The existing writer separation prevents scheduled or conditional events
+from changing guarded matrix properties within that interval.
+
+This is a bounded prerequisite mechanism, not a complete geography,
+permission or capability system. Scenario authoring must establish actual
+authority and appropriate property meanings separately.
