@@ -141,10 +141,12 @@ def advance(s, state):
                 reviewed = [r for r in result["requests"] if r["status"] == "validated_request"]
                 for r in reviewed:
                     r.update(status="reviewed", reviewed_minute=end)
-                reviewed = matrix_effects.eligible_orders(s, result, reviewed)
-                reserve_accounting.resolve(s, result, end, reviewed)
-                stock_accounting.resolve(s, result, end, reviewed)
-                matrix_effects.resolve(s, result, end, reviewed)
+                from age_runtime.core.novel_interventions import overlay
+                batch = overlay(s, reviewed)
+                reviewed = matrix_effects.eligible_orders(batch, result, reviewed)
+                reserve_accounting.resolve(batch, result, end, reviewed)
+                stock_accounting.resolve(batch, result, end, reviewed)
+                matrix_effects.resolve(batch, result, end, reviewed)
             else:
                 resolve_reviews(s, result, end)
             resolve_agreements(s, result, end)
@@ -168,6 +170,35 @@ def submit_request(s, state, actor_id, proposal):
     if actor_id in s.get("model_factions", []):
         raise ValueError("model faction requires its own decision exchange")
     return _append_request(s, state, actor_id, proposal)
+
+def submit_novel(s, state, actor_id, revision, command):
+    """Trusted referee confirms a reviewed, one-turn intervention."""
+    verify_checkpoint(s, state)
+    if revision != digest(state):
+        raise ValueError("stale intervention revision")
+    result = _append_novel(s, state, actor_id, command)
+    verify_checkpoint(s, result)
+    return result
+
+
+def _append_novel(s, state, actor_id, command):
+    from age_runtime.core.novel_interventions import specification
+    if state["minute"] >= s["end_minute"] or actor_id in s.get("model_factions", []):
+        raise ValueError("intervention requires an active human participant")
+    spec = specification(s, actor_id, command)
+    if any(r.get("origin") == "novel" and r["actor"] == actor_id
+           and r["intervention"]["id"] == spec["id"] for r in state["requests"]):
+        raise ValueError("duplicate intervention ID")
+    sequence = len(state["requests"]) + 1
+    name = "novel:" + str(sequence)
+    if name in s["action_catalog"]:
+        raise ValueError("intervention action collision")
+    result = copy.deepcopy(state)
+    result["requests"].append({"actor": actor_id, "action": name,
+        "status": "validated_request", "origin": "novel", "turn": state["turn"],
+        "minute": state["minute"], "sequence": sequence, "intervention": spec})
+    return result
+
 
 def submit_compound(s, state, actor_id, revision, order_id, intent, actions):
     """Register reviewed same-interval interventions atomically; resolve normally."""
@@ -391,6 +422,8 @@ def verify_checkpoint(s, state):
                 if record["actor"] in s.get("model_factions", []):
                     raise ValueError("model negotiation requires model origin")
                 expected = _append_negotiation(s, expected, record["actor"], record["negotiation"], "negotiation")
+            elif record.get("origin") == "novel":
+                expected = _append_novel(s, expected, record["actor"], record["intervention"])
             elif record.get("origin") == "compound":
                 if record.get("compound_index") != 0:
                     raise ValueError("compound ledger must start with first component")
