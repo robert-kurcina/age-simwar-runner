@@ -218,7 +218,7 @@ def fidelity_review(state):
         "configuration_protocol": "00_Meta/SCENARIO_GENERATION.md",
         "scope": "opening and material changes; reuse verified context for routine play",
         "canon": "Search applicable historical, geographic, cultural, technical, institutional, native rules and referee guidance. Inspect primary sections, follow relevant cross-references, verify date and pinned revision; path matches and summaries are not evidence.",
-        "character": "Reconcile actual native character definitions, capabilities, motivations, relationships, obligations, knowledge and voice. Retrieve omitted material when consequential; never invent Powers, permissions, experience or player decisions.",
+        "character": "Reconcile actual native character definitions, capabilities, motivations, relationships, obligations, knowledge and voice. Treat trust and loyalty as separate directional subjective appraisals, not Demeanor or mechanical modifiers. Unknown is not neutral; do not infer PC reciprocity. Recall resolved commitments and significant emotional history even after recovery; breakage alone does not prove betrayal. Retrieve omitted material when consequential; never invent abilities, permissions, experience or player decisions.",
         "institution": "Check relevant dated national and faction interests, authority, resources, commitments, relationships and actor-scoped information. Distinguish individual motives from organizational policy; do not invent strategic developments.",
         "mechanics": "Check native rules, prerequisites, time and resource exposure, and actual supported operations before committing effects. If required evidence is unavailable, defer the affected unsupported claim or action; respect offline source restrictions.",
         "literary": "Privately draft and review consequential prose at story, paragraph and sentence levels: causal coherence, character voice, emotional continuity, braided action/perception/dialogue, varied syntax, grounded consequences and agency. Preserve visibility and stop at the next decision.",
@@ -273,6 +273,11 @@ def compact_history(packet):
         required.update(cue["claim_id"]
                         for context in ref.get("contextual_reminders", {}).values()
                         for cue in context["utterances"])
+        required.update(cid
+                        for context in ref.get("contextual_reminders", {}).values()
+                        for agreement in context.get("resolved_commitments", [])
+                        for field in ("claim_ids", "resolution_claim_ids")
+                        for cid in agreement[field])
         required.update(item["source"]["id"]
                         for context in ref.get("npc_agency", {}).values()
                         for goal in context["objectives"]
