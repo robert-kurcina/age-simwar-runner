@@ -427,6 +427,18 @@ def model_choice(session, actor, response):
     return verify({**session, "state": state})
 
 
+def record_compound(session, revision, order_id, intent, actions):
+    """Confirm the exact reviewed component list against the current session."""
+    from age_runtime.core.runner import submit_compound
+    verify(session)
+    if revision != digest(session):
+        raise ValueError("stale session revision")
+    h, state = session["header"], session["state"]
+    result = submit_compound(h["compiled"]["scenario"], state, h["actor"],
+                             digest(state), order_id, intent, actions)
+    return verify({**session, "state": result})
+
+
 def record_decision(session, revision, decision_id, intent, action=None, *, negotiation_command=None):
     verify(session)
     if revision != digest(session):
@@ -608,6 +620,12 @@ def main(argv=None):
     faction_brief = commands.add_parser("faction-brief", help="Referee-only contextual faction exchange")
     faction_brief.add_argument("session", type=Path)
     faction_brief.add_argument("actor")
+    compound = commands.add_parser("commit-compound", help="Confirm reviewed same-turn matrix interventions")
+    compound.add_argument("session", type=Path)
+    compound.add_argument("order_id")
+    compound.add_argument("--intent", required=True)
+    compound.add_argument("--actions", nargs="+", required=True)
+    compound.add_argument("--revision", required=True)
     decision = commands.add_parser("commit-decision")
     decision.add_argument("session", type=Path)
     decision.add_argument("decision_id")
@@ -727,6 +745,10 @@ def main(argv=None):
                             read(a.from_session) if a.from_session else None, a.game_length, a.opportunity_latitude)
             save(a.session, session)
             result = view(session)
+        elif a.command == "commit-compound":
+            session = record_compound(read(a.session), a.revision, a.order_id, a.intent, a.actions)
+            save(a.session, session)
+            result = briefing(session)
         elif a.command == "commit-decision":
             session = record_decision(read(a.session), a.revision, a.decision_id, a.intent, a.action,
                                       negotiation_command=read(a.negotiation) if a.negotiation else None)
