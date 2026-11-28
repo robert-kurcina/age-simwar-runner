@@ -187,16 +187,19 @@ def observe(s, state, actor_id):
     outcomes = objective_outcomes(actor.get("objectives", {}), observed_objectives, reports,
                                   projects, state["minute"], s["end_minute"], s["turn_minutes"],
                                   institutional)
+    from age_runtime.core.novel_interventions import overlay
+    own_pending = [r for r in state["requests"] if r["actor"] == actor_id
+                   and r["status"] == "validated_request"]
+    pending_catalog = overlay(s, own_pending)
     reserves = {}
     for aid, account in s.get("reserve_accounts", {}).items():
         if account["owner"] != actor_id:
             continue
         available = values[account["available"]]
         commitments = {cid: values[key] for cid, key in account["commitments"].items()}
-        pending = [s["reserve_actions"][r["action"]] for r in state["requests"]
-                   if r["actor"] == actor_id and r["status"] == "validated_request"
-                   and r["action"] in s["reserve_actions"]
-                   and s["reserve_actions"][r["action"]]["account"] == aid]
+        pending = [pending_catalog["reserve_actions"][r["action"]] for r in own_pending
+                   if r["action"] in pending_catalog["reserve_actions"]
+                   and pending_catalog["reserve_actions"][r["action"]]["account"] == aid]
         gross = sum(a["amount"] for a in pending if a["operation"] in ("reserve", "spend"))
         reserves[aid] = {"capacity": account["capacity"], "available": available,
                          "reserved": sum(commitments.values()), "depleted": values[account["depleted"]],
@@ -211,9 +214,9 @@ def observe(s, state, actor_id):
             continue
         options = {name: deepcopy(a) for name, a in s.get("stock_actions", {}).items()
                    if name in requests and a["source"] == aid}
-        gross = sum(s["stock_actions"][r["action"]]["amount"] for r in state["requests"]
-                    if r["actor"] == actor_id and r["status"] == "validated_request"
-                    and r["action"] in options)
+        stock_specs = pending_catalog.get("stock_actions", {})
+        gross = sum(stock_specs[r["action"]]["amount"] for r in own_pending
+                    if r["action"] in stock_specs and stock_specs[r["action"]]["source"] == aid)
         stocks[aid] = {"unit": account["unit"], "balance": values[account["key"]],
                        "pending_gross_debits": gross,
                        "pending_overallocation": gross > values[account["key"]],
