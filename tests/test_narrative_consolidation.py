@@ -64,6 +64,25 @@ class NarrativeConsolidationTests(unittest.TestCase):
         mythos.verify(state)
         self.assertEqual(mythos.view(state)["pc_objectives"][0]["status"], "abandoned")
 
+    def test_player_objective_projection_across_all_trials(self):
+        for sid in ("boothbay", "castine", "ram-island"):
+            with self.subTest(scenario=sid):
+                state = mythos.initial(sid, 42)
+                state = mythos.establish_step(state, {"pc_objective": {
+                    "id": "pcgoal:continuity", "operation": "create",
+                    "goal": "Understand the immediate situation.",
+                    "confirmation": "I want to understand the immediate situation."}})
+                before = copy.deepcopy(state)
+                public = mythos.view(state)
+                expected = public["pc_objectives"]
+                self.assertEqual(len(expected), 1)
+                for compact in (False, True):
+                    surface = mythos.gm_context(state, compact=compact)["player_surface"]
+                    self.assertEqual(surface["pc_objectives"], expected)
+                self.assertEqual(player_recap.recap(public)["pc_objectives"], expected)
+                self.assertEqual(state, before)
+                mythos.verify(state)
+
     def test_short_local_work_prevents_premature_session_exhaustion(self):
         from datetime import datetime, timedelta
         from age_runtime.mythos import proposals
