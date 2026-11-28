@@ -4,6 +4,8 @@ Status: author-directed closure after completing the Great War — 2026-11-27. N
 
 ## Current ordered roadmap — 2026-11-28
 
+**Experimental sufficiency clarification (2026-11-28):** The master plan now explicitly limits current narrative experiments to native DXD Fear! and Sarna Len. This does not narrow or expand the strategic track: retain the existing Great War and SH44SER strategic scope and ordered closure gates. Implement only material experimental needs and defect corrections, not comprehensive native-system or campaign coverage. Record actual observations, counterexamples and recommendations for future full AGE in existing checkpoints; no automatic upstream adoption. No new cross-scale integration requirement, production-service architecture or additional campaign qualification is implied.
+
 Author direction: implement an internally consistent management simulation, not the native Great War tabletop engine. Use the native design selectively to establish meaningful positions, constraints, costs, benefits and downstream consequences. Generalize useful structures across campaigns, not scenario-specific quantities or a universal ruleset. Finish the first Great War scenario and stop feature expansion for this cycle.
 
 | Priority / status | Deliverable and exit criterion |
