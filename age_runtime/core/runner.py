@@ -200,6 +200,55 @@ def _append_novel(s, state, actor_id, command, *, model=False):
     return result
 
 
+def submit_reviewed(s, state, actor_id, revision, ruling):
+    """Commit one confirmed referee ruling with all of its interventions."""
+    verify_checkpoint(s, state)
+    if digest(state) != revision:
+        raise ValueError("stale reviewed ruling revision")
+    result = _append_reviewed(s, state, actor_id, ruling)
+    verify_checkpoint(s, result)
+    return result
+
+
+def _append_reviewed(s, state, actor_id, ruling):
+    if (not s.get("matrix_effects") or actor_id not in s.get("actors", {})
+            or actor_id in s.get("model_factions", []) or state["minute"] >= s["end_minute"]):
+        raise ValueError("reviewed ruling requires an active human matrix participant")
+    if not isinstance(ruling, dict) or set(ruling) != {"id", "intent", "assessment", "risks", "orders"}:
+        raise ValueError("invalid reviewed ruling fields")
+    for key, limit in (("id", 128), ("intent", 2000), ("assessment", 2000)):
+        value = ruling[key]
+        if not isinstance(value, str) or not value.strip() or len(value) > limit:
+            raise ValueError("invalid reviewed ruling " + key)
+    risks, orders = ruling["risks"], ruling["orders"]
+    if (not isinstance(risks, list) or len(risks) > 8
+            or any(not isinstance(r, str) or not r.strip() or len(r) > 500 for r in risks)):
+        raise ValueError("invalid reviewed ruling risks")
+    if not isinstance(orders, list) or not 1 <= len(orders) <= 8:
+        raise ValueError("reviewed ruling requires one to eight interventions")
+    if any(r.get("ruling_id") == ruling["id"] and r["actor"] == actor_id for r in state["requests"]):
+        raise ValueError("duplicate reviewed ruling ID")
+    accounted = set(s.get("reserve_actions", {})) | set(s.get("stock_actions", {}))
+    used = set()
+    result = state
+    for index, order in enumerate(orders):
+        if isinstance(order, str):
+            if order not in accounted or order in used:
+                raise ValueError("invalid or duplicate authored reviewed order")
+            used.add(order)
+            result = _append_request(s, result, actor_id, {"action": order})
+            result["requests"][-1]["origin"] = "reviewed"
+        elif isinstance(order, dict) and set(order) == {"intervention"}:
+            result = _append_novel(s, result, actor_id, order["intervention"])
+        else:
+            raise ValueError("invalid reviewed order")
+        result["requests"][-1].update(ruling_id=ruling["id"], ruling_index=index,
+            ruling_size=len(orders), intent=ruling["intent"])
+        if index == 0:
+            result["requests"][-1]["ruling"] = copy.deepcopy(ruling)
+    return result
+
+
 def submit_compound(s, state, actor_id, revision, order_id, intent, actions):
     """Register reviewed same-interval interventions atomically; resolve normally."""
     verify_checkpoint(s, state)
@@ -440,7 +489,13 @@ def verify_checkpoint(s, state):
                 raise ValueError("invalid request record")
             if record["turn"] != turn:
                 break
-            if record.get("origin") == "assessment":
+            if "ruling_index" in record:
+                if record["ruling_index"] != 0 or "ruling" not in record:
+                    raise ValueError("reviewed ruling ledger must start with first component")
+                expected = _append_reviewed(s, expected, record["actor"], record["ruling"])
+                index += len(record["ruling"]["orders"])
+                continue
+            elif record.get("origin") == "assessment":
                 expected = communications.assess(s, expected, record["actor"],
                     {k: v for k, v in record["assessment"].items() if k != "report_evidence"})
             elif record.get("origin") == "diplomatic_record":
