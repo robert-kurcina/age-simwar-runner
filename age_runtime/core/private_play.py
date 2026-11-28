@@ -609,6 +609,17 @@ def main(argv=None):
             sub.add_argument("request")
         if name == "advance":
             sub.add_argument("--turns", type=int, default=1)
+    for name in ("referee-interpret", "referee-review", "referee-confirm", "referee-local"):
+        sub = commands.add_parser(name)
+        sub.add_argument("session", type=Path)
+        sub.add_argument("instruction")
+        if name in ("referee-review", "referee-confirm"):
+            sub.add_argument("response", type=Path)
+        if name == "referee-confirm":
+            sub.add_argument("--approve", required=True)
+        if name == "referee-local":
+            sub.add_argument("--model", required=True)
+            sub.add_argument("--base", default="http://127.0.0.1:1234/v1")
     for name in ("plan-interpret", "plan-review"):
         sub = commands.add_parser(name)
         sub.add_argument("session", type=Path)
@@ -840,6 +851,22 @@ def main(argv=None):
             session = verify(read(a.session))
             result = propose(session, a.instruction, a.model, a.base)
             save(a.output, result["response"])
+        elif a.command in ("referee-interpret", "referee-review", "referee-confirm", "referee-local"):
+            from age_runtime.core.referee_exchange import exchange, prompt, review, confirm
+            session = verify(read(a.session))
+            if a.command == "referee-local":
+                from age_runtime.interfaces.local_model import propose_referee
+                result = propose_referee(session, a.instruction, a.model, a.base)
+            else:
+                packet = exchange(session, a.instruction)
+                if a.command == "referee-interpret":
+                    result = {"exchange": packet, "prompt": prompt(packet)}
+                elif a.command == "referee-review":
+                    result = review(session, packet, read(a.response))
+                else:
+                    session = confirm(session, packet, read(a.response), a.approve)
+                    save(a.session, session)
+                    result = briefing(session)
         elif a.command in ("plan-interpret", "plan-review"):
             from age_runtime.core.player_requests import planning_packet, planning_prompt, validate_plan
             session = verify(read(a.session))
