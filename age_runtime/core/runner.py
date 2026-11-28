@@ -299,6 +299,38 @@ def negotiate(s, state, actor, revision, command):
     return result
 
 
+def _append_model_package(s, state, actor_id, package):
+    """Register a single independent decision containing simultaneous orders."""
+    if not s.get("matrix_effects"):
+        raise ValueError("intervention packages require a matrix scenario")
+    if not isinstance(package, dict) or set(package) != {"intent", "orders"}:
+        raise ValueError("invalid intervention package")
+    intent, orders = package["intent"], package["orders"]
+    if not isinstance(intent, str) or not intent.strip() or len(intent) > 2000:
+        raise ValueError("invalid package intent")
+    if not isinstance(orders, list) or not 2 <= len(orders) <= 8:
+        raise ValueError("package requires two to eight orders")
+    accounted = set(s.get("reserve_actions", {})) | set(s.get("stock_actions", {}))
+    used = set()
+    result = state
+    for index, order in enumerate(orders):
+        if isinstance(order, str):
+            if order not in accounted or order in used:
+                raise ValueError("invalid or duplicate authored package order")
+            used.add(order)
+            result = _append_request(s, result, actor_id, {"action": order})
+            result["requests"][-1]["origin"] = "model"
+        elif isinstance(order, dict) and set(order) == {"intervention"}:
+            result = _append_novel(s, result, actor_id, order["intervention"], model=True)
+        else:
+            raise ValueError("unsupported package component")
+        result["requests"][-1].update(package_index=index, package_size=len(orders),
+                                     package_intent=intent)
+        if index == 0:
+            result["requests"][-1]["package"] = copy.deepcopy(package)
+    return result
+
+
 def _append_model_choice(s, state, actor_id, action):
     if actor_id not in s.get("model_factions", []):
         raise ValueError("not a model faction")
@@ -307,6 +339,8 @@ def _append_model_choice(s, state, actor_id, action):
     if any(r["actor"] == actor_id and r["turn"] == state["turn"] and r.get("origin") not in ("communication", "assessment", "diplomatic_record") for r in state["requests"]):
         raise ValueError("faction already decided this turn")
     if isinstance(action, dict):
+        if set(action) == {"package"}:
+            return _append_model_package(s, state, actor_id, action["package"])
         if set(action) == {"intervention"}:
             return _append_novel(s, state, actor_id, action["intervention"], model=True)
         return _append_negotiation(s, state, actor_id, action, "model")
@@ -419,6 +453,13 @@ def verify_checkpoint(s, state):
             elif record.get("origin") == "communication":
                 expected = communications.append(s, expected, record["actor"], record["communication"])
             elif record.get("origin") == "model":
+                if "package_index" in record:
+                    if record["package_index"] != 0 or "package" not in record:
+                        raise ValueError("package ledger must start with first component")
+                    expected = _append_model_choice(s, expected, record["actor"],
+                                                    {"package": record["package"]})
+                    index += len(record["package"]["orders"])
+                    continue
                 action = ({"intervention": record["intervention"]} if "intervention" in record
                           else record.get("negotiation", record["action"]))
                 expected = _append_model_choice(s, expected, record["actor"], action)
