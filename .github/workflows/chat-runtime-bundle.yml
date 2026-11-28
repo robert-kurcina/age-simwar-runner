@@ -92,6 +92,45 @@ jobs:
           revision="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["revision"])' "$work/opening.json")"
           python game.py act "$work/mythos.json" inspect_docks --revision "$revision"
           python game.py inspect "$work/mythos.json" > "$work/inspected.json"
+          revision="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["revision"])' "$work/inspected.json")"
+          printf '%s\n' '{"pc_objective":{"id":"pcgoal:account","operation":"create","goal":"Prepare an accurate account.","confirmation":"I want to prepare an accurate account."}}' > "$work/goal.json"
+          python game.py establish "$work/mythos.json" "$work/goal.json" --revision "$revision" > "$work/goal-view.json"
+          revision="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["revision"])' "$work/goal-view.json")"
+          cp "$work/mythos.json" "$work/transfer.json"
+          python game.py inspect "$work/transfer.json" > "$work/inspected.json"
+          python game.py gm "$work/transfer.json" > "$work/gm-full.json"
+          python game.py gm "$work/transfer.json" --compact > "$work/gm-compact.json"
+          cmp "$work/mythos.json" "$work/transfer.json"
+          python - "$work" <<'PY'
+          import json, sys
+          from pathlib import Path
+          work = Path(sys.argv[1])
+          public = json.loads((work / "inspected.json").read_text())
+          assert public["pc_objectives"][0]["goal"] == "Prepare an accurate account."
+          for name in ("gm-full", "gm-compact"):
+              packet = json.loads((work / f"{name}.json").read_text())
+              assert packet["audience"] == "gm_only"
+              assert packet["player_surface"]["revision"] == public["revision"]
+              assert packet["player_surface"]["pc_objectives"] == public["pc_objectives"]
+              assert "native_character_context" in packet["referee"]
+              assert "native_character_context" not in packet["player_surface"]
+          PY
+          python game.py act "$work/transfer.json" depart --revision "$revision" > "$work/withdrawal.json"
+          cp "$work/transfer.json" "$work/terminal.json"
+          revision="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["revision"])' "$work/withdrawal.json")"
+          if python game.py act "$work/transfer.json" observe --revision "$revision"; then
+            echo "Terminal checkpoint allowed further gameplay" >&2
+            exit 1
+          fi
+          cmp "$work/transfer.json" "$work/terminal.json"
+          python game.py inspect "$work/transfer.json" > "$work/terminal-view.json"
+          python - "$work/terminal-view.json" <<'PY'
+          import json, sys
+          view = json.load(open(sys.argv[1]))
+          assert view["ending"]["reason"] == "depart"
+          assert view["choices"] == []
+          assert view["pc_objectives"][0]["status"] == "active"
+          PY
           cp "$work/mythos.json" "$work/before-recall.json"
           python game.py recap "$work/mythos.json" > "$work/recap.json"
           python game.py recall "$work/mythos.json" dock > "$work/recall.json"
