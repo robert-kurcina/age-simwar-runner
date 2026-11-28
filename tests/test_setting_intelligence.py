@@ -54,7 +54,7 @@ class SettingIntelligenceTest(unittest.TestCase):
             inspect(self.roots, document, heading="Duties")
         selected = inspect(self.roots, document, heading="Social Laws", max_chars=20)
         self.assertTrue(selected["truncated"])
-        self.assertEqual(selected["text"], "# Social Laws\nCanon")
+        self.assertEqual(selected["text"], "# Social Laws\nCanoni")
 
     def test_unpinned_or_changed_source_is_rejected(self):
         catalog = discover(self.roots, self.revisions)
