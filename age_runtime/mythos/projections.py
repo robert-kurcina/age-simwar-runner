@@ -179,10 +179,32 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     if "medical_supplies" in state:
         packet["referee"]["medical_supplies"] = copy.deepcopy(state["medical_supplies"])
     packet["referee"]["opportunity_policy"] = narrative_opportunity_policy(state)
+    if not state["ending"]:
+        packet["referee"]["native_character_context"] = native_character_context(state, relevant)
     packet["referee"]["fidelity_review"] = fidelity_review(state)
     if compact:
         compact_history(packet)
     return copy.deepcopy(packet)
+
+
+def native_character_context(state, relevant):
+    """Private, scoped read-only projection; live mechanical values take precedence."""
+    pc = state["dxd"]
+    profiles = state.get("character_profiles", {})
+    def entry(ident, live, attributes, traits):
+        profile = profiles.get(ident)
+        return {"profile_status": "curated-bound" if profile is not None else "authored-mechanical-only",
+                "definition": copy.deepcopy(profile),
+                "attributes": copy.deepcopy(attributes),
+                "skills": copy.deepcopy(live.get("skills", {})),
+                "traits": copy.deepcopy(traits),
+                "body": copy.deepcopy(live["body"])}
+    return {"pc": entry("pc", pc, pc["attributes"], pc["traits"]),
+            "participants": {ident: entry(ident, state["npcs"][ident],
+                             state["npcs"][ident]["dxd_attributes"],
+                             state["npcs"][ident].get("dxd_traits", {}))
+                             for ident in sorted(relevant)},
+            "authority": "Use current runtime values for Tests and owned capabilities; definition is opening context, not extra permission. Unrecorded abilities and unsupported effects are not available merely because plausible."}
 
 
 def fidelity_review(state):
@@ -346,6 +368,8 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
         ref["npc_agency"] = {nid: context for nid, context in npc_agency.projection(state).items()
                              if nid in conversational}
     ref["opportunity_policy"] = narrative_opportunity_policy(state)
+    if not state["ending"]:
+        ref["native_character_context"] = native_character_context(state, relevant)
     ref["fidelity_review"] = fidelity_review(state)
     if compact:
         compact_history(packet)
