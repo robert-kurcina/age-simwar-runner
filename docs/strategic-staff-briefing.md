@@ -70,3 +70,47 @@ effect language. The trusted caller reviews the interpretation before invoking
 the command. It does not support new action capabilities, conditional execution,
 or model-faction compound submissions. The eight-component limit is a bounded
 interface choice, not a simulated resource constraint.
+
+## Referee-reviewed novel interventions
+
+A trusted referee can now review a free-form intent and register a one-interval
+intervention that has no authored action ID. For the synthetic matrix:
+
+```json
+{
+  "id": "limited-corridor",
+  "intent": "Improve routes with limited disruption",
+  "rationale": "A smaller intervention within the existing access capability.",
+  "funding": {"kind": "reserve", "account": "patron_a", "amount": 3},
+  "effects": {"transit_access": 1},
+  "requirements": {}
+}
+```
+
+```sh
+python play.py private commit-novel SESSION.json INTERVENTION.json --revision REVISION
+```
+
+The command is a trusted referee operation, not a player or model authorization
+boundary. The current human participant must own the expenditure account.
+The referee must assess the actual intended means, plausibility and authority;
+the engine enforces only a conservative mechanical envelope. Effects must
+target currently visible bounded properties, use an authored direction and
+magnitude, preserve the supporting capability's prerequisites and fit the
+authored spending envelope. The aggregate magnitude-to-cost bound is a
+conservative admission heuristic, not a calibrated probability or pricing model.
+Reserve spending and stock expenditure are supported; transfers and new
+commitment slots are not. The authored catalog is not mutated.
+
+The intervention enters the same simultaneous resolution as authored orders.
+Pending cost is visible to the owner, not to opponents. Prerequisite failure
+or allocation conflict prevents expenditure and contributions. Opposition and
+bounds can defeat an otherwise successful intervention. Replay retains the
+reviewed specification; it verifies mechanical consistency, not referee identity
+or the truth of the supplied rationale.
+
+The earlier intent-only description applies to unreviewed orders. The referee
+can now explicitly approve a bounded mechanical specification, but independent
+model factions still use the existing action protocol. Truly new capabilities,
+different effect directions without precedent, persistent commitments, and
+multi-account costs remain outside this implementation.
