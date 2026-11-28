@@ -58,3 +58,46 @@ Stop and record BLOCKED (rather than improvise mechanics) if the required author
 ## Consequential diplomatic decisions
 
 When the player explicitly commits to a consequential proposal, counteroffer, acceptance or refusal, record it as one Critical Decision and one negotiation command atomically. For private sessions use `python play.py private commit-decision SESSION DECISION_ID --intent "CONFIRMED INTENT" --negotiation COMMAND.json --revision REVISION`. Use `--action` instead for a conventional order, or neither for deliberate abstention. The two effect options are mutually exclusive. Do not submit the same negotiation separately or record an artificial abstention to count it. Ordinary negotiation remains available without advancing the pacing count. A negotiated commitment is not guaranteed settlement: the existing due date, counterparty consent and resource checks still decide the result. The LLM and player determine significance; the script validates the command and records the choice, rather than trying to infer dramatic value from command type.
+
+
+## Local scripted matrix qualification
+
+From the runner root, execute:
+
+```sh
+python -m age_runtime.core.matrix_qualification /private/inventory.json /private/cases.json /private/new-results
+```
+
+Use the actual private inventory and action IDs. The cases file is an array
+of objects with exactly scenario, actor and preference. Example using the
+public synthetic fixture's identifiers (an inventory wrapping that fixture
+is required):
+
+```json
+[
+  {"scenario":"quarterly-matrix-synthetic","actor":"patron_a","preference":["patron_a_routes","patron_a_cohesion"]},
+  {"scenario":"quarterly-matrix-synthetic","actor":"patron_a","preference":[]}
+]
+```
+
+A preference list selects the first opening-feasible action, or deliberately
+waits if none is feasible. An empty list always waits. Null selects the
+actor-local weighted goal heuristic. All other factions independently use
+that same heuristic with their own observations and ordered objectives;
+it is a deterministic scripted baseline, not independent LLM inference.
+It does not anticipate rival actions, invent custom orders or predict net
+outcomes. A goal already met may cause the heuristic to abstain, which is
+a limitation rather than evidence of good strategic judgment.
+
+The output directory must not exist; keep it outside version control.
+Each case saves opening and every resolved checkpoint, verifies each from
+disk, and records actual submitted orders, fulfillment, net matrix changes,
+first boundary hits, terminal goals and values, compact versus legacy
+faction packet UTF-8 JSON sizes, and measured local reload/replay time.
+The comparison file includes an opening-basis digest excluding only scenario
+ID and model-faction routing; compare equivalent starts before attributing
+differences to policy. Reports include referee-only information. Do not
+upload or paste them wholesale into a player or faction conversation.
+A failed case stops execution and leaves earlier verified checkpoints intact.
+No tokens, canonical approval, live-model competence or author acceptance
+are claimed. Use actual Chat/loopback model play separately for those gates.
