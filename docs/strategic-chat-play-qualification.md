@@ -12,11 +12,32 @@ This is a **play procedure**, not an additional engine or a fictional SH44SER so
 ## One playable strategic exchange
 
 1. **Situation.** State the current Turn/date, changed observable circumstances, faction goals, known commitments, capacities or bottlenecks and outstanding deadlines. Differentiate observed facts from LLM inferences.
-2. **Tension.** Present two or more materially different *legal* courses of action, including a plausible refusal/delay when appropriate. Explain opportunity costs and what is uncertain; avoid fabricated odds or outcomes. If no consequential choice exists, advance the existing scenario clock and report what changed rather than inventing pressure.
+2. **Tension.** Present two or more materially different *legal* courses of action, including a plausible refusal/delay when appropriate. Explain opportunity costs and what is uncertain; avoid fabricated odds or outcomes. If no consequential choice exists, offer deliberate waiting and advance only with explicit player authorization; do not invent pressure.
 3. **Commitment.** Ask for the player's intent and confirmation only when necessary to identify a supported operation. Use `commit_decision` with a unique stable decision ID, revision-bound command and legal action for a genuinely consequential commitment; routine inspections, negotiations and follow-through do not count as new Critical Decisions. The model chooses the interpretation; scripts decide validity.
 4. **Other factions.** For configured model factions, use their actor-local `faction_packet` and record a legal choice or abstention through `accept_faction_choice`. Do not show the player's hidden state to them, or infer their private plans from referee state.
 5. **Resolution.** Execute the supported engine operation(s) and `advance` only when required. Reject invalid or stale proposals; do not narrate an unexecuted effect as real. Re-open the player's `observe` projection and show the actual outcome, changed reports, unanswered questions and the next choice.
 6. **Evidence.** Preserve the checkpoint and ordered inputs for `verify_checkpoint`; distinguish an accepted legal request from a fulfilled effect, observed information from current referee truth, and canonical history from hypothetical play divergence.
+
+## Matrix gameplay path
+
+For matrix sessions, use the compact referee and faction inference procedures
+in [CHAT_GAMEPLAY.md](../00_Meta/CHAT_GAMEPLAY.md#strategic-matrix-conversational-cycle).
+Do not require the player to handle JSON or commands. On the local terminal,
+enter ordinary-language orders, confirm the displayed reviewed proposal, and
+enter next to authorize one simultaneous turn. With a configured loopback
+model, each pending independent faction receives a separate compact packet;
+one exact historical order recall round is available to each model. Any
+invalid or unresolved choice blocks advancement. Previously confirmed player
+orders remain pending on disk. No synthetic abstention, hidden-data disclosure,
+or fallback to a remote model. Dynamic negotiation is not supported by the
+local batch adapter; use the existing sequential facilitator procedure.
+
+Test both successful resolution and failed inference followed by resume from
+the last committed checkpoint. Record serialized packet sizes and actual
+model token usage where available; mocked choices do not qualify model behavior.
+Verify that changing the conversation does not change the checkpoint or erase
+accepted rulings. The terminal is a minimal operational interface, not a claim
+of completed staff-style UX or historical calibration.
 
 ## Qualification matrix
 

@@ -50,6 +50,54 @@ When present, use the actor-local `faction_strategy` motivation and ordered goal
 
 Use `python game.py describe <campaign> <scenario>` to inspect the public profile. For strategic scenarios, follow `frameworks/strategic/presentation.json` and [scenario generation guidance](SCENARIO_GENERATION.md): present actual player results, known participant developments, assessment and legal options. Never fabricate missing choices or actor actions to fill a menu. The presentation profile does not change adjudication or turn sequencing.
 
+### Strategic matrix conversational cycle
+
+For a private session with a matrix projection, use the following procedure
+in preference to the older single-action economy workflow where they differ.
+The player interacts in ordinary language; the facilitator handles commands,
+temporary response files and revision checks. Never paste the checkpoint or
+entire historical ledger into model context.
+
+- On opening/resumption and after resolution, use `private staff-brief SESSION`
+  for actor-local staff presentation. Give the date, observed changes, own
+  results, costs, objectives, uncertainty and meaningful available alternatives.
+  Use reviewed domain mappings when available; leave unmapped actions
+  unclassified. If terminal, debrief rather than solicit more orders.
+- For free-form or mixed interventions, use `private referee-interpret SESSION
+  "INTENT"` and the compact exchange. Produce a response matching its prompt;
+  use `referee-review` with the same instruction and response file. If older
+  order evidence is needed, regenerate with `--recall-turn N` and review using
+  the same flags. Use scoped memory for other historical evidence. Explain
+  material costs, risks, prerequisites and intended (not guaranteed) effects.
+  Obtain confirmation of the exact ruling where required; then use
+  `referee-confirm` with its approval digest. A rejected or unresolved
+  proposal changes nothing. A clearly authorized catalog action may use
+  its existing submission path without redundant interpretation.
+- Keep orders pending until the player explicitly authorizes resolution,
+  including deliberate waiting. Do not advance merely because there are no
+  attractive options. Registration is not execution.
+- For each pending matrix faction, obtain `private faction-inference SESSION
+  ACTOR` instead of the full faction-brief. Use its top-level packet_id and
+  only that faction's compact observation, goals and consequential choices.
+  Decide independently; supported choices include authored action IDs,
+  explicit abstention, bounded novel interventions and 2–8-order packages.
+  Retrieve exact older orders with the same command and `--recall-turn N`
+  where needed. Do not supply another actor's data or assume absence of
+  omitted history. An unresolved or invalid decision is not abstention.
+- For non-negotiating matrix sessions, collect the usual response map and
+  use revision-bound `resolve-turn` exactly once. For dynamic negotiation,
+  retain the existing sequential exchange procedure with fresh packets.
+  Do not disclose private model deliberations. Preserve the last verified
+  checkpoint on failure and report only actual committed effects.
+
+The local interactive terminal uses the matrix referee exchange for natural
+language orders and the same compact faction packets on explicit next.
+It supports non-negotiating matrix batch resolution; dynamic negotiation
+still requires the external sequential facilitator procedure. Local inference
+uses separate stateless loopback requests, not a shared model transcript.
+Exact older player orders remain available through recall; model judgments
+are not guaranteed correct merely because they pass validation.
+
 ### Strategic private economy turn procedure
 
 Use `python play.py private briefing SESSION` at opening and after every resolved turn. Before presenting a consequential choice, also use `python play.py private decision-brief SESSION`. Summarize the stakes in ordinary language, braid relevant earlier decisions and actual commitments into the current situation, distinguish stale reports from current facts, and explain competing resource expenditures without promising fulfillment. Retrieve older relevant records with `memory SESSION` or `memory SESSION --counterpart ID`; do not rely solely on recent reminders. Show a small number of meaningful alternatives without hiding other legal choices. Preserve deliberate inaction and free-form intent. Present date, completed/remaining turns, the player's objectives, current project progress and limiting capacities, resource balances, and newly reported changes. Explain available capacity options from `strategic_support.capacity_options`: cost, reported balance, current feasibility and conditional single-investment bottleneck. These are static estimates from reported values, not predictions or guaranteed fulfillment; pending orders, competing expenditure and future events may change the result. Do not present completed projects or infeasible investments as recommended options. Keep legal but infeasible actions distinguishable from unsupported actions. Offer the option to issue no new orders. Report outstanding orders separately from resolved consequences; do not reveal other factions' private project assessments or unobserved decisions.
