@@ -4,6 +4,53 @@ The aim is a memorable strategic tragedy or triumph shaped by the player, not
 a sequence of optimization puzzles or a predetermined historical narrative.
 This is AGE-owned design guidance, not a canonical historical source.
 
+## Great War campaign abstraction
+
+The native Great War design is a semantic reference, not a runtime specification.
+A future native game engine may implement its complete rules; this testbed needs
+only enough mechanical consistency to support strategic position, meaningful
+resource management, triggers, events and consequences. The first scenario
+remains the eight-quarter opening of 1524–1523 BCE. Do not extrapolate a complete
+Twilight Wars campaign or import the 286 CE world map.
+
+| Native concern | Minimum useful strategic representation | Do not implement now |
+|---|---|---|
+| Position | Relevant regions, presence, access, reach, contested control; only links that constrain decisions | Full hex movement, exact counter placement |
+| PL, PR and Domains | Distinct spatial presence, available/committed/depleted reserve, relevant capabilities and eligibility | Automatic PL/PR conversions, exhaustive Domain procedures |
+| WON, Economy, RP | Dated productive capacity and sustainable support; explicitly calibrated stocks, costs and interval flows | Full native arithmetic port or invented equivalence between support units |
+| Population and welfare | Aggregate demographic capacity, shortages, displacement or deprivation when consequences matter | Individual demographic schedules or unsupported population estimates |
+| Military and trade | Aggregate readiness, deployment/support, regional access and economic opportunity costs | Tactical combat, individual formations or global economic model |
+| Political and religious relations | Independent mortal authority, patronage, allegiance, legitimacy, consent and obligations where relevant | Omniscient faction control or universal diplomacy simulation |
+| Events and Time! | Explicit interval, guarded developments, recovery and due commitments with recorded causes | Native event deck and Time! procedure reproduction |
+| Objectives | Asymmetric goals and observable outcomes informed by the native design | Forced canonical ending or unverified native victory conditions |
+
+These are candidate abstractions, not assertions of complete native mechanics.
+Use selected pinned source evidence for each consequential rule or property.
+Distinguish canonical facts, reviewed adaptations and illustrative values.
+No general conversion is assumed between divine presence, reserves, mortal
+stocks and population. A Deity's presence does not itself authorize a mortal
+institution's resource expenditure.
+
+For the private opening, choose a small set of regions and independent actors
+with conflicting goals. Begin with concrete choices rather than a comprehensive
+world inventory. For each choice specify position and capability prerequisites,
+who authorizes each commitment, what is expended, what may improve or worsen,
+what can oppose it, when it resolves, and what becomes observable afterward.
+Use existing accounts, properties, events and action definitions where possible.
+If the engine cannot express a necessary tradeoff or consent path, record that
+gap rather than fabricate a result. A cost may be a debit, a binding commitment,
+lost opportunity or accepted risk; distinguish actual cost from possible harm.
+
+An illustrative campaign dilemma: supporting a threatened region may consume
+available divine reserve and improve security, but leave another region without
+support. A mortal institution may choose its own mobilization policy, incurring
+separate material costs and exposing food supply or trade to pressure. If a
+shortage threshold is reached, a subsequent eligible event may create new
+political or humanitarian stakes. No particular historic event or numerical
+effect is implied here. Each step needs an authorized, validated state change
+and an appropriate scoped report; consent cannot be inferred from the initial
+divine intervention.
+
 ## Dramatic contract
 
 Each consequential choice should expose a conflict between things the player
