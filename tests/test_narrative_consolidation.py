@@ -9,6 +9,29 @@ from age_runtime.mythos import mythos, player_recap, projections
 
 
 class NarrativeConsolidationTests(unittest.TestCase):
+    def test_fidelity_review_is_private_read_only_and_survives_compaction(self):
+        for scenario in ("boothbay", "castine", "ram-island"):
+            with self.subTest(scenario=scenario):
+                state = mythos.initial(scenario, 42)
+                before = copy.deepcopy(state)
+                full = mythos.gm_context(state)
+                compact = mythos.gm_context(state, compact=True)
+                review = full["referee"]["fidelity_review"]
+                self.assertEqual(review, compact["referee"]["fidelity_review"])
+                self.assertTrue({"canon", "character", "institution", "mechanics",
+                                 "literary", "authority"} <= review.keys())
+                self.assertNotIn("fidelity_review", full["player_surface"])
+                self.assertNotIn("fidelity_review", mythos.view(state))
+                self.assertEqual(state, before)
+                review["canon"] = "changed local projection"
+                self.assertNotEqual(review, mythos.gm_context(state)["referee"]["fidelity_review"])
+
+    def test_terminal_fidelity_review_does_not_request_more_gameplay(self):
+        review = projections.fidelity_review({"ending": {"reason": "character_death"}})
+        self.assertEqual(review["scope"], "terminal")
+        self.assertNotIn("canon", review)
+        self.assertIn("no further play", review["presentation"])
+
     def test_short_local_work_prevents_premature_session_exhaustion(self):
         from datetime import datetime, timedelta
         from age_runtime.mythos import proposals
