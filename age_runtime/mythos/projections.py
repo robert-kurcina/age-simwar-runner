@@ -10,6 +10,7 @@ from age_runtime.mythos import (
 )
 from age_runtime.core import dxd_conditions, dxd_morale, dxd_commitment, dxd_injury, dxd_physical_disability, dxd_hitpoints
 from age_runtime.core import opportunity_latitude as latitude
+from age_runtime.core import participants as participant_profiles
 
 def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, full_history=False):
     scene = rules.get("scene")
@@ -181,6 +182,8 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     packet["referee"]["opportunity_policy"] = narrative_opportunity_policy(state)
     if not state["ending"]:
         packet["referee"]["native_character_context"] = native_character_context(state, relevant)
+        if "institution_context" in rules:
+            packet["referee"]["institution_context"] = participant_profiles.narrative_institution_projection(rules["institution_context"], relevant)
     packet["referee"]["fidelity_review"] = fidelity_review(state)
     if compact:
         compact_history(packet)
@@ -370,6 +373,8 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
     ref["opportunity_policy"] = narrative_opportunity_policy(state)
     if not state["ending"]:
         ref["native_character_context"] = native_character_context(state, relevant)
+        if "institution_context" in rules:
+            ref["institution_context"] = participant_profiles.narrative_institution_projection(rules["institution_context"], relevant)
     ref["fidelity_review"] = fidelity_review(state)
     if compact:
         compact_history(packet)
