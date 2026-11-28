@@ -35,7 +35,7 @@ def supported(s):
         validate(s)
         if (not s.get("model_factions") or len(set(s["actors"]) - set(s["model_factions"])) != 1
                 or not (s.get("reserve_accounts") or s.get("stock_accounts"))
-                or s["events"] or s["constraints"] or s.get("dependent_events")
+                or s["events"] or s["constraints"]
                 or s["end_minute"] % s["turn_minutes"]):
             raise ValueError("unsupported private matrix scenario")
         return
