@@ -43,10 +43,10 @@ def propose(session, instruction, model, base="http://127.0.0.1:1234/v1", timeou
             "model": model}
 
 
-def propose_referee(session, instruction, model, base="http://127.0.0.1:1234/v1", timeout=120):
+def propose_referee(session, instruction, model, base="http://127.0.0.1:1234/v1", timeout=120, *, recall_turns=()):
     """Generate a reviewed proposal through the existing loopback adapter."""
     from age_runtime.core.referee_exchange import exchange, prompt, review
-    packet = exchange(session, instruction)
+    packet = exchange(session, instruction, recall_turns)
     response = complete_json(prompt(packet), model, base, timeout, max_tokens=4096)
     return {"exchange": packet, "response": response,
             "review": review(session, packet, response), "model": model}
