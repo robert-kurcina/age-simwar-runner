@@ -130,10 +130,9 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
         state["medical_supplies"] = dict(supplies)
     if rules.get("local_proposals"):
         state["local_records"] = []
+    dxd_character.validate_profile_bindings(rules["dxd"])
     if "character_profiles" in rules["dxd"]:
         profiles = rules["dxd"]["character_profiles"]
-        if set(profiles) != {"pc", *rules["dxd"]["body_profiles"].keys()}:
-            raise ValueError("character profile coverage mismatch")
         state["character_profiles"] = copy.deepcopy(profiles)
         if "professional_progression" in rules["dxd"]:
             careers = rules["dxd"]["professional_progression"]["careers"]

@@ -27,3 +27,19 @@ Fast-track bonus SP = age years + 3 × Professional Rank, omitting 10 × PML; cu
 ### v37 — automatic affordance enforcement
 
 Author decision: lightweight age-simwar-runner automatically enforces applicable Character Hooks, Disability effects and Character Emphasis, with automatic Inspiration retained. Full-stack AGE should restore explicit player enactment/invocation UX; do not mistake this runner policy for a DXD or SH44SER canon change. Native objective Genetic/Intrinsic restrictions remain compulsory; automatic adjudication never authors the PC's voluntary decisions. Scope Hooks to recorded facts and committed context; do not count a fact twice through Skill, Inspiration, Disability, or persistent adjustment. Initial automatic Hook examples: professional scrutiny during police inquiry (-1, 5 XP) and tenacity during pressured evidence relay (+1). XP follows an executed adverse Test, not mere presentation, with one award per Test and concern per Scene identifier; schedule +1/+2/+3 or greater equivalent adversity = 5/10/20 XP. Contextual native penalty dice use +3 per die as award valuation; not a change to ordinary dice resolution. Persistent adjTN circumstances and semantic duplicate detection remain deferred. Scene identifiers are conservative deduplication across revisits. No manual Hook command. Character Emphasis XP is tracked separately from curated creation audit; conversion/spending deferred. CI pending; restart earlier Boothbay checkpoints.
+
+
+## Bounded native sheet binding — DXD testbed
+
+When a five-stage character profile is supplied, initialization verifies
+identity and body/Attribute links, Trade/PML agreement, native Skill and
+Trait Levels, Skill-source coverage where supplied, PC proficiency agreement
+with executable configuration, and existing Fear! professional qualification
+and Skill-only budget checks where configured. No new rules or capabilities
+are granted. These checks apply to the existing curated Boothbay sheets;
+Castine and Ram Island retain authored mechanical-only records rather than
+claiming full native sheets. Both full and compact private GM packets expose
+the current native character context for the PC and relevant NPCs; current
+mechanical values govern, opening definitions provide characterization.
+This is not comprehensive DXD construction, source entitlement validation,
+generated scenario admission or evidence of experiential quality.

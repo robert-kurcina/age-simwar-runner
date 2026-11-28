@@ -3,7 +3,7 @@
 Height & Weight table: vault-sarnalen a6e0058e340a63c9cf4f9c6fd26a75c340569782.
 Rows are (height inches, weight pounds, SIZ); table takes precedence over approximation.
 """
-from age_runtime.core import dxd
+from age_runtime.core import dxd, dxd_progression
 
 ROLLED = ("CCA", "RCA", "REF", "INT", "KNO", "PRE", "POW", "STR", "FOR")
 HEIGHT_WEIGHT = (
@@ -203,3 +203,61 @@ def physical_properties(a, stature, body):
             "jump": {"upward": upward, "broad": upward + stature // 10,
                      "downward": max(a["MOV"] - 12, upward + 3)},
             "gasp_limit_turns": scalar - 10, "sleep_limit_hours": baseline_sleep_limit}
+
+
+def validate_profile_bindings(cfg):
+    """Validate existing curated Fear! sheets against their executable inputs.
+
+    This is deliberately not full DXD character creation. Profiles without
+    the five-stage record remain legacy authored trials, not validated sheets.
+    No capability or mutable state is manufactured here.
+    """
+    if "character_profiles" not in cfg:
+        return
+    profiles = cfg["character_profiles"]
+    bodies = cfg["body_profiles"]
+    if not isinstance(profiles, dict) or set(profiles) != set(bodies):
+        raise ValueError("character profile coverage mismatch")
+    for ident, profile in profiles.items():
+        if not isinstance(profile, dict) or not {
+                "background", "intrinsics", "proficiencies", "properties", "utilities"
+                } <= set(profile):
+            raise ValueError("missing character design stage")
+        intrinsic = profile["intrinsics"]
+        properties = profile["properties"]
+        prof = profile["proficiencies"]
+        if (intrinsic["attribute_profile"] != ident or properties["body_profile"] != ident
+                or properties["derived_attributes"] != "runtime"):
+            raise ValueError("character definition identity mismatch")
+        if intrinsic["trade"] != bodies[ident]["trade"]:
+            raise ValueError("character trade/body mismatch")
+        if intrinsic.get("pml") != bodies[ident].get("pml"):
+            raise ValueError("character PML/body mismatch")
+        skills, traits = prof["skills"], prof["traits"]
+        if not isinstance(skills, dict) or not isinstance(traits, dict):
+            raise ValueError("invalid native proficiency map")
+        for name, value in skills.items():
+            if not isinstance(name, str) or not name.strip():
+                raise ValueError("invalid Skill identity")
+            dxd_progression.level(value)
+        for name, value in traits.items():
+            if not isinstance(name, str) or not name.strip():
+                raise ValueError("invalid Trait identity")
+            dxd_progression.level(value)
+        if "skill_sources" in prof:
+            sources = prof["skill_sources"]
+            if (not isinstance(sources, dict) or set(sources) != set(skills)
+                    or any(not isinstance(v, str) or not v.strip() for v in sources.values())):
+                raise ValueError("character Skill source coverage mismatch")
+        if ident == "pc" and (skills != cfg["skills"] or traits != cfg.get("traits", {})):
+            raise ValueError("PC sheet and executable proficiencies differ")
+        if "professional_progression" in cfg:
+            progression = cfg["professional_progression"]
+            qualification = dxd_progression.describe(profile, progression["careers"])
+            if not qualification["qualified"] or any(
+                    not prior["qualified"] for prior in qualification["prior_careers"]):
+                raise ValueError("character professional qualification shortfall")
+            if "skill_im" in progression:
+                audit = dxd_progression.audit_skills(profile, progression["skill_im"])
+                if audit["unallocated_budget"] < 0:
+                    raise ValueError("character Skill-only budget exceeded")
