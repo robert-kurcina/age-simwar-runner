@@ -244,6 +244,16 @@ def observe(s, state, actor_id):
               **({"requirements": {name: matrix_requirements(s, values, name)
                                    for name in requests if name in s["matrix_requirements"]}}
                  if "matrix_requirements" in s else {}),
+              **({"recent_developments": [
+                    {**deepcopy(row), "realized_changes": [
+                        {k: entry[k] for k in ("key", "delta", "value")}
+                        for entry in state["ledger"]
+                        if entry["id"] == row["id"] and entry["minute"] == row["minute"]
+                        and entry["key"] in keys and reports[entry["key"]].get("status") == "current"]}
+                    for row in state.get("background_events", [])
+                    if row["participant"] == actor_id
+                    and row["minute"] == state["minute"]]}
+                 if s.get("dependent_events") else {}),
               "basis": "Authored contributions require successful accounting; independent opposition and bounds may change the net outcome."}
     observation = {
         **({"matrix": matrix} if "matrix_effects" in s else {}),
