@@ -1,12 +1,15 @@
 """Synthetic qualification for pinned broad setting discovery (N98)."""
 import base64
 import hashlib
+import json
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
 
-from age_runtime.core.setting_intelligence import discover, find, inspect, search_content, cross_references
+from age_runtime.core.setting_intelligence import discover, find, inspect, search_content, cross_references, main
 
 
 class SettingIntelligenceTest(unittest.TestCase):
@@ -88,6 +91,21 @@ class SettingIntelligenceTest(unittest.TestCase):
         doc = find(catalog, "social laws", limit=1)["documents"][0]
         with self.assertRaisesRegex(ValueError, "regular Markdown blob"):
             inspect(self.roots, {**doc, "path": "shortcut.md"})
+
+    def test_cli_search_uses_explicit_pins_and_prefix(self):
+        root = Path(self.temp.name)
+        owners = root / "owners.json"
+        revisions = root / "revisions.json"
+        owners.write_text(json.dumps({k: str(v) for k, v in self.roots.items()}))
+        revisions.write_text(json.dumps(self.revisions))
+        output = StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(main([str(owners), str(revisions), "--prefix", "Cultures",
+                                   "search", "Canonical claim"]), 0)
+        result = json.loads(output.getvalue())
+        self.assertEqual(result["matching_documents"], 2)
+        self.assertEqual(result["scanned_documents"], 2)
+        self.assertTrue(all("prefix-filtered" in v for v in result["coverage"].values()))
 
     def test_connector_content_and_cross_references(self):
         rev = "a" * 40
