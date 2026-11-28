@@ -646,6 +646,9 @@ def main(argv=None):
     memory = commands.add_parser("memory", help="Read-only actor-scoped institutional recall")
     memory.add_argument("session", type=Path)
     memory.add_argument("--counterpart")
+    staff = commands.add_parser("staff-brief", help="Read-only professional strategic staff report")
+    staff.add_argument("session", type=Path)
+    staff.add_argument("--presentation", type=Path, help="Optional reviewed presentation JSON with explicit action_domains")
     decision_support = commands.add_parser("decision-brief", help="Read-only contextual decision support")
     decision_support.add_argument("session", type=Path)
     pending = commands.add_parser("pending-factions")
@@ -755,6 +758,9 @@ def main(argv=None):
             result = briefing(session)
         elif a.command == "memory":
             result = institutional_memory(read(a.session), a.counterpart)
+        elif a.command == "staff-brief":
+            from age_runtime.core.staff_briefing import staff_brief
+            result = staff_brief(briefing(read(a.session)), read(a.presentation) if a.presentation else None)
         elif a.command == "decision-brief":
             result = decision_brief(read(a.session))
         elif a.command == "pending-factions":
