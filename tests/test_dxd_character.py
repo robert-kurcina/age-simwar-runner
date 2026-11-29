@@ -4,6 +4,39 @@ from age_runtime.mythos import mythos
 from age_runtime.core import dxd_character as c
 
 class DXDCharacterTests(unittest.TestCase):
+    def test_last_dry_road_candidate_native_bindings_and_floors(self):
+        import json
+        from pathlib import Path
+        from age_runtime.core import dxd_conditions, dxd_psychology
+        path = Path(__file__).resolve().parents[1] / "docs/candidates/last-dry-road-characters.json"
+        candidate = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(candidate["date"], "1927-10-24")
+        self.assertTrue(candidate["intrinsic_psychology"])
+        self.assertTrue(candidate["voluntary_emphasis"])
+        for pivoton in ("maintenance", "relief"):
+            selected = {"pc": copy.deepcopy(candidate["profiles"][pivoton])}
+            selected.update({k: copy.deepcopy(candidate["profiles"][k])
+                             for k in ("foreperson", "assistant", "resident")})
+            for ident, item in selected.items():
+                item["profile"]["intrinsics"]["attribute_profile"] = ident
+                item["profile"]["properties"]["body_profile"] = ident
+            cfg = {"character_profiles": {k: v["profile"] for k, v in selected.items()},
+                   "body_profiles": {k: v["body"] for k, v in selected.items()},
+                   "skills": selected["pc"]["profile"]["proficiencies"]["skills"],
+                   "traits": selected["pc"]["profile"]["proficiencies"]["traits"]}
+            c.validate_profile_bindings(cfg)
+            for ident, item in selected.items():
+                with self.subTest(pivoton=pivoton, actor=ident):
+                    body = c.derive(item["attributes"], item["body"])
+                    concerns = dxd_conditions.initial(body["attributes"])
+                    dxd_psychology.initialize_intrinsic(
+                        concerns, item["profile"]["proficiencies"]["traits"])
+                    self.assertEqual(concerns["min_stress"], item["expected_intrinsic_min_stress"])
+                    self.assertEqual(concerns["stress"], concerns["min_stress"])
+                    dxd_conditions.add(concerns, stress=10)
+                    dxd_conditions.recover(concerns, 180, safe=True, restful=True)
+                    self.assertEqual(concerns["stress"], concerns["min_stress"])
+
     def test_table_and_derived_values(self):
         raw = dict.fromkeys(c.ROLLED, 7)
         body = {"stature": 50, "build": 50, "trade": "Service",
