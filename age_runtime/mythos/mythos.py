@@ -36,11 +36,36 @@ def load(sid):
         if len(ids) != len(set(ids)) or not set(ids) <= set(library["species"]):
             raise ValueError("invalid regional species references")
         story["zoological_context"] = {key: library["species"][key] for key in ids}
+        story["zoological_trait_extensions"] = library.get("trait_extensions", {})
+        for key in ecology["active_species"]:
+            profile = story["zoological_context"][key]["native_denizen"]
+            attrs = profile["attributes"]
+            if attrs is not None:
+                expected = {name: None if value is None else dxd.denizen_attribute_dm(value)
+                            for name, value in attrs.items()}
+                if set(attrs) != set(dxd.ATTRIBUTES) or expected != profile["dms"]:
+                    raise ValueError("invalid native denizen Attribute DMs")
+                hp = max(1, 10 + sum(expected[name] for name in ("REF", "POW", "PRE", "MOV")))
+                if hp != profile["calculated"]["hitpoints"]:
+                    raise ValueError("invalid native denizen Hitpoints")
     rules = read(ROOT / entry["rules"])
     # A bounded native Trait-to-Narrative-Test binding, not creature combat.
     # Only authored unnoticed-movement approaches may opt into this mapping.
     for beat in rules.get("danger_beats", {}).values():
         for approach in beat["approaches"].values():
+            if "denizen_adhesion" in approach:
+                species = approach["denizen_adhesion"]
+                ecology = story.get("regional_ecology", {})
+                if (species not in ecology.get("active_species", [])
+                        or beat["location"] not in ecology["locality"].get(species, [])
+                        or not approach["test"].get("narrative")
+                        or "fixed_dm" in approach["test"]
+                        or "denizen_detection" in approach):
+                    raise ValueError("invalid denizen adhesion binding")
+                level = story["zoological_context"][species]["native_denizen"]["traits"].get("Adhesive substrate")
+                if type(level) is not int or not 1 <= level <= 3:
+                    raise ValueError("Adhesive substrate Trait required")
+                approach["test"]["fixed_dm"] = -level
             if "denizen_detection" not in approach:
                 continue
             species = approach["denizen_detection"]
