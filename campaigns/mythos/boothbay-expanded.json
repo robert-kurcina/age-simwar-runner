@@ -1,0 +1,305 @@
+{
+  "story_config": {
+    "title": "The Boothbay Incident: The Returning Tide",
+    "version": "2.0-candidate",
+    "setting": {
+      "time_period": "Prohibition Era (1927)",
+      "date_range": "October 13-14, 1927",
+      "location": "Boothbay Harbor, Maine (coastal fishing village near Portland)",
+      "historical_context": "Post-WWI trauma, Prohibition corruption, period-appropriate social attitudes",
+      "atmosphere": "Ordinary coastal life disrupted by increasingly coherent ecological, biological and perceptual anomalies; human attachments and competing interpretations matter."
+    },
+    "protagonist": {
+      "role": "Journalist for Portland Press Herald",
+      "background": "WWI veteran with PTSD (shell shock). The assignment is an opportunity to establish professional credibility; how much personal importance it acquires is the player's decision.",
+      "weakness": "Alcohol dependence (flask mechanic); tremors when sober",
+      "assets": "Press credentials, .38 revolver, tide almanac, observational skills",
+      "starting_inventory": [
+        "Notepad (pristine)",
+        ".38 revolver (6 rounds)",
+        "Flask (½ full rye whiskey)",
+        "$22.00 cash",
+        "Tide almanac (Portland-issued)"
+      ],
+      "default_attributes": {
+        "Prowess": 2,
+        "Physicality": 1,
+        "Tactics": 2,
+        "Willpower": 3,
+        "Persuasion": 2,
+        "Investigation": 3,
+        "Wealth": 2
+      },
+      "default_traits": {
+        "disabilities": [
+          "PTSD",
+          "Alcoholic"
+        ],
+        "talents": [
+          "Tenacious"
+        ],
+        "skills": [
+          "Veteran",
+          "Investigation"
+        ]
+      }
+    },
+    "antagonists": {
+      "primary_threat": "Cult of Dagon (infiltrated townsfolk and hybrids)",
+      "hybrid_characteristics": [
+        "Webbed fingers (progressive)",
+        "Gill-slits on neck (become visible during stress)",
+        "Vertical pupils in low light",
+        "Fluid, non-human gait",
+        "Saltwater dependency (freshwater causes cellular distress)"
+      ],
+      "transformation_mechanics": {
+        "vector": "Violet bioluminescent kelp filaments entering through skin/water ingestion",
+        "stages": [
+          "Stage 1: Peripheral unease around water sources (Turns 1-5)",
+          "Stage 2: Visual distortions (shadows move wrong, geometric vertigo) (Turns 6-10)",
+          "Stage 3: Physical changes (webbing, gill-slits visible) (Turns 11-15)",
+          "Stage 4: Consciousness dissolution (reality/vision indistinguishable) (Turns 16-20)"
+        ],
+        "containment": "Freshwater exposure slows but doesn't reverse transformation; complete immersion causes cellular unraveling"
+      },
+      "key_npcs": [
+        {
+          "name": "Chief Burroughs",
+          "role": "Police Chief (cult enforcer)",
+          "secret": "Hybrid in late Stage 3; vertical pupils visible in daylight",
+          "motivation": "Protect town's 'heritage' through intimidation",
+          "attributes": {
+            "Prowess": 3,
+            "Physicality": 4,
+            "Tactics": 3,
+            "Willpower": 4,
+            "Persuasion": 3,
+            "Investigation": 2,
+            "Wealth": 3
+          },
+          "traits": {
+            "disabilities": [
+              "Compromised"
+            ],
+            "skills": [
+              "Authority"
+            ]
+          }
+        },
+        {
+          "name": "Mayor Gilman",
+          "role": "Town mayor (cult leader)",
+          "secret": "Inherited Deep One bloodline; coordinates transformations",
+          "motivation": "Prepare town for 'the Change' to join Y'ha-nthlei",
+          "attributes": {
+            "Prowess": 2,
+            "Physicality": 2,
+            "Tactics": 4,
+            "Willpower": 5,
+            "Persuasion": 4,
+            "Investigation": 3,
+            "Wealth": 5
+          },
+          "traits": {
+            "disabilities": [
+              "Obsessed"
+            ],
+            "skills": [
+              "Politician",
+              "Cultist"
+            ]
+          }
+        },
+        {
+          "name": "Mrs. Croft",
+          "role": "Sailor's Rest boarding house proprietor",
+          "secret": "Hybrid in Stage 4; gill-slits permanently open",
+          "motivation": "Harvest outsiders for transformation rituals",
+          "attributes": {
+            "Prowess": 2,
+            "Physicality": 3,
+            "Tactics": 3,
+            "Willpower": 4,
+            "Persuasion": 3,
+            "Investigation": 2,
+            "Wealth": 2
+          },
+          "traits": {
+            "disabilities": [
+              "Transforming"
+            ],
+            "skills": [
+              "Hospitality"
+            ]
+          }
+        },
+        {
+          "name": "Eleanor",
+          "role": "Harbor Diner waitress (potential ally)",
+          "secret": "Brother transformed last month; resists through freshwater discipline",
+          "motivation": "Protect remaining uncorrupted townsfolk; warn outsiders",
+          "attributes": {
+            "Prowess": 2,
+            "Physicality": 1,
+            "Tactics": 2,
+            "Willpower": 3,
+            "Persuasion": 3,
+            "Investigation": 2,
+            "Wealth": 1
+          },
+          "traits": {
+            "disabilities": [
+              "Grieving"
+            ],
+            "talents": [
+              "Loyal"
+            ],
+            "skills": [
+              "Observant"
+            ]
+          }
+        },
+        {
+          "name": "Elias Marsh",
+          "role": "Retired fisherman (resistance)",
+          "secret": "Fighting infection through physical restraints and isolation",
+          "motivation": "Document truth before succumbing; leave evidence for others",
+          "attributes": {
+            "Prowess": 3,
+            "Physicality": 3,
+            "Tactics": 2,
+            "Willpower": 4,
+            "Persuasion": 1,
+            "Investigation": 3,
+            "Wealth": 1
+          },
+          "traits": {
+            "disabilities": [
+              "Infected"
+            ],
+            "skills": [
+              "Survivalist"
+            ]
+          }
+        },
+        {
+          "name": "Captain Arthur Vane",
+          "role": "Fishing captain",
+          "secret": "His crew landed a catch that continued moving after unloading; he fears losing the season and his crew's wages.",
+          "motivation": "Protect crew and livelihood; seek a defensible explanation before agreeing to destroy the catch.",
+          "attributes": {},
+          "traits": {}
+        },
+        {
+          "name": "Ruth Bell",
+          "role": "Telephone exchange operator",
+          "secret": "A disconnected circuit carried a voice claiming to be the missing census taker. She has not established its identity.",
+          "motivation": "Keep communications reliable; protect callers' confidence and her household.",
+          "attributes": {},
+          "traits": {}
+        },
+        {
+          "name": "Dr. Miriam Hale",
+          "role": "Physician",
+          "secret": "A patient's breathing and pulse do not agree with her observations. She suspects an unknown condition, not a proven supernatural cause.",
+          "motivation": "Protect patient confidentiality and determine what can actually be treated.",
+          "attributes": {},
+          "traits": {}
+        }
+      ]
+    },
+    "locations": [
+      {
+        "name": "Harbor Docks",
+        "features": "Fishing boats, census badge near Devil's Throat cave entrance",
+        "dangers": "Hybrid fishermen observing newcomers; contaminated tide pools"
+      },
+      {
+        "name": "Harbor Diner",
+        "features": "Eleanor works here; gossip hub during lunch rush",
+        "dangers": "Cook is Stage 3 hybrid; food/water potentially contaminated"
+      },
+      {
+        "name": "Sailor's Rest Boarding House",
+        "features": "Room 5 (protagonist's room); census taker's abandoned suitcase",
+        "dangers": "Mrs. Croft searches rooms nightly; basement contains ritual space"
+      },
+      {
+        "name": "Devil's Throat Sea Caves",
+        "features": "Accessible only at true low tide (2:14 AM per Portland almanac)",
+        "dangers": "Cult ritual site; bone mosaics; pool showing Y'ha-nthlei reflections"
+      },
+      {
+        "name": "Creek Inlet South",
+        "features": "Violet kelp blooms; landward-moving crabs; Elias's shack",
+        "dangers": "Waterborne filaments; frog vortexes inducing compulsive behavior"
+      },
+      {
+        "name": "Dagon's Bowl Stone Circle",
+        "features": "Ancient standing stones with spiral carvings; rainwater basin",
+        "dangers": "Shows compulsive visions; amplifies water-based infection"
+      },
+      {
+        "name": "Lighthouse (Western Point)",
+        "features": "Shortwave radio; freshwater well protected by copper piping",
+        "dangers": "Three creek crossings en route; cult patrols after midnight"
+      },
+      {
+        "name": "Town Hall",
+        "features": "Municipal offices, public notices and a meeting room",
+        "dangers": "Competing demands for secrecy and public reassurance"
+      },
+      {
+        "name": "Telephone Exchange",
+        "features": "Manual switchboard and call records",
+        "dangers": "Unexplained signals; conflicting demands for access"
+      },
+      {
+        "name": "Medical Office",
+        "features": "Examination room and confidential patient records",
+        "dangers": "Uncertain illness and pressure to disclose"
+      },
+      {
+        "name": "Dagon's Bowl Stone Circle",
+        "features": "Ancient standing stones with spiral carvings; rainwater basin",
+        "dangers": "Disturbing reflections; no automatic compulsion or infection"
+      }
+    ],
+    "ecological_corruption": {
+      "water_vectors": [
+        "Groundwater contamination (wells, springs beyond Maiden's Tear)",
+        "Violet kelp filaments (attach to skin/clothing, pulse with infection rhythm)",
+        "Amphibian vectors (frogs with galaxy-specked eyes create compulsive vortexes)"
+      ],
+      "terrestrial_signs": [
+        "Pine trees growing in non-Euclidean spirals",
+        "Fungi pulsing with violet light matching victim's heartbeat",
+        "Absence of normal wildlife (no owls, rodents, insects near corruption zones)"
+      ],
+      "containment_zones": [
+        "Maiden's Tear spring (clean until October 13 evening)",
+        "Lighthouse well (protected by copper piping)",
+        "Freshwater streams flowing west (away from harbor)"
+      ]
+    },
+    "narrative_arc": {
+      "principle": "Independent events and decisions, not fixed turn phases. The Pivoton may pursue, change or abandon objectives; no compulsory climax.",
+      "source_boundary": "Original Boothbay premise retained. New people, institutions, phenomena and local topology are provisional authored adaptations, not historical or Fear! canon."
+    },
+    "victory_conditions": {
+      "principle": "Preserve earned accomplishments and consequences; no optimal route or prescribed ending."
+    },
+    "defeat_conditions": {
+      "principle": "Native death and established terminal outcomes end play. No post-death succession or plot armor."
+    },
+    "dramatic_guidance": {
+      "pivoton": "The journalist's profession, war experience, current objectives, witnessed conduct and actual relationships shape opportunities. Offer meaningful intervention now, not just clues to a later plot. Do not force feelings, motives, involvement, survival or a climax.",
+      "causal_basis": "The original source links ecological anomalies and transformations to a coastal influence. The catch, telephone anomaly, medical changes and basin reflection are newly authored observations whose precise mechanism remains unresolved. Similar rhythms and chronology may support hypotheses, not prove them. Do not invent a new cause to justify a twist.",
+      "independent_actors": "Vane protects the crew's livelihood; Hale protects patient confidence; Ruth values accurate records; Gilman favors the Change, Burroughs prioritizes secrecy and order, Croft seeks outsiders for ritual obligations. These private motivations are not actor-shared knowledge or completed plans. Use only accepted NPC operations and authored effects for consequential developments.",
+      "choices": "Protecting the catch creates later observation opportunities at economic cost; neglect leaves the market clock running. Disclosing medical findings opens official inquiry and closes cooperation with Hale; earlier evidence persists. Acknowledging a broken assurance is optional and consequential. A successful relay is accomplishment, not mandatory ending. Do not manufacture automatic rescue, publication, transformation, arrest or persecution.",
+      "literary": "Braid perception, action, dialogue and permitted interiority. Contrast ordinary human warmth, humor, ingenuity and professional accomplishment with escalating strangeness. Revise at story, paragraph and sentence scales. Let revelations alter actionable options; never recite the private guide or force an intended scene.",
+      "scope": "Provisional adaptation, not canon certification. Existing DXD Morale and Stress resolve reviewed extraordinary perceptions. Infection, supernatural compulsion, cave interior and wider cult mechanics are unsupported. Do not improvise mechanical effects."
+    }
+  }
+}
