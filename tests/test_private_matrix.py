@@ -54,6 +54,7 @@ class PrivateMatrixTests(unittest.TestCase):
                     session = play.verify(play.read(file))
                     info = play.briefing(session)
                     self.assertEqual(info["matrix"]["remaining_turns"], 8 - turn)
+                    self.assertNotIn("campaign_evidence", info)
                     self.assertEqual(info["qualification"], "unreviewed-rehearsal")
                     self.assertNotIn("patron_b_free", info["reports"])
                     self.assertNotIn("patron_b", info["reserve_accounts"])
@@ -83,6 +84,21 @@ class PrivateMatrixTests(unittest.TestCase):
                 session = play.verify(play.read(file))
                 final = play.briefing(session)
                 self.assertTrue(final["complete"])
+                evidence = final["campaign_evidence"]
+                self.assertEqual(evidence["observed_campaign_changes"]["transit_access"]["opening"],
+                                 s["initial"]["transit_access"])
+                self.assertEqual(evidence["observed_campaign_changes"]["transit_access"]["final"],
+                                 session["state"]["values"]["transit_access"])
+                self.assertEqual(evidence["resource_accounting"]["reserve_accounts"]["patron_a"]["directly_spent"], 3)
+                self.assertEqual(set(evidence["resource_accounting"]["reserve_accounts"]), {"patron_a"})
+                self.assertEqual(evidence["resource_accounting"]["stock_accounts"], {})
+                self.assertEqual(evidence["own_accounted_contributions"], s["matrix_effects"]["patron_a_routes"])
+                self.assertEqual(len(evidence["own_reviewed_orders"]), 1)
+                self.assertNotIn("patron_b_free", evidence["observed_campaign_changes"])
+                from age_runtime.core.staff_briefing import staff_brief
+                debrief = staff_brief(final)
+                self.assertEqual(debrief["terminal"]["campaign_evidence"], evidence)
+                self.assertFalse(debrief["interventions"]["custom_order"]["accepted_as_intent"])
                 self.assertEqual(final["turn"], 8)
                 self.assertEqual(final["matrix"]["remaining_turns"], 0)
                 self.assertFalse(final["available_requests"])
