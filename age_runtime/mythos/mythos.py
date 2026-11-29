@@ -121,6 +121,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
     latitude.validate(rules.get("opportunity_latitude", latitude.DEFAULT))
     continuity.validate(rules)
     fear_behavior.validate(rules)
+    from age_runtime.mythos import morale_support
+    morale_support.validate(rules)
     narrative_events.validate_dated(rules)
     epistemic.validate_propositions(rules)
     proposals.validate_local(rules)
@@ -842,7 +844,10 @@ def _step(state, rules, action, proposal=None, commitment=None):
             spec = dxd_morale.specification(hazard["kind"], hazard["trigger"])
             spec["morale_event"] = a["id"] + ":morale"
             spec["inspiration"] = hazard["inspiration"]
-            resolve_dxd(state, rules, {"id": spec["morale_event"], "test": spec})
+            from age_runtime.mythos import morale_support
+            support = morale_support.gather(state, rules, hazard, npc_available)
+            resolve_dxd(state, rules, {"id": spec["morale_event"], "test": spec,
+                                       **({"morale_support": support} if "support" in hazard else {})})
             outcome = state["dxd"]["tests"][-1]["result"]
             reaction = dxd_morale.apply(state["dxd"]["morale"], concerns,
                 kind=hazard["kind"], trigger=hazard["trigger"], result=outcome,
