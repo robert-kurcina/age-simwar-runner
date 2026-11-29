@@ -33,7 +33,7 @@ def campaign_evidence(s, state, actor, observation):
         for row in ledger:
             ident = row["id"]
             if ident.startswith("reserve-request:"):
-                request = own.get(ident.split(":", 1)[1])
+                request = own.get(ident.split(":", 2)[1])
                 if request is None:
                     continue
                 status = request.get("fulfillment")
@@ -66,7 +66,7 @@ def campaign_evidence(s, state, actor, observation):
                 if delta > 0:
                     totals["received"] += delta
                 else:
-                    request = own.get(ident.split(":", 1)[1])
+                    request = own.get(ident.split(":", 2)[1])
                     if request is not None:
                         category = "transferred_out" if request.get("fulfillment") == "stock_transferred" else "expended"
                         totals[category] -= delta
