@@ -7,7 +7,7 @@ from pathlib import Path
 from age_runtime.core import opportunity_latitude as latitude
 from age_runtime.core import participants as participant_profiles
 from age_runtime.core.runner import save
-from age_runtime.mythos import projections, resolution, npc_agenda, settlement_activity, incidental_people
+from age_runtime.mythos import projections, resolution, npc_agenda, settlement_activity, incidental_people, fear_behavior
 from age_runtime.mythos import spatial, pacing, events as narrative_events, proposals, beats, continuity, nominations, hooks, epistemic, establishment, agreements, locks, timed_details, emotions, reminders, npc_time, action_observations, behavior, expectations, npc_travel, npc_agency, medical
 from age_runtime.core import dxd, dxd_conditions, dxd_inspiration, dxd_character, dxd_modifiers, dxd_morale, dxd_psychology, dxd_commitment, dxd_context, dxd_progression, dxd_injury, dxd_hitpoints
 
@@ -120,6 +120,7 @@ def initial(sid, seed, opportunity_latitude=None):
 def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
     latitude.validate(rules.get("opportunity_latitude", latitude.DEFAULT))
     continuity.validate(rules)
+    fear_behavior.validate(rules)
     narrative_events.validate_dated(rules)
     epistemic.validate_propositions(rules)
     proposals.validate_local(rules)
@@ -404,9 +405,10 @@ def options(state, rules):
     if "spatial" in rules:
         candidates = spatial_options(state, rules, candidates)
     remaining = (datetime.fromisoformat(rules["end"]) - datetime.fromisoformat(state["time"])).total_seconds()
-    return [a for a in candidates if 0 < a["duration_seconds"] <= remaining
+    legal = [a for a in candidates if 0 < a["duration_seconds"] <= remaining
             and (not a.get("available_until") or datetime.fromisoformat(state["time"]) + timedelta(seconds=a["duration_seconds"]) <= datetime.fromisoformat(a["available_until"]))
             and all(state["resources"][k] >= v for k, v in a.get("cost", {}).items())]
+    return fear_behavior.restrict(state, rules, legal)
 
 def resolve_dxd(state, rules, action):
     """Compatibility entry point for native player Test resolution."""
@@ -578,7 +580,7 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
                     regime="post_dying" if injury.get("ever_dying") else regime, eligible=eligible)
                 if recovered:
                     state["observations"].append(f"Extended recuperation restored {recovered} Bodypoints.")
-        dxd_morale.calm(pc["morale"], safe=safe, stress_degrees_removed=before - dxd_conditions.degrees(pc["concerns"])["stress"])
+        dxd_morale.calm(pc["morale"], safe=safe and (not rules.get("compulsory_fear") or fear_behavior.safe(state, rules)), stress_degrees_removed=max(0, before - dxd_conditions.degrees(pc["concerns"])["stress"]))
         cursor += timedelta(seconds=actual)
         state["time"] = cursor.isoformat()
         npc_time.advance(state, rules, actual, engaged=engaged)
@@ -650,6 +652,9 @@ def _step(state, rules, action, proposal=None, commitment=None):
         raise ValueError("session ended; further gameplay unavailable")
     if dxd_hitpoints.incapacitated(state["dxd"]) and (action != "await_assistance" or proposal is not None or commitment is not None):
         raise ValueError("physical incapacity prevents voluntary action")
+    if fear_behavior.constrained(state, rules) and not dxd_hitpoints.incapacitated(state["dxd"]) and state["dxd"].get("activity", {}).get("status") != "asleep":
+        if proposal is not None or commitment is not None or action not in {a["id"] for a in options(state, rules)}:
+            raise ValueError("compulsory Fear requires withdrawal or awaiting Safety")
     request, emphasis = hooks.split(proposal, rules)
     if emphasis is not None and proposal.get("action") != action:
         raise ValueError("Character Emphasis action mismatch")
@@ -703,6 +708,7 @@ def _step(state, rules, action, proposal=None, commitment=None):
             advance_events(state, rules, arrival, in_transit=True)
         state["transitions"].append({"turn": state["turn"], "start": departure, "arrival": arrival.isoformat(), **a["route"]})
     state["location"] = a.get("location", state["location"])
+    fear_behavior.calm_at_safety(state, rules)
     npc_agenda.observe_boundary(state, rules, engaged=a.get("npc"))
     if rules.get("routine_observations"):
         activity_observers = _available_local_npcs(state, rules)
@@ -847,6 +853,7 @@ def _step(state, rules, action, proposal=None, commitment=None):
     if a.get("local_capability"):
         proposals.record_local(state, a, success, primary_result)
     narrative_events.complete_action(state, rules, a, success, a.get("local_seconds", a["duration_seconds"]))
+    fear_behavior.calm_at_safety(state, rules)
     if clock:
         dxd_conditions.refresh_sleep_limit(state["dxd"]["concerns"], clock, state["dxd"]["attributes"])
     state["last_result"] = {"action": action, "success": success}
@@ -981,6 +988,8 @@ def _apply_dialogue(state, rules, request):
         raise ValueError("session ended; further dialogue unavailable")
     if dxd_injury.incapacitated(state["dxd"].get("injury")):
         raise ValueError("physical incapacity prevents dialogue")
+    if fear_behavior.constrained(state, rules):
+        raise ValueError("compulsory Fear prevents ordinary dialogue until Safety")
     epistemic.record(state, rules, request, npc_available)
     npc_time.interrupt(state, request["npc"])
     state["history"].append({"dialogue": copy.deepcopy(request)})
@@ -1008,6 +1017,8 @@ def _apply_establishment(state, rules, request):
         return
     if dxd_injury.incapacitated(state["dxd"].get("injury")):
         raise ValueError("physical incapacity prevents ordinary establishment")
+    if fear_behavior.constrained(state, rules):
+        raise ValueError("compulsory Fear prevents ordinary establishment until Safety")
     if isinstance(request, dict) and set(request) == {"consequential_demeanor"}:
         consequential_demeanor(state, rules, request["consequential_demeanor"])
     elif isinstance(request, dict) and set(request) == {"social_demeanor"}:
