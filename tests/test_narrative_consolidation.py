@@ -75,6 +75,64 @@ class NarrativeConsolidationTests(unittest.TestCase):
             mythos.verify(accepted)
             self.assertEqual(state, before)
 
+    def test_compulsory_fear_retreat_preserves_stress_and_time(self):
+        from age_runtime.mythos import fear_behavior
+        from age_runtime.core import dxd_conditions
+        story, rules = mythos.load("boothbay")
+        rules["compulsory_fear"] = {"safety": {"Harbor Diner": {}}}
+        with patch.object(mythos, "load", side_effect=lambda sid: (copy.deepcopy(story), copy.deepcopy(rules))):
+            state = mythos.initial("boothbay", 42)
+            pc = state["dxd"]
+            dxd_conditions.add(pc["concerns"], stress=20)
+            pc["morale"]["fear"] = 3
+            self.assertEqual([a["id"] for a in mythos.options(state, rules)], ["move:Harbor Diner"])
+            self.assertTrue(mythos.view(state)["fear_behavior"]["withdrawal_required"])
+            before = copy.deepcopy(state)
+            with self.assertRaises(ValueError):
+                mythos.step(state, "observe")
+            with self.assertRaises(ValueError):
+                mythos.step(state, "local:invented", {"action": "local:invented",
+                    "approach": "invented", "intent": "bypass"})
+            self.assertEqual(state, before)
+            result = mythos.step(state, "move:Harbor Diner")
+            self.assertEqual(result["location"], "Harbor Diner")
+            self.assertGreater(result["time"], state["time"])
+            self.assertEqual(result["dxd"]["morale"]["fear"], 0)
+            self.assertEqual(result["dxd"]["concerns"]["stress"], pc["concerns"]["stress"])
+            self.assertFalse(fear_behavior.constrained(result, rules))
+
+    def test_compulsory_fear_no_route_is_not_death_or_recovery(self):
+        story, rules = mythos.load("boothbay")
+        rules["compulsory_fear"] = {"safety": {"Harbor Diner": {"requires_flags": ["rescue_access"]}}}
+        with patch.object(mythos, "load", side_effect=lambda sid: (copy.deepcopy(story), copy.deepcopy(rules))):
+            state = mythos.initial("boothbay", 42)
+            state["dxd"]["morale"]["fear"] = 4
+            state["dxd"]["concerns"]["stress"] = 20
+            self.assertEqual([a["id"] for a in mythos.options(state, rules)], ["fear:await_safety"])
+            result = mythos.step(state, "fear:await_safety")
+            self.assertEqual(result["location"], state["location"])
+            self.assertEqual(result["dxd"]["morale"]["fear"], 4)
+            self.assertEqual(result["dxd"]["concerns"]["stress"], 20)
+            self.assertIsNone(result["ending"])
+            result["flags"].append("rescue_access")
+            self.assertEqual([a["id"] for a in mythos.options(result, rules)], ["move:Harbor Diner"])
+
+    def test_compulsory_fear_nervous_penalty_and_native_caps(self):
+        from age_runtime.core import dxd_morale
+        story, rules = mythos.load("boothbay")
+        rules["compulsory_fear"] = {"safety": {"Harbor Diner": {}}}
+        state = mythos._initial("boothbay", 42, story, rules)
+        state["dxd"]["morale"]["fear"] = 1
+        for decision in (False, True):
+            mythos.resolve_dxd(state, rules, {"id": "fixture", "test": {
+                "attribute": "INT", "tn": 7, "significance": "minor", "decision": decision}})
+            self.assertEqual(state["dxd"]["tests"][-1]["components"]["fear_penalty_dice"], int(decision))
+        for i in range(4):
+            dxd_morale.apply(state["dxd"]["morale"], state["dxd"]["concerns"],
+                             kind="bravery", trigger="harm", result={"passed": False, "margin": -7, "dof": 1},
+                             event=str(i), turn=i)
+        self.assertEqual(state["dxd"]["morale"]["fear"], 1)
+
     def test_fidelity_review_is_private_read_only_and_survives_compaction(self):
         for scenario in ("boothbay", "castine", "ram-island"):
             with self.subTest(scenario=scenario):
