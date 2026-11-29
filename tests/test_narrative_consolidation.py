@@ -32,6 +32,57 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertNotIn("canon", review)
         self.assertIn("no further play", review["presentation"])
 
+    def test_directional_appraisals_and_resolved_commitment_recall(self):
+        state = mythos.step(mythos.initial("boothbay", 42), "move:Harbor Diner")
+
+        def say(s, speaker, claim, **extra):
+            return mythos.dialogue_step(s, {"npc": "eleanor", "speaker": speaker,
+                "claim": claim, "stance": "unstated", "intent": "unstated", **extra})
+
+        state = say(state, "pc", "I promise to return with news.",
+                    reaction={"trust": "Cautious confidence in his reliability.",
+                              "loyalty": "Her first allegiance remains with her family."})
+        state = say(state, "eleanor", "Thank you. I will be here.")
+        state = mythos.establish_step(state, {"agreement": {
+            "operation": "create", "id": "agr:return_news", "kind": "commitment",
+            "npc": "eleanor", "issuer": "pc", "terms": "Return with news",
+            "condition": None, "claim_ids": [1, 2]}})
+        state = say(state, "pc", "I broke my promise.",
+                    reaction={"trust": "She doubts his reliability now."})
+        state = mythos.establish_step(state, {"agreement": {
+            "operation": "resolve", "id": "agr:return_news",
+            "status": "broken", "claim_ids": [3]}})
+        state = mythos.step(mythos.step(state, "move:Harbor Docks"), "move:Harbor Diner")
+        for i in range(16):
+            state = say(state, "eleanor", "Ordinary exchange " + str(i))
+        before = copy.deepcopy(state)
+        full = mythos.gm_context(state)["referee"]
+        compact = mythos.gm_context(state, compact=True)["referee"]
+        rel = compact["relational_context"]["eleanor"]
+        self.assertEqual(rel["direction"], {"observer": "eleanor", "subject": "pc"})
+        self.assertEqual(rel["trust"]["claim_id"], 3)
+        self.assertEqual(rel["loyalty"]["claim_id"], 1)
+        self.assertEqual(rel["reciprocal_assessment"], "not-inferred")
+        cues = compact["contextual_reminders"]["eleanor"]
+        self.assertEqual(cues["active_agreements"], [])
+        outcome = cues["resolved_commitments"][0]
+        self.assertEqual(outcome["status"], "broken")
+        self.assertEqual(outcome["issuer"], "pc")
+        self.assertEqual(outcome["resolution_claim_ids"], [3])
+        self.assertEqual(cues, full["contextual_reminders"]["eleanor"])
+        self.assertTrue({1, 2, 3} <= {e["id"] for e in compact["dialogue_context"]})
+        self.assertEqual(state, before)
+        public = mythos.view(state)
+        self.assertNotIn("relational_context", public)
+        self.assertTrue(all("npc_reaction" not in e for e in public["dialogue"]))
+        mythos.verify(state)
+
+    def test_unassessed_trust_and_loyalty_are_not_neutral(self):
+        state = mythos.step(mythos.initial("boothbay", 42), "move:Harbor Diner")
+        rel = mythos.gm_context(state)["referee"]["relational_context"]["eleanor"]
+        self.assertIsNone(rel["trust"])
+        self.assertIsNone(rel["loyalty"])
+
     def test_player_objectives_are_confirmed_replayable_and_nonmechanical(self):
         state = mythos.initial("boothbay", 42)
         before = copy.deepcopy(state)

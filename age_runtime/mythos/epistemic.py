@@ -97,7 +97,8 @@ def record(state, rules, request, npc_available):
         if not rules.get("relational_continuity"):
             raise ValueError("relational continuity unavailable")
         reaction = request["reaction"]
-        if not isinstance(reaction, dict) or not reaction or set(reaction) - {"emotion", "intention", "attachment", "tension", "significance"}:
+        if not isinstance(reaction, dict) or not reaction or set(reaction) - {"emotion", "intention", "attachment", "tension", "significance",
+                "trust", "loyalty"}:
             raise ValueError("invalid NPC reaction fields")
         # This is the NPC's subjective response to this actual exchange,
         # not a new fact, promise, mechanical modifier or PC inner state.
@@ -313,5 +314,12 @@ def relational_projection(state, participants):
             if "significance" in reaction:
                 experiences.append({"claim_id": entry["id"], "at": entry["at"],
                                     "significance": reaction["significance"]})
-        result[npc] = {"current": current, "experiences": experiences}
+        # These are latest recorded subjective appraisals, not measured
+        # values or automatic DMs. The PC's reciprocal appraisal is not
+        # inferred; no NPC-to-NPC direction is implied.
+        result[npc] = {"current": current, "experiences": experiences,
+                       "direction": {"observer": npc, "subject": "pc"},
+                       "trust": copy.deepcopy(current.get("trust")),
+                       "loyalty": copy.deepcopy(current.get("loyalty")),
+                       "reciprocal_assessment": "not-inferred"}
     return result
