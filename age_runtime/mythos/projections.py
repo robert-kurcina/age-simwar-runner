@@ -214,6 +214,10 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
         packet["referee"]["native_character_context"] = native_character_context(state, relevant)
         if "institution_context" in rules:
             packet["referee"]["institution_context"] = participant_profiles.narrative_institution_projection(rules["institution_context"], relevant)
+    from age_runtime.mythos import fear_cascades
+    cascade = fear_cascades.projection(state, rules)
+    if cascade is not None:
+        packet["referee"]["fear_cascades"] = cascade
     packet["referee"]["fidelity_review"] = fidelity_review(state)
     if compact:
         compact_history(packet)
