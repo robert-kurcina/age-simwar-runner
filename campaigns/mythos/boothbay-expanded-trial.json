@@ -3604,6 +3604,82 @@
     "sleep_location": "Sailor's Rest Boarding House",
     "sleep_cost_cents": 150
   },
+  "mystery_graph": {
+    "version": 1,
+    "threads": {
+      "missing_person": {
+        "question": "What happened to the missing people, and which records actually concern the same person?",
+        "depth": "personal",
+        "evidence": [
+          "badge_found",
+          "eleanor_disappearance",
+          "register_discrepancy",
+          "call_report"
+        ],
+        "related": [
+          "human_changes",
+          "communications"
+        ],
+        "clocks": [
+          "medical_scrutiny"
+        ],
+        "review": "Do not conflate Eleanor's brother with the census taker. Compare identities and dates; a voice is not identification. Preserve unresolved disappearance."
+      },
+      "human_changes": {
+        "question": "What explains reported physiological changes?",
+        "depth": "ecological",
+        "evidence": [
+          "eleanor_changes",
+          "medical_report",
+          "ecological_account_basis"
+        ],
+        "related": [
+          "missing_person",
+          "wet_ecology"
+        ],
+        "clocks": [
+          "medical_scrutiny"
+        ],
+        "review": "A report is not diagnosis; distinguish exposure, symbiosis and ordinary illness. No universal infection or instant transformation."
+      },
+      "wet_ecology": {
+        "question": "How do the observed coastal organisms and altered animals interact?",
+        "depth": "ecological",
+        "evidence": [
+          "tide_inference",
+          "catch_observation",
+          "ecological_account_basis",
+          "kelp_signal",
+          "crab_transport",
+          "pack_observation"
+        ],
+        "related": [
+          "human_changes",
+          "communications"
+        ],
+        "clocks": [
+          "fragment_dispersal",
+          "pack_foraging",
+          "local_precaution"
+        ],
+        "review": "Compare wet and detached tissue, timing and habitat. Association is not causal proof. Consider implications for infrastructure and trade."
+      },
+      "communications": {
+        "question": "What accounts for the reported disconnected-circuit voice and the contradictory record?",
+        "depth": "technological",
+        "evidence": [
+          "call_report",
+          "register_discrepancy"
+        ],
+        "related": [
+          "missing_person",
+          "wet_ecology"
+        ],
+        "clocks": [],
+        "review": "Revisit records if independent evidence becomes available; neither Q-Shift nor caller identity is established by this report."
+      }
+    }
+  },
   "fear_cascades": {
     "version": 1,
     "nodes": {

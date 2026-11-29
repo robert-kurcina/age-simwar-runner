@@ -123,6 +123,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
     fear_behavior.validate(rules)
     narrative_events.validate_dated(rules)
     epistemic.validate_propositions(rules)
+    from age_runtime.mythos import mystery_graph
+    mystery_graph.validate(rules)
     proposals.validate_local(rules)
     if "bounded_waiting" in rules:
         waits = rules["bounded_waiting"]

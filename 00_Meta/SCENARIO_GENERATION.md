@@ -110,3 +110,5 @@ Opt in with `"dynamic_negotiation": true` and existing validated resource_transf
 ## Fear! scientific horror and causal cascades
 
 For Fear! scenarios use [the causal cascade contract](../docs/fear-causal-cascades.md). Configure independent alien ecology, competing co-opted interests, actual disclosure and proportionate historically grounded institutional response. Use existing delayed clocks, prerequisites, exclusions and visibility; record actual causal basis and GM review per node. Do not equate writing an account with delivering it, or delivery with corroboration. Preserve scientific naturalism and player-dependent consequences.
+
+For Fear!, follow the [scientific mystery doctrine](../docs/fear-mystery-doctrine.md): explicitly establish Frame and dated baseline, canonical mechanism, manifestations, interpretations and limitations. Configure reviewed mystery threads using existing proposition and clock references; do not treat related threads as established causation. No invented Shift semantics or inherently unknowable explanation.

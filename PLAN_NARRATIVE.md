@@ -858,3 +858,7 @@ Boothbay v87 integrates the pinned Book VII Stun Damage rules with the existing 
 ## Fear! causal cascade increment — 2026-11-29
 
 Author-approved differentiator: alien ecology/technology, co-opted interests, disclosure and independent institutional responses. Codify with existing Event Clocks and private derived GM projection; Boothbay pilot binds seven existing clocks. Next: reviewed executable countermeasure/referral/outsider response branches, actual report receipt, contrasting trajectories and source review; reconcile Ram Island and Castine, deepen The Last Dry Road. No automatic global knowledge, military response, forced horror, parallel strategic simulation or second scheduler. Drama Dice and native psychology qualification remain pending. CI and actual play not yet verified.
+
+## Mystery continuity increment — 2026-11-29
+
+Fear! doctrine proposed in vault-fear #2. General derived Mystery Graph pilot: four Boothbay threads, private GM recall and candidate callbacks, no second truth ledger. Explicit Frame selection required for future admission; no runtime cross-Frame transfer. Next: canonical Shift source review, source library, executable institutional/cooptation cascades, Ram Island/Castine reconciliation, Last Dry Road completion and actual gameplay qualification. Drama Dice and psychology work remain pending. CI unverified.
