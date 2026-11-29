@@ -68,13 +68,17 @@ def load(sid):
                 bite = profile["traits"].get("Bite")
                 if type(bite) is not int or not 1 <= bite <= 3:
                     raise ValueError("native Bite Trait required")
-                # Book VII disengagement REF v CCA, +1D for escape,
-                # represented as TN adjustment in the bounded Narrative mode.
-                approach["test"]["fixed_dm"] = 3 - dxd.denizen_attribute_dm(cca)
+                weapon = profile.get("natural_weapons", {}).get("bite", {})
+                if (weapon.get("trait") != "Bite" or weapon.get("base_dice") != 1
+                        or weapon.get("damage_dm") != 0 or weapon.get("muscle_powered") is not True):
+                    raise ValueError("unsupported reviewed natural weapon rating")
+                # NPC CCA raises the narrative TN; the escape bonus remains a die.
+                approach["test"]["fixed_dm"] = -dxd.denizen_attribute_dm(cca)
+                approach["test"]["disengagement_bonus"] = 1
                 approach["contact_attack"] = {
                     "species": species, "cca_dm": dxd.denizen_attribute_dm(cca),
                     "str_dm": dxd.denizen_attribute_dm(profile["attributes"]["STR"]),
-                    "bite": bite,
+                    "bite": bite, "base_dice": weapon["base_dice"],
                 }
             if "denizen_adhesion" in approach:
                 species = approach["denizen_adhesion"]
