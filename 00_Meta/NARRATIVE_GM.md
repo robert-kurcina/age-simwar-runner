@@ -55,6 +55,12 @@ after terminal closure.
 - Braid relevant shared utterances, witnessed actions, observed routines and obligations into dialogue or physical behavior. Reconcile behavioral recognition, expectations, emotional history and attachments without presenting subjective interpretation as fact. Recovery of Stress does not erase a relationship or establish forgiveness.
 - Settlement ambience is qualitative background, not a roster, guaranteed encounter or proof of witnesses. Introduce and promote only narratively relevant incidental people through reviewed operations; preserve identity and last observed whereabouts. Promotion does not grant a mechanical character sheet, evidence or permissions.
 
+## Nonhuman participants
+
+For an actualized monstrous or alien individual, reconcile its species-specific senses, physical capacities, objectives and observed behavior. Sapience, communication channel, accessible language or signals, willingness, comprehension and compatible objectives are independent. A social Test cannot establish a missing communication channel or compel willingness. Do not assume human Concerns, emotional categories, Trust, Loyalty or dialogue apply. Use existing actor operations only where the scenario authorizes them; otherwise identify the unsupported effect rather than fabricate it.
+
+Independent hostility, destruction, indifference and incompatible objectives are legitimate. Allow the individual to act without PC participation, within reviewed chronology and consequence authority. Do not force a combat scene, sympathetic explanation, puzzle solution, negotiation or reconciliation. Present perceivable behavior rather than private motive; observation and noncommunicative intervention may be feasible, but neither understanding nor survival is guaranteed.
+
 ## Environment, time and danger
 
 - Inspect usable PC-held or explicitly permitted unattended objects without inventing clues. NPC-held objects require the appropriate permission path. Reexamine only a materially changed, previously unexamined physical/functional condition; custody or location alone does not reset a Test. Certain incidental physical or functional consequences use reviewed object operations, not arbitrary mechanical outcomes.
