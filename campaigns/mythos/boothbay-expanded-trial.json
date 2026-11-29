@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "bounded_waiting": [
     10,
     30,
@@ -367,7 +367,8 @@
         "paperwork",
         "tide_clue",
         "water_warning",
-        "ecological_tide_pattern"
+        "ecological_tide_pattern",
+        "ecological_account_basis"
       ],
       "interval_seconds": 3600,
       "activity": "active"
@@ -1623,6 +1624,30 @@
         "landing_pattern"
       ],
       "discovery": "The mat catches loose material mechanically; it does not reach for the dry steps. You identify a clear upper approach."
+    },
+    {
+      "id": "compare_catch_and_landing",
+      "label": "Compare your notes on the catch and the fouled landing",
+      "location": "Harbor Docks",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "catch_record",
+        "landing_pattern"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Reasoning",
+        "tn": 7,
+        "significance": "important",
+        "decision": false
+      },
+      "grant": [
+        "ecological_account_basis"
+      ],
+      "discovery": "Your two observations support a provisional account of unusual coastal growth adhering to material and associated with coordinated animal movement. The evidence does not establish that the growth caused the coordination, or that both observations involve the same organism.",
+      "failure_observation": "You cannot yet distinguish a common biological cause from coincidence. Your original observations remain intact."
     },
     {
       "id": "advise_vane_landing",
@@ -3922,6 +3947,12 @@
       "text": "The municipal register contains an entry attributed to the missing man after his recorded departure.",
       "kind": "fact",
       "flag": "register_record",
+      "initial_knowers": []
+    },
+    "ecological_account_basis": {
+      "text": "Independent catch and landing observations support reporting a possible association with coastal growth; causation and species identity remain unverified.",
+      "kind": "inference",
+      "flag": "ecological_account_basis",
       "initial_knowers": []
     },
     "kelp_signal": {
