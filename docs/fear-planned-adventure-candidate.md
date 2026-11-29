@@ -1,0 +1,60 @@
+# Fear! planned adventure experiment — The Last Dry Road
+
+Status: author-review design candidate, not a registered scenario or completed evidence review. This public design sketch contains newly authored fictional circumstances and public runner design references, not private setting-source excerpts. A private executable candidate and independently chosen evidence requirements must be reviewed before registration.
+
+## Experimental question
+
+Can a short Fear! adventure produce meaningful psychological duress through a consequential professional obligation, an endangered community, independent nonhuman behavior and conflicting uses of limited time, while allowing competent intervention, earned relief and withdrawal? Use native DXD rather than a new horror subsystem. Distinguish this from Boothbay's journalist-led investigation: an identifiable practical task is available at opening, and evidence is valuable principally because it informs action.
+
+## Proposed premise
+
+Autumn 1927, a newly authored fictional coastal settlement in the wider Maine region, separate from Boothbay's established map and NPCs. A small tidal drainage station protects a low-lying workers' settlement and access to its dry road. A colony of unfamiliar wet growth has fouled an intake. Rising water will compromise the low route unless drainage is restored or the settlement is evacuated early. One recognizable Ravelhound is foraging along the wet margin; it repeatedly approaches trapped prey at the intake, and may disturb loose equipment or obstruct access as an independent consequence of feeding and territorial behavior. It is not a human interlocutor, intentional saboteur or unavoidable combat encounter. Neither unfamiliarity nor a warning posture establishes a physical attack.
+
+The protagonist is a proposed maintenance craft worker with actual access to the station and a professional responsibility for its operation. The player determines how much personal importance that responsibility acquires. A foreperson has obligations to workers and the employer; a resident needs assistance getting dependents to dry ground; neither automatically obeys the PC. Specific names, relationships, gear, permissions, native profile and job-specific skill specializations require author/native review. No mandated relative, guilt, heroism or previous trauma. A contrasting rescue-oriented character may prioritize safe evacuation over equipment repair, but must not inherit the worker's authority or training. A common scenario should support both profiles only if their opening circumstances and native permissions are valid.
+
+## Candidate Event sheet
+
+| ID | State/cause | Independent development | Possible change |
+|---|---|---|---|
+| intake_obstruction | Established fouled intake; mechanical obstruction, not a new biological power | Drainage remains restricted until clearance or verified alternative drainage | Dry-side inspection and appropriately authorized clearance |
+| route_loss | Finite time to rising water; blocked drainage exposes low road | If drainage is not restored by the deadline, low route becomes inaccessible | Early repair, early evacuation, dry alternate approach |
+| foraging_individual | Established Ravelhound feeding near intake; identifiable by a distinctive natural mark (authored detail) | Approaches prey on its own schedule; may remain near wet access or withdraw if circumstances change | Avoidance, distance, changed access, waiting at real cost; no guaranteed deterrence |
+| evacuation | Residents' actual need for assistance; foreperson and residents have independent priorities | Available assistance and route conditions determine whether departure is practical | Grounded coordination, direct help, early action; no automatic mass rescue |
+| relief | Safe dry site exists if reachable | Recovery depends on actual safety, duration and authorized activity | Retreat or completion; lasting Stress need not vanish |
+
+All times below are proposed simulation values, not historical tide predictions. Opening 08:00; local drainage deadline 12:00; bounded conclusion 16:00. The hidden causal structure must freeze before play. Neither gate traversal nor a new Q-Shift connection is needed. Local occurrence of the two denizens is newly authored, subject to setting review, not established regional canon outside Boothbay.
+
+## Representative opportunities and native authority
+
+- Inspect the obstruction from the dry side. A grounded certain observation or native Test may distinguish physical blockage from a failed pump; do not guarantee mechanism beyond observable evidence.
+- Attempt clearance through a reviewed craft capability, with actual tools and access. Candidate native basis: Craft > Tradecraft; verify specialization, level, Test attribute and package pricing before admission. A failed method need not destroy the station or injure the PC. An unsafe wet approach may warrant native Bravery (Harm or Risk) only if its actual exposure meets that trigger.
+- Coordinate early evacuation using actual authority, communication and feasible routes; a PC without craft training may still pursue this. Do not make repair the only success route. Resident consent and physical assistance are separate from persuasion.
+- Observe the individual from a safe vantage, wait, or avoid its feeding area. No social Test without a channel; no guaranteed violence. A directly witnessed unexpected injury would warrant native Fear (Brutality) if and only if actually established, not simply seeing an unfamiliar animal.
+- Communicate difficult news to a person with an established relevant relationship where native Rectitude applies. Do not impose it on every warning. Stress from meaningful loss or prolonged hostile exposure requires reviewed native authority, not an arbitrary increment on every failed repair.
+- Choose safety and rest. Native Fear relief and Stress recovery are distinct; no recovery while actively endangered and no invented penalties from ordinary concern.
+
+## Minimal executable representation to investigate
+
+Reuse existing timed conditional Event Clocks, location/route eligibility, native Test actions, danger Beats only where actually necessary, scoped propositions, local proposals, actor objectives and existing concern/recovery handling. Candidate clock route_loss: 4 one-hour segments from opening, excludes drainage_restored; when complete grant low_route_closed. Use a separate dated observation or reviewed clock for independent foraging; no actor event should require the PC to be present merely to occur. A hidden closure flag may not be narrated as observed at a remote location. The dry route must remain genuinely independent. Verify boundary ordering: completion at the deadline may be too late under existing event-before-action semantics; disclose that rule and test just-before and exact-deadline cases.
+
+Avoid implementing both a clock and an independent duplicate timer for the same consequence. Do not represent threatened lives by an unsupported flag that automatically kills offscreen NPCs. If actual evacuation progress, route closure or individual movement cannot be represented by the existing schema with appropriate causal authority, record the gap and implement only the narrow necessary behavior. Do not advertise physical repair or combat until native effects are reviewed.
+
+## Qualification trajectories
+
+| Trajectory | Required observation |
+|---|---|
+| Early practical intervention | Native capability matters; restore drainage before cutoff; avoid unnecessary encounter, preserve earned success |
+| Evacuation first | Legitimate alternate objective and consequence without repairing the station |
+| Inaction | Independent water/foraging development; no teleporting animal or compulsory confrontation |
+| Pressure and recovery | At least one naturally eligible native Morale/Concern trigger; examine failed and successful resolution as supported, genuine safe alternative and persistence of Stress |
+| Character comparison | Same causal event, distinct actual permissions and native capabilities; no invented expertise |
+| Unexpected strategy | Review a non-catalog intent and an infeasible request; preserve rejected state and offer grounded alternatives where possible |
+| Restart and replay | Compare actual checkpoints, private/public projections, terminal guards and exact replay; fresh Chat transfer remains separately unverified |
+
+These are counterexamples and acceptance observations, not scripted player choices or mandatory outcomes in a live session. The experiment need not produce a combat encounter, injury, death, gate discovery or insanity. Do not guarantee a failed Morale roll.
+
+## Source and admission status
+
+The authorized Fear! vault is now accessible at revision 7c4be0d7aa14c63ee677c8f4a471aba44dc69505. Reviewed the setting foundation and Glass Kelp/Ravelhound entries for applicability; their existing limits constrain the proposed encounter. Native Sarna Len Book VII (blob 98de48db8458ba54826f0687a26faa9fc4444029) distinguishes immediate Fear and persistent Stress and defines Morale triggers. Book IV includes Craft > Tradecraft in Service-related work; exact occupational package, specialization and native cost remain unresolved. The proposed date, site, mechanical layout, hydrology, residents, job roles and individual denizen occurrence are authored candidates, not verified historical or canonical facts. A period-appropriate engineering review is required before actual repair/evacuation claims are accepted.
+
+Before requesting playable admission, produce a private complete candidate configuration and independent trusted requirements, run the existing configuration-evidence review against actual pinned source owners, verify native character bindings and scenario mechanics, and obtain author approval. No evidence report, executable scenario, new resolver or actual gameplay qualification is claimed here. The public catalog remains unchanged.
