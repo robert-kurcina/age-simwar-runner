@@ -29,6 +29,10 @@ def resolve(state, rules, action, digest):
     contextual, context_dm, emotional_triggers = dxd_context.effects(state, action, spec)
     mods = dxd_modifiers.totals(gathered)
     condition = dxd_conditions.penalty_dice(pc["concerns"], decision=spec.get("decision", False))
+    # Narrative application is limited to actual consequential safety/risk decisions.
+    fear_penalty = (1 if rules.get("compulsory_fear") and pc["morale"]["fear"] == 1
+                    and spec.get("decision", False) else 0)
+    condition += fear_penalty
     if "injury" in pc:
         condition += dxd_injury.penalty_dice(pc["injury"])
     physical = dxd_physical_disability.penalties(pc.get("injury", {}), spec)
@@ -103,7 +107,7 @@ def resolve(state, rules, action, digest):
     dxd_context.record(state, emotional_triggers, result)
     pc["tests"].append({"turn": state["turn"], "action": action["id"],
                         "inputs": args, "components": {"attribute": attr, "skill": skill,
-                        "condition_penalty_dice": condition, **({"physical_location_penalties": physical} if physical else {}), "relationship": hook,
+                        "condition_penalty_dice": condition, **({"fear_penalty_dice": fear_penalty} if rules.get("compulsory_fear") else {}), **({"physical_location_penalties": physical} if physical else {}), "relationship": hook,
                         **({"emotional_commitment": emotional_dm, "commitment_leverage": leverage_dm} if "commitments" in pc else {}),
                         "inspiration": inspiration_dm, "emicted": emicted, "psychology": psychology, "progression": progression_dm},
                         "gathered": gathered, **({"character_hook": copy.deepcopy(action["character_hook"])} if "character_hook" in action else {}), **({"contextual": contextual, "npc_gathered": npc_gathered} if "character_profiles" in state else {}), "net_bonus": bonus, "net_penalty": penalty,
