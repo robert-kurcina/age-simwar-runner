@@ -165,6 +165,50 @@ class NarrativeConsolidationTests(unittest.TestCase):
         else:
             self.fail("No successful expanded catch intervention")
 
+    def test_boothbay_journalist_synthesizes_independent_evidence(self):
+        _, rules = mythos.load("boothbay-expanded")
+        report = next(a for a in rules["actions"] if a["id"] == "report")
+        self.assertIn("ecological_account_basis", report["requires_any_flags"])
+        for seed in range(100):
+            s = mythos.initial("boothbay-expanded", seed)
+            self.assertNotIn("compare_catch_and_landing",
+                             {a["id"] for a in mythos.options(s, rules)})
+            s = mythos.step(s, "inspect_returning_catch")
+            if "catch_access" not in s["flags"]:
+                continue
+            s = mythos.step(s, "document_returning_catch")
+            if "catch_record" not in s["flags"] or s["ending"]:
+                continue
+            self.assertNotIn("compare_catch_and_landing",
+                             {a["id"] for a in mythos.options(s, rules)})
+            for _ in range(2):
+                s = mythos.step(s, "wait:120")
+            s = mythos.step(s, "examine_fouled_landing")
+            if "landing_pattern" not in s["flags"]:
+                continue
+            offered = {a["id"]: a for a in mythos.options(s, rules)}
+            self.assertIn("advise_vane_landing", offered)
+            self.assertIn("compare_catch_and_landing", offered)
+            self.assertEqual(offered["compare_catch_and_landing"]["test"]["skill"],
+                             "Reasoning")
+            self.assertFalse(mythos.action_prerequisites(s, rules, report))
+            result = mythos.step(s, "compare_catch_and_landing")
+            self.assertIn("catch_record", result["flags"])
+            self.assertIn("landing_pattern", result["flags"])
+            mythos.verify(result)
+            if "ecological_account_basis" not in result["flags"]:
+                self.assertFalse(mythos.action_prerequisites(result, rules, report))
+                continue
+            self.assertTrue(mythos.action_prerequisites(result, rules, report))
+            self.assertNotIn("written_account", result["flags"])
+            self.assertNotIn("ecological_account_basis", s["flags"])
+            self.assertIn("advise_vane_landing",
+                          {a["id"] for a in mythos.options(result, rules)})
+            mythos.verify(s)
+            break
+        else:
+            self.fail("No successful journalist evidence synthesis trajectory")
+
     def test_expanded_boothbay_opening_context_and_baseline(self):
         base = mythos.initial("boothbay", 42)
         expanded = mythos.initial("boothbay-expanded", 42)
