@@ -563,7 +563,8 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
             boundary = min(boundary, cursor + timedelta(seconds=awakening))
         span = int((boundary - cursor).total_seconds())
         before = dxd_conditions.degrees(pc["concerns"])["stress"]
-        actual = span if mode == "incapacitated" else dxd_conditions.advance_activity(pc["concerns"], clock, span, mode, safe=safe,
+        interval_safe = safe and (not rules.get("compulsory_fear") or fear_behavior.safe(state, rules))
+        actual = span if mode == "incapacitated" else dxd_conditions.advance_activity(pc["concerns"], clock, span, mode, safe=interval_safe,
                                                  seed=state["seed"], attributes=pc["attributes"])
         awakened = False
         if "hitpoints" in pc:
@@ -573,14 +574,18 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
             dxd_injury.advance(injury, actual)
             regime = rules.get("injury_recuperation", {}).get("regime")
             if regime:
-                eligible = (safe and mode in ("rest", "quiet", "sleep") and engaged is None
+                eligible = (interval_safe and mode in ("rest", "quiet", "sleep") and engaged is None
                             and injury["capacity"] > injury["injury"] > 0
                             and state["location"] in rules["injury_recuperation"]["locations"])
                 recovered = dxd_injury.recuperate(injury, actual,
                     regime="post_dying" if injury.get("ever_dying") else regime, eligible=eligible)
                 if recovered:
                     state["observations"].append(f"Extended recuperation restored {recovered} Bodypoints.")
-        dxd_morale.calm(pc["morale"], safe=safe and (not rules.get("compulsory_fear") or fear_behavior.safe(state, rules)), stress_degrees_removed=max(0, before - dxd_conditions.degrees(pc["concerns"])["stress"]))
+        if rules.get("compulsory_fear"):
+            dxd_morale.calm(pc["morale"], safe=safe and fear_behavior.safe(state, rules),
+                            stress_degrees_removed=max(0, before - dxd_conditions.degrees(pc["concerns"])["stress"]))
+        else:
+            dxd_morale.calm(pc["morale"], safe=safe, stress_degrees_removed=before - dxd_conditions.degrees(pc["concerns"])["stress"])
         cursor += timedelta(seconds=actual)
         state["time"] = cursor.isoformat()
         npc_time.advance(state, rules, actual, engaged=engaged)
@@ -591,6 +596,8 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
         medical.interrupt_unavailable(state, rules, npc_available, engaged=engaged, moving=mode == "travel")
         timed_details.resolve(state, rules, cursor, npc_available, establishment.local_entities)
         npc_agenda.observe_boundary(state, rules, engaged=engaged)
+        if mode != "travel":
+            fear_behavior.calm_at_safety(state, rules)
         if injury and dxd_injury.projection(injury)["status"] == "dead":
             reason = "character_death"
             break
@@ -828,7 +835,7 @@ def _step(state, rules, action, proposal=None, commitment=None):
         before = dxd_conditions.degrees(concerns)["stress"]
         if not clock:
             dxd_conditions.recover(concerns, a.get("local_seconds", a["duration_seconds"]) // 60, **a.get("recovery", {}))
-        dxd_morale.calm(state["dxd"]["morale"], safe=a.get("recovery", {}).get("safe", False),
+        dxd_morale.calm(state["dxd"]["morale"], safe=a.get("recovery", {}).get("safe", False) and (not rules.get("compulsory_fear") or fear_behavior.safe(state, rules)),
                         stress_degrees_removed=before - dxd_conditions.degrees(concerns)["stress"])
         if success and "morale_success" in a:
             hazard = a["morale_success"]
