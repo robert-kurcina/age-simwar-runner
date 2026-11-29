@@ -205,6 +205,18 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertNotIn("pack_observed", state["flags"])
         mythos.verify(state)
 
+    def test_boothbay_warning_does_not_establish_physical_contact(self):
+        story, rules = mythos.load("boothbay-expanded")
+        warning = rules["danger_beats"]["beat:pack_warning"]
+        for approach in warning["approaches"].values():
+            self.assertEqual(approach.get("resolved_injury_on_dof",
+                                         warning.get("resolved_injury_on_dof", 0)), 0)
+            self.assertNotIn("contact_attack", approach)
+        self.assertNotIn("beat:pack_disengage", rules["danger_beats"])
+        self.assertNotIn("approach_pack_cover", {a["id"] for a in rules["actions"]})
+        state = mythos.initial("boothbay-expanded", 42)
+        mythos.verify(state)
+
     def test_boothbay_second_pass_denizen_traits(self):
         from age_runtime.core import dxd
         self.assertEqual(dxd.denizen_attribute_dm(-9), -8)
