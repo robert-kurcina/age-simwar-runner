@@ -154,6 +154,24 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertNotIn("pack_observed", state["flags"])
         mythos.verify(state)
 
+    def test_boothbay_second_pass_denizen_traits(self):
+        from age_runtime.core import dxd
+        self.assertEqual(dxd.denizen_attribute_dm(-9), -8)
+        self.assertEqual(dxd.denizen_attribute_dm(4, bracketed=True, combat=False), -5)
+        self.assertEqual(dxd.denizen_attribute_dm(4, bracketed=True), -2)
+        with self.assertRaises(ValueError):
+            dxd.attribute_dm(-9)
+        story, rules = mythos.load("boothbay-expanded")
+        species = story["zoological_context"]
+        self.assertIn("Armor > Chiton", species["knuckle_crab"]["native_denizen"]["traits"])
+        self.assertNotIn("Claws", species["knuckle_crab"]["native_denizen"]["traits"])
+        self.assertIn("Pincer", story["zoological_trait_extensions"])
+        approaches = rules["danger_beats"]["beat:fouled_landing"]["approaches"]
+        self.assertEqual(approaches["release_caught_gear"]["test"]["fixed_dm"], -2)
+        self.assertNotIn("fixed_dm", approaches["steady"]["test"])
+        self.assertIn("landing_gear_caught", approaches["release_caught_gear"]["requires_flags"])
+        mythos.verify(mythos.initial("boothbay-expanded", 42))
+
     def test_boothbay_native_denizen_profiles_and_detection_binding(self):
         story, rules = mythos.load("boothbay-expanded")
         species = story["zoological_context"]
