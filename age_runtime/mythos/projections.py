@@ -218,6 +218,10 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     cascade = fear_cascades.projection(state, rules)
     if cascade is not None:
         packet["referee"]["fear_cascades"] = cascade
+    from age_runtime.mythos import mystery_graph
+    mysteries = mystery_graph.projection(state, rules)
+    if mysteries is not None:
+        packet["referee"]["mystery_graph"] = mysteries
     packet["referee"]["fidelity_review"] = fidelity_review(state)
     if compact:
         compact_history(packet)
@@ -414,6 +418,13 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
         ref["native_character_context"] = native_character_context(state, relevant)
         if "institution_context" in rules:
             ref["institution_context"] = participant_profiles.narrative_institution_projection(rules["institution_context"], relevant)
+    from age_runtime.mythos import fear_cascades, mystery_graph
+    cascade = fear_cascades.projection(state, rules)
+    if cascade is not None:
+        ref["fear_cascades"] = cascade
+    mysteries = mystery_graph.projection(state, rules)
+    if mysteries is not None:
+        ref["mystery_graph"] = mysteries
     ref["fidelity_review"] = fidelity_review(state)
     if compact:
         compact_history(packet)
