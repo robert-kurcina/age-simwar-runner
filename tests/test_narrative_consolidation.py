@@ -246,6 +246,23 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertNotIn("institution_context", gm["player_surface"])
         mythos.verify(expanded)
 
+    def test_boothbay_qshift_foundation_is_referee_only(self):
+        import json
+        state = mythos.initial("boothbay-expanded", 42)
+        public = mythos.view(state)
+        for compact in (False, True):
+            packet = mythos.gm_context(state, compact=compact)
+            basis = packet["referee"]["dramatic_guidance"]["causal_basis"]
+            self.assertIn("40 kya", basis)
+            self.assertIn("MEMSics", basis)
+            self.assertIn("Q-Shift gate deep offshore", basis)
+            self.assertIn("several dozen Frame Parallels", basis)
+            self.assertNotIn("MEMSics", json.dumps(packet["player_surface"]))
+            self.assertNotIn("Q-Shift", json.dumps(packet["player_surface"]))
+        self.assertNotIn("MEMSics", json.dumps(public))
+        self.assertNotIn("Q-Shift", json.dumps(public))
+        mythos.verify(state)
+
     def test_boothbay_naturalistic_ecology_binding(self):
         story, rules = mythos.load("boothbay-expanded")
         self.assertEqual(len(story["zoological_context"]), 12)
