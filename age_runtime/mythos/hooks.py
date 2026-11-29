@@ -62,7 +62,13 @@ def voluntary_offers(state, rules, action):
         return []
     persistent = circumstances(state, rules, action)
     replaced = {p.get("replaces") for p in persistent}
-    # Persistent adverse circumstances are compulsory, not voluntary offers.
+    # Persistent and other compulsory adverse effects take precedence.
+    if any(h["dm"] < 0 for h in persistent) or any(
+            h["dm"] < 0 and not h["emphasis"] and h["id"] not in replaced
+            for h in offers(state, rules, action)):
+        return []
+    # A reviewed voluntary Hook must specify a distinct character fact. If
+    # it identifies a native Trait, do not duplicate a controlling penalty.
     return [h for h in offers(state, rules, action)
             if h["emphasis"] and h["dm"] < 0 and h["id"] not in replaced
             and not any(e["id"] == h["id"] and e["scene"] == scene_key(state)
