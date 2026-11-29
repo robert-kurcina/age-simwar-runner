@@ -36,7 +36,25 @@ def load(sid):
         if len(ids) != len(set(ids)) or not set(ids) <= set(library["species"]):
             raise ValueError("invalid regional species references")
         story["zoological_context"] = {key: library["species"][key] for key in ids}
-    return story, read(ROOT / entry["rules"])
+    rules = read(ROOT / entry["rules"])
+    # A bounded native Trait-to-Narrative-Test binding, not creature combat.
+    # Only authored unnoticed-movement approaches may opt into this mapping.
+    for beat in rules.get("danger_beats", {}).values():
+        for approach in beat["approaches"].values():
+            if "denizen_detection" not in approach:
+                continue
+            species = approach["denizen_detection"]
+            ecology = story.get("regional_ecology", {})
+            if (species not in ecology.get("active_species", [])
+                    or beat["location"] not in ecology["locality"].get(species, [])
+                    or not approach["test"].get("narrative")
+                    or "fixed_dm" in approach["test"]):
+                raise ValueError("invalid denizen detection binding")
+            detect = story["zoological_context"][species]["native_denizen"]["traits"].get("Detect")
+            if type(detect) is not int or detect < 1:
+                raise ValueError("native Detect Trait required")
+            approach["test"]["fixed_dm"] = -detect
+    return story, rules
 
 def npc_profiles(story, rules):
     """Bind active NPCs to original authored identities and capabilities."""

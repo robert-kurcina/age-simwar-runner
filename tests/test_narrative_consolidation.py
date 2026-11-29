@@ -154,6 +154,56 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertNotIn("pack_observed", state["flags"])
         mythos.verify(state)
 
+    def test_boothbay_native_denizen_profiles_and_detection_binding(self):
+        story, rules = mythos.load("boothbay-expanded")
+        species = story["zoological_context"]
+        pack = species["ravelhound"]["native_denizen"]
+        crab = species["knuckle_crab"]["native_denizen"]
+        self.assertEqual(pack["traits"]["Detect"], 2)
+        self.assertEqual(pack["calculated"]["hitpoints"], 15)
+        self.assertEqual(crab["calculated"]["hitpoints"], 2)
+        self.assertEqual(crab["attributes"]["SIZ"], -9)
+        self.assertIn("INT", pack["bracketed"])
+        self.assertNotIn("Swarm-mentality", crab["traits"])
+        self.assertIsNone(species["glass_kelp"]["native_denizen"]["attributes"])
+        approach = rules["danger_beats"]["beat:pack_warning"]["approaches"]["unnoticed_withdrawal"]
+        self.assertEqual(approach["test"]["fixed_dm"], -pack["traits"]["Detect"])
+        self.assertNotIn("fixed_dm", rules["danger_beats"]["beat:pack_warning"]["approaches"]["withdraw"]["test"])
+        mythos.verify(mythos.initial("boothbay-expanded", 42))
+
+    def test_boothbay_species_encounters_and_safe_alternatives(self):
+        from age_runtime.mythos import beats
+        story, rules = mythos.load("boothbay-expanded")
+        for name in ("glass_kelp", "knuckle_crab", "ravelhound"):
+            self.assertEqual(len(story["zoological_context"][name]["encounters"]["modes"]), 3)
+        for seed in range(100):
+            s = mythos.initial("boothbay-expanded", seed)
+            for _ in range(2):
+                s = mythos.step(s, "wait:120")
+            self.assertIn("fouled_landing", s["flags"])
+            self.assertIn("beat:fouled_landing", {a["action"] for a in beats.available(s, rules)})
+            alternative = mythos.step(s, "examine_fouled_landing")
+            if "landing_pattern" not in alternative["flags"]:
+                continue
+            self.assertNotIn("beat:fouled_landing", {a["action"] for a in beats.available(alternative, rules)})
+            alternative = mythos.step(alternative, "advise_vane_landing")
+            if "landing_crew_warned" not in alternative["flags"]:
+                continue
+            alternative = mythos.step(alternative, "wait:60")
+            self.assertIn("crew_clear_landing", alternative["flags"])
+            alternative = mythos.step(alternative, "confirm_crew_landing")
+            self.assertIn("crew_landing_confirmed", alternative["flags"])
+            mythos.verify(alternative)
+            request = {"action": "beat:fouled_landing", "approach": "steady",
+                       "intent": "Retreat to the dry steps."}
+            danger = mythos.step(s, request["action"], request)
+            self.assertIn("landing_withdrawn", danger["flags"])
+            self.assertNotIn("crew_clear_landing", danger["flags"])
+            mythos.verify(danger)
+            break
+        else:
+            self.fail("No successful landing precaution route")
+
     def test_short_local_work_prevents_premature_session_exhaustion(self):
         from datetime import datetime, timedelta
         from age_runtime.mythos import proposals

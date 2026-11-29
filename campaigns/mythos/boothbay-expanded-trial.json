@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 4,
   "bounded_waiting": [
     10,
     30,
@@ -1601,6 +1601,210 @@
         "fragment_deposits_known"
       ],
       "discovery": "Adherent violet growth is present on damp material beyond the crossing. Whether the fragments will establish viable colonies remains unknown."
+    },
+    {
+      "id": "examine_fouled_landing",
+      "label": "Study the fouled landing from the upper steps",
+      "location": "Harbor Docks",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "fouled_landing"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "landing_pattern"
+      ],
+      "discovery": "The mat catches loose material mechanically; it does not reach for the dry steps. You identify a clear upper approach."
+    },
+    {
+      "id": "advise_vane_landing",
+      "label": "Show Vane the clear approach and ask him to redirect the crew",
+      "location": "Harbor Docks",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "vane",
+      "requires_flags": [
+        "landing_pattern"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "landing_crew_warned"
+      ],
+      "relationship": {
+        "vane": 1
+      },
+      "discovery": "Vane agrees to use the upper landing while the lower one is fouled."
+    },
+    {
+      "id": "study_crab_detour",
+      "label": "Check the dry detour around the crowded crossing",
+      "location": "Creek Inlet South",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "crabs_at_crossing"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "crab_detour"
+      ],
+      "discovery": "The raised dry path is clear. The animals are concentrating in damp debris rather than following people."
+    },
+    {
+      "id": "warn_elias_crossing",
+      "label": "Show Elias the clear detour and agree on access",
+      "location": "Creek Inlet South",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "elias",
+      "requires_flags": [
+        "crab_detour"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "elias_detour_known"
+      ],
+      "relationship": {
+        "elias": 1
+      },
+      "discovery": "Elias agrees to use the dry detour rather than push through the aggregation."
+    },
+    {
+      "id": "observe_pack_feeding",
+      "label": "Watch the feeding group from a separated approach",
+      "location": "Creek Inlet South",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "pack_feeding"
+      ],
+      "excludes_flags": [
+        "pack_inland"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "feeding_group_observed"
+      ],
+      "discovery": "Three animals feed on small prey and crushed crabs. One raises its head and the others shift position. They return to feeding when left undisturbed."
+    },
+    {
+      "id": "document_pack_warning",
+      "label": "Observe the inland animals' warning posture from a distance",
+      "location": "The Hollow Crown",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "pack_inland"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "pack_warning_known"
+      ],
+      "discovery": "Two animals hold position near feeding remains while a third retreats. Their attention follows movement near the cover, not every person in sight."
+    },
+    {
+      "id": "share_pack_route",
+      "label": "Explain the feeding-area detour to Eleanor",
+      "location": "Harbor Diner",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "eleanor",
+      "requires_any_flags": [
+        "pack_avoidance",
+        "pack_route_known",
+        "pack_warning_known"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "pack_warning_shared"
+      ],
+      "relationship": {
+        "eleanor": 1
+      },
+      "discovery": "Eleanor agrees to warn people heading toward the inlet about the animals and safer approaches."
+    },
+    {
+      "id": "confirm_crew_landing",
+      "label": "Check whether the crew has adopted the upper landing",
+      "location": "Harbor Docks",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "crew_clear_landing"
+      ],
+      "grant": [
+        "crew_landing_confirmed"
+      ],
+      "discovery": "The crew is using the upper steps. Their work continues without crossing the fouled lower landing."
+    },
+    {
+      "id": "confirm_inlet_detour",
+      "label": "Check the marked detour at the crossing",
+      "location": "Creek Inlet South",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "inlet_detour_shared"
+      ],
+      "grant": [
+        "inlet_detour_confirmed"
+      ],
+      "discovery": "A marker now directs people along the raised path, away from the crowded wet channel."
     }
   ],
   "resources": {
@@ -1687,6 +1891,35 @@
       "at": "1927-10-13T16:00:00",
       "grant": [
         "ravelhound_presence"
+      ]
+    },
+    {
+      "id": "fouled_landing",
+      "at": "1927-10-13T11:00:00",
+      "grant": [
+        "fouled_landing"
+      ],
+      "locations": [
+        "Harbor Docks"
+      ],
+      "observation": "A wet branching mat catches on the lower landing. The upper steps remain clear."
+    },
+    {
+      "id": "crabs_at_crossing",
+      "at": "1927-10-13T13:30:00",
+      "grant": [
+        "crabs_at_crossing"
+      ],
+      "locations": [
+        "Creek Inlet South"
+      ],
+      "observation": "Dozens of crabs crowd the low crossing; a dry detour remains available."
+    },
+    {
+      "id": "pack_feeding",
+      "at": "1927-10-13T16:30:00",
+      "grant": [
+        "pack_feeding"
       ]
     }
   ],
@@ -3092,7 +3325,7 @@
         "text": "Your inquiries have attracted official attention. You can explain yourself, seek another route, or leave."
       }
     ],
-    "adaptation": "Naturalistic Fear! adaptation; original AIMythos source retained separately. Extraordinary phenomena follow biological and physical constraints. New species records, topology and occupations provisional. No supernatural mechanisms, automatic infection or full animal combat.",
+    "adaptation": "Naturalistic Fear! adaptation; original AIMythos source retained separately. Extraordinary phenomena follow biological and physical constraints. New species records, topology and occupations provisional. No supernatural mechanisms, automatic infection or full animal combat. Encounter modes use existing local danger and native injury authority, not full creature combat. Encounter numbers are descriptive ranges, not spawned actors. Minor resolved injuries are explicit provisional scenario consequences.",
     "initial_frame": "town_inquiry",
     "frames": {
       "town_inquiry": {
@@ -3444,6 +3677,30 @@
       ],
       "grant": [
         "pack_inland"
+      ]
+    },
+    "crew_route": {
+      "name": "Crew changes landing",
+      "source": "Vane's agreed precaution",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "landing_crew_warned"
+      ],
+      "grant": [
+        "crew_clear_landing"
+      ]
+    },
+    "detour_notice": {
+      "name": "Elias shares detour",
+      "source": "Elias's local precaution",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "elias_detour_known"
+      ],
+      "grant": [
+        "inlet_detour_shared"
       ]
     }
   },
@@ -3956,6 +4213,183 @@
       "success_observation": "You leave the feeding area; the animals remain near their prey.",
       "failure_observation": "You hurry away across rough ground, shaken and winded. No animal contact is established.",
       "degree_observation": "You identify a clearer approach away from the animals."
+    },
+    "beat:fouled_landing": {
+      "location": "Harbor Docks",
+      "requires_flags": [
+        "fouled_landing"
+      ],
+      "excludes_flags": [
+        "landing_pattern",
+        "landing_withdrawn"
+      ],
+      "objective": "Leave the fouled lower landing without losing footing",
+      "stakes": "Failure risks fatigue and a minor resolved injury on a Degree of Failure; no infection is established.",
+      "terrain": "Slippery lower steps adjacent to a dry upper landing",
+      "objects": [
+        "Handrail",
+        "Upper steps"
+      ],
+      "seconds": 60,
+      "approaches": {
+        "steady": {
+          "description": "Use the handrail and retreat steadily",
+          "test": {
+            "attribute": "REF",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        },
+        "read_surface": {
+          "description": "Identify firm footing before retreating",
+          "test": {
+            "attribute": "INT",
+            "tn": 7,
+            "skill": "Investigate",
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        }
+      },
+      "grant": [
+        "landing_withdrawn"
+      ],
+      "grant_failure": [
+        "landing_withdrawn"
+      ],
+      "concern_failure": {
+        "fatigue": 1,
+        "stress": 1
+      },
+      "resolved_injury_on_dof": 1,
+      "success_observation": "You regain the dry steps without touching the mat.",
+      "failure_observation": "You slip while retreating, then regain the upper steps.",
+      "degree_observation": "You identify the firmer edge of the landing."
+    },
+    "beat:crab_crossing": {
+      "location": "Creek Inlet South",
+      "requires_flags": [
+        "crabs_at_crossing"
+      ],
+      "excludes_flags": [
+        "crab_detour",
+        "crab_crossing_resolved"
+      ],
+      "objective": "Leave the crowded crossing without trapping or trampling the animals",
+      "stakes": "Failure risks distress and a minor resolved pinch or fall injury on a Degree of Failure.",
+      "terrain": "Wet low crossing beside an open dry bank",
+      "objects": [
+        "Raised bank",
+        "Damp debris"
+      ],
+      "seconds": 60,
+      "approaches": {
+        "step_back": {
+          "description": "Step back onto the dry bank",
+          "test": {
+            "attribute": "REF",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        },
+        "read_aggregation": {
+          "description": "Identify a gap and move out without disturbing the cluster",
+          "test": {
+            "attribute": "INT",
+            "tn": 7,
+            "skill": "Investigate",
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        }
+      },
+      "grant": [
+        "crab_crossing_resolved"
+      ],
+      "grant_failure": [
+        "crab_crossing_resolved"
+      ],
+      "concern_failure": {
+        "stress": 1,
+        "fatigue": 1
+      },
+      "resolved_injury_on_dof": 1,
+      "success_observation": "You reach the bank; the crabs continue moving along the wet channel.",
+      "failure_observation": "You stumble among the crabs before reaching the bank.",
+      "degree_observation": "You identify a clear route around the aggregation."
+    },
+    "beat:pack_warning": {
+      "location": "The Hollow Crown",
+      "requires_flags": [
+        "pack_inland",
+        "pack_warning_known"
+      ],
+      "excludes_flags": [
+        "pack_warning_withdrawn"
+      ],
+      "objective": "Leave the animals' defended feeding area",
+      "stakes": "Failure risks fatigue and distress; a Degree of Failure can cause a resolved defensive-contact injury. The animals are not pursuing a human hunt.",
+      "terrain": "Uneven scrub near a feeding site with open retreat",
+      "objects": [
+        "Open approach",
+        "Low cover"
+      ],
+      "seconds": 60,
+      "approaches": {
+        "withdraw": {
+          "description": "Retreat without closing distance",
+          "test": {
+            "attribute": "REF",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        },
+        "read_posture": {
+          "description": "Use observed posture to select a route away from the feeding site",
+          "test": {
+            "attribute": "INT",
+            "tn": 7,
+            "skill": "Investigate",
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        },
+        "unnoticed_withdrawal": {
+          "description": "Withdraw behind existing cover without drawing the animals' attention",
+          "test": {
+            "attribute": "REF",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          },
+          "denizen_detection": "ravelhound",
+          "stakes": "The pack's native Detect Trait makes unnoticed withdrawal harder. A failure risks distress and fatigue; physical injury only on a Degree of Failure."
+        }
+      },
+      "grant": [
+        "pack_warning_withdrawn"
+      ],
+      "grant_failure": [
+        "pack_warning_withdrawn"
+      ],
+      "concern_failure": {
+        "stress": 2,
+        "fatigue": 1
+      },
+      "resolved_injury_on_dof": 2,
+      "success_observation": "You leave the area; the animals remain near the feeding site.",
+      "failure_observation": "The animals react defensively as you withdraw; you reach the open approach.",
+      "degree_observation": "You identify where the animals' attention is concentrated."
     }
   },
   "narrative_functions": {
