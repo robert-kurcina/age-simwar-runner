@@ -40,6 +40,7 @@ def main():
         if cmd == "act":
             q.add_argument("action")
             q.add_argument("--revision", required=True)
+            q.add_argument("--hook", help="Explicitly accepted voluntary Character Emphasis offer ID")
     recall = sub.add_parser("recall")
     recall.add_argument("session", type=Path)
     recall.add_argument("query")
@@ -55,6 +56,7 @@ def main():
     propose.add_argument("--intent", required=True)
     propose.add_argument("--revision", required=True)
     propose.add_argument("--nomination", type=Path)
+    propose.add_argument("--hook", help="Explicitly accepted voluntary Character Emphasis offer ID")
     commit = sub.add_parser("commit")
     commit.add_argument("session", type=Path)
     commit.add_argument("action")
@@ -103,6 +105,8 @@ def main():
         request = {"action": args.action, "approach": args.approach, "intent": args.intent}
         if args.nomination is not None:
             request["nomination"] = json.loads(args.nomination.read_text(encoding="utf-8"))
+        if args.hook is not None:
+            request["hook"] = args.hook
         result = mythos.act(args.session, args.action, args.revision, request)
     elif args.command == "commit":
         if bool(args.approach) != bool(args.intent):
@@ -126,7 +130,8 @@ def main():
             request["label"] = args.label
         result = mythos.narrative(args.session, request, args.revision)
     else:
-        result = mythos.act(args.session, args.action, args.revision)
+        request = {"action": args.action, "hook": args.hook} if args.hook is not None else None
+        result = mythos.act(args.session, args.action, args.revision, request)
     print(json.dumps(result, indent=2))
 
 if __name__ == "__main__":
