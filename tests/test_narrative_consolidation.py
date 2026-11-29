@@ -154,44 +154,17 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertNotIn("pack_observed", state["flags"])
         mythos.verify(state)
 
-    def test_boothbay_contact_is_distinct_from_detection(self):
-        from age_runtime.mythos import beats
-        from age_runtime.core import dxd_conditions
+    def test_boothbay_warning_does_not_establish_physical_contact(self):
         story, rules = mythos.load("boothbay-expanded")
         warning = rules["danger_beats"]["beat:pack_warning"]
-        self.assertNotIn("resolved_injury_on_dof", warning)
-        self.assertNotIn("contact_attack", warning["approaches"]["unnoticed_withdrawal"])
-        contact = rules["danger_beats"]["beat:pack_disengage"]["approaches"]["disengage"]
-        profile = story["zoological_context"]["ravelhound"]["native_denizen"]
-        self.assertEqual(contact["contact_attack"]["bite"], profile["traits"]["Bite"])
-        self.assertEqual(contact["test"]["fixed_dm"], -profile["dms"]["CCA"])
-        self.assertEqual(contact["test"]["disengagement_bonus"], 1)
-        # Exercise the actual committed contact path from the dated world state.
-        for seed in range(100):
-            s = mythos.initial("boothbay-expanded", seed)
-            for _ in range(6):
-                s = mythos.step(s, "wait:120")
-            if "pack_inland" not in s["flags"]:
-                continue
-            s = mythos.step(s, "document_pack_warning")
-            if "pack_warning_known" not in s["flags"]:
-                continue
-            s = mythos.step(s, "approach_pack_cover")
-            self.assertIn("pack_engaged", s["flags"])
-            self.assertEqual(mythos.options(s, rules), [])
-            self.assertEqual({a["action"] for a in beats.available(s, rules)}, {"beat:pack_disengage"})
-            with self.assertRaises(ValueError):
-                mythos.step(s, "observe")
-            request = {"action":"beat:pack_disengage", "approach":"disengage",
-                       "intent":"Break contact and retreat."}
-            result = mythos.step(s, request["action"], request)
-            self.assertIn("pack_contact_resolved", result["flags"])
-            test = result["dxd"]["tests"][-1]
-            self.assertEqual("defensive_contact" in test, not test["result"]["passed"])
-            mythos.verify(result)
-            break
-        else:
-            self.fail("No committed animal contact trajectory")
+        for approach in warning["approaches"].values():
+            self.assertEqual(approach.get("resolved_injury_on_dof",
+                                         warning.get("resolved_injury_on_dof", 0)), 0)
+            self.assertNotIn("contact_attack", approach)
+        self.assertNotIn("beat:pack_disengage", rules["danger_beats"])
+        self.assertNotIn("approach_pack_cover", {a["id"] for a in rules["actions"]})
+        state = mythos.initial("boothbay-expanded", 42)
+        mythos.verify(state)
 
     def test_boothbay_second_pass_denizen_traits(self):
         from age_runtime.core import dxd
