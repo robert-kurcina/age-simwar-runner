@@ -2,11 +2,17 @@ import copy
 import json
 import unittest
 from pathlib import Path
-from age_runtime.mythos import metaphysical_sources
+from age_runtime.mythos import metaphysical_sources, mythos
 
 LIBRARY = json.loads((Path(__file__).resolve().parents[1] / "frameworks/mythos/fear-metaphysical-sources.json").read_text(encoding="utf-8"))
 
 class MetaphysicalSourcesTests(unittest.TestCase):
+    def test_boothbay_runtime_binding(self):
+        story, rules = mythos.load("boothbay-expanded")
+        self.assertEqual(rules["metaphysical_sources"]["mechanisms"], ["q_shift", "memsics"])
+        self.assertEqual(set(story["metaphysical_context"]["mechanisms"]), {"q_shift", "memsics"})
+        self.assertNotIn("t_shift", story["metaphysical_context"]["mechanisms"])
+
     def test_reviewed_premises_project_without_state(self):
         selection = {"version": 1, "mechanisms": ["q_shift", "memsics"]}
         before = copy.deepcopy(selection), copy.deepcopy(LIBRARY)
