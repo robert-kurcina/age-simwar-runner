@@ -1,7 +1,7 @@
 {
   "story_config": {
     "title": "Boothbay",
-    "version": "2.1-naturalistic-candidate",
+    "version": "2.2-qshift-foundation",
     "setting": {
       "time_period": "Prohibition Era (1927)",
       "date_range": "October 13-14, 1927",
@@ -260,7 +260,7 @@
     },
     "dramatic_guidance": {
       "pivoton": "The journalist's profession, war experience, current objectives, witnessed conduct and actual relationships shape opportunities. Offer meaningful intervention now, not just clues to a later plot. Do not force feelings, motives, involvement, survival or a climax.",
-      "causal_basis": "The natural universe is not malicious. Unknown xenobiological origin and technological asymmetry are compatible with discovery, adaptation and coexistence. Existing populations predate the two-day adventure. No supernatural entities, magic, cosmic nihilism, telepathy or instantaneous complex mutations. Apparent anomalies are observations; establish mechanisms through evidence rather than inventing certainty.",
+      "causal_basis": "GM-only author-approved foundation: approximately 40 kya a panspermian meteor carrying nanoganismal technorganic MEMSics impacted Earth in a Source Frame Parallel, rapidly altering biological development. Autonomous processes formed Q-Shift gates with connections rotating across several dozen Frame Parallels, each with its own biosphere. Boothbay's Earth has a Q-Shift gate deep offshore inside a submerged aquatic cave, enabling competing biome introductions. This is regional causal infrastructure, not necessarily a discoverable destination, compulsory revelation or PC objective. The coastal Devil's Throat observation site is not established as a route to the gate. Individual species provenance, specific MEMSic mechanisms, exact connection chronology, aperture and fluid transfer remain unresolved. Existing populations predate the two-day adventure and persist when connections change. No universal MEMSic integration, telepathy, instantaneous complex mutations or coordinated invasion. No new arrival, gate operation or native effect without reviewed authority. Source: vault-fear book-rewrite/02_Master_Manuscript_Entries/01_Setting_and_Cosmology.md, author-approved premise 2026-11-28, PR #1 candidate commit 4c17ea555bb1677aebf7e8495b3f866067395464 (pending merge at binding).",
       "independent_actors": "Vane protects crew wages; Hale protects patients; Ruth values accurate records; Gilman advocates adaptation through the Tidal Communion, Burroughs prioritizes order, Croft seeks participants for exposure. Animals pursue ecological needs, not human moral agendas. Distinguish colony signaling, aggregations and pack learning. No automatic hostility or coordinated invasion.",
       "choices": "Protecting the catch creates later observation opportunities at economic cost; neglect leaves the market clock running. Disclosing medical findings opens official inquiry and closes cooperation with Hale; earlier evidence persists. Acknowledging a broken assurance is optional and consequential. A successful relay is accomplishment, not mandatory ending. Do not manufacture automatic rescue, publication, transformation, arrest or persecution.",
       "literary": "Braid perception, action, dialogue and permitted interiority. Build scientific uncertainty, personal stakes and ordinary human warmth alongside genuine danger. Discoveries may enable adaptation, resistance or cooperation. No nihilistic conclusion, forced feelings, prescribed climax or plot armor.",
@@ -284,7 +284,7 @@
         "bellback",
         "sounding_mass"
       ],
-      "basis": "Established local populations and modified habitat predating the investigation. Connected colony signaling, crab-mediated fragment dispersal and opportunistic predation are independent ecological processes. Unknown provenance is not evidence of coordinated invasion.",
+      "basis": "Established local populations and modified habitat predating the investigation. GM-known offshore Q-Shift exchange explains regional competing biomes; specific species Frame provenance and MEMSic integration remain unresolved. Connected colony signaling, crab-mediated fragment dispersal and opportunistic predation remain independent ecological processes, not proof of a coordinated invasion.",
       "locality": {
         "glass_kelp": [
           "Harbor Docks",
