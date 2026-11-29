@@ -181,6 +181,8 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
         packet["referee"]["settlement_activity"] = ambience
     if "medical_supplies" in state:
         packet["referee"]["medical_supplies"] = copy.deepcopy(state["medical_supplies"])
+    if not state["ending"] and "dramatic_guidance" in story:
+        packet["referee"]["dramatic_guidance"] = copy.deepcopy(story["dramatic_guidance"])
     packet["referee"]["opportunity_policy"] = narrative_opportunity_policy(state)
     if not state["ending"]:
         packet["referee"]["native_character_context"] = native_character_context(state, relevant)
