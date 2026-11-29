@@ -1,7 +1,7 @@
 """Optional local danger: decisive objectives, existing Zones, no AP loop."""
 from datetime import datetime, timedelta
 import copy
-from age_runtime.core import dxd_physical_disability, dxd_hitpoints, dxd, dxd_conditions, dxd_injury
+from age_runtime.core import dxd_physical_disability, dxd_hitpoints
 
 
 def outcome(cfg, spec, key, default=None):
@@ -26,9 +26,6 @@ def available(state, rules):
         return []
     result = []
     for key, cfg in rules.get("danger_beats", {}).items():
-        if ("pack_engaged" in state["flags"] and "pack_contact_resolved" not in state["flags"]
-                and key != "beat:pack_disengage"):
-            continue
         if state["location"] != cfg["location"] or key in state["used"]:
             continue
         if datetime.fromisoformat(state["time"]) + timedelta(seconds=cfg["seconds"]) > datetime.fromisoformat(rules["end"]):
@@ -48,11 +45,6 @@ def available(state, rules):
 
 def validate_consequences(state, rules, cfg, spec):
     """Use the same native consequence preconditions in offers and compilation."""
-    if "contact_attack" in spec:
-        if (not rules.get("native_hitpoints") or not rules.get("native_injury_lifecycle")
-                or not state["dxd"].get("hitpoints") or not state["dxd"].get("injury")
-                or spec.get("allow_incapacity") is not True):
-            raise ValueError("contact exchange requires native physical consequence authority")
     injury = outcome(cfg, spec, "resolved_injury_on_dof", 0)
     if type(injury) is not int or injury < 0:
         raise ValueError("invalid resolved Beat Injury")
@@ -120,8 +112,6 @@ def record(state, rules, action, result):
         if (outcome(cfg, spec, "resolved_stun_on_dof", False) and not state["dxd"]["hitpoints"]["current"]
                 and not dxd_hitpoints.incapacitated(state["dxd"]) and not state["dxd"]["hitpoints"].get("stun_pending")):
             dxd_hitpoints.stun_resistance(state["dxd"], f"{state['seed']}:{state['turn']}:beat")
-    if not result["passed"] and "contact_attack" in spec:
-        defensive_contact(state, spec["contact_attack"])
     if result["passed"]:
         state["observations"].append(outcome(cfg, spec, "success_observation"))
         degree = outcome(cfg, spec, "degree_observation")
@@ -131,48 +121,3 @@ def record(state, rules, action, result):
         # Additional concern only for an explicitly established severe stake.
         from age_runtime.core import dxd_conditions
         dxd_conditions.add(state["dxd"]["concerns"], **outcome(cfg, spec, "degree_failure_concern", {}))
-
-
-def defensive_contact(state, attack):
-    """One authored defensive bite, not a tactical combat loop.
-
-    Native narrative defender Hit Test; damage uses an explicitly bounded
-    unarmored whole-body exchange. No hit locations or attacker persistence.
-    """
-    pc = state["dxd"]
-    seed = f"{state['seed']}:{state['turn']}:defensive-contact"
-    # Bite X supplies -XD to attacker Hit, converted to favorable defender TN.
-    # PC Concern and injury penalties convert to +3 TN each.
-    penalty = dxd_conditions.penalty_dice(pc["concerns"], decision=False)
-    penalty += dxd_injury.penalty_dice(pc["injury"])
-    defense = dxd.test(seed + ":hit", narrative=True, tn=7,
-                       dm=max(0, dxd.attribute_dm(pc["attributes"]["CCA"])),
-                       adversity=max(0, -dxd.attribute_dm(pc["attributes"]["CCA"])),
-                       adversity_dice=penalty,
-                       npc_dm=attack["cca_dm"] - 3 * attack["bite"])
-    exchange = {"species": attack["species"], "defense": defense}
-    if defense["passed"]:
-        state["observations"].append("You avoid the bite as you separate.")
-    else:
-        # Fear! proposed natural bite base 1D, native Bite adds X Base dice.
-        # Unopposed damage TN 7, no armor in this explicitly reviewed exchange.
-        damage = dxd.test(seed + ":damage", tn=7, base=attack["base_dice"] + attack["bite"],
-                          dm=attack["str_dm"])
-        amount = max(0, damage["margin"])
-        pool = pc["hitpoints"]
-        available_hp = pool["current"]
-        loss = min(available_hp, amount)
-        dxd_hitpoints.lose(pool, loss)
-        # Carry-overs apply at zero effective AR; threshold hit adds Injury.
-        carry = sum(die == 6 for die in damage["active"]["dice"]) if damage["passed"] else 0
-        injury = max(0, amount - loss + carry
-                     + int(amount > 0 and 2 * amount >= available_hp)
-                     - max(0, dxd.attribute_dm(pc["attributes"]["FOR"])))
-        if injury:
-            dxd_injury.apply(pc["injury"], injury)
-        exchange.update(damage=damage, impact=3 * attack["bite"], hp_loss=loss, injury=injury)
-        state["observations"].append(
-            "The bite lands; you suffer physical injury." if injury else
-            "The bite makes contact; no Bodypoint Injury is established.")
-    # Attach to the existing Test ledger rather than create a new mutable subsystem.
-    pc["tests"][-1]["defensive_contact"] = exchange
