@@ -38,7 +38,7 @@ def validate_selection(selection, library):
     if not isinstance(selection, dict) or set(selection) != {"version", "mechanisms"} or selection["version"] != 1:
         raise ValueError("invalid metaphysical selection")
     ids = selection["mechanisms"]
-    if not isinstance(ids, list) or not ids or len(set(ids)) != len(ids) or any(not isinstance(x, str) or x not in library["mechanisms"] for x in ids):
+    if not isinstance(ids, list) or not ids or any(not isinstance(x, str) or x not in library["mechanisms"] for x in ids) or len(set(ids)) != len(ids):
         raise ValueError("invalid metaphysical references")
     if any(library["mechanisms"][x]["authority"] != "documented-premise" for x in ids):
         raise ValueError("name-only Shift cannot be selected as an executable mechanism")
