@@ -1824,28 +1824,6 @@
         "landing_gear_caught"
       ],
       "discovery": "A loose empty basket is held by the wet growth below the upper steps. It is not part of your inventory."
-    },
-    {
-      "id": "approach_pack_cover",
-      "label": "Approach the occupied cover closely despite the warning posture",
-      "location": "The Hollow Crown",
-      "minutes": 1,
-      "interval_seconds": 60,
-      "activity": "active",
-      "requires_flags": [
-        "pack_inland",
-        "pack_warning_known"
-      ],
-      "excludes_flags": [
-        "pack_warning_withdrawn",
-        "pack_contact_resolved",
-        "pack_engaged"
-      ],
-      "grant": [
-        "pack_engaged"
-      ],
-      "discovery": "At the edge of the occupied cover one animal closes to defensive contact. Its body obstructs your immediate retreat. You are within reach of its jaws; no bite has yet landed.",
-      "available_until": "1927-10-14T23:58:50"
     }
   ],
   "resources": {
@@ -4398,11 +4376,10 @@
         "pack_warning_known"
       ],
       "excludes_flags": [
-        "pack_warning_withdrawn",
-        "pack_engaged"
+        "pack_warning_withdrawn"
       ],
       "objective": "Leave the animals' defended feeding area",
-      "stakes": "Failure risks distress and fatigue. Detection or warning alone never establishes a bite.",
+      "stakes": "Failure risks distress and fatigue. Detection or warning alone does not establish a bite.",
       "terrain": "Uneven scrub near a feeding site with open retreat",
       "objects": [
         "Open approach",
@@ -4441,11 +4418,7 @@
             "narrative": true
           },
           "denizen_detection": "ravelhound",
-          "stakes": "Detection may cause the animals to orient toward you, not attack.",
-          "grant_failure": [
-            "pack_warning_withdrawn",
-            "pack_detected"
-          ]
+          "stakes": "The pack's native Detect Trait makes unnoticed withdrawal harder. Detection may cause the animals to orient toward you, not attack."
         }
       },
       "grant": [
@@ -4461,52 +4434,6 @@
       "success_observation": "You leave the area; the animals remain near the feeding site.",
       "failure_observation": "The animals orient toward your movement. You reach the open approach without established contact.",
       "degree_observation": "You identify where the animals' attention is concentrated."
-    },
-    "beat:pack_disengage": {
-      "location": "The Hollow Crown",
-      "requires_flags": [
-        "pack_engaged"
-      ],
-      "excludes_flags": [
-        "pack_contact_resolved"
-      ],
-      "objective": "Disengage from the animal at close contact",
-      "stakes": "Failure permits a single defensive bite attempt; a separate native defense Test determines whether it lands. The animal then disengages.",
-      "terrain": "Open retreat from occupied cover",
-      "objects": [
-        "Open approach"
-      ],
-      "seconds": 10,
-      "approaches": {
-        "disengage": {
-          "description": "Break contact and retreat",
-          "test": {
-            "attribute": "REF",
-            "tn": 7,
-            "significance": "critical",
-            "decision": true,
-            "narrative": true
-          },
-          "denizen_disengagement": "ravelhound",
-          "allow_incapacity": true,
-          "stakes": "One defensive bite attempt if escape fails. A separate Hit Test precedes any Damage. This reviewed exchange assumes ordinary unarmored clothing; no guaranteed injury."
-        }
-      },
-      "grant": [
-        "pack_contact_resolved",
-        "pack_warning_withdrawn"
-      ],
-      "grant_failure": [
-        "pack_contact_resolved",
-        "pack_warning_withdrawn"
-      ],
-      "concern_failure": {
-        "stress": 1,
-        "fatigue": 1
-      },
-      "success_observation": "You break contact and withdraw; the animal stays near its cover.",
-      "failure_observation": "The animal attempts a defensive bite before you separate.",
-      "degree_observation": "You find an unobstructed retreat."
     }
   },
   "narrative_functions": {
