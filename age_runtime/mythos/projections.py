@@ -49,6 +49,9 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
     if "activity" in state["dxd"]:
         clock = state["dxd"]["activity"]
         scene_view["activity"] = {k: clock[k] for k in ("status", "awake_seconds", "limit_seconds", "overdue_seconds", "sleep_seconds", "required_sleep_seconds", "activity", "pending_sleep_seconds")}
+    from age_runtime.mythos import fear_behavior
+    if rules.get("compulsory_fear"):
+        scene_view["fear_behavior"] = fear_behavior.projection(state, rules)
     if rules.get("voluntary_emphasis"):
         scene_view["voluntary_emphasis"] = {a["id"]: [dict(id=h["id"], fact=h["fact"], adjtn=-h["dm"], xp={1: 5, 2: 10, 3: 20}[-h["dm"]]) for h in offers]
             for a in legal if (offers := hooks.voluntary_offers(state, rules, a))}
@@ -89,6 +92,8 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     recent.update({k: public[k] for k in ("scene", "pacing", "activity", "event_pressure", "local_records", "danger", "emotional_commitments", "established_details", "narrative_agreements", "pc_objectives") if k in public})
     if rules.get("voluntary_emphasis"):
         recent.update({k: public[k] for k in ("voluntary_emphasis", "character_emphasis_xp", "latest_emphasis_award")})
+    if "fear_behavior" in public:
+        recent["fear_behavior"] = public["fear_behavior"]
     recent["observations"] = state["observations"][-8:]
     recent["discoveries"] = list(state["discoveries"])
     recent["contacts"] = public["contacts"]
