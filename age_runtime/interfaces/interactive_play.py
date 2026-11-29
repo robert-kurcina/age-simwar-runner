@@ -47,6 +47,17 @@ def render(session, emit):
         if info["complete"]:
             for objective, outcome in info["objective_outcomes"].items():
                 emit(f"Final objective {objective}: {json.dumps(outcome)}")
+            evidence = info["campaign_evidence"]
+            emit("Campaign debrief — opening to final observed position")
+            for key, change in evidence["observed_campaign_changes"].items():
+                emit(f"{key}: {change['opening']} -> {change['final']} ({change['delta']:+d})")
+            emit("Own order fulfillment: " + json.dumps(evidence["fulfillment_counts"]))
+            for row in evidence["own_reviewed_orders"]:
+                emit(f"Quarter {row['turn'] + 1}: {row.get('intent', row['action'])} — {row['fulfillment']}")
+            emit("Own accounted contributions: " + json.dumps(evidence["own_accounted_contributions"]))
+            emit("Resource accounting: " + json.dumps(evidence["resource_accounting"]))
+            emit("Uncertain final reports: " + json.dumps(evidence["uncertain_final_reports"]))
+            emit(evidence["basis"])
     for request in info["own_requests"]:
         if matrix and request.get("turn", -1) < info["turn"] - 1 and request.get("status") != "validated_request":
             continue
