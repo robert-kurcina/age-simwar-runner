@@ -213,6 +213,9 @@ def local_capabilities(state, rules, npc_available):
     if (not cfg or state["ending"] or dxd_hitpoints.incapacitated(state["dxd"])
             or state["dxd"].get("activity", {}).get("status") != "awake"):
         return []
+    from age_runtime.mythos import fear_behavior
+    if fear_behavior.constrained(state, rules):
+        return []
     from age_runtime.mythos.epistemic import conversation_available
     remaining = (datetime.fromisoformat(rules["end"]) - datetime.fromisoformat(state["time"])).total_seconds()
     result = []
