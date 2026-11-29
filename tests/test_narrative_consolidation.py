@@ -66,6 +66,8 @@ class NarrativeConsolidationTests(unittest.TestCase):
             self.assertNotIn("character_hook", normal["dxd"]["tests"][0])
             self.assertEqual(accepted["dxd"]["xp"], 10)
             self.assertEqual(accepted["dxd"]["tests"][0]["character_hook"]["dm"], -2)
+            self.assertEqual(accepted["dxd"]["tests"][0]["inputs"]["tn"],
+                             normal["dxd"]["tests"][0]["inputs"]["tn"] + 2)
             self.assertEqual(accepted["dxd"]["emphasis_awards"][0]["source"], "voluntary_emphasis")
             self.assertEqual(hooks.record_voluntary(accepted, {"character_hook": {
                 "id": "chosen_hook", "dm": -2, "voluntary": True}}), 0)
