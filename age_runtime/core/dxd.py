@@ -21,6 +21,14 @@ def attribute_dm(raw):
     delta = _int(raw, "attribute", 1) - 7
     return (1 if delta >= 0 else -1) * ((abs(delta) + 1) // 2)
 
+def denizen_attribute_dm(raw, *, bracketed=False, combat=True):
+    """Native signed index, with contextual effective Attribute convention."""
+    _int(raw, "denizen attribute")
+    if type(bracketed) is not bool or type(combat) is not bool:
+        raise ValueError("invalid denizen context")
+    delta = raw - (6 if bracketed and not combat else 0) - 7
+    return (1 if delta >= 0 else -1) * ((abs(delta) + 1) // 2)
+
 def _pool(base, bonus, penalty, favor):
     for name, value, minimum in (("base", base, 2), ("bonus", bonus, 0),
                                  ("penalty", penalty, 0), ("favor", favor, 0)):

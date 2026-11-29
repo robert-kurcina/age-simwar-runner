@@ -191,6 +191,10 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
             "basis": ecology["basis"], "limits": ecology["limits"],
             "local_species": {key: copy.deepcopy(story["zoological_context"][key])
                               for key in relevant_species},
+            "trait_extensions": {name: copy.deepcopy(definition)
+                                 for name, definition in story.get("zoological_trait_extensions", {}).items()
+                                 if any(name in story["zoological_context"][key]["native_denizen"]["traits"]
+                                        for key in relevant_species)},
             "indirect_candidates": {key: story["zoological_context"][key]["name"]
                                     for key in ecology["indirect_species"]},
             "authority": "Private biological context only; presence, perception and effects require committed evidence. Do not reveal unearned species identities or actualize indirect candidates."}

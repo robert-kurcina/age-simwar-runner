@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "bounded_waiting": [
     10,
     30,
@@ -1805,6 +1805,25 @@
         "inlet_detour_confirmed"
       ],
       "discovery": "A marker now directs people along the raised path, away from the crowded wet channel."
+    },
+    {
+      "id": "inspect_landing_gear",
+      "label": "Look at the loose gear caught on the lower landing from the upper steps",
+      "location": "Harbor Docks",
+      "minutes": 5,
+      "interval_seconds": 60,
+      "activity": "active",
+      "requires_flags": [
+        "fouled_landing"
+      ],
+      "excludes_flags": [
+        "landing_pattern",
+        "landing_withdrawn"
+      ],
+      "grant": [
+        "landing_gear_caught"
+      ],
+      "discovery": "A loose empty basket is held by the wet growth below the upper steps. It is not part of your inventory."
     }
   ],
   "resources": {
@@ -4252,6 +4271,32 @@
             "decision": true,
             "narrative": true
           }
+        },
+        "release_caught_gear": {
+          "description": "Try to free the visibly caught empty basket and return to the dry steps",
+          "objective": "Recover the caught empty basket without losing footing",
+          "stakes": "Contact adhesion hinders recovery; failure risks a slip, fatigue and minor fall injury, not infection.",
+          "test": {
+            "attribute": "STR",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          },
+          "denizen_adhesion": "glass_kelp",
+          "requires_flags": [
+            "landing_gear_caught"
+          ],
+          "grant": [
+            "landing_gear_recovered",
+            "landing_withdrawn"
+          ],
+          "grant_failure": [
+            "landing_withdrawn"
+          ],
+          "success_observation": "You free the empty basket and return to the dry steps. It remains at the landing.",
+          "failure_observation": "The basket remains caught; you slip while retreating to the dry steps.",
+          "degree_observation": "You identify the direction in which the attached material releases most readily."
         }
       },
       "grant": [
