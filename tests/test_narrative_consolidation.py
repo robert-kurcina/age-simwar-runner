@@ -83,6 +83,50 @@ class NarrativeConsolidationTests(unittest.TestCase):
                 self.assertEqual(state, before)
                 mythos.verify(state)
 
+    def test_expanded_boothbay_catch_intervention_changes_later_opportunity(self):
+        _, rules = mythos.load("boothbay-expanded")
+        for seed in range(100):
+            opening = mythos.initial("boothbay-expanded", seed)
+            s = opening
+            for action, flag in (("inspect_returning_catch", "catch_access"),
+                                 ("document_returning_catch", "catch_record"),
+                                 ("persuade_vane_hold", "catch_held")):
+                s = mythos.step(s, action)
+                if flag not in s["flags"]:
+                    break
+            else:
+                self.assertEqual(len(s["npcs"]), 8)
+                self.assertTrue(s["dxd"]["morale"]["events"])
+                for _ in range(3):
+                    s = mythos.step(s, "wait:120")
+                self.assertIn("catch_protected", s["flags"])
+                self.assertNotIn("catch_removed", s["flags"])
+                self.assertIn("review_held_catch", {a["id"] for a in mythos.options(s, rules)})
+                mythos.verify(s)
+                other = opening
+                for _ in range(4):
+                    other = mythos.step(other, "wait:120")
+                self.assertIn("catch_removed", other["flags"])
+                self.assertNotIn("review_held_catch", {a["id"] for a in mythos.options(other, rules)})
+                self.assertNotIn("inspect_returning_catch", {a["id"] for a in mythos.options(other, rules)})
+                mythos.verify(other)
+                break
+        else:
+            self.fail("No successful expanded catch intervention")
+
+    def test_expanded_boothbay_opening_context_and_baseline(self):
+        base = mythos.initial("boothbay", 42)
+        expanded = mythos.initial("boothbay-expanded", 42)
+        self.assertEqual(len(base["npcs"]), 3)
+        self.assertEqual(len(expanded["npcs"]), 8)
+        self.assertNotEqual(base["source"], expanded["source"])
+        public = mythos.view(expanded)
+        gm = mythos.gm_context(expanded, compact=True)
+        self.assertNotIn("institution_context", public)
+        self.assertIn("pc", gm["referee"]["institution_context"]["affiliations"])
+        self.assertNotIn("institution_context", gm["player_surface"])
+        mythos.verify(expanded)
+
     def test_short_local_work_prevents_premature_session_exhaustion(self):
         from datetime import datetime, timedelta
         from age_runtime.mythos import proposals
