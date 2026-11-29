@@ -53,6 +53,29 @@ def load(sid):
     # Only authored unnoticed-movement approaches may opt into this mapping.
     for beat in rules.get("danger_beats", {}).values():
         for approach in beat["approaches"].values():
+            if "denizen_disengagement" in approach:
+                species = approach["denizen_disengagement"]
+                ecology = story.get("regional_ecology", {})
+                if (species not in ecology.get("active_species", [])
+                        or beat["location"] not in ecology["locality"].get(species, [])
+                        or "pack_engaged" not in beat.get("requires_flags", [])
+                        or approach["test"].get("attribute") != "REF"
+                        or not approach["test"].get("narrative")
+                        or "fixed_dm" in approach["test"]):
+                    raise ValueError("invalid denizen disengagement binding")
+                profile = story["zoological_context"][species]["native_denizen"]
+                cca = profile["attributes"]["CCA"]
+                bite = profile["traits"].get("Bite")
+                if type(bite) is not int or not 1 <= bite <= 3:
+                    raise ValueError("native Bite Trait required")
+                # Book VII disengagement REF v CCA, +1D for escape,
+                # represented as TN adjustment in the bounded Narrative mode.
+                approach["test"]["fixed_dm"] = 3 - dxd.denizen_attribute_dm(cca)
+                approach["contact_attack"] = {
+                    "species": species, "cca_dm": dxd.denizen_attribute_dm(cca),
+                    "str_dm": dxd.denizen_attribute_dm(profile["attributes"]["STR"]),
+                    "bite": bite,
+                }
             if "denizen_adhesion" in approach:
                 species = approach["denizen_adhesion"]
                 ecology = story.get("regional_ecology", {})
