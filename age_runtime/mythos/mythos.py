@@ -53,33 +53,6 @@ def load(sid):
     # Only authored unnoticed-movement approaches may opt into this mapping.
     for beat in rules.get("danger_beats", {}).values():
         for approach in beat["approaches"].values():
-            if "denizen_disengagement" in approach:
-                species = approach["denizen_disengagement"]
-                ecology = story.get("regional_ecology", {})
-                if (species not in ecology.get("active_species", [])
-                        or beat["location"] not in ecology["locality"].get(species, [])
-                        or "pack_engaged" not in beat.get("requires_flags", [])
-                        or approach["test"].get("attribute") != "REF"
-                        or not approach["test"].get("narrative")
-                        or "fixed_dm" in approach["test"]):
-                    raise ValueError("invalid denizen disengagement binding")
-                profile = story["zoological_context"][species]["native_denizen"]
-                cca = profile["attributes"]["CCA"]
-                bite = profile["traits"].get("Bite")
-                if type(bite) is not int or not 1 <= bite <= 3:
-                    raise ValueError("native Bite Trait required")
-                weapon = profile.get("natural_weapons", {}).get("bite", {})
-                if (weapon.get("trait") != "Bite" or weapon.get("base_dice") != 1
-                        or weapon.get("damage_dm") != 0 or weapon.get("muscle_powered") is not True):
-                    raise ValueError("unsupported reviewed natural weapon rating")
-                # NPC CCA raises the narrative TN; the escape bonus remains a die.
-                approach["test"]["fixed_dm"] = -dxd.denizen_attribute_dm(cca)
-                approach["test"]["disengagement_bonus"] = 1
-                approach["contact_attack"] = {
-                    "species": species, "cca_dm": dxd.denizen_attribute_dm(cca),
-                    "str_dm": dxd.denizen_attribute_dm(profile["attributes"]["STR"]),
-                    "bite": bite, "base_dice": weapon["base_dice"],
-                }
             if "denizen_adhesion" in approach:
                 species = approach["denizen_adhesion"]
                 ecology = story.get("regional_ecology", {})
@@ -390,8 +363,6 @@ def options(state, rules):
             result.append(dict(result[0], id="wake_early", label="Attempt to wake early", duration_seconds=60,
                                local_seconds=60, interval_seconds=60))
         return result
-    if "pack_engaged" in state["flags"] and "pack_contact_resolved" not in state["flags"]:
-        return []  # physical contact must be resolved before ordinary activity
     candidates = [a for a in rules["actions"] if (a.get("repeatable") or a["id"] not in state["used"])
                   and action_prerequisites(state, rules, a)
                   and continuity.reconsideration_allowed(state, a)
@@ -673,9 +644,6 @@ def _step(state, rules, action, proposal=None, commitment=None):
         raise ValueError("session ended; further gameplay unavailable")
     if dxd_hitpoints.incapacitated(state["dxd"]) and (action != "await_assistance" or proposal is not None or commitment is not None):
         raise ValueError("physical incapacity prevents voluntary action")
-    if ("pack_engaged" in state["flags"] and "pack_contact_resolved" not in state["flags"]
-            and action != "beat:pack_disengage"):
-        raise ValueError("resolve physical contact before ordinary activity")
     request, _ = hooks.split(proposal)
     request, nomination = nominations.split(request)
     a = next((a for a in options(state, rules) if a["id"] == action), None)
