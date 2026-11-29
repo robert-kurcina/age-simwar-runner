@@ -24,7 +24,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
             concerns = state["npcs"]["eleanor"]["concerns"]
             self.assertEqual(concerns["min_stress"], 2)
             self.assertEqual(concerns["stress"], 2)
-            self.assertEqual(state["npcs"]["vane"]["concerns"]["min_stress"], 0)
+            self.assertEqual(state["npcs"]["elias"]["concerns"]["min_stress"], 0)
             mythos.verify(state)
             next_state = mythos.step(state, "move:Harbor Diner")
             mythos.verify(next_state)
