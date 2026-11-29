@@ -1278,7 +1278,10 @@
       "grant": [
         "medical_pattern"
       ],
-      "discovery": "The reported changes and the coastal observations share an unusual rhythmic pattern; this is correlation, not proof of cause."
+      "discovery": "The reported changes and the coastal observations share an unusual rhythmic pattern; this is correlation, not proof of cause.",
+      "excludes_flags": [
+        "medical_disclosed"
+      ]
     },
     {
       "id": "support_patient_privacy",
@@ -1416,10 +1419,7 @@
       "grant": [
         "confidence_broken"
       ],
-      "discovery": "You acknowledge disclosing her findings despite your assurance. Hale makes clear that her confidence in you has changed.",
-      "relationship_success": {
-        "hale": -2
-      }
+      "discovery": "You acknowledge disclosing her findings despite your assurance. Hale says she will reconsider what she shares."
     }
   ],
   "resources": {
@@ -3864,5 +3864,199 @@
   },
   "native_permanent_locations": true,
   "native_hitpoints": true,
-  "native_awakening": true
+  "native_awakening": true,
+  "institution_context": {
+    "world": "fear",
+    "effective_date": "1927-10-13",
+    "organizations": {
+      "town": {
+        "version": 1,
+        "spec_digest": "e4152c517b3b04d815bf0d767561dc1980a896a50f333af8212e326737ddc600",
+        "profile_digest": "e4152c517b3b04d815bf0d767561dc1980a896a50f333af8212e326737ddc600",
+        "profile": {
+          "version": 1,
+          "world": "fear",
+          "id": "town",
+          "kind": "organization",
+          "effective_date": "1927-10-13",
+          "label": "Municipal administration",
+          "rules_namespace": "dxd",
+          "properties": {
+            "motivations.order": {
+              "value": "Maintain public confidence and local order.",
+              "unit": "text",
+              "classification": "hypothetical",
+              "reason": "Provisional local policy"
+            },
+            "commitments.change": {
+              "value": "Gilman uses his influence to prepare the Change.",
+              "unit": "text",
+              "classification": "hypothetical",
+              "reason": "Adapted from original fictional premise"
+            },
+            "conditions.disagreement": {
+              "value": "Burroughs favors caution over acceleration.",
+              "unit": "text",
+              "classification": "hypothetical",
+              "reason": "New scenario material"
+            }
+          }
+        }
+      },
+      "fishery": {
+        "version": 1,
+        "spec_digest": "95ebfefd965b2554097713c665d9f9019c76d45b61884da5034dcde80b051c61",
+        "profile_digest": "95ebfefd965b2554097713c665d9f9019c76d45b61884da5034dcde80b051c61",
+        "profile": {
+          "version": 1,
+          "world": "fear",
+          "id": "fishery",
+          "kind": "organization",
+          "effective_date": "1927-10-13",
+          "label": "Vane's crew",
+          "rules_namespace": "dxd",
+          "properties": {
+            "motivations.wages": {
+              "value": "Preserve the crew's wages and livelihood.",
+              "unit": "text",
+              "classification": "hypothetical",
+              "reason": "Authored interest"
+            }
+          }
+        }
+      },
+      "medical": {
+        "version": 1,
+        "spec_digest": "11aa043718230c64a914cc1f2fea1a6dd78eb90f1ca65188d54e8edec6dfbbde",
+        "profile_digest": "11aa043718230c64a914cc1f2fea1a6dd78eb90f1ca65188d54e8edec6dfbbde",
+        "profile": {
+          "version": 1,
+          "world": "fear",
+          "id": "medical",
+          "kind": "organization",
+          "effective_date": "1927-10-13",
+          "label": "Hale's practice",
+          "rules_namespace": "dxd",
+          "properties": {
+            "commitments.confidentiality": {
+              "value": "Protect patient confidence while investigating the illness.",
+              "unit": "text",
+              "classification": "hypothetical",
+              "reason": "Authored policy, not historical legal claim"
+            }
+          }
+        }
+      },
+      "exchange": {
+        "version": 1,
+        "spec_digest": "935bf67a9d77e84b0455916b74728f60681d06d5dedf6798fddc7f21c7ebea9f",
+        "profile_digest": "935bf67a9d77e84b0455916b74728f60681d06d5dedf6798fddc7f21c7ebea9f",
+        "profile": {
+          "version": 1,
+          "world": "fear",
+          "id": "exchange",
+          "kind": "organization",
+          "effective_date": "1927-10-13",
+          "label": "Telephone exchange",
+          "rules_namespace": "dxd",
+          "properties": {
+            "motivations.service": {
+              "value": "Maintain reliable communications and records.",
+              "unit": "text",
+              "classification": "hypothetical",
+              "reason": "Authored interest"
+            }
+          }
+        }
+      },
+      "press": {
+        "version": 1,
+        "spec_digest": "75ac666b5893dd586cd37202cebc49d089a1519bcae5360961d4565c6f0e6700",
+        "profile_digest": "75ac666b5893dd586cd37202cebc49d089a1519bcae5360961d4565c6f0e6700",
+        "profile": {
+          "version": 1,
+          "world": "fear",
+          "id": "press",
+          "kind": "organization",
+          "effective_date": "1927-10-13",
+          "label": "Portland newspaper",
+          "rules_namespace": "dxd",
+          "properties": {
+            "motivations.account": {
+              "value": "Seek an accurate publishable account.",
+              "unit": "text",
+              "classification": "hypothetical",
+              "reason": "Authored assignment"
+            }
+          }
+        }
+      }
+    },
+    "affiliations": {
+      "pc": [
+        {
+          "organization": "press",
+          "role": "Reporter",
+          "basis": "Provisional reviewed scenario affiliation.",
+          "known_properties": [
+            "motivations.account"
+          ]
+        }
+      ],
+      "gilman": [
+        {
+          "organization": "town",
+          "role": "Mayor",
+          "basis": "Provisional reviewed scenario affiliation.",
+          "known_properties": [
+            "motivations.order",
+            "commitments.change",
+            "conditions.disagreement"
+          ]
+        }
+      ],
+      "burroughs": [
+        {
+          "organization": "town",
+          "role": "Police chief",
+          "basis": "Provisional reviewed scenario affiliation.",
+          "known_properties": [
+            "motivations.order",
+            "commitments.change",
+            "conditions.disagreement"
+          ]
+        }
+      ],
+      "vane": [
+        {
+          "organization": "fishery",
+          "role": "Captain",
+          "basis": "Provisional reviewed scenario affiliation.",
+          "known_properties": [
+            "motivations.wages"
+          ]
+        }
+      ],
+      "ruth": [
+        {
+          "organization": "exchange",
+          "role": "Operator",
+          "basis": "Provisional reviewed scenario affiliation.",
+          "known_properties": [
+            "motivations.service"
+          ]
+        }
+      ],
+      "hale": [
+        {
+          "organization": "medical",
+          "role": "Physician",
+          "basis": "Provisional reviewed scenario affiliation.",
+          "known_properties": [
+            "commitments.confidentiality"
+          ]
+        }
+      ]
+    }
+  }
 }
