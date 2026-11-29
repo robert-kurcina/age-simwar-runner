@@ -24,6 +24,13 @@
       "file": "ram-island.json",
       "status": "trial",
       "rules": "ram-island-trial.json"
+    },
+    {
+      "id": "boothbay-expanded",
+      "title": "The Boothbay Incident: The Returning Tide (experimental candidate)",
+      "file": "boothbay-expanded.json",
+      "rules": "boothbay-expanded-trial.json",
+      "status": "trial"
     }
   ],
   "setting": "Fear!"
