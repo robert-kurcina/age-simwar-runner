@@ -1026,7 +1026,10 @@
         "catch_access"
       ],
       "discovery": "Vane permits you to examine the covered basket before it is removed.",
-      "failure_observation": "Vane refuses access; his crew depends on the catch."
+      "failure_observation": "Vane refuses access; his crew depends on the catch.",
+      "excludes_flags": [
+        "catch_removed"
+      ]
     },
     {
       "id": "document_returning_catch",
@@ -1294,7 +1297,7 @@
       "grant": [
         "medical_privacy"
       ],
-      "discovery": "Hale accepts your assurance that you will not identify the patient."
+      "discovery": "Hale accepts your assurance that you will protect the confidentiality of her findings."
     },
     {
       "id": "inform_chief_medical",
@@ -1307,9 +1310,6 @@
       "requires_flags": [
         "medical_account",
         "police_attention"
-      ],
-      "excludes_flags": [
-        "medical_privacy"
       ],
       "test": {
         "attribute": "PRE",
@@ -1400,6 +1400,26 @@
         "held_catch_record"
       ],
       "discovery": "The separated specimens have ceased their coordinated movements. The hold preserved an opportunity to observe the change."
+    },
+    {
+      "id": "discuss_broken_confidence",
+      "label": "Return to Hale and acknowledge that you disclosed her findings",
+      "npc": "hale",
+      "location": "Medical Office",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "medical_privacy",
+        "medical_disclosed"
+      ],
+      "grant": [
+        "confidence_broken"
+      ],
+      "discovery": "You acknowledge disclosing her findings despite your assurance. Hale makes clear that her confidence in you has changed.",
+      "relationship_success": {
+        "hale": -2
+      }
     }
   ],
   "resources": {
@@ -3192,7 +3212,13 @@
       ],
       "grant": [
         "medical_scrutiny"
-      ]
+      ],
+      "observation": "Official attention has reached the medical office.",
+      "visibility": {
+        "locations": [
+          "Medical Office"
+        ]
+      }
     },
     "local_precaution": {
       "name": "Quarantined catch remains available for examination",
