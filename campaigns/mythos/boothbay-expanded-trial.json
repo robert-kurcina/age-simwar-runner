@@ -1,5 +1,6 @@
 {
   "version": 7,
+  "metaphysical_sources": {"version": 1, "mechanisms": ["q_shift", "memsics"]},
   "bounded_waiting": [
     10,
     30,
