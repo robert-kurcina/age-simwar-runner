@@ -98,11 +98,13 @@ def staff_brief(brief, config=None):
                                      for key, account in brief.get("reserve_accounts", {}).items()},
                      "unresolved": unknowns},
         "interventions": {"domains": classified, "unclassified_orders": unclassified,
-                          "custom_order": {"accepted_as_intent": True, "automatically_adjudicated": False,
+                          "custom_order": {"accepted_as_intent": not terminal, "automatically_adjudicated": False,
                                            "instruction": "Describe the intended result, means and resources. Referee review is required if no action ID matches."}},
         "terminal": ({"objective_assessment": outcomes,
                       "observed_results": objectives,
-                      "further_orders": False} if terminal else None),
+                      "further_orders": False,
+                      **({"campaign_evidence": deepcopy(brief["campaign_evidence"])}
+                         if "campaign_evidence" in brief else {})} if terminal else None),
         "orders_allowed": not terminal,
         "basis": "Read-only actor-visible projection; no new state, invented causality, or custom-order resolution.",
     }
