@@ -1,0 +1,427 @@
+{
+  "status": "unregistered review fixture; not approved executable adventure",
+  "date": "1927-10-24",
+  "start": "1927-10-24T08:00:00",
+  "end": "1927-10-24T16:00:00",
+  "deadline": "1927-10-24T12:00:00",
+  "intrinsic_psychology": true,
+  "voluntary_emphasis": true,
+  "profiles": {
+    "maintenance": {
+      "name": "Walter Hale",
+      "role": "PC alternative",
+      "objective": "Maintain drainage; determine personal commitments through play.",
+      "access": "Station access, hand tools; no command of residents.",
+      "attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 8,
+        "INT": 10,
+        "KNO": 10,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 9,
+        "FOR": 8
+      },
+      "body": {
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 7,
+          "POW": 7,
+          "STR": 9,
+          "FOR": 8
+        },
+        "stature": 50,
+        "build": 51,
+        "trade": "Service",
+        "affinity": "KNO"
+      },
+      "profile": {
+        "background": {
+          "age_years": 34,
+          "current_region": "Maine, United States",
+          "current_settlement": "Fictional coastal settlement",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Maintenance fitter",
+          "professional_rank": 0,
+          "attribute_profile": "maintenance",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Craft > Pump maintenance": 3,
+            "Labor > Station maintenance": 2,
+            "Reasoning": 2,
+            "Discipline": 1
+          },
+          "traits": {
+            "[Doubt]": {
+              "level": 1,
+              "explicit_only": true
+            },
+            "[Bond > Sister]": {
+              "level": 1,
+              "explicit_only": true
+            }
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Station access, hand tools; no command of residents.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "maintenance",
+          "derived_attributes": "runtime"
+        }
+      },
+      "expected_intrinsic_min_stress": 2
+    },
+    "relief": {
+      "name": "Ruth Bennett",
+      "role": "PC alternative",
+      "objective": "Assist residents; determine personal commitments through play.",
+      "access": "Access by permission; first aid supplies; no pump repair authority.",
+      "attributes": {
+        "CCA": 6,
+        "RCA": 6,
+        "REF": 8,
+        "INT": 9,
+        "KNO": 8,
+        "PRE": 10,
+        "POW": 8,
+        "STR": 7,
+        "FOR": 8
+      },
+      "body": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 9,
+          "KNO": 8,
+          "PRE": 10,
+          "POW": 8,
+          "STR": 7,
+          "FOR": 8
+        },
+        "stature": 47,
+        "build": 47,
+        "trade": "Service",
+        "affinity": "INT"
+      },
+      "profile": {
+        "background": {
+          "age_years": 30,
+          "current_region": "Maine, United States",
+          "current_settlement": "Fictional coastal settlement",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Relief worker",
+          "professional_rank": 0,
+          "attribute_profile": "relief",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Medic > First aid": 2,
+            "Persuade": 2,
+            "Discipline": 2,
+            "Leadership": 2
+          },
+          "traits": {
+            "[Selfless > Residents]": {
+              "level": 1,
+              "explicit_only": true
+            },
+            "[Emotional > Injury]": {
+              "level": 1,
+              "explicit_only": true
+            }
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Access by permission; first aid supplies; no pump repair authority.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "relief",
+          "derived_attributes": "runtime"
+        }
+      },
+      "expected_intrinsic_min_stress": 2
+    },
+    "foreperson": {
+      "name": "Thomas Mercer",
+      "role": "NPC",
+      "objective": "Protect workers and station; wants son safely evacuated.",
+      "access": "Station work assignment authority; no general civic authority.",
+      "attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 10,
+        "PRE": 9,
+        "POW": 7,
+        "STR": 8,
+        "FOR": 8
+      },
+      "body": {
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 10,
+          "PRE": 9,
+          "POW": 7,
+          "STR": 8,
+          "FOR": 8
+        },
+        "stature": 50,
+        "build": 52,
+        "trade": "Service",
+        "affinity": "KNO"
+      },
+      "profile": {
+        "background": {
+          "age_years": 45,
+          "current_region": "Maine, United States",
+          "current_settlement": "Fictional coastal settlement",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Station foreperson",
+          "professional_rank": 0,
+          "attribute_profile": "foreperson",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Craft > Pump maintenance": 2,
+            "Labor > Station maintenance": 2,
+            "Leadership": 2,
+            "Discipline": 1
+          },
+          "traits": {
+            "[Stubborn]": {
+              "level": 2,
+              "explicit_only": true
+            },
+            "[Bond > Son]": {
+              "level": 1,
+              "explicit_only": true
+            }
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Station work assignment authority; no general civic authority.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "foreperson",
+          "derived_attributes": "runtime"
+        }
+      },
+      "expected_intrinsic_min_stress": 2
+    },
+    "assistant": {
+      "name": "Arthur Pike",
+      "role": "NPC",
+      "objective": "Keep employment and remain on dry footing; help within actual limits.",
+      "access": "Dry-side tools and assigned access.",
+      "attributes": {
+        "CCA": 7,
+        "RCA": 6,
+        "REF": 8,
+        "INT": 7,
+        "KNO": 8,
+        "PRE": 7,
+        "POW": 5,
+        "STR": 8,
+        "FOR": 8
+      },
+      "body": {
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 7,
+          "KNO": 8,
+          "PRE": 7,
+          "POW": 5,
+          "STR": 8,
+          "FOR": 8
+        },
+        "stature": 49,
+        "build": 49,
+        "trade": "Service",
+        "affinity": "KNO"
+      },
+      "profile": {
+        "background": {
+          "age_years": 24,
+          "current_region": "Maine, United States",
+          "current_settlement": "Fictional coastal settlement",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Maintenance assistant",
+          "professional_rank": 0,
+          "attribute_profile": "assistant",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Labor > Station maintenance": 2,
+            "Craft > Pump maintenance": 1,
+            "Discipline": 1
+          },
+          "traits": {
+            "[Phobia > Deep Water]": {
+              "level": 2,
+              "explicit_only": true
+            }
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Dry-side tools and assigned access.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "assistant",
+          "derived_attributes": "runtime"
+        }
+      },
+      "expected_intrinsic_min_stress": 1
+    },
+    "resident": {
+      "name": "Edith Shaw",
+      "role": "NPC",
+      "objective": "Get daughter to safety; retain agency over departure.",
+      "access": "Household possessions; no station authority.",
+      "attributes": {
+        "CCA": 6,
+        "RCA": 6,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 8,
+        "POW": 6,
+        "STR": 7,
+        "FOR": 7
+      },
+      "body": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 8,
+          "POW": 6,
+          "STR": 7,
+          "FOR": 7
+        },
+        "stature": 47,
+        "build": 48,
+        "trade": "Service",
+        "affinity": "KNO"
+      },
+      "profile": {
+        "background": {
+          "age_years": 38,
+          "current_region": "Maine, United States",
+          "current_settlement": "Fictional coastal settlement",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Resident",
+          "professional_rank": 0,
+          "attribute_profile": "resident",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Persuade": 2,
+            "Labor > Household": 2,
+            "Discipline": 1
+          },
+          "traits": {
+            "[Bond > Daughter]": {
+              "level": 2,
+              "explicit_only": true
+            },
+            "[Emotional > Flooding]": {
+              "level": 1,
+              "explicit_only": true
+            }
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Household possessions; no station authority.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "resident",
+          "derived_attributes": "runtime"
+        }
+      },
+      "expected_intrinsic_min_stress": 2
+    }
+  },
+  "review": {
+    "source_revision": "fe2d4bcf16f1c127efd92ace8642f1cdd9c739e6",
+    "source_path": "book-rewrite/02_Master_Manuscript_Entries/04_Character_Options.md",
+    "source_blob": "2fa1fe40a11ed94a1034b6d0bdd238d5bbecabee",
+    "limits": [
+      "Authored provisional values, not generated random rolls or complete character creation ledger.",
+      "Rank zero is a technical placeholder, not verified occupational rank.",
+      "Specializations, skill costs, eligibility, actual native Trait effects, gear, relationships and opening access require independent review.",
+      "No PC history or goal imposed during play; profile chosen before admission.",
+      "Not a scenario rules file; no executable registration or evidence-bound admission."
+    ]
+  }
+}
