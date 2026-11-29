@@ -127,6 +127,33 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertNotIn("institution_context", gm["player_surface"])
         mythos.verify(expanded)
 
+    def test_boothbay_naturalistic_ecology_binding(self):
+        story, rules = mythos.load("boothbay-expanded")
+        self.assertEqual(len(story["zoological_context"]), 12)
+        self.assertEqual(set(story["regional_ecology"]["active_species"]),
+                         {"glass_kelp", "knuckle_crab", "ravelhound"})
+        self.assertEqual(len(story["locations"]), len(rules["locations"]))
+        state = mythos.initial("boothbay-expanded", 42)
+        public = mythos.view(state)
+        self.assertNotIn("regional_ecology", public)
+        for compact in (False, True):
+            gm = mythos.gm_context(state, compact=compact)
+            ecology = gm["referee"]["regional_ecology"]
+            self.assertEqual(set(ecology["local_species"]), {"glass_kelp", "knuckle_crab"})
+            self.assertNotIn("regional_ecology", gm["player_surface"])
+            self.assertEqual(len(ecology["indirect_candidates"]), 9)
+        mythos.verify(state)
+
+    def test_boothbay_independent_ecological_progression(self):
+        state = mythos.initial("boothbay-expanded", 42)
+        for _ in range(6):
+            state = mythos.step(state, "wait:120")
+        self.assertIn("crab_migration", state["flags"])
+        self.assertIn("fragments_landward", state["flags"])
+        self.assertIn("pack_inland", state["flags"])
+        self.assertNotIn("pack_observed", state["flags"])
+        mythos.verify(state)
+
     def test_short_local_work_prevents_premature_session_exhaustion(self):
         from datetime import datetime, timedelta
         from age_runtime.mythos import proposals
