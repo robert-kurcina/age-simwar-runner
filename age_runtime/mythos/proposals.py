@@ -210,6 +210,8 @@ def completion_available(state, rules, action, npc_available):
 def local_capabilities(state, rules, npc_available):
     """Derive eligible targets, never manufacture an entity or a Test."""
     cfg = rules.get("local_proposals")
+    if ("pack_engaged" in state["flags"] and "pack_contact_resolved" not in state["flags"]):
+        return []
     if (not cfg or state["ending"] or dxd_hitpoints.incapacitated(state["dxd"])
             or state["dxd"].get("activity", {}).get("status") != "awake"):
         return []
