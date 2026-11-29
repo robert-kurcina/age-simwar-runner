@@ -1,0 +1,306 @@
+{
+  "story_config": {
+    "title": "Boothbay",
+    "version": "2.1-naturalistic-candidate",
+    "setting": {
+      "time_period": "Prohibition Era (1927)",
+      "date_range": "October 13-14, 1927",
+      "location": "Boothbay Harbor, Maine (coastal fishing village near Portland)",
+      "historical_context": "Post-WWI trauma, Prohibition corruption, period-appropriate social attitudes",
+      "atmosphere": "Ordinary coastal life disrupted by xenobiological ecological succession, uncertain physiological changes and technological asymmetry. Knowledge enables meaningful intervention; no metaphysical evil or predetermined doom."
+    },
+    "protagonist": {
+      "role": "Journalist for Portland Press Herald",
+      "background": "WWI veteran with PTSD (shell shock). The assignment is an opportunity to establish professional credibility; how much personal importance it acquires is the player's decision.",
+      "weakness": "Alcohol dependence (flask mechanic); tremors when sober",
+      "assets": "Press credentials, .38 revolver, tide almanac, observational skills",
+      "starting_inventory": [
+        "Notepad (pristine)",
+        ".38 revolver (6 rounds)",
+        "Flask (½ full rye whiskey)",
+        "$22.00 cash",
+        "Tide almanac (Portland-issued)"
+      ],
+      "default_attributes": {
+        "Prowess": 2,
+        "Physicality": 1,
+        "Tactics": 2,
+        "Willpower": 3,
+        "Persuasion": 2,
+        "Investigation": 3,
+        "Wealth": 2
+      },
+      "default_traits": {
+        "disabilities": [
+          "PTSD",
+          "Alcoholic"
+        ],
+        "talents": [
+          "Tenacious"
+        ],
+        "skills": [
+          "Veteran",
+          "Investigation"
+        ]
+      }
+    },
+    "antagonists": {
+      "primary_threat": "Regional xenobiological intrusion and competing human responses",
+      "key_npcs": [
+        {
+          "name": "Chief Burroughs",
+          "role": "Police Chief",
+          "secret": "Conceals reports of physiological changes among members of the Tidal Communion; he has observed changes in his own skin but their cause remains unverified.",
+          "motivation": "Preserve order and prevent Gilman's experiments from endangering the town.",
+          "attributes": {
+            "Prowess": 3,
+            "Physicality": 4,
+            "Tactics": 3,
+            "Willpower": 4,
+            "Persuasion": 3,
+            "Investigation": 2,
+            "Wealth": 3
+          },
+          "traits": {
+            "disabilities": [
+              "Compromised"
+            ],
+            "skills": [
+              "Authority"
+            ]
+          }
+        },
+        {
+          "name": "Mayor Gilman",
+          "role": "Mayor and Tidal Communion organizer",
+          "secret": "Promotes voluntary and increasingly coercive exposure to unfamiliar organisms as a means of adaptation.",
+          "motivation": "Advance biological adaptation and preserve municipal influence; believes the benefits justify the risks.",
+          "attributes": {
+            "Prowess": 2,
+            "Physicality": 2,
+            "Tactics": 4,
+            "Willpower": 5,
+            "Persuasion": 4,
+            "Investigation": 3,
+            "Wealth": 5
+          },
+          "traits": {
+            "disabilities": [
+              "Obsessed"
+            ],
+            "skills": [
+              "Politician"
+            ]
+          }
+        },
+        {
+          "name": "Mrs. Croft",
+          "role": "Boarding house proprietor and Tidal Communion participant",
+          "secret": "Keeps living specimens in the basement and seeks subjects for exposure experiments; she attributes her own changes to symbiosis.",
+          "motivation": "Preserve perceived benefits of the association and recruit new participants.",
+          "attributes": {
+            "Prowess": 2,
+            "Physicality": 3,
+            "Tactics": 3,
+            "Willpower": 4,
+            "Persuasion": 3,
+            "Investigation": 2,
+            "Wealth": 2
+          },
+          "traits": {
+            "disabilities": [
+              "Transforming"
+            ],
+            "skills": [
+              "Hospitality"
+            ]
+          }
+        },
+        {
+          "name": "Eleanor",
+          "role": "Harbor Diner waitress (potential ally)",
+          "secret": "Her brother developed unusual symptoms before disappearing; she has observed that some wet growth does poorly when dried.",
+          "motivation": "Protect relatives and neighbors, discover her brother's fate and warn outsiders.",
+          "attributes": {
+            "Prowess": 2,
+            "Physicality": 1,
+            "Tactics": 2,
+            "Willpower": 3,
+            "Persuasion": 3,
+            "Investigation": 2,
+            "Wealth": 1
+          },
+          "traits": {
+            "disabilities": [
+              "Grieving"
+            ],
+            "talents": [
+              "Loyal"
+            ],
+            "skills": [
+              "Observant"
+            ]
+          }
+        },
+        {
+          "name": "Elias Marsh",
+          "role": "Retired fisherman (resistance)",
+          "secret": "Has observed progressive physiological symptoms after repeated coastal exposure; isolates himself to reduce risk to others.",
+          "motivation": "Document observations before illness prevents him from doing so.",
+          "attributes": {
+            "Prowess": 3,
+            "Physicality": 3,
+            "Tactics": 2,
+            "Willpower": 4,
+            "Persuasion": 1,
+            "Investigation": 3,
+            "Wealth": 1
+          },
+          "traits": {
+            "disabilities": [
+              "Infected"
+            ],
+            "skills": [
+              "Survivalist"
+            ]
+          }
+        },
+        {
+          "name": "Captain Arthur Vane",
+          "role": "Fishing captain",
+          "secret": "His crew landed a catch that continued moving after unloading; he fears losing the season and his crew's wages.",
+          "motivation": "Protect crew and livelihood; seek a defensible explanation before agreeing to destroy the catch.",
+          "attributes": {},
+          "traits": {}
+        },
+        {
+          "name": "Ruth Bell",
+          "role": "Telephone exchange operator",
+          "secret": "A disconnected circuit carried a voice claiming to be the missing census taker. She has not established its identity.",
+          "motivation": "Keep communications reliable; protect callers' confidence and her household.",
+          "attributes": {},
+          "traits": {}
+        },
+        {
+          "name": "Dr. Miriam Hale",
+          "role": "Physician",
+          "secret": "A patient's breathing and pulse do not agree with her observations. She suspects an unknown condition, not a proven supernatural cause.",
+          "motivation": "Protect patient confidentiality and determine what can actually be treated.",
+          "attributes": {},
+          "traits": {}
+        }
+      ],
+      "biological_change": {
+        "observed": "Unusual tissue changes, altered respiration and sensory behavior reported by local witnesses. No confirmed ancestral hybridization.",
+        "hypotheses": "Acquired symbiosis or engineered biological modification; existing changes may predate the adventure.",
+        "limits": "No automatic transformation, supernatural compulsion, guaranteed reversal or unreviewed physiological effect."
+      }
+    },
+    "locations": [
+      {
+        "name": "Harbor Docks",
+        "features": "Fishing boats, census badge near Devil's Throat cave entrance, unusual catch",
+        "dangers": "Wet substrates and unidentified organisms; ordinary occupational hazards"
+      },
+      {
+        "name": "Harbor Diner",
+        "features": "Eleanor works here; local conversation during lunch",
+        "dangers": "Unverified reports of illness and uncertain water quality"
+      },
+      {
+        "name": "Sailor's Rest Boarding House",
+        "features": "Room 5; abandoned luggage; basement specimen storage is private",
+        "dangers": "Croft may conceal exposure experiments; access is not automatic"
+      },
+      {
+        "name": "Devil's Throat Sea Caves",
+        "features": "Exterior observation point at low tide",
+        "dangers": "Tidal inundation, unstable footing and unfamiliar marine growth; interior unsupported"
+      },
+      {
+        "name": "Creek Inlet South",
+        "features": "Glass Kelp colonies, shore-crab aggregation, Elias's shack",
+        "dangers": "Wet terrain, mobile aggregations and unfamiliar tracks"
+      },
+      {
+        "name": "The Hollow Crown",
+        "features": "Weathered stone circle surrounding a rainwater basin",
+        "dangers": "Thin-film optical effects, unknown cause; no automatic physiological consequence"
+      },
+      {
+        "name": "Lighthouse (Western Point)",
+        "features": "Radio and freshwater well",
+        "dangers": "Rough coastal approach and patrols; well safety not guaranteed"
+      },
+      {
+        "name": "Town Hall",
+        "features": "Municipal offices, public notices and a meeting room",
+        "dangers": "Competing demands for secrecy and public reassurance"
+      },
+      {
+        "name": "Telephone Exchange",
+        "features": "Manual switchboard and call records",
+        "dangers": "Unexplained signals; conflicting demands for access"
+      },
+      {
+        "name": "Medical Office",
+        "features": "Examination room and confidential patient records",
+        "dangers": "Uncertain illness and pressure to disclose"
+      }
+    ],
+    "narrative_arc": {
+      "principle": "Independent events and decisions, not fixed turn phases. The Pivoton may pursue, change or abandon objectives; no compulsory climax.",
+      "source_boundary": "Canonical AIMythos Boothbay remains preserved separately; this author-directed naturalistic adaptation supersedes its borrowed mythology without revising the original source."
+    },
+    "victory_conditions": {
+      "principle": "Preserve earned accomplishments and consequences; no optimal route or prescribed ending."
+    },
+    "defeat_conditions": {
+      "principle": "Native death and established terminal outcomes end play. No post-death succession or plot armor."
+    },
+    "dramatic_guidance": {
+      "pivoton": "The journalist's profession, war experience, current objectives, witnessed conduct and actual relationships shape opportunities. Offer meaningful intervention now, not just clues to a later plot. Do not force feelings, motives, involvement, survival or a climax.",
+      "causal_basis": "The natural universe is not malicious. Unknown xenobiological origin and technological asymmetry are compatible with discovery, adaptation and coexistence. Existing populations predate the two-day adventure. No supernatural entities, magic, cosmic nihilism, telepathy or instantaneous complex mutations. Apparent anomalies are observations; establish mechanisms through evidence rather than inventing certainty.",
+      "independent_actors": "Vane protects crew wages; Hale protects patients; Ruth values accurate records; Gilman advocates adaptation through the Tidal Communion, Burroughs prioritizes order, Croft seeks participants for exposure. Animals pursue ecological needs, not human moral agendas. Distinguish colony signaling, aggregations and pack learning. No automatic hostility or coordinated invasion.",
+      "choices": "Protecting the catch creates later observation opportunities at economic cost; neglect leaves the market clock running. Disclosing medical findings opens official inquiry and closes cooperation with Hale; earlier evidence persists. Acknowledging a broken assurance is optional and consequential. A successful relay is accomplishment, not mandatory ending. Do not manufacture automatic rescue, publication, transformation, arrest or persecution.",
+      "literary": "Braid perception, action, dialogue and permitted interiority. Build scientific uncertainty, personal stakes and ordinary human warmth alongside genuine danger. Discoveries may enable adaptation, resistance or cooperation. No nihilistic conclusion, forced feelings, prescribed climax or plot armor.",
+      "scope": "Provisional naturalistic adaptation. Existing DXD Morale and Concerns represent distress from extraordinary perceptions. No full creature combat, infection or transformation resolver. Use only supported actions and committed effects; do not invent mechanical damage or biological capabilities."
+    },
+    "regional_ecology": {
+      "library": "frameworks/mythos/fear-zoology.json",
+      "active_species": [
+        "glass_kelp",
+        "knuckle_crab",
+        "ravelhound"
+      ],
+      "indirect_species": [
+        "threadmite",
+        "choir_frog",
+        "needlefish",
+        "lantern_medusa",
+        "borrower",
+        "walking_reef",
+        "pale_strider",
+        "bellback",
+        "sounding_mass"
+      ],
+      "basis": "Established local populations and modified habitat predating the investigation. Connected colony signaling, crab-mediated fragment dispersal and opportunistic predation are independent ecological processes. Unknown provenance is not evidence of coordinated invasion.",
+      "locality": {
+        "glass_kelp": [
+          "Harbor Docks",
+          "Creek Inlet South",
+          "The Hollow Crown"
+        ],
+        "knuckle_crab": [
+          "Harbor Docks",
+          "Creek Inlet South"
+        ],
+        "ravelhound": [
+          "Creek Inlet South",
+          "The Hollow Crown"
+        ]
+      },
+      "limits": "Indirect forms remain unconfirmed observations, not guaranteed regional populations. Only authored actions, flags and clocks create committed effects."
+    }
+  }
+}

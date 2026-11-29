@@ -83,6 +83,196 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertIsNone(rel["trust"])
         self.assertIsNone(rel["loyalty"])
 
+    def test_player_objectives_are_confirmed_replayable_and_nonmechanical(self):
+        state = mythos.initial("boothbay", 42)
+        before = copy.deepcopy(state)
+
+        def change(s, operation, **fields):
+            return mythos.establish_step(s, {"pc_objective": {
+                "id": "pcgoal:investigate", "operation": operation,
+                "confirmation": "Player explicitly confirmed " + operation,
+                **fields}})
+
+        state = change(state, "create", goal="Learn what happened to the missing man.")
+        self.assertEqual(before, {**state, "history": before["history"]})
+        state = change(state, "defer")
+        self.assertEqual(mythos.view(state)["pc_objectives"][0]["status"], "deferred")
+        with self.assertRaises(ValueError):
+            change(state, "defer")
+        state = change(state, "revise", goal="Help his family find answers.")
+        state = change(state, "resume")
+        with self.assertRaises(ValueError):
+            change(state, "achieve", discovery="Invented evidence")
+        state = mythos.step(state, "move:Harbor Diner")
+        public = mythos.view(state)
+        self.assertEqual(public["pc_objectives"][0]["goal"], "Help his family find answers.")
+        self.assertEqual(public["pc_objectives"], player_recap.recap(public)["pc_objectives"])
+        self.assertEqual(player_recap.recall(public, "family")["matches"][-1]["kind"], "player_objective")
+        self.assertEqual(public["pc_objectives"], mythos.gm_context(state, compact=True)["player_surface"]["pc_objectives"])
+        state = change(state, "abandon")
+        with self.assertRaises(ValueError):
+            change(state, "resume")
+        mythos.verify(state)
+        self.assertEqual(mythos.view(state)["pc_objectives"][0]["status"], "abandoned")
+
+    def test_player_objective_projection_across_all_trials(self):
+        for sid in ("boothbay", "castine", "ram-island"):
+            with self.subTest(scenario=sid):
+                state = mythos.initial(sid, 42)
+                state = mythos.establish_step(state, {"pc_objective": {
+                    "id": "pcgoal:continuity", "operation": "create",
+                    "goal": "Understand the immediate situation.",
+                    "confirmation": "I want to understand the immediate situation."}})
+                before = copy.deepcopy(state)
+                public = mythos.view(state)
+                expected = public["pc_objectives"]
+                self.assertEqual(len(expected), 1)
+                for compact in (False, True):
+                    surface = mythos.gm_context(state, compact=compact)["player_surface"]
+                    self.assertEqual(surface["pc_objectives"], expected)
+                self.assertEqual(player_recap.recap(public)["pc_objectives"], expected)
+                self.assertEqual(state, before)
+                mythos.verify(state)
+
+    def test_expanded_boothbay_catch_intervention_changes_later_opportunity(self):
+        _, rules = mythos.load("boothbay-expanded")
+        for seed in range(100):
+            opening = mythos.initial("boothbay-expanded", seed)
+            s = opening
+            for action, flag in (("inspect_returning_catch", "catch_access"),
+                                 ("document_returning_catch", "catch_record"),
+                                 ("persuade_vane_hold", "catch_held")):
+                s = mythos.step(s, action)
+                if flag not in s["flags"]:
+                    break
+            else:
+                self.assertEqual(len(s["npcs"]), 8)
+                self.assertTrue(s["dxd"]["morale"]["events"])
+                for _ in range(3):
+                    s = mythos.step(s, "wait:120")
+                self.assertIn("catch_protected", s["flags"])
+                self.assertNotIn("catch_removed", s["flags"])
+                self.assertIn("review_held_catch", {a["id"] for a in mythos.options(s, rules)})
+                mythos.verify(s)
+                other = opening
+                for _ in range(4):
+                    other = mythos.step(other, "wait:120")
+                self.assertIn("catch_removed", other["flags"])
+                self.assertNotIn("review_held_catch", {a["id"] for a in mythos.options(other, rules)})
+                self.assertNotIn("inspect_returning_catch", {a["id"] for a in mythos.options(other, rules)})
+                mythos.verify(other)
+                break
+        else:
+            self.fail("No successful expanded catch intervention")
+
+    def test_expanded_boothbay_opening_context_and_baseline(self):
+        base = mythos.initial("boothbay", 42)
+        expanded = mythos.initial("boothbay-expanded", 42)
+        self.assertEqual(len(base["npcs"]), 3)
+        self.assertEqual(len(expanded["npcs"]), 8)
+        self.assertNotEqual(base["source"], expanded["source"])
+        public = mythos.view(expanded)
+        gm = mythos.gm_context(expanded, compact=True)
+        self.assertNotIn("institution_context", public)
+        self.assertIn("pc", gm["referee"]["institution_context"]["affiliations"])
+        self.assertNotIn("institution_context", gm["player_surface"])
+        mythos.verify(expanded)
+
+    def test_boothbay_naturalistic_ecology_binding(self):
+        story, rules = mythos.load("boothbay-expanded")
+        self.assertEqual(len(story["zoological_context"]), 12)
+        self.assertEqual(set(story["regional_ecology"]["active_species"]),
+                         {"glass_kelp", "knuckle_crab", "ravelhound"})
+        self.assertEqual(len(story["locations"]), len(rules["locations"]))
+        state = mythos.initial("boothbay-expanded", 42)
+        public = mythos.view(state)
+        self.assertNotIn("regional_ecology", public)
+        for compact in (False, True):
+            gm = mythos.gm_context(state, compact=compact)
+            ecology = gm["referee"]["regional_ecology"]
+            self.assertEqual(set(ecology["local_species"]), {"glass_kelp", "knuckle_crab"})
+            self.assertNotIn("regional_ecology", gm["player_surface"])
+            self.assertEqual(len(ecology["indirect_candidates"]), 9)
+        mythos.verify(state)
+
+    def test_boothbay_independent_ecological_progression(self):
+        state = mythos.initial("boothbay-expanded", 42)
+        for _ in range(6):
+            state = mythos.step(state, "wait:120")
+        self.assertIn("crab_migration", state["flags"])
+        self.assertIn("fragments_landward", state["flags"])
+        self.assertIn("pack_inland", state["flags"])
+        self.assertNotIn("pack_observed", state["flags"])
+        mythos.verify(state)
+
+    def test_boothbay_second_pass_denizen_traits(self):
+        from age_runtime.core import dxd
+        self.assertEqual(dxd.denizen_attribute_dm(-9), -8)
+        self.assertEqual(dxd.denizen_attribute_dm(4, bracketed=True, combat=False), -5)
+        self.assertEqual(dxd.denizen_attribute_dm(4, bracketed=True), -2)
+        with self.assertRaises(ValueError):
+            dxd.attribute_dm(-9)
+        story, rules = mythos.load("boothbay-expanded")
+        species = story["zoological_context"]
+        self.assertIn("Armor > Chiton", species["knuckle_crab"]["native_denizen"]["traits"])
+        self.assertNotIn("Claws", species["knuckle_crab"]["native_denizen"]["traits"])
+        self.assertIn("Pincer", story["zoological_trait_extensions"])
+        approaches = rules["danger_beats"]["beat:fouled_landing"]["approaches"]
+        self.assertEqual(approaches["release_caught_gear"]["test"]["fixed_dm"], -2)
+        self.assertNotIn("fixed_dm", approaches["steady"]["test"])
+        self.assertIn("landing_gear_caught", approaches["release_caught_gear"]["requires_flags"])
+        mythos.verify(mythos.initial("boothbay-expanded", 42))
+
+    def test_boothbay_native_denizen_profiles_and_detection_binding(self):
+        story, rules = mythos.load("boothbay-expanded")
+        species = story["zoological_context"]
+        pack = species["ravelhound"]["native_denizen"]
+        crab = species["knuckle_crab"]["native_denizen"]
+        self.assertEqual(pack["traits"]["Detect"], 2)
+        self.assertEqual(pack["calculated"]["hitpoints"], 15)
+        self.assertEqual(crab["calculated"]["hitpoints"], 2)
+        self.assertEqual(crab["attributes"]["SIZ"], -9)
+        self.assertIn("INT", pack["bracketed"])
+        self.assertNotIn("Swarm-mentality", crab["traits"])
+        self.assertIsNone(species["glass_kelp"]["native_denizen"]["attributes"])
+        approach = rules["danger_beats"]["beat:pack_warning"]["approaches"]["unnoticed_withdrawal"]
+        self.assertEqual(approach["test"]["fixed_dm"], -pack["traits"]["Detect"])
+        self.assertNotIn("fixed_dm", rules["danger_beats"]["beat:pack_warning"]["approaches"]["withdraw"]["test"])
+        mythos.verify(mythos.initial("boothbay-expanded", 42))
+
+    def test_boothbay_species_encounters_and_safe_alternatives(self):
+        from age_runtime.mythos import beats
+        story, rules = mythos.load("boothbay-expanded")
+        for name in ("glass_kelp", "knuckle_crab", "ravelhound"):
+            self.assertEqual(len(story["zoological_context"][name]["encounters"]["modes"]), 3)
+        for seed in range(100):
+            s = mythos.initial("boothbay-expanded", seed)
+            for _ in range(2):
+                s = mythos.step(s, "wait:120")
+            self.assertIn("fouled_landing", s["flags"])
+            self.assertIn("beat:fouled_landing", {a["action"] for a in beats.available(s, rules)})
+            alternative = mythos.step(s, "examine_fouled_landing")
+            if "landing_pattern" not in alternative["flags"]:
+                continue
+            self.assertNotIn("beat:fouled_landing", {a["action"] for a in beats.available(alternative, rules)})
+            alternative = mythos.step(alternative, "advise_vane_landing")
+            if "landing_crew_warned" not in alternative["flags"]:
+                continue
+            alternative = mythos.step(alternative, "wait:60")
+            self.assertIn("crew_clear_landing", alternative["flags"])
+            alternative = mythos.step(alternative, "confirm_crew_landing")
+            self.assertIn("crew_landing_confirmed", alternative["flags"])
+            mythos.verify(alternative)
+            request = {"action": "beat:fouled_landing", "approach": "steady",
+                       "intent": "Retreat to the dry steps."}
+            danger = mythos.step(s, request["action"], request)
+            self.assertIn("landing_withdrawn", danger["flags"])
+            self.assertNotIn("crew_clear_landing", danger["flags"])
+            mythos.verify(danger)
+            break
+        else:
+            self.fail("No successful landing precaution route")
+
     def test_short_local_work_prevents_premature_session_exhaustion(self):
         from datetime import datetime, timedelta
         from age_runtime.mythos import proposals

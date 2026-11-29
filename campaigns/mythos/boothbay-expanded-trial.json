@@ -1,0 +1,4907 @@
+{
+  "version": 5,
+  "bounded_waiting": [
+    10,
+    30,
+    60,
+    120,
+    240,
+    480
+  ],
+  "social_epistemic": true,
+  "npc_agency": {
+    "favor": {
+      "initial": {
+        "eleanor": 1,
+        "elias": 1,
+        "burroughs": 1,
+        "gilman": 1,
+        "croft": 1,
+        "vane": 1,
+        "ruth": 1,
+        "hale": 1
+      },
+      "maximum": 1,
+      "desired": {
+        "routine": 0,
+        "minor": 0,
+        "important": 1,
+        "critical": 1
+      },
+      "emicted": true
+    },
+    "examinations": {
+      "eleanor": {
+        "minutes": 10,
+        "appearance": "Faded initials",
+        "test": {
+          "attribute": "INT",
+          "skill": "Suss",
+          "tn": 10,
+          "decision": true
+        },
+        "significance": "minor",
+        "success": "She can distinguish the faded markings without establishing ownership.",
+        "failure": "She cannot confidently distinguish the markings."
+      },
+      "elias": {
+        "minutes": 10,
+        "appearance": "Worn fishing knot",
+        "test": {
+          "attribute": "KNO",
+          "skill": "Fishing",
+          "tn": 10,
+          "decision": false
+        },
+        "significance": "minor",
+        "success": "He recognizes the familiar knot pattern without establishing who tied it.",
+        "failure": "He cannot confidently identify the knot pattern."
+      }
+    },
+    "social_tests": [
+      {
+        "npc": "eleanor",
+        "target": "burroughs",
+        "active": {
+          "attribute": "PRE",
+          "skill": "Gossip",
+          "decision": true
+        },
+        "opposition": {
+          "attribute": "INT",
+          "skill": "Investigate",
+          "decision": true
+        },
+        "significance": "important",
+        "success": "Her account makes a persuasive impression; its truth remains unresolved.",
+        "failure": "Her account fails to persuade him; its truth remains unresolved."
+      },
+      {
+        "npc": "burroughs",
+        "target": "eleanor",
+        "active": {
+          "attribute": "PRE",
+          "skill": "Intimidate",
+          "decision": true
+        },
+        "opposition": {
+          "attribute": "POW",
+          "skill": "Suss",
+          "decision": true
+        },
+        "significance": "important",
+        "success": "His questioning puts pressure on her; disclosure remains her decision.",
+        "failure": "His questioning fails to gain the intended leverage."
+      }
+    ]
+  },
+  "npc_lifecycle": true,
+  "npc_contextual_presence": true,
+  "incidental_people": true,
+  "incidental_public_locations": [
+    "Harbor Docks",
+    "Harbor Diner",
+    "Sailor's Rest Boarding House",
+    "Town Hall",
+    "Telephone Exchange",
+    "Medical Office"
+  ],
+  "npc_agendas": {
+    "eleanor": [
+      {
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start_minute": 480,
+        "end_minute": 720,
+        "location": "Harbor Diner",
+        "label": "Morning diner shift"
+      },
+      {
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start_minute": 780,
+        "end_minute": 960,
+        "location": "Harbor Diner",
+        "label": "Afternoon diner shift"
+      },
+      {
+        "days": [
+          3,
+          4
+        ],
+        "start_minute": 730,
+        "end_minute": 765,
+        "location": "Harbor Docks",
+        "label": "Possible midday waterfront errand"
+      }
+    ]
+  },
+  "npc_task_continuity": true,
+  "npc_native_test": {
+    "npc": "burroughs",
+    "minutes": 10,
+    "appearance": "Faded initials",
+    "test": {
+      "attribute": "INT",
+      "skill": "Investigate",
+      "tn": 10,
+      "decision": true
+    },
+    "success": "He can distinguish the faded initials, but cannot establish ownership.",
+    "failure": "He cannot confidently distinguish the faded initials."
+  },
+  "routine_observations": {
+    "activities": {
+      "buy_meal": "Bought a meal and rested at the diner"
+    }
+  },
+  "npc_travel": true,
+  "npc_testimony": true,
+  "consequential_demeanor": {
+    "minor": -1,
+    "significant": -2,
+    "severe": -3
+  },
+  "npc_initiative": {
+    "delays_minutes": [
+      10,
+      30,
+      60
+    ],
+    "before": "Dusty",
+    "after": "Clean"
+  },
+  "npc_expectations": true,
+  "behavioral_recognition": true,
+  "action_observations": true,
+  "consequential_objects": true,
+  "object_function": true,
+  "npc_temporal": {
+    "initial_awake_seconds": {
+      "eleanor": 0,
+      "elias": 0,
+      "burroughs": 0,
+      "gilman": 0,
+      "croft": 0,
+      "vane": 0,
+      "ruth": 0,
+      "hale": 0
+    }
+  },
+  "interpersonal_duress": {
+    "stress_awards": {
+      "minor": 1,
+      "significant": 3,
+      "severe": 6
+    }
+  },
+  "start": "1927-10-13T08:00:00",
+  "end": "1927-10-14T23:59:00",
+  "opening": "At the waterfront, a deckhand stops unloading a basket when something inside strikes the wicker. The captain orders it covered. Nearby, a woman in a diner apron studies your press credentials and asks whether you are the reporter sent about the missing census taker. The morning's work is still going on around you. You have an assignment, but no obligation to pursue it in any particular way.",
+  "start_location": "Harbor Docks",
+  "locations": [
+    "Harbor Docks",
+    "Harbor Diner",
+    "Sailor's Rest Boarding House",
+    "Creek Inlet South",
+    "Lighthouse (Western Point)",
+    "Devil's Throat Sea Caves",
+    "Town Hall",
+    "Telephone Exchange",
+    "Medical Office",
+    "The Hollow Crown"
+  ],
+  "actions": [
+    {
+      "id": "inspect_docks",
+      "preparation": {
+        "kind": "survey",
+        "seconds": 1200
+      },
+      "label": "Examine the waterfront",
+      "location": "Harbor Docks",
+      "minutes": 60,
+      "discovery": "A census badge lies near the waterfront.",
+      "failure": {},
+      "grant": [
+        "badge"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "minor",
+        "decision": false,
+        "inspiration": {
+          "tag": "investigation",
+          "memory": "Your experience as a journalist reminds you to look again before drawing a conclusion.",
+          "consequence": "meaningful"
+        }
+      },
+      "concern_failure": {
+        "stress": 3
+      },
+      "interval_seconds": 3600,
+      "activity": "active"
+    },
+    {
+      "id": "talk_eleanor",
+      "label": "Ask the waitress about local events",
+      "location": "Harbor Diner",
+      "minutes": 45,
+      "discovery": "Eleanor says her brother disappeared last month.",
+      "success": {},
+      "grant": [
+        "eleanor_account"
+      ],
+      "npc": "eleanor",
+      "disclosure": "eleanor_account",
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "significance": "minor",
+        "decision": true,
+        "inspiration": {
+          "tag": "interview",
+          "memory": "You recall that listening carefully is part of your work as a reporter.",
+          "consequence": "meaningful"
+        },
+        "interaction": "ordinary",
+        "tn": 7
+      },
+      "failure_observation": "Eleanor becomes more guarded.",
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "inspect_room",
+      "label": "Examine the abandoned luggage",
+      "location": "Sailor's Rest Boarding House",
+      "minutes": 60,
+      "discovery": "The abandoned suitcase contains census paperwork.",
+      "failure": {},
+      "grant": [
+        "paperwork"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "minor",
+        "decision": false,
+        "inspiration": {
+          "tag": "investigation",
+          "memory": "You recall how careful observation has served you in your work as a journalist.",
+          "consequence": "meaningful"
+        }
+      },
+      "concern_failure": {
+        "stress": 3
+      },
+      "interval_seconds": 3600,
+      "activity": "active"
+    },
+    {
+      "id": "visit_elias",
+      "label": "Speak with the retired fisherman",
+      "location": "Creek Inlet South",
+      "minutes": 90,
+      "discovery": "Elias has kept a journal of unusual coastal events.",
+      "failure": {},
+      "success": {},
+      "grant": [
+        "journal"
+      ],
+      "npc": "elias",
+      "disclosure": "journal",
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "significance": "important",
+        "decision": true,
+        "inspiration": {
+          "tag": "interview",
+          "memory": "You remember the patience required when interviewing reluctant sources.",
+          "consequence": "meaningful"
+        },
+        "interaction": "ordinary",
+        "tn": 7
+      },
+      "concern_failure": {
+        "stress": 3
+      },
+      "failure_observation": "Elias declines to share his journal for now.",
+      "interval_seconds": 3600,
+      "activity": "active"
+    },
+    {
+      "id": "report",
+      "preparation": {
+        "kind": "compose_notes",
+        "seconds": 1200,
+        "min_evidence": 2
+      },
+      "label": "Prepare a written account of your findings",
+      "location": "Lighthouse (Western Point)",
+      "minutes": 60,
+      "requires": 2,
+      "terminal": false,
+      "success": {},
+      "grant": [
+        "written_account"
+      ],
+      "requires_any_flags": [
+        "badge",
+        "paperwork",
+        "tide_clue",
+        "water_warning",
+        "ecological_tide_pattern"
+      ],
+      "interval_seconds": 3600,
+      "activity": "active"
+    },
+    {
+      "id": "depart",
+      "label": "End the investigation and leave town",
+      "location": "Harbor Docks",
+      "minutes": 60,
+      "terminal": true,
+      "interval_seconds": 3600,
+      "activity": "active"
+    },
+    {
+      "id": "buy_meal",
+      "label": "Buy a meal and rest at the diner",
+      "location": "Harbor Diner",
+      "minutes": 60,
+      "repeatable": true,
+      "cost": {
+        "cash_cents": 75
+      },
+      "success": {},
+      "interval_seconds": 3600,
+      "activity": "low_energy"
+    },
+    {
+      "id": "rest_room",
+      "label": "Rest at the boarding house",
+      "location": "Sailor's Rest Boarding House",
+      "minutes": 180,
+      "repeatable": true,
+      "cost": {
+        "cash_cents": 150
+      },
+      "success": {},
+      "interval_seconds": 3600,
+      "activity": "rest"
+    },
+    {
+      "id": "use_flask",
+      "label": "Take a drink from your flask",
+      "minutes": 15,
+      "repeatable": true,
+      "cost": {
+        "flask_servings": 1
+      },
+      "success": {},
+      "concern_success": {
+        "fatigue": 1
+      },
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "follow_eleanor",
+      "label": "Ask Eleanor to explain what happened to her brother",
+      "location": "Harbor Diner",
+      "minutes": 60,
+      "requires_flags": [
+        "eleanor_account"
+      ],
+      "discovery": "Eleanor describes disturbing physical changes in her brother before he vanished.",
+      "grant": [
+        "water_warning"
+      ],
+      "success": {},
+      "npc": "eleanor",
+      "disclosure": "water_warning",
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "significance": "important",
+        "decision": true,
+        "inspiration": {
+          "tag": "interview",
+          "memory": "You draw on your experience of listening to difficult accounts without interrupting.",
+          "consequence": "meaningful"
+        },
+        "interaction": "ordinary",
+        "tn": 7
+      },
+      "morale_success": {
+        "kind": "shock",
+        "trigger": "horrifying",
+        "inspiration": {
+          "tag": "composure",
+          "memory": "You draw on your wartime experience of listening to distressing accounts while remaining attentive.",
+          "consequence": "meaningful"
+        },
+        "reaction": "Eleanor's account leaves you shaken; you need a moment to collect your thoughts."
+      },
+      "failure_observation": "Eleanor becomes more guarded.",
+      "interval_seconds": 3600,
+      "activity": "active"
+    },
+    {
+      "id": "read_journal",
+      "label": "Read Elias's journal carefully",
+      "location": "Creek Inlet South",
+      "minutes": 60,
+      "requires_flags": [
+        "journal"
+      ],
+      "discovery": "The journal records unusual changes near the harbor and repeated references to the tide.",
+      "grant": [
+        "tide_clue"
+      ],
+      "success": {},
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": false,
+        "inspiration": {
+          "tag": "investigation",
+          "memory": "You draw upon your experience examining records as a journalist.",
+          "consequence": "meaningful"
+        }
+      },
+      "concern_success": {
+        "stress": 3
+      },
+      "interval_seconds": 3600,
+      "activity": "active"
+    },
+    {
+      "id": "warn_eleanor",
+      "reconsideration": {
+        "group": "eleanor_warning",
+        "evidence": [
+          "water_warning",
+          "tide_clue",
+          "water_risk_known",
+          "ecological_tide_pattern"
+        ]
+      },
+      "label": "Share your findings with Eleanor and agree on a precaution",
+      "location": "Harbor Diner",
+      "minutes": 45,
+      "requires_flags": [
+        "water_warning",
+        "tide_clue"
+      ],
+      "grant": [
+        "local_warning"
+      ],
+      "success": {
+        "containment": 2
+      },
+      "discovery": "Eleanor agrees to warn people she trusts about the unusual conditions.",
+      "npc": "eleanor",
+      "interval_seconds": 600,
+      "activity": "active",
+      "excludes_flags": [
+        "local_warning"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "interaction": "ordinary",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "failure_observation": "Eleanor is not willing to undertake the warning arrangements on the evidence presented.",
+      "grant_failure": [
+        "warning_declined"
+      ]
+    },
+    {
+      "id": "transmit_account",
+      "label": "Ask the lighthouse keeper to relay your written account",
+      "location": "Lighthouse (Western Point)",
+      "minutes": 90,
+      "requires_flags": [
+        "written_account"
+      ],
+      "grant": [
+        "account_relayed"
+      ],
+      "discovery": "The keeper confirms the account has been relayed; no response has arrived.",
+      "success": {},
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "critical",
+        "decision": true,
+        "inspiration": {
+          "tag": "interview",
+          "memory": "You remember your responsibility as a journalist to communicate what you have learned.",
+          "consequence": "meaningful"
+        }
+      },
+      "failure_observation": "The keeper declines to relay your account; you must find another way to preserve it.",
+      "grant_failure": [
+        "relay_refused"
+      ],
+      "excludes_flags": [
+        "police_attention",
+        "patrol_risk"
+      ],
+      "available_until": "1927-10-14T00:00:00",
+      "interval_seconds": 3600,
+      "activity": "active"
+    },
+    {
+      "id": "leave_copy",
+      "label": "Ask Eleanor to keep a copy of your account before departing",
+      "location": "Harbor Diner",
+      "minutes": 90,
+      "requires_flags": [
+        "written_account",
+        "eleanor_account"
+      ],
+      "grant": [
+        "account_entrusted"
+      ],
+      "discovery": "Eleanor accepts a copy of the account for safekeeping.",
+      "npc": "eleanor",
+      "interval_seconds": 3600,
+      "activity": "active",
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "interaction": "ordinary",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "failure_observation": "Eleanor declines responsibility for keeping the account. You still have it and can pursue another route.",
+      "grant_failure": [
+        "account_custody_declined"
+      ]
+    },
+    {
+      "id": "clear_dock_obstruction",
+      "label": "Move a loose obstruction to examine the waterfront more closely",
+      "location": "Harbor Docks",
+      "minutes": 30,
+      "test": {
+        "attribute": "STR",
+        "tn": 7,
+        "significance": "minor",
+        "decision": false,
+        "inspiration": {
+          "tag": "physical",
+          "memory": "You draw on your experience as a veteran and concentrate on the immediate task.",
+          "consequence": "routine"
+        }
+      },
+      "grant": [
+        "dock_access"
+      ],
+      "concern_always": {
+        "fatigue": 1
+      },
+      "interval_seconds": 600,
+      "activity": "active",
+      "encounter_trigger": true
+    },
+    {
+      "id": "compare_almanac",
+      "label": "Compare the tide almanac with the waterfront evidence",
+      "minutes": 15,
+      "requires_any_flags": [
+        "badge",
+        "tide_clue",
+        "dock_access"
+      ],
+      "grant": [
+        "tide_window_known"
+      ],
+      "discovery": "The Portland tide almanac identifies true low tide at 2:14 AM; the waterfront cave entrance may be accessible then.",
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "examine_inlet",
+      "label": "Examine the unusual growth at the inlet from dry ground",
+      "location": "Creek Inlet South",
+      "minutes": 30,
+      "requires_any_flags": [
+        "journal",
+        "tide_clue",
+        "water_warning"
+      ],
+      "grant": [
+        "water_risk_known"
+      ],
+      "discovery": "Violet kelp grows at the inlet; crabs are moving landward.",
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "inspect_cave_entrance",
+      "label": "Inspect Devil's Throat at low tide without entering",
+      "location": "Devil's Throat Sea Caves",
+      "minutes": 15,
+      "requires_flags": [
+        "tide_window_known"
+      ],
+      "available_from": "1927-10-14T02:00:00",
+      "available_until": "1927-10-14T02:30:00",
+      "grant": [
+        "cave_observed"
+      ],
+      "discovery": "At low tide the entrance to Devil's Throat is exposed.",
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "wait_for_tide",
+      "label": "Wait at the waterfront until the low-tide access window",
+      "location": "Harbor Docks",
+      "until": "1927-10-14T02:00:00",
+      "requires_flags": [
+        "tide_window_known"
+      ],
+      "available_until": "1927-10-14T02:00:00",
+      "interval_seconds": 3600,
+      "activity": "low_energy"
+    },
+    {
+      "id": "check_lighthouse_water",
+      "label": "Inspect the lighthouse's protected freshwater well",
+      "location": "Lighthouse (Western Point)",
+      "minutes": 45,
+      "requires_any_flags": [
+        "water_warning",
+        "water_risk_known"
+      ],
+      "grant": [
+        "well_known"
+      ],
+      "discovery": "The lighthouse freshwater well is protected by copper piping.",
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "recheck_luggage",
+      "label": "Re-examine the luggage using the evidence already collected",
+      "location": "Sailor's Rest Boarding House",
+      "minutes": 45,
+      "requires_any_flags": [
+        "badge",
+        "tide_clue",
+        "water_warning"
+      ],
+      "requires_used": [
+        "inspect_room"
+      ],
+      "excludes_flags": [
+        "paperwork"
+      ],
+      "grant": [
+        "paperwork"
+      ],
+      "discovery": "A second examination of the abandoned suitcase reveals census paperwork.",
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "confirm_precaution",
+      "label": "Return to Eleanor to confirm the warning arrangements",
+      "location": "Harbor Diner",
+      "minutes": 30,
+      "requires_flags": [
+        "local_warning",
+        "warning_distributed"
+      ],
+      "grant": [
+        "warning_confirmed"
+      ],
+      "success": {
+        "containment": 1
+      },
+      "discovery": "Eleanor confirms that she has begun warning people she trusts; their safety is not established.",
+      "npc": "eleanor",
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "speak_burroughs",
+      "label": "Speak with Chief Burroughs about the inquiries",
+      "location": "Harbor Docks",
+      "minutes": 30,
+      "npc": "burroughs",
+      "requires_flags": [
+        "police_attention"
+      ],
+      "grant": [
+        "police_clearance"
+      ],
+      "discovery": "Burroughs accepts your explanation for now, but advises you to leave town.",
+      "grant_failure": [
+        "police_refusal"
+      ],
+      "failure_observation": "Burroughs refuses to accept your explanation and warns against further inquiries.",
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "significance": "important",
+        "decision": true,
+        "interaction": "pivotal",
+        "opposition": {
+          "skill": "Investigate"
+        },
+        "commitment_leverage": true
+      },
+      "excludes_flags": [
+        "police_clearance",
+        "police_refusal"
+      ],
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "relay_after_pressure",
+      "label": "Seek the lighthouse radio despite the opposition",
+      "location": "Lighthouse (Western Point)",
+      "minutes": 90,
+      "requires_flags": [
+        "written_account"
+      ],
+      "requires_any_flags": [
+        "police_attention",
+        "patrol_risk"
+      ],
+      "grant": [
+        "account_relayed"
+      ],
+      "discovery": "The keeper confirms that your account has been relayed; no response has arrived.",
+      "failure_observation": "The approach is obstructed; your account has not been relayed.",
+      "concern_failure": {
+        "fatigue": 2,
+        "stress": 3
+      },
+      "test": {
+        "attribute": "REF",
+        "tn": 10,
+        "significance": "critical",
+        "decision": true
+      },
+      "interval_seconds": 3600,
+      "activity": "active",
+      "excludes_flags": [
+        "patrol_risk"
+      ]
+    },
+    {
+      "id": "relay_with_clearance",
+      "label": "Ask the lighthouse keeper to relay your account after speaking with the Chief",
+      "location": "Lighthouse (Western Point)",
+      "minutes": 90,
+      "requires_flags": [
+        "written_account",
+        "police_clearance"
+      ],
+      "excludes_flags": [
+        "patrol_risk"
+      ],
+      "available_until": "1927-10-14T00:00:00",
+      "grant": [
+        "account_relayed"
+      ],
+      "discovery": "The keeper confirms that your account has been relayed; no response has arrived.",
+      "failure_observation": "The keeper declines to relay the account.",
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "critical",
+        "decision": true
+      },
+      "interval_seconds": 3600,
+      "activity": "active"
+    },
+    {
+      "id": "speak_burroughs_diner",
+      "label": "Speak with Chief Burroughs at the diner",
+      "location": "Harbor Diner",
+      "minutes": 30,
+      "npc": "burroughs",
+      "requires_flags": [
+        "police_attention"
+      ],
+      "grant": [
+        "police_clearance"
+      ],
+      "discovery": "Burroughs accepts your explanation for now, but advises you to leave town.",
+      "grant_failure": [
+        "police_refusal"
+      ],
+      "failure_observation": "Burroughs refuses to accept your explanation and warns against further inquiries.",
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "significance": "important",
+        "decision": true,
+        "interaction": "pivotal",
+        "opposition": {
+          "skill": "Investigate"
+        },
+        "commitment_leverage": true
+      },
+      "excludes_flags": [
+        "police_clearance",
+        "police_refusal"
+      ],
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "trace_filaments",
+      "label": "Trace the unusual growth from dry ground",
+      "location": "Creek Inlet South",
+      "minutes": 20,
+      "activity": "active",
+      "requires_any_flags": [
+        "crab_anomaly",
+        "filament_anomaly"
+      ],
+      "excludes_flags": [
+        "water_risk_known"
+      ],
+      "grant": [
+        "water_risk_known"
+      ],
+      "discovery": "The unusual growth follows wet channels inland. Avoiding contact with the water appears prudent."
+    },
+    {
+      "id": "warn_from_ecology",
+      "reconsideration": {
+        "group": "eleanor_warning",
+        "evidence": [
+          "water_warning",
+          "tide_clue",
+          "water_risk_known",
+          "ecological_tide_pattern"
+        ]
+      },
+      "label": "Share the ecological evidence with Eleanor and agree on a precaution",
+      "location": "Harbor Diner",
+      "minutes": 45,
+      "activity": "active",
+      "requires_flags": [
+        "water_risk_known"
+      ],
+      "excludes_flags": [
+        "local_warning"
+      ],
+      "grant": [
+        "local_warning"
+      ],
+      "success": {
+        "containment": 2
+      },
+      "discovery": "Eleanor agrees to warn people she trusts about the unusual conditions.",
+      "npc": "eleanor",
+      "requires_any_flags": [
+        "tide_clue",
+        "ecological_tide_pattern"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "interaction": "ordinary",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "failure_observation": "Eleanor is not willing to undertake the warning arrangements on the evidence presented.",
+      "grant_failure": [
+        "warning_declined"
+      ]
+    },
+    {
+      "id": "relay_after_patrol",
+      "label": "Seek the keeper and relay your written account",
+      "location": "Lighthouse (Western Point)",
+      "minutes": 90,
+      "requires_flags": [
+        "written_account",
+        "patrol_passage"
+      ],
+      "requires_any_flags": [],
+      "grant": [
+        "account_relayed"
+      ],
+      "discovery": "The keeper confirms that your account has been relayed; no response has arrived.",
+      "failure_observation": "The approach is obstructed; your account has not been relayed.",
+      "concern_failure": {
+        "fatigue": 2,
+        "stress": 3
+      },
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "critical",
+        "decision": true
+      },
+      "interval_seconds": 3600,
+      "activity": "active",
+      "excludes_flags": []
+    },
+    {
+      "id": "inspect_inlet_pattern",
+      "label": "Compare the inlet growth with the tide almanac from dry ground",
+      "location": "Creek Inlet South",
+      "minutes": 30,
+      "requires_flags": [
+        "water_risk_known",
+        "tide_window_known"
+      ],
+      "excludes_flags": [
+        "tide_clue"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": false
+      },
+      "grant": [
+        "ecological_tide_pattern"
+      ],
+      "discovery": "The observed wet channels and the almanac suggest that the tide matters to the unusual coastal growth; this is not Elias's testimony.",
+      "concern_failure": {
+        "stress": 1
+      },
+      "activity": "active",
+      "interval_seconds": 600
+    },
+    {
+      "id": "inspect_returning_catch",
+      "label": "Ask Captain Vane for permission to inspect the covered catch",
+      "location": "Harbor Docks",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "vane",
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "minor",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "catch_access"
+      ],
+      "discovery": "Vane permits you to examine the covered basket before it is removed.",
+      "failure_observation": "Vane refuses access; his crew depends on the catch.",
+      "excludes_flags": [
+        "catch_removed"
+      ]
+    },
+    {
+      "id": "document_returning_catch",
+      "label": "Record the movements of the unloaded creatures",
+      "location": "Harbor Docks",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "catch_access"
+      ],
+      "excludes_flags": [
+        "catch_removed"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "catch_record"
+      ],
+      "discovery": "Separated specimens contract in similar rhythms; attached violet filaments remain visible. Coordination is not proof of a shared mind.",
+      "morale_success": {
+        "kind": "shock",
+        "trigger": "horrifying",
+        "inspiration": {
+          "tag": "composure",
+          "memory": "Your experience of war offers a familiar way to concentrate on the immediate circumstances.",
+          "consequence": "meaningful"
+        },
+        "reaction": "The impossible observation leaves you shaken."
+      }
+    },
+    {
+      "id": "persuade_vane_hold",
+      "label": "Ask Vane to hold the catch rather than send it to market",
+      "location": "Harbor Docks",
+      "minutes": 30,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "vane",
+      "requires_flags": [
+        "catch_record"
+      ],
+      "excludes_flags": [
+        "catch_removed",
+        "catch_held"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "catch_held"
+      ],
+      "success": {
+        "containment": 1
+      },
+      "discovery": "Vane agrees to hold the catch; his crew will lose the morning's proceeds.",
+      "failure_observation": "Vane refuses to risk the crew's wages."
+    },
+    {
+      "id": "interview_gilman",
+      "label": "Ask the mayor about the waterfront and missing man",
+      "location": "Town Hall",
+      "minutes": 30,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "gilman",
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "municipal_offer"
+      ],
+      "disclosure": "municipal_offer",
+      "discovery": "Gilman offers access to public records if you keep unverified allegations out of print.",
+      "failure_observation": "Gilman declines to discuss the inquiry."
+    },
+    {
+      "id": "accept_municipal_access",
+      "label": "Accept the mayor's limited offer of access",
+      "location": "Town Hall",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "gilman",
+      "requires_flags": [
+        "municipal_offer"
+      ],
+      "grant": [
+        "municipal_access"
+      ],
+      "discovery": "You accept access to public records, not a promise to suppress verified evidence."
+    },
+    {
+      "id": "review_municipal_register",
+      "label": "Review the municipal register",
+      "location": "Town Hall",
+      "minutes": 30,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "municipal_access"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "register_record"
+      ],
+      "discovery": "The missing man's recorded departure predates an entry he is said to have signed."
+    },
+    {
+      "id": "interview_croft",
+      "label": "Ask Mrs. Croft about the missing guest",
+      "location": "Sailor's Rest Boarding House",
+      "minutes": 25,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "croft",
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "croft_register"
+      ],
+      "disclosure": "croft_register",
+      "discovery": "Croft says the census taker left voluntarily; she denies seeing him again.",
+      "failure_observation": "Croft refuses to discuss former guests."
+    },
+    {
+      "id": "ask_ruth_call",
+      "label": "Ask Ruth about recent exchange records",
+      "location": "Telephone Exchange",
+      "minutes": 25,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "ruth",
+      "requires_flags": [
+        "impossible_call"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "call_account"
+      ],
+      "disclosure": "call_account",
+      "discovery": "Ruth says a disconnected circuit carried a voice claiming to be the missing man. She cannot verify the speaker."
+    },
+    {
+      "id": "inspect_call_records",
+      "label": "Compare the exchange log with the missing man's records",
+      "location": "Telephone Exchange",
+      "minutes": 30,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "call_account"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "call_record"
+      ],
+      "discovery": "The exchange log confirms a recorded call on a circuit marked disconnected; it does not establish the caller's identity."
+    },
+    {
+      "id": "ask_hale_patient",
+      "label": "Ask Hale about recent medical concerns",
+      "location": "Medical Office",
+      "minutes": 30,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "hale",
+      "requires_flags": [
+        "patient_crisis"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "medical_account"
+      ],
+      "disclosure": "medical_account",
+      "discovery": "Hale reports a discrepancy between a patient's breathing and pulse; she will not identify the patient."
+    },
+    {
+      "id": "compare_hale_records",
+      "label": "Compare the physician's anonymized observations with your notes",
+      "location": "Medical Office",
+      "minutes": 30,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "medical_account"
+      ],
+      "requires_any_flags": [
+        "catch_record",
+        "water_risk_known"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "medical_pattern"
+      ],
+      "discovery": "The reported changes and the coastal observations share an unusual rhythmic pattern; this is correlation, not proof of cause.",
+      "excludes_flags": [
+        "medical_disclosed"
+      ],
+      "failure_observation": "The available observations do not establish a reliable connection."
+    },
+    {
+      "id": "support_patient_privacy",
+      "label": "Agree to protect the patient's identity while Hale continues her inquiry",
+      "location": "Medical Office",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "hale",
+      "requires_flags": [
+        "medical_account"
+      ],
+      "excludes_flags": [
+        "medical_disclosed"
+      ],
+      "grant": [
+        "medical_privacy"
+      ],
+      "discovery": "Hale accepts your assurance that you will protect the confidentiality of her findings.",
+      "relationship": {
+        "hale": 1
+      }
+    },
+    {
+      "id": "inform_chief_medical",
+      "label": "Report Hale's findings to Chief Burroughs",
+      "location": "Harbor Docks",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "burroughs",
+      "requires_flags": [
+        "medical_account",
+        "police_attention"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "medical_disclosed"
+      ],
+      "discovery": "Burroughs acknowledges your report and intends to inquire at the medical office."
+    },
+    {
+      "id": "observe_stone_reflection",
+      "label": "Examine the rainwater basin from dry ground",
+      "location": "The Hollow Crown",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "reflection_phase"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "reflection_record"
+      ],
+      "discovery": "A thin reflective film in the basin produces bright points and shifting geometric patterns in daylight. The optical mechanism is not established.",
+      "morale_success": {
+        "kind": "shock",
+        "trigger": "horrifying",
+        "inspiration": {
+          "tag": "composure",
+          "memory": "Your experience of war offers a familiar way to concentrate on the immediate circumstances.",
+          "consequence": "meaningful"
+        },
+        "reaction": "The impossible observation leaves you shaken."
+      }
+    },
+    {
+      "id": "compare_reflection_tides",
+      "label": "Compare the stone basin observations with the almanac",
+      "location": "The Hollow Crown",
+      "minutes": 25,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "reflection_record",
+        "tide_window_known"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "reflection_inference"
+      ],
+      "discovery": "The film changes with the tide records; the timing suggests a relationship but does not establish a mechanism."
+    },
+    {
+      "id": "review_held_catch",
+      "label": "Revisit the held catch after the captain's precaution",
+      "location": "Harbor Docks",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "catch_protected"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "held_catch_record"
+      ],
+      "discovery": "The separated specimens have ceased their coordinated movements. The held samples still show attached violet growth; separation and drying are possible explanations."
+    },
+    {
+      "id": "discuss_broken_confidence",
+      "label": "Return to Hale and acknowledge that you disclosed her findings",
+      "npc": "hale",
+      "location": "Medical Office",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "medical_privacy",
+        "medical_disclosed"
+      ],
+      "grant": [
+        "confidence_broken"
+      ],
+      "discovery": "You acknowledge disclosing her findings despite your assurance. Hale says she will reconsider what she shares.",
+      "relationship": {
+        "hale": -2
+      }
+    },
+    {
+      "id": "inspect_glass_kelp",
+      "label": "Observe connected violet growth from dry ground",
+      "location": "Creek Inlet South",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_any_flags": [
+        "filament_anomaly",
+        "water_risk_known"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "kelp_observed"
+      ],
+      "discovery": "Adjacent branches contract after a local disturbance. Separated strands do not visibly respond. The observation suggests signaling within connected tissue."
+    },
+    {
+      "id": "survey_crab_migration",
+      "label": "Observe the crabs and the material on their shells",
+      "location": "Creek Inlet South",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "crab_migration"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "crab_transport_known"
+      ],
+      "discovery": "Some enlarged shore crabs carry adherent violet fragments. Their paths follow the damp channel; the animals are not visibly directed by a central agent."
+    },
+    {
+      "id": "protect_dry_margin",
+      "label": "Arrange a temporary dry barrier beside the inlet with Elias",
+      "location": "Creek Inlet South",
+      "minutes": 30,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "elias",
+      "requires_flags": [
+        "crab_transport_known"
+      ],
+      "excludes_flags": [
+        "fragments_landward",
+        "fragment_barrier"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "fragment_barrier"
+      ],
+      "discovery": "Elias agrees to maintain a temporary dry separation at this crossing. The local dispersal route is interrupted; other habitats remain unaffected.",
+      "success": {
+        "containment": 1
+      }
+    },
+    {
+      "id": "observe_ravelhounds",
+      "label": "Observe unfamiliar animals from the inland margin",
+      "location": "Creek Inlet South",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "ravelhound_presence"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "pack_observed"
+      ],
+      "discovery": "Several unfamiliar quadrupeds forage near the wet margin. They watch one another, change direction in response to posture and calls, and withdraw from an exposed crossing.",
+      "morale_success": {
+        "kind": "shock",
+        "trigger": "horrifying",
+        "inspiration": {
+          "tag": "composure",
+          "memory": "You recall concentrating on immediate observations under difficult conditions during the war.",
+          "consequence": "meaningful"
+        },
+        "reaction": "The unfamiliar animal's movement leaves you shaken."
+      }
+    },
+    {
+      "id": "study_pack_inland",
+      "label": "Examine the inland tracks and feeding remains",
+      "location": "The Hollow Crown",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "pack_inland"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "pack_route_known"
+      ],
+      "discovery": "Tracks and crab remains indicate the animals have followed prey inland. There is no evidence they are pursuing you."
+    },
+    {
+      "id": "find_alternate_pack_route",
+      "label": "Identify a route that avoids the pack's feeding area",
+      "location": "Creek Inlet South",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "pack_observed"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "pack_avoidance"
+      ],
+      "discovery": "You identify a dry approach separated from the feeding area. The animals remain undisturbed."
+    },
+    {
+      "id": "inspect_fragment_deposits",
+      "label": "Examine the fragments deposited beyond the crossing",
+      "location": "Creek Inlet South",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "fragments_landward"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "fragment_deposits_known"
+      ],
+      "discovery": "Adherent violet growth is present on damp material beyond the crossing. Whether the fragments will establish viable colonies remains unknown."
+    },
+    {
+      "id": "examine_fouled_landing",
+      "label": "Study the fouled landing from the upper steps",
+      "location": "Harbor Docks",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "fouled_landing"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "landing_pattern"
+      ],
+      "discovery": "The mat catches loose material mechanically; it does not reach for the dry steps. You identify a clear upper approach."
+    },
+    {
+      "id": "advise_vane_landing",
+      "label": "Show Vane the clear approach and ask him to redirect the crew",
+      "location": "Harbor Docks",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "vane",
+      "requires_flags": [
+        "landing_pattern"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "landing_crew_warned"
+      ],
+      "relationship": {
+        "vane": 1
+      },
+      "discovery": "Vane agrees to use the upper landing while the lower one is fouled."
+    },
+    {
+      "id": "study_crab_detour",
+      "label": "Check the dry detour around the crowded crossing",
+      "location": "Creek Inlet South",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "crabs_at_crossing"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "crab_detour"
+      ],
+      "discovery": "The raised dry path is clear. The animals are concentrating in damp debris rather than following people."
+    },
+    {
+      "id": "warn_elias_crossing",
+      "label": "Show Elias the clear detour and agree on access",
+      "location": "Creek Inlet South",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "elias",
+      "requires_flags": [
+        "crab_detour"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "elias_detour_known"
+      ],
+      "relationship": {
+        "elias": 1
+      },
+      "discovery": "Elias agrees to use the dry detour rather than push through the aggregation."
+    },
+    {
+      "id": "observe_pack_feeding",
+      "label": "Watch the feeding group from a separated approach",
+      "location": "Creek Inlet South",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "pack_feeding"
+      ],
+      "excludes_flags": [
+        "pack_inland"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "feeding_group_observed"
+      ],
+      "discovery": "Three animals feed on small prey and crushed crabs. One raises its head and the others shift position. They return to feeding when left undisturbed."
+    },
+    {
+      "id": "document_pack_warning",
+      "label": "Observe the inland animals' warning posture from a distance",
+      "location": "The Hollow Crown",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "pack_inland"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "pack_warning_known"
+      ],
+      "discovery": "Two animals hold position near feeding remains while a third retreats. Their attention follows movement near the cover, not every person in sight."
+    },
+    {
+      "id": "share_pack_route",
+      "label": "Explain the feeding-area detour to Eleanor",
+      "location": "Harbor Diner",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "eleanor",
+      "requires_any_flags": [
+        "pack_avoidance",
+        "pack_route_known",
+        "pack_warning_known"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "pack_warning_shared"
+      ],
+      "relationship": {
+        "eleanor": 1
+      },
+      "discovery": "Eleanor agrees to warn people heading toward the inlet about the animals and safer approaches."
+    },
+    {
+      "id": "confirm_crew_landing",
+      "label": "Check whether the crew has adopted the upper landing",
+      "location": "Harbor Docks",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "crew_clear_landing"
+      ],
+      "grant": [
+        "crew_landing_confirmed"
+      ],
+      "discovery": "The crew is using the upper steps. Their work continues without crossing the fouled lower landing."
+    },
+    {
+      "id": "confirm_inlet_detour",
+      "label": "Check the marked detour at the crossing",
+      "location": "Creek Inlet South",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "inlet_detour_shared"
+      ],
+      "grant": [
+        "inlet_detour_confirmed"
+      ],
+      "discovery": "A marker now directs people along the raised path, away from the crowded wet channel."
+    },
+    {
+      "id": "inspect_landing_gear",
+      "label": "Look at the loose gear caught on the lower landing from the upper steps",
+      "location": "Harbor Docks",
+      "minutes": 5,
+      "interval_seconds": 60,
+      "activity": "active",
+      "requires_flags": [
+        "fouled_landing"
+      ],
+      "excludes_flags": [
+        "landing_pattern",
+        "landing_withdrawn"
+      ],
+      "grant": [
+        "landing_gear_caught"
+      ],
+      "discovery": "A loose empty basket is held by the wet growth below the upper steps. It is not part of your inventory."
+    }
+  ],
+  "resources": {
+    "cash_cents": 2200,
+    "flask_servings": 2
+  },
+  "relationships": {
+    "eleanor": 0,
+    "elias": 0,
+    "burroughs": -1,
+    "gilman": 0,
+    "croft": 0,
+    "vane": 0,
+    "ruth": 0,
+    "hale": 0
+  },
+  "events": [
+    {
+      "id": "evening",
+      "at": "1927-10-13T18:00:00",
+      "observation": "Evening settles over Boothbay; the harbor grows quiet.",
+      "grant": [
+        "evening_warning"
+      ]
+    },
+    {
+      "id": "second_day",
+      "at": "1927-10-14T06:00:00",
+      "observation": "A new day begins. The morning light returns to the harbor."
+    },
+    {
+      "id": "midnight_patrols",
+      "at": "1927-10-14T00:00:00",
+      "grant": [
+        "patrol_risk"
+      ],
+      "observation": "It is midnight; moving toward the lighthouse now risks encountering patrols."
+    },
+    {
+      "id": "elias_isolation",
+      "at": "1927-10-14T06:00:00",
+      "grant": [
+        "elias_isolated"
+      ],
+      "visible_requires": [
+        "journal"
+      ],
+      "observation": "Elias has withdrawn into isolation; his earlier journal access remains usable."
+    },
+    {
+      "id": "impossible_call",
+      "at": "1927-10-13T10:00:00",
+      "grant": [
+        "impossible_call"
+      ]
+    },
+    {
+      "id": "patient_crisis",
+      "at": "1927-10-13T12:00:00",
+      "grant": [
+        "patient_crisis"
+      ]
+    },
+    {
+      "id": "reflection_phase",
+      "at": "1927-10-13T14:00:00",
+      "grant": [
+        "reflection_phase"
+      ]
+    },
+    {
+      "id": "crab_migration",
+      "at": "1927-10-13T13:00:00",
+      "grant": [
+        "crab_migration"
+      ],
+      "locations": [
+        "Creek Inlet South"
+      ],
+      "observation": "A dense aggregation of altered shore crabs moves landward along the wet channel."
+    },
+    {
+      "id": "ravelhound_presence",
+      "at": "1927-10-13T16:00:00",
+      "grant": [
+        "ravelhound_presence"
+      ]
+    },
+    {
+      "id": "fouled_landing",
+      "at": "1927-10-13T11:00:00",
+      "grant": [
+        "fouled_landing"
+      ],
+      "locations": [
+        "Harbor Docks"
+      ],
+      "observation": "A wet branching mat catches on the lower landing. The upper steps remain clear."
+    },
+    {
+      "id": "crabs_at_crossing",
+      "at": "1927-10-13T13:30:00",
+      "grant": [
+        "crabs_at_crossing"
+      ],
+      "locations": [
+        "Creek Inlet South"
+      ],
+      "observation": "Dozens of crabs crowd the low crossing; a dry detour remains available."
+    },
+    {
+      "id": "pack_feeding",
+      "at": "1927-10-13T16:30:00",
+      "grant": [
+        "pack_feeding"
+      ]
+    }
+  ],
+  "ending_text": {
+    "transmit_account": "You have attempted to send your findings beyond Boothbay. The fate of the warning remains unresolved.",
+    "leave_copy": "A trusted local has accepted your account. Whether it survives is uncertain.",
+    "depart": "You leave Boothbay. What you have accomplished remains accomplished; events you did not resolve continue beyond your knowledge.",
+    "limit": "Your allotted investigation time has ended; the remaining uncertainties are unresolved.",
+    "relay_after_pressure": "You have attempted to send your findings beyond Boothbay. The fate of the warning remains unresolved.",
+    "relay_with_clearance": "You have attempted to send your findings beyond Boothbay. The fate of the warning remains unresolved.",
+    "relay_after_patrol": "You have attempted to send your findings beyond Boothbay. The fate of the warning remains unresolved."
+  },
+  "npcs": {
+    "eleanor": {
+      "source_name": "Eleanor",
+      "public_role": "Harbor Diner waitress",
+      "location": "Harbor Diner",
+      "known_topics": [
+        "eleanor_account",
+        "water_warning"
+      ],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Harbor Diner",
+        "Harbor Docks"
+      ]
+    },
+    "elias": {
+      "source_name": "Elias Marsh",
+      "public_role": "Retired fisherman",
+      "location": "Creek Inlet South",
+      "known_topics": [
+        "journal"
+      ],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Creek Inlet South"
+      ],
+      "unavailable_flags": [
+        "elias_isolated"
+      ]
+    },
+    "burroughs": {
+      "source_name": "Chief Burroughs",
+      "public_role": "Police Chief",
+      "location": null,
+      "known_topics": [],
+      "reference_rating": 3,
+      "requires_flags": [
+        "police_attention"
+      ],
+      "eligible_locations": [
+        "Harbor Docks",
+        "Harbor Diner"
+      ]
+    },
+    "gilman": {
+      "source_name": "Mayor Gilman",
+      "public_role": "Mayor",
+      "location": "Town Hall",
+      "known_topics": [
+        "municipal_offer"
+      ],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Town Hall"
+      ]
+    },
+    "croft": {
+      "source_name": "Mrs. Croft",
+      "public_role": "Boarding house proprietor",
+      "location": "Sailor's Rest Boarding House",
+      "known_topics": [
+        "croft_register"
+      ],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Sailor's Rest Boarding House"
+      ]
+    },
+    "vane": {
+      "source_name": "Captain Arthur Vane",
+      "public_role": "Fishing captain",
+      "location": "Harbor Docks",
+      "known_topics": [
+        "catch_account"
+      ],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Harbor Docks"
+      ]
+    },
+    "ruth": {
+      "source_name": "Ruth Bell",
+      "public_role": "Telephone exchange operator",
+      "location": "Telephone Exchange",
+      "known_topics": [
+        "call_account"
+      ],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Telephone Exchange"
+      ]
+    },
+    "hale": {
+      "source_name": "Dr. Miriam Hale",
+      "public_role": "Physician",
+      "location": "Medical Office",
+      "known_topics": [
+        "medical_account"
+      ],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Medical Office"
+      ]
+    }
+  },
+  "setting": "Fear!",
+  "resolution": "dxd",
+  "dxd": {
+    "provenance": "Provisional explicit AGE character adaptations, not canonical conversion. Combat and physical ratings reflect broad source capability descriptions; unspecified size and luck use neutral or provisional ordinary human-scale indices. No inference of weight or supernatural powers. Body indices and Trade/Affinity selections are explicit provisional AGE assumptions. Original roll arrays equal curated final nine Attributes in the absence of documented creation adjustments; no magical powers inferred.",
+    "attributes": {
+      "CCA": 8,
+      "RCA": 8,
+      "REF": 7,
+      "INT": 9,
+      "KNO": 8,
+      "PRE": 8,
+      "POW": 9,
+      "STR": 6,
+      "FOR": 7
+    },
+    "skills": {
+      "Investigate": 2,
+      "Persuade": 2,
+      "Reasoning": 1,
+      "Gossip": 1,
+      "Grit": 2,
+      "Discipline": 2
+    },
+    "favor": {
+      "initial": 3,
+      "maximum": 1,
+      "desired": {
+        "routine": 0,
+        "minor": 0,
+        "important": 1,
+        "critical": 1
+      },
+      "emicted": true
+    },
+    "npc_attributes": {
+      "eleanor": {
+        "CCA": 6,
+        "RCA": 6,
+        "REF": 8,
+        "INT": 8,
+        "KNO": 7,
+        "PRE": 9,
+        "POW": 8,
+        "STR": 6,
+        "FOR": 7
+      },
+      "elias": {
+        "CCA": 8,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 9,
+        "KNO": 9,
+        "PRE": 7,
+        "POW": 10,
+        "STR": 9,
+        "FOR": 8
+      },
+      "burroughs": {
+        "CCA": 9,
+        "RCA": 9,
+        "REF": 8,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 9,
+        "POW": 10,
+        "STR": 10,
+        "FOR": 10
+      },
+      "gilman": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 9,
+        "KNO": 9,
+        "PRE": 10,
+        "POW": 11,
+        "STR": 7,
+        "FOR": 8
+      },
+      "croft": {
+        "CCA": 7,
+        "RCA": 6,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 9,
+        "POW": 10,
+        "STR": 8,
+        "FOR": 8
+      },
+      "vane": {
+        "CCA": 8,
+        "RCA": 8,
+        "REF": 8,
+        "INT": 8,
+        "KNO": 9,
+        "PRE": 8,
+        "POW": 10,
+        "STR": 9,
+        "FOR": 8
+      },
+      "ruth": {
+        "CCA": 7,
+        "RCA": 8,
+        "REF": 8,
+        "INT": 9,
+        "KNO": 8,
+        "PRE": 8,
+        "POW": 8,
+        "STR": 6,
+        "FOR": 7
+      },
+      "hale": {
+        "CCA": 8,
+        "RCA": 8,
+        "REF": 7,
+        "INT": 10,
+        "KNO": 10,
+        "PRE": 8,
+        "POW": 9,
+        "STR": 6,
+        "FOR": 8
+      }
+    },
+    "inactive_major_attributes": {},
+    "inspiration": {
+      "enabled": true,
+      "source": "AGE automatic policy; authored memory cues grounded in protagonist biography"
+    },
+    "body_profiles": {
+      "pc": {
+        "stature": 50,
+        "build": 50,
+        "trade": "Service",
+        "affinity": "INT",
+        "attribute_rolls": {
+          "CCA": 8,
+          "RCA": 8,
+          "REF": 7,
+          "INT": 9,
+          "KNO": 8,
+          "PRE": 8,
+          "POW": 9,
+          "STR": 6,
+          "FOR": 7
+        },
+        "bodypoint_adjustment": 0
+      },
+      "eleanor": {
+        "stature": 45,
+        "build": 44,
+        "trade": "Service",
+        "affinity": "INT",
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 8,
+          "KNO": 7,
+          "PRE": 9,
+          "POW": 8,
+          "STR": 6,
+          "FOR": 7
+        }
+      },
+      "elias": {
+        "stature": 49,
+        "build": 51,
+        "trade": "Mariner",
+        "affinity": "POW",
+        "attribute_rolls": {
+          "CCA": 8,
+          "RCA": 7,
+          "REF": 7,
+          "INT": 9,
+          "KNO": 9,
+          "PRE": 7,
+          "POW": 10,
+          "STR": 9,
+          "FOR": 8
+        }
+      },
+      "burroughs": {
+        "stature": 51,
+        "build": 54,
+        "trade": "Warrior",
+        "affinity": "POW",
+        "attribute_rolls": {
+          "CCA": 9,
+          "RCA": 9,
+          "REF": 8,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 10,
+          "FOR": 10
+        }
+      },
+      "gilman": {
+        "stature": 50,
+        "build": 52,
+        "trade": "Merchant",
+        "affinity": "POW",
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 7,
+          "INT": 9,
+          "KNO": 9,
+          "PRE": 10,
+          "POW": 11,
+          "STR": 7,
+          "FOR": 8
+        }
+      },
+      "croft": {
+        "stature": 46,
+        "build": 49,
+        "trade": "Merchant",
+        "affinity": "POW",
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 6,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 8,
+          "FOR": 8
+        }
+      },
+      "vane": {
+        "stature": 49,
+        "build": 49,
+        "trade": "Mariner",
+        "affinity": "POW",
+        "attribute_rolls": {
+          "CCA": 8,
+          "RCA": 8,
+          "REF": 8,
+          "INT": 8,
+          "KNO": 9,
+          "PRE": 8,
+          "POW": 10,
+          "STR": 9,
+          "FOR": 8
+        }
+      },
+      "ruth": {
+        "stature": 49,
+        "build": 49,
+        "trade": "Service",
+        "affinity": "INT",
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 8,
+          "REF": 8,
+          "INT": 9,
+          "KNO": 8,
+          "PRE": 8,
+          "POW": 8,
+          "STR": 6,
+          "FOR": 7
+        }
+      },
+      "hale": {
+        "stature": 49,
+        "build": 49,
+        "trade": "Academic",
+        "affinity": "INT",
+        "attribute_rolls": {
+          "CCA": 8,
+          "RCA": 8,
+          "REF": 7,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 8,
+          "POW": 9,
+          "STR": 6,
+          "FOR": 8
+        }
+      }
+    },
+    "traits": {
+      "[Addict > Drunkard]": {
+        "level": 1,
+        "penalty_per_level": 1,
+        "explicit_only": true
+      },
+      "[Emotional > Event: War]": {
+        "level": 1,
+        "penalty_per_level": 1,
+        "explicit_only": true,
+        "context": "event:war"
+      }
+    },
+    "profile_provenance": "DXD Book III curated character records, not randomized Sarna Len chargen. Native names and effects verified against Book IV; provisional levels. Original Investigation 2 and Interview 1 retained numerically as Investigate and Persuade to isolate the conversion. Grit, Discipline, Gossip and Reasoning are provisional biography-derived Skills. War-related Emotional is a contextual adaptation, not a medical equivalence. Addict uses native Drunkard specialization. Expanded roles are bounded occupational adaptations of already supported Skills and Trade; new career lists provisional, not source-certified.",
+    "character_profiles": {
+      "pc": {
+        "background": {
+          "region": null,
+          "settlement": null,
+          "age_group": "Adult",
+          "age_years": 34,
+          "sex": null,
+          "gender": null,
+          "heritage": "WWI veteran",
+          "social_rank": 2,
+          "personality": "Tenacious",
+          "tragedy_seed": "WWI shell shock",
+          "beliefs": null,
+          "current_region": "Maine, United States",
+          "current_settlement": "Boothbay",
+          "employment_base": "Portland",
+          "age_rank": 4
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Journalist",
+          "wealth_rank": 2,
+          "attribute_profile": "pc",
+          "pml": null,
+          "zed_policy": "derived compatibility field; no magic affordance",
+          "professional_rank": 2,
+          "occupational_title": "Journalist",
+          "prior_careers": [
+            {
+              "trade": "Warrior",
+              "profession": "Veteran",
+              "attained_rank": 2
+            }
+          ]
+        },
+        "proficiencies": {
+          "skills": {
+            "Investigate": 2,
+            "Persuade": 2,
+            "Reasoning": 1,
+            "Gossip": 1,
+            "Grit": 2,
+            "Discipline": 2
+          },
+          "traits": {
+            "[Addict > Drunkard]": {
+              "level": 1,
+              "penalty_per_level": 1,
+              "explicit_only": true
+            },
+            "[Emotional > Event: War]": {
+              "level": 1,
+              "penalty_per_level": 1,
+              "explicit_only": true,
+              "context": "event:war"
+            }
+          },
+          "languages": {
+            "English": null
+          },
+          "skill_sources": {
+            "Investigate": "profession:Journalist",
+            "Persuade": "profession:Journalist",
+            "Reasoning": "profession:Journalist",
+            "Gossip": "profession:Journalist",
+            "Grit": "prior:Warrior/Veteran",
+            "Discipline": "prior:Warrior/Veteran"
+          },
+          "progression": {
+            "xp": 0,
+            "skillpoints": 0,
+            "attribute_increments": {},
+            "provenance": "curated fast-tracked profile; ages, ranks and skill levels provisional"
+          }
+        },
+        "utilities": {
+          "gear": "source protagonist starting_inventory",
+          "relationships": "scenario relationships",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "pc",
+          "derived_attributes": "runtime"
+        }
+      },
+      "eleanor": {
+        "background": {
+          "region": null,
+          "settlement": null,
+          "age_group": "Adult",
+          "age_years": 26,
+          "sex": null,
+          "gender": null,
+          "heritage": null,
+          "social_rank": 1,
+          "personality": null,
+          "tragedy_seed": "Brother's disappearance/transformation",
+          "beliefs": null,
+          "current_region": "Maine, United States",
+          "current_settlement": "Boothbay",
+          "age_rank": 4
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Waitress",
+          "wealth_rank": 1,
+          "attribute_profile": "eleanor",
+          "pml": null,
+          "zed_policy": "derived compatibility field; no magic affordance",
+          "professional_rank": 1,
+          "occupational_title": "Waitress",
+          "prior_careers": []
+        },
+        "proficiencies": {
+          "skills": {
+            "Suss": 1,
+            "Gossip": 2
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          },
+          "skill_sources": {
+            "Suss": "profession:Waitress",
+            "Gossip": "profession:Waitress"
+          },
+          "progression": {
+            "xp": 0,
+            "skillpoints": 0,
+            "attribute_increments": {},
+            "provenance": "curated fast-tracked profile; ages, ranks and skill levels provisional"
+          }
+        },
+        "utilities": {
+          "gear": null,
+          "relationships": null,
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "eleanor",
+          "derived_attributes": "runtime"
+        }
+      },
+      "elias": {
+        "background": {
+          "region": null,
+          "settlement": null,
+          "age_group": "Elder",
+          "age_years": 76,
+          "sex": null,
+          "gender": null,
+          "heritage": null,
+          "social_rank": 1,
+          "personality": "Isolation and documenting the truth",
+          "tragedy_seed": null,
+          "beliefs": null,
+          "current_region": "Maine, United States",
+          "current_settlement": "Boothbay",
+          "age_rank": 7
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Mariner",
+          "profession": "Retired fisherman",
+          "wealth_rank": 1,
+          "attribute_profile": "elias",
+          "pml": null,
+          "zed_policy": "derived compatibility field; no magic affordance",
+          "professional_rank": 3,
+          "occupational_title": "Retired fisherman",
+          "prior_careers": []
+        },
+        "proficiencies": {
+          "skills": {
+            "Fishing": 2,
+            "Seafaring > Sea-going": 2,
+            "Survival > Coastal": 2,
+            "Discipline": 2
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          },
+          "skill_sources": {
+            "Fishing": "profession:Retired fisherman",
+            "Seafaring > Sea-going": "profession:Retired fisherman",
+            "Survival > Coastal": "profession:Retired fisherman",
+            "Discipline": "profession:Retired fisherman"
+          },
+          "progression": {
+            "xp": 0,
+            "skillpoints": 0,
+            "attribute_increments": {},
+            "provenance": "curated fast-tracked profile; ages, ranks and skill levels provisional"
+          }
+        },
+        "utilities": {
+          "gear": null,
+          "relationships": null,
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "elias",
+          "derived_attributes": "runtime"
+        }
+      },
+      "burroughs": {
+        "background": {
+          "region": null,
+          "settlement": null,
+          "age_group": "Mature",
+          "age_years": 45,
+          "sex": null,
+          "gender": null,
+          "heritage": null,
+          "social_rank": 3,
+          "personality": null,
+          "tragedy_seed": null,
+          "beliefs": null,
+          "current_region": "Maine, United States",
+          "current_settlement": "Boothbay",
+          "age_rank": 5
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Warrior",
+          "profession": "Enforcer",
+          "wealth_rank": 3,
+          "attribute_profile": "burroughs",
+          "pml": null,
+          "zed_policy": "derived compatibility field; no magic affordance",
+          "professional_rank": 3,
+          "occupational_title": "Police chief",
+          "prior_careers": []
+        },
+        "proficiencies": {
+          "skills": {
+            "Investigate": 2,
+            "Intimidate": 2,
+            "Leadership": 2
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          },
+          "skill_sources": {
+            "Investigate": "profession:Enforcer",
+            "Intimidate": "profession:Enforcer",
+            "Leadership": "profession:Enforcer"
+          },
+          "progression": {
+            "xp": 0,
+            "skillpoints": 0,
+            "attribute_increments": {},
+            "provenance": "curated fast-tracked profile; ages, ranks and skill levels provisional"
+          }
+        },
+        "utilities": {
+          "gear": null,
+          "relationships": null,
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "burroughs",
+          "derived_attributes": "runtime"
+        }
+      },
+      "gilman": {
+        "background": {
+          "region": null,
+          "settlement": null,
+          "age_group": "Mature",
+          "age_years": 50,
+          "sex": null,
+          "gender": null,
+          "heritage": null,
+          "social_rank": 4,
+          "personality": null,
+          "tragedy_seed": null,
+          "beliefs": null,
+          "current_region": "Maine, United States",
+          "current_settlement": "Boothbay",
+          "age_rank": 5
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Merchant",
+          "profession": "Mayor",
+          "wealth_rank": 3,
+          "attribute_profile": "gilman",
+          "pml": null,
+          "zed_policy": "derived compatibility field; no magic affordance",
+          "professional_rank": 2,
+          "occupational_title": "Mayor",
+          "prior_careers": []
+        },
+        "proficiencies": {
+          "skills": {
+            "Politics > Boothbay": 2,
+            "Persuade": 2,
+            "Leadership": 1
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          },
+          "skill_sources": {
+            "Politics > Boothbay": "profession:Mayor",
+            "Persuade": "profession:Mayor",
+            "Leadership": "profession:Mayor"
+          },
+          "progression": {
+            "xp": 0,
+            "skillpoints": 0,
+            "attribute_increments": {},
+            "provenance": "curated fast-tracked profile; ages, ranks and skill levels provisional"
+          }
+        },
+        "utilities": {
+          "gear": null,
+          "relationships": null,
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "gilman",
+          "derived_attributes": "runtime"
+        }
+      },
+      "croft": {
+        "background": {
+          "region": null,
+          "settlement": null,
+          "age_group": "Mature",
+          "age_years": 48,
+          "sex": null,
+          "gender": null,
+          "heritage": null,
+          "social_rank": 2,
+          "personality": null,
+          "tragedy_seed": null,
+          "beliefs": null,
+          "current_region": "Maine, United States",
+          "current_settlement": "Boothbay",
+          "age_rank": 5
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Merchant",
+          "profession": "Boarding house proprietor",
+          "wealth_rank": 2,
+          "attribute_profile": "croft",
+          "pml": null,
+          "zed_policy": "derived compatibility field; no magic affordance",
+          "professional_rank": 1,
+          "occupational_title": "Boarding house proprietor",
+          "prior_careers": []
+        },
+        "proficiencies": {
+          "skills": {
+            "Service > Lodging": 2,
+            "Gossip": 1,
+            "Suss": 1
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          },
+          "skill_sources": {
+            "Service > Lodging": "profession:Boarding house proprietor",
+            "Gossip": "profession:Boarding house proprietor",
+            "Suss": "profession:Boarding house proprietor"
+          },
+          "progression": {
+            "xp": 0,
+            "skillpoints": 0,
+            "attribute_increments": {},
+            "provenance": "curated fast-tracked profile; ages, ranks and skill levels provisional"
+          }
+        },
+        "utilities": {
+          "gear": null,
+          "relationships": null,
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "croft",
+          "derived_attributes": "runtime"
+        }
+      },
+      "vane": {
+        "background": {
+          "region": null,
+          "settlement": null,
+          "age_group": "Mature",
+          "age_years": 42,
+          "age_rank": 5,
+          "sex": null,
+          "gender": null,
+          "heritage": null,
+          "social_rank": 2,
+          "personality": "Practical; protective of crew; wary of public scandal.",
+          "tragedy_seed": null,
+          "beliefs": null,
+          "current_region": "Maine, United States",
+          "current_settlement": "Boothbay"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Mariner",
+          "profession": "Fishing captain",
+          "wealth_rank": 2,
+          "attribute_profile": "vane",
+          "pml": null,
+          "zed_policy": "derived compatibility field; no magic affordance",
+          "professional_rank": 1,
+          "occupational_title": "Fishing captain",
+          "prior_careers": []
+        },
+        "proficiencies": {
+          "skills": {
+            "Fishing": 2,
+            "Seafaring > Sea-going": 2,
+            "Leadership": 1
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          },
+          "skill_sources": {
+            "Fishing": "profession:Fishing captain",
+            "Seafaring > Sea-going": "profession:Fishing captain",
+            "Leadership": "profession:Fishing captain"
+          },
+          "progression": {
+            "xp": 0,
+            "skillpoints": 0,
+            "attribute_increments": {},
+            "provenance": "Provisional authored Fear! adaptation; limited supported Skills, not comprehensive professional qualification."
+          }
+        },
+        "utilities": {
+          "gear": null,
+          "relationships": null,
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "vane",
+          "derived_attributes": "runtime"
+        }
+      },
+      "ruth": {
+        "background": {
+          "region": null,
+          "settlement": null,
+          "age_group": "Adult",
+          "age_years": 29,
+          "age_rank": 4,
+          "sex": null,
+          "gender": null,
+          "heritage": null,
+          "social_rank": 2,
+          "personality": "Precise about records; dislikes speculation and protects callers.",
+          "tragedy_seed": null,
+          "beliefs": null,
+          "current_region": "Maine, United States",
+          "current_settlement": "Boothbay"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Telephone exchange operator",
+          "wealth_rank": 2,
+          "attribute_profile": "ruth",
+          "pml": null,
+          "zed_policy": "derived compatibility field; no magic affordance",
+          "professional_rank": 1,
+          "occupational_title": "Telephone exchange operator",
+          "prior_careers": []
+        },
+        "proficiencies": {
+          "skills": {
+            "Service > Telephone exchange": 2,
+            "Gossip": 2,
+            "Suss": 1
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          },
+          "skill_sources": {
+            "Service > Telephone exchange": "profession:Telephone exchange operator",
+            "Gossip": "profession:Telephone exchange operator",
+            "Suss": "profession:Telephone exchange operator"
+          },
+          "progression": {
+            "xp": 0,
+            "skillpoints": 0,
+            "attribute_increments": {},
+            "provenance": "Provisional authored Fear! adaptation; limited supported Skills, not comprehensive professional qualification."
+          }
+        },
+        "utilities": {
+          "gear": null,
+          "relationships": null,
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "ruth",
+          "derived_attributes": "runtime"
+        }
+      },
+      "hale": {
+        "background": {
+          "region": null,
+          "settlement": null,
+          "age_group": "Adult",
+          "age_years": 39,
+          "age_rank": 4,
+          "sex": null,
+          "gender": null,
+          "heritage": null,
+          "social_rank": 2,
+          "personality": "Clinical skepticism, patient confidentiality, concern for the afflicted.",
+          "tragedy_seed": null,
+          "beliefs": null,
+          "current_region": "Maine, United States",
+          "current_settlement": "Boothbay"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Academic",
+          "profession": "Physician",
+          "wealth_rank": 2,
+          "attribute_profile": "hale",
+          "pml": null,
+          "zed_policy": "derived compatibility field; no magic affordance",
+          "professional_rank": 1,
+          "occupational_title": "Physician",
+          "prior_careers": []
+        },
+        "proficiencies": {
+          "skills": {
+            "Reasoning": 2,
+            "Investigate": 2,
+            "Discipline": 1
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          },
+          "skill_sources": {
+            "Reasoning": "profession:Physician",
+            "Investigate": "profession:Physician",
+            "Discipline": "profession:Physician"
+          },
+          "progression": {
+            "xp": 0,
+            "skillpoints": 0,
+            "attribute_increments": {},
+            "provenance": "Provisional authored Fear! adaptation; limited supported Skills, not comprehensive professional qualification."
+          }
+        },
+        "utilities": {
+          "gear": null,
+          "relationships": null,
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "hale",
+          "derived_attributes": "runtime"
+        }
+      }
+    },
+    "professional_progression": {
+      "version": 1,
+      "policy": "Fear! adaptation; career lists provisional; Veteran preserves attained Soldier rank, not active authority. Rank is qualification, not automatic promotion.",
+      "careers": {
+        "Soldier": {
+          "ladder": [
+            "Athletics",
+            "Drill",
+            "Expert",
+            "Fight",
+            "Grit",
+            "Discipline",
+            "Trained",
+            "Survival",
+            "Navigation"
+          ],
+          "A": [
+            "Leadership",
+            "Tactics",
+            "Warfare",
+            "§Military",
+            "Medic"
+          ],
+          "B": [
+            "Read",
+            "Language",
+            "Office",
+            "Engineer"
+          ],
+          "C": [
+            "Politics",
+            "Connections",
+            "Reasoning"
+          ]
+        },
+        "Veteran": {
+          "ladder": [
+            "Athletics",
+            "Drill",
+            "Expert",
+            "Fight",
+            "Grit",
+            "Discipline",
+            "Trained",
+            "Survival",
+            "Navigation"
+          ],
+          "A": [
+            "Leadership",
+            "Tactics",
+            "Warfare",
+            "§Military",
+            "Medic"
+          ],
+          "B": [
+            "Read",
+            "Language",
+            "Office",
+            "Engineer"
+          ],
+          "C": [
+            "Politics",
+            "Connections",
+            "Reasoning"
+          ]
+        },
+        "Enforcer": {
+          "ladder": [
+            "Investigate",
+            "Intimidate",
+            "Suss",
+            "Persuade",
+            "Fight",
+            "Discipline",
+            "Grit",
+            "Expert",
+            "Navigation"
+          ],
+          "A": [
+            "Leadership",
+            "Reasoning",
+            "Tactics",
+            "Tracking",
+            "Medic"
+          ],
+          "B": [
+            "Office",
+            "Read",
+            "Language",
+            "Politics"
+          ],
+          "C": [
+            "Connections",
+            "Cryptography",
+            "§Military"
+          ]
+        },
+        "Government": {
+          "ladder": [
+            "Investigate",
+            "Reasoning",
+            "Suss",
+            "Disguise",
+            "Persuade",
+            "Discipline",
+            "Office",
+            "Language",
+            "Read"
+          ],
+          "A": [
+            "Politics",
+            "Infiltrate",
+            "Cryptography",
+            "Leadership",
+            "Tactics"
+          ],
+          "B": [
+            "Connections",
+            "Navigation",
+            "History",
+            "Lore"
+          ],
+          "C": [
+            "§Military",
+            "§Letters",
+            "Science"
+          ]
+        },
+        "Trooper": {
+          "ladder": [
+            "Investigate",
+            "Navigation",
+            "Discipline",
+            "Intimidate",
+            "Steer",
+            "Suss",
+            "Persuade",
+            "Grit",
+            "Expert"
+          ],
+          "A": [
+            "Leadership",
+            "Tracking",
+            "Tactics",
+            "Medic",
+            "Reasoning"
+          ],
+          "B": [
+            "Office",
+            "Read",
+            "Language",
+            "Politics"
+          ],
+          "C": [
+            "Connections",
+            "Cryptography",
+            "§Military"
+          ]
+        },
+        "Journalist": {
+          "ladder": [
+            "Investigate",
+            "Persuade",
+            "Gossip",
+            "Reasoning",
+            "Read",
+            "Language",
+            "Suss",
+            "History",
+            "Lore"
+          ],
+          "A": [
+            "Politics",
+            "Office",
+            "Connections",
+            "§Letters",
+            "Teach"
+          ],
+          "B": [
+            "Cryptography",
+            "Science",
+            "Maths",
+            "Disguise"
+          ],
+          "C": [
+            "Leadership",
+            "Infiltrate",
+            "§Academics"
+          ]
+        },
+        "Waitress": {
+          "ladder": [
+            "Service",
+            "Gossip",
+            "Suss",
+            "Banter",
+            "Manners",
+            "Persuade",
+            "Labor",
+            "Domus",
+            "Barter"
+          ],
+          "A": [
+            "Office",
+            "Connections",
+            "Leadership",
+            "Reasoning",
+            "Language"
+          ],
+          "B": [
+            "Read",
+            "Wares",
+            "Mercantile",
+            "Teach"
+          ],
+          "C": [
+            "Politics",
+            "§Commerce",
+            "History"
+          ]
+        },
+        "Retired fisherman": {
+          "ladder": [
+            "Fishing",
+            "Seafaring",
+            "Survival",
+            "Navigation",
+            "Swim",
+            "Climb",
+            "Brawl",
+            "Banter",
+            "Grit"
+          ],
+          "A": [
+            "Discipline",
+            "Leadership",
+            "Tactics",
+            "Steer",
+            "Language"
+          ],
+          "B": [
+            "Read",
+            "Office",
+            "Wares",
+            "Medic"
+          ],
+          "C": [
+            "Connections",
+            "Politics",
+            "Engineer"
+          ]
+        },
+        "Mayor": {
+          "ladder": [
+            "Politics",
+            "Persuade",
+            "Leadership",
+            "Office",
+            "Suss",
+            "Gossip",
+            "Barter",
+            "Mercantile",
+            "Manners"
+          ],
+          "A": [
+            "Connections",
+            "Reasoning",
+            "History",
+            "§Commerce",
+            "Language"
+          ],
+          "B": [
+            "Read",
+            "Lore",
+            "Teach",
+            "Maths"
+          ],
+          "C": [
+            "§Letters",
+            "§Courtcraft",
+            "Warfare"
+          ]
+        },
+        "Boarding house proprietor": {
+          "ladder": [
+            "Service",
+            "Gossip",
+            "Suss",
+            "Barter",
+            "Domus",
+            "Wares",
+            "Mercantile",
+            "Manners",
+            "Banter"
+          ],
+          "A": [
+            "Office",
+            "Connections",
+            "Reasoning",
+            "Leadership",
+            "Language"
+          ],
+          "B": [
+            "Read",
+            "Politics",
+            "Maths",
+            "Teach"
+          ],
+          "C": [
+            "§Commerce",
+            "History",
+            "§Letters"
+          ]
+        },
+        "Fishing captain": {
+          "ladder": [
+            "Fishing",
+            "Seafaring",
+            "Leadership"
+          ],
+          "A": [],
+          "B": [],
+          "C": []
+        },
+        "Telephone exchange operator": {
+          "ladder": [
+            "Service",
+            "Gossip",
+            "Suss"
+          ],
+          "A": [],
+          "B": [],
+          "C": []
+        },
+        "Physician": {
+          "ladder": [
+            "Reasoning",
+            "Investigate",
+            "Discipline"
+          ],
+          "A": [],
+          "B": [],
+          "C": []
+        }
+      },
+      "source": "frameworks/mythos/professional-progression.json (bundled snapshot)",
+      "skill_im": {
+        "Investigate": 2,
+        "Persuade": 2,
+        "Reasoning": 4,
+        "Gossip": 1,
+        "Grit": 2,
+        "Discipline": 3,
+        "Suss": 1,
+        "Fishing": 1,
+        "Seafaring": 4,
+        "Survival": 2,
+        "Intimidate": 2,
+        "Leadership": 3,
+        "Politics": 2,
+        "Service": 2
+      }
+    }
+  },
+  "scene": {
+    "locations": {
+      "Harbor Docks": "Fishing boats crowd the waterfront. Tide pools lie near the shore.",
+      "Harbor Diner": "The diner is a gathering place for local conversation.",
+      "Sailor's Rest Boarding House": "The boarding house provides lodging; the census taker's abandoned luggage is here.",
+      "Creek Inlet South": "The inlet lies beside the retired fisherman's shack.",
+      "Lighthouse (Western Point)": "The lighthouse has a shortwave radio and a freshwater well.",
+      "Devil's Throat Sea Caves": "You are at the exterior observation point near Devil's Throat.",
+      "Town Hall": "Municipal notices and a meeting room. The mayor's office faces the public hall.",
+      "Telephone Exchange": "A manual switchboard, call records and a narrow public counter.",
+      "Medical Office": "An examination room beyond the waiting area; access is not automatic.",
+      "The Hollow Crown": "Standing stones surround a rainwater basin. The inland approach is dry."
+    },
+    "pressure": [
+      {
+        "flag": "tide_window_known",
+        "text": "The almanac gives a low tide of 2:14 AM on the coming night. Access is time-sensitive."
+      },
+      {
+        "flag": "water_risk_known",
+        "text": "Unusual kelp and the accounts you have collected give you reason to be cautious around harbor water."
+      },
+      {
+        "flag": "patrol_risk",
+        "text": "After midnight, patrols are a concern on the approach to the lighthouse."
+      },
+      {
+        "flag": "police_attention",
+        "text": "Your inquiries have attracted official attention. You can explain yourself, seek another route, or leave."
+      }
+    ],
+    "adaptation": "Naturalistic Fear! adaptation; original AIMythos source retained separately. Extraordinary phenomena follow biological and physical constraints. New species records, topology and occupations provisional. No supernatural mechanisms, automatic infection or full animal combat. Encounter modes use existing local danger and native injury authority, not full creature combat. Encounter numbers are descriptive ranges, not spawned actors. Minor resolved injuries are explicit provisional scenario consequences.",
+    "initial_frame": "town_inquiry",
+    "frames": {
+      "town_inquiry": {
+        "locations": [
+          "Harbor Docks",
+          "Harbor Diner",
+          "Sailor's Rest Boarding House",
+          "Town Hall",
+          "Telephone Exchange",
+          "Medical Office"
+        ],
+        "background": "Waterfront inquiry and encounters in town."
+      },
+      "inlet_inquiry": {
+        "locations": [
+          "Creek Inlet South"
+        ],
+        "background": "Investigation of the inlet and the fisherman's account."
+      },
+      "coastal_inquiry": {
+        "locations": [
+          "Lighthouse (Western Point)",
+          "Devil's Throat Sea Caves",
+          "The Hollow Crown"
+        ],
+        "background": "Investigation of the exposed coastline."
+      },
+      "official_attention": {
+        "locations": [
+          "Harbor Docks",
+          "Harbor Diner",
+          "Sailor's Rest Boarding House"
+        ],
+        "background": "The inquiries have drawn official attention.",
+        "requires_flags": [
+          "police_attention"
+        ]
+      },
+      "evidence_relay": {
+        "locations": [
+          "Harbor Diner",
+          "Lighthouse (Western Point)"
+        ],
+        "background": "An opportunity to preserve or relay evidence.",
+        "requires_flags": [
+          "written_account"
+        ]
+      }
+    }
+  },
+  "demeanor": true,
+  "spatial": {
+    "zones": {
+      "boothbay": {},
+      "town": {
+        "parent": "boothbay"
+      },
+      "inlet": {
+        "parent": "boothbay"
+      },
+      "coast": {
+        "parent": "boothbay"
+      }
+    },
+    "nodes": {
+      "Harbor Docks": {
+        "zone": "town"
+      },
+      "Harbor Diner": {
+        "zone": "town"
+      },
+      "Sailor's Rest Boarding House": {
+        "zone": "town"
+      },
+      "Creek Inlet South": {
+        "zone": "inlet"
+      },
+      "Lighthouse (Western Point)": {
+        "zone": "coast"
+      },
+      "Devil's Throat Sea Caves": {
+        "zone": "coast"
+      },
+      "Town Hall": {
+        "zone": "town"
+      },
+      "Telephone Exchange": {
+        "zone": "town"
+      },
+      "Medical Office": {
+        "zone": "town"
+      },
+      "The Hollow Crown": {
+        "zone": "coast"
+      }
+    },
+    "edges": [
+      {
+        "from": "Harbor Docks",
+        "to": "Harbor Diner",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Harbor Diner",
+        "to": "Harbor Docks",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Harbor Diner",
+        "to": "Sailor's Rest Boarding House",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Sailor's Rest Boarding House",
+        "to": "Harbor Diner",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Harbor Docks",
+        "to": "Creek Inlet South",
+        "minutes": 10,
+        "terrain": "Rough"
+      },
+      {
+        "from": "Creek Inlet South",
+        "to": "Harbor Docks",
+        "minutes": 10,
+        "terrain": "Rough"
+      },
+      {
+        "from": "Creek Inlet South",
+        "to": "Lighthouse (Western Point)",
+        "minutes": 15,
+        "terrain": "Rough"
+      },
+      {
+        "from": "Lighthouse (Western Point)",
+        "to": "Creek Inlet South",
+        "minutes": 15,
+        "terrain": "Rough"
+      },
+      {
+        "from": "Sailor's Rest Boarding House",
+        "to": "Lighthouse (Western Point)",
+        "minutes": 35,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Lighthouse (Western Point)",
+        "to": "Sailor's Rest Boarding House",
+        "minutes": 35,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Harbor Docks",
+        "to": "Devil's Throat Sea Caves",
+        "minutes": 5,
+        "terrain": "Rough",
+        "requires_flags": [
+          "tide_window_known"
+        ],
+        "opens": "1927-10-14T02:00:00",
+        "closes": "1927-10-14T02:30:00"
+      },
+      {
+        "from": "Devil's Throat Sea Caves",
+        "to": "Harbor Docks",
+        "minutes": 5,
+        "terrain": "Rough"
+      },
+      {
+        "from": "Harbor Diner",
+        "to": "Town Hall",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Town Hall",
+        "to": "Harbor Diner",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Harbor Diner",
+        "to": "Telephone Exchange",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Telephone Exchange",
+        "to": "Harbor Diner",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Harbor Diner",
+        "to": "Medical Office",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Medical Office",
+        "to": "Harbor Diner",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Creek Inlet South",
+        "to": "The Hollow Crown",
+        "minutes": 15,
+        "terrain": "Rough"
+      },
+      {
+        "from": "The Hollow Crown",
+        "to": "Creek Inlet South",
+        "minutes": 15,
+        "terrain": "Rough"
+      }
+    ],
+    "provenance": "Provisional AGE topology and travel costs, not surveyed historical geography. The tidal gate governs access to an exterior cave observation point, not entry into the cave; retreat from that exterior point remains possible."
+  },
+  "pacing": {
+    "target_spotlights": 24
+  },
+  "observe_minutes": 10,
+  "activity": {
+    "initial_awake_seconds": 0,
+    "sleep_location": "Sailor's Rest Boarding House",
+    "sleep_cost_cents": 150
+  },
+  "event_clocks": {
+    "official_attention": {
+      "name": "Official attention",
+      "source": "Chief Burroughs",
+      "segments": 3,
+      "triggers": [
+        {
+          "action": "talk_eleanor",
+          "marks": 1
+        },
+        {
+          "action": "inspect_room",
+          "marks": 1
+        },
+        {
+          "action": "visit_elias",
+          "marks": 1
+        },
+        {
+          "action": "follow_eleanor",
+          "marks": 1
+        },
+        {
+          "action": "recheck_luggage",
+          "marks": 1
+        }
+      ],
+      "grant": [
+        "police_attention"
+      ],
+      "observation": "Word of your inquiries has spread. You have been asked to speak with Chief Burroughs."
+    },
+    "warning_arrangements": {
+      "name": "Warning arrangements",
+      "source": "Eleanor",
+      "segments": 2,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "local_warning"
+      ],
+      "grant": [
+        "warning_distributed"
+      ],
+      "visible": true,
+      "visibility": {
+        "requires_flags": [
+          "local_warning"
+        ]
+      }
+    },
+    "catch_removal": {
+      "name": "Catch reaches market",
+      "source": "Vane's ordinary commercial commitments",
+      "segments": 1,
+      "interval_seconds": 14400,
+      "excludes_flags": [
+        "catch_held"
+      ],
+      "grant": [
+        "catch_removed"
+      ]
+    },
+    "medical_scrutiny": {
+      "name": "Official medical inquiry",
+      "source": "Burroughs follows the report",
+      "segments": 1,
+      "interval_seconds": 3600,
+      "requires_flags": [
+        "medical_disclosed"
+      ],
+      "grant": [
+        "medical_scrutiny"
+      ],
+      "visibility": {
+        "locations": [
+          "Medical Office"
+        ]
+      }
+    },
+    "local_precaution": {
+      "name": "Quarantined catch remains available for examination",
+      "source": "Vane's commitment",
+      "segments": 1,
+      "interval_seconds": 3600,
+      "requires_flags": [
+        "catch_held"
+      ],
+      "grant": [
+        "catch_protected"
+      ]
+    },
+    "fragment_dispersal": {
+      "name": "Crab-mediated fragment dispersal",
+      "source": "Crab aggregation follows wet habitat",
+      "segments": 1,
+      "interval_seconds": 7200,
+      "requires_flags": [
+        "crab_migration"
+      ],
+      "excludes_flags": [
+        "fragment_barrier"
+      ],
+      "grant": [
+        "fragments_landward"
+      ]
+    },
+    "pack_foraging": {
+      "name": "Pack follows available prey",
+      "source": "Ravelhound foraging and prey availability",
+      "segments": 1,
+      "interval_seconds": 3600,
+      "requires_flags": [
+        "ravelhound_presence",
+        "fragments_landward"
+      ],
+      "grant": [
+        "pack_inland"
+      ]
+    },
+    "crew_route": {
+      "name": "Crew changes landing",
+      "source": "Vane's agreed precaution",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "landing_crew_warned"
+      ],
+      "grant": [
+        "crew_clear_landing"
+      ]
+    },
+    "detour_notice": {
+      "name": "Elias shares detour",
+      "source": "Elias's local precaution",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "elias_detour_known"
+      ],
+      "grant": [
+        "inlet_detour_shared"
+      ]
+    }
+  },
+  "encounter_exposure_locations": [
+    "Harbor Docks",
+    "Creek Inlet South"
+  ],
+  "encounter_table": [
+    {
+      "id": "landward_crabs",
+      "weight": 2,
+      "locations": [
+        "Creek Inlet South"
+      ],
+      "grant": [
+        "crab_anomaly"
+      ],
+      "observation": "Crabs move away from the water in an unusual landward procession."
+    },
+    {
+      "id": "violet_filaments",
+      "weight": 1,
+      "locations": [
+        "Creek Inlet South",
+        "Harbor Docks"
+      ],
+      "grant": [
+        "filament_anomaly"
+      ],
+      "observation": "Violet filaments cling to the wet margin; you can investigate without entering the water."
+    },
+    {
+      "id": "thread_forms",
+      "weight": 1,
+      "locations": [
+        "Creek Inlet South"
+      ],
+      "requires_flags": [
+        "kelp_observed"
+      ],
+      "grant": [
+        "thread_form_hint"
+      ],
+      "observation": "Minute motile forms move among wet filaments; their identity is unclear."
+    },
+    {
+      "id": "frog_chorus",
+      "weight": 1,
+      "locations": [
+        "Creek Inlet South"
+      ],
+      "requires_flags": [
+        "crab_migration"
+      ],
+      "grant": [
+        "frog_hint"
+      ],
+      "observation": "Several frogs call in unusually synchronized intervals."
+    },
+    {
+      "id": "unfamiliar_wake",
+      "weight": 1,
+      "locations": [
+        "Harbor Docks"
+      ],
+      "grant": [
+        "marine_hint"
+      ],
+      "observation": "An unfamiliar broad wake crosses the harbor without a clearly visible source."
+    }
+  ],
+  "gm_proposals": {
+    "inspect_docks": {
+      "systematic_search": {
+        "attribute": "INT",
+        "skill": "Investigate"
+      },
+      "watch_patterns": {
+        "attribute": "REF",
+        "skill": "Investigate"
+      }
+    },
+    "inspect_room": {
+      "compare_records": {
+        "attribute": "KNO",
+        "skill": "Investigate"
+      }
+    },
+    "read_journal": {
+      "cross_reference": {
+        "attribute": "KNO",
+        "skill": "Investigate"
+      }
+    },
+    "clear_dock_obstruction": {
+      "leverage": {
+        "attribute": "INT",
+        "tn": 7
+      }
+    },
+    "talk_eleanor": {
+      "patient_listening": {
+        "attribute": "PRE",
+        "skill": "Persuade"
+      }
+    },
+    "visit_elias": {
+      "professional_rapport": {
+        "attribute": "PRE",
+        "skill": "Persuade"
+      }
+    },
+    "follow_eleanor": {
+      "discuss_wartime_analogy": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "context_tags": [
+          "event:war"
+        ]
+      }
+    }
+  },
+  "epistemic_dialogue": true,
+  "relational_continuity": true,
+  "narrative_establishment": true,
+  "narrative_properties": true,
+  "narrative_custody": true,
+  "narrative_agreements": true,
+  "narrative_locks": true,
+  "narrative_batch": true,
+  "timed_detail_event": {
+    "delays_minutes": [
+      10,
+      30,
+      60
+    ],
+    "before": "Dusty",
+    "after": "Clean"
+  },
+  "propositions": {
+    "badge_found": {
+      "text": "A census badge was found near the waterfront.",
+      "kind": "fact",
+      "flag": "badge",
+      "initial_knowers": []
+    },
+    "eleanor_disappearance": {
+      "text": "Eleanor reported that her brother disappeared last month.",
+      "kind": "report",
+      "flag": "eleanor_account",
+      "initial_knowers": [
+        "eleanor"
+      ]
+    },
+    "eleanor_changes": {
+      "text": "Eleanor described disturbing physical changes in her brother before he vanished.",
+      "kind": "report",
+      "flag": "water_warning",
+      "initial_knowers": [
+        "eleanor"
+      ]
+    },
+    "journal_access": {
+      "text": "Elias kept a journal of unusual coastal events.",
+      "kind": "fact",
+      "flag": "journal",
+      "initial_knowers": [
+        "elias"
+      ]
+    },
+    "tide_inference": {
+      "text": "Observed wet channels and the almanac suggest a connection between tide and unusual coastal growth.",
+      "kind": "inference",
+      "flag": "ecological_tide_pattern",
+      "initial_knowers": []
+    },
+    "call_report": {
+      "text": "Ruth reported a voice on a disconnected circuit; she could not verify its identity.",
+      "kind": "report",
+      "flag": "call_account",
+      "initial_knowers": [
+        "ruth"
+      ]
+    },
+    "medical_report": {
+      "text": "Hale reported inconsistent breathing and pulse in an unidentified patient.",
+      "kind": "report",
+      "flag": "medical_account",
+      "initial_knowers": [
+        "hale"
+      ]
+    },
+    "catch_observation": {
+      "text": "Separated unloaded specimens moved in concert.",
+      "kind": "fact",
+      "flag": "catch_record",
+      "initial_knowers": []
+    },
+    "register_discrepancy": {
+      "text": "The municipal register contains an entry attributed to the missing man after his recorded departure.",
+      "kind": "fact",
+      "flag": "register_record",
+      "initial_knowers": []
+    },
+    "kelp_signal": {
+      "text": "Connected violet growth responded locally; separated strands did not visibly respond.",
+      "kind": "fact",
+      "flag": "kelp_observed",
+      "initial_knowers": []
+    },
+    "crab_transport": {
+      "text": "Altered shore crabs carry adherent violet fragments along a damp channel.",
+      "kind": "fact",
+      "flag": "crab_transport_known",
+      "initial_knowers": []
+    },
+    "pack_observation": {
+      "text": "Unfamiliar social quadrupeds forage at the margin and coordinate through posture and calls.",
+      "kind": "fact",
+      "flag": "pack_observed",
+      "initial_knowers": []
+    }
+  },
+  "local_proposals": {
+    "inspect_object": {
+      "access": "held_or_unheld",
+      "target": "object",
+      "object_effect": "inspect",
+      "variable_interval_seconds": 60,
+      "resolution": "test",
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "minor",
+        "decision": false
+      },
+      "established": "object_examined"
+    },
+    "build_rapport": {
+      "target": "npc",
+      "seconds": 600,
+      "resolution": "test",
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "interaction": "ordinary",
+        "tn": 7,
+        "significance": "minor",
+        "decision": true
+      },
+      "concern_failure": {
+        "stress": 1
+      }
+    },
+    "survey": {
+      "target": "location",
+      "seconds": 600,
+      "resolution": "test",
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "minor",
+        "decision": false
+      },
+      "concern_failure": {
+        "fatigue": 1
+      },
+      "established": "survey_completed"
+    },
+    "compose_notes": {
+      "resumable": true,
+      "target": "location",
+      "variable_interval_seconds": 60,
+      "resolution": "test",
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "minor",
+        "decision": false
+      },
+      "concern_failure": {
+        "fatigue": 1
+      },
+      "established": "notes_organized",
+      "count_evidence": true
+    },
+    "review_notes": {
+      "resumable": true,
+      "target": "location",
+      "requires_evidence": 1,
+      "variable_interval_seconds": 10,
+      "resolution": "certain",
+      "established": "notes_reviewed"
+    }
+  },
+  "danger_beats": {
+    "beat:inlet_withdrawal": {
+      "location": "Creek Inlet South",
+      "requires_flags": [
+        "filament_anomaly"
+      ],
+      "objective": "Withdraw from the wet margin without coming into contact with the growth",
+      "stakes": "A hurried retreat across the rough margin risks a fall and distress; the dry-ground route remains available.",
+      "terrain": "Rough wet margin adjacent to dry ground",
+      "objects": [
+        "Elias's shack (landward landmark)"
+      ],
+      "seconds": 60,
+      "approaches": {
+        "careful_footing": {
+          "description": "Move deliberately toward dry ground",
+          "test": {
+            "attribute": "REF",
+            "tn": 7,
+            "significance": "minor",
+            "decision": false,
+            "narrative": true
+          }
+        },
+        "plan_route": {
+          "description": "Study the dry approach and withdraw along it",
+          "test": {
+            "attribute": "INT",
+            "skill": "Investigate",
+            "tn": 7,
+            "significance": "minor",
+            "decision": true,
+            "narrative": true
+          }
+        }
+      },
+      "grant": [
+        "inlet_withdrawal"
+      ],
+      "grant_failure": [
+        "inlet_withdrawal"
+      ],
+      "concern_failure": {
+        "fatigue": 2,
+        "stress": 2
+      },
+      "degree_failure_concern": {
+        "fatigue": 1
+      },
+      "success_observation": "You withdraw to the dry margin without touching the growth.",
+      "failure_observation": "You stumble on the rough margin, but reach dry ground shaken and winded. No water contact is established.",
+      "degree_observation": "You identify firm footing for the remainder of the withdrawal."
+    },
+    "beat:patrol_approach": {
+      "location": "Lighthouse (Western Point)",
+      "requires_flags": [
+        "patrol_risk",
+        "written_account"
+      ],
+      "excludes_flags": [
+        "account_relayed",
+        "patrol_passage"
+      ],
+      "objective": "Avoid the patrol and approach the lighthouse",
+      "stakes": "Failure means the approach is watched and relay is delayed; withdrawing remains possible.",
+      "terrain": "Exposed coastal approach with rough ground",
+      "objects": [
+        "Lighthouse (destination landmark)"
+      ],
+      "seconds": 60,
+      "approaches": {
+        "quiet_approach": {
+          "description": "Time the approach to avoid attention",
+          "test": {
+            "attribute": "REF",
+            "tn": 10,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        },
+        "observe_patrol": {
+          "description": "Study the patrol's movement before attempting passage",
+          "test": {
+            "attribute": "INT",
+            "skill": "Investigate",
+            "tn": 10,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        }
+      },
+      "grant": [
+        "patrol_passage"
+      ],
+      "grant_failure": [
+        "patrol_blocked"
+      ],
+      "concern_failure": {
+        "stress": 3,
+        "fatigue": 1
+      },
+      "degree_failure_concern": {
+        "stress": 1
+      },
+      "success_observation": "You reach the lighthouse approach without attracting the patrol's attention.",
+      "failure_observation": "The patrol notices movement; you break off the approach before reaching the radio.",
+      "degree_observation": "You have a clear opportunity to seek the radio now."
+    },
+    "beat:patrol_withdrawal": {
+      "location": "Lighthouse (Western Point)",
+      "requires_flags": [
+        "patrol_risk",
+        "written_account"
+      ],
+      "excludes_flags": [
+        "account_relayed",
+        "patrol_passage",
+        "patrol_withdrawn"
+      ],
+      "objective": "Withdraw from the exposed approach without attempting the relay",
+      "stakes": "Failure increases distress; no passage to the radio is granted.",
+      "terrain": "Exposed coastal approach with rough ground",
+      "objects": [
+        "Lighthouse (destination landmark)"
+      ],
+      "seconds": 60,
+      "approaches": {
+        "withdraw": {
+          "description": "Break off the approach and seek cover on the landward side",
+          "objective": "Withdraw from the exposed approach without attempting the relay",
+          "stakes": "Failure increases distress; no passage to the radio is granted.",
+          "test": {
+            "attribute": "REF",
+            "tn": 7,
+            "significance": "minor",
+            "decision": false,
+            "narrative": true
+          },
+          "grant": [
+            "patrol_withdrawn"
+          ],
+          "grant_failure": [
+            "patrol_withdrawn"
+          ],
+          "concern_failure": {
+            "stress": 1,
+            "fatigue": 1
+          },
+          "degree_failure_concern": {
+            "fatigue": 1
+          },
+          "success_observation": "You leave the exposed approach and reach cover on the landward side.",
+          "failure_observation": "You reach cover after a hurried retreat, shaken and winded.",
+          "degree_observation": "You identify a sheltered position away from the exposed approach."
+        }
+      }
+    },
+    "beat:pack_encounter": {
+      "location": "Creek Inlet South",
+      "requires_flags": [
+        "pack_observed"
+      ],
+      "excludes_flags": [
+        "pack_avoidance",
+        "pack_withdrawn"
+      ],
+      "objective": "Withdraw from the feeding area without provoking the animals",
+      "stakes": "A rushed withdrawal risks distress and fatigue; no automatic bite or pursuit.",
+      "terrain": "Uneven dry margin near feeding animals",
+      "objects": [
+        "Dry inland approach"
+      ],
+      "seconds": 60,
+      "approaches": {
+        "quiet_withdrawal": {
+          "description": "Move away carefully without approaching the pack",
+          "test": {
+            "attribute": "REF",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        },
+        "observe_escape": {
+          "description": "Observe the animals and select a separated route",
+          "test": {
+            "attribute": "INT",
+            "skill": "Investigate",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        }
+      },
+      "grant": [
+        "pack_withdrawn"
+      ],
+      "grant_failure": [
+        "pack_withdrawn"
+      ],
+      "concern_failure": {
+        "stress": 2,
+        "fatigue": 2
+      },
+      "degree_failure_concern": {
+        "fatigue": 1
+      },
+      "success_observation": "You leave the feeding area; the animals remain near their prey.",
+      "failure_observation": "You hurry away across rough ground, shaken and winded. No animal contact is established.",
+      "degree_observation": "You identify a clearer approach away from the animals."
+    },
+    "beat:fouled_landing": {
+      "location": "Harbor Docks",
+      "requires_flags": [
+        "fouled_landing"
+      ],
+      "excludes_flags": [
+        "landing_pattern",
+        "landing_withdrawn"
+      ],
+      "objective": "Leave the fouled lower landing without losing footing",
+      "stakes": "Failure risks fatigue and a minor resolved injury on a Degree of Failure; no infection is established.",
+      "terrain": "Slippery lower steps adjacent to a dry upper landing",
+      "objects": [
+        "Handrail",
+        "Upper steps"
+      ],
+      "seconds": 60,
+      "approaches": {
+        "steady": {
+          "description": "Use the handrail and retreat steadily",
+          "test": {
+            "attribute": "REF",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        },
+        "read_surface": {
+          "description": "Identify firm footing before retreating",
+          "test": {
+            "attribute": "INT",
+            "tn": 7,
+            "skill": "Investigate",
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        },
+        "release_caught_gear": {
+          "description": "Try to free the visibly caught empty basket and return to the dry steps",
+          "objective": "Recover the caught empty basket without losing footing",
+          "stakes": "Contact adhesion hinders recovery; failure risks a slip, fatigue and minor fall injury, not infection.",
+          "test": {
+            "attribute": "STR",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          },
+          "denizen_adhesion": "glass_kelp",
+          "requires_flags": [
+            "landing_gear_caught"
+          ],
+          "grant": [
+            "landing_gear_recovered",
+            "landing_withdrawn"
+          ],
+          "grant_failure": [
+            "landing_withdrawn"
+          ],
+          "success_observation": "You free the empty basket and return to the dry steps. It remains at the landing.",
+          "failure_observation": "The basket remains caught; you slip while retreating to the dry steps.",
+          "degree_observation": "You identify the direction in which the attached material releases most readily."
+        }
+      },
+      "grant": [
+        "landing_withdrawn"
+      ],
+      "grant_failure": [
+        "landing_withdrawn"
+      ],
+      "concern_failure": {
+        "fatigue": 1,
+        "stress": 1
+      },
+      "resolved_injury_on_dof": 1,
+      "success_observation": "You regain the dry steps without touching the mat.",
+      "failure_observation": "You slip while retreating, then regain the upper steps.",
+      "degree_observation": "You identify the firmer edge of the landing."
+    },
+    "beat:crab_crossing": {
+      "location": "Creek Inlet South",
+      "requires_flags": [
+        "crabs_at_crossing"
+      ],
+      "excludes_flags": [
+        "crab_detour",
+        "crab_crossing_resolved"
+      ],
+      "objective": "Leave the crowded crossing without trapping or trampling the animals",
+      "stakes": "Failure risks distress and a minor resolved pinch or fall injury on a Degree of Failure.",
+      "terrain": "Wet low crossing beside an open dry bank",
+      "objects": [
+        "Raised bank",
+        "Damp debris"
+      ],
+      "seconds": 60,
+      "approaches": {
+        "step_back": {
+          "description": "Step back onto the dry bank",
+          "test": {
+            "attribute": "REF",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        },
+        "read_aggregation": {
+          "description": "Identify a gap and move out without disturbing the cluster",
+          "test": {
+            "attribute": "INT",
+            "tn": 7,
+            "skill": "Investigate",
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        }
+      },
+      "grant": [
+        "crab_crossing_resolved"
+      ],
+      "grant_failure": [
+        "crab_crossing_resolved"
+      ],
+      "concern_failure": {
+        "stress": 1,
+        "fatigue": 1
+      },
+      "resolved_injury_on_dof": 1,
+      "success_observation": "You reach the bank; the crabs continue moving along the wet channel.",
+      "failure_observation": "You stumble among the crabs before reaching the bank.",
+      "degree_observation": "You identify a clear route around the aggregation."
+    },
+    "beat:pack_warning": {
+      "location": "The Hollow Crown",
+      "requires_flags": [
+        "pack_inland",
+        "pack_warning_known"
+      ],
+      "excludes_flags": [
+        "pack_warning_withdrawn"
+      ],
+      "objective": "Leave the animals' defended feeding area",
+      "stakes": "Failure risks fatigue and distress; a Degree of Failure can cause a resolved defensive-contact injury. The animals are not pursuing a human hunt.",
+      "terrain": "Uneven scrub near a feeding site with open retreat",
+      "objects": [
+        "Open approach",
+        "Low cover"
+      ],
+      "seconds": 60,
+      "approaches": {
+        "withdraw": {
+          "description": "Retreat without closing distance",
+          "test": {
+            "attribute": "REF",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        },
+        "read_posture": {
+          "description": "Use observed posture to select a route away from the feeding site",
+          "test": {
+            "attribute": "INT",
+            "tn": 7,
+            "skill": "Investigate",
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        },
+        "unnoticed_withdrawal": {
+          "description": "Withdraw behind existing cover without drawing the animals' attention",
+          "test": {
+            "attribute": "REF",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          },
+          "denizen_detection": "ravelhound",
+          "stakes": "The pack's native Detect Trait makes unnoticed withdrawal harder. A failure risks distress and fatigue; physical injury only on a Degree of Failure."
+        }
+      },
+      "grant": [
+        "pack_warning_withdrawn"
+      ],
+      "grant_failure": [
+        "pack_warning_withdrawn"
+      ],
+      "concern_failure": {
+        "stress": 2,
+        "fatigue": 1
+      },
+      "resolved_injury_on_dof": 2,
+      "success_observation": "You leave the area; the animals remain near the feeding site.",
+      "failure_observation": "The animals react defensively as you withdraw; you reach the open approach.",
+      "degree_observation": "You identify where the animals' attention is concentrated."
+    }
+  },
+  "narrative_functions": {
+    "tide_evidence": {
+      "purpose": "Establish evidence connecting coastal anomalies and the tide",
+      "flags": [
+        "tide_clue",
+        "ecological_tide_pattern"
+      ],
+      "carriers": [
+        {
+          "action": "read_journal",
+          "kind": "record",
+          "access_carriers": {
+            "elias": "journal"
+          }
+        },
+        {
+          "action": "inspect_inlet_pattern",
+          "kind": "pattern"
+        }
+      ]
+    },
+    "water_warning": {
+      "purpose": "Establish reason to avoid contaminated water",
+      "flags": [
+        "water_warning",
+        "water_risk_known"
+      ],
+      "carriers": [
+        {
+          "action": "follow_eleanor",
+          "kind": "witness"
+        },
+        {
+          "action": "examine_inlet",
+          "kind": "pattern"
+        },
+        {
+          "action": "trace_filaments",
+          "kind": "pattern"
+        }
+      ]
+    },
+    "preserve_account": {
+      "purpose": "Preserve the investigation outside the protagonist's sole possession",
+      "flags": [
+        "account_entrusted",
+        "account_relayed"
+      ],
+      "carriers": [
+        {
+          "action": "transmit_account",
+          "kind": "relay"
+        },
+        {
+          "action": "leave_copy",
+          "kind": "support"
+        },
+        {
+          "action": "relay_after_pressure",
+          "kind": "relay"
+        },
+        {
+          "action": "relay_with_clearance",
+          "kind": "relay"
+        },
+        {
+          "action": "relay_after_patrol",
+          "kind": "relay"
+        }
+      ]
+    }
+  },
+  "emotional_commitment": true,
+  "modifier_nominations": {
+    "read_journal": {
+      "skills": [
+        "Reasoning"
+      ],
+      "requires_flags": [
+        "journal"
+      ]
+    },
+    "local:compose_notes": {
+      "skills": [
+        "Reasoning"
+      ],
+      "requires_flags": [
+        "tide_clue"
+      ]
+    },
+    "beat:patrol_approach": {
+      "skills": [
+        "Investigate"
+      ]
+    }
+  },
+  "native_disabilities": true,
+  "automatic_emphasis": true,
+  "character_hooks": {
+    "professional_scrutiny": {
+      "fact": "The reporter's investigation attracts official scrutiny.",
+      "actions": [
+        "speak_burroughs",
+        "speak_burroughs_diner"
+      ],
+      "requires_flags": [
+        "police_attention"
+      ],
+      "dm": -1,
+      "emphasis": true
+    },
+    "tenacious_record": {
+      "fact": "The reporter is tenacious about documenting what happened.",
+      "actions": [
+        "relay_after_pressure"
+      ],
+      "dm": 1,
+      "emphasis": false
+    },
+    "patient_confidence": {
+      "fact": "The reporter's professional responsibility is tested by a confidential account.",
+      "actions": [
+        "inform_chief_medical"
+      ],
+      "requires_flags": [
+        "medical_privacy"
+      ],
+      "dm": -1,
+      "emphasis": true
+    }
+  },
+  "persistent_circumstances": {
+    "sustained_official_scrutiny": {
+      "fact": "Repeated inquiries have completed the official-attention clock.",
+      "actions": [
+        "speak_burroughs",
+        "speak_burroughs_diner"
+      ],
+      "requires_flags": [
+        "police_attention"
+      ],
+      "excludes_flags": [
+        "police_clearance",
+        "police_refusal"
+      ],
+      "clock": "official_attention",
+      "dm": -3,
+      "replaces": "professional_scrutiny",
+      "emphasis": true
+    }
+  },
+  "settlement_activity": {
+    "town": {
+      "default": "sparse",
+      "basis": "Provisional scenario ambience inferred from harbor, diner and boarding-house setting; not a historical population estimate.",
+      "windows": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start_minute": 0,
+          "end_minute": 360,
+          "level": "quiet",
+          "examples": [
+            "Occasional passerby",
+            "An isolated worker or returning resident"
+          ]
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start_minute": 480,
+          "end_minute": 960,
+          "level": "busy",
+          "examples": [
+            "Residents on errands",
+            "Harbor workers",
+            "Customers near businesses"
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "start_minute": 480,
+          "end_minute": 960,
+          "level": "ordinary",
+          "examples": [
+            "Residents out for personal errands",
+            "Small groups visiting acquaintances"
+          ]
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start_minute": 1080,
+          "end_minute": 1320,
+          "level": "ordinary",
+          "examples": [
+            "Residents returning home",
+            "Evening conversation"
+          ]
+        }
+      ]
+    },
+    "inlet": {
+      "default": "quiet",
+      "basis": "Provisional context for a less populated shoreline.",
+      "windows": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start_minute": 360,
+          "end_minute": 1080,
+          "level": "sparse",
+          "examples": [
+            "An occasional fisherman or walker"
+          ]
+        }
+      ]
+    },
+    "coast": {
+      "default": "quiet",
+      "basis": "Provisional remote coastal context; does not establish access or witnesses.",
+      "windows": []
+    }
+  },
+  "native_injury": true,
+  "native_injury_lifecycle": true,
+  "medical_bandaging": {
+    "caregivers": {
+      "eleanor": 2,
+      "elias": 2,
+      "burroughs": 2
+    },
+    "provenance": "Provisional scenario allocations of ordinary bandaging supplies; no professional medical qualification implied."
+  },
+  "injury_recuperation": {
+    "regime": "general",
+    "locations": [
+      "Sailor's Rest Boarding House"
+    ],
+    "provenance": "Reviewed safe rest only; scenario horizon shorter than native recovery interval."
+  },
+  "native_permanent_locations": true,
+  "native_hitpoints": true,
+  "native_awakening": true,
+  "institution_context": {
+    "world": "fear",
+    "effective_date": "1927-10-13",
+    "organizations": {
+      "town": {
+        "version": 1,
+        "spec_digest": "e4152c517b3b04d815bf0d767561dc1980a896a50f333af8212e326737ddc600",
+        "profile_digest": "e4152c517b3b04d815bf0d767561dc1980a896a50f333af8212e326737ddc600",
+        "profile": {
+          "version": 1,
+          "world": "fear",
+          "id": "town",
+          "kind": "organization",
+          "effective_date": "1927-10-13",
+          "label": "Municipal administration",
+          "rules_namespace": "dxd",
+          "properties": {
+            "motivations.order": {
+              "value": "Maintain public confidence and local order.",
+              "unit": "text",
+              "classification": "hypothetical",
+              "reason": "Provisional local policy"
+            },
+            "commitments.change": {
+              "value": "Gilman uses his influence to prepare the Change.",
+              "unit": "text",
+              "classification": "hypothetical",
+              "reason": "Adapted from original fictional premise"
+            },
+            "conditions.disagreement": {
+              "value": "Burroughs favors caution over acceleration.",
+              "unit": "text",
+              "classification": "hypothetical",
+              "reason": "New scenario material"
+            }
+          }
+        }
+      },
+      "fishery": {
+        "version": 1,
+        "spec_digest": "95ebfefd965b2554097713c665d9f9019c76d45b61884da5034dcde80b051c61",
+        "profile_digest": "95ebfefd965b2554097713c665d9f9019c76d45b61884da5034dcde80b051c61",
+        "profile": {
+          "version": 1,
+          "world": "fear",
+          "id": "fishery",
+          "kind": "organization",
+          "effective_date": "1927-10-13",
+          "label": "Vane's crew",
+          "rules_namespace": "dxd",
+          "properties": {
+            "motivations.wages": {
+              "value": "Preserve the crew's wages and livelihood.",
+              "unit": "text",
+              "classification": "hypothetical",
+              "reason": "Authored interest"
+            }
+          }
+        }
+      },
+      "medical": {
+        "version": 1,
+        "spec_digest": "11aa043718230c64a914cc1f2fea1a6dd78eb90f1ca65188d54e8edec6dfbbde",
+        "profile_digest": "11aa043718230c64a914cc1f2fea1a6dd78eb90f1ca65188d54e8edec6dfbbde",
+        "profile": {
+          "version": 1,
+          "world": "fear",
+          "id": "medical",
+          "kind": "organization",
+          "effective_date": "1927-10-13",
+          "label": "Hale's practice",
+          "rules_namespace": "dxd",
+          "properties": {
+            "commitments.confidentiality": {
+              "value": "Protect patient confidence while investigating the illness.",
+              "unit": "text",
+              "classification": "hypothetical",
+              "reason": "Authored policy, not historical legal claim"
+            }
+          }
+        }
+      },
+      "exchange": {
+        "version": 1,
+        "spec_digest": "935bf67a9d77e84b0455916b74728f60681d06d5dedf6798fddc7f21c7ebea9f",
+        "profile_digest": "935bf67a9d77e84b0455916b74728f60681d06d5dedf6798fddc7f21c7ebea9f",
+        "profile": {
+          "version": 1,
+          "world": "fear",
+          "id": "exchange",
+          "kind": "organization",
+          "effective_date": "1927-10-13",
+          "label": "Telephone exchange",
+          "rules_namespace": "dxd",
+          "properties": {
+            "motivations.service": {
+              "value": "Maintain reliable communications and records.",
+              "unit": "text",
+              "classification": "hypothetical",
+              "reason": "Authored interest"
+            }
+          }
+        }
+      },
+      "press": {
+        "version": 1,
+        "spec_digest": "75ac666b5893dd586cd37202cebc49d089a1519bcae5360961d4565c6f0e6700",
+        "profile_digest": "75ac666b5893dd586cd37202cebc49d089a1519bcae5360961d4565c6f0e6700",
+        "profile": {
+          "version": 1,
+          "world": "fear",
+          "id": "press",
+          "kind": "organization",
+          "effective_date": "1927-10-13",
+          "label": "Portland newspaper",
+          "rules_namespace": "dxd",
+          "properties": {
+            "motivations.account": {
+              "value": "Seek an accurate publishable account.",
+              "unit": "text",
+              "classification": "hypothetical",
+              "reason": "Authored assignment"
+            }
+          }
+        }
+      }
+    },
+    "affiliations": {
+      "pc": [
+        {
+          "organization": "press",
+          "role": "Reporter",
+          "basis": "Provisional reviewed scenario affiliation.",
+          "known_properties": [
+            "motivations.account"
+          ]
+        }
+      ],
+      "gilman": [
+        {
+          "organization": "town",
+          "role": "Mayor",
+          "basis": "Provisional reviewed scenario affiliation.",
+          "known_properties": [
+            "motivations.order",
+            "commitments.change",
+            "conditions.disagreement"
+          ]
+        }
+      ],
+      "burroughs": [
+        {
+          "organization": "town",
+          "role": "Police chief",
+          "basis": "Provisional reviewed scenario affiliation.",
+          "known_properties": [
+            "motivations.order",
+            "commitments.change",
+            "conditions.disagreement"
+          ]
+        }
+      ],
+      "vane": [
+        {
+          "organization": "fishery",
+          "role": "Captain",
+          "basis": "Provisional reviewed scenario affiliation.",
+          "known_properties": [
+            "motivations.wages"
+          ]
+        }
+      ],
+      "ruth": [
+        {
+          "organization": "exchange",
+          "role": "Operator",
+          "basis": "Provisional reviewed scenario affiliation.",
+          "known_properties": [
+            "motivations.service"
+          ]
+        }
+      ],
+      "hale": [
+        {
+          "organization": "medical",
+          "role": "Physician",
+          "basis": "Provisional reviewed scenario affiliation.",
+          "known_properties": [
+            "commitments.confidentiality"
+          ]
+        }
+      ]
+    }
+  }
+}

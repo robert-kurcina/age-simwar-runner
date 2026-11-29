@@ -53,6 +53,64 @@ and an appropriate scoped report; consent cannot be inferred from the initial
 divine intervention.
 
 
+## Distributed divine agency and indirect political influence
+
+Author-approved direction: a strategic faction is a locus of agency, not
+necessarily a collective. A Deity is a personable individual whose Prominence
+has regional extent; Manifestations and Embodiments provide localized means
+of acting within that distributed presence. Multiple local interventions may
+serve one Deity's strategic intention. Do not model every Manifestation as
+an independent faction or turn the strategic exercise into personal roleplay.
+
+Distinguish the following in the private opening:
+
+| Concern | Minimal representation |
+|---|---|
+| Identity and motivation | Persistent Deity identity, personality-informed objectives and independent decision policy |
+| Prominence | Separate dated regional presence per Deity; overlapping presence is allowed and does not imply exclusive territory |
+| Direct intervention | Domain-appropriate, regionally eligible, independently funded contributions to supported conditions |
+| Indirect intervention | Manifestation/Embodiment-mediated influence upon Worshippers and their institutions, expressed as actor-specific political pressure |
+| Affiliation | Distinct from obedience, institutional membership or control of a polity |
+| Authority | The mortal polity or institution retains its own decision authority and owned resources |
+| Feedback | Mortal policy, patronage and material conditions can support or oppose later divine presence where the scenario defines a causal contribution |
+
+Use separate matrix properties for presence and the relevant Deity-to-polity
+influence relationship, not a global shared patronage score. Distinguish
+Worshipper affiliation from effective influence; neither is a percentage
+unless the scenario has a reviewed denominator and quantitative basis.
+Use only as many regions, affiliations and influence links as produce
+meaningful choices. Current normalized calibration units are not native
+PL, PR, Domain ratings, population percentages or guaranteed voting power.
+
+A Deity's indirect order may expend its own reserve to change a visible
+influence condition through eligible believers. It must not directly submit
+a mortal order, spend mortal stock, transfer political authority, assert
+consent or set a policy as though the polity had decided it. The independently
+controlled polity considers the observed influence, own goals, capacity,
+opposing interests and other available evidence when choosing its own
+intervention or abstention. The polity can resist, accommodate or cooperate.
+Use existing actor-scoped observations, faction motivations, accounted actions
+and bounded matrix prerequisites. New pressure established in one simultaneous
+batch is normally visible for subsequent decisions, not retroactively inserted
+into another actor's opening deliberation. Distinguish observed pressure
+from hidden divine intent and actual policy from influence attempts.
+
+No universal influence-to-compliance function, population conversion,
+embodiment-count simulator or mandatory allegiance network is required.
+Specific direct supernatural compulsion, if relevant, needs separate
+source-grounded eligibility and explicit adjudication; it is not assumed
+by ordinary influence. Do not grant authority through prose or novel orders
+that merely rename an influence capability.
+
+Qualification: a distribution-safe synthetic test must demonstrate that
+a regionally eligible divine intervention changes influence but does not
+commit mortal expenditure or policy; a subsequent independent mortal
+choice can accommodate or resist that influence, with different recorded
+results and exact replay. Also test unavailable regional access, simultaneous
+opposition and actor-local information boundaries. This tests causal
+separation, not historical accuracy or live model behavior. Private
+scenario calibration and source reconciliation remain separate.
+
 ## Geographical and demographic source selection
 
 Author direction (2026-11-28): leverage the existing Sarna Len workbooks and

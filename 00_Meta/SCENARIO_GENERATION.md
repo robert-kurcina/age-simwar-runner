@@ -30,6 +30,30 @@ Before proposing a generated configuration, perform research beyond the initial 
 
 For newly generated narrative configuration, before requesting author approval, use the private [configuration evidence review](../docs/narrative-configuration-evidence.md). The trusted referee establishes material review targets independently of the model's claims, binds them to the exact candidate digest and date, then runs the review with actual pinned sources. Missing or unresolved targets block that candidate's review; invalid references fail closed. A complete evidence-bound report is still unreviewed: check source applicability, semantic entailment, native legality and author approval separately. This is a facilitator admission procedure, not a registered narrative scenario compiler; existing reviewed authored trials are unaffected. No additional model calls are required merely to satisfy the list. Existing reviewed configurations remain usable within their established authority. The evidence review covers explicitly declared trusted targets; automatic identification of all material claims and native character/faction binding remain pending.
 
+## Narrative institutional opening context (optional)
+
+For material institutional affiliations, trusted preparation can call
+`age_runtime.core.participants.compile_narrative_institutions(profiles, affiliations, owners, world=..., effective_date=...)`.
+Use the existing organization profile specifications and pinned evidence
+contract, with rules_namespace `dxd` and the scenario opening date. Supply
+affiliations keyed by existing actor ID (including `pc`), each with a list
+of records containing `organization` (profile ID), `role`, `basis`
+(reviewed affiliation assumption), and `known_properties` (explicit list
+of property keys accessible to that actor). The trusted referee must review
+the affiliation and knowledge assumptions separately; profile compilation
+does not prove them. An empty known-properties list is legitimate.
+
+Place the compiled result in the candidate rules' `institution_context`
+before approval. Initialization checks the date, actor links, profile
+identities and digests, and property scope without live source access. Both
+private GM views expose only affiliations of the PC and relevant NPCs and
+their explicitly scoped properties. No player-visible disclosure, native
+permission, resource allocation, strategic action or mutable institutional
+state is created by this record. Treat the context as opening information,
+not an assertion that it remains current indefinitely. The existing
+configuration evidence review and semantic approval still apply. This is
+a bounded preparation helper, not automatic narrative scenario registration.
+
 ## Strategic presentation
 
 Use the staff-briefing profile in frameworks/strategic/presentation.json as a presentation preference, not a resolution rule. Report actual player results, other participant developments if available, assessment, then legal options. Show fewer options if only fewer are supported. Do not fabricate independent actor actions, effects or confidence estimates. Free-form requests must map to validated actions; unsupported requests do not execute. Optional statements are narrative unless the engine explicitly supports consequences.

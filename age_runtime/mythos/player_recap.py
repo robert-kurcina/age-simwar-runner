@@ -48,6 +48,7 @@ def recap(public):
             "activity": copy.deepcopy(public.get("activity")),
             "memory_prompt": copy.deepcopy(public.get("memory_prompt")),
         },
+        **({"pc_objectives": copy.deepcopy(public["pc_objectives"])} if "pc_objectives" in public else {}),
         "available_next_actions": copy.deepcopy(public.get("choices", [])),
     }
 
@@ -79,6 +80,7 @@ def recall(public, query, *, limit=12, offset=0):
         ("contacts", "contact"),
         ("incidental_people", "incidental_person"),
         ("memories", "memory"),
+        ("pc_objectives", "player_objective"),
         ("remembered_details", "historical_detail"),
         ("established_details", "current_local_detail"),
     ):

@@ -39,6 +39,9 @@ def profile(campaign_id, scenario_id):
                   "title": entry["title"], "framework": framework}
         if framework == "mythos":
             status = entry["status"]
+            if entry.get("retired"):
+                result["retired"] = True
+                result["source_title"] = entry["source_title"]
             result.update(scale="personal", presentation="narrative",
                           status=status, perspectives=["protagonist"])
             if status == "trial":

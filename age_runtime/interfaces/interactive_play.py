@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from age_runtime.core.private_play import inventory, perspectives, available_presets, select, switch_perspective, start, verify, read, briefing, update
 from age_runtime.core.player_requests import packet, confirm
-from age_runtime.interfaces.local_model import propose
+from age_runtime.interfaces.local_model import propose, propose_referee, resolve_matrix_local
 from age_runtime.core.runner import save, digest
 
 
@@ -35,13 +35,39 @@ def render(session, emit):
         emit(f"{key}: {value} ({report['status']}{age})")
     for obj in info["objectives"].values():
         emit(obj["description"] + ": " + json.dumps(obj["observed_result"]))
+    matrix = "matrix" in info
+    if matrix:
+        emit(f"Remaining turns: {info['matrix']['remaining_turns']}")
+        for key, change in info["matrix"]["reported_changes"].items():
+            emit(f"Observed change: {key}: {change['before']} -> {change['value']}")
+        for kind in ("reserve_accounts", "stock_accounts"):
+            for account, record in info.get(kind, {}).items():
+                emit(f"{account}: opening balance {record.get('available', record.get('balance'))}; "
+                     f"pending expenditure {record.get('pending_gross_allocations', record.get('pending_gross_debits'))}")
+        if info["complete"]:
+            for objective, outcome in info["objective_outcomes"].items():
+                emit(f"Final objective {objective}: {json.dumps(outcome)}")
+            evidence = info["campaign_evidence"]
+            emit("Campaign debrief — opening to final observed position")
+            for key, change in evidence["observed_campaign_changes"].items():
+                emit(f"{key}: {change['opening']} -> {change['final']} ({change['delta']:+d})")
+            emit("Own order fulfillment: " + json.dumps(evidence["fulfillment_counts"]))
+            for row in evidence["own_reviewed_orders"]:
+                emit(f"Quarter {row['turn'] + 1}: {row.get('intent', row['action'])} — {row['fulfillment']}")
+            emit("Own accounted contributions: " + json.dumps(evidence["own_accounted_contributions"]))
+            emit("Resource accounting: " + json.dumps(evidence["resource_accounting"]))
+            emit("Uncertain final reports: " + json.dumps(evidence["uncertain_final_reports"]))
+            emit(evidence["basis"])
     for request in info["own_requests"]:
+        if matrix and request.get("turn", -1) < info["turn"] - 1 and request.get("status") != "validated_request":
+            continue
         emit(f"Request {request['action']}: {request['status']} / {request.get('fulfillment', 'pending')}")
     return info
 
 
 def run(path, manifest=None, owners=None, model=None,
-        base="http://127.0.0.1:1234/v1", ask=input, emit=print, infer=propose):
+        base="http://127.0.0.1:1234/v1", ask=input, emit=print, infer=propose,
+        referee_infer=propose_referee, matrix_resolve=resolve_matrix_local):
     """A trusted single-writer local session. Each confirmed change is saved."""
     path = Path(path)
     try:
@@ -85,16 +111,24 @@ def run(path, manifest=None, owners=None, model=None,
             if info["complete"]:
                 emit("Scenario complete. Session saved.")
                 return
+            matrix = "matrix" in info
             actions = info["available_requests"]
             for action, item in actions.items():
                 emit(f"{action}: {item['description']}")
-            emit("Commands: action ID | next | quit" + (" | say <request> | narrative" if model else "") + (" | switch" if info["shared"] else ""))
+            emit("Commands: action ID | next | quit" + (" | recall <turn>" if matrix else "")
+                 + ((" | free-form orders" if matrix else " | say <request> | narrative") if model else "")
+                 + (" | switch" if info["shared"] else ""))
             command = ask("> ").strip()
             if command == "quit":
                 return
             before = digest(session)
             try:
-                if command == "narrative" and model:
+                if matrix and command.startswith("recall "):
+                    from age_runtime.core.inference_context import orders_at_turn
+                    for row in orders_at_turn(info, int(command[7:].strip())):
+                        emit(json.dumps(row, ensure_ascii=False))
+                    continue
+                if not matrix and command == "narrative" and model:
                     from age_runtime.interfaces.narrative import narrate
                     comment = narrate(session, model, base)
                     emit("Unverified model commentary:")
@@ -107,11 +141,39 @@ def run(path, manifest=None, owners=None, model=None,
                         continue
                     candidate = switch_perspective(session, selected)
                 elif command == "next":
-                    candidate = update(session, turns=1)
+                    candidate = matrix_resolve(session, model, base) if matrix else update(session, turns=1)
                 elif command in actions:
                     if ask(f"Confirm {command}? [y/N] ").strip().lower() != "y":
                         continue
                     candidate = update(session, request=command)
+                elif matrix and model:
+                    from age_runtime.core.referee_exchange import confirm as confirm_ruling
+                    instruction = command[4:].strip() if command.startswith("say ") else command
+                    result = referee_infer(session, instruction, model, base)
+                    reviewed = result["review"]
+                    emit(reviewed["assessment"])
+                    for risk in reviewed["risks"]:
+                        emit("Risk: " + risk)
+                    if reviewed["status"] != "requires_confirmation":
+                        emit("No orders committed. Clarify the intention or retrieve earlier evidence.")
+                        continue
+                    for order in reviewed["orders"]:
+                        if isinstance(order, str):
+                            emit(f"Proposed: {order} — {actions[order]['description']}")
+                        else:
+                            spec = order["intervention"]
+                            emit("Proposed: " + spec["intent"] + " | " + spec["rationale"])
+                            emit("Funding: " + json.dumps(spec["funding"]) +
+                                 "; intended effects: " + json.dumps(spec["effects"]) +
+                                 "; prerequisites: " + json.dumps(spec["requirements"]))
+                    for account, cost in reviewed["costs"].items():
+                        emit(f"{account}: additional {cost['additional_pending']}; "
+                             f"total pending {cost['total_pending']}; opening {cost['opening_balance']}"
+                             + ("; OVERALLOCATED" if cost["overallocated"] else ""))
+                    if ask("Confirm reviewed orders? [y/N] ").strip().lower() != "y":
+                        continue
+                    candidate = confirm_ruling(session, result["exchange"], result["response"],
+                                               reviewed["approval_digest"])
                 elif command.startswith("say ") and model:
                     instruction = command[4:].strip()
                     result = infer(session, instruction, model, base)

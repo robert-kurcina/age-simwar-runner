@@ -10,6 +10,7 @@ from age_runtime.mythos import (
 )
 from age_runtime.core import dxd_conditions, dxd_morale, dxd_commitment, dxd_injury, dxd_physical_disability, dxd_hitpoints
 from age_runtime.core import opportunity_latitude as latitude
+from age_runtime.core import participants as participant_profiles
 
 def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, full_history=False):
     scene = rules.get("scene")
@@ -51,6 +52,8 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
     if rules.get("automatic_emphasis"):
         scene_view["character_emphasis_xp"] = state["dxd"].get("xp", 0)
         scene_view["latest_emphasis_award"] = next((copy.deepcopy(e) for e in reversed(state["dxd"].get("emphasis_awards", [])) if e["turn"] == state["turn"]), None)
+    if rules.get("narrative_establishment"):
+        scene_view["pc_objectives"] = list(establishment.pc_objectives(state).values())
     return copy.deepcopy(scene_view | {k: state[k] for k in ("scenario","time","location","turn","discoveries","observations","ending","last_result")} | {
         "inventory": [item for item in state["inventory"] if not item.startswith(("$", "Flask"))],
         "resources": state["resources"],
@@ -80,7 +83,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     # Keep complete authoritative history in the checkpoint, not every prompt.
     recent = {k: public[k] for k in ("scenario", "time", "location", "turn",
               "ending", "last_result", "condition", "resources", "revision", "choices")}
-    recent.update({k: public[k] for k in ("scene", "pacing", "activity", "event_pressure", "local_records", "danger", "emotional_commitments", "established_details", "narrative_agreements") if k in public})
+    recent.update({k: public[k] for k in ("scene", "pacing", "activity", "event_pressure", "local_records", "danger", "emotional_commitments", "established_details", "narrative_agreements", "pc_objectives") if k in public})
     recent["observations"] = state["observations"][-8:]
     recent["discoveries"] = list(state["discoveries"])
     recent["contacts"] = public["contacts"]
@@ -178,9 +181,29 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
         packet["referee"]["settlement_activity"] = ambience
     if "medical_supplies" in state:
         packet["referee"]["medical_supplies"] = copy.deepcopy(state["medical_supplies"])
+    if not state["ending"] and "dramatic_guidance" in story:
+        packet["referee"]["dramatic_guidance"] = copy.deepcopy(story["dramatic_guidance"])
+    if not state["ending"] and "zoological_context" in story:
+        ecology = story["regional_ecology"]
+        relevant_species = [key for key in ecology["active_species"]
+                            if state["location"] in ecology["locality"].get(key, [])]
+        packet["referee"]["regional_ecology"] = {
+            "basis": ecology["basis"], "limits": ecology["limits"],
+            "local_species": {key: copy.deepcopy(story["zoological_context"][key])
+                              for key in relevant_species},
+            "trait_extensions": {name: copy.deepcopy(definition)
+                                 for name, definition in story.get("zoological_trait_extensions", {}).items()
+                                 if any(name in story["zoological_context"][key]["native_denizen"]["traits"]
+                                        for key in relevant_species)},
+            "indirect_candidates": {key: story["zoological_context"][key]["name"]
+                                    for key in ecology["indirect_species"]},
+            "authority": "Private biological context only; presence, perception and effects require committed evidence. Do not reveal unearned species identities or actualize indirect candidates."}
+
     packet["referee"]["opportunity_policy"] = narrative_opportunity_policy(state)
     if not state["ending"]:
         packet["referee"]["native_character_context"] = native_character_context(state, relevant)
+        if "institution_context" in rules:
+            packet["referee"]["institution_context"] = participant_profiles.narrative_institution_projection(rules["institution_context"], relevant)
     packet["referee"]["fidelity_review"] = fidelity_review(state)
     if compact:
         compact_history(packet)
@@ -218,7 +241,7 @@ def fidelity_review(state):
         "configuration_protocol": "00_Meta/SCENARIO_GENERATION.md",
         "scope": "opening and material changes; reuse verified context for routine play",
         "canon": "Search applicable historical, geographic, cultural, technical, institutional, native rules and referee guidance. Inspect primary sections, follow relevant cross-references, verify date and pinned revision; path matches and summaries are not evidence.",
-        "character": "Reconcile actual native character definitions, capabilities, motivations, relationships, obligations, knowledge and voice. Treat trust and loyalty as separate directional subjective appraisals, not Demeanor or mechanical modifiers. Unknown is not neutral; do not infer PC reciprocity. Recall resolved commitments and significant emotional history even after recovery; breakage alone does not prove betrayal. Retrieve omitted material when consequential; never invent abilities, permissions, experience or player decisions.",
+        "character": "Reconcile actual native character definitions, capabilities, motivations, relationships, obligations, knowledge and voice. Treat trust and loyalty as separate directional subjective appraisals, not Demeanor or mechanical modifiers. Unknown is not neutral; do not infer PC reciprocity. Recall resolved commitments and significant emotional history even after recovery; breakage alone does not prove betrayal. Retrieve omitted material when consequential; never invent Powers, permissions, experience or player decisions. Use only player-confirmed objectives, earned perceptions and recorded character anchors for suggested internal dialogue; never infer a decision, emotion or new capability. A failed method need not end a goal. Offer supported alternatives when appropriate.",
         "institution": "Check relevant dated national and faction interests, authority, resources, commitments, relationships and actor-scoped information. Distinguish individual motives from organizational policy; do not invent strategic developments.",
         "mechanics": "Check native rules, prerequisites, time and resource exposure, and actual supported operations before committing effects. If required evidence is unavailable, defer the affected unsupported claim or action; respect offline source restrictions.",
         "literary": "Privately draft and review consequential prose at story, paragraph and sentence levels: causal coherence, character voice, emotional continuity, braided action/perception/dialogue, varied syntax, grounded consequences and agency. Preserve visibility and stop at the next decision.",
@@ -375,6 +398,8 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
     ref["opportunity_policy"] = narrative_opportunity_policy(state)
     if not state["ending"]:
         ref["native_character_context"] = native_character_context(state, relevant)
+        if "institution_context" in rules:
+            ref["institution_context"] = participant_profiles.narrative_institution_projection(rules["institution_context"], relevant)
     ref["fidelity_review"] = fidelity_review(state)
     if compact:
         compact_history(packet)

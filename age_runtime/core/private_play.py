@@ -348,6 +348,7 @@ def briefing(session):
     context = h.get("briefing_context", [])
     from age_runtime.core.institutional_memory import reminder_index
     from age_runtime.core.decision_support import matrix_choices
+    from age_runtime.core.terminal_debrief import campaign_evidence
     return {
         **({"qualification": current["qualification"]} if "qualification" in current else {}),
         "opportunity_policy": latitude.policy(current["opportunity_latitude"]),
@@ -388,6 +389,8 @@ def briefing(session):
         **({"faction_context": observation["faction_context"]} if "faction_context" in observation else {}),
         "context": context,
         "context_status": "reviewed perspective summaries" if context else "source references pinned; player-safe narrative not yet supplied",
+        **({"campaign_evidence": campaign_evidence(s, session["state"], h["actor"], observation)}
+           if current["complete"] and "matrix" in observation else {}),
         "calibration": "illustrative scenario assumptions; not a historical forecast"
     }
 

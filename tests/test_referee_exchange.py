@@ -135,3 +135,50 @@ class RefereeExchangeTests(unittest.TestCase):
             ref.exchange(session, "Review", [7])
         with self.assertRaises(ValueError):
             play.model_inference(session, "patron_b", [0, 0])
+
+    def test_local_matrix_cycle_and_failure_atomicity(self):
+        from age_runtime.interfaces.local_model import resolve_matrix_local
+        from age_runtime.interfaces.interactive_play import run
+        before = digest(self.session)
+        seen = []
+        def faction(session, actor, model, base):
+            packet = play.model_inference(session, actor)
+            seen.append(actor)
+            self.assertNotIn("patron_a_free", packet["observation"]["reports"])
+            return {"packet_id": packet["packet_id"],
+                    "action": "patron_b_routes" if actor == "patron_b" else None}
+        def fail(session, actor, model, base):
+            raise ValueError("inference failed")
+        with self.assertRaises(ValueError):
+            resolve_matrix_local(self.session, "test-model", infer=fail)
+        self.assertEqual(digest(self.session), before)
+        with self.assertRaises(ValueError):
+            resolve_matrix_local(self.session, None)
+        save(self.file, self.session)
+        def referee(session, instruction, model, base):
+            packet = ref.exchange(session, instruction)
+            response = {**self.response, "packet_id": packet["packet_id"]}
+            return {"exchange": packet, "response": response,
+                    "review": ref.review(session, packet, response)}
+        answers = iter([self.packet["instruction"], "y", "next", "quit"])
+        output = []
+        run(self.file, model="test-model", ask=lambda _: next(answers), emit=output.append,
+            referee_infer=referee, matrix_resolve=lambda s, m, b: resolve_matrix_local(s, m, b, infer=faction))
+        final = play.verify(play.read(self.file))
+        self.assertEqual(final["state"]["turn"], 1)
+        self.assertEqual(final["state"]["values"]["transit_access"], 4)
+        self.assertEqual(set(seen), set(play.pending_factions(self.session)))
+        self.assertTrue(any("additional 6" in line for line in output))
+        self.assertTrue(any("Observed change" in line for line in output))
+
+    def test_faction_local_recall_and_invalid_response(self):
+        from age_runtime.interfaces.local_model import choose_matrix_faction
+        packet = play.model_inference(self.session, "patron_b")
+        recall = {"packet_id": packet["packet_id"], "recall_turns": [0]}
+        decision = {"packet_id": packet["packet_id"], "action": None}
+        with patch("age_runtime.interfaces.local_model.complete_json", side_effect=[recall, decision]) as infer:
+            self.assertEqual(choose_matrix_faction(self.session, "patron_b", "test-model"), decision)
+            self.assertEqual(infer.call_count, 2)
+        with patch("age_runtime.interfaces.local_model.complete_json", side_effect=[recall, recall]):
+            with self.assertRaises(ValueError):
+                choose_matrix_faction(self.session, "patron_b", "test-model")

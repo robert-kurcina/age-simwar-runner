@@ -5,6 +5,7 @@ import json
 from datetime import datetime, timedelta
 from pathlib import Path
 from age_runtime.core import opportunity_latitude as latitude
+from age_runtime.core import participants as participant_profiles
 from age_runtime.core.runner import save
 from age_runtime.mythos import projections, resolution, npc_agenda, settlement_activity, incidental_people
 from age_runtime.mythos import spatial, pacing, events as narrative_events, proposals, beats, continuity, nominations, hooks, epistemic, establishment, agreements, locks, timed_details, emotions, reminders, npc_time, action_observations, behavior, expectations, npc_travel, npc_agency, medical
@@ -22,7 +23,63 @@ def load(sid):
     entry = next((s for s in read(ROOT / "campaign.json")["scenarios"] if s["id"] == sid), None)
     if not entry or entry["status"] != "trial":
         raise ValueError("scenario is not yet executable")
-    return read(ROOT / entry["file"])["story_config"], read(ROOT / entry["rules"])
+    story = read(ROOT / entry["file"])["story_config"]
+    if "regional_ecology" in story:
+        ecology = story["regional_ecology"]
+        # Only the bundled reviewed library is admissible. Include selected
+        # definitions in the source digest so replay cannot silently rebind.
+        library_path = "frameworks/mythos/fear-zoology.json"
+        if ecology["library"] != library_path:
+            raise ValueError("unsupported zoological library")
+        library = read(ROOT.parents[1] / library_path)
+        ids = ecology["active_species"] + ecology["indirect_species"]
+        if len(ids) != len(set(ids)) or not set(ids) <= set(library["species"]):
+            raise ValueError("invalid regional species references")
+        story["zoological_context"] = {key: library["species"][key] for key in ids}
+        story["zoological_trait_extensions"] = library.get("trait_extensions", {})
+        for key in ecology["active_species"]:
+            profile = story["zoological_context"][key]["native_denizen"]
+            attrs = profile["attributes"]
+            if attrs is not None:
+                expected = {name: None if value is None else dxd.denizen_attribute_dm(value)
+                            for name, value in attrs.items()}
+                if set(attrs) != set(dxd.ATTRIBUTES) or expected != profile["dms"]:
+                    raise ValueError("invalid native denizen Attribute DMs")
+                hp = max(1, 10 + sum(expected[name] for name in ("REF", "POW", "PRE", "MOV")))
+                if hp != profile["calculated"]["hitpoints"]:
+                    raise ValueError("invalid native denizen Hitpoints")
+    rules = read(ROOT / entry["rules"])
+    # A bounded native Trait-to-Narrative-Test binding, not creature combat.
+    # Only authored unnoticed-movement approaches may opt into this mapping.
+    for beat in rules.get("danger_beats", {}).values():
+        for approach in beat["approaches"].values():
+            if "denizen_adhesion" in approach:
+                species = approach["denizen_adhesion"]
+                ecology = story.get("regional_ecology", {})
+                if (species not in ecology.get("active_species", [])
+                        or beat["location"] not in ecology["locality"].get(species, [])
+                        or not approach["test"].get("narrative")
+                        or "fixed_dm" in approach["test"]
+                        or "denizen_detection" in approach):
+                    raise ValueError("invalid denizen adhesion binding")
+                level = story["zoological_context"][species]["native_denizen"]["traits"].get("Adhesive substrate")
+                if type(level) is not int or not 1 <= level <= 3:
+                    raise ValueError("Adhesive substrate Trait required")
+                approach["test"]["fixed_dm"] = -level
+            if "denizen_detection" not in approach:
+                continue
+            species = approach["denizen_detection"]
+            ecology = story.get("regional_ecology", {})
+            if (species not in ecology.get("active_species", [])
+                    or beat["location"] not in ecology["locality"].get(species, [])
+                    or not approach["test"].get("narrative")
+                    or "fixed_dm" in approach["test"]):
+                raise ValueError("invalid denizen detection binding")
+            detect = story["zoological_context"][species]["native_denizen"]["traits"].get("Detect")
+            if type(detect) is not int or detect < 1:
+                raise ValueError("native Detect Trait required")
+            approach["test"]["fixed_dm"] = -detect
+    return story, rules
 
 def npc_profiles(story, rules):
     """Bind active NPCs to original authored identities and capabilities."""
@@ -74,6 +131,10 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
             raise ValueError("invalid bounded waiting configuration")
     if rules.get("resolution") != "dxd":
         raise ValueError("unsupported narrative resolver")
+    if "institution_context" in rules:
+        participant_profiles.validate_narrative_institutions(
+            rules["institution_context"], datetime.fromisoformat(rules["start"]).date().isoformat(),
+            {"pc", *rules["npcs"]})
     state = {"scenario": sid, "seed": seed, "source": digest([story, rules]),
             "time": rules["start"], "location": rules["start_location"], "turn": 0,
             "inventory": story["protagonist"]["starting_inventory"],
@@ -937,7 +998,8 @@ def _apply_establishment(state, rules, request):
         social_demeanor(state, rules, request["social_demeanor"])
     else:
         establishment.record(state, rules, request, npc_available)
-    npc_agenda.observe_boundary(state, rules)
+    if not (isinstance(request, dict) and set(request) == {"pc_objective"}):
+        npc_agenda.observe_boundary(state, rules)
     state["history"].append({"establish": copy.deepcopy(request)})
 
 
