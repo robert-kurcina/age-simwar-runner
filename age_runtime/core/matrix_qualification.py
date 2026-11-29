@@ -28,18 +28,32 @@ def choose(choices, preference=None, goals=None):
         by_id = {row["id"]: row for row in feasible}
         return next((action for action in preference if action in by_id), None)
     priorities = goals or []
+    def distance(value, goal):
+        threshold = goal["threshold"]
+        comparison = goal["comparison"]
+        if comparison == "at_least":
+            return max(0, threshold - value)
+        if comparison == "at_most":
+            return max(0, value - threshold)
+        return abs(value - threshold)
+
     def score(row):
-        directions = {g["goal"]: g["direction"] for g in row["goal_tradeoffs"]}
-        total = sum((len(priorities) - i) * {"advances": 1, "setback": -1}.get(
-                    directions.get(goal), 0) for i, goal in enumerate(priorities))
+        changes = {g["goal"]: g for g in row["goal_tradeoffs"]}
+        total = 0
+        for i, goal in enumerate(priorities):
+            change = changes.get(goal["id"])
+            if change is not None:
+                improvement = (distance(change["before"], goal) -
+                               distance(change["isolated_if_fulfilled"], goal))
+                total += (len(priorities) - i) * improvement
         return total
     candidates = sorted(feasible, key=lambda row: (-score(row),
                         (row["cost"] or {}).get("amount", 0), row["id"]))
     return candidates[0]["id"] if candidates and score(candidates[0]) > 0 else None
 
 
-def goal_ids(observation):
-    return [goal["id"] for goal in observation.get("faction_strategy", {}).get("goals", [])]
+def goal_specs(observation):
+    return observation.get("faction_strategy", {}).get("goals", [])
 
 
 def measure(session, checkpoint):
@@ -79,11 +93,12 @@ def run_case(inventory, scenario, actor, preference, output):
     turns = []
     first_bound = {}
     fulfillment = Counter()
+    isolated_no_change = Counter()
     while not play.briefing(session)["complete"]:
         brief = play.briefing(session)
         before = session["state"]
         turn = brief["turn"]
-        player = choose(brief["consequential_choices"], preference, goal_ids(brief))
+        player = choose(brief["consequential_choices"], preference, goal_specs(brief))
         if player is not None:
             session = play.update(session, request=player)
         else:
@@ -95,13 +110,18 @@ def run_case(inventory, scenario, actor, preference, output):
             legacy = play.model_decision_brief(session, other)
             packet_sizes[other] = {"compact_bytes": size(packet), "legacy_bytes": size(legacy)}
             action = choose(packet["consequential_choices"],
-                            goals=goal_ids(packet["observation"]))
+                            goals=goal_specs(packet["observation"]))
             responses[other] = {"packet_id": packet["packet_id"], "action": action}
         session = play.resolve_turn(session, digest(session), responses)
         state = session["state"]
         records = [r for r in state["requests"] if r["turn"] == turn]
         for record in records:
             fulfillment[record.get("fulfillment", record["status"])] += 1
+            effects = record.get("matrix_contribution", {})
+            if effects and all(max(matrix[k]["minimum"], min(matrix[k]["maximum"],
+                    before["values"][k] + delta)) == before["values"][k]
+                    for k, delta in effects.items()):
+                isolated_no_change[record["actor"]] += 1
         for key, bounds in matrix.items():
             value = state["values"][key]
             if value in (bounds["minimum"], bounds["maximum"]):
@@ -121,9 +141,10 @@ def run_case(inventory, scenario, actor, preference, output):
     final = play.briefing(session)
     report = {"qualification": "scripted-mechanical-only", "actor": actor,
               "scenario": scenario, "opening_basis_digest": base,
-              "strategy": {"preference": preference, "opposition": "actor-local goal heuristic"},
+              "strategy": {"preference": preference, "opposition": "actor-local weighted goal-distance heuristic v2"},
               "turns": turns, "measurements": measurements,
               "first_boundary_hit": first_bound, "fulfillment": dict(fulfillment),
+              "isolated_no_change": dict(isolated_no_change),
               "final_objective_outcomes": final["objective_outcomes"],
               "final_values": session["state"]["values"],
               "replay_verified": True,
@@ -152,7 +173,7 @@ def main(argv=None):
                           case["preference"], args.output / ("case-%02d" % i))
         summaries.append({k: report[k] for k in ("actor", "scenario", "opening_basis_digest",
                           "strategy", "final_objective_outcomes", "final_values", "first_boundary_hit",
-                          "fulfillment", "replay_verified")})
+                          "fulfillment", "isolated_no_change", "replay_verified")})
     save(args.output / "comparison.json", {"qualification": "scripted-mechanical-only", "cases": summaries})
     print("Completed %d scripted cases; private evidence saved to %s" % (len(summaries), args.output))
 
