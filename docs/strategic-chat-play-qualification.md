@@ -119,3 +119,55 @@ intervention merely because the intervention contributed in the same period.
 Influence does not establish an independently authorized policy or consent.
 The debrief does not assert a counterfactual outcome, infer motives, or
 assign a new victory score. No further orders are invited after completion.
+
+
+## Author UAT handoff — feature closure
+
+The private historical opening remains an unreviewed rehearsal. Extract the
+private archive outside the repository; do not publish its inventory,
+scenario data, checkpoints or referee-only reports. Update the local runner
+to the merged terminal-accounting repair (#354) or a later tested revision.
+From its root, select the scenario and actor IDs from the private inventory
+and use a fresh checkpoint for each perspective.
+
+```sh
+python play.py private list /private/inventory.json
+python play.py private rehearse /private/inventory.json SCENARIO_ID ACTOR_ID /private/session.json
+python play.py private staff-brief /private/session.json
+python play.py private interactive /private/session.json --model MODEL_ID --base http://127.0.0.1:1234/v1
+```
+
+The model identifier and loopback endpoint must match an actually running
+local OpenAI-compatible server. The interactive command resumes the pinned
+checkpoint; omit inventory and owners on resume. A model or validation error
+must leave the interval unresolved, not silently substitute scripted decisions.
+Use the existing Chat-first instructions separately to qualify the
+conversational experience. Do not disclose full referee checkpoints or rival
+packets to a player-controlled faction.
+
+Minimum acceptance exercise:
+
+- Run one complete eight-quarter campaign from each divine perspective.
+  Retain the same baseline opening and document different strategies.
+- Exercise at least one direct intervention, indirect political intervention,
+  deliberate restraint and reviewed custom order where feasible. Inspect
+  actual costs and fulfillment; distinguish contribution from net outcome.
+- Evaluate whether independent mortal decisions respond credibly to pressure
+  without automatically obeying a Deity. Observe whether rivals adapt based
+  on their own information and personality rather than optimizing hidden state.
+- Stop and resume at an intermediate checkpoint; request an older own order
+  using scoped recall. Verify that commitments and consequences survive and
+  that the player is not shown hidden balances or intentions.
+- At completion, inspect the terminal staff report and verify objective
+  outcomes, campaign changes, owned resource totals and uncertain reports.
+  No further orders or advance should be offered.
+- Record any blocker with runner revision, scenario revision/digest,
+  model ID, turn, actor, observed behavior, expected behavior and the smallest
+  authorized reproduction. Keep private evidence local.
+
+Accept, reject or request targeted correction based on the actual strategic
+experience. Do not require a particular winner, historical ending, number
+of crises or success rate. Scripted outcomes are calibration diagnostics,
+not acceptance criteria. Do not expand the engine merely because an
+optional feature is absent. Historical approval and the master independent
+UAT gates remain separate.
