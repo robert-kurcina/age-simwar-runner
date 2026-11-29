@@ -183,6 +183,18 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
         packet["referee"]["medical_supplies"] = copy.deepcopy(state["medical_supplies"])
     if not state["ending"] and "dramatic_guidance" in story:
         packet["referee"]["dramatic_guidance"] = copy.deepcopy(story["dramatic_guidance"])
+    if not state["ending"] and "zoological_context" in story:
+        ecology = story["regional_ecology"]
+        relevant_species = [key for key in ecology["active_species"]
+                            if state["location"] in ecology["locality"].get(key, [])]
+        packet["referee"]["regional_ecology"] = {
+            "basis": ecology["basis"], "limits": ecology["limits"],
+            "local_species": {key: copy.deepcopy(story["zoological_context"][key])
+                              for key in relevant_species},
+            "indirect_candidates": {key: story["zoological_context"][key]["name"]
+                                    for key in ecology["indirect_species"]},
+            "authority": "Private biological context only; presence, perception and effects require committed evidence. Do not reveal unearned species identities or actualize indirect candidates."}
+
     packet["referee"]["opportunity_policy"] = narrative_opportunity_policy(state)
     if not state["ending"]:
         packet["referee"]["native_character_context"] = native_character_context(state, relevant)

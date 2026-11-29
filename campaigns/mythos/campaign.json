@@ -5,11 +5,21 @@
   "framework": "mythos",
   "scenarios": [
     {
+      "id": "boothbay-expanded",
+      "title": "Boothbay",
+      "file": "boothbay-expanded.json",
+      "rules": "boothbay-expanded-trial.json",
+      "status": "trial",
+      "designation": "Boothbay Enhanced"
+    },
+    {
       "id": "boothbay",
-      "title": "The Boothbay Incident",
+      "title": "Boothbay Older",
       "file": "boothbay.json",
       "rules": "boothbay-trial.json",
-      "status": "trial"
+      "status": "trial",
+      "retired": true,
+      "source_title": "Canonical Boothbay (original AIMythos source)"
     },
     {
       "id": "castine",
@@ -24,13 +34,6 @@
       "file": "ram-island.json",
       "status": "trial",
       "rules": "ram-island-trial.json"
-    },
-    {
-      "id": "boothbay-expanded",
-      "title": "The Boothbay Incident: The Returning Tide (experimental candidate)",
-      "file": "boothbay-expanded.json",
-      "rules": "boothbay-expanded-trial.json",
-      "status": "trial"
     }
   ],
   "setting": "Fear!"

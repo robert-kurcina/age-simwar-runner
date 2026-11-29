@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "setting": "Fear!",
+  "authority": "Author-approved naturalistic direction; individual records provisional authored candidates, not source-certified taxonomy or DXD numerical profiles.",
+  "design_precedents": [
+    "vault-sarnalen Book X: Dog, Helldog; Bee, Tentacled; Rat, Swarm; Hirokraken, Western; Amorphoi, Dhunkarsienk",
+    "vault-sarnalen 00_vault/guidance/subjects/creatures-helldog.md and species-visual-holotypes.md"
+  ],
+  "species": {
+    "glass_kelp": {
+      "name": "Glass Kelp",
+      "status": "regional-active",
+      "origin": "Introduced colonial biota; biosphere and engineering provenance unknown.",
+      "morphology": "Translucent branching tubes with violet bioluminescence, adhesive filaments and differentiated exchange surfaces. Colonies span roughly 5–30 m, not a single animal body.",
+      "physiology": "Requires sustained moisture, suitable dissolved ions, nutrients and energy; exposed dry filaments lose function. Local electrochemical signaling travels along connected tissue; no remote telepathy.",
+      "reproduction": "Fragments may establish only in suitable wet substrate; growth consumes matter and energy. Existing colonies predate the investigation.",
+      "ethology": "Hive-like distributed coordination within physically connected tissue; no demonstrated sapience or individual recognition.",
+      "ecology": "Ecosystem engineer; modifies wet substrate, provides shelter and food for associated organisms; transport by crabs is incidental, not directed.",
+      "limitations": "Dry margins interrupt growth; separation disrupts coordination; susceptibility to freshwater and chemistry requires evidence, not assumption.",
+      "dxd": {
+        "organization": "Hive",
+        "somaform": "Colonial",
+        "capability_basis": [
+          "adhesion",
+          "local signaling",
+          "environmental obstruction"
+        ],
+        "resolution_scope": "Reviewed environmental Tests, native Shock/Concerns, dated flags and clocks. No numerical creature sheet or infection resolver."
+      }
+    },
+    "knuckle_crab": {
+      "name": "Knuckle Crab",
+      "status": "regional-active",
+      "origin": "Terrestrial shore-crab population with altered development; symbiotic or engineered modification suspected, not rapid spontaneous evolution.",
+      "morphology": "10–30 cm carapace span; irregular enlarged joints, robust claws, adhesive fragments lodged on shell. Individual mass and life-stage variation unmeasured.",
+      "physiology": "Ectothermic, dependent on moisture and food; molt and growth require time. Chemical cues and contact mediate aggregation.",
+      "reproduction": "Ordinary crustacean life cycle remains plausible; altered population established before current events; transmission unverified.",
+      "ethology": "Horde of independent animals attracted to substrate and food; not centrally directed. Avoids sustained disturbance and seeks cover.",
+      "ecology": "Scavenger and incidental dispersal agent for attached Glass Kelp fragments; may also consume them.",
+      "limitations": "Dry paths, barriers, alternative routes and observation of aggregation behavior; no automatic hostility.",
+      "dxd": {
+        "organization": "Horde",
+        "somaform": "Arthropod",
+        "capability_basis": [
+          "claws",
+          "scavenging",
+          "aggregation",
+          "climbing irregular surfaces"
+        ],
+        "resolution_scope": "Aggregate local hazard and route/precaution Tests; no individual combat profile."
+      }
+    },
+    "ravelhound": {
+      "name": "Ravelhound",
+      "status": "regional-active",
+      "origin": "Introduced or engineered animal; resemblance to coastal mammals does not establish ancestry.",
+      "morphology": "Approximately 1–2 m body length, four weight-bearing limbs, webbed digits, flexible trunk and sensory bristles; streamlined torso and insulating skin. Mass and internal anatomy unmeasured.",
+      "physiology": "Air-breathing amphibious predator; needs food, rest, oxygen and access to shelter; limited immersion endurance.",
+      "reproduction": "Unknown; no instantaneous multiplication. Pack includes recognizable individuals, but breeding and age structure unverified.",
+      "ethology": "Small social pack, individual recognition, learned avoidance, territorial and feeding behavior; low calls and posture coordinate nearby individuals. No telepathy or human-like intent assumed.",
+      "ecology": "Mesopredator exploiting prey near modified wet habitats; may consume crabs and compete with other fauna.",
+      "limitations": "Risk-sensitive animal; alternate routes and distance can avert encounters. No guaranteed deterrent or automatic attack.",
+      "dxd": {
+        "organization": "Pack",
+        "somaform": "Quadrupedal",
+        "capability_basis": [
+          "swimming",
+          "sensory detection",
+          "cooperative movement",
+          "individual learning"
+        ],
+        "resolution_scope": "Local observation, route avoidance, native Stress/Fatigue and supported danger Tests. No full combat sheet or unreviewed damage values."
+      }
+    },
+    "threadmite": {
+      "name": "Threadmite",
+      "status": "hint",
+      "origin": "Introduced or host-associated biota",
+      "morphology": "1–3 mm filament-associated motile forms",
+      "ethology": "Swarm; local chemical responses",
+      "ecology": "Possible fragment dispersal; requires moisture and food"
+    },
+    "choir_frog": {
+      "name": "Choir Frog",
+      "status": "hint",
+      "origin": "Modified terrestrial amphibian, mechanism unknown",
+      "morphology": "5–15 cm amphibians",
+      "ethology": "Temporary acoustic synchronization",
+      "ecology": "Insect predation and wet habitat signaling"
+    },
+    "needlefish": {
+      "name": "Needlefish",
+      "status": "hint",
+      "origin": "Modified terrestrial fish, not a confirmed new taxon",
+      "morphology": "20–60 cm slender fish",
+      "ethology": "School",
+      "ecology": "Small aquatic prey and predator"
+    },
+    "lantern_medusa": {
+      "name": "Lantern Medusa",
+      "status": "hint",
+      "origin": "Introduced candidate",
+      "morphology": "0.5–2 m gelatinous marine form",
+      "ethology": "Distributed reflex",
+      "ecology": "Marine attraction and feeding"
+    },
+    "borrower": {
+      "name": "Borrower",
+      "status": "hint",
+      "origin": "Host-associated symbiont candidate",
+      "morphology": "2–10 cm tissue-associated form",
+      "ethology": "Host-dependent",
+      "ecology": "Metabolic exchange or parasitism; effects unverified"
+    },
+    "walking_reef": {
+      "name": "Walking Reef",
+      "status": "hint",
+      "origin": "Colonial candidate",
+      "morphology": "2–5 m motile structure",
+      "ethology": "Hive-like coordination hypothesized",
+      "ecology": "Substrate modification"
+    },
+    "pale_strider": {
+      "name": "Pale Strider",
+      "status": "hint",
+      "origin": "Introduced candidate",
+      "morphology": "2–4 m silhouette",
+      "ethology": "Solitary inferred",
+      "ecology": "Terrestrial niche unconfirmed"
+    },
+    "bellback": {
+      "name": "Bellback",
+      "status": "hint",
+      "origin": "Introduced candidate",
+      "morphology": "4–8 m marine silhouette",
+      "ethology": "Herd inferred",
+      "ecology": "Possible grazing"
+    },
+    "sounding_mass": {
+      "name": "Sounding Mass",
+      "status": "unconfirmed",
+      "origin": "Unknown",
+      "morphology": "20–60 m estimated acoustic or visual extent, possibly multiple organisms",
+      "ethology": "Unknown",
+      "ecology": "Unknown; not an established species"
+    }
+  }
+}

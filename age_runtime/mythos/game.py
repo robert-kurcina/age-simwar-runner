@@ -14,7 +14,7 @@ def catalog():
     for path in sorted((ROOT / "campaigns").glob("*/campaign.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         if data.get("framework") == "mythos":
-            entries = data["scenarios"]
+            entries = [entry for entry in data["scenarios"] if not entry.get("retired")]
         else:
             entries = [dict(s, status="existing") for g in data["groups"] for s in g["scenarios"]]
         result.append({"id": data["id"], "title": data["title"],

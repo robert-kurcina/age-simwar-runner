@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "bounded_waiting": [
     10,
     30,
@@ -221,7 +221,7 @@
     "Town Hall",
     "Telephone Exchange",
     "Medical Office",
-    "Dagon's Bowl Stone Circle"
+    "The Hollow Crown"
   ],
   "actions": [
     {
@@ -1054,7 +1054,7 @@
       "grant": [
         "catch_record"
       ],
-      "discovery": "Several creatures move in concert despite being separated and left out of the water.",
+      "discovery": "Separated specimens contract in similar rhythms; attached violet filaments remain visible. Coordination is not proof of a shared mind.",
       "morale_success": {
         "kind": "shock",
         "trigger": "horrifying",
@@ -1334,7 +1334,7 @@
     {
       "id": "observe_stone_reflection",
       "label": "Examine the rainwater basin from dry ground",
-      "location": "Dagon's Bowl Stone Circle",
+      "location": "The Hollow Crown",
       "minutes": 20,
       "interval_seconds": 600,
       "activity": "active",
@@ -1351,7 +1351,7 @@
       "grant": [
         "reflection_record"
       ],
-      "discovery": "The basin reflects stars despite the daylight. Your notes record the discrepancy; the cause remains unknown.",
+      "discovery": "A thin reflective film in the basin produces bright points and shifting geometric patterns in daylight. The optical mechanism is not established.",
       "morale_success": {
         "kind": "shock",
         "trigger": "horrifying",
@@ -1366,7 +1366,7 @@
     {
       "id": "compare_reflection_tides",
       "label": "Compare the stone basin observations with the almanac",
-      "location": "Dagon's Bowl Stone Circle",
+      "location": "The Hollow Crown",
       "minutes": 25,
       "interval_seconds": 600,
       "activity": "active",
@@ -1384,7 +1384,7 @@
       "grant": [
         "reflection_inference"
       ],
-      "discovery": "The distortion and tide records suggest a common periodicity; they do not establish a mechanism."
+      "discovery": "The film changes with the tide records; the timing suggests a relationship but does not establish a mechanism."
     },
     {
       "id": "review_held_catch",
@@ -1406,7 +1406,7 @@
       "grant": [
         "held_catch_record"
       ],
-      "discovery": "The separated specimens have ceased their coordinated movements. The hold preserved an opportunity to observe the change."
+      "discovery": "The separated specimens have ceased their coordinated movements. The held samples still show attached violet growth; separation and drying are possible explanations."
     },
     {
       "id": "discuss_broken_confidence",
@@ -1427,6 +1427,180 @@
       "relationship": {
         "hale": -2
       }
+    },
+    {
+      "id": "inspect_glass_kelp",
+      "label": "Observe connected violet growth from dry ground",
+      "location": "Creek Inlet South",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_any_flags": [
+        "filament_anomaly",
+        "water_risk_known"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "kelp_observed"
+      ],
+      "discovery": "Adjacent branches contract after a local disturbance. Separated strands do not visibly respond. The observation suggests signaling within connected tissue."
+    },
+    {
+      "id": "survey_crab_migration",
+      "label": "Observe the crabs and the material on their shells",
+      "location": "Creek Inlet South",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "crab_migration"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "crab_transport_known"
+      ],
+      "discovery": "Some enlarged shore crabs carry adherent violet fragments. Their paths follow the damp channel; the animals are not visibly directed by a central agent."
+    },
+    {
+      "id": "protect_dry_margin",
+      "label": "Arrange a temporary dry barrier beside the inlet with Elias",
+      "location": "Creek Inlet South",
+      "minutes": 30,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "elias",
+      "requires_flags": [
+        "crab_transport_known"
+      ],
+      "excludes_flags": [
+        "fragments_landward",
+        "fragment_barrier"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "fragment_barrier"
+      ],
+      "discovery": "Elias agrees to maintain a temporary dry separation at this crossing. The local dispersal route is interrupted; other habitats remain unaffected.",
+      "success": {
+        "containment": 1
+      }
+    },
+    {
+      "id": "observe_ravelhounds",
+      "label": "Observe unfamiliar animals from the inland margin",
+      "location": "Creek Inlet South",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "ravelhound_presence"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "pack_observed"
+      ],
+      "discovery": "Several unfamiliar quadrupeds forage near the wet margin. They watch one another, change direction in response to posture and calls, and withdraw from an exposed crossing.",
+      "morale_success": {
+        "kind": "shock",
+        "trigger": "horrifying",
+        "inspiration": {
+          "tag": "composure",
+          "memory": "You recall concentrating on immediate observations under difficult conditions during the war.",
+          "consequence": "meaningful"
+        },
+        "reaction": "The unfamiliar animal's movement leaves you shaken."
+      }
+    },
+    {
+      "id": "study_pack_inland",
+      "label": "Examine the inland tracks and feeding remains",
+      "location": "The Hollow Crown",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "pack_inland"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "pack_route_known"
+      ],
+      "discovery": "Tracks and crab remains indicate the animals have followed prey inland. There is no evidence they are pursuing you."
+    },
+    {
+      "id": "find_alternate_pack_route",
+      "label": "Identify a route that avoids the pack's feeding area",
+      "location": "Creek Inlet South",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "pack_observed"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "pack_avoidance"
+      ],
+      "discovery": "You identify a dry approach separated from the feeding area. The animals remain undisturbed."
+    },
+    {
+      "id": "inspect_fragment_deposits",
+      "label": "Examine the fragments deposited beyond the crossing",
+      "location": "Creek Inlet South",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "fragments_landward"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "fragment_deposits_known"
+      ],
+      "discovery": "Adherent violet growth is present on damp material beyond the crossing. Whether the fragments will establish viable colonies remains unknown."
     }
   ],
   "resources": {
@@ -1495,6 +1669,24 @@
       "at": "1927-10-13T14:00:00",
       "grant": [
         "reflection_phase"
+      ]
+    },
+    {
+      "id": "crab_migration",
+      "at": "1927-10-13T13:00:00",
+      "grant": [
+        "crab_migration"
+      ],
+      "locations": [
+        "Creek Inlet South"
+      ],
+      "observation": "A dense aggregation of altered shore crabs moves landward along the wet channel."
+    },
+    {
+      "id": "ravelhound_presence",
+      "at": "1927-10-13T16:00:00",
+      "grant": [
+        "ravelhound_presence"
       ]
     }
   ],
@@ -2880,7 +3072,7 @@
       "Town Hall": "Municipal notices and a meeting room. The mayor's office faces the public hall.",
       "Telephone Exchange": "A manual switchboard, call records and a narrow public counter.",
       "Medical Office": "An examination room beyond the waiting area; access is not automatic.",
-      "Dagon's Bowl Stone Circle": "Standing stones surround a rainwater basin. The inland approach is dry."
+      "The Hollow Crown": "Standing stones surround a rainwater basin. The inland approach is dry."
     },
     "pressure": [
       {
@@ -2900,7 +3092,7 @@
         "text": "Your inquiries have attracted official attention. You can explain yourself, seek another route, or leave."
       }
     ],
-    "adaptation": "Expanded candidate based on original Boothbay and v113 mechanical baseline. Added people, clocks, topology, profession mappings and extraordinary manifestations are provisional authored adaptations. No new supernatural mechanics, actual historical authority or comprehensive professional entitlement claimed.",
+    "adaptation": "Naturalistic Fear! adaptation; original AIMythos source retained separately. Extraordinary phenomena follow biological and physical constraints. New species records, topology and occupations provisional. No supernatural mechanisms, automatic infection or full animal combat.",
     "initial_frame": "town_inquiry",
     "frames": {
       "town_inquiry": {
@@ -2924,7 +3116,7 @@
         "locations": [
           "Lighthouse (Western Point)",
           "Devil's Throat Sea Caves",
-          "Dagon's Bowl Stone Circle"
+          "The Hollow Crown"
         ],
         "background": "Investigation of the exposed coastline."
       },
@@ -2993,7 +3185,7 @@
       "Medical Office": {
         "zone": "town"
       },
-      "Dagon's Bowl Stone Circle": {
+      "The Hollow Crown": {
         "zone": "coast"
       }
     },
@@ -3113,12 +3305,12 @@
       },
       {
         "from": "Creek Inlet South",
-        "to": "Dagon's Bowl Stone Circle",
+        "to": "The Hollow Crown",
         "minutes": 15,
         "terrain": "Rough"
       },
       {
-        "from": "Dagon's Bowl Stone Circle",
+        "from": "The Hollow Crown",
         "to": "Creek Inlet South",
         "minutes": 15,
         "terrain": "Rough"
@@ -3225,6 +3417,34 @@
       "grant": [
         "catch_protected"
       ]
+    },
+    "fragment_dispersal": {
+      "name": "Crab-mediated fragment dispersal",
+      "source": "Crab aggregation follows wet habitat",
+      "segments": 1,
+      "interval_seconds": 7200,
+      "requires_flags": [
+        "crab_migration"
+      ],
+      "excludes_flags": [
+        "fragment_barrier"
+      ],
+      "grant": [
+        "fragments_landward"
+      ]
+    },
+    "pack_foraging": {
+      "name": "Pack follows available prey",
+      "source": "Ravelhound foraging and prey availability",
+      "segments": 1,
+      "interval_seconds": 3600,
+      "requires_flags": [
+        "ravelhound_presence",
+        "fragments_landward"
+      ],
+      "grant": [
+        "pack_inland"
+      ]
     }
   },
   "encounter_exposure_locations": [
@@ -3254,6 +3474,45 @@
         "filament_anomaly"
       ],
       "observation": "Violet filaments cling to the wet margin; you can investigate without entering the water."
+    },
+    {
+      "id": "thread_forms",
+      "weight": 1,
+      "locations": [
+        "Creek Inlet South"
+      ],
+      "requires_flags": [
+        "kelp_observed"
+      ],
+      "grant": [
+        "thread_form_hint"
+      ],
+      "observation": "Minute motile forms move among wet filaments; their identity is unclear."
+    },
+    {
+      "id": "frog_chorus",
+      "weight": 1,
+      "locations": [
+        "Creek Inlet South"
+      ],
+      "requires_flags": [
+        "crab_migration"
+      ],
+      "grant": [
+        "frog_hint"
+      ],
+      "observation": "Several frogs call in unusually synchronized intervals."
+    },
+    {
+      "id": "unfamiliar_wake",
+      "weight": 1,
+      "locations": [
+        "Harbor Docks"
+      ],
+      "grant": [
+        "marine_hint"
+      ],
+      "observation": "An unfamiliar broad wake crosses the harbor without a clearly visible source."
     }
   ],
   "gm_proposals": {
@@ -3387,6 +3646,24 @@
       "text": "The municipal register contains an entry attributed to the missing man after his recorded departure.",
       "kind": "fact",
       "flag": "register_record",
+      "initial_knowers": []
+    },
+    "kelp_signal": {
+      "text": "Connected violet growth responded locally; separated strands did not visibly respond.",
+      "kind": "fact",
+      "flag": "kelp_observed",
+      "initial_knowers": []
+    },
+    "crab_transport": {
+      "text": "Altered shore crabs carry adherent violet fragments along a damp channel.",
+      "kind": "fact",
+      "flag": "crab_transport_known",
+      "initial_knowers": []
+    },
+    "pack_observation": {
+      "text": "Unfamiliar social quadrupeds forage at the margin and coordinate through posture and calls.",
+      "kind": "fact",
+      "flag": "pack_observed",
       "initial_knowers": []
     }
   },
@@ -3623,6 +3900,62 @@
           "degree_observation": "You identify a sheltered position away from the exposed approach."
         }
       }
+    },
+    "beat:pack_encounter": {
+      "location": "Creek Inlet South",
+      "requires_flags": [
+        "pack_observed"
+      ],
+      "excludes_flags": [
+        "pack_avoidance",
+        "pack_withdrawn"
+      ],
+      "objective": "Withdraw from the feeding area without provoking the animals",
+      "stakes": "A rushed withdrawal risks distress and fatigue; no automatic bite or pursuit.",
+      "terrain": "Uneven dry margin near feeding animals",
+      "objects": [
+        "Dry inland approach"
+      ],
+      "seconds": 60,
+      "approaches": {
+        "quiet_withdrawal": {
+          "description": "Move away carefully without approaching the pack",
+          "test": {
+            "attribute": "REF",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        },
+        "observe_escape": {
+          "description": "Observe the animals and select a separated route",
+          "test": {
+            "attribute": "INT",
+            "skill": "Investigate",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        }
+      },
+      "grant": [
+        "pack_withdrawn"
+      ],
+      "grant_failure": [
+        "pack_withdrawn"
+      ],
+      "concern_failure": {
+        "stress": 2,
+        "fatigue": 2
+      },
+      "degree_failure_concern": {
+        "fatigue": 1
+      },
+      "success_observation": "You leave the feeding area; the animals remain near their prey.",
+      "failure_observation": "You hurry away across rough ground, shaken and winded. No animal contact is established.",
+      "degree_observation": "You identify a clearer approach away from the animals."
     }
   },
   "narrative_functions": {

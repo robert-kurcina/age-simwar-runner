@@ -23,7 +23,20 @@ def load(sid):
     entry = next((s for s in read(ROOT / "campaign.json")["scenarios"] if s["id"] == sid), None)
     if not entry or entry["status"] != "trial":
         raise ValueError("scenario is not yet executable")
-    return read(ROOT / entry["file"])["story_config"], read(ROOT / entry["rules"])
+    story = read(ROOT / entry["file"])["story_config"]
+    if "regional_ecology" in story:
+        ecology = story["regional_ecology"]
+        # Only the bundled reviewed library is admissible. Include selected
+        # definitions in the source digest so replay cannot silently rebind.
+        library_path = "frameworks/mythos/fear-zoology.json"
+        if ecology["library"] != library_path:
+            raise ValueError("unsupported zoological library")
+        library = read(ROOT.parents[1] / library_path)
+        ids = ecology["active_species"] + ecology["indirect_species"]
+        if len(ids) != len(set(ids)) or not set(ids) <= set(library["species"]):
+            raise ValueError("invalid regional species references")
+        story["zoological_context"] = {key: library["species"][key] for key in ids}
+    return story, read(ROOT / entry["rules"])
 
 def npc_profiles(story, rules):
     """Bind active NPCs to original authored identities and capabilities."""
