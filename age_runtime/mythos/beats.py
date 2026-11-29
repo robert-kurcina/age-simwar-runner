@@ -26,6 +26,9 @@ def available(state, rules):
         return []
     result = []
     for key, cfg in rules.get("danger_beats", {}).items():
+        if ("pack_engaged" in state["flags"] and "pack_contact_resolved" not in state["flags"]
+                and key != "beat:pack_disengage"):
+            continue
         if state["location"] != cfg["location"] or key in state["used"]:
             continue
         if datetime.fromisoformat(state["time"]) + timedelta(seconds=cfg["seconds"]) > datetime.fromisoformat(rules["end"]):
@@ -153,7 +156,7 @@ def defensive_contact(state, attack):
     else:
         # Fear! proposed natural bite base 1D, native Bite adds X Base dice.
         # Unopposed damage TN 7, no armor in this explicitly reviewed exchange.
-        damage = dxd.test(seed + ":damage", tn=7, base=1 + attack["bite"],
+        damage = dxd.test(seed + ":damage", tn=7, base=attack["base_dice"] + attack["bite"],
                           dm=attack["str_dm"])
         amount = max(0, damage["margin"])
         pool = pc["hitpoints"]
@@ -161,7 +164,7 @@ def defensive_contact(state, attack):
         loss = min(available_hp, amount)
         dxd_hitpoints.lose(pool, loss)
         # Carry-overs apply at zero effective AR; threshold hit adds Injury.
-        carry = sum(die == 6 for die in damage["active"]["dice"])
+        carry = sum(die == 6 for die in damage["active"]["dice"]) if damage["passed"] else 0
         injury = max(0, amount - loss + carry
                      + int(amount > 0 and 2 * amount >= available_hp)
                      - max(0, dxd.attribute_dm(pc["attributes"]["FOR"])))
