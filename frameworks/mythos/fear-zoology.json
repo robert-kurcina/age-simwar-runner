@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 4,
   "setting": "Fear!",
   "authority": "Author-approved scientific naturalism. Native DXD denizen format from Sarna Len Books II–IV and X; numeric values are proposed Fear! adaptations, not Sarna Len canon. No PML or magic imported.",
   "design_precedents": [
@@ -338,16 +338,7 @@
         "biosphere": [
           "Unknown"
         ],
-        "basis": "Adult reference 80 lb (SIZ 9), 250 ft/10 sec (MOV 14). Q, wild predator Bodypoints adjustment -1; Shoulder 4 uses quadruped offset and +1 allometry. Broad Jump -1 and Profile 31 are provisional comparable-denizen calibrations (Common Wolf and Helldog), not measured derivations. No throwing organ; Pitch inapplicable. Book X permits omission of animal Concern capacities. ZED unassigned for this Fear! scope.",
-        "natural_weapons": {
-          "bite": {
-            "trait": "Bite",
-            "base_dice": 1,
-            "damage_dm": 0,
-            "muscle_powered": true,
-            "basis": "Provisional Fear! base natural weapon rating, not a recovered Sarna Len rating. Native Bite adds X Base dice, Impact 3X and attacker Hit penalty XD."
-          }
-        }
+        "basis": "Adult reference 80 lb (SIZ 9), 250 ft/10 sec (MOV 14). Q, wild predator Bodypoints adjustment -1; Shoulder 4 uses quadruped offset and +1 allometry. Broad Jump -1 and Profile 31 are provisional comparable-denizen calibrations (Common Wolf and Helldog), not measured derivations. No throwing organ; Pitch inapplicable. Book X permits omission of animal Concern capacities. ZED unassigned for this Fear! scope."
       }
     },
     "threadmite": {
