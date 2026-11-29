@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "setting": "Fear!",
   "authority": "Author-approved scientific naturalism. Native DXD denizen format from Sarna Len Books II–IV and X; numeric values are proposed Fear! adaptations, not Sarna Len canon. No PML or magic imported.",
   "design_precedents": [
@@ -54,7 +54,10 @@
         "bracketed": [],
         "dms": null,
         "calculated": null,
-        "traits": {},
+        "traits": {
+          "Adhesive substrate": 2,
+          "Connected response": 1
+        },
         "environs": [
           "Coastal",
           "Marine",
@@ -79,7 +82,7 @@
         "biosphere": [
           "Unknown"
         ],
-        "basis": "Aggregate environmental denizen, comparable to Rat, Swarm in leaving individual statistics unassigned; sessile tissue lacks a single body or attack-capable actor. Hive-mind Trait not assigned: its native Ameliorative/Cohesion rules are not established for this physically connected tissue. Environmental adhesion is not the Entangle combat Trait."
+        "basis": "Sessile aggregate environmental denizen; no single combatant body. New scoped Traits describe contact adhesion and connected local response without granting Entangle or Hive-mind."
       }
     },
     "knuckle_crab": {
@@ -164,22 +167,23 @@
         "calculated": {
           "hitpoints": 2,
           "bodypoints": 1,
-          "somaform": "UH",
+          "somaform": "UAH",
           "run": 2,
           "agility": 1.5,
           "broad_jump": null,
           "shoulder": null,
           "pitch": null,
           "profile": null,
-          "endurance": 9,
-          "resilience": 6,
+          "endurance": null,
+          "resilience": null,
           "resistance": null
         },
         "traits": {
           "[Beast!]": 1,
-          "Armor > Carapace": 1,
-          "Claws": 1,
-          "Climb": 1
+          "Armor > Chiton": 1,
+          "Pincer": 1,
+          "Climb": 1,
+          "Detect > Vibration": 1
         },
         "environs": [
           "Coastal",
@@ -205,7 +209,7 @@
         "biosphere": [
           "Earth"
         ],
-        "basis": "Representative adult estimated 1.2 lb (SIZ -9); MOV 2 = 15 ft/10 sec. Multi-legged +1 Bodypoints, minimum 1. UH is proposed Uniform with appended Legs (H), pending exact hit-location review. Claws 1 is provisional native mechanical analogue to pinching appendages, not identical anatomy. Independent horde aggregation is Numbers, not Swarm-mentality: the native Trait has armor-ignoring group attack rules not justified for these crabs. Resistance is unassigned: the ordinary formula yields a negative value for this SIZ and the small-denizen convention requires review."
+        "basis": "Adult reference 1.2 lb (SIZ -9), 15 ft/10 sec (MOV 2). Chiton is explicitly the native Armor type for crustaceans. Uniform base with appended Arms and Legs (UAH) is a proposed hit-location designation; detailed location table not yet supported. Pincer is a proposed Fear! extension, not Claws. Small-animal Shoulder, Jump, Profile and Concern capacities are not established; Book X permits omission of animal Concern capacities. No Swarm-mentality armor bypass. Bracketed values retain native contextual meaning."
       }
     },
     "ravelhound": {
@@ -291,13 +295,13 @@
           "somaform": "Q",
           "run": 14,
           "agility": 25,
-          "broad_jump": null,
+          "broad_jump": -1,
           "shoulder": 4,
           "pitch": null,
-          "profile": null,
-          "endurance": 12,
-          "resilience": 8,
-          "resistance": 15
+          "profile": 31,
+          "endurance": null,
+          "resilience": null,
+          "resistance": null
         },
         "traits": {
           "[Beast!]": 1,
@@ -306,7 +310,8 @@
           "Bite": 1,
           "Amphibious": 1,
           "Swim": 1,
-          "Surefooted": 1
+          "Surefooted": 1,
+          "Individual recognition": 1
         },
         "environs": [
           "Coastal",
@@ -333,7 +338,7 @@
         "biosphere": [
           "Unknown"
         ],
-        "basis": "Representative adult estimated 80 lb (SIZ 9); MOV 14 corresponds to 250 ft/10 sec, a short sprint rather than sustained swimming. Q morphology and wild predator body adjustment -1; shoulder uses quadruped offset -6 plus allometric +1. Unmeasured Stature/Build and conflicting legacy agility conventions prevent final jump/profile/throw calibration; Agility 25 ft/action. Denizen bracket values are effective in combat; outside combat subtract 6 when applicable. ZED omitted outside applicable setting ontology."
+        "basis": "Adult reference 80 lb (SIZ 9), 250 ft/10 sec (MOV 14). Q, wild predator Bodypoints adjustment -1; Shoulder 4 uses quadruped offset and +1 allometry. Broad Jump -1 and Profile 31 are provisional comparable-denizen calibrations (Common Wolf and Helldog), not measured derivations. No throwing organ; Pitch inapplicable. Book X permits omission of animal Concern capacities. ZED unassigned for this Fear! scope."
       }
     },
     "threadmite": {
@@ -454,5 +459,35 @@
         "Universal Table"
       ]
     }
-  ]
+  ],
+  "trait_extensions": {
+    "Pincer": {
+      "classification": "Genetic. Combat. Martial. Natural Weapon.",
+      "limit": 3,
+      "rule": "Proposed DXD extension: muscle-powered natural weapon using ordinary Close Combat and damage procedure. Impact 2X; Damage receives +X fixed DM. On a successful hit, may retain a grip only if the appendage remains in contact; subsequent Grappling uses the ordinary native procedure, no free restraint or Armor bypass.",
+      "scope": "Design-only; no natural-weapon combat resolver.",
+      "basis": "Opposing chelae compress rather than cut like Claws. No added Base dice or Swift."
+    },
+    "Adhesive substrate": {
+      "classification": "Genetic. Movement. Environmental.",
+      "limit": 3,
+      "rule": "DM -X to a Test whose method requires separating a contacted limb, item or footing from the living adhesive material. No effect at a distance, on dry bypass routes, or merely from seeing it. Does not itself inflict Injury or establish infection.",
+      "scope": "Executable only through reviewed local narrative Test binding.",
+      "basis": "Physical attachment by wet extracellular material."
+    },
+    "Connected response": {
+      "classification": "Genetic. Environmental.",
+      "limit": 1,
+      "rule": "A disturbance can be detected elsewhere in the same continuous viable tissue. No action at a distance, no bonus dice, no shared Morale or Hive Cohesion.",
+      "scope": "Descriptive constraint; no new numeric effect.",
+      "basis": "Local electrochemical signaling."
+    },
+    "Individual recognition": {
+      "classification": "Genetic. Existential.",
+      "limit": 1,
+      "rule": "May distinguish previously encountered individuals when relevant sensory cues are available; recognition requires established prior encounter evidence and does not imply loyalty, hostility, or certainty. No automatic DM.",
+      "scope": "Descriptive constraint; persistent individual animal memory not implemented.",
+      "basis": "Social learning and recognition."
+    }
+  }
 }
