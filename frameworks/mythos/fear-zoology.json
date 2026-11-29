@@ -1,7 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "setting": "Fear!",
-  "authority": "Author-approved naturalistic direction; individual records provisional authored candidates, not source-certified taxonomy or DXD numerical profiles.",
+  "authority": "Author-approved scientific naturalism. Native DXD denizen format from Sarna Len Books II–IV and X; numeric values are proposed Fear! adaptations, not Sarna Len canon. No PML or magic imported.",
   "design_precedents": [
     "vault-sarnalen Book X: Dog, Helldog; Bee, Tentacled; Rat, Swarm; Hirokraken, Western; Amorphoi, Dhunkarsienk",
     "vault-sarnalen 00_vault/guidance/subjects/creatures-helldog.md and species-visual-holotypes.md"
@@ -17,16 +17,6 @@
       "ethology": "Hive-like distributed coordination within physically connected tissue; no demonstrated sapience or individual recognition.",
       "ecology": "Ecosystem engineer; modifies wet substrate, provides shelter and food for associated organisms; transport by crabs is incidental, not directed.",
       "limitations": "Dry margins interrupt growth; separation disrupts coordination; susceptibility to freshwater and chemistry requires evidence, not assumption.",
-      "dxd": {
-        "organization": "Hive",
-        "somaform": "Colonial",
-        "capability_basis": [
-          "adhesion",
-          "local signaling",
-          "environmental obstruction"
-        ],
-        "resolution_scope": "Reviewed environmental Tests, native Shock/Concerns, dated flags and clocks. No numerical creature sheet or infection resolver. Encounter modes and Numbers are authored estimates, not automatic spawn rules or complete native denizen sheets."
-      },
       "encounters": {
         "environs": [
           "Intertidal timber",
@@ -56,7 +46,40 @@
             "opportunities": "Record differences; do not infer sterilization or cure."
           }
         ],
-        "risk": "Mechanical adhesion, falls, unknown exposure. No remote cognition or instant infection."
+        "risk": "Mechanical adhesion, falls, unknown exposure. No remote cognition or instant infection.",
+        "numbers_note": "Native Numbers expression is in native_denizen; local estimates describe established Boothbay circumstances, not a second dice generator."
+      },
+      "native_denizen": {
+        "attributes": null,
+        "bracketed": [],
+        "dms": null,
+        "calculated": null,
+        "traits": {},
+        "environs": [
+          "Coastal",
+          "Marine",
+          "Benthic"
+        ],
+        "numbers": {
+          "unit": {
+            "name": "Patch",
+            "dice": 1,
+            "add": 0
+          },
+          "group": {
+            "name": "Bed",
+            "dice": 1,
+            "add": 0,
+            "of": "Patch"
+          }
+        },
+        "type": [
+          "Incidental"
+        ],
+        "biosphere": [
+          "Unknown"
+        ],
+        "basis": "Aggregate environmental denizen, comparable to Rat, Swarm in leaving individual statistics unassigned; sessile tissue lacks a single body or attack-capable actor. Hive-mind Trait not assigned: its native Ameliorative/Cohesion rules are not established for this physically connected tissue. Environmental adhesion is not the Entangle combat Trait."
       }
     },
     "knuckle_crab": {
@@ -69,17 +92,6 @@
       "ethology": "Horde of independent animals attracted to substrate and food; not centrally directed. Avoids sustained disturbance and seeks cover.",
       "ecology": "Scavenger and incidental dispersal agent for attached Glass Kelp fragments; may also consume them.",
       "limitations": "Dry paths, barriers, alternative routes and observation of aggregation behavior; no automatic hostility.",
-      "dxd": {
-        "organization": "Horde",
-        "somaform": "Arthropod",
-        "capability_basis": [
-          "claws",
-          "scavenging",
-          "aggregation",
-          "climbing irregular surfaces"
-        ],
-        "resolution_scope": "Aggregate local hazard and route/precaution Tests; no individual combat profile. Encounter modes and Numbers are authored estimates, not automatic spawn rules or complete native denizen sheets."
-      },
       "encounters": {
         "environs": [
           "Intertidal rocks",
@@ -109,7 +121,91 @@
             "opportunities": "Avoid trampling, use a dry alternative, assist someone caught at the margin."
           }
         ],
-        "risk": "Pinches and falls at close quarters; no coordinated assault or automatic infection."
+        "risk": "Pinches and falls at close quarters; no coordinated assault or automatic infection.",
+        "numbers_note": "Native Numbers expression is in native_denizen; local estimates describe established Boothbay circumstances, not a second dice generator."
+      },
+      "native_denizen": {
+        "attributes": {
+          "CCA": 3,
+          "RCA": -5,
+          "REF": 6,
+          "INT": 1,
+          "KNO": 1,
+          "PRE": 1,
+          "POW": 5,
+          "STR": -7,
+          "FOR": 6,
+          "MOV": 2,
+          "SIZ": -9,
+          "ZED": null
+        },
+        "bracketed": [
+          "CCA",
+          "RCA",
+          "INT",
+          "KNO",
+          "PRE",
+          "POW"
+        ],
+        "dms": {
+          "CCA": -2,
+          "RCA": -6,
+          "REF": -1,
+          "INT": -3,
+          "KNO": -3,
+          "PRE": -3,
+          "POW": -1,
+          "STR": -7,
+          "FOR": -1,
+          "MOV": -3,
+          "SIZ": -8,
+          "ZED": null
+        },
+        "calculated": {
+          "hitpoints": 2,
+          "bodypoints": 1,
+          "somaform": "UH",
+          "run": 2,
+          "agility": 1.5,
+          "broad_jump": null,
+          "shoulder": null,
+          "pitch": null,
+          "profile": null,
+          "endurance": 9,
+          "resilience": 6,
+          "resistance": 0
+        },
+        "traits": {
+          "[Beast!]": 1,
+          "Armor > Carapace": 1,
+          "Claws": 1,
+          "Climb": 1
+        },
+        "environs": [
+          "Coastal",
+          "Marine",
+          "Marsh"
+        ],
+        "numbers": {
+          "unit": {
+            "name": "Cluster",
+            "dice": 3,
+            "add": 0
+          },
+          "group": {
+            "name": "Horde",
+            "dice": 3,
+            "add": 0,
+            "of": "Cluster"
+          }
+        },
+        "type": [
+          "Animal"
+        ],
+        "biosphere": [
+          "Earth"
+        ],
+        "basis": "Representative adult estimated 1.2 lb (SIZ -9); MOV 2 = 15 ft/10 sec. Multi-legged +1 Bodypoints, minimum 1. UH is proposed Uniform with appended Legs (H), pending exact hit-location review. Claws 1 is provisional native mechanical analogue to pinching appendages, not identical anatomy. Independent horde aggregation is Numbers, not Swarm-mentality: the native Trait has armor-ignoring group attack rules not justified for these crabs. Resistance floor zero is a provisional nonnegative Concern interpretation, not a verified native small-animal exception."
       }
     },
     "ravelhound": {
@@ -122,17 +218,6 @@
       "ethology": "Small social pack, individual recognition, learned avoidance, territorial and feeding behavior; low calls and posture coordinate nearby individuals. No telepathy or human-like intent assumed.",
       "ecology": "Mesopredator exploiting prey near modified wet habitats; may consume crabs and compete with other fauna.",
       "limitations": "Risk-sensitive animal; alternate routes and distance can avert encounters. No guaranteed deterrent or automatic attack.",
-      "dxd": {
-        "organization": "Pack",
-        "somaform": "Quadrupedal",
-        "capability_basis": [
-          "swimming",
-          "sensory detection",
-          "cooperative movement",
-          "individual learning"
-        ],
-        "resolution_scope": "Local observation, route avoidance, native Stress/Fatigue and supported danger Tests. No full combat sheet or unreviewed damage values. Encounter modes and Numbers are authored estimates, not automatic spawn rules or complete native denizen sheets."
-      },
       "encounters": {
         "environs": [
           "Coastal scrub",
@@ -162,7 +247,93 @@
             "opportunities": "Break contact; escape; use supported physical resolution only where explicitly reviewed."
           }
         ],
-        "risk": "A close defensive encounter can cause physical injury; no automatic pursuit, human hunting or collective telepathy."
+        "risk": "A close defensive encounter can cause physical injury; no automatic pursuit, human hunting or collective telepathy.",
+        "numbers_note": "Native Numbers expression is in native_denizen; local estimates describe established Boothbay circumstances, not a second dice generator."
+      },
+      "native_denizen": {
+        "attributes": {
+          "CCA": 8,
+          "RCA": 1,
+          "REF": 9,
+          "INT": 4,
+          "KNO": 7,
+          "PRE": 6,
+          "POW": 8,
+          "STR": 8,
+          "FOR": 9,
+          "MOV": 14,
+          "SIZ": 9,
+          "ZED": null
+        },
+        "bracketed": [
+          "CCA",
+          "RCA",
+          "INT",
+          "KNO"
+        ],
+        "dms": {
+          "CCA": 1,
+          "RCA": -3,
+          "REF": 1,
+          "INT": -2,
+          "KNO": 0,
+          "PRE": -1,
+          "POW": 1,
+          "STR": 1,
+          "FOR": 1,
+          "MOV": 4,
+          "SIZ": 1,
+          "ZED": null
+        },
+        "calculated": {
+          "hitpoints": 15,
+          "bodypoints": 8,
+          "somaform": "Q",
+          "run": 14,
+          "agility": 25,
+          "broad_jump": null,
+          "shoulder": 4,
+          "pitch": null,
+          "profile": null,
+          "endurance": 12,
+          "resilience": 8,
+          "resistance": 15
+        },
+        "traits": {
+          "[Beast!]": 1,
+          "Pack-mentality": 1,
+          "Detect": 2,
+          "Bite": 1,
+          "Amphibious": 1,
+          "Swim": 1,
+          "Surefooted": 1
+        },
+        "environs": [
+          "Coastal",
+          "Marsh",
+          "Woods"
+        ],
+        "numbers": {
+          "unit": {
+            "name": "Pack",
+            "dice": 1,
+            "add": 1
+          },
+          "group": {
+            "name": "Den",
+            "dice": 1,
+            "add": 0,
+            "of": "Pack"
+          }
+        },
+        "type": [
+          "Animal",
+          "+Pack"
+        ],
+        "biosphere": [
+          "Unknown"
+        ],
+        "basis": "Representative adult estimated 80 lb (SIZ 9); MOV 14 corresponds to 250 ft/10 sec, a short sprint rather than sustained swimming. Q morphology and wild predator body adjustment -1; shoulder uses quadruped offset -6 plus allometric +1. Unmeasured Stature/Build and conflicting legacy agility conventions prevent final jump/profile/throw calibration; Agility 25 ft/action (see corrected value below). Denizen bracket values are effective in combat; outside combat subtract 6 when applicable. ZED omitted outside applicable setting ontology."
       }
     },
     "threadmite": {
@@ -237,5 +408,51 @@
       "ethology": "Unknown",
       "ecology": "Unknown; not an established species"
     }
-  }
+  },
+  "native_sources": [
+    {
+      "path": "book-rewrite/02_Master_Manuscript_Entries/10_GM_Libraries_and_Appendices.md",
+      "blob": "a7185c5e201e997efed6eb904ea7fa494877b5a8",
+      "sections": [
+        "Naturalism",
+        "Overview of Entries",
+        "Dog, Helldog",
+        "Wolf, Common",
+        "Dog, Hound",
+        "Rat, Swarm",
+        "Spyider, Common",
+        "Amorphoi, Ooze"
+      ]
+    },
+    {
+      "path": "book-rewrite/02_Master_Manuscript_Entries/04_Character_Options.md",
+      "blob": "2fa1fe40a11ed94a1034b6d0bdd238d5bbecabee",
+      "sections": [
+        "Bite",
+        "Claws",
+        "Armor",
+        "Detect",
+        "Swim",
+        "Amphibious",
+        "Pack-mentality",
+        "Hive-mind",
+        "Swarm-mentality"
+      ]
+    },
+    {
+      "path": "book-rewrite/02_Master_Manuscript_Entries/03_Character_Creation.md",
+      "sections": [
+        "Calculations",
+        "Allometric Scaling",
+        "Somaform"
+      ]
+    },
+    {
+      "path": "book-rewrite/02_Master_Manuscript_Entries/02_DXD_Core_Rules.md",
+      "sections": [
+        "Attribute DM",
+        "Universal Table"
+      ]
+    }
+  ]
 }
