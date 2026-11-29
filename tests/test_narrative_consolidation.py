@@ -205,9 +205,33 @@ class NarrativeConsolidationTests(unittest.TestCase):
             self.assertIn("advise_vane_landing",
                           {a["id"] for a in mythos.options(result, rules)})
             mythos.verify(s)
+            # Complete the ecological route without acquiring the original
+            # missing-person or tide evidence. No synthetic state mutation.
+            if "report" not in {a["id"] for a in mythos.options(result, rules)}:
+                continue
+            prepared = mythos.step(result, "report")
+            self.assertIn("written_account", prepared["flags"])
+            self.assertNotIn("account_relayed", prepared["flags"])
+            self.assertIn("ecological_account_basis", prepared["flags"])
+            mythos.verify(prepared)
+            if "transmit_account" not in {a["id"] for a in mythos.options(prepared, rules)}:
+                continue
+            relayed = mythos.step(prepared, "transmit_account")
+            self.assertIn("written_account", relayed["flags"])
+            self.assertIn("catch_record", relayed["flags"])
+            self.assertIn("landing_pattern", relayed["flags"])
+            self.assertIn("ecological_account_basis", relayed["flags"])
+            mythos.verify(relayed)
+            if "account_relayed" not in relayed["flags"]:
+                continue
+            self.assertFalse(set(("badge", "paperwork", "tide_clue",
+                                  "water_warning", "ecological_tide_pattern"))
+                             & set(relayed["flags"]))
+            self.assertNotIn("written_account", result["flags"])
+            self.assertNotIn("account_relayed", prepared["flags"])
             break
         else:
-            self.fail("No successful journalist evidence synthesis trajectory")
+            self.fail("No successful ecological account preparation and relay trajectory")
 
     def test_expanded_boothbay_opening_context_and_baseline(self):
         base = mythos.initial("boothbay", 42)
