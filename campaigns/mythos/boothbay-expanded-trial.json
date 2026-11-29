@@ -1845,7 +1845,7 @@
         "pack_engaged"
       ],
       "discovery": "At the edge of the occupied cover one animal closes to defensive contact. Its body obstructs your immediate retreat. You are within reach of its jaws; no bite has yet landed.",
-      "available_until": "1927-10-14T23:59:00"
+      "available_until": "1927-10-14T23:58:50"
     }
   ],
   "resources": {
@@ -4488,7 +4488,8 @@
             "narrative": true
           },
           "denizen_disengagement": "ravelhound",
-          "allow_incapacity": true
+          "allow_incapacity": true,
+          "stakes": "One defensive bite attempt if escape fails. A separate Hit Test precedes any Damage. This reviewed exchange assumes ordinary unarmored clothing; no guaranteed injury."
         }
       },
       "grant": [
