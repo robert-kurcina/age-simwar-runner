@@ -24,6 +24,9 @@ def completion_available(state, rules, action):
 def available(state, rules):
     if state["ending"] or dxd_hitpoints.incapacitated(state["dxd"]) or state["dxd"].get("activity", {}).get("status") != "awake":
         return []
+    from age_runtime.mythos import fear_behavior
+    if fear_behavior.constrained(state, rules):
+        return []
     result = []
     for key, cfg in rules.get("danger_beats", {}).items():
         if state["location"] != cfg["location"] or key in state["used"]:
