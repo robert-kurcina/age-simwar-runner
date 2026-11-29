@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "bounded_waiting": [
     10,
     30,
@@ -4362,6 +4362,18 @@
             "decision": true,
             "narrative": true
           }
+        },
+        "unnoticed_withdrawal": {
+          "description": "Withdraw behind existing cover without drawing the animals' attention",
+          "test": {
+            "attribute": "REF",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          },
+          "denizen_detection": "ravelhound",
+          "stakes": "The pack's native Detect Trait makes unnoticed withdrawal harder. A failure risks distress and fatigue; physical injury only on a Degree of Failure."
         }
       },
       "grant": [
