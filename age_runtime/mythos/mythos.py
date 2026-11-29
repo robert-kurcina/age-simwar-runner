@@ -650,7 +650,9 @@ def _step(state, rules, action, proposal=None, commitment=None):
         raise ValueError("session ended; further gameplay unavailable")
     if dxd_hitpoints.incapacitated(state["dxd"]) and (action != "await_assistance" or proposal is not None or commitment is not None):
         raise ValueError("physical incapacity prevents voluntary action")
-    request, _ = hooks.split(proposal)
+    request, emphasis = hooks.split(proposal, rules)
+    if emphasis is not None and proposal.get("action") != action:
+        raise ValueError("Character Emphasis action mismatch")
     request, nomination = nominations.split(request)
     a = next((a for a in options(state, rules) if a["id"] == action), None)
     if request is not None and action.startswith("beat:"):
@@ -669,6 +671,7 @@ def _step(state, rules, action, proposal=None, commitment=None):
     if commitment is not None:
         dxd_commitment.validate(state, rules, a, commitment)
         a = dict(a, commitment=copy.deepcopy(commitment))
+    hooks.validate_choice(state, rules, a, emphasis)
     a = proposals.resolve_duration(state, a)
     started = datetime.fromisoformat(state["time"])
     elapsed = started + timedelta(seconds=a["duration_seconds"])
@@ -763,13 +766,17 @@ def _step(state, rules, action, proposal=None, commitment=None):
     success = True
     if "test" in a:
         pacing.reconcile_scene(state, rules)
-        a = hooks.apply(state, rules, a)
+        a = (hooks.apply_voluntary(state, rules, a, emphasis)
+             if rules.get("voluntary_emphasis") else hooks.apply(state, rules, a))
         success = resolve_dxd(state, rules, a)
     primary_result = state["dxd"]["tests"][-1]["result"] if "test" in a else None
     if primary_result is not None and not success:
         continuity.record_refusal(state, a, state["dxd"]["tests"][-1])
-    if primary_result is not None and rules.get("automatic_emphasis"):
-        hooks.record(state, a, state["dxd"]["tests"][-1])
+    if primary_result is not None:
+        if rules.get("voluntary_emphasis"):
+            hooks.record_voluntary(state, a)
+        elif rules.get("automatic_emphasis"):
+            hooks.record(state, a, state["dxd"]["tests"][-1])
     if commitment is not None:
         entry = dxd_commitment.record(state, a, primary_result)
         dxd_context.acquire_commitment_disability(state["dxd"], entry)
@@ -857,7 +864,8 @@ def _step(state, rules, action, proposal=None, commitment=None):
             state["last_result"]["adjudication"] = {k: primary_result[k] for k in ("passed", "dos", "dof", "margin")}
         else:
             state["last_result"]["adjudication"] = {"passed": success, "resolution": "certain"}
-        state["last_result"]["approach"] = proposal["approach"]
+        if "approach" in proposal:
+            state["last_result"]["approach"] = proposal["approach"]
     if "spatial" in rules and a["route"]["seconds"]:
         state["last_result"]["transition"] = state["transitions"][-1]
     if npc is not None:
