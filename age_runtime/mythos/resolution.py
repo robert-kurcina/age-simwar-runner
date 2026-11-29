@@ -44,7 +44,9 @@ def resolve(state, rules, action, digest):
     progression_dm = -(state["progression"]["stage"] - 1) if "progression" in state and spec["attribute"] == "POW" else 0
     emotional_dm = dxd_commitment.modifier(pc, action)
     leverage_dm = dxd_commitment.leverage(state, action)
-    character_hook_dm = action.get("character_hook", {}).get("dm", 0)
+    character_hook = action.get("character_hook", {})
+    voluntary_adjtn = -character_hook["dm"] if character_hook.get("voluntary") else 0
+    character_hook_dm = 0 if voluntary_adjtn else character_hook.get("dm", 0)
     components = [character_hook_dm, context_dm, emotional_dm, -leverage_dm if interaction != "pivotal" else 0, attr, skill, hook, inspiration_dm, emicted, spec.get("fixed_dm", 0), psychology["dm"], progression_dm] + other
     favor = dxd.automatic_favor(available=pc["favor"], maximum=policy["maximum"],
                                 significance=spec["significance"], desired=policy["desired"])
@@ -69,15 +71,15 @@ def resolve(state, rules, action, digest):
                 "target_bonus": target_mods["bonus"], "target_penalty": target_mods["penalty"]}
     elif spec.get("narrative"):
         args.update(narrative=True, tn=spec["tn"], dm=sum(max(0, x) for x in components),
-                    adversity=sum(max(0, -x) for x in components), adversity_dice=penalty)
+                    adversity=sum(max(0, -x) for x in components) + voluntary_adjtn, adversity_dice=penalty)
     elif "npc_attribute" in spec:
         npc = state["npcs"][action["npc"]]
         args.update(narrative=True, dm=sum(max(0, x) for x in components),
-                    adversity=sum(max(0, -x) for x in components), adversity_dice=penalty,
+                    adversity=sum(max(0, -x) for x in components) + voluntary_adjtn, adversity_dice=penalty,
                     npc_dm=dxd.attribute_dm(npc["dxd_attributes"][spec["npc_attribute"]])
                            + spec.get("npc_adversity", 0))
     else:
-        args.update(tn=spec["tn"], dm=sum(components), penalty=penalty)
+        args.update(tn=spec["tn"] + voluntary_adjtn, dm=sum(components), penalty=penalty)
     pc["favor"] -= favor
     chance = dxd_inspiration.opposed_probability(**args) if interaction == "pivotal" else dxd_inspiration.probability(**args)
     seed_parts = [state["seed"], state["turn"]]
