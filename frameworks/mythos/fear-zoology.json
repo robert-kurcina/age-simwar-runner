@@ -173,7 +173,7 @@
           "profile": null,
           "endurance": 9,
           "resilience": 6,
-          "resistance": 0
+          "resistance": null
         },
         "traits": {
           "[Beast!]": 1,
@@ -205,7 +205,7 @@
         "biosphere": [
           "Earth"
         ],
-        "basis": "Representative adult estimated 1.2 lb (SIZ -9); MOV 2 = 15 ft/10 sec. Multi-legged +1 Bodypoints, minimum 1. UH is proposed Uniform with appended Legs (H), pending exact hit-location review. Claws 1 is provisional native mechanical analogue to pinching appendages, not identical anatomy. Independent horde aggregation is Numbers, not Swarm-mentality: the native Trait has armor-ignoring group attack rules not justified for these crabs. Resistance floor zero is a provisional nonnegative Concern interpretation, not a verified native small-animal exception."
+        "basis": "Representative adult estimated 1.2 lb (SIZ -9); MOV 2 = 15 ft/10 sec. Multi-legged +1 Bodypoints, minimum 1. UH is proposed Uniform with appended Legs (H), pending exact hit-location review. Claws 1 is provisional native mechanical analogue to pinching appendages, not identical anatomy. Independent horde aggregation is Numbers, not Swarm-mentality: the native Trait has armor-ignoring group attack rules not justified for these crabs. Resistance is unassigned: the ordinary formula yields a negative value for this SIZ and the small-denizen convention requires review."
       }
     },
     "ravelhound": {
@@ -333,7 +333,7 @@
         "biosphere": [
           "Unknown"
         ],
-        "basis": "Representative adult estimated 80 lb (SIZ 9); MOV 14 corresponds to 250 ft/10 sec, a short sprint rather than sustained swimming. Q morphology and wild predator body adjustment -1; shoulder uses quadruped offset -6 plus allometric +1. Unmeasured Stature/Build and conflicting legacy agility conventions prevent final jump/profile/throw calibration; Agility 25 ft/action (see corrected value below). Denizen bracket values are effective in combat; outside combat subtract 6 when applicable. ZED omitted outside applicable setting ontology."
+        "basis": "Representative adult estimated 80 lb (SIZ 9); MOV 14 corresponds to 250 ft/10 sec, a short sprint rather than sustained swimming. Q morphology and wild predator body adjustment -1; shoulder uses quadruped offset -6 plus allometric +1. Unmeasured Stature/Build and conflicting legacy agility conventions prevent final jump/profile/throw calibration; Agility 25 ft/action. Denizen bracket values are effective in combat; outside combat subtract 6 when applicable. ZED omitted outside applicable setting ontology."
       }
     },
     "threadmite": {
