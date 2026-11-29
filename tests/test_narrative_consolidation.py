@@ -9,6 +9,32 @@ from age_runtime.mythos import mythos, player_recap, projections
 
 
 class NarrativeConsolidationTests(unittest.TestCase):
+    def test_opt_in_intrinsic_psychology_pc_and_npc(self):
+        from age_runtime.core import dxd_conditions
+        story, rules = mythos.load("boothbay")
+        legacy = mythos._initial("boothbay", 42, copy.deepcopy(story), copy.deepcopy(rules))
+        self.assertNotIn("intrinsic_psychology", legacy["dxd"]["concerns"])
+        rules["intrinsic_psychology"] = True
+        rules["dxd"]["character_profiles"]["eleanor"]["proficiencies"]["traits"] = {
+            "[Bond > Brother]": {"level": 2}, "[Phobia > Deep water]": {"level": 1}}
+        with patch.object(mythos, "load", side_effect=lambda sid: (copy.deepcopy(story), copy.deepcopy(rules))):
+            state = mythos.initial("boothbay", 42)
+            self.assertEqual(state["dxd"]["concerns"]["min_stress"], 2)
+            self.assertEqual(state["dxd"]["concerns"]["stress"], 2)
+            concerns = state["npcs"]["eleanor"]["concerns"]
+            self.assertEqual(concerns["min_stress"], 2)
+            self.assertEqual(concerns["stress"], 2)
+            self.assertEqual(state["npcs"]["vane"]["concerns"]["min_stress"], 0)
+            mythos.verify(state)
+            next_state = mythos.step(state, "move:Harbor Diner")
+            mythos.verify(next_state)
+            self.assertGreaterEqual(next_state["npcs"]["eleanor"]["concerns"]["stress"], 2)
+            # Direct recovery check on a copy; do not mutate the checkpoint.
+            recovered = copy.deepcopy(concerns)
+            dxd_conditions.add(recovered, stress=10)
+            dxd_conditions.recover(recovered, 120, restful=True, safe=True)
+            self.assertEqual(recovered["stress"], 2)
+
     def test_fidelity_review_is_private_read_only_and_survives_compaction(self):
         for scenario in ("boothbay", "castine", "ram-island"):
             with self.subTest(scenario=scenario):
