@@ -101,3 +101,21 @@ upload or paste them wholesale into a player or faction conversation.
 A failed case stops execution and leaves earlier verified checkpoints intact.
 No tokens, canonical approval, live-model competence or author acceptance
 are claimed. Use actual Chat/loopback model play separately for those gates.
+
+
+## Terminal strategic debrief
+
+At a completed matrix session, the existing private briefing and staff-brief
+commands expose campaign_evidence. The local terminal renders the same
+evidence without model inference. This includes opening-to-final changes
+for currently observed matrix conditions, all reviewed own orders and
+fulfillment counts, summed accounted contributions, own reserve allocation,
+spending, release, consumption and recovery, and account-specific stock
+expenditure, transfers, production and losses. Objective outcomes retain
+the existing uncertainty and terminal semantics. Delayed or unknown reports
+do not establish final conditions. No foreign account balance or foreign
+order ledger is exposed. A net change is not attributable to a particular
+intervention merely because the intervention contributed in the same period.
+Influence does not establish an independently authorized policy or consent.
+The debrief does not assert a counterfactual outcome, infer motives, or
+assign a new victory score. No further orders are invited after completion.
