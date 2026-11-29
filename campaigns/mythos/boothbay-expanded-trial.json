@@ -3604,6 +3604,53 @@
     "sleep_location": "Sailor's Rest Boarding House",
     "sleep_cost_cents": 150
   },
+  "fear_cascades": {
+    "version": 1,
+    "nodes": {
+      "medical_scrutiny": {
+        "domain": "institution",
+        "actor": "Chief Burroughs / municipal administration",
+        "basis": "Hale's findings actually reported and acknowledged; the chief has committed to inquiry.",
+        "gm_review": "Treat scrutiny as inquiry, not confirmation of alien cause. Determine what the chief learns, whether he has authority and reason to refer it, and whether any competing party has learned of it. No automatic federal response."
+      },
+      "warning_arrangements": {
+        "domain": "disclosure",
+        "actor": "Eleanor",
+        "basis": "Agreed warning arrangement following a successful conversation.",
+        "gm_review": "Warnings reach only people she can actually contact. Their awareness is not proof or universal public knowledge."
+      },
+      "local_precaution": {
+        "domain": "institution",
+        "actor": "Vane's crew",
+        "basis": "Captain's accepted precaution concerning the catch.",
+        "gm_review": "Held specimens remain available only under existing access and custody rules; no automatic scientific conclusion."
+      },
+      "fragment_dispersal": {
+        "domain": "ecology",
+        "actor": "Knuckle Crabs",
+        "basis": "Established migration along moist habitat; dispersal can be interrupted by a barrier.",
+        "gm_review": "No coordinated intention; respect moisture, distance and actual fragment transport."
+      },
+      "pack_foraging": {
+        "domain": "ecology",
+        "actor": "Ravelhounds",
+        "basis": "Established local presence and landward prey-associated dispersal.",
+        "gm_review": "Predators may forage independently of the PC. Do not infer attack, teleportation, or pursuit."
+      },
+      "crew_route": {
+        "domain": "institution",
+        "actor": "Vane's crew",
+        "basis": "Agreed landing precaution.",
+        "gm_review": "Crew changes its own route; no presumption that other boats follow."
+      },
+      "detour_notice": {
+        "domain": "disclosure",
+        "actor": "Elias",
+        "basis": "Agreed local detour.",
+        "gm_review": "Only actual recipients know the warning; no blanket safety."
+      }
+    }
+  },
   "event_clocks": {
     "official_attention": {
       "name": "Official attention",
