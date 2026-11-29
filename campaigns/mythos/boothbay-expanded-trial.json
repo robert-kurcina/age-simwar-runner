@@ -1008,7 +1008,7 @@
     },
     {
       "id": "inspect_returning_catch",
-      "label": "Examine the moving catch with the captain's permission",
+      "label": "Ask Captain Vane for permission to inspect the covered catch",
       "location": "Harbor Docks",
       "minutes": 20,
       "interval_seconds": 600,
@@ -1018,7 +1018,7 @@
         "attribute": "PRE",
         "skill": "Persuade",
         "tn": 7,
-        "significance": "important",
+        "significance": "minor",
         "decision": true,
         "interaction": "ordinary"
       },
@@ -1184,7 +1184,7 @@
     },
     {
       "id": "ask_ruth_call",
-      "label": "Ask Ruth about unusual calls",
+      "label": "Ask Ruth about recent exchange records",
       "location": "Telephone Exchange",
       "minutes": 25,
       "interval_seconds": 600,
@@ -1231,7 +1231,7 @@
     },
     {
       "id": "ask_hale_patient",
-      "label": "Ask Dr. Hale about the unusual patient",
+      "label": "Ask Hale about recent medical concerns",
       "location": "Medical Office",
       "minutes": 30,
       "interval_seconds": 600,
@@ -1281,7 +1281,8 @@
       "discovery": "The reported changes and the coastal observations share an unusual rhythmic pattern; this is correlation, not proof of cause.",
       "excludes_flags": [
         "medical_disclosed"
-      ]
+      ],
+      "failure_observation": "The available observations do not establish a reliable connection."
     },
     {
       "id": "support_patient_privacy",
@@ -1300,11 +1301,14 @@
       "grant": [
         "medical_privacy"
       ],
-      "discovery": "Hale accepts your assurance that you will protect the confidentiality of her findings."
+      "discovery": "Hale accepts your assurance that you will protect the confidentiality of her findings.",
+      "relationship": {
+        "hale": 1
+      }
     },
     {
       "id": "inform_chief_medical",
-      "label": "Tell Chief Burroughs about the physician's findings",
+      "label": "Report Hale's findings to Chief Burroughs",
       "location": "Harbor Docks",
       "minutes": 20,
       "interval_seconds": 600,
@@ -1329,7 +1333,7 @@
     },
     {
       "id": "observe_stone_reflection",
-      "label": "Examine the rainwater reflection without touching it",
+      "label": "Examine the rainwater basin from dry ground",
       "location": "Dagon's Bowl Stone Circle",
       "minutes": 20,
       "interval_seconds": 600,
@@ -1419,7 +1423,10 @@
       "grant": [
         "confidence_broken"
       ],
-      "discovery": "You acknowledge disclosing her findings despite your assurance. Hale says she will reconsider what she shares."
+      "discovery": "You acknowledge disclosing her findings despite your assurance. Hale says she will reconsider what she shares.",
+      "relationship": {
+        "hale": -2
+      }
     }
   ],
   "resources": {
@@ -2891,18 +2898,6 @@
       {
         "flag": "police_attention",
         "text": "Your inquiries have attracted official attention. You can explain yourself, seek another route, or leave."
-      },
-      {
-        "flag": "catch_removed",
-        "text": "The returning catch has been removed from the waterfront; earlier observations remain valid."
-      },
-      {
-        "flag": "medical_scrutiny",
-        "text": "Hale's inquiry now faces official attention."
-      },
-      {
-        "flag": "catch_protected",
-        "text": "The captain has maintained the hold on the catch."
       }
     ],
     "adaptation": "Expanded candidate based on original Boothbay and v113 mechanical baseline. Added people, clocks, topology, profession mappings and extraordinary manifestations are provisional authored adaptations. No new supernatural mechanics, actual historical authority or comprehensive professional entitlement claimed.",
@@ -3213,7 +3208,6 @@
       "grant": [
         "medical_scrutiny"
       ],
-      "observation": "Official attention has reached the medical office.",
       "visibility": {
         "locations": [
           "Medical Office"
@@ -3365,6 +3359,34 @@
       "text": "Observed wet channels and the almanac suggest a connection between tide and unusual coastal growth.",
       "kind": "inference",
       "flag": "ecological_tide_pattern",
+      "initial_knowers": []
+    },
+    "call_report": {
+      "text": "Ruth reported a voice on a disconnected circuit; she could not verify its identity.",
+      "kind": "report",
+      "flag": "call_account",
+      "initial_knowers": [
+        "ruth"
+      ]
+    },
+    "medical_report": {
+      "text": "Hale reported inconsistent breathing and pulse in an unidentified patient.",
+      "kind": "report",
+      "flag": "medical_account",
+      "initial_knowers": [
+        "hale"
+      ]
+    },
+    "catch_observation": {
+      "text": "Separated unloaded specimens moved in concert.",
+      "kind": "fact",
+      "flag": "catch_record",
+      "initial_knowers": []
+    },
+    "register_discrepancy": {
+      "text": "The municipal register contains an entry attributed to the missing man after his recorded departure.",
+      "kind": "fact",
+      "flag": "register_record",
       "initial_knowers": []
     }
   },
@@ -3721,6 +3743,17 @@
       ],
       "dm": 1,
       "emphasis": false
+    },
+    "patient_confidence": {
+      "fact": "The reporter's professional responsibility is tested by a confidential account.",
+      "actions": [
+        "inform_chief_medical"
+      ],
+      "requires_flags": [
+        "medical_privacy"
+      ],
+      "dm": -1,
+      "emphasis": true
     }
   },
   "persistent_circumstances": {
