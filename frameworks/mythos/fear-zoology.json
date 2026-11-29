@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "setting": "Fear!",
   "authority": "Author-approved naturalistic direction; individual records provisional authored candidates, not source-certified taxonomy or DXD numerical profiles.",
   "design_precedents": [
@@ -25,7 +25,38 @@
           "local signaling",
           "environmental obstruction"
         ],
-        "resolution_scope": "Reviewed environmental Tests, native Shock/Concerns, dated flags and clocks. No numerical creature sheet or infection resolver."
+        "resolution_scope": "Reviewed environmental Tests, native Shock/Concerns, dated flags and clocks. No numerical creature sheet or infection resolver. Encounter modes and Numbers are authored estimates, not automatic spawn rules or complete native denizen sheets."
+      },
+      "encounters": {
+        "environs": [
+          "Intertidal timber",
+          "Wet rock",
+          "Sheltered channels"
+        ],
+        "numbers": "Patch: 1 connected growth, roughly 0.5–3 m; bed: several patches or a 5–30 m connected colony. Do not count tubes as individuals.",
+        "warning_signs": [
+          "Wet branching film",
+          "Local contractions after contact",
+          "Debris held along submerged surfaces"
+        ],
+        "modes": [
+          {
+            "name": "Quiet bed",
+            "behavior": "Feeds and grows; no active pursuit.",
+            "opportunities": "Observe from dry ground; compare connected and detached tissue."
+          },
+          {
+            "name": "Fouled passage",
+            "behavior": "Adhesive growth and slippery substrate impede movement.",
+            "opportunities": "Select a dry approach, withdraw, or retrieve a stranded object only with a reviewed risk."
+          },
+          {
+            "name": "Detached sample",
+            "behavior": "Local activity declines as tissue dries or loses connections.",
+            "opportunities": "Record differences; do not infer sterilization or cure."
+          }
+        ],
+        "risk": "Mechanical adhesion, falls, unknown exposure. No remote cognition or instant infection."
       }
     },
     "knuckle_crab": {
@@ -47,7 +78,38 @@
           "aggregation",
           "climbing irregular surfaces"
         ],
-        "resolution_scope": "Aggregate local hazard and route/precaution Tests; no individual combat profile."
+        "resolution_scope": "Aggregate local hazard and route/precaution Tests; no individual combat profile. Encounter modes and Numbers are authored estimates, not automatic spawn rules or complete native denizen sheets."
+      },
+      "encounters": {
+        "environs": [
+          "Intertidal rocks",
+          "Damp drainage channels",
+          "Fish waste near docks"
+        ],
+        "numbers": "Scattered: 1–6; cluster: 6–30; local aggregation: approximately 30–150; estimates only, not fixed population rolls.",
+        "warning_signs": [
+          "Claw scraping",
+          "Shed shells",
+          "Concentrations of damp debris"
+        ],
+        "modes": [
+          {
+            "name": "Scavengers",
+            "behavior": "Feed independently; retreat under disturbance.",
+            "opportunities": "Study feeding and transport."
+          },
+          {
+            "name": "Channel migration",
+            "behavior": "Aggregates along moist passage; not directed by a leader.",
+            "opportunities": "Observe crossing, redirect pedestrian traffic, interrupt fragment transport."
+          },
+          {
+            "name": "Defensive cluster",
+            "behavior": "Individuals pinch when trapped or handled; others may disperse.",
+            "opportunities": "Avoid trampling, use a dry alternative, assist someone caught at the margin."
+          }
+        ],
+        "risk": "Pinches and falls at close quarters; no coordinated assault or automatic infection."
       }
     },
     "ravelhound": {
@@ -69,7 +131,38 @@
           "cooperative movement",
           "individual learning"
         ],
-        "resolution_scope": "Local observation, route avoidance, native Stress/Fatigue and supported danger Tests. No full combat sheet or unreviewed damage values."
+        "resolution_scope": "Local observation, route avoidance, native Stress/Fatigue and supported danger Tests. No full combat sheet or unreviewed damage values. Encounter modes and Numbers are authored estimates, not automatic spawn rules or complete native denizen sheets."
+      },
+      "encounters": {
+        "environs": [
+          "Coastal scrub",
+          "Inlet feeding sites",
+          "Sheltered inland margins"
+        ],
+        "numbers": "Solitary scout: 1; local feeding group: 2–4; pack: provisionally 3–6 animals, overlap not additive.",
+        "warning_signs": [
+          "Repeated four-limbed tracks",
+          "Crushed shells and feeding remains",
+          "Low calls and coordinated posture"
+        ],
+        "modes": [
+          {
+            "name": "Distant foraging",
+            "behavior": "Feeds, watches other animals and retreats from uncertainty.",
+            "opportunities": "Observe, recognize individuals, leave undisturbed."
+          },
+          {
+            "name": "Territorial warning",
+            "behavior": "Orients toward intrusion; one animal may posture while others withdraw or hold position.",
+            "opportunities": "Increase distance, change route, wait."
+          },
+          {
+            "name": "Defensive contact",
+            "behavior": "An animal cornered near cover or prey can bite before disengaging.",
+            "opportunities": "Break contact; escape; use supported physical resolution only where explicitly reviewed."
+          }
+        ],
+        "risk": "A close defensive encounter can cause physical injury; no automatic pursuit, human hunting or collective telepathy."
       }
     },
     "threadmite": {
