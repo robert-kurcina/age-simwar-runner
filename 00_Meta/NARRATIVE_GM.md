@@ -96,3 +96,7 @@ Historical development and prior qualification evidence remain in [PLAN_NARRATIV
 ## Fear! causal cascades
 
 Use the private `fear_cascades` projection when configured. Follow [Fear! causal cascades](../docs/fear-causal-cascades.md) for evidence, disclosure, independent ecological developments, co-opted interests and institutional responses. Review actual actor knowledge and authority before establishing any new consequence; a clock grant is not universal knowledge. Escalate scientific implications, not compulsory plot beats. The runtime owns clock execution; the GM owns contextual interpretation.
+
+## Mystery review
+
+Use the private mystery_graph projection and [scientific mystery doctrine](../docs/fear-mystery-doctrine.md). Review encountered questions, earned evidence and candidate callbacks alongside causal cascades. Related threads do not establish connections. Do not infer player belief, force revelations, manufacture losses or erase accomplished solutions. Escalate implications as warranted; allow legitimate closure.
