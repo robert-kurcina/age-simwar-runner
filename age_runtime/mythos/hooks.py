@@ -54,10 +54,75 @@ def apply(state, rules, action):
     result["character_hook"] = match
     return result
 
-def split(request):
+def voluntary_offers(state, rules, action):
+    if not rules.get("voluntary_emphasis") or not action.get("test"):
+        return []
+    # Opposed Tests have no fixed adjusted TN in this bounded pilot.
+    if action["test"].get("interaction") == "pivotal":
+        return []
+    persistent = circumstances(state, rules, action)
+    replaced = {p.get("replaces") for p in persistent}
+    # Persistent and other compulsory adverse effects take precedence.
+    if any(h["dm"] < 0 for h in persistent) or any(
+            h["dm"] < 0 and not h["emphasis"] and h["id"] not in replaced
+            for h in offers(state, rules, action)):
+        return []
+    # A reviewed voluntary Hook must specify a distinct character fact. If
+    # it identifies a native Trait, do not duplicate a controlling penalty.
+    return [h for h in offers(state, rules, action)
+            if h["emphasis"] and h["dm"] < 0 and h["id"] not in replaced
+            and not any(e["id"] == h["id"] and e["scene"] == scene_key(state)
+                        for e in state["dxd"].get("emphasis_awards", []))]
+
+
+def validate_choice(state, rules, action, choice):
+    if choice is None:
+        return
+    if not isinstance(choice, str) or not any(h["id"] == choice for h in voluntary_offers(state, rules, action)):
+        raise ValueError("voluntary Character Emphasis unavailable")
+
+
+def apply_voluntary(state, rules, action, choice):
+    # The accepted offer may cease to be relevant during elapsed activity.
+    # Do not charge or award an expired offer.
+    selected = next((h for h in voluntary_offers(state, rules, action)
+                     if h["id"] == choice), None)
+    candidates = [h for h in offers(state, rules, action) if not h["emphasis"]]
+    persistent = circumstances(state, rules, action)
+    candidates = [h for h in candidates if h["id"] not in {p.get("replaces") for p in persistent}]
+    candidates.extend(persistent)
+    if selected is not None:
+        # Do not replace compulsory adversity with a voluntary modifier.
+        if any(h["dm"] < 0 for h in candidates):
+            selected = None
+        else:
+            candidates = [dict(selected, voluntary=True)]
+    if not candidates:
+        return action
+    result = copy.deepcopy(action)
+    result["character_hook"] = min(candidates, key=lambda h: (h["dm"] > 0, -abs(h["dm"]), h["id"]))
+    return result
+
+
+def split(request, rules=None):
     if isinstance(request, dict) and "hook" in request:
-        raise ValueError("Character Hooks are automatically resolved in this runner")
+        if not (rules or {}).get("voluntary_emphasis"):
+            raise ValueError("Character Hooks are automatically resolved in this runner")
+        choice = request["hook"]
+        if not isinstance(choice, str) or not choice.strip():
+            raise ValueError("invalid voluntary Character Emphasis choice")
+        remaining = {k: v for k, v in request.items() if k != "hook"}
+        if set(remaining) == {"action"}:
+            return None, choice
+        return remaining, choice
     return request, None
+
+
+def record_voluntary(state, action):
+    hook = action.get("character_hook", {})
+    if hook.get("voluntary") is True:
+        return award(state, hook["id"], -hook["dm"], source="voluntary_emphasis")
+    return 0
 
 def award(state, key, penalty, *, source):
     if penalty < 1:

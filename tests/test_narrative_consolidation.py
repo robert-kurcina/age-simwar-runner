@@ -24,7 +24,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
             concerns = state["npcs"]["eleanor"]["concerns"]
             self.assertEqual(concerns["min_stress"], 2)
             self.assertEqual(concerns["stress"], 2)
-            self.assertEqual(state["npcs"]["vane"]["concerns"]["min_stress"], 0)
+            self.assertEqual(state["npcs"]["elias"]["concerns"]["min_stress"], 0)
             mythos.verify(state)
             next_state = mythos.step(state, "move:Harbor Diner")
             mythos.verify(next_state)
@@ -34,6 +34,46 @@ class NarrativeConsolidationTests(unittest.TestCase):
             dxd_conditions.add(recovered, stress=10)
             dxd_conditions.recover(recovered, 120, restful=True, safe=True)
             self.assertEqual(recovered["stress"], 2)
+
+    def test_voluntary_emphasis_choice_and_replay(self):
+        from age_runtime.mythos import hooks
+        story, rules = mythos.load("boothbay")
+        rules["voluntary_emphasis"] = True
+        rules["automatic_emphasis"] = False
+        # Reviewed fixture on an immediately available ordinary Test.
+        action = next(a for a in rules["actions"]
+                      if a.get("test") and a["location"] == rules["start_location"]
+                      and not a.get("requires_flags") and not a.get("requires_any_flags")
+                      and not a.get("requires_used") and not a.get("requires")
+                      and a["test"].get("interaction") != "pivotal")
+        aid = action["id"]
+        rules["character_hooks"] = {"chosen_hook": {
+            "fact": "Professional responsibility creates personal pressure.",
+            "actions": [aid], "dm": -2, "emphasis": True}}
+        rules["persistent_circumstances"] = {}
+        with patch.object(mythos, "load", side_effect=lambda sid: (copy.deepcopy(story), copy.deepcopy(rules))):
+            state = mythos.initial("boothbay", 42)
+            self.assertIn(aid, {a["id"] for a in mythos.options(state, rules)})
+            before = copy.deepcopy(state)
+            request = {"action": aid, "hook": "chosen_hook"}
+            self.assertEqual(mythos.view(state)["voluntary_emphasis"][aid][0]["xp"], 10)
+            with self.assertRaises(ValueError):
+                mythos.step(state, aid, {"action": aid, "hook": "invented"})
+            self.assertEqual(state, before)
+            normal = mythos.step(state, aid)
+            accepted = mythos.step(state, aid, request)
+            self.assertEqual(normal["dxd"].get("xp", 0), 0)
+            self.assertNotIn("character_hook", normal["dxd"]["tests"][0])
+            self.assertEqual(accepted["dxd"]["xp"], 10)
+            self.assertEqual(accepted["dxd"]["tests"][0]["character_hook"]["dm"], -2)
+            self.assertEqual(accepted["dxd"]["tests"][0]["inputs"]["tn"],
+                             normal["dxd"]["tests"][0]["inputs"]["tn"] + 2)
+            self.assertEqual(accepted["dxd"]["emphasis_awards"][0]["source"], "voluntary_emphasis")
+            self.assertEqual(hooks.record_voluntary(accepted, {"character_hook": {
+                "id": "chosen_hook", "dm": -2, "voluntary": True}}), 0)
+            mythos.verify(normal)
+            mythos.verify(accepted)
+            self.assertEqual(state, before)
 
     def test_fidelity_review_is_private_read_only_and_survives_compaction(self):
         for scenario in ("boothbay", "castine", "ram-island"):
