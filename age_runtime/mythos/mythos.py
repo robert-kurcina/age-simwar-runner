@@ -386,6 +386,8 @@ def options(state, rules):
             result.append(dict(result[0], id="wake_early", label="Attempt to wake early", duration_seconds=60,
                                local_seconds=60, interval_seconds=60))
         return result
+    if "pack_engaged" in state["flags"] and "pack_contact_resolved" not in state["flags"]:
+        return []  # physical contact must be resolved before ordinary activity
     candidates = [a for a in rules["actions"] if (a.get("repeatable") or a["id"] not in state["used"])
                   and action_prerequisites(state, rules, a)
                   and continuity.reconsideration_allowed(state, a)
@@ -667,6 +669,9 @@ def _step(state, rules, action, proposal=None, commitment=None):
         raise ValueError("session ended; further gameplay unavailable")
     if dxd_hitpoints.incapacitated(state["dxd"]) and (action != "await_assistance" or proposal is not None or commitment is not None):
         raise ValueError("physical incapacity prevents voluntary action")
+    if ("pack_engaged" in state["flags"] and "pack_contact_resolved" not in state["flags"]
+            and action != "beat:pack_disengage"):
+        raise ValueError("resolve physical contact before ordinary activity")
     request, _ = hooks.split(proposal)
     request, nomination = nominations.split(request)
     a = next((a for a in options(state, rules) if a["id"] == action), None)
