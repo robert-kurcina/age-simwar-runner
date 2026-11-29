@@ -5,6 +5,39 @@ their own source-backed rules. This is fictional character state, not diagnosis.
 """
 from age_runtime.core import dxd_conditions
 
+# Reviewed Book IV Psychology Disability identities for the initial Fear! pilot.
+# Other bracketed Traits are not implicitly Psychology Disabilities.
+INTRINSIC_TYPES = {"Addict", "Emotional", "Bond", "Phobia", "Paranoid",
+                   "Doubt", "Selfless", "Stubborn", "Coward", "Cautious",
+                   "Reliance", "Solitary"}
+
+
+def initialize_intrinsic(concerns, traits):
+    """Opt-in initial floor, one point per distinct owned Psychology Trait."""
+    from age_runtime.core.dxd_progression import level
+    identities = []
+    for name, value in traits.items():
+        if name.startswith("[") and name.endswith("]"):
+            kind = name[1:-1].split(" > ", 1)[0]
+            if kind in INTRINSIC_TYPES:
+                level(value)
+                identities.append(name)
+    concerns["intrinsic_psychology"] = sorted(identities)
+    concerns["min_stress"] = len(identities)
+    dxd_conditions.add(concerns, stress=max(0, concerns["min_stress"] - concerns["stress"]))
+
+
+def refresh_intrinsic(concerns, traits):
+    """Update only the intrinsic contribution; do not erase other floors."""
+    if "intrinsic_psychology" not in concerns:
+        return
+    previous = len(concerns["intrinsic_psychology"])
+    other = max(0, concerns["min_stress"] - previous)
+    initialize_intrinsic(concerns, traits)
+    concerns["min_stress"] += other
+    dxd_conditions.add(concerns, stress=max(0, concerns["min_stress"] - concerns["stress"]))
+
+
 def acquire(morale, concerns, *, revelation, understood, destabilized, disability, turn):
     if understood is not True or destabilized is not True:
         raise ValueError("cosmic acquisition requires comprehension and destabilization")
@@ -22,7 +55,12 @@ def acquire(morale, concerns, *, revelation, understood, destabilized, disabilit
     morale["revelations"].append({"revelation": revelation, "disability": disability, "turn": turn})
     morale["fear"] = max(4, morale["fear"])
     # One minStress per Psychology Disability, not per level or Insane X.
-    concerns["min_stress"] = len(traits)
+    if "intrinsic_psychology" in concerns:
+        # The same Paranoid Trait may already exist in the native sheet.
+        if level == 0 and "[Paranoid]" not in concerns["intrinsic_psychology"]:
+            concerns["min_stress"] += 1
+    else:
+        concerns["min_stress"] = len(traits)
     if concerns["stress"] < concerns["min_stress"]:
         dxd_conditions.add(concerns, stress=concerns["min_stress"] - concerns["stress"])
 

@@ -249,6 +249,10 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
             state["dxd"]["concerns"]["capacity"]["resilience"] += state["dxd"]["skills"].get("Grit", 0)
             if rules.get("native_disabilities"):
                 dxd_context.initialize(state)
+        if rules.get("intrinsic_psychology"):
+            if "character_profiles" not in state or not rules.get("interpersonal_duress"):
+                raise ValueError("intrinsic Psychology requires native profiles and NPC Concerns")
+            dxd_psychology.initialize_intrinsic(state["dxd"]["concerns"], state["dxd"]["traits"])
         if "activity" in rules:
             state["dxd"]["activity"] = dxd_conditions.activity_initial(derived["pc"]["attributes"], rules["activity"]["initial_awake_seconds"])
         for nid, profile in state["npcs"].items():
@@ -260,6 +264,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
             if rules.get("interpersonal_duress"):
                 profile["concerns"] = dxd_conditions.initial(profile["dxd_attributes"])
                 profile["concerns"]["capacity"]["resilience"] += profile.get("skills", {}).get("Grit", 0)
+                if rules.get("intrinsic_psychology"):
+                    dxd_psychology.initialize_intrinsic(profile["concerns"], profile["dxd_traits"])
     npc_agenda.validate(rules)
     settlement_activity.validate(rules)
     incidental_people.validate(rules)
@@ -767,6 +773,8 @@ def _step(state, rules, action, proposal=None, commitment=None):
     if commitment is not None:
         entry = dxd_commitment.record(state, a, primary_result)
         dxd_context.acquire_commitment_disability(state["dxd"], entry)
+        if entry["emotional_disability"]:
+            dxd_psychology.refresh_intrinsic(state["dxd"]["concerns"], state["dxd"]["traits"])
     if a.get("test", {}).get("interaction"):
         # Signed margin is the Test Effect; ordinary Demeanor limits still apply.
         change_demeanor(state, a["npc"], primary_result["margin"])

@@ -61,6 +61,12 @@ Ground duress in the actual PC's stakes, obligations, relationships, vulnerabili
 
 Allow competent preparation, support, retreat, safety, rest, recovery and accomplishments to relieve pressure under existing authority. Do not erase lasting Stress merely because immediate danger passes, nor block earned relief to sustain horror. Distinguish limitations of the current bounded Morale resolver from native rules; do not narrate unimplemented compulsory effects as committed actions. Fear! is not a cosmic nihilism or imported horror-mechanics template.
 
+## Psychological Disabilities and character-driven Scenes
+
+Review the actual PC and significant NPC native character records when composing consequential Scenes. A Disability is both a potential GM Hook and a native rule where its conditions apply. For the PC, voluntary Character Emphasis is a distinct player decision; do not infer acceptance from an ordinary action or compulsory penalty. Offer the actual adverse adjustment and XP opportunity when material, and use only supported operations. If no voluntary activation path is enabled, identify the current automatic approximation; do not pretend player consent was recorded. Do not award duplicate benefits or repeatedly farm a concern.
+
+For NPCs, reconcile actual Stress, minStress, Fear, POW, Grit, Disabilities, attachments and commitments with their circumstances. Use reviewed native effects and genuine independent behavior, not mandatory panic or arbitrary numeric pressure. A Psychology Disability contributes one intrinsic minStress per Trait, not per level; temporary, Distressing and Ameliorative sources require separate native eligibility. Distinguish the minimum from currently accumulated Stress and immediate Fear. No unsupported propagation, diagnosis or compulsory action may be narrated as committed. Significant NPC vulnerability is an input to independent Event development, not a universal condition of every actor.
+
 ## Nonhuman participants
 
 For an actualized monstrous or alien individual, reconcile its species-specific senses, physical capacities, objectives and observed behavior. Sapience, communication channel, accessible language or signals, willingness, comprehension and compatible objectives are independent. A social Test cannot establish a missing communication channel or compel willingness. Do not assume human Concerns, emotional categories, Trust, Loyalty or dialogue apply. Use existing actor operations only where the scenario authorizes them; otherwise identify the unsupported effect rather than fabricate it.
