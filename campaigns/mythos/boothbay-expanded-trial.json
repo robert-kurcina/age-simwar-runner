@@ -1844,7 +1844,8 @@
       "grant": [
         "pack_engaged"
       ],
-      "discovery": "At the edge of the occupied cover one animal closes to defensive contact. Its body obstructs your immediate retreat. You are within reach of its jaws; no bite has yet landed."
+      "discovery": "At the edge of the occupied cover one animal closes to defensive contact. Its body obstructs your immediate retreat. You are within reach of its jaws; no bite has yet landed.",
+      "available_until": "1927-10-14T23:59:00"
     }
   ],
   "resources": {
@@ -4397,7 +4398,8 @@
         "pack_warning_known"
       ],
       "excludes_flags": [
-        "pack_warning_withdrawn"
+        "pack_warning_withdrawn",
+        "pack_engaged"
       ],
       "objective": "Leave the animals' defended feeding area",
       "stakes": "Failure risks distress and fatigue. Detection or warning alone never establishes a bite.",
