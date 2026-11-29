@@ -49,8 +49,6 @@ def resolve(state, rules, action, digest):
     favor = dxd.automatic_favor(available=pc["favor"], maximum=policy["maximum"],
                                 significance=spec["significance"], desired=policy["desired"])
     net = mods["bonus"] - mods["penalty"] - condition - psychology["penalty"] - sum(x["penalty"] for x in contextual)
-    if action.get("danger_beat") and action["id"] == "beat:pack_disengage":
-        net += spec.get("disengagement_bonus", 0)
     bonus = min(policy["maximum"], max(0, net))
     penalty = max(0, -net)
     args = {"favor": favor, "bonus": bonus}
