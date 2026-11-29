@@ -1,13 +1,13 @@
 {
   "story_config": {
-    "title": "The Boothbay Incident: The Returning Tide",
-    "version": "2.0-candidate",
+    "title": "Boothbay",
+    "version": "2.1-naturalistic-candidate",
     "setting": {
       "time_period": "Prohibition Era (1927)",
       "date_range": "October 13-14, 1927",
       "location": "Boothbay Harbor, Maine (coastal fishing village near Portland)",
       "historical_context": "Post-WWI trauma, Prohibition corruption, period-appropriate social attitudes",
-      "atmosphere": "Ordinary coastal life disrupted by increasingly coherent ecological, biological and perceptual anomalies; human attachments and competing interpretations matter."
+      "atmosphere": "Ordinary coastal life disrupted by xenobiological ecological succession, uncertain physiological changes and technological asymmetry. Knowledge enables meaningful intervention; no metaphysical evil or predetermined doom."
     },
     "protagonist": {
       "role": "Journalist for Portland Press Herald",
@@ -45,30 +45,13 @@
       }
     },
     "antagonists": {
-      "primary_threat": "Cult of Dagon (infiltrated townsfolk and hybrids)",
-      "hybrid_characteristics": [
-        "Webbed fingers (progressive)",
-        "Gill-slits on neck (become visible during stress)",
-        "Vertical pupils in low light",
-        "Fluid, non-human gait",
-        "Saltwater dependency (freshwater causes cellular distress)"
-      ],
-      "transformation_mechanics": {
-        "vector": "Violet bioluminescent kelp filaments entering through skin/water ingestion",
-        "stages": [
-          "Stage 1: Peripheral unease around water sources (Turns 1-5)",
-          "Stage 2: Visual distortions (shadows move wrong, geometric vertigo) (Turns 6-10)",
-          "Stage 3: Physical changes (webbing, gill-slits visible) (Turns 11-15)",
-          "Stage 4: Consciousness dissolution (reality/vision indistinguishable) (Turns 16-20)"
-        ],
-        "containment": "Freshwater exposure slows but doesn't reverse transformation; complete immersion causes cellular unraveling"
-      },
+      "primary_threat": "Regional xenobiological intrusion and competing human responses",
       "key_npcs": [
         {
           "name": "Chief Burroughs",
-          "role": "Police Chief (cult enforcer)",
-          "secret": "Hybrid in late Stage 3; vertical pupils visible in daylight",
-          "motivation": "Protect town's 'heritage' through intimidation",
+          "role": "Police Chief",
+          "secret": "Conceals reports of physiological changes among members of the Tidal Communion; he has observed changes in his own skin but their cause remains unverified.",
+          "motivation": "Preserve order and prevent Gilman's experiments from endangering the town.",
           "attributes": {
             "Prowess": 3,
             "Physicality": 4,
@@ -89,9 +72,9 @@
         },
         {
           "name": "Mayor Gilman",
-          "role": "Town mayor (cult leader)",
-          "secret": "Inherited Deep One bloodline; coordinates transformations",
-          "motivation": "Prepare town for 'the Change' to join Y'ha-nthlei",
+          "role": "Mayor and Tidal Communion organizer",
+          "secret": "Promotes voluntary and increasingly coercive exposure to unfamiliar organisms as a means of adaptation.",
+          "motivation": "Advance biological adaptation and preserve municipal influence; believes the benefits justify the risks.",
           "attributes": {
             "Prowess": 2,
             "Physicality": 2,
@@ -106,16 +89,15 @@
               "Obsessed"
             ],
             "skills": [
-              "Politician",
-              "Cultist"
+              "Politician"
             ]
           }
         },
         {
           "name": "Mrs. Croft",
-          "role": "Sailor's Rest boarding house proprietor",
-          "secret": "Hybrid in Stage 4; gill-slits permanently open",
-          "motivation": "Harvest outsiders for transformation rituals",
+          "role": "Boarding house proprietor and Tidal Communion participant",
+          "secret": "Keeps living specimens in the basement and seeks subjects for exposure experiments; she attributes her own changes to symbiosis.",
+          "motivation": "Preserve perceived benefits of the association and recruit new participants.",
           "attributes": {
             "Prowess": 2,
             "Physicality": 3,
@@ -137,8 +119,8 @@
         {
           "name": "Eleanor",
           "role": "Harbor Diner waitress (potential ally)",
-          "secret": "Brother transformed last month; resists through freshwater discipline",
-          "motivation": "Protect remaining uncorrupted townsfolk; warn outsiders",
+          "secret": "Her brother developed unusual symptoms before disappearing; she has observed that some wet growth does poorly when dried.",
+          "motivation": "Protect relatives and neighbors, discover her brother's fate and warn outsiders.",
           "attributes": {
             "Prowess": 2,
             "Physicality": 1,
@@ -163,8 +145,8 @@
         {
           "name": "Elias Marsh",
           "role": "Retired fisherman (resistance)",
-          "secret": "Fighting infection through physical restraints and isolation",
-          "motivation": "Document truth before succumbing; leave evidence for others",
+          "secret": "Has observed progressive physiological symptoms after repeated coastal exposure; isolates himself to reduce risk to others.",
+          "motivation": "Document observations before illness prevents him from doing so.",
           "attributes": {
             "Prowess": 3,
             "Physicality": 3,
@@ -207,43 +189,48 @@
           "attributes": {},
           "traits": {}
         }
-      ]
+      ],
+      "biological_change": {
+        "observed": "Unusual tissue changes, altered respiration and sensory behavior reported by local witnesses. No confirmed ancestral hybridization.",
+        "hypotheses": "Acquired symbiosis or engineered biological modification; existing changes may predate the adventure.",
+        "limits": "No automatic transformation, supernatural compulsion, guaranteed reversal or unreviewed physiological effect."
+      }
     },
     "locations": [
       {
         "name": "Harbor Docks",
-        "features": "Fishing boats, census badge near Devil's Throat cave entrance",
-        "dangers": "Hybrid fishermen observing newcomers; contaminated tide pools"
+        "features": "Fishing boats, census badge near Devil's Throat cave entrance, unusual catch",
+        "dangers": "Wet substrates and unidentified organisms; ordinary occupational hazards"
       },
       {
         "name": "Harbor Diner",
-        "features": "Eleanor works here; gossip hub during lunch rush",
-        "dangers": "Cook is Stage 3 hybrid; food/water potentially contaminated"
+        "features": "Eleanor works here; local conversation during lunch",
+        "dangers": "Unverified reports of illness and uncertain water quality"
       },
       {
         "name": "Sailor's Rest Boarding House",
-        "features": "Room 5 (protagonist's room); census taker's abandoned suitcase",
-        "dangers": "Mrs. Croft searches rooms nightly; basement contains ritual space"
+        "features": "Room 5; abandoned luggage; basement specimen storage is private",
+        "dangers": "Croft may conceal exposure experiments; access is not automatic"
       },
       {
         "name": "Devil's Throat Sea Caves",
-        "features": "Accessible only at true low tide (2:14 AM per Portland almanac)",
-        "dangers": "Cult ritual site; bone mosaics; pool showing Y'ha-nthlei reflections"
+        "features": "Exterior observation point at low tide",
+        "dangers": "Tidal inundation, unstable footing and unfamiliar marine growth; interior unsupported"
       },
       {
         "name": "Creek Inlet South",
-        "features": "Violet kelp blooms; landward-moving crabs; Elias's shack",
-        "dangers": "Waterborne filaments; frog vortexes inducing compulsive behavior"
+        "features": "Glass Kelp colonies, shore-crab aggregation, Elias's shack",
+        "dangers": "Wet terrain, mobile aggregations and unfamiliar tracks"
       },
       {
-        "name": "Dagon's Bowl Stone Circle",
-        "features": "Ancient standing stones with spiral carvings; rainwater basin",
-        "dangers": "Shows compulsive visions; amplifies water-based infection"
+        "name": "The Hollow Crown",
+        "features": "Weathered stone circle surrounding a rainwater basin",
+        "dangers": "Thin-film optical effects, unknown cause; no automatic physiological consequence"
       },
       {
         "name": "Lighthouse (Western Point)",
-        "features": "Shortwave radio; freshwater well protected by copper piping",
-        "dangers": "Three creek crossings en route; cult patrols after midnight"
+        "features": "Radio and freshwater well",
+        "dangers": "Rough coastal approach and patrols; well safety not guaranteed"
       },
       {
         "name": "Town Hall",
@@ -259,33 +246,11 @@
         "name": "Medical Office",
         "features": "Examination room and confidential patient records",
         "dangers": "Uncertain illness and pressure to disclose"
-      },
-      {
-        "name": "Dagon's Bowl Stone Circle",
-        "features": "Ancient standing stones with spiral carvings; rainwater basin",
-        "dangers": "Disturbing reflections; no automatic compulsion or infection"
       }
     ],
-    "ecological_corruption": {
-      "water_vectors": [
-        "Groundwater contamination (wells, springs beyond Maiden's Tear)",
-        "Violet kelp filaments (attach to skin/clothing, pulse with infection rhythm)",
-        "Amphibian vectors (frogs with galaxy-specked eyes create compulsive vortexes)"
-      ],
-      "terrestrial_signs": [
-        "Pine trees growing in non-Euclidean spirals",
-        "Fungi pulsing with violet light matching victim's heartbeat",
-        "Absence of normal wildlife (no owls, rodents, insects near corruption zones)"
-      ],
-      "containment_zones": [
-        "Maiden's Tear spring (clean until October 13 evening)",
-        "Lighthouse well (protected by copper piping)",
-        "Freshwater streams flowing west (away from harbor)"
-      ]
-    },
     "narrative_arc": {
       "principle": "Independent events and decisions, not fixed turn phases. The Pivoton may pursue, change or abandon objectives; no compulsory climax.",
-      "source_boundary": "Original Boothbay premise retained. New people, institutions, phenomena and local topology are provisional authored adaptations, not historical or Fear! canon."
+      "source_boundary": "Canonical AIMythos Boothbay remains preserved separately; this author-directed naturalistic adaptation supersedes its borrowed mythology without revising the original source."
     },
     "victory_conditions": {
       "principle": "Preserve earned accomplishments and consequences; no optimal route or prescribed ending."
@@ -295,11 +260,47 @@
     },
     "dramatic_guidance": {
       "pivoton": "The journalist's profession, war experience, current objectives, witnessed conduct and actual relationships shape opportunities. Offer meaningful intervention now, not just clues to a later plot. Do not force feelings, motives, involvement, survival or a climax.",
-      "causal_basis": "The original source links ecological anomalies and transformations to a coastal influence. The catch, telephone anomaly, medical changes and basin reflection are newly authored observations whose precise mechanism remains unresolved. Similar rhythms and chronology may support hypotheses, not prove them. Do not invent a new cause to justify a twist.",
-      "independent_actors": "Vane protects the crew's livelihood; Hale protects patient confidence; Ruth values accurate records; Gilman favors the Change, Burroughs prioritizes secrecy and order, Croft seeks outsiders for ritual obligations. These private motivations are not actor-shared knowledge or completed plans. Use only accepted NPC operations and authored effects for consequential developments.",
+      "causal_basis": "The natural universe is not malicious. Unknown xenobiological origin and technological asymmetry are compatible with discovery, adaptation and coexistence. Existing populations predate the two-day adventure. No supernatural entities, magic, cosmic nihilism, telepathy or instantaneous complex mutations. Apparent anomalies are observations; establish mechanisms through evidence rather than inventing certainty.",
+      "independent_actors": "Vane protects crew wages; Hale protects patients; Ruth values accurate records; Gilman advocates adaptation through the Tidal Communion, Burroughs prioritizes order, Croft seeks participants for exposure. Animals pursue ecological needs, not human moral agendas. Distinguish colony signaling, aggregations and pack learning. No automatic hostility or coordinated invasion.",
       "choices": "Protecting the catch creates later observation opportunities at economic cost; neglect leaves the market clock running. Disclosing medical findings opens official inquiry and closes cooperation with Hale; earlier evidence persists. Acknowledging a broken assurance is optional and consequential. A successful relay is accomplishment, not mandatory ending. Do not manufacture automatic rescue, publication, transformation, arrest or persecution.",
-      "literary": "Braid perception, action, dialogue and permitted interiority. Contrast ordinary human warmth, humor, ingenuity and professional accomplishment with escalating strangeness. Revise at story, paragraph and sentence scales. Let revelations alter actionable options; never recite the private guide or force an intended scene.",
-      "scope": "Provisional adaptation, not canon certification. Existing DXD Morale and Stress resolve reviewed extraordinary perceptions. Infection, supernatural compulsion, cave interior and wider cult mechanics are unsupported. Do not improvise mechanical effects."
+      "literary": "Braid perception, action, dialogue and permitted interiority. Build scientific uncertainty, personal stakes and ordinary human warmth alongside genuine danger. Discoveries may enable adaptation, resistance or cooperation. No nihilistic conclusion, forced feelings, prescribed climax or plot armor.",
+      "scope": "Provisional naturalistic adaptation. Existing DXD Morale and Concerns represent distress from extraordinary perceptions. No full creature combat, infection or transformation resolver. Use only supported actions and committed effects; do not invent mechanical damage or biological capabilities."
+    },
+    "regional_ecology": {
+      "library": "frameworks/mythos/fear-zoology.json",
+      "active_species": [
+        "glass_kelp",
+        "knuckle_crab",
+        "ravelhound"
+      ],
+      "indirect_species": [
+        "threadmite",
+        "choir_frog",
+        "needlefish",
+        "lantern_medusa",
+        "borrower",
+        "walking_reef",
+        "pale_strider",
+        "bellback",
+        "sounding_mass"
+      ],
+      "basis": "Established local populations and modified habitat predating the investigation. Connected colony signaling, crab-mediated fragment dispersal and opportunistic predation are independent ecological processes. Unknown provenance is not evidence of coordinated invasion.",
+      "locality": {
+        "glass_kelp": [
+          "Harbor Docks",
+          "Creek Inlet South",
+          "The Hollow Crown"
+        ],
+        "knuckle_crab": [
+          "Harbor Docks",
+          "Creek Inlet South"
+        ],
+        "ravelhound": [
+          "Creek Inlet South",
+          "The Hollow Crown"
+        ]
+      },
+      "limits": "Indirect forms remain unconfirmed observations, not guaranteed regional populations. Only authored actions, flags and clocks create committed effects."
     }
   }
 }
