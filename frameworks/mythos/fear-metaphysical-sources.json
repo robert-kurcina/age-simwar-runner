@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "setting": "Fear!",
+  "authority": "Reviewed source references and admission limits. No independent mechanics, manifestations or cross-Frame travel rules.",
+  "source": {
+    "repository": "robert-kurcina/vault-fear",
+    "path": "book-rewrite/02_Master_Manuscript_Entries/01_Setting_and_Cosmology.md",
+    "blob_sha": "36274674a1356843889f496d5aecc973a4623705"
+  },
+  "mechanisms": {
+    "memsics": {
+      "label": "MEMSics",
+      "authority": "documented-premise",
+      "section": "Referee-only foundation: MEMSics and Frame Parallels / Panspermian event",
+      "established": [
+        "A Source Frame Earth underwent an approximately 40 kya panspermian impact carrying nanoganismal technorganic life.",
+        "MEMSics altered life on the Source Frame through accelerated adaptation and biological integration."
+      ],
+      "limits": [
+        "Not a universal cause of unusual organisms or mutations.",
+        "No common consciousness, universal host compatibility, instant complex transformation or guaranteed transmission.",
+        "Specific host, exposure and timescale must be established separately."
+      ],
+      "use": "A scenario may cite the premise; any specific alteration requires reviewed local mechanism and conditions."
+    },
+    "q_shift": {
+      "label": "Q-Shift",
+      "authority": "documented-premise",
+      "section": "Referee-only foundation: MEMSics and Frame Parallels / Q-Shift gates",
+      "established": [
+        "Autonomous processes on the affected parallel formed rotating gates connecting several dozen Frame Parallels.",
+        "Transfer permits biological exchange; introduced organisms can persist after a connection rotates.",
+        "Boothbay's offshore submerged aquatic cave contains a Q-Shift gate in the 1927 adventure Frame."
+      ],
+      "limits": [
+        "Topology, aperture, chronology, simultaneous connections and transport mechanics are not established.",
+        "Do not infer universal accessibility, knowledge, cause of every anomaly or an on-demand gate change.",
+        "Connection rotation does not erase established organisms."
+      ],
+      "use": "Boothbay's reviewed foundation may be cited; passage, manipulation or new introduction requires separately established constraints."
+    },
+    "t_shift": {
+      "label": "T-Shift",
+      "authority": "name-only",
+      "section": "Sources of Mystery"
+    },
+    "g_shift": {
+      "label": "G-Shift",
+      "authority": "name-only",
+      "section": "Sources of Mystery"
+    },
+    "l_shift": {
+      "label": "L-Shift",
+      "authority": "name-only",
+      "section": "Sources of Mystery"
+    },
+    "g_star_shift": {
+      "label": "G*-Shift",
+      "authority": "name-only",
+      "section": "Sources of Mystery"
+    }
+  }
+}
