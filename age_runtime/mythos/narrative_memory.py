@@ -61,6 +61,7 @@ def _build(db, state, public, revision, rules=None):
         for i, item in enumerate(public.get(field, [])):
             payload = item if isinstance(item, dict) else {"value": item}
             add(f"public:{kind}:{i}", kind, payload, encode(item), ("player", "gm"),
+                actors=(payload["npc"],) if kind == "agreement" else (),
                 turn=payload.get("turn"), location=payload.get("location"))
 
     # Separate public and private versions: do not share a row containing
@@ -198,3 +199,104 @@ def inspect_checkpoint(path, **filters):
     with closing(open_index(state, mythos.view(state, full_history=True),
                             mythos.digest(state), rules=rules)) as db:
         return {"revision": mythos.digest(state), "entries": retrieve(db, **filters)}
+
+
+def contextual(db, state, participants, *, limit=12):
+    """Rank existing records; no semantic inference or new authority.
+
+    Separate shared recollection from private continuity. Never use a
+    private record's content as a player-facing memory. Significance affects
+    selection only, not what the character actually knows.
+    """
+    if type(limit) is not int or not 2 <= limit <= 100:
+        raise ValueError("invalid contextual memory limit")
+    actors = set(participants) & set(state["npcs"])
+    location = state["location"]
+    salient = {e["id"] for e in state.get("dialogue", [])
+               if e.get("npc_reaction", {}).get("significance") or e.get("proposition")}
+    for e in state.get("emotional_episodes", []):
+        salient.update(e.get("claim_ids", []))
+    public = []
+    private = []
+    # Rank the whole eligible index before truncation, not a recent tail.
+    rows = db.execute("SELECT m.id,m.kind,m.turn,m.location,m.payload,a.scope "
+                      "FROM memory m JOIN audience a ON a.memory_id=m.id "
+                      "ORDER BY m.id,a.scope").fetchall()
+    for ident, kind, turn, loc, raw, scope in rows:
+        if scope == "gm" and not ident.startswith("gm:"):
+            continue
+        data = json.loads(raw)
+        linked = {r[0] for r in db.execute(
+            "SELECT actor FROM participant WHERE memory_id=?", (ident,))}
+        actor_match = bool(actors & linked)
+        local = loc is not None and loc == location
+        # A private off-scene exchange or actor is not context merely because
+        # its location matches the protagonist's present location.
+        if scope == "gm" and kind in ("private_actor", "private_dialogue", "proposition") and not actor_match:
+            continue
+        if kind == "mystery_thread":
+            # Latent threads never enter automatic retrieval.
+            if not data["pc_evidence"]:
+                continue
+            # Require an actual link to an actor-relevant proposition.
+            relevant = any(db.execute(
+                "SELECT 1 FROM participant WHERE memory_id=? AND actor=?",
+                ("gm:proposition:" + pid, actor)).fetchone()
+                for pid in data["pc_evidence"] for actor in actors)
+            if not relevant:
+                continue
+        elif not actor_match and not local:
+            continue
+        reasons = []
+        score = 0
+        if actor_match:
+            score += 8
+            reasons.append("participant")
+        if local:
+            score += 4
+            reasons.append("location")
+        if kind in ("dialogue", "private_dialogue") and data["id"] in salient:
+            score += 12
+            reasons.append("significant_exchange")
+        if kind == "agreement" and data.get("status") == "active":
+            score += 12
+            reasons.append("active_obligation")
+        if kind == "mystery_thread":
+            score += 10
+            reasons.append("encountered_thread")
+        if kind == "proposition":
+            score += 6
+            reasons.append("actor_knowledge")
+        if kind == "private_actor":
+            # Current actor profiles are already in the GM packet.
+            continue
+        if scope == "gm" and kind == "private_dialogue" and "pc" in linked:
+            # Shared dialogue is already eligible for public recollection.
+            # Preserve private annotations only when they are meaningful.
+            if not (data.get("npc_reaction") or data.get("proposition") or
+                    data.get("speaker_intent") in ("deceive", "fabricate")):
+                continue
+        record = {"id": ident, "kind": kind, "turn": turn, "location": loc,
+                  "data": data, "reasons": reasons}
+        (public if scope == "player" else private).append(
+            (-score, -(turn if turn is not None else -1), ident, record))
+    def select(items, cap):
+        return [item[3] for item in sorted(items, key=lambda x: x[:3])[:cap]]
+    # Reserve room for both scopes, then use spare capacity if one is empty.
+    pcap = min(len(public), (limit + 1) // 2)
+    gcap = min(len(private), limit - pcap)
+    pcap = min(len(public), limit - gcap)
+    return {"player_recollections": select(public, pcap),
+            "private_continuity": select(private, gcap),
+            "authority": ("Candidates only. Relevance is not truth, permission, "
+                          "or a mechanical bonus. Narrate only character-known information; "
+                          "do not reveal private selection reasons or interpretations.")}
+
+
+def contextual_projection(state, public, rules, participants, *, limit=12):
+    """Disposable projection; the full verified checkpoint remains authoritative."""
+    if state.get("ending"):
+        return {"player_recollections": [], "private_continuity": [],
+                "authority": "Adventure ended; no further gameplay."}
+    with closing(open_index(state, public, public["revision"], rules=rules)) as db:
+        return contextual(db, state, participants, limit=limit)
