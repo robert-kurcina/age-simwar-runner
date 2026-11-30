@@ -997,7 +997,11 @@ def apply_memory(state, event, memory):
     pc["memory_edits"].append({"turn": state["turn"], "event": event, "memory": memory})
 
 def _apply_narrative(state, rules, request):
-    pacing.control(state, rules, request)
+    if isinstance(request, dict) and request.get("kind") == "drama_award":
+        from age_runtime.mythos import drama_awards
+        drama_awards.record(state, request)
+    else:
+        pacing.control(state, rules, request)
     state["history"].append({"narrative": copy.deepcopy(request)})
 
 

@@ -31,6 +31,8 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
                                "capacity":dxd_drama.capacity(state["dxd"]["attributes"]),
                                "session":pool["session"],
                                "scene_instance":pacing.scene_instance(state)}
+        from age_runtime.mythos import drama_awards
+        scene_view["drama"]["award_candidates"] = drama_awards.candidates(state)
 
     if rules.get("danger_beats"):
         scene_view["danger"] = beats.available(state, rules)
