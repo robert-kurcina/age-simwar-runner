@@ -207,3 +207,85 @@ class LastDryRoadCandidateTests(unittest.TestCase):
         from age_runtime.mythos import morale_support
         with self.assertRaises(ValueError):
             morale_support.validate_recovery(rules)
+
+
+def relief_candidate():
+    """Review-only materialization; freeze a full story/rules pair before admission."""
+    draft = json.loads(PATH.read_text())
+    story, rules = draft["story"]["story_config"], draft["rules"]
+    variant = json.loads(PATH.with_name("last-dry-road-relief.json").read_text())
+    if story["version"] != variant["base_version"]:
+        raise ValueError("relief review inputs require reconciliation with base version")
+    profile = json.loads(PATH.with_name("last-dry-road-characters.json").read_text())["profiles"][variant["profile"]]
+    story["version"] += "-relief"
+    story["protagonist"] = variant["protagonist"]
+    story["dramatic_guidance"]["pivoton"] = "Support voluntary assistance, investigation, withdrawal and changed priorities; do not prescribe guilt or heroism."
+    rules["opening"] = variant["opening"]
+    rules["start_location"] = variant["start_location"]
+    rules["scene"]["initial_frame"] = variant["initial_frame"]
+    cfg = rules["dxd"]
+    cfg["attributes"] = profile["attributes"]
+    cfg["skills"] = profile["profile"]["proficiencies"]["skills"]
+    cfg["traits"] = profile["profile"]["proficiencies"]["traits"]
+    cfg["body_profiles"]["pc"] = profile["body"]
+    cfg["character_profiles"]["pc"] = profile["profile"]
+    cfg["character_profiles"]["pc"]["intrinsics"]["attribute_profile"] = "pc"
+    cfg["character_profiles"]["pc"]["properties"]["body_profile"] = "pc"
+    rules["actions"] = [a for a in rules["actions"] if a["id"] not in variant["remove_actions"]] + variant["add_actions"]
+    for guard in variant["edge_requires"]:
+        edge = next(e for e in rules["spatial"]["edges"] if (e["from"], e["to"]) == (guard["from"], guard["to"]))
+        edge["requires_flags"] = guard["requires_flags"]
+    return story, rules
+
+
+class LastDryRoadReliefTests(unittest.TestCase):
+    def setUp(self):
+        self.story, self.rules = relief_candidate()
+        self.sid = "last-dry-road-relief-review-only"
+
+    def load(self, sid):
+        self.assertEqual(sid, self.sid)
+        return copy.deepcopy(self.story), copy.deepcopy(self.rules)
+
+    def test_role_access_and_native_capability(self):
+        with patch.object(mythos, "load", self.load):
+            state = mythos.initial(self.sid, 17)
+            self.assertEqual(state["location"], "High Road Refuge")
+            self.assertEqual(state["inventory"], ["First aid supplies"])
+            self.assertEqual(state["dxd"]["skills"]["Medic > First aid"], 2)
+            self.assertEqual(state["dxd"]["skills"]["Persuade"], 2)
+            self.assertNotIn("Craft > Pump maintenance", state["dxd"]["skills"])
+            self.assertEqual(state["dxd"]["concerns"]["min_stress"], 2)
+            ids = {a["id"] for a in mythos.options(state, self.rules)}
+            self.assertFalse(ids & {"clear_intake", "consult_mercer", "inspect_intake",
+                                    "relief_inspect_intake", "move:Intake Platform"})
+            before = copy.deepcopy(state)
+            with self.assertRaises(ValueError):
+                mythos.step(state, "clear_intake")
+            self.assertEqual(state, before)
+            state = mythos.step(state, "ask_mercer_relief_access")
+            self.assertIn("relief_station_briefed", state["flags"])
+            self.assertNotIn("repair_authorized", state["flags"])
+            state = mythos.step(state, "relief_inspect_intake")
+            self.assertIn("obstruction_seen", state["flags"])
+            self.assertNotIn("drainage_restored", state["flags"])
+            mythos.verify(state)
+
+    def test_practical_preparation_is_not_rescue(self):
+        with patch.object(mythos, "load", self.load):
+            for seed in range(1, 41):
+                state = mythos.initial(self.sid, seed)
+                state = mythos.step(state, "prepare_refuge")
+                state = mythos.step(state, "ask_edith")
+                state = mythos.step(state, "assist_household")
+                if "household_departure_agreed" in state["flags"]:
+                    break
+            else:
+                self.fail("no agreement in bounded seed search")
+            state = mythos.step(state, "help_edith_prepare")
+            self.assertIn("relief_supplies_prepared", state["flags"])
+            self.assertIn("edith_belongings_prepared", state["flags"])
+            self.assertEqual(state["npcs"]["resident"]["location"], "Workers' Row")
+            self.assertNotIn("edith_arrival_confirmed", state["flags"])
+            self.assertNotIn("drainage_restored", state["flags"])
+            mythos.verify(state)

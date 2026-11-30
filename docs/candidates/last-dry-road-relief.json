@@ -1,0 +1,98 @@
+{
+  "status": "Unregistered alternative Pivoton review inputs; compile against draft-8; no catalog registration.",
+  "base_version": "draft-8",
+  "profile": "relief",
+  "protagonist": {
+    "role": "Relief worker",
+    "background": "Ruth Bennett has been asked to help residents make voluntary arrangements for moving to higher ground. Her personal commitments remain player-directed.",
+    "starting_inventory": [
+      "First aid supplies"
+    ],
+    "default_attributes": {},
+    "default_traits": {}
+  },
+  "opening": "At the refuge, you have first aid supplies and word of rising water near Workers' Row. Residents may need help arranging departure. The station crew is responsible for drainage; you have no assignment to operate or repair its machinery.",
+  "start_location": "High Road Refuge",
+  "initial_frame": "refuge",
+  "remove_actions": [
+    "inspect_intake",
+    "consult_mercer",
+    "clear_intake",
+    "observe_forager",
+    "observe_intake_response",
+    "accept_mercer_support"
+  ],
+  "add_actions": [
+    {
+      "id": "ask_mercer_relief_access",
+      "label": "Ask Mercer about the drainage situation and safe access",
+      "location": "Station Yard",
+      "npc": "foreperson",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "relief_station_briefed"
+      ],
+      "discovery": "Mercer reports the obstructed intake and threatened low road. He permits observation from the dry platform, not operation or repair of equipment."
+    },
+    {
+      "id": "relief_inspect_intake",
+      "label": "Observe the obstruction from the permitted dry platform",
+      "location": "Intake Platform",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "relief_station_briefed"
+      ],
+      "grant": [
+        "obstruction_seen"
+      ],
+      "discovery": "A wet branching mat obstructs the screen. Its appearance does not establish the condition of the pump."
+    },
+    {
+      "id": "prepare_refuge",
+      "label": "Arrange the first aid supplies and prepare a place for arriving residents",
+      "location": "High Road Refuge",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "relief_supplies_prepared"
+      ],
+      "discovery": "Your first aid supplies are ready for use. No injured person or treatment outcome has yet been established."
+    },
+    {
+      "id": "help_edith_prepare",
+      "label": "Offer practical help preparing Edith's belongings for departure",
+      "location": "Workers' Row",
+      "npc": "resident",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "household_needs_known",
+        "household_departure_agreed"
+      ],
+      "grant": [
+        "edith_belongings_prepared"
+      ],
+      "discovery": "With Edith's agreement you help prepare her belongings. She decides when to leave; neither departure nor arrival is established by this preparation."
+    }
+  ],
+  "limits": [
+    "No repair authority or pump Skill; no automatic first aid treatment or rescue.",
+    "Relief starting permission for refuge and public paths only; entering dry platform requires explicit briefing. Returning to yard remains possible. Shared environmental events and clocks are unchanged.",
+    "Walter is not instantiated as an autonomous NPC in this variant; station crew remains represented by Mercer and Pike. No independent repair is inferred. Curated Psychology requires player acceptance."
+  ],
+  "edge_requires": [
+    {
+      "from": "Station Yard",
+      "to": "Intake Platform",
+      "requires_flags": [
+        "relief_station_briefed"
+      ]
+    }
+  ]
+}
