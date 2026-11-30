@@ -10,7 +10,23 @@ from age_runtime.mythos import mythos, spatial
 PATH = Path(__file__).resolve().parents[1] / "docs/candidates/last-dry-road-configuration.json"
 
 
-class LastDryRoadCandidateTests(unittest.TestCase):
+class TerminalRehearsalMixin:
+
+    def assert_terminal(self, state, expected):
+        state = mythos.step(state, "depart")
+        self.assertEqual(state["ending"]["reason"], "depart")
+        for flag, value in expected.items():
+            self.assertEqual(state["ending"][flag], value)
+        self.assertEqual(mythos.options(state, self.rules), [])
+        before = copy.deepcopy(state)
+        with self.assertRaises(ValueError):
+            mythos.step(state, "wait:10")
+        self.assertEqual(state, before)
+        mythos.verify(state)
+        return state
+
+
+class LastDryRoadCandidateTests(TerminalRehearsalMixin, unittest.TestCase):
     def setUp(self):
         draft = json.loads(PATH.read_text())
         self.story = draft["story"]["story_config"]
@@ -90,7 +106,11 @@ class LastDryRoadCandidateTests(unittest.TestCase):
             route = next(a["route"] for a in mythos.options(state, self.rules)
                          if a["id"] == "move:Workers' Row")
             self.assertEqual(route["seconds"], 600)
-            mythos.verify(state)
+            state = mythos.step(state, "move:High Road Refuge")
+            self.assert_terminal(state, {"drainage_restored": True,
+                                         "low_route_closed": False,
+                                         "edith_arrival_confirmed": False,
+                                         "household_departure_agreed": False})
 
     def test_completed_edge_survives_later_closure(self):
         with patch.object(mythos, "load", self.load):
@@ -238,7 +258,7 @@ def relief_candidate():
     return story, rules
 
 
-class LastDryRoadReliefTests(unittest.TestCase):
+class LastDryRoadReliefTests(TerminalRehearsalMixin, unittest.TestCase):
     def setUp(self):
         self.story, self.rules = relief_candidate()
         self.sid = "last-dry-road-relief-review-only"
@@ -352,7 +372,13 @@ class LastDryRoadReliefTests(unittest.TestCase):
             state = mythos.step(state, "confirm_edith_arrival")
             self.assertIn("edith_arrival_confirmed", state["flags"])
             self.assertNotIn("drainage_restored", state["flags"])
-            mythos.verify(state)
+            while state["time"] < "1927-10-24T12:00:00":
+                state = mythos.step(state, "wait:30")
+            self.assert_terminal(state, {"drainage_restored": False,
+                                         "low_route_closed": True,
+                                         "edith_arrival_confirmed": True,
+                                         "edith_belongings_prepared": True,
+                                         "household_departure_agreed": True})
 
     def test_non_menu_local_survey_and_rejected_intent(self):
         with patch.object(mythos, "load", self.load):
@@ -370,4 +396,16 @@ class LastDryRoadReliefTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 mythos.step(state, impossible["action"], impossible)
             self.assertEqual(state, before)
-            mythos.verify(state)
+            for _ in range(2):
+                state = mythos.step(state, "wait:120")
+            self.assertIn("low_route_closed", state["flags"])
+            state = mythos.step(state, "move:Station Yard")
+            route = next(a["route"] for a in mythos.options(state, self.rules)
+                         if a["id"] == "move:Workers' Row")
+            self.assertEqual(route["seconds"], 3600)
+            state = mythos.step(state, "move:High Road Refuge")
+            self.assert_terminal(state, {"drainage_restored": False,
+                                         "low_route_closed": True,
+                                         "edith_arrival_confirmed": False,
+                                         "edith_belongings_prepared": False,
+                                         "household_departure_agreed": False})
