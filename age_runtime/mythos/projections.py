@@ -25,7 +25,7 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
     if "pacing" in state:
         scene_view["pacing"] = pacing.projection(state, rules)
     if rules.get("player_dice_allocation"):
-        scene_view["dice_options"] = dice_allocation.projection(state, rules, legal)
+        scene_view["dice_options"] = dice_allocation.projection(state, rules, legal, npc_available)
     if state.get("pending_morale"):
         hazard = state["pending_morale"]["compiled"]["morale_success"]
         spec = dxd_morale.specification(hazard["kind"], hazard["trigger"])
