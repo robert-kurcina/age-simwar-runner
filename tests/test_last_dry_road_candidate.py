@@ -37,6 +37,47 @@ class LastDryRoadCandidateTests(TerminalRehearsalMixin, unittest.TestCase):
         self.assertEqual(sid, self.sid)
         return copy.deepcopy(self.story), copy.deepcopy(self.rules)
 
+
+    def test_spectacle_is_independent_and_locally_observable(self):
+        with patch.object(mythos, "load", self.load):
+            state = mythos.initial(self.sid, 17)
+            state = mythos.step(state, "wait:120")
+            self.assertIn("coast_exposed", state["flags"])
+            self.assertNotIn("coast_extent_observed", state["flags"])
+            self.assertFalse(any("bands of translucent" in x for x in state["observations"]))
+            state = mythos.step(state, "observe_exposed_coast")
+            self.assertIn("coast_extent_observed", state["flags"])
+            state = mythos.step(state, "meet_alice")
+            state = mythos.step(state, "share_coast_observation")
+            self.assertIn("alice_coast_discussed", state["flags"])
+            self.assertNotIn("mercer_coast_warned", state["flags"])
+            state = mythos.step(state, "warn_mercer_coast")
+            self.assertIn("mercer_coast_warned", state["flags"])
+            self.assertNotIn("drainage_restored", state["flags"])
+            state = mythos.step(state, "move:High Road Refuge")
+            self.assert_terminal(state, {"coast_extent_observed": True,
+                                         "mercer_coast_warned": True,
+                                         "drainage_restored": False})
+
+    def test_daughter_is_independent_not_an_automatic_reunion(self):
+        with patch.object(mythos, "load", self.load):
+            state = mythos.initial(self.sid, 17)
+            self.assertEqual(state["npcs"]["daughter"]["location"], "High Road Refuge")
+            self.assertEqual(state["npcs"]["resident"]["location"], "Workers' Row")
+            self.assertEqual(state["npcs"]["daughter"]["concerns"]["min_stress"], 0)
+            state = mythos.step(state, "confirm_alice_location")
+            self.assertIn("alice_location_confirmed", state["flags"])
+            self.assertNotIn("edith_arrival_confirmed", state["flags"])
+            state = mythos.establish_step(state, {"npc_travel": {
+                "npc": "daughter", "destination": "Workers' Row",
+                "basis": "Alice independently decides to look for her mother."}})
+            state = mythos.step(state, "wait:60")
+            self.assertEqual(state["npcs"]["daughter"]["location"], "Workers' Row")
+            self.assertEqual(state["npcs"]["resident"]["location"], "Workers' Row")
+            self.assertNotIn("edith_arrival_confirmed", state["flags"])
+            self.assertNotIn("meet_alice", {a["id"] for a in mythos.options(state, self.rules)})
+            mythos.verify(state)
+
     def test_route_loss_and_dry_alternative(self):
         config = self.rules["spatial"]
         spatial.validate(config, self.rules["locations"])
@@ -102,6 +143,7 @@ class LastDryRoadCandidateTests(TerminalRehearsalMixin, unittest.TestCase):
             for _ in range(3):
                 state = mythos.step(state, "wait:120")
             self.assertNotIn("low_route_closed", state["flags"])
+            self.assertIn("coast_exposed", state["flags"])
             state = mythos.step(state, "move:Station Yard")
             route = next(a["route"] for a in mythos.options(state, self.rules)
                          if a["id"] == "move:Workers' Row")
