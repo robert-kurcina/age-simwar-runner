@@ -8,12 +8,14 @@
     "A route closure interrupts PC travel at the next clock boundary and retains the last completed node; no partial position or injury is inferred. A closure at the exact arrival boundary takes precedence. Occupational costs and native specializations remain provisional.",
     "Assuaging is voluntary safe quiet activity, not a new automatic Stress bonus. Mercer's one-time offered and accepted Leadership support is a provisional reviewed interaction. Index Minutes is piloted as nearest nonnegative R10 duration index; temporary floor relief ends with the episode. Author interpretation required before general activation.",
     "Reviewed local survey establishes only time spent observing the accessible surroundings, not new routes, safety guarantees or clues. Actual dialogue and acknowledged agreements can record voluntary arrangements; GM review must ground consent and emotional effects in the actual exchange. Independent NPC travel remains distinct from preparation.",
-    "Contextual DXD affordance: practical reassurance through demonstrated self-control may use PRE + Discipline; reasoned persuasion may use PRE + Persuade. Neither establishes consent beyond the adjudicated arrangement or permits controlling Edith."
+    "Contextual DXD affordance: practical reassurance through demonstrated self-control may use PRE + Discipline; reasoned persuasion may use PRE + Persuade. Neither establishes consent beyond the adjudicated arrangement or permits controlling Edith.",
+    "Standalone authored Frame baseline: Last Dry Road, 1927-10-24; no shared session continuity with Boothbay. Local Glass Kelp-like colony and Ravelhound occurrence are authored, not an assertion of canonical geographic distribution. Their precise origins and transfer history remain unestablished; no gate event or new biological power is required.",
+    "The fictional screened intake is accessible from a dry platform; the authored clearance action assumes safe access and an otherwise functioning drainage plant. If actual conditions invalidate those assumptions, no clearance success may be invented."
   ],
   "story": {
     "story_config": {
       "title": "The Last Dry Road",
-      "version": "draft-13",
+      "version": "draft-14",
       "setting": {
         "time_period": "1927",
         "date_range": "October 24, 1927",
@@ -60,7 +62,7 @@
       },
       "dramatic_guidance": {
         "pivoton": "Allow repair, assistance, retreat and changed priorities. Do not prescribe guilt or heroism.",
-        "scope": "Unregistered authored candidate. Hydrology, native occupational qualifications, timing and denizen occurrence require independent review."
+        "scope": "Unregistered authored candidate; standalone Frame baseline, local occurrence and simplified drainage clock are authored. Recovery interpretation and playable admission remain outstanding."
       }
     }
   },
