@@ -52,6 +52,11 @@ def reconcile_scene(state, rules):
     if state["pacing"]["scene"] not in eligible:
         change_scene(state, rules, eligible[0])
 
+def scene_instance(state):
+    """Monotonic occurrence identity, not a reusable Scene frame label."""
+    return len(state["pacing"]["scene_changes"])
+
+
 def current(state):
     p = state["pacing"]
     return next((x for x in p["spotlights"] if x["id"] == p["current"]), None)
@@ -62,10 +67,35 @@ def control(state, rules, request):
         raise ValueError("narrative control unavailable")
     p = state["pacing"]
     kind = request.get("kind")
-    if state["ending"] and kind not in ("complete", "abandon"):
+    if state["ending"] and kind not in ("complete", "abandon", "close_session"):
         raise ValueError("only closing an active Spotlight is allowed after ending")
-    if kind == "scene" and set(request) == {"kind", "id"}:
+    if kind == "close_session" and set(request) == {"kind", "confirmation"}:
+        if "drama" not in state["dxd"] or request["confirmation"] != "end game session":
+            raise ValueError("explicit game-session closure required")
+        if p["current"] is not None:
+            raise ValueError("close active Spotlight before game session")
+        from age_runtime.core import dxd_drama
+        # A checkpoint restore does not call this operation. Reject repeated
+        # closure at the same boundary rather than manufacture sessions.
+        pool = state["dxd"]["drama"]
+        if state["history"] and state["history"][-1] == {"narrative": request}:
+            raise ValueError("game session already closed")
+        dxd_drama.close_session(pool)
+    elif kind == "scene" and set(request) == {"kind", "id"}:
         change_scene(state, rules, request["id"])
+    elif kind == "new_scene" and set(request) == {"kind", "id", "basis"}:
+        # A genuine new occurrence of the same frame needs intervening play.
+        # Different-frame transitions retain existing pacing authority.
+        if "drama" not in state["dxd"] or request["id"] != p["scene"]:
+            raise ValueError("new Scene occurrence requires current frame and Drama Dice")
+        basis = request["basis"]
+        if not isinstance(basis, str) or not basis.strip() or len(basis) > 240 or any(ord(c) < 32 for c in basis):
+            raise ValueError("new Scene requires narrative basis")
+        last_turn = p["scene_changes"][-1]["turn"] if p["scene_changes"] else 0
+        if state["turn"] <= last_turn or p["current"] is not None:
+            raise ValueError("new Scene requires intervening play and closed Spotlight")
+        p["scene_changes"].append({"from":p["scene"],"to":p["scene"],
+                                   "turn":state["turn"],"at":state["time"],"basis":basis})
     elif kind == "open" and set(request) == {"kind", "id", "label"}:
         key, label = request["id"], request["label"]
         if (not isinstance(key, str) or not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", key)
@@ -77,6 +107,7 @@ def control(state, rules, request):
         p["spotlights"].append({"id": key, "label": label, "character": "pc",
                                 "opened_at": state["time"], "opened_turn": state["turn"],
                                 "opened_scene": p["scene"], "activities": [],
+                                **({"opened_scene_instance":scene_instance(state)} if "drama" in state["dxd"] else {}),
                                 "closed_at": None, "status": "active"})
         p["current"] = key
     elif kind in ("complete", "abandon") and set(request) == {"kind", "id"}:
@@ -105,7 +136,8 @@ def record(state, action):
     item = current(state)
     if item is not None:
         item["activities"].append({"turn": state["turn"], "action": action["id"],
-                                   "scene": p["scene"], "success": state["last_result"]["success"]})
+                                   "scene": p["scene"], "success": state["last_result"]["success"],
+                                   **({"scene_instance":scene_instance(state)} if "drama" in state["dxd"] else {})})
 
 def projection(state, rules):
     p = state["pacing"]
@@ -116,6 +148,7 @@ def projection(state, rules):
             "remaining_spotlights": max(0, p["target"] - used),
             "current_spotlight": active,
             "scene": {"id": p["scene"], "background": frame["background"],
+                      **({"instance":scene_instance(state)} if "drama" in state["dxd"] else {}),
                       "eligible_frames": eligible_scenes(state, rules)},
             "interval_seconds": p["interval_seconds"], "narrative_beats": p["narrative_beats"],
             "game_turns": state["turn"]}
