@@ -47,11 +47,18 @@ class SpecialistMetaplotTests(unittest.TestCase):
             "stance":"believes","intent":"sincere","proposition":"obs:gear","asserts":True})
         self.assertTrue(epistemic.sources(state, rules, "pc", "obs:gear"))
         self.assertIn("obs:gear", improvisation.thread_evidence(state, rules, "wet_ecology"))
+        candidates = npc_agency.adaptation_candidates(state, rules)
+        row = next(r for r in candidates if r["objective"] == "goal:gear")
+        self.assertIn({"kind":"test","id":"evt:gear"}, [c["source"] for c in row["candidates"]])
+        self.assertNotIn("objective_adaptation_candidates", mythos.view(state))
+        self.assertEqual(mythos.gm_context(state)["referee"]["objective_adaptation_candidates"],
+                         mythos.gm_context(state, compact=True)["referee"]["objective_adaptation_candidates"])
         review = {k:v for k,v in goal.items() if k != "goal"}
         review.update(operation="review", status="active", intention="Compare the gear with local practice",
                       sources=[{"kind":"test","id":"evt:gear"}])
         state = mythos.establish_step(state, {"npc_objective":review})
         self.assertEqual(npc_agency.project(state)["goal:gear"]["intention"], review["intention"])
+        self.assertFalse(any(r["objective"] == "goal:gear" for r in npc_agency.adaptation_candidates(state, rules)))
         mythos.verify(state)
 
 

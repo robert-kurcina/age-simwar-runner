@@ -237,6 +237,47 @@ def social_test(state, rules, request, npc_available, text):
                    "active_audit": audit_a, "target_audit": audit_b, "result": result,
                    "assessment": spec["success"] if result["passed"] else spec["failure"]})
 
+def adaptation_candidates(state, rules):
+    """Bounded private prompts, not a decision policy or inferred hostility.
+
+    Evidence is owned by the actor. A cue is not proof of relevance to a goal.
+    Review history, rather than a separate cursor, prevents repeated prompts
+    for an already cited source. No unseen PC action or shared faction mind.
+    """
+    if state.get("ending") or not rules.get("mystery_improvisation"):
+        return []
+    current = project(state)
+    result = []
+    for oid, goal in sorted(current.items()):
+        if goal["status"] not in ("active", "deferred"):
+            continue
+        nid = goal["npc"]
+        history = [e for e in state.get("npc_objectives", []) if e["id"] == oid]
+        used = {(r["kind"], r["id"]) for e in history for r in e["sources"]}
+        baseline = history[-1]
+        candidates = []
+        for c in state.get("dialogue", []):
+            if c["listener"] != nid or (c["at"], c["turn"]) < (baseline["at"], baseline["turn"]):
+                continue
+            ref = ("claim", c["id"])
+            if ref not in used and c.get("proposition"):
+                candidates.append({"kind":"received_account", "source":{"kind":ref[0], "id":ref[1]},
+                                   "proposition":c["proposition"], "at":c["at"]})
+        for e in linked_activities(state, oid):
+            if e["status"] not in ("completed", "interrupted", "prerequisite_unmet", "cancelled"):
+                continue
+            kind = "test" if e["status"] == "completed" and "test" in e else "activity"
+            if (kind, e["id"]) in used:
+                continue
+            candidates.append({"kind":"own_task_outcome", "source":{"kind":kind,"id":e["id"]},
+                               "status":e["status"], "assessment":e.get("assessment"),
+                               "passed":e.get("test", {}).get("result", {}).get("passed")})
+        if candidates:
+            result.append({"npc":nid, "objective":oid, "status":goal["status"],
+                           "intention":goal["intention"], "candidates":candidates[-6:]})
+    return result
+
+
 def projection(state):
     current = project(state)
     return {nid: {"objectives": [objective_context(state, e) for e in current.values() if e["npc"] == nid and e["status"] in ("active", "deferred")],
