@@ -49,6 +49,12 @@ def load(sid):
                 if hp != profile["calculated"]["hitpoints"]:
                     raise ValueError("invalid native denizen Hitpoints")
     rules = read(ROOT / entry["rules"])
+    if "metaphysical_sources" in rules:
+        from age_runtime.mythos import metaphysical_sources
+        library_path = ROOT.parents[1] / "frameworks/mythos/fear-metaphysical-sources.json"
+        library = read(library_path)
+        metaphysical_sources.validate_selection(rules["metaphysical_sources"], library)
+        story["metaphysical_context"] = metaphysical_sources.projection(rules["metaphysical_sources"], library)
     # A bounded native Trait-to-Narrative-Test binding, not creature combat.
     # Only authored unnoticed-movement approaches may opt into this mapping.
     for beat in rules.get("danger_beats", {}).values():

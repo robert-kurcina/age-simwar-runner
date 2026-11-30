@@ -222,6 +222,8 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     mysteries = mystery_graph.projection(state, rules)
     if mysteries is not None:
         packet["referee"]["mystery_graph"] = mysteries
+    if "metaphysical_context" in story:
+        packet["referee"]["metaphysical_sources"] = copy.deepcopy(story["metaphysical_context"])
     packet["referee"]["fidelity_review"] = fidelity_review(state)
     if compact:
         compact_history(packet)
