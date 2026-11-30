@@ -96,7 +96,8 @@ class PCLeverageTests(unittest.TestCase):
                     state = mythos.step(state, "observe")
                 except ValueError:
                     continue
-                if pc_leverage.acquired(state, rules, "catch") and not state["ending"]:
+                if (pc_leverage.acquired(state, rules, "catch") and not state["ending"]
+                        and mythos.npc_available(state, rules, {"npc":"vane","location":state["location"]})):
                     break
             else:
                 self.fail("no earned acquisition")
@@ -122,3 +123,6 @@ class PCLeverageTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 mythos.narrative_step(awarded, request)
             mythos.verify(awarded)
+            # Third-party disclosure is derived from a committed linked claim.
+            # A target-directed negotiation does not expose the secret.
+            self.assertNotIn("catch", awarded.get("leverage_exposure", {}))
