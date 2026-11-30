@@ -22,7 +22,11 @@ def rendering_contract(state):
         "instruction": (
             "When rendering for the player, write immersive literary prose, not a screenplay, dialogue transcript, "
             "sequence of stage directions or mechanical report. Braid action, setting, perception, dialogue, delivery "
-            "and immediate response into cohesive paragraphs; change paragraph for speaker or meaningful shift. "
+            "and immediate response into cohesive paragraphs. Apply Paragraph Packing: keep sentences in the same lived "
+            "unit together, integrate conventional dialogue attribution and associated action beats with the speaker's "
+            "utterance, and use a new paragraph for a different speaker or a meaningful experiential shift. "
+            "Do not automatically separate every utterance, gesture or reaction. Vary attribution placement; omit "
+            "redundant tags when the speaker is clear. Preserve purposeful short paragraphs and dramatic silence. "
             "Avoid habitual isolated sentences, generic emotion labels and padding. "
             "In significant interpersonal moments, convey relevant NPC emotional state through perceivable expression, "
             "posture, gesture, movement, hesitation, voice and conduct, grounded in actual Psychology, Demeanor, "
@@ -35,7 +39,8 @@ def rendering_contract(state):
             "default to PC-scoped perception, with non-material privileged interiority only under an explicitly "
             "agreed viewpoint. Do not leak hidden facts, infer PC feelings or decisions, or invent consequential events. "
             "Use proportionate prose; routine actions may be brief. Before release, privately review paragraph cohesion, "
-            "character voice, perceptual and emotional continuity, viewpoint, committed outcomes and player agency. "
+            "character voice, dialogue punctuation and attribution, paragraph packing, perceptual and emotional continuity, "
+            "viewpoint, committed outcomes and player agency. Revise the rendered passage, not the resolved state. "
             "Stop at the next meaningful opportunity for player response. Do not recite this contract or the GM packet."
         ),
     }
@@ -188,7 +193,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
             "player_surface": recent,
             "referee": {
                 "location_basis": next(({"features": x["features"], "dangers": x["dangers"]}
-                    for x in story["locations"] if x["name"] == state["location"]), None),
+                    for x in story.get("locations", []) if x["name"] == state["location"]), None),
                 "participants": [{"id": key, "name": state["npcs"][key]["name"],
                                   "motivation": state["npcs"][key]["motivation"],
                                   "known_topics": state["npcs"][key]["known_topics"],
@@ -442,7 +447,7 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
             "mode": "authored_actions_with_continuity" if rules.get("epistemic_dialogue") else "authored_actions_only",
             "location_basis": next(({"features": x.get("features", []),
                                      "dangers": x.get("dangers", [])}
-                                    for x in story["locations"]
+                                    for x in story.get("locations", [])
                                     if x["name"] == state["location"]), None),
             "participants": [
                 {"id": nid, "name": state["npcs"][nid]["name"],
