@@ -129,12 +129,17 @@ def validate_request(state, rules, request):
             raise ValueError("evidence already linked")
     elif op == "discover":
         _id(request["id"], "obs")
+        if request["id"] in epistemic.registry(state, rules):
+            raise ValueError("reuse existing proposition identity")
         _refs([request["thread"]], ids)
         _refs([request["commitment"]], set(commitments))
         if commitments[request["commitment"]]["thread"] != request["thread"]:
             raise ValueError("discovery requires commitment in the selected thread")
         _text(request["text"])
         _text(request["basis"])
+        if any(" ".join(spec["text"].casefold().split()) == " ".join(request["text"].casefold().split())
+               for spec in epistemic.registry(state, rules).values()):
+            raise ValueError("reuse existing observation or proposition")
         source = request["source"]
         local = state.get("local_records", [])
         if type(source) is not int or not 0 <= source < len(local):
@@ -165,6 +170,15 @@ def stimulus(state, item):
     return {**item, "idea": TABLES[item["category"]][index]}
 
 
+def observation_registry(state, rules):
+    """Earned observations share the proposition interface, not a new ledger."""
+    if not rules.get("mystery_improvisation"):
+        return {}
+    return {e["id"]: {"text": e["text"], "kind": "fact", "initial_knowers": [],
+                       "observation_source": e["source"]}
+            for e in records(state) if e["operation"] == "discover"}
+
+
 def public_discoveries(state):
     return [{"id": e["id"], "text": e["text"]}
             for e in records(state) if e["operation"] == "discover"]
@@ -182,6 +196,9 @@ def projection(state, rules):
         "evidence": [{**e, "kind": registry[e["proposition"]]["kind"],
                       "access": epistemic.sources(state, rules, "pc", e["proposition"])} for e in evidence],
         "discoveries": [e for e in records(state) if e["operation"] == "discover"],
+        "evidence_candidates": [{"id": pid, "kind": spec["kind"], "text": spec["text"]}
+                                for pid, spec in registry.items()
+                                if epistemic.sources(state, rules, "pc", pid)],
         "stimuli": [stimulus(state, d) for d in draws[-8:]],
         "stimulus_categories": list(TABLES),
         "remaining_records": LIMIT - len(records(state)),
