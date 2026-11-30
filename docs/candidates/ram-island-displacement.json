@@ -1,17 +1,18 @@
 {
-  "status": "Review-only draft-2; not registered or admitted. Opening Shift carrier and destination premise require explicit author review.",
+  "status": "Review-only draft-3; not registered or admitted. Opening Shift carrier and destination premise require explicit author review.",
   "assumptions": [
     "Source review: SH44SER 17_T-Shifting_Q-Shifting.md at d326c7f41646e9ffd3971af8fd41dd3f7955f8e4, blob b3f0300379a3ff63c10bea8860d0d10cea1e4547. One completed bounded technological Q-Shift preserves the travelers and skiff, not a transported piece of the origin Frame. No repeatability, active Gate, duplicate person, automatic Discordance or return permission.",
     "Opening displacement is an authored proposal, not an established canonical incident. Actual carrier, trigger and destination compatibility require author review. Destination resembles the remembered coastline but has independent history; precise Frame identifiers and historical geography remain provisional.",
     "Short same-day candidate replaces the legacy months-long compulsory transformation for this review only. Legacy IDs, files and checkpoints unchanged.",
     "Matteo and destination Ward and Bell are authored independent ordinary humans. Ward's resemblance to the uncle does not establish same identity. No forced familial relationship, rescue, emotion or native effect. Ward surname, Bell identity and portrayal newly authored.",
     "The station/harbor layout and record details are fictional abstractions. No new traversal resolver. Native character data reused from reviewed fixtures, not a complete current Core DXD character generation audit. Local shelter and joint inquiry are agreements only, not completed rescue.",
-    "Draft-2 maritime episode: fictional destination tender, shallow shoal, fog, existing local warning board and crew recognition; not actual Ram Island geography, historical incident or navigational instructions. Ward explicitly permits the limited warning activity. Tender approach begins at 09:00, grounding clock at 10:00 unless actual diversion occurs. Warning response takes ten minutes; Warning must finish before 09:50 (reviewed conservative cutoff), so response cannot coincide with grounding; the runtime snapshots eligible clocks at a shared boundary. No automatic harm, sinking, rescue or replacement catastrophe. Grounding/diversion observations and assistance receipt are local earned facts. The harbor office is on the same fictionalized dry-land island network, not an assumed walk to the mainland."
+    "Draft-2 maritime episode: fictional destination tender, shallow shoal, fog, existing local warning board and crew recognition; not actual Ram Island geography, historical incident or navigational instructions. Ward explicitly permits the limited warning activity. Tender approach begins at 09:00, grounding clock at 10:00 unless actual diversion occurs. Warning response takes ten minutes; Warning must finish before 09:50 (reviewed conservative cutoff), so response cannot coincide with grounding; the runtime snapshots eligible clocks at a shared boundary. No automatic harm, sinking, rescue or replacement catastrophe. Grounding/diversion observations and assistance receipt are local earned facts. The harbor office is on the same fictionalized dry-land island network, not an assumed walk to the mainland.",
+    "Draft-3: Teresa and Lucia, remembered address and incompatible destination reply are fictional authored material. Existing local communications are abstract; no cross-Frame messages or actual historical directory asserted. Matteo's agreement is required for submitting his personal address inquiry. The player may read the reply without Matteo learning it; actual dialogue action is separate. NPC travel uses reviewed dry-land topology and a GM-established independent decision, not automatic travel or a player command. Ordinary record-taking creates neither proof nor police authority. Prior tender pressure wording removed because scene pressure only supports positive flag conditions and would remain stale after diversion or grounding."
   ],
   "story": {
     "story_config": {
       "title": "The Keeper at Ram Island — The Unfamiliar Light",
-      "version": "review-draft-2",
+      "version": "review-draft-3",
       "setting": {
         "time_period": "1926-08-28",
         "location": "Fictionalized Ram Island and adjacent harbor, destination Frame",
@@ -35,7 +36,7 @@
             "name": "Matteo",
             "role": "Supply boat operator",
             "motivation": "Protect his own household, preserve the boat, find credible assistance without surrendering control.",
-            "secret": "He remembers his own household on the origin coast; no further secret established.",
+            "secret": "Remembers his wife Teresa and daughter Lucia at their home on the origin coast. Does not know their current circumstances or any destination counterparts.",
             "attributes": {},
             "traits": {},
             "portrayal": {
@@ -93,7 +94,7 @@
         },
         {
           "name": "Harbor Office",
-          "features": "Local harbor records and a public counter. The office has an ordinary local message arrangement with harbor boat operators.",
+          "features": "Local harbor records and a public counter. The office has an ordinary local message arrangement with harbor boat operators. An ordinary local directory and message arrangement permit a bounded address inquiry; records do not establish origin identity.",
           "dangers": "No extraordinary hazard established."
         }
       ],
@@ -102,7 +103,8 @@
         "personal": "The destination keeper is a distinct person. The origin uncle's fate is unknown. Matteo is an independent displaced traveler with his own household; neither automatic loyalty nor compulsory reunion. Let the player choose what matters.",
         "literary": "Use persistent portrayal and Paragraph Packing. Ground emotions in observed behavior, actual knowledge and relationships; never prescribe PC grief or identity.",
         "limits": "Authored provisional destination geography and station records, not real historical claims. No supernatural transformation, automatic Discordance, coerced identity, fabricated rescue or compulsory ending.",
-        "maritime_duty": "A destination tender approaches a shoal in worsening visibility independently of the inquiry. Ward knows the local warning arrangement; the visitor has station experience but no destination station authority until Ward agrees. The already-established shore signal can be displayed from the public approach under his permission. It is a fictional local convention understood by this crew, not an actual nautical signaling instruction. The crew independently responds after a delay. Without timely warning, the tender grounds on a shallow shoal; no injury, sinking or death is established. A request for assistance is distinct from actual delivery or rescue. Do not manufacture a replacement disaster when the warning succeeds. The keeper may investigate, intervene, assist Matteo or conclude the inquiry."
+        "maritime_duty": "A destination tender approaches a shoal in worsening visibility independently of the inquiry. Ward knows the local warning arrangement; the visitor has station experience but no destination station authority until Ward agrees. The already-established shore signal can be displayed from the public approach under his permission. It is a fictional local convention understood by this crew, not an actual nautical signaling instruction. The crew independently responds after a delay. Without timely warning, the tender grounds on a shallow shoal; no injury, sinking or death is established. A request for assistance is distinct from actual delivery or rescue. Do not manufacture a replacement disaster when the warning succeeds. The keeper may investigate, intervene, assist Matteo or conclude the inquiry.",
+        "household": "Matteo remembers his wife Teresa and their daughter Lucia at an address on the origin coast. These are his remembered family, not proven destination counterparts. He may independently go to the harbor office or remain with the skiff, depending on his own priorities and the actual exchange. The destination office holds an ordinary directory and receives a dated local reply through an existing message arrangement. A matching street address occupied by a different household is not proof of death, erasure, duplication or a means of return. Do not narrate Matteo receiving the reply merely because the player reads it; local confirmation or actual communication is required. He may reject the implication, seek further evidence, accept assistance or leave; no fixed grief response. The clerk may record their account as an unverified report, not certify their identity or detention. No automatic police escalation or loss of possessions."
       }
     }
   },
@@ -134,7 +136,11 @@
         "public_role": "Supply boat operator",
         "location": "Landing",
         "known_topics": [],
-        "reference_rating": 3
+        "reference_rating": 3,
+        "eligible_locations": [
+          "Landing",
+          "Harbor Office"
+        ]
       },
       "keeper": {
         "source_name": "Alistair Ward",
@@ -575,6 +581,125 @@
         "requires_flags": [
           "assistance_received"
         ]
+      },
+      {
+        "id": "ask_matteo_household",
+        "label": "Ask Matteo whom he hopes to contact",
+        "location": "Landing",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "household_account"
+        ],
+        "discovery": "Matteo names his wife Teresa and daughter Lucia and gives their remembered address. He wants to know whether a local message can reach them.",
+        "npc": "matteo",
+        "requires_flags": [
+          "matteo_account"
+        ]
+      },
+      {
+        "id": "submit_household_inquiry",
+        "label": "With Matteo's agreement, ask Bell to inquire about his remembered address",
+        "location": "Harbor Office",
+        "minutes": 15,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "household_inquiry_sent"
+        ],
+        "discovery": "Bell accepts the address and sends a local inquiry. She records the family's names as supplied by Matteo, not as verified identities.",
+        "npc": "clerk",
+        "requires_flags": [
+          "household_account",
+          "contact_arranged"
+        ]
+      },
+      {
+        "id": "read_household_reply",
+        "label": "Ask Bell for the local address reply",
+        "location": "Harbor Office",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "household_reply_read"
+        ],
+        "discovery": "Bell shows the reply: a different household is reported at the remembered address, with no matching names in the consulted record. The reply concerns this locality only and does not establish what happened to Teresa or Lucia.",
+        "npc": "clerk",
+        "requires_flags": [
+          "household_reply_received"
+        ]
+      },
+      {
+        "id": "share_household_reply_landing",
+        "label": "Tell Matteo what the local reply actually says",
+        "location": "Landing",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "matteo_reply_shared"
+        ],
+        "discovery": "You relay the limited local reply to Matteo. He has heard the reported discrepancy; his interpretation, feelings and next decision remain his own.",
+        "npc": "matteo",
+        "requires_flags": [
+          "household_reply_read"
+        ],
+        "excludes_flags": [
+          "matteo_reply_shared"
+        ]
+      },
+      {
+        "id": "share_household_reply_office",
+        "label": "Tell Matteo what the local reply actually says",
+        "location": "Harbor Office",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "matteo_reply_shared"
+        ],
+        "discovery": "You relay the limited local reply to Matteo. He has heard the reported discrepancy; his interpretation, feelings and next decision remain his own.",
+        "npc": "matteo",
+        "requires_flags": [
+          "household_reply_read"
+        ],
+        "excludes_flags": [
+          "matteo_reply_shared"
+        ]
+      },
+      {
+        "id": "meet_matteo_office",
+        "label": "Speak with Matteo at the harbor office",
+        "location": "Harbor Office",
+        "minutes": 5,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "matteo_office_met"
+        ],
+        "discovery": "Matteo is present at the harbor office. His arrival does not establish any reply, reunion or agreement.",
+        "npc": "matteo"
+      },
+      {
+        "id": "record_displaced_account",
+        "label": "Ask Bell to preserve your account as an unverified statement",
+        "location": "Harbor Office",
+        "minutes": 15,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "account_recorded"
+        ],
+        "discovery": "Bell records your account and the discrepancy you describe as an unverified statement. It is neither a certified identity nor an official finding of wrongdoing or displacement.",
+        "npc": "clerk",
+        "requires_any_flags": [
+          "light_discrepancy",
+          "keeper_discrepancy",
+          "register_discrepancy",
+          "household_reply_read"
+        ]
       }
     ],
     "events": [
@@ -609,7 +734,13 @@
       "diversion_observed": "diversion_observed",
       "grounding_observed": "grounding_observed",
       "assistance_requested": "assistance_requested",
-      "assistance_receipt_confirmed": "assistance_receipt_confirmed"
+      "assistance_receipt_confirmed": "assistance_receipt_confirmed",
+      "household_account": "household_account",
+      "household_inquiry_sent": "household_inquiry_sent",
+      "household_reply_read": "household_reply_read",
+      "matteo_reply_shared": "matteo_reply_shared",
+      "matteo_office_met": "matteo_office_met",
+      "account_recorded": "account_recorded"
     },
     "spatial": {
       "zones": {
@@ -702,14 +833,9 @@
         "Landing": "The skiff is moored at dry steps; the unfamiliar lantern is visible.",
         "Lighthouse": "The tower can be viewed from its public approach. The station's shore lookout is accessible only with Ward's permission.",
         "Station Cottage": "The destination keeper occupies this dwelling.",
-        "Harbor Office": "A public counter provides ordinary local record access by request. The clerk can arrange a local request for assistance, not command a rescue."
+        "Harbor Office": "A public counter provides ordinary local record access by request. The clerk can arrange a local request for assistance, not command a rescue. Bell can record an unverified account and seek a local address reply."
       },
-      "pressure": [
-        {
-          "flag": "tender_risk_observed",
-          "text": "The approaching tender has little time before reaching the shoal. Ward's authorization and a recognizable warning would be needed for a timely intervention."
-        }
-      ],
+      "pressure": [],
       "initial_frame": "arrival",
       "frames": {
         "arrival": {
@@ -740,9 +866,26 @@
             "register_discrepancy",
             "displacement_hypothesis"
           ],
-          "related": [],
+          "related": [
+            "household"
+          ],
           "clocks": [],
           "review": "Do not identify the Shift mechanism or claim access to home from these observations. Ward is not the origin uncle; appearance is not proof of identity."
+        },
+        "household": {
+          "question": "Can Matteo establish contact with the people he remembers?",
+          "depth": "personal",
+          "evidence": [
+            "household_account",
+            "household_reply_read"
+          ],
+          "related": [
+            "displacement"
+          ],
+          "clocks": [
+            "household_reply"
+          ],
+          "review": "The address discrepancy is local testimony, not proof of family death, origin erasure or counterpart identity. Respect Matteo's independent interpretation and decisions."
         }
       }
     },
@@ -775,6 +918,20 @@
         "text": "The compared discrepancies support a provisional different-history hypothesis.",
         "kind": "report",
         "flag": "displacement_hypothesis",
+        "initial_knowers": []
+      },
+      "household_account": {
+        "text": "Matteo recalls Teresa and Lucia at an address on his remembered coast.",
+        "kind": "report",
+        "flag": "household_account",
+        "initial_knowers": [
+          "matteo"
+        ]
+      },
+      "household_reply_read": {
+        "text": "The local reply reports different occupants and no matching names in the consulted record.",
+        "kind": "report",
+        "flag": "household_reply_read",
         "initial_knowers": []
       }
     },
@@ -840,6 +997,24 @@
           ]
         },
         "observation": "The clerk receives acknowledgment that the request reached a local boat operator. No departure or rescue is confirmed."
+      },
+      "household_reply": {
+        "name": "Local address reply reaches office",
+        "source": "Ordinary local inquiry relayed by Bell",
+        "segments": 1,
+        "interval_seconds": 3600,
+        "requires_flags": [
+          "household_inquiry_sent"
+        ],
+        "grant": [
+          "household_reply_received"
+        ],
+        "visibility": {
+          "locations": [
+            "Harbor Office"
+          ]
+        },
+        "observation": "A reply to the address inquiry reaches Bell's office. Its contents have not yet been requested or shared."
       }
     },
     "fear_cascades": {
@@ -862,8 +1037,24 @@
           "actor": "Nora Bell to local boat operator",
           "basis": "Clerk agrees to relay an actual grounding report and requests assistance",
           "gm_review": "Receipt only. No boat dispatched, crew consent, rescue, arrival or automatic wider knowledge."
+        },
+        "household_reply": {
+          "domain": "disclosure",
+          "actor": "Local message recipient and Nora Bell",
+          "basis": "Matteo's voluntary joint inquiry and actual address request",
+          "gm_review": "Only the reply's receipt is established by the clock. Read and communicate separately. No origin communication, proof of loss, automatic knowledge or emotional change."
         }
       }
-    }
+    },
+    "npc_temporal": {
+      "initial_awake_seconds": {
+        "matteo": 0,
+        "keeper": 0,
+        "clerk": 0
+      }
+    },
+    "npc_travel": true,
+    "narrative_establishment": true,
+    "npc_objective_continuity": true
   }
 }
