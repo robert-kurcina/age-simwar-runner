@@ -3,24 +3,25 @@
   "assumptions": [
     "Fictional site and simplified drainage model; timing not historical tide prediction.",
     "Two separately materialized curated protagonist variants; relief overlay retains distinct permissions.",
-    "Edith can independently travel on the ungated high route using reviewed GM NPC travel; confirm her actual arrival locally. Daughter not modeled as an actor; no household rescue or casualty claim.",
+    "Edith and adult daughter Alice have separately established locations, objectives and travel eligibility. Alice starts at refuge; neither receives automatic knowledge, movement or reunion from the other's state. No household rescue or casualty claim.",
     "Provisional authored local observation of connected growth contracting after disturbance uses native Shock (Surprise), not automatic Fear from unfamiliar fauna. No attack, diagnosis or new biological mechanism inferred.",
     "A route closure interrupts PC travel at the next clock boundary and retains the last completed node; no partial position or injury is inferred. A closure at the exact arrival boundary takes precedence. Occupational costs and native specializations remain provisional.",
     "Assuaging is voluntary safe quiet activity, not a new automatic Stress bonus. Mercer's one-time offered and accepted Leadership support is a provisional reviewed interaction. Index Minutes is piloted as nearest nonnegative R10 duration index; temporary floor relief ends with the episode. Author interpretation required before general activation.",
     "Reviewed local survey establishes only time spent observing the accessible surroundings, not new routes, safety guarantees or clues. Actual dialogue and acknowledged agreements can record voluntary arrangements; GM review must ground consent and emotional effects in the actual exchange. Independent NPC travel remains distinct from preparation.",
     "Contextual DXD affordance: practical reassurance through demonstrated self-control may use PRE + Discipline; reasoned persuasion may use PRE + Persuade. Neither establishes consent beyond the adjudicated arrangement or permits controlling Edith.",
     "Standalone authored Frame baseline: Last Dry Road, 1927-10-24; no shared session continuity with Boothbay. Local Glass Kelp-like colony and Ravelhound occurrence are authored, not an assertion of canonical geographic distribution. Their precise origins and transfer history remain unestablished; no gate event or new biological power is required.",
-    "The fictional screened intake is accessible from a dry platform; the authored clearance action assumes safe access and an otherwise functioning drainage plant. If actual conditions invalidate those assumptions, no clearance success may be invented."
+    "The fictional screened intake is accessible from a dry platform; the authored clearance action assumes safe access and an otherwise functioning drainage plant. If actual conditions invalidate those assumptions, no clearance success may be invented.",
+    "Draft-15 authored spectacle: 10:00 exposure of pre-existing colonies at a separate sheltered coastal margin, not a consequence of pump operation or instant growth. Visible from refuge only; later local inspection remains available. Timing is fictional; no actual tide prediction or regional ecological collapse. Player can observe, communicate or ignore; warnings are bounded acknowledged reports, not control of institutional response."
   ],
   "story": {
     "story_config": {
       "title": "The Last Dry Road",
-      "version": "draft-14",
+      "version": "draft-15",
       "setting": {
         "time_period": "1927",
         "date_range": "October 24, 1927",
         "location": "Fictional coastal settlement, Maine region",
-        "atmosphere": "Practical responsibility under rising water; unfamiliar ecology and competing human priorities."
+        "atmosphere": "Practical responsibility under rising water; familiar coast revealed as unfamiliar habitat; human warmth and competing duties."
       },
       "protagonist": {
         "role": "Maintenance fitter",
@@ -57,12 +58,21 @@
             "secret": "No additional secret established.",
             "attributes": {},
             "traits": {}
+          },
+          {
+            "name": "Alice Shaw",
+            "role": "Resident helping at refuge",
+            "motivation": "Help prepare the refuge, then decide whether to return for her mother; wants her mother to keep her livelihood and dignity.",
+            "secret": "Already at refuge at opening; no knowledge of Edith's later movement until communicated or witnessed.",
+            "attributes": {},
+            "traits": {}
           }
         ]
       },
       "dramatic_guidance": {
         "pivoton": "Allow repair, assistance, retreat and changed priorities. Do not prescribe guilt or heroism.",
-        "scope": "Unregistered authored candidate; standalone Frame baseline, local occurrence and simplified drainage clock are authored. Recovery interpretation and playable admission remain outstanding."
+        "scope": "Unregistered authored candidate; standalone Frame baseline, local occurrence and simplified drainage clock are authored. Recovery interpretation and playable admission remain outstanding.",
+        "spectacle": "A fixed morning exposure of existing extensive wet colonies is perceptible from the refuge overlook; not caused by the pump and not a new growth event. Establish scale through familiar landmarks, ordinary human reactions and practical decisions. Local repair remains meaningful. Alice is an independent adult with a separate location and objective; do not assume knowledge or reunion. Let relationships develop through actual encounters, assistance and voluntary choices. No forced emotion or regional catastrophe."
       }
     }
   },
@@ -84,7 +94,8 @@
     "relationships": {
       "foreperson": 0,
       "assistant": 0,
-      "resident": 0
+      "resident": 0,
+      "daughter": 0
     },
     "npcs": {
       "foreperson": {
@@ -110,6 +121,17 @@
         "eligible_locations": [
           "Workers' Row",
           "High Road Refuge"
+        ]
+      },
+      "daughter": {
+        "source_name": "Alice Shaw",
+        "public_role": "Resident helping at refuge",
+        "location": "High Road Refuge",
+        "known_topics": [],
+        "reference_rating": 3,
+        "eligible_locations": [
+          "High Road Refuge",
+          "Workers' Row"
         ]
       }
     },
@@ -191,7 +213,7 @@
         "grant": [
           "household_needs_known"
         ],
-        "discovery": "Edith wants her daughter safely on high ground and asks for assistance with their belongings.",
+        "discovery": "Edith wants to know whether Alice reached the refuge, and asks for help preparing belongings before she leaves. She has not personally confirmed Alice's location.",
         "interval_seconds": 600,
         "activity": "active"
       },
@@ -257,7 +279,7 @@
         "grant": [
           "edith_arrival_confirmed"
         ],
-        "discovery": "Edith is here at the refuge. Her presence alone does not establish her daughter's whereabouts."
+        "discovery": "Edith is here at the refuge. Her presence does not by itself establish Alice's current location or a reunion."
       },
       {
         "id": "observe_intake_response",
@@ -331,6 +353,80 @@
           "edith_belongings_prepared"
         ],
         "discovery": "With Edith's agreement you help prepare her belongings. She decides when to leave; neither departure nor arrival is established."
+      },
+      {
+        "id": "observe_exposed_coast",
+        "label": "Look across the exposed coastal margin",
+        "location": "High Road Refuge",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "coast_extent_observed"
+        ],
+        "discovery": "Translucent connected branches span multiple wet patches among familiar rocks and moorings. Their visible extent exceeds the station screen; no regional census, toxicity or growth rate is established.",
+        "requires_flags": [
+          "coast_exposed"
+        ]
+      },
+      {
+        "id": "meet_alice",
+        "label": "Speak with Alice about the refuge and her mother",
+        "location": "High Road Refuge",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "alice_met_at_refuge"
+        ],
+        "discovery": "Alice says she came early to help prepare a place for neighbors. She is concerned that leaving the house will cost her mother more than a morning's work. She asks what you have actually heard from Edith.",
+        "npc": "daughter"
+      },
+      {
+        "id": "share_coast_observation",
+        "label": "Show Alice the exposed growth from the overlook",
+        "location": "High Road Refuge",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "alice_coast_discussed"
+        ],
+        "discovery": "You and Alice look out across the exposed margin. She recognizes the familiar moorings and says she had not realized the growth extended so far. She asks what can be done without sending anyone onto the wet shore.",
+        "npc": "daughter",
+        "requires_flags": [
+          "coast_extent_observed",
+          "alice_met_at_refuge"
+        ]
+      },
+      {
+        "id": "warn_mercer_coast",
+        "label": "Report the observed extent of growth to Mercer",
+        "location": "Station Yard",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "mercer_coast_warned"
+        ],
+        "discovery": "You report the observed growth extent. Mercer acknowledges the report and says he will keep the crew on assigned dry-side work; no regional investigation or authority response has been established.",
+        "npc": "foreperson",
+        "requires_flags": [
+          "coast_extent_observed"
+        ]
+      },
+      {
+        "id": "confirm_alice_location",
+        "label": "Confirm Alice is at the refuge",
+        "location": "High Road Refuge",
+        "minutes": 5,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "alice_location_confirmed"
+        ],
+        "discovery": "Alice is here at the refuge. This confirms her own location, not Edith's location or any household reunion.",
+        "npc": "daughter"
       }
     ],
     "events": [
@@ -340,6 +436,17 @@
         "grant": [
           "forager_present"
         ]
+      },
+      {
+        "id": "coast_exposure",
+        "at": "1927-10-24T10:00:00",
+        "grant": [
+          "coast_exposed"
+        ],
+        "locations": [
+          "High Road Refuge"
+        ],
+        "observation": "Beyond the exposed coastal margin, bands of translucent branching growth gleam across the shallows between familiar rocks and moorings. What looked like a clogged screen belongs to a much larger local phenomenon."
       }
     ],
     "event_clocks": {
@@ -365,7 +472,10 @@
       "household_departure_agreed": "household_departure_agreed",
       "low_route_closed": "low_route_closed",
       "edith_arrival_confirmed": "edith_arrival_confirmed",
-      "edith_belongings_prepared": "edith_belongings_prepared"
+      "edith_belongings_prepared": "edith_belongings_prepared",
+      "coast_extent_observed": "coast_extent_observed",
+      "mercer_coast_warned": "mercer_coast_warned",
+      "alice_location_confirmed": "alice_location_confirmed"
     },
     "setting": "Fear!",
     "resolution": "dxd",
@@ -445,6 +555,17 @@
           "POW": 6,
           "STR": 7,
           "FOR": 7
+        },
+        "daughter": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 8,
+          "KNO": 7,
+          "PRE": 8,
+          "POW": 7,
+          "STR": 7,
+          "FOR": 7
         }
       },
       "body_profiles": {
@@ -508,6 +629,23 @@
             "KNO": 8,
             "PRE": 8,
             "POW": 6,
+            "STR": 7,
+            "FOR": 7
+          },
+          "stature": 47,
+          "build": 48,
+          "trade": "Service",
+          "affinity": "KNO"
+        },
+        "daughter": {
+          "attribute_rolls": {
+            "CCA": 6,
+            "RCA": 6,
+            "REF": 8,
+            "INT": 8,
+            "KNO": 7,
+            "PRE": 8,
+            "POW": 7,
             "STR": 7,
             "FOR": 7
           },
@@ -699,6 +837,42 @@
             "body_profile": "resident",
             "derived_attributes": "runtime"
           }
+        },
+        "daughter": {
+          "background": {
+            "age_years": 19,
+            "current_region": "Maine, United States",
+            "current_settlement": "Fictional coastal settlement",
+            "heritage": "Earth Human"
+          },
+          "intrinsics": {
+            "species": "Human",
+            "lineage": "Earth Human",
+            "trade": "Service",
+            "profession": "Resident",
+            "professional_rank": 0,
+            "attribute_profile": "daughter",
+            "pml": null
+          },
+          "proficiencies": {
+            "skills": {
+              "Labor > Household": 1,
+              "Discipline": 1
+            },
+            "traits": {},
+            "languages": {
+              "English": null
+            }
+          },
+          "utilities": {
+            "gear": "Household possessions; no station authority.",
+            "spells": [],
+            "magic_items": []
+          },
+          "properties": {
+            "body_profile": "daughter",
+            "derived_attributes": "runtime"
+          }
         }
       }
     },
@@ -805,7 +979,8 @@
       "initial_awake_seconds": {
         "foreperson": 0,
         "assistant": 0,
-        "resident": 0
+        "resident": 0,
+        "daughter": 0
       }
     },
     "npc_travel": true,
@@ -815,7 +990,7 @@
         "Station Yard": "The station yard remains above the threatened low route.",
         "Intake Platform": "The dry-side platform overlooks the obstructed intake.",
         "Workers' Row": "The workers' homes stand near the low road.",
-        "High Road Refuge": "Higher ground offers a place to rest."
+        "High Road Refuge": "Higher ground offers rest and a view of the sheltered coastal margin; Alice is helping prepare the refuge at opening."
       },
       "pressure": [],
       "initial_frame": "station",
@@ -867,6 +1042,15 @@
           ],
           "actors": [],
           "circumstance": "Independent animal foraging"
+        },
+        "coast_exposure": {
+          "locations": [
+            "High Road Refuge"
+          ],
+          "actors": [
+            "daughter"
+          ],
+          "circumstance": "A scheduled local exposure of existing wet colonies on the sheltered outer margin; independent of the station drainage clock"
         }
       }
     },
