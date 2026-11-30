@@ -231,6 +231,10 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     improvisation_context = improvisation.projection(state, rules)
     if improvisation_context is not None:
         packet["referee"]["mystery_improvisation"] = improvisation_context
+    from age_runtime.mythos import significance
+    anchors = significance.projection(state, rules)
+    if anchors is not None:
+        packet["referee"]["dramatic_anchors"] = anchors
     packet["referee"]["fidelity_review"] = fidelity_review(state)
     if compact:
         compact_history(packet)
@@ -438,6 +442,10 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
     improvisation_context = improvisation.projection(state, rules)
     if improvisation_context is not None:
         ref["mystery_improvisation"] = improvisation_context
+    from age_runtime.mythos import significance
+    anchors = significance.projection(state, rules)
+    if anchors is not None:
+        ref["dramatic_anchors"] = anchors
     ref["fidelity_review"] = fidelity_review(state)
     if compact:
         compact_history(packet)
