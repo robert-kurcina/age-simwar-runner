@@ -361,6 +361,8 @@ def spatial_options(state, rules, candidates):
     return result
 
 def options(state, rules):
+    if state.get("pending_morale"):
+        return []
     if state["ending"]:
         return []
     injury = state["dxd"].get("injury")
@@ -672,6 +674,8 @@ def step(state, action, proposal=None, commitment=None):
 
 
 def _step(state, rules, action, proposal=None, commitment=None):
+    if state.get("pending_morale"):
+        raise ValueError("resolve pending Morale Test first")
     if state["ending"]:
         raise ValueError("session ended; further gameplay unavailable")
     if dxd_hitpoints.incapacitated(state["dxd"]) and (action != "await_assistance" or proposal is not None or commitment is not None):
@@ -862,26 +866,53 @@ def _step(state, rules, action, proposal=None, commitment=None):
         dxd_morale.calm(state["dxd"]["morale"], safe=a.get("recovery", {}).get("safe", False) and (not rules.get("compulsory_fear") or fear_behavior.safe(state, rules)),
                         stress_degrees_removed=before - dxd_conditions.degrees(concerns)["stress"])
         if success and "morale_success" in a:
+            from age_runtime.mythos import dice_allocation
             hazard = a["morale_success"]
             spec = dxd_morale.specification(hazard["kind"], hazard["trigger"])
-            spec["morale_event"] = a["id"] + ":morale"
-            spec["inspiration"] = hazard["inspiration"]
-            from age_runtime.mythos import morale_support
-            support = morale_support.gather(state, rules, hazard, npc_available)
-            resolve_dxd(state, rules, {"id": spec["morale_event"], "test": spec,
-                                       **({"morale_support": support} if "support" in hazard else {})})
-            outcome = state["dxd"]["tests"][-1]["result"]
-            reaction = dxd_morale.apply(state["dxd"]["morale"], concerns,
-                kind=hazard["kind"], trigger=hazard["trigger"], result=outcome,
-                event=spec["morale_event"], turn=state["turn"],
-                grit=state["dxd"]["skills"].get("Grit", 0))
-            if not reaction["passed"]:
-                state["observations"].append(hazard["reaction"])
-                if "cosmic_failure" in hazard:
-                    revelation = hazard["cosmic_failure"]
-                    dxd_psychology.acquire(state["dxd"]["morale"], concerns,
-                        revelation=revelation["revelation"], understood=True, destabilized=True,
-                        disability=revelation["disability"], turn=state["turn"])
+            if (rules.get("pending_morale_choice") and rules.get("player_dice_allocation")
+                    and any(dice_allocation.limits(state, rules, spec).values())):
+                state["pending_morale"] = {"action":action, "compiled":copy.deepcopy(a),
+                    "proposal":copy.deepcopy(proposal), "primary_result":copy.deepcopy(primary_result),
+                    "success":success,
+                    "activity_observers":sorted(activity_observers) if rules.get("routine_observations") else []}
+                state["last_result"] = {"action":action,"success":success,"pending_morale":True}
+                state["history"].append(history_entry(action, proposal, a.get("commitment")))
+                return state
+            resolve_secondary_morale(state, rules, a)
+    return finish_resolved_action(state, rules, action, a, proposal, primary_result, success,
+                                  activity_observers if rules.get("routine_observations") else [])
+
+
+def resolve_secondary_morale(state, rules, a, choice=None):
+    concerns = state["dxd"]["concerns"]
+    hazard = a["morale_success"]
+    spec = dxd_morale.specification(hazard["kind"], hazard["trigger"])
+    spec["morale_event"] = a["id"] + ":morale"
+    spec["inspiration"] = hazard["inspiration"]
+    from age_runtime.mythos import morale_support
+    support = morale_support.gather(state, rules, hazard, npc_available)
+    resolve_dxd(state, rules, {"id": spec["morale_event"], "test": spec,
+                               **({"dice_choice": choice} if choice is not None else {}),
+                               **({"morale_support": support} if "support" in hazard else {})})
+    outcome = state["dxd"]["tests"][-1]["result"]
+    reaction = dxd_morale.apply(state["dxd"]["morale"], concerns,
+        kind=hazard["kind"], trigger=hazard["trigger"], result=outcome,
+        event=spec["morale_event"], turn=state["turn"],
+        grit=state["dxd"]["skills"].get("Grit", 0))
+    if not reaction["passed"]:
+        state["observations"].append(hazard["reaction"])
+        if "cosmic_failure" in hazard:
+            revelation = hazard["cosmic_failure"]
+            dxd_psychology.acquire(state["dxd"]["morale"], concerns,
+                revelation=revelation["revelation"], understood=True, destabilized=True,
+                disability=revelation["disability"], turn=state["turn"])
+
+
+def finish_resolved_action(state, rules, action, a, proposal, primary_result, success,
+                           activity_observers, *, record_history=True):
+    clock = state["dxd"].get("activity")
+    npc = state["npcs"].get(a.get("npc"))
+    activity_observers = set(activity_observers)
     if a.get("danger_beat"):
         beats.record(state, rules, a, primary_result)
     if a.get("local_capability"):
@@ -913,7 +944,8 @@ def _step(state, rules, action, proposal=None, commitment=None):
         state["last_result"]["participant"] = npc["name"]
     pacing.reconcile_scene(state, rules)
     pacing.record(state, a)
-    state["history"].append(history_entry(action, proposal, a.get("commitment")))
+    if record_history:
+        state["history"].append(history_entry(action, proposal, a.get("commitment")))
     terminal = a.get("terminal") and (success or not a.get("terminal_on_success"))
     if terminal or ("pacing" not in rules and state["turn"] >= rules["max_turns"]) or not has_playable_action(state, rules):
         state["ending"] = ending_projection(state, rules, action if terminal else "limit", action)
@@ -1004,6 +1036,22 @@ def apply_memory(state, event, memory):
     pc["memory_edits"].append({"turn": state["turn"], "event": event, "memory": memory})
 
 def _apply_narrative(state, rules, request):
+    if state.get("pending_morale"):
+        if not isinstance(request, dict) or set(request) != {"kind", "dice"} or request["kind"] != "resolve_morale":
+            raise ValueError("resolve pending Morale Test first")
+        from age_runtime.mythos import dice_allocation
+        pending = state["pending_morale"]
+        _, choice = dice_allocation.split({"action":pending["action"], "dice":request["dice"]}, rules)
+        a = pending["compiled"]
+        spec = dxd_morale.specification(a["morale_success"]["kind"], a["morale_success"]["trigger"])
+        dice_allocation.validate(state, rules, spec, choice)
+        resolve_secondary_morale(state, rules, a, choice)
+        del state["pending_morale"]
+        finish_resolved_action(state, rules, pending["action"], a, pending["proposal"],
+                               pending["primary_result"], pending["success"],
+                               pending["activity_observers"], record_history=False)
+        state["history"].append({"narrative": copy.deepcopy(request)})
+        return
     if isinstance(request, dict) and request.get("kind") == "drama_award":
         from age_runtime.mythos import drama_awards
         drama_awards.record(state, request)
@@ -1022,6 +1070,8 @@ def narrative(path, request, revision):
     return _commit(path, revision, narrative_step, request)
 
 def _apply_dialogue(state, rules, request):
+    if state.get("pending_morale"):
+        raise ValueError("resolve pending Morale Test first")
     if state["ending"]:
         raise ValueError("session ended; further dialogue unavailable")
     if dxd_injury.incapacitated(state["dxd"].get("injury")):
@@ -1043,6 +1093,8 @@ def dialogue(path, request, revision):
     return _commit(path, revision, dialogue_step, request)
 
 def _apply_establishment(state, rules, request):
+    if state.get("pending_morale"):
+        raise ValueError("resolve pending Morale Test first")
     if state["ending"]:
         raise ValueError("session ended; further establishment unavailable")
     if isinstance(request, dict) and set(request) == {"assisted_awakening"}:
