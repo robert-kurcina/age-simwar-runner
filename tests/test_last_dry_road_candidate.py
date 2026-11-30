@@ -299,7 +299,7 @@ class LastDryRoadReliefTests(unittest.TestCase):
             for seed in range(1, 41):
                 state = mythos.initial(self.sid, seed)
                 state = mythos.step(state, "ask_edith")
-                # A reviewed alternate method changes the Test, not consent or stakes.
+                # A calm alternate narrative method retains the native Persuade Test, not consent or stakes.
                 request = {"action": "assist_household", "approach": "practical_reassurance",
                            "intent": "Stay calm and discuss manageable steps with Edith rather than pressure her."}
                 state = mythos.step(state, request["action"], request)
