@@ -207,7 +207,8 @@
           "skill": "Persuade",
           "tn": 7,
           "significance": "important",
-          "decision": true
+          "decision": true,
+          "interaction": "ordinary"
         },
         "grant": [
           "household_departure_agreed"
@@ -228,7 +229,7 @@
           "safe": true
         },
         "interval_seconds": 600,
-        "activity": "low_energy"
+        "activity": "rest"
       },
       {
         "id": "depart",
@@ -727,6 +728,15 @@
       }
     },
     "npc_travel": true,
-    "narrative_establishment": true
+    "narrative_establishment": true,
+    "scene": {
+      "locations": {
+        "Station Yard": "The station yard remains above the threatened low route.",
+        "Intake Platform": "The dry-side platform overlooks the obstructed intake.",
+        "Workers' Row": "The workers' homes stand near the low road.",
+        "High Road Refuge": "Higher ground offers a place to rest."
+      },
+      "pressure": []
+    }
   }
 }
