@@ -291,3 +291,82 @@ class LastDryRoadReliefTests(unittest.TestCase):
             self.assertNotIn("edith_arrival_confirmed", state["flags"])
             self.assertNotIn("drainage_restored", state["flags"])
             mythos.verify(state)
+
+
+    def test_actual_exchange_preparation_and_independent_departure(self):
+        from age_runtime.mythos import agreements
+        with patch.object(mythos, "load", self.load):
+            for seed in range(1, 41):
+                state = mythos.initial(self.sid, seed)
+                state = mythos.step(state, "ask_edith")
+                # A reviewed alternate method changes the Test, not consent or stakes.
+                request = {"action": "assist_household", "approach": "practical_reassurance",
+                           "intent": "Stay calm and discuss manageable steps with Edith rather than pressure her."}
+                state = mythos.step(state, request["action"], request)
+                if "household_departure_agreed" in state["flags"]:
+                    break
+            else:
+                self.fail("no agreement in bounded seed search")
+            for speaker, claim in (("pc", "I can help prepare your belongings."),
+                                   ("resident", "Yes, please help me get them ready.")):
+                state = mythos.dialogue_step(state, {"npc": "resident", "speaker": speaker,
+                    "claim": claim, "stance": "unstated" if speaker == "pc" else "believes",
+                    "intent": "unstated" if speaker == "pc" else "sincere"})
+            state = mythos.establish_step(state, {"agreement": {
+                "operation": "create", "id": "agr:belongings", "kind": "commitment",
+                "npc": "resident", "issuer": "pc", "terms": "Help prepare Edith's belongings.",
+                "condition": None, "claim_ids": [1, 2]}})
+            state = mythos.step(state, "help_edith_prepare")
+            self.assertEqual(agreements.project(state)["agr:belongings"]["status"], "active")
+            for speaker, claim in (("pc", "The belongings are ready."),
+                                   ("resident", "Thank you, that is what I needed.")):
+                state = mythos.dialogue_step(state, {"npc": "resident", "speaker": speaker,
+                    "claim": claim, "stance": "unstated" if speaker == "pc" else "believes",
+                    "intent": "unstated" if speaker == "pc" else "sincere"})
+            state = mythos.establish_step(state, {"agreement": {
+                "operation": "resolve", "id": "agr:belongings", "status": "fulfilled",
+                "claim_ids": [3, 4]}})
+            self.assertEqual(agreements.project(state)["agr:belongings"]["status"], "fulfilled")
+            self.assertEqual(state["npcs"]["resident"]["location"], "Workers' Row")
+            self.assertNotIn("edith_arrival_confirmed", state["flags"])
+            state = mythos.dialogue_step(state, {"npc": "resident", "speaker": "resident",
+                "claim": "I am worried about my daughter, but I will take the high road now.",
+                "stance": "believes", "intent": "sincere"})
+            # The GM adjudicates actual NPC distress from this exchange, not PC guilt.
+            before = state["npcs"]["resident"]["concerns"]["stress"]
+            pc_before = state["dxd"]["concerns"]["stress"]
+            state = mythos.establish_step(state, {"emotion": {"id": "emo:departure_worry",
+                "npc": "resident", "claim_ids": [5], "emotion": "Worry",
+                "intensity": "elevated", "expression": "Edith speaks anxiously about her daughter.",
+                "cause": "Uncertainty about her daughter's whereabouts during departure.",
+                "stress": {"resident": "minor"}}})
+            self.assertEqual(state["npcs"]["resident"]["concerns"]["stress"], before + 1)
+            self.assertEqual(state["dxd"]["concerns"]["stress"], pc_before)
+            state = mythos.establish_step(state, {"npc_travel": {
+                "npc": "resident", "destination": "High Road Refuge",
+                "basis": "Edith explicitly decides to take the high road."}})
+            self.assertEqual(state["npc_travel"][-1]["status"], "traveling")
+            state = mythos.step(state, "move:High Road Refuge")
+            self.assertEqual(state["npc_travel"][-1]["status"], "completed")
+            state = mythos.step(state, "confirm_edith_arrival")
+            self.assertIn("edith_arrival_confirmed", state["flags"])
+            self.assertNotIn("drainage_restored", state["flags"])
+            mythos.verify(state)
+
+    def test_non_menu_local_survey_and_rejected_intent(self):
+        with patch.object(mythos, "load", self.load):
+            state = mythos.initial(self.sid, 17)
+            request = {"action": "local:survey:High Road Refuge", "approach": "survey",
+                       "intent": "Walk around the refuge and observe the approach before helping anyone."}
+            self.assertNotIn(request["action"], {a["id"] for a in mythos.options(state, self.rules)})
+            state = mythos.step(state, request["action"], request)
+            self.assertEqual(state["local_records"][-1]["established"], "local_route_observation")
+            self.assertEqual(state["discoveries"], [])
+            self.assertEqual(state["time"], "1927-10-24T08:10:00")
+            before = copy.deepcopy(state)
+            impossible = {"action": "local:survey:Intake Platform", "approach": "survey",
+                          "intent": "Survey the restricted intake from here."}
+            with self.assertRaises(ValueError):
+                mythos.step(state, impossible["action"], impossible)
+            self.assertEqual(state, before)
+            mythos.verify(state)

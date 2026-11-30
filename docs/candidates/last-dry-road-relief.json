@@ -1,6 +1,6 @@
 {
-  "status": "Unregistered alternative Pivoton review inputs; compile against draft-9; no catalog registration.",
-  "base_version": "draft-9",
+  "status": "Unregistered alternative Pivoton review inputs; compile against draft-10; no catalog registration.",
+  "base_version": "draft-10",
   "profile": "relief",
   "protagonist": {
     "role": "Relief worker",
@@ -62,23 +62,6 @@
         "relief_supplies_prepared"
       ],
       "discovery": "Your first aid supplies are ready for use. No injured person or treatment outcome has yet been established."
-    },
-    {
-      "id": "help_edith_prepare",
-      "label": "Offer practical help preparing Edith's belongings for departure",
-      "location": "Workers' Row",
-      "npc": "resident",
-      "minutes": 20,
-      "interval_seconds": 600,
-      "activity": "active",
-      "requires_flags": [
-        "household_needs_known",
-        "household_departure_agreed"
-      ],
-      "grant": [
-        "edith_belongings_prepared"
-      ],
-      "discovery": "With Edith's agreement you help prepare her belongings. She decides when to leave; neither departure nor arrival is established by this preparation."
     }
   ],
   "limits": [
