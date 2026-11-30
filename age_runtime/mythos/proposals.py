@@ -200,7 +200,7 @@ def completion_available(state, rules, action, npc_available):
                 and entity.get("custodian") == action["object_custodian_before"]
                 and entity.get("lifecycle", "intact") == action["object_before"]
                 and entity.get("function") == action.get("object_function_before")
-                and examination_available(state, action["local_capability"], entity))
+                and (action["id"] not in state["used"] if action.get("mystery_opportunity") else examination_available(state, action["local_capability"], entity)))
     if spec["target"] == "npc":
         from age_runtime.mythos.epistemic import conversation_available
         return conversation_available(state, rules, action["npc"], npc_available)
@@ -248,6 +248,28 @@ def local_capabilities(state, rules, npc_available):
                                    "time_interval_seconds": spec["variable_interval_seconds"],
                                    **({"deadline_risk": True} if maximum > remaining else {})}
                                   if "variable_interval_seconds" in spec else {"seconds": minimum})})
+    from age_runtime.mythos import improvisation
+    if rules.get("mystery_improvisation"):
+        for opportunity in improvisation.opportunities(state):
+            kind, target = opportunity["capability"], opportunity["target"]
+            spec = cfg[kind]
+            action = "local:" + opportunity["id"]
+            if action in state["used"]:
+                continue
+            if spec["target"] == "location" and target != state["location"]:
+                continue
+            if spec["target"] == "object" and not object_available(establishment.local_entities(state).get(target), spec):
+                continue
+            minimum, maximum = duration_range(spec)
+            if minimum > remaining or len(state["discoveries"]) < spec.get("requires_evidence", 0):
+                continue
+            result.append({"action": action, "approach": kind, "target": target,
+                           "resolution": spec["resolution"], "label": opportunity["label"],
+                           "mystery_opportunity": opportunity["id"],
+                           **({"duration_range_seconds": [minimum, maximum],
+                               "time_interval_seconds": spec["variable_interval_seconds"],
+                               **({"deadline_risk": True} if maximum > remaining else {})}
+                              if "variable_interval_seconds" in spec else {"seconds": minimum})})
     return result
 
 
@@ -266,6 +288,9 @@ def compile_local(state, rules, request, npc_available):
               "duration_seconds": seconds, "local_seconds": seconds, "interval_seconds": spec.get("variable_interval_seconds", 600),
               "activity": "active", "route": {"nodes": [loc], "seconds": 0, "minutes": 0, "terrain": []},
               "local_capability": kind, "local_spec": copy.deepcopy(spec)}
+    if "mystery_opportunity" in cap:
+        action["mystery_opportunity"] = cap["mystery_opportunity"]
+        action["label"] = cap["label"]
     if spec["target"] == "npc":
         action["npc"] = target
     elif spec["target"] == "object":
@@ -287,6 +312,8 @@ def record_local(state, action, success, result):
     record = {"kind": kind, "target": action.get("object_target", action.get("npc", state["location"])),
               "at": state["time"], "turn": state["turn"], "passed": success,
               "effect": result["margin"] if result is not None else None}
+    if "mystery_opportunity" in action:
+        record["mystery_opportunity"] = action["mystery_opportunity"]
     if "object_target" in action:
         record["location"] = state["location"]
         record["object_condition"] = copy.deepcopy(action["object_condition"])
