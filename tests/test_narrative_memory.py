@@ -11,7 +11,11 @@ from age_runtime.core.runner import save
 
 class NarrativeMemoryTests(unittest.TestCase):
     def test_verified_checkpoint_rebuild(self):
-        state = mythos.step(mythos.initial("boothbay-expanded", 42), "observe")
+        opening = mythos.initial("boothbay-expanded", 17)
+        state = mythos.establish_step(opening, {"details": [{
+            "id": "inc:shipping_record", "kind": "object",
+            "label": "Shipping record", "description": "A loose shipping record",
+            "basis": "Local documentary material"}]})
         with tempfile.TemporaryDirectory() as work:
             path = Path(work) / "session.json"
             save(path, state)
@@ -21,7 +25,9 @@ class NarrativeMemoryTests(unittest.TestCase):
             self.assertEqual(first, second)
             self.assertEqual(first["revision"], mythos.digest(state))
             self.assertEqual(path.read_bytes(), before)
-            self.assertTrue(first["entries"])
+            self.assertTrue(any(e["kind"] == "detail" and
+                                e["data"]["id"] == "inc:shipping_record"
+                                for e in first["entries"]))
             self.assertTrue(narrative_memory.inspect_checkpoint(
                 path, scope="gm", kind="private_actor")["entries"])
             self.assertFalse(narrative_memory.inspect_checkpoint(
