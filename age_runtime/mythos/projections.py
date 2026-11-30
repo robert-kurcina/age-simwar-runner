@@ -58,6 +58,9 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
     if rules.get("automatic_emphasis") or rules.get("voluntary_emphasis"):
         scene_view["character_emphasis_xp"] = state["dxd"].get("xp", 0)
         scene_view["latest_emphasis_award"] = next((copy.deepcopy(e) for e in reversed(state["dxd"].get("emphasis_awards", [])) if e["turn"] == state["turn"]), None)
+    if rules.get("mystery_improvisation"):
+        from age_runtime.mythos import improvisation
+        scene_view["improvised_discoveries"] = improvisation.public_discoveries(state)
     if rules.get("narrative_establishment"):
         scene_view["pc_objectives"] = list(establishment.pc_objectives(state).values())
     return copy.deepcopy(scene_view | {k: state[k] for k in ("scenario","time","location","turn","discoveries","observations","ending","last_result")} | {
@@ -89,7 +92,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     # Keep complete authoritative history in the checkpoint, not every prompt.
     recent = {k: public[k] for k in ("scenario", "time", "location", "turn",
               "ending", "last_result", "condition", "resources", "revision", "choices")}
-    recent.update({k: public[k] for k in ("scene", "pacing", "activity", "event_pressure", "local_records", "danger", "emotional_commitments", "established_details", "narrative_agreements", "pc_objectives") if k in public})
+    recent.update({k: public[k] for k in ("scene", "pacing", "activity", "event_pressure", "local_records", "danger", "emotional_commitments", "established_details", "narrative_agreements", "pc_objectives", "improvised_discoveries") if k in public})
     if rules.get("voluntary_emphasis"):
         recent.update({k: public[k] for k in ("voluntary_emphasis", "character_emphasis_xp", "latest_emphasis_award")})
     if "fear_behavior" in public:
