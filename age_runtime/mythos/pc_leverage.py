@@ -12,6 +12,7 @@ def validate_rules(rules):
         if (not isinstance(key, str) or not key or not isinstance(spec, dict)
                 or set(spec) != {"proposition", "target", "actions", "bonus", "spread_seconds"}
                 or spec["proposition"] not in rules.get("propositions", {})
+                or rules["propositions"][spec["proposition"]]["kind"] != "fact"
                 or spec["target"] not in rules["npcs"]
                 or type(spec["bonus"]) is not int or not 1 <= spec["bonus"] <= 3
                 or type(spec["spread_seconds"]) is not int or spec["spread_seconds"] < 1
@@ -77,7 +78,7 @@ def projection(state, rules, legal):
 
 
 def expose(state, rules, request):
-    if (state["ending"] or set(request) != {"kind", "id", "claim"}
+    if (state["ending"] or not isinstance(request.get("id"), str) or set(request) != {"kind", "id", "claim"}
             or not acquired(state, rules, request["id"])
             or request["id"] in state.get("leverage_exposure", {})):
         raise ValueError("invalid leverage exposure")
