@@ -83,6 +83,8 @@ def validate_request(state, rules, request):
         "evidence": {"operation", "thread", "proposition", "basis"},
         "draw": {"operation", "thread", "category", "turn"},
         "context_draw": {"operation", "thread", "turn", "categories"},
+        "review": {"operation", "thread", "status", "basis", "evidence", "commitments"},
+        "opportunity": {"operation", "id", "thread", "target", "capability", "label", "basis", "evidence"},
         "discover": {"operation", "id", "thread", "commitment", "source", "target", "text", "basis"},
     }
     if op not in fields or set(request) != fields[op]:
@@ -128,6 +130,48 @@ def validate_request(state, rules, request):
         _text(request["basis"])
         if any((e["thread"], e["proposition"]) == (request["thread"], request["proposition"]) for e in evidence):
             raise ValueError("evidence already linked")
+    elif op == "opportunity":
+        _id(request["id"], "opp")
+        _refs([request["thread"]], ids)
+        _text(request["label"], 100)
+        _text(request["basis"])
+        _refs(request["evidence"], thread_evidence(state, rules, request["thread"]))
+        if not request["evidence"]:
+            raise ValueError("follow-up requires acquired evidence")
+        capability = request["capability"]
+        if capability not in ("survey", "inspect_object") or capability not in rules.get("local_proposals", {}):
+            raise ValueError("unsupported follow-up capability")
+        from age_runtime.mythos import establishment, proposals
+        spec = rules["local_proposals"][capability]
+        target = request["target"]
+        if not isinstance(target, str):
+            raise ValueError("invalid follow-up target")
+        if capability == "survey" and target != state["location"]:
+            raise ValueError("survey must concern present location")
+        if capability == "inspect_object" and not proposals.object_available(establishment.local_entities(state).get(target), spec):
+            raise ValueError("object must be locally available for examination")
+        earlier = [e for e in records(state) if e["operation"] == "opportunity"]
+        if any(e["id"] == request["id"] for e in earlier):
+            raise ValueError("reuse opportunity identity")
+        prior_evidence = {pid for e in earlier if e["target"] == target and e["capability"] == capability for pid in e["evidence"]}
+        if not set(request["evidence"]) - prior_evidence:
+            raise ValueError("follow-up requires fresh evidence for this target and method")
+    elif op == "review":
+        _refs([request["thread"]], ids)
+        if request["status"] not in ("open", "dormant", "resolved", "abandoned"):
+            raise ValueError("invalid mystery lifecycle status")
+        _text(request["basis"])
+        _refs(request["evidence"], thread_evidence(state, rules, request["thread"]), LIMIT + len(rules.get("propositions", {})))
+        _refs(request["commitments"], {key for key, c in commitments.items() if c["thread"] == request["thread"]})
+        current = lifecycle(state, rules, request["thread"])
+        if set(request["evidence"]) != thread_evidence(state, rules, request["thread"]):
+            raise ValueError("review must acknowledge all currently associated earned evidence")
+        if current["status"] == request["status"] and not current["unreviewed_evidence"]:
+            raise ValueError("mystery review has no new evidence or status change")
+        if request["status"] == "resolved" and not request["evidence"]:
+            raise ValueError("resolution requires acquired evidence")
+        if current["status"] == "resolved" and request["status"] != "resolved" and (request["status"] != "open" or not set(request["evidence"]) - set(current["reviewed_evidence"])):
+            raise ValueError("reopening a resolved mystery requires newly associated evidence")
     elif op == "discover":
         _id(request["id"], "obs")
         if request["id"] in epistemic.registry(state, rules):
@@ -168,6 +212,62 @@ def validate_request(state, rules, request):
             raise ValueError("one stimulus draw per thread per turn")
 
 
+def thread_evidence(state, rules, thread):
+    """Return earned propositions associated with this question, not its answer."""
+    authored = rules.get("mystery_graph", {}).get("threads", {}).get(thread, {})
+    registry = epistemic.registry(state, rules)
+    ids = set(authored.get("evidence", []))
+    for e in records(state):
+        if e.get("thread") != thread:
+            continue
+        if e["operation"] == "evidence":
+            ids.add(e["proposition"])
+        elif e["operation"] == "discover":
+            ids.add(e["id"])
+    return {pid for pid in ids if pid in registry and epistemic.sources(state, rules, "pc", pid)}
+
+
+def lifecycle(state, rules, thread):
+    history = [e for e in records(state) if e["operation"] == "review" and e["thread"] == thread]
+    last = history[-1] if history else None
+    known = thread_evidence(state, rules, thread)
+    reviewed = set(last["evidence"]) if last else set()
+    return {"status": last["status"] if last else "open",
+            "latest_review": last,
+            "reviewed_evidence": sorted(reviewed),
+            "unreviewed_evidence": sorted(known - reviewed)}
+
+
+def callback_candidates(state, rules, threads, links):
+    """Private reminders, no automatic reopening, convergence or disclosure."""
+    ids = _thread_ids(rules, threads)
+    known = {tid: thread_evidence(state, rules, tid) for tid in ids}
+    authored = rules.get("mystery_graph", {}).get("threads", {})
+    pairs = set()
+    for tid in ids:
+        for other in authored.get(tid, {}).get("related", []) + threads.get(tid, {}).get("related", []):
+            pairs.add(tuple(sorted((tid, other))))
+    for link in links:
+        pairs.add(tuple(sorted((link["from"], link["to"]))))
+    result = []
+    for tid in sorted(ids):
+        row = lifecycle(state, rules, tid)
+        if row["status"] not in ("dormant", "resolved", "abandoned"):
+            continue
+        if row["unreviewed_evidence"]:
+            result.append({"thread": tid, "kind": "unreviewed_evidence",
+                           "evidence": row["unreviewed_evidence"]})
+        for pair in sorted(pairs):
+            if tid not in pair:
+                continue
+            other = pair[1] if pair[0] == tid else pair[0]
+            shared = known[tid] & known[other] & set(row["unreviewed_evidence"])
+            if shared:
+                result.append({"thread": tid, "kind": "shared_evidence", "related": other,
+                               "evidence": sorted(shared)})
+    return result
+
+
 def suggested_categories(state, rules, thread):
     """Advisory weights from actual evidence and causal commitments.
 
@@ -175,11 +275,7 @@ def suggested_categories(state, rules, thread):
     """
     threads, commitments, links, evidence, _ = fold(state)
     authored = rules.get("mystery_graph", {}).get("threads", {}).get(thread, {})
-    registry = epistemic.registry(state, rules)
-    ids = set(authored.get("evidence", []))
-    ids.update(e["proposition"] for e in evidence if e["thread"] == thread)
-    ids.update(e["id"] for e in records(state) if e["operation"] == "discover" and e["thread"] == thread)
-    known = [pid for pid in sorted(ids) if pid in registry and epistemic.sources(state, rules, "pc", pid)]
+    known = thread_evidence(state, rules, thread)
     categories = list(TABLES)
     if not known:
         categories += ["discovery", "encounter"]
@@ -216,6 +312,10 @@ def observation_registry(state, rules):
             for e in records(state) if e["operation"] == "discover"}
 
 
+def opportunities(state):
+    return [e for e in records(state) if e["operation"] == "opportunity"]
+
+
 def public_discoveries(state):
     return [{"id": e["id"], "text": e["text"]}
             for e in records(state) if e["operation"] == "discover"]
@@ -228,6 +328,9 @@ def projection(state, rules):
     registry = epistemic.registry(state, rules)
     return {
         "threads": list(threads.values()),
+        "lifecycle": {tid: lifecycle(state, rules, tid) for tid in sorted(_thread_ids(rules, threads))},
+        "callback_candidates": callback_candidates(state, rules, threads, links),
+        "opportunities": opportunities(state),
         "commitments": list(commitments.values()),
         "links": links,
         "evidence": [{**e, "kind": registry[e["proposition"]]["kind"],

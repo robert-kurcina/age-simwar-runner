@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 
-from age_runtime.mythos import improvisation, mythos, epistemic
+from age_runtime.mythos import improvisation, mythos, epistemic, proposals
 
 
 class MysteryImprovisationTests(unittest.TestCase):
@@ -105,6 +105,62 @@ class MysteryImprovisationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.establish(operation="draw", thread="myst:resonance", category="event", turn=self.state["turn"])
         mythos.verify(self.state)
+
+    def test_lifecycle_and_callback(self):
+        self.create()
+        self.commit()
+        self.establish(operation="review", thread="myst:resonance", status="dormant",
+                       basis="Set aside", evidence=[], commitments=["law:response"])
+        self.assertEqual(improvisation.lifecycle(self.state, self.rules, "myst:resonance")["status"], "dormant")
+        self.state["local_records"].append({"kind":"survey", "target":self.state["location"],
+                                            "turn":self.state["turn"], "passed":True})
+        self.establish(operation="discover", id="obs:response", thread="myst:resonance",
+                       commitment="law:response", source=0, target=self.state["location"],
+                       text="The sample vibrates.", basis="Observed during survey")
+        self.establish(operation="evidence", thread="wet_ecology", proposition="obs:response", basis="Possible relationship")
+        packet = improvisation.projection(self.state, self.rules)
+        self.assertIn({"thread":"myst:resonance", "kind":"shared_evidence", "related":"wet_ecology",
+                       "evidence":["obs:response"]}, packet["callback_candidates"])
+        self.assertEqual(packet["lifecycle"]["myst:resonance"]["status"], "dormant")
+        self.establish(operation="review", thread="myst:resonance", status="resolved",
+                       basis="Adequate local explanation", evidence=["obs:response"], commitments=["law:response"])
+        with self.assertRaises(ValueError):
+            self.establish(operation="review", thread="myst:resonance", status="open",
+                           basis="No new evidence", evidence=["obs:response"], commitments=["law:response"])
+        self.assertFalse(any(c["thread"] == "myst:resonance" for c in improvisation.projection(self.state, self.rules)["callback_candidates"]))
+
+    def test_lifecycle_review_replay(self):
+        self.create()
+        self.establish(operation="review", thread="myst:resonance", status="dormant",
+                       basis="Leave open for later", evidence=[], commitments=[])
+        mythos.verify(self.state)
+        self.assertNotIn("myst:resonance", json.dumps(mythos.view(self.state, full_history=True)))
+
+    def test_followup_uses_native_capability_and_fresh_evidence(self):
+        self.create()
+        self.commit()
+        self.state["local_records"].append({"kind":"survey", "target":self.state["location"],
+                                            "turn":self.state["turn"], "passed":True})
+        self.establish(operation="discover", id="obs:response", thread="myst:resonance",
+                       commitment="law:response", source=0, target=self.state["location"],
+                       text="The sample vibrates.", basis="Observed during survey")
+        request = dict(operation="opportunity", id="opp:compare", thread="myst:resonance",
+                       target=self.state["location"], capability="survey",
+                       label="Survey for a comparable response", basis="New observation suggests a follow-up",
+                       evidence=["obs:response"])
+        self.establish(**request)
+        with self.assertRaises(ValueError):
+            self.establish(**dict(request, id="opp:reroll"))
+        cap = next(c for c in proposals.local_capabilities(self.state, self.rules, mythos.npc_available)
+                   if c["action"] == "local:opp:compare")
+        action = proposals.compile_local(self.state, self.rules,
+                       {"action":cap["action"], "approach":cap["approach"], "intent":cap["label"]},
+                       mythos.npc_available)
+        self.assertEqual(action["test"], self.rules["local_proposals"]["survey"]["test"])
+        self.assertEqual(action["mystery_opportunity"], "opp:compare")
+        self.state["used"].append(action["id"])
+        self.assertFalse(any(c["action"] == action["id"] for c in
+                             proposals.local_capabilities(self.state, self.rules, mythos.npc_available)))
 
     def test_batch_atomicity(self):
         before = copy.deepcopy(self.state)
