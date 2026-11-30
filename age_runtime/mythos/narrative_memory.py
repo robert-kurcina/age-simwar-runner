@@ -7,7 +7,8 @@ import json
 import sqlite3
 from contextlib import closing
 
-from age_runtime.mythos import epistemic, improvisation
+from age_runtime.mythos import epistemic, improvisation, spatial, events
+from datetime import datetime
 
 SCHEMA = """
 CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -86,6 +87,8 @@ def _build(db, state, public, revision, rules=None):
 
     if rules is not None:
         _index_provenance(db, state, rules, add)
+        if rules.get("environmental_context"):
+            _index_environment(db, state, rules, add)
     db.commit()
 
 
@@ -143,6 +146,78 @@ def _index_provenance(db, state, rules, add):
                 link(prop, "thread", tid)
         for other in sorted(related):
             link(identity, "related_thread", other)
+
+
+def _index_environment(db, state, rules, add):
+    """Derived GM-only associations; no new facts or actor knowledge."""
+    config = rules["spatial"]
+    now = datetime.fromisoformat(state["time"])
+    flags = state["flags"]
+    clocks = rules.get("event_clocks", {})
+    records = state.get("narrative_events", {})
+    associations = rules["environmental_context"]
+    def link(identity, kind, target):
+        db.execute("INSERT OR IGNORE INTO reference VALUES (?, ?, ?)",
+                   (identity, kind, target))
+    def row(identity, kind, payload, locations, actors=()):
+        add(identity, kind, payload, encode(payload), ("gm",), actors,
+            turn=state["turn"])
+        for loc in sorted(set(locations)):
+            link(identity, "location", loc)
+    for loc, node in sorted(config["nodes"].items()):
+        actors = sorted(n for n, npc in state["npcs"].items()
+                        if npc["location"] == loc)
+        row("gm:location:" + loc, "environment_location",
+            {"location": loc, "zone": node["zone"], "anchored_actors": actors},
+            [loc], actors)
+    for edge in config["edges"]:
+        origin, destination = edge["from"], edge["to"]
+        identity = "gm:route:" + encode([origin, destination])
+        conditions = set(edge.get("requires_flags", [])) | set(edge.get("excludes_flags", []))
+        related = sorted(k for k, spec in clocks.items()
+                         if conditions & set(spec.get("grant", [])))
+        payload = {"from": origin, "to": destination, "at": state["time"],
+                   "terrain": edge["terrain"],
+                   "available_for_pc_now": spatial.edge_available(edge, now, flags),
+                   "required_flags": edge.get("requires_flags", []),
+                   "excluded_flags": edge.get("excludes_flags", []),
+                   "opens": edge.get("opens"), "closes": edge.get("closes"),
+                   "related_clocks": related}
+        if edge["terrain"] != "Impassable":
+            payload["seconds"] = spatial.edge_seconds(edge)
+        row(identity, "environment_route", payload, [origin, destination])
+        for k in related:
+            link(identity, "event_clock", k)
+    for key, spec in sorted(clocks.items()):
+        data = records.get("clocks", {}).get(key)
+        if data is None:
+            continue
+        locations = set(spec.get("locations", []))
+        for edge in config["edges"]:
+            conditions = set(edge.get("requires_flags", [])) | set(edge.get("excludes_flags", []))
+            if conditions & set(spec["grant"]):
+                locations.update((edge["from"], edge["to"]))
+        association = associations.get("clocks", {}).get(key, {})
+        locations.update(association.get("locations", []))
+        payload = {"id": key, "name": spec["name"], "source": spec["source"],
+                   "marks": data["marks"], "segments": spec["segments"],
+                   "resolved": data["resolved"], "eligible_now": events.eligible(state, spec),
+                   "elapsed_segment_seconds": data["seconds"],
+                   "interval_seconds": spec.get("interval_seconds"),
+                   "grants": spec["grant"],
+                   "history": [e for e in records.get("ledger", []) if e["clock"] == key][-4:],
+                   "circumstance": association.get("circumstance")}
+        identity = "gm:clock:" + key
+        row(identity, "environment_clock", payload, locations, association.get("actors", []))
+        link(identity, "event_clock", key)
+    for spec in rules.get("events", []):
+        key = spec["id"]
+        association = associations.get("events", {}).get(key, {})
+        locations = set(spec.get("locations", [])) | set(association.get("locations", []))
+        row("gm:dated:" + key, "environment_event",
+            {"id": key, "scheduled_at": spec["at"], "resolved": key in state["events_seen"],
+             "grants": spec.get("grant", []), "circumstance": association.get("circumstance")},
+            locations, association.get("actors", []))
 
 
 def open_index(state, public, revision, *, rules=None):
@@ -230,6 +305,8 @@ def contextual(db, state, participants, *, limit=12):
             "SELECT actor FROM participant WHERE memory_id=?", (ident,))}
         actor_match = bool(actors & linked)
         local = loc is not None and loc == location
+        if kind.startswith("environment_"):
+            local = bool(db.execute("SELECT 1 FROM reference WHERE memory_id=? AND kind='location' AND target=?", (ident, location)).fetchone())
         # A private off-scene exchange or actor is not context merely because
         # its location matches the protagonist's present location.
         if scope == "gm" and kind in ("private_actor", "private_dialogue", "proposition") and not actor_match:
@@ -267,6 +344,9 @@ def contextual(db, state, participants, *, limit=12):
         if kind == "proposition":
             score += 6
             reasons.append("actor_knowledge")
+        if kind == "environment_clock" and data["resolved"]:
+            score += 6
+            reasons.append("committed_environment_change")
         if kind == "private_actor":
             # Current actor profiles are already in the GM packet.
             continue
