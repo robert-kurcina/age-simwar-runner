@@ -18,6 +18,11 @@ TABLES = {
     "revelation": ("shared provenance", "distinct causes", "mistaken causation", "unexpected purpose", "ordinary explanation", "previously overlooked limitation"),
     "consequence": ("institutional interest", "commercial exploitation", "ecological adaptation", "unintended benefit", "resource exhaustion", "change of allegiance"),
 }
+DRAMATIC_TABLES = {
+    "transformation": ("reversal", "recognition", "vindication", "irony", "convergence", "revelation"),
+    "relationship": ("divided loyalty", "sacrifice", "separation", "redemption", "temptation", "reconciliation"),
+    "counterpoint": ("earned relief", "ordinary companionship", "scientific curiosity", "reflection", "small accomplishment", "unexpected kindness"),
+}
 LIMIT = 128
 
 
@@ -204,7 +209,7 @@ def validate_request(state, rules, request):
         if op == "context_draw":
             if request["categories"] != suggested_categories(state, rules, request["thread"]):
                 raise ValueError("context draw requires current suggested categories")
-        elif not isinstance(request["category"], str) or request["category"] not in TABLES:
+        elif not isinstance(request["category"], str) or request["category"] not in (TABLES.keys() | DRAMATIC_TABLES.keys()):
             raise ValueError("unknown stimulus category")
         if type(request["turn"]) is not int or request["turn"] != state["turn"]:
             raise ValueError("stimulus must use current turn")
@@ -299,8 +304,9 @@ def stimulus(state, item):
     else:
         category = item["category"]
     key = json.dumps([state["seed"], state["scenario"], item["turn"], item["thread"], category], separators=(",", ":"))
-    index = int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big") % len(TABLES[category])
-    return {**item, "category": category, "idea": TABLES[category][index]}
+    table = (TABLES | DRAMATIC_TABLES)[category]
+    index = int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big") % len(table)
+    return {**item, "category": category, "idea": table[index]}
 
 
 def observation_registry(state, rules):
@@ -340,7 +346,7 @@ def projection(state, rules):
                                 for pid, spec in registry.items()
                                 if epistemic.sources(state, rules, "pc", pid)],
         "stimuli": [stimulus(state, d) for d in draws[-8:]],
-        "stimulus_categories": list(TABLES),
+        "stimulus_categories": list(TABLES) + list(DRAMATIC_TABLES),
         "context_draw_categories": {tid: suggested_categories(state, rules, tid)
                                     for tid in sorted(_thread_ids(rules, threads))},
         "remaining_records": LIMIT - len(records(state)),
