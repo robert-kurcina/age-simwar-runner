@@ -24,6 +24,14 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
         scene_view["scene"]["contacts_here"] = [p["name"] for nid, p in state["npcs"].items() if p["encounters"] and p["location"] == state["location"] and npc_available(state, rules, {"npc": nid, "location": state["location"]})]
     if "pacing" in state:
         scene_view["pacing"] = pacing.projection(state, rules)
+    if "drama" in state["dxd"]:
+        from age_runtime.core import dxd_drama
+        pool = state["dxd"]["drama"]
+        scene_view["drama"] = {"available":pool["available"],
+                               "capacity":dxd_drama.capacity(state["dxd"]["attributes"]),
+                               "session":pool["session"],
+                               "scene_instance":pacing.scene_instance(state)}
+
     if rules.get("danger_beats"):
         scene_view["danger"] = beats.available(state, rules)
     if "commitments" in state["dxd"]:
