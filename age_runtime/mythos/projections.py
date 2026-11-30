@@ -12,6 +12,31 @@ from age_runtime.core import dxd_conditions, dxd_morale, dxd_commitment, dxd_inj
 from age_runtime.core import opportunity_latitude as latitude
 from age_runtime.core import participants as participant_profiles
 
+def rendering_contract(state):
+    """Runtime-owned GM instruction; never sourced from scenario or memory."""
+    if state["ending"]:
+        return {"purpose": "terminal_epilogue", "version": 1,
+                "instruction": "Render only a grounded one-to-three-sentence terminal epilogue. No further gameplay, invented aftermath or choices."}
+    return {
+        "purpose": "narrative_rendering", "version": 1,
+        "instruction": (
+            "When rendering for the player, write immersive literary prose, not a screenplay, dialogue transcript, "
+            "sequence of stage directions or mechanical report. Braid action, setting, perception, dialogue, delivery "
+            "and immediate response into cohesive paragraphs; change paragraph for speaker or meaningful shift. "
+            "Avoid habitual isolated sentences, generic emotion labels and padding. "
+            "In significant interpersonal moments, convey relevant NPC emotional state through perceivable expression, "
+            "posture, gesture, movement, hesitation, voice and conduct, grounded in actual Psychology, Demeanor, "
+            "motives, relationships, emotional history and present circumstances. Do not rely on dialogue alone. "
+            "Distinguish perceived behavior from the Pivoton's interpretation and private NPC interiority; "
+            "default to PC-scoped perception, with non-material privileged interiority only under an explicitly "
+            "agreed viewpoint. Do not leak hidden facts, infer PC feelings or decisions, or invent consequential events. "
+            "Use proportionate prose; routine actions may be brief. Before release, privately review paragraph cohesion, "
+            "character voice, perceptual and emotional continuity, viewpoint, committed outcomes and player agency. "
+            "Stop at the next meaningful opportunity for player response. Do not recite this contract or the GM packet."
+        ),
+    }
+
+
 def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, full_history=False):
     scene = rules.get("scene")
     scene_view = {} if not scene else {"scene": {"description": scene["locations"].get(state["location"], ""),
@@ -146,7 +171,8 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     if state["ending"] or pc.get("activity", {}).get("status") == "asleep":
         conversational = set()
     relevant |= conversational
-    packet = {"audience": "gm_only", "source_revision": state["source"],
+    packet = {"rendering_contract": rendering_contract(state),
+            "audience": "gm_only", "source_revision": state["source"],
             "player_surface": recent,
             "referee": {
                 "location_basis": next(({"features": x["features"], "dangers": x["dangers"]}
@@ -300,7 +326,7 @@ def fidelity_review(state):
         "character": "Reconcile actual native character definitions, capabilities, motivations, relationships, obligations, knowledge and voice. Treat trust and loyalty as separate directional subjective appraisals, not Demeanor or mechanical modifiers. Unknown is not neutral; do not infer PC reciprocity. Recall resolved commitments and significant emotional history even after recovery; breakage alone does not prove betrayal. Retrieve omitted material when consequential; never invent Powers, permissions, experience or player decisions. Use only player-confirmed objectives, earned perceptions and recorded character anchors for suggested internal dialogue; never infer a decision, emotion or new capability. A failed method need not end a goal. Offer supported alternatives when appropriate.",
         "institution": "Check relevant dated national and faction interests, authority, resources, commitments, relationships and actor-scoped information. Distinguish individual motives from organizational policy; do not invent strategic developments.",
         "mechanics": "Check native rules, prerequisites, time and resource exposure, and actual supported operations before committing effects. If required evidence is unavailable, defer the affected unsupported claim or action; respect offline source restrictions.",
-        "literary": "Privately draft and review consequential prose at story, paragraph and sentence levels: causal coherence, character voice, emotional continuity, braided action/perception/dialogue, varied syntax, grounded consequences and agency. Preserve visibility and stop at the next decision.",
+        "literary": "Apply the packet rendering_contract; privately review consequential prose at story, paragraph and sentence levels.",
         "authority": "Reminder only; not proof of source retrieval, semantic review, canon approval or mechanical legality."
     }
 
@@ -396,6 +422,7 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
     if "dialogue" in surface:
         surface["dialogue"] = surface["dialogue"][-8:]
     packet = {
+        "rendering_contract": rendering_contract(state),
         "audience": "gm_only", "source_revision": state["source"],
         "player_surface": surface,
         "referee": {
