@@ -91,6 +91,7 @@ def validate_request(state, rules, request):
         "review": {"operation", "thread", "status", "basis", "evidence", "commitments"},
         "opportunity": {"operation", "id", "thread", "target", "capability", "label", "basis", "evidence"},
         "discover": {"operation", "id", "thread", "commitment", "source", "target", "text", "basis"},
+        "npc_discover": {"operation", "id", "thread", "commitment", "event", "text", "basis"},
     }
     if op not in fields or set(request) != fields[op]:
         raise ValueError("invalid mystery fields")
@@ -180,6 +181,24 @@ def validate_request(state, rules, request):
             raise ValueError("resolution requires acquired evidence")
         if current["status"] == "resolved" and request["status"] != "resolved" and (request["status"] != "open" or not set(request["evidence"]) - set(current["reviewed_evidence"])):
             raise ValueError("reopening a resolved mystery requires newly associated evidence")
+    elif op == "npc_discover":
+        _id(request["id"], "obs")
+        registry = epistemic.registry(state, rules)
+        if request["id"] in registry:
+            raise ValueError("reuse existing proposition identity")
+        _refs([request["thread"]], ids)
+        _refs([request["commitment"]], set(commitments))
+        if commitments[request["commitment"]]["thread"] != request["thread"]:
+            raise ValueError("discovery requires commitment in selected thread")
+        _text(request["text"])
+        _text(request["basis"])
+        if any(" ".join(spec["text"].casefold().split()) == " ".join(request["text"].casefold().split()) for spec in registry.values()):
+            raise ValueError("reuse existing observation or proposition")
+        event = next((e for e in state.get("timed_detail_events", []) if e["id"] == request["event"]), None)
+        if not event or event.get("authority") != "npc_native_test" or event["status"] != "completed" or not event.get("objective") or not event.get("test", {}).get("result", {}).get("passed"):
+            raise ValueError("NPC discovery requires successful completed objective-linked native Test")
+        if any(e["operation"] == "npc_discover" and e["event"] == request["event"] for e in records(state)):
+            raise ValueError("NPC investigation already interpreted")
     elif op == "discover":
         _id(request["id"], "obs")
         if request["id"] in epistemic.registry(state, rules):
@@ -231,7 +250,7 @@ def thread_evidence(state, rules, thread):
             continue
         if e["operation"] == "evidence":
             ids.add(e["proposition"])
-        elif e["operation"] == "discover":
+        elif e["operation"] in ("discover", "npc_discover"):
             ids.add(e["id"])
     return {pid for pid in ids if pid in registry and epistemic.sources(state, rules, "pc", pid)}
 
@@ -317,9 +336,17 @@ def observation_registry(state, rules):
     """Earned observations share the proposition interface, not a new ledger."""
     if not rules.get("mystery_improvisation"):
         return {}
-    return {e["id"]: {"text": e["text"], "kind": "fact", "initial_knowers": [],
-                       "observation_source": e["source"]}
-            for e in records(state) if e["operation"] == "discover"}
+    result = {}
+    events = {e["id"]: e for e in state.get("timed_detail_events", [])}
+    for e in records(state):
+        if e["operation"] == "discover":
+            result[e["id"]] = {"text": e["text"], "kind": "fact", "initial_knowers": [],
+                               "observation_source": e["source"]}
+        elif e["operation"] == "npc_discover":
+            result[e["id"]] = {"text": e["text"], "kind": "fact",
+                               "initial_knowers": [events[e["event"]]["npc"]],
+                               "npc_observation_source": e["event"]}
+    return result
 
 
 def opportunities(state):
@@ -345,7 +372,7 @@ def projection(state, rules):
         "links": links,
         "evidence": [{**e, "kind": registry[e["proposition"]]["kind"],
                       "access": epistemic.sources(state, rules, "pc", e["proposition"])} for e in evidence],
-        "discoveries": [e for e in records(state) if e["operation"] == "discover"],
+        "discoveries": [e for e in records(state) if e["operation"] in ("discover", "npc_discover")],
         "evidence_candidates": [{"id": pid, "kind": spec["kind"], "text": spec["text"]}
                                 for pid, spec in registry.items()
                                 if epistemic.sources(state, rules, "pc", pid)],
