@@ -3,7 +3,7 @@
   "assumptions": [
     "Fictional site and simplified drainage model; timing not historical tide prediction.",
     "One maintenance protagonist initially; relief profile deferred pending separate permission binding.",
-    "Household arrival clock is provisional and requires actual movement/custody review; no mass evacuation implied.",
+    "Household agreement is not evacuation: actual accompanied movement and arrival require review before implementation. No offscreen rescue or casualty claims.",
     "No native Morale trigger or creature attack yet authorized."
   ],
   "story": {
@@ -187,15 +187,15 @@
       },
       {
         "id": "assist_household",
-        "label": "Help Edith and her daughter leave for high ground",
+        "label": "Agree on a departure arrangement with Edith",
         "location": "Workers' Row",
-        "minutes": 45,
+        "minutes": 15,
         "npc": "resident",
         "requires_flags": [
           "household_needs_known"
         ],
         "excludes_flags": [
-          "household_assisted"
+          "household_departure_agreed"
         ],
         "test": {
           "attribute": "PRE",
@@ -207,23 +207,8 @@
         "grant": [
           "household_departure_agreed"
         ],
-        "discovery": "Edith agrees to the proposed departure and assistance. Arrival is not yet confirmed.",
+        "discovery": "Edith accepts the proposed departure arrangement. Arrival and physical assistance are not yet established.",
         "failure_observation": "Edith is not ready to accept this arrangement.",
-        "interval_seconds": 600,
-        "activity": "active"
-      },
-      {
-        "id": "confirm_household",
-        "label": "Check whether Edith's household has reached the refuge",
-        "location": "High Road Refuge",
-        "minutes": 10,
-        "requires_flags": [
-          "household_arrived"
-        ],
-        "grant": [
-          "household_assisted"
-        ],
-        "discovery": "Edith and her daughter have reached the refuge in the candidate model.",
         "interval_seconds": 600,
         "activity": "active"
       },
@@ -238,7 +223,7 @@
           "safe": true
         },
         "interval_seconds": 600,
-        "activity": "rest"
+        "activity": "low_energy"
       },
       {
         "id": "depart",
@@ -271,18 +256,6 @@
         "grant": [
           "low_route_closed"
         ]
-      },
-      "household_departure": {
-        "name": "Agreed household departure",
-        "source": "Edith's accepted assistance arrangement",
-        "segments": 1,
-        "interval_seconds": 2100,
-        "requires_flags": [
-          "household_departure_agreed"
-        ],
-        "grant": [
-          "household_arrived"
-        ]
       }
     },
     "ending_text": {
@@ -291,7 +264,7 @@
     },
     "ending_flags": {
       "drainage_restored": "drainage_restored",
-      "household_assisted": "household_assisted",
+      "household_departure_agreed": "household_departure_agreed",
       "low_route_closed": "low_route_closed"
     },
     "setting": "Fear!",
