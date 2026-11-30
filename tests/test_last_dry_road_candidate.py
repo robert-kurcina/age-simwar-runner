@@ -38,6 +38,31 @@ class LastDryRoadCandidateTests(TerminalRehearsalMixin, unittest.TestCase):
         return copy.deepcopy(self.story), copy.deepcopy(self.rules)
 
 
+    def test_portrayal_is_authored_scoped_and_non_mechanical(self):
+        from age_runtime.mythos import projections
+        with patch.object(mythos, "load", self.load):
+            state = mythos.initial(self.sid, 17)
+            original = copy.deepcopy(state)
+            for compact in (False, True):
+                packet = mythos.gm_context(state, compact=compact)
+                participants = packet["referee"]["participants"]
+                mercer = next(p for p in participants if p["id"] == "foreperson")
+                self.assertIn("physical", mercer["portrayal"])
+                self.assertIn("speech", mercer["portrayal"])
+                self.assertFalse(any(p["id"] == "daughter" for p in participants))
+                self.assertNotIn("portrayal", json.dumps(packet["player_surface"]))
+            self.assertNotIn("portrayal", json.dumps(mythos.view(state)))
+            self.assertEqual(state, original)
+            profile = projections.npc_portrayal(self.story, "Thomas Mercer")
+            profile["portrayal"]["physical"] = "changed"
+            self.assertNotEqual(projections.npc_portrayal(self.story, "Thomas Mercer"), profile)
+            self.assertEqual(projections.npc_portrayal(self.story, "unprofiled"), {})
+            state = mythos.step(state, "move:High Road Refuge")
+            packet = mythos.gm_context(state, compact=True)
+            alice = next(p for p in packet["referee"]["participants"] if p["id"] == "daughter")
+            self.assertIn("behavior", alice["portrayal"])
+            mythos.verify(state)
+
     def test_curated_profiles_derive_and_match_bound_fixtures(self):
         from age_runtime.core import dxd_character
         fixtures = json.loads(PATH.with_name("last-dry-road-characters.json").read_text())["profiles"]
