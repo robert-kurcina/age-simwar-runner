@@ -80,3 +80,7 @@ scientific canon and deepen The Last Dry Road before admission. Standalone
 adventures use fixed baselines; campaign carryover requires explicit reviewed
 prior outcomes. No predetermined revelation, required confrontation or
 guaranteed government rescue.
+
+## Extraordinary contact — authored Boothbay 2.3 increment
+
+An independently landed unfamiliar object creates a bounded public spectacle and a separate commercial decision. The object is deliberately not assigned a technology, origin, active Power or Gate connection. At 09:00 it becomes available; a three-hour conditional clock removes it unless Vane accepts a request to retain it. Retention enables delayed closer review, not PC ownership. Local observation, reported intent and closer detail remain distinct propositions. Hale, Eleanor and Gilman respond only to actual PC conversations; no automatic medical connection, family revelation or municipal seizure. Existing catch/market, medical, Communion and departure trajectories remain unchanged. Native ordinary Interaction resolves retention. The revised source digest changes for new sessions; existing pinned checkpoints require their original revision. Contrasting terminal regression added; CI pending. This is a bounded contact spectacle, not a confirmed civilization encounter or catastrophic technology demonstration. Actual literary and author acceptance remain Phase III.
