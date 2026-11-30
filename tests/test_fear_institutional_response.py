@@ -34,6 +34,37 @@ class InstitutionalResponseTests(unittest.TestCase):
         self.assertEqual(nodes["municipal_access_review"]["depends_on"], ["municipal_notice_receipt"])
         self.assertEqual(nodes["municipal_access_review"]["status"], "resolved")
 
+    def test_external_consultation_has_separate_receipt_review_and_reply(self):
+        self.state["flags"].extend(["medical_account", "medical_pattern"])
+        self.state["location"] = "Medical Office"
+        self.assertTrue(mythos.action_prerequisites(self.state, self.rules, self.actions["request_regional_consult"]))
+        self.tick(14400)
+        self.assertNotIn("regional_consult_received", self.state["flags"])
+        self.state["flags"].append("regional_consult_requested")
+        self.state["location"] = "Harbor Docks"
+        self.tick(3599)
+        self.assertNotIn("regional_consult_received", self.state["flags"])
+        self.tick(1)
+        self.assertIn("regional_consult_received", self.state["flags"])
+        self.assertNotIn("regional_consult_reviewed", self.state["flags"])
+        self.tick(7200)
+        self.assertIn("regional_consult_reviewed", self.state["flags"])
+        self.assertNotIn("regional_consult_reply_received", self.state["flags"])
+        self.tick(3600)
+        self.assertIn("regional_consult_reply_received", self.state["flags"])
+        self.assertFalse(epistemic.sources(self.state, self.rules, "pc", "regional_consult_account"))
+        self.assertFalse(epistemic.sources(self.state, self.rules, "burroughs", "regional_consult_account"))
+        self.assertFalse(epistemic.sources(self.state, self.rules, "gilman", "regional_consult_account"))
+        self.state["location"] = "Medical Office"
+        self.assertTrue(mythos.action_prerequisites(self.state, self.rules, self.actions["ask_regional_reply"]))
+        self.state["flags"].append("regional_consult_account")
+        self.assertTrue(epistemic.sources(self.state, self.rules, "pc", "regional_consult_account"))
+        hidden = {"regional_consult_receipt", "regional_consult_review", "regional_consult_reply"}
+        self.assertTrue(hidden.isdisjoint(c["id"] for c in events.projection(self.state, self.rules)["clocks"]))
+        nodes = {n["clock"]: n for n in fear_cascades.projection(self.state, self.rules)["nodes"]}
+        self.assertEqual(nodes["regional_consult_reply"]["depends_on"], ["regional_consult_review"])
+        self.assertEqual(nodes["regional_consult_reply"]["status"], "resolved")
+
     def test_access_change_preserves_prior_permission_and_evidence(self):
         self.state["flags"].extend(["medical_disclosed", "municipal_offer", "municipal_access", "register_record"])
         self.tick(3600)
