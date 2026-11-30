@@ -22,6 +22,24 @@ def catalog():
                        "scenarios": [{k: s[k] for k in ("id", "title", "status")} for s in entries]})
     return result
 
+def resource_arguments(parser):
+    parser.add_argument("--favor", type=int)
+    parser.add_argument("--drama", type=int)
+    parser.add_argument("--leverage", help="Explicitly selected earned leverage ID")
+
+
+def resource_request(args, request=None):
+    dice = {k: getattr(args, k) for k in ("favor", "drama") if getattr(args, k) is not None}
+    if not dice and args.leverage is None:
+        return request
+    result = dict(request or {"action": args.action})
+    if dice:
+        result["dice"] = dice
+    if args.leverage is not None:
+        result["leverage"] = args.leverage
+    return result
+
+
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="command", required=True)
@@ -41,6 +59,7 @@ def main():
             q.add_argument("action")
             q.add_argument("--revision", required=True)
             q.add_argument("--hook", help="Explicitly accepted voluntary Character Emphasis offer ID")
+            resource_arguments(q)
     recall = sub.add_parser("recall")
     recall.add_argument("session", type=Path)
     recall.add_argument("query")
@@ -68,6 +87,7 @@ def main():
     propose.add_argument("--revision", required=True)
     propose.add_argument("--nomination", type=Path)
     propose.add_argument("--hook", help="Explicitly accepted voluntary Character Emphasis offer ID")
+    resource_arguments(propose)
     commit = sub.add_parser("commit")
     commit.add_argument("session", type=Path)
     commit.add_argument("action")
@@ -77,12 +97,17 @@ def main():
     commit.add_argument("--approach")
     commit.add_argument("--intent")
     commit.add_argument("--nomination", type=Path)
+    resource_arguments(commit)
     control = sub.add_parser("narrative")
     control.add_argument("session", type=Path)
     control.add_argument("kind", choices=("scene", "open", "complete", "abandon"))
     control.add_argument("id")
     control.add_argument("--label")
     control.add_argument("--revision", required=True)
+    native = sub.add_parser("narrative-request", help="Submit a native narrative control JSON request")
+    native.add_argument("session", type=Path)
+    native.add_argument("request", type=Path)
+    native.add_argument("--revision", required=True)
     dialogue = sub.add_parser("dialogue")
     dialogue.add_argument("session", type=Path)
     dialogue.add_argument("request", type=Path)
@@ -125,7 +150,7 @@ def main():
             request["nomination"] = json.loads(args.nomination.read_text(encoding="utf-8"))
         if args.hook is not None:
             request["hook"] = args.hook
-        result = mythos.act(args.session, args.action, args.revision, request)
+        result = mythos.act(args.session, args.action, args.revision, resource_request(args, request))
     elif args.command == "commit":
         if bool(args.approach) != bool(args.intent):
             p.error("--approach and --intent must be supplied together")
@@ -134,7 +159,7 @@ def main():
             if proposal is None:
                 p.error("--nomination requires an approach and intent")
             proposal["nomination"] = json.loads(args.nomination.read_text(encoding="utf-8"))
-        result = mythos.act(args.session, args.action, args.revision, proposal,
+        result = mythos.act(args.session, args.action, args.revision, resource_request(args, proposal),
                             {"context": args.context, "level": 1, "vignette": args.vignette})
     elif args.command == "establish":
         result = mythos.establish(args.session, json.loads(args.request.read_text(encoding="utf-8")), args.revision)
@@ -142,6 +167,8 @@ def main():
         result = mythos.dialogue(args.session, json.loads(args.request.read_text(encoding="utf-8")), args.revision)
     elif args.command == "memory":
         result = mythos.enrich_memory(args.session, args.event, args.text, args.revision)
+    elif args.command == "narrative-request":
+        result = mythos.narrative(args.session, json.loads(args.request.read_text(encoding="utf-8")), args.revision)
     elif args.command == "narrative":
         request = {"kind": args.kind, "id": args.id}
         if args.label is not None:
@@ -149,7 +176,7 @@ def main():
         result = mythos.narrative(args.session, request, args.revision)
     else:
         request = {"action": args.action, "hook": args.hook} if args.hook is not None else None
-        result = mythos.act(args.session, args.action, args.revision, request)
+        result = mythos.act(args.session, args.action, args.revision, resource_request(args, request))
     print(json.dumps(result, indent=2))
 
 if __name__ == "__main__":
