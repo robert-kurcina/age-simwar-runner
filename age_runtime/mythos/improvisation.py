@@ -57,7 +57,7 @@ def fold(state):
             links.append(item)
         elif op == "evidence":
             evidence.append(item)
-        elif op == "draw":
+        elif op in ("draw", "context_draw"):
             draws.append(item)
     return threads, commitments, links, evidence, draws
 
@@ -82,6 +82,7 @@ def validate_request(state, rules, request):
         "link": {"operation", "from", "to", "basis"},
         "evidence": {"operation", "thread", "proposition", "basis"},
         "draw": {"operation", "thread", "category", "turn"},
+        "context_draw": {"operation", "thread", "turn", "categories"},
         "discover": {"operation", "id", "thread", "commitment", "source", "target", "text", "basis"},
     }
     if op not in fields or set(request) != fields[op]:
@@ -129,12 +130,17 @@ def validate_request(state, rules, request):
             raise ValueError("evidence already linked")
     elif op == "discover":
         _id(request["id"], "obs")
+        if request["id"] in epistemic.registry(state, rules):
+            raise ValueError("reuse existing proposition identity")
         _refs([request["thread"]], ids)
         _refs([request["commitment"]], set(commitments))
         if commitments[request["commitment"]]["thread"] != request["thread"]:
             raise ValueError("discovery requires commitment in the selected thread")
         _text(request["text"])
         _text(request["basis"])
+        if any(" ".join(spec["text"].casefold().split()) == " ".join(request["text"].casefold().split())
+               for spec in epistemic.registry(state, rules).values()):
+            raise ValueError("reuse existing observation or proposition")
         source = request["source"]
         local = state.get("local_records", [])
         if type(source) is not int or not 0 <= source < len(local):
@@ -151,7 +157,10 @@ def validate_request(state, rules, request):
             raise ValueError("reuse prior discovery; investigation already interpreted")
     else:
         _refs([request["thread"]], ids)
-        if not isinstance(request["category"], str) or request["category"] not in TABLES:
+        if op == "context_draw":
+            if request["categories"] != suggested_categories(state, rules, request["thread"]):
+                raise ValueError("context draw requires current suggested categories")
+        elif not isinstance(request["category"], str) or request["category"] not in TABLES:
             raise ValueError("unknown stimulus category")
         if type(request["turn"]) is not int or request["turn"] != state["turn"]:
             raise ValueError("stimulus must use current turn")
@@ -159,10 +168,52 @@ def validate_request(state, rules, request):
             raise ValueError("one stimulus draw per thread per turn")
 
 
+def suggested_categories(state, rules, thread):
+    """Advisory weights from actual evidence and causal commitments.
+
+    Every category remains possible; never infer a plot stage or a cause.
+    """
+    threads, commitments, links, evidence, _ = fold(state)
+    authored = rules.get("mystery_graph", {}).get("threads", {}).get(thread, {})
+    registry = epistemic.registry(state, rules)
+    ids = set(authored.get("evidence", []))
+    ids.update(e["proposition"] for e in evidence if e["thread"] == thread)
+    ids.update(e["id"] for e in records(state) if e["operation"] == "discover" and e["thread"] == thread)
+    known = [pid for pid in sorted(ids) if pid in registry and epistemic.sources(state, rules, "pc", pid)]
+    categories = list(TABLES)
+    if not known:
+        categories += ["discovery", "encounter"]
+    else:
+        categories += ["complication", "revelation"]
+    if any(c["thread"] == thread for c in commitments.values()):
+        categories += ["phenomenon", "consequence"]
+    live = state.get("narrative_events", {}).get("clocks", {})
+    if any(live.get(cid, {}).get("resolved") for cid in authored.get("clocks", [])):
+        categories += ["event", "consequence"]
+    if any(thread in (e["from"], e["to"]) for e in links) or threads.get(thread, {}).get("related"):
+        categories += ["revelation"]
+    return categories
+
+
 def stimulus(state, item):
-    key = json.dumps([state["seed"], state["scenario"], item["turn"], item["thread"], item["category"]], separators=(",", ":"))
-    index = int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big") % len(TABLES[item["category"]])
-    return {**item, "idea": TABLES[item["category"]][index]}
+    if item["operation"] == "context_draw":
+        categories = item["categories"]
+        key = json.dumps([state["seed"], state["scenario"], item["turn"], item["thread"], categories], separators=(",", ":"))
+        category = categories[int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big") % len(categories)]
+    else:
+        category = item["category"]
+    key = json.dumps([state["seed"], state["scenario"], item["turn"], item["thread"], category], separators=(",", ":"))
+    index = int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big") % len(TABLES[category])
+    return {**item, "category": category, "idea": TABLES[category][index]}
+
+
+def observation_registry(state, rules):
+    """Earned observations share the proposition interface, not a new ledger."""
+    if not rules.get("mystery_improvisation"):
+        return {}
+    return {e["id"]: {"text": e["text"], "kind": "fact", "initial_knowers": [],
+                       "observation_source": e["source"]}
+            for e in records(state) if e["operation"] == "discover"}
 
 
 def public_discoveries(state):
@@ -182,8 +233,13 @@ def projection(state, rules):
         "evidence": [{**e, "kind": registry[e["proposition"]]["kind"],
                       "access": epistemic.sources(state, rules, "pc", e["proposition"])} for e in evidence],
         "discoveries": [e for e in records(state) if e["operation"] == "discover"],
+        "evidence_candidates": [{"id": pid, "kind": spec["kind"], "text": spec["text"]}
+                                for pid, spec in registry.items()
+                                if epistemic.sources(state, rules, "pc", pid)],
         "stimuli": [stimulus(state, d) for d in draws[-8:]],
         "stimulus_categories": list(TABLES),
+        "context_draw_categories": {tid: suggested_categories(state, rules, tid)
+                                    for tid in sorted(_thread_ids(rules, threads))},
         "remaining_records": LIMIT - len(records(state)),
         "authority": ("Private GM continuity. Commitments are immutable descriptive causal decisions, not proof, player knowledge or mechanical effects. "
                       "Reuse stable phenomenon IDs across threads, review all prior commitments, canon and actual observations. "
