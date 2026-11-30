@@ -38,6 +38,19 @@ class LastDryRoadCandidateTests(TerminalRehearsalMixin, unittest.TestCase):
         return copy.deepcopy(self.story), copy.deepcopy(self.rules)
 
 
+    def test_curated_profiles_derive_and_match_bound_fixtures(self):
+        from age_runtime.core import dxd_character
+        fixtures = json.loads(PATH.with_name("last-dry-road-characters.json").read_text())["profiles"]
+        for key, profile in fixtures.items():
+            with self.subTest(profile=key):
+                derived = dxd_character.derive(profile["attributes"], profile["body"])
+                critical = dxd_character.CRITICAL[profile["body"]["trade"]]
+                self.assertEqual(derived["attributes"]["ZED"],
+                                 max(profile["body"]["attribute_rolls"][k] for k in critical))
+                if key in self.rules["npcs"]:
+                    self.assertEqual(self.rules["dxd"]["body_profiles"][key], profile["body"])
+                    self.assertEqual(self.rules["dxd"]["npc_attributes"][key], profile["attributes"])
+
     def test_spectacle_is_independent_and_locally_observable(self):
         with patch.object(mythos, "load", self.load):
             state = mythos.initial(self.sid, 17)
