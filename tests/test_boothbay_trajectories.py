@@ -1,0 +1,68 @@
+"""Phase II causal rehearsal, not literary or independent-player acceptance."""
+import unittest
+
+from age_runtime.mythos import mythos
+
+
+class BoothbayTrajectoryTests(unittest.TestCase):
+    def test_preserve_or_leave_catch_to_market(self):
+        sid = "boothbay-integrated"
+        _, rules = mythos.load(sid)
+
+        def act(state, action):
+            result = mythos.step(state, action)
+            if result.get("pending_morale"):
+                result = mythos.narrative_step(result, {
+                    "kind": "resolve_morale", "dice": {"favor": 0, "drama": 0}})
+            return result
+
+        def can(state, action):
+            return action in {a["id"] for a in mythos.options(state, rules)}
+
+        # Select a viable common opening, not different seeds per trajectory.
+        for seed in range(1, 41):
+            start = mythos.initial(sid, seed)
+            try:
+                common = act(start, "inspect_returning_catch")
+                common = act(common, "document_returning_catch")
+                if not can(common, "persuade_vane_hold"):
+                    continue
+                protected = act(common, "persuade_vane_hold")
+            except ValueError:
+                continue
+            if "catch_held" in protected["flags"] and not protected["ending"]:
+                break
+        else:
+            self.fail("no viable common opening for contrasting catch decisions")
+
+        # One player negotiates a precaution; another declines intervention.
+        # Equal elapsed waiting allows the already authored independent clocks
+        # to distinguish consequences rather than narration or seed changes.
+        market = act(common, "wait:30")
+        protected = act(protected, "wait:240")
+        market = act(market, "wait:240")
+        self.assertEqual(protected["time"], market["time"])
+        self.assertIn("catch_protected", protected["flags"])
+        self.assertNotIn("catch_removed", protected["flags"])
+        self.assertIn("catch_removed", market["flags"])
+        self.assertNotIn("catch_protected", market["flags"])
+        self.assertTrue(can(protected, "review_held_catch"))
+        self.assertFalse(can(market, "review_held_catch"))
+        self.assertIn("catch_record", market["flags"])
+        self.assertIn("catch_record", protected["flags"])
+
+        # A free-form intent is compiled through the existing local capability;
+        # surveying need not produce a new clue or guarantee success.
+        request = {"action": "local:survey:Harbor Docks", "approach": "survey",
+                   "intent": "Survey the waterfront from a safe position before leaving."}
+        self.assertNotIn(request["action"], {a["id"] for a in mythos.view(market)["choices"]})
+        market = mythos.step(market, request["action"], request)
+        self.assertEqual(market["local_records"][-1]["kind"], "survey")
+        self.assertIn("catch_record", market["flags"])
+
+        # Neither history requires the protagonist to expose the mystery.
+        for state in (protected, market):
+            finished = act(state, "depart")
+            self.assertEqual(finished["ending"]["reason"], "depart")
+            self.assertFalse(mythos.view(finished)["choices"])
+            mythos.verify(finished)
