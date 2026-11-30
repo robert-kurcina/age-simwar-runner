@@ -82,9 +82,9 @@ def test(seed, *, tn=7, dm=0, base=2, bonus=0, penalty=0, favor=0,
 
 def opposed(seed, *, active_raw, target_raw, active_dm=0, target_dm=0,
             active_bonus=0, active_penalty=0, target_bonus=0, target_penalty=0,
-            active_favor=0, target_favor=0):
+            active_favor=0, target_favor=0, active_drama=0):
     """Use the specific opposed tie rule: raw attribute, then active actor."""
-    ac, an = _pool(2, active_bonus, active_penalty, active_favor)
+    ac, an = _pool(2 + _int(active_drama, "Drama dice", 0), active_bonus, active_penalty, active_favor)
     tc, tn = _pool(2, target_bonus, target_penalty, target_favor)
     if an * tn > 0:
         cancel = min(abs(an), abs(tn))
