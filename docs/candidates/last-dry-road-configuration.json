@@ -11,7 +11,7 @@
   "story": {
     "story_config": {
       "title": "The Last Dry Road",
-      "version": "draft-8",
+      "version": "draft-9",
       "setting": {
         "time_period": "1927",
         "date_range": "October 24, 1927",
@@ -849,6 +849,7 @@
       }
     },
     "pending_morale_choice": true,
-    "drama_dice": true
+    "drama_dice": true,
+    "demeanor": true
   }
 }
