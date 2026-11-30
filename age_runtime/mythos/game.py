@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import age_runtime.mythos.mythos as mythos
-from age_runtime.mythos import player_recap
+from age_runtime.mythos import player_recap, narrative_memory
 from age_runtime.core.scenario_profile import profile
 from age_runtime.core import opportunity_latitude as latitude
 
@@ -46,6 +46,14 @@ def main():
     recall.add_argument("query")
     recall.add_argument("--limit", type=int, default=12)
     recall.add_argument("--offset", type=int, default=0)
+    for command in ("memory-book", "gm-memory"):
+        book = sub.add_parser(command)
+        book.add_argument("session", type=Path)
+        book.add_argument("--actor")
+        book.add_argument("--location")
+        book.add_argument("--kind")
+        book.add_argument("--query")
+        book.add_argument("--limit", type=int, default=20)
     gm = sub.add_parser("gm")
     gm.add_argument("session", type=Path)
     gm.add_argument("--compact", action="store_true")
@@ -99,6 +107,11 @@ def main():
     elif args.command == "recall":
         result = player_recap.recall(mythos.inspect(args.session, full_history=True), args.query,
                                      limit=args.limit, offset=args.offset)
+    elif args.command in ("memory-book", "gm-memory"):
+        result = narrative_memory.inspect_checkpoint(
+            args.session, scope="player" if args.command == "memory-book" else "gm",
+            actor=args.actor, location=args.location, kind=args.kind,
+            query=args.query, limit=args.limit)
     elif args.command == "gm":
         result = mythos.inspect_gm(args.session, compact=args.compact)
     elif args.command == "propose":
