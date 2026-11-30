@@ -1,6 +1,13 @@
 {
   "version": 7,
-  "metaphysical_sources": {"version": 1, "mechanisms": ["q_shift", "boothbay_q_shift", "memsics"]},
+  "metaphysical_sources": {
+    "version": 1,
+    "mechanisms": [
+      "q_shift",
+      "boothbay_q_shift",
+      "memsics"
+    ]
+  },
   "bounded_waiting": [
     10,
     30,
@@ -1137,7 +1144,60 @@
       "grant": [
         "municipal_access"
       ],
-      "discovery": "You accept access to public records, not a promise to suppress verified evidence."
+      "discovery": "You accept access to public records, not a promise to suppress verified evidence.",
+      "excludes_flags": [
+        "municipal_access_deferred",
+        "municipal_access"
+      ]
+    },
+    {
+      "id": "check_municipal_access",
+      "label": "Ask at Town Hall about access to the register",
+      "location": "Town Hall",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "gilman",
+      "requires_flags": [
+        "municipal_offer",
+        "municipal_access_deferred"
+      ],
+      "excludes_flags": [
+        "municipal_access",
+        "municipal_review_notice"
+      ],
+      "grant": [
+        "municipal_review_notice"
+      ],
+      "discovery": "Gilman says new discretionary access is deferred pending supervised review. He does not explain the underlying inquiry."
+    },
+    {
+      "id": "request_supervised_register",
+      "label": "Ask Gilman to permit a supervised review of the register",
+      "location": "Town Hall",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "gilman",
+      "requires_flags": [
+        "municipal_review_notice"
+      ],
+      "excludes_flags": [
+        "municipal_access"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "municipal_access"
+      ],
+      "discovery": "Gilman agrees to a supervised examination of the register. You have not agreed to conceal verified evidence.",
+      "failure_observation": "Gilman declines to grant supervised access at present."
     },
     {
       "id": "review_municipal_register",
@@ -3670,14 +3730,15 @@
         "depth": "technological",
         "evidence": [
           "call_report",
-          "register_discrepancy"
+          "register_discrepancy",
+          "municipal_review_notice"
         ],
         "related": [
           "missing_person",
           "wet_ecology"
         ],
         "clocks": [],
-        "review": "Revisit records if independent evidence becomes available; neither Q-Shift nor caller identity is established by this report."
+        "review": "Revisit records if independent evidence becomes available; neither Q-Shift nor caller identity is established by this report. A change in access policy is not proof of complicity or the cause of the contradictory record."
       }
     }
   },
@@ -3725,6 +3786,18 @@
         "actor": "Elias",
         "basis": "Agreed local detour.",
         "gm_review": "Only actual recipients know the warning; no blanket safety."
+      },
+      "municipal_notice_receipt": {
+        "domain": "disclosure",
+        "actor": "Burroughs → Gilman",
+        "basis": "Following the official medical inquiry, Burroughs elects to send a limited municipal safety notice to the mayor; the completed clock establishes delivery, not merely suspicion.",
+        "gm_review": "Gilman receives notice of an official inquiry into unusual local symptoms, not patient identity, medical records, PC location, full findings or proof of alien causation. This is a reviewed scenario-specific referral, not shared institutional omniscience."
+      },
+      "municipal_access_review": {
+        "domain": "institution",
+        "actor": "Mayor Gilman",
+        "basis": "Gilman has received the limited notice and wants to preserve influence while avoiding further scrutiny of his activities.",
+        "gm_review": "Gilman temporarily defers NEW discretionary register-access offers pending supervised review; do not erase prior permission, acquired evidence or public access rights. This is a provisional fictional local decision, not a claim about 1927 law. The chief has not agreed to suppression."
       }
     }
   },
@@ -3869,6 +3942,30 @@
       ],
       "grant": [
         "inlet_detour_shared"
+      ]
+    },
+    "municipal_notice_receipt": {
+      "name": "Limited notice delivered to mayor",
+      "source": "Burroughs sends a municipal safety notice",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "medical_scrutiny"
+      ],
+      "grant": [
+        "mayor_notice_received"
+      ]
+    },
+    "municipal_access_review": {
+      "name": "Mayor defers new discretionary access",
+      "source": "Gilman responds to limited notice",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "mayor_notice_received"
+      ],
+      "grant": [
+        "municipal_access_deferred"
       ]
     }
   },
@@ -4095,6 +4192,12 @@
       "text": "Unfamiliar social quadrupeds forage at the margin and coordinate through posture and calls.",
       "kind": "fact",
       "flag": "pack_observed",
+      "initial_knowers": []
+    },
+    "municipal_review_notice": {
+      "text": "Gilman said that new discretionary access to the register was deferred pending supervised review.",
+      "kind": "report",
+      "flag": "municipal_review_notice",
       "initial_knowers": []
     }
   },
