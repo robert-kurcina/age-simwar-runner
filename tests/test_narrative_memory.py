@@ -99,3 +99,43 @@ class NarrativeMemoryTests(unittest.TestCase):
             self.assertTrue(all("proposition" not in e["data"] and "asserts" not in e["data"]
                                 for e in claims))
         self.assertEqual(state, before)
+
+    def test_contextual_recall_prioritizes_old_significant_exchange(self):
+        state = mythos.initial("boothbay-expanded", 42)
+        _, rules = mythos.load("boothbay-expanded")
+        actor, other = list(state["npcs"])[:2]
+        state["dialogue"] = [
+            {"id": i, "turn": i, "location": state["location"],
+             "speaker": actor, "listener": "pc",
+             "claim": "old significant account" if i == 1 else "routine exchange",
+             "speaker_intent": "unstated", "speaker_stance": "unstated",
+             **({"npc_reaction": {"significance": "important"}} if i == 1 else {})}
+            for i in range(1, 30)]
+        state["dialogue"].append({
+            "id": 30, "turn": 30, "location": state["location"],
+            "speaker": actor, "listener": other, "claim": "private-only-account",
+            "speaker_intent": "sincere", "speaker_stance": "unstated"})
+        before = copy.deepcopy(state)
+        public = mythos.view(state, full_history=True)
+        with closing(narrative_memory.open_index(
+                state, public, mythos.digest(state), rules=rules)) as db:
+            result = narrative_memory.contextual(db, state, [actor])
+            self.assertEqual(result, narrative_memory.contextual(db, state, [actor]))
+            self.assertLessEqual(len(result["player_recollections"]) +
+                                 len(result["private_continuity"]), 12)
+            old = next(e for e in result["player_recollections"]
+                       if e["kind"] == "dialogue" and e["data"]["id"] == 1)
+            self.assertNotIn("npc_reaction", old["data"])
+            self.assertNotIn("private-only-account", str(result["player_recollections"]))
+            self.assertIn("private-only-account", str(result["private_continuity"]))
+        self.assertEqual(state, before)
+
+    def test_compact_gm_context_contains_scoped_memory(self):
+        state = mythos.initial("boothbay-expanded", 17)
+        before = copy.deepcopy(state)
+        packet = mythos.gm_context(state, compact=True)
+        self.assertIn("contextual_memory", packet["referee"])
+        self.assertNotIn("contextual_memory", packet["player_surface"])
+        self.assertNotIn("contextual_memory", mythos.view(state))
+        self.assertEqual(packet, mythos.gm_context(state, compact=True))
+        self.assertEqual(state, before)
