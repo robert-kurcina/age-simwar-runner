@@ -45,6 +45,7 @@ class DramaBoundaryTests(unittest.TestCase):
     def test_resolved_voluntary_hook_award_and_session_expiry(self):
         story, rules = mythos.load("boothbay-expanded")
         rules["drama_dice"] = True
+        rules["player_dice_allocation"] = True
         rules["voluntary_emphasis"] = True
         rules["automatic_emphasis"] = False
         action = next(a for a in rules["actions"]
@@ -78,6 +79,25 @@ class DramaBoundaryTests(unittest.TestCase):
             self.assertFalse(drama_awards.candidates(state))
             with self.assertRaises(ValueError):
                 mythos.narrative_step(state, req)
+            # Branch from the earned pool: native explicit expenditure, not a
+            # synthetic resource grant. The original branch tests expiry.
+            if aid != "inspect_returning_catch":
+                snapshot = copy.deepcopy(state)
+                with self.assertRaises(ValueError):
+                    mythos.step(state, "clear_dock_obstruction",
+                                {"action":"clear_dock_obstruction","dice":{"drama":1}})
+                with self.assertRaises(ValueError):
+                    mythos.step(state, "inspect_returning_catch",
+                                {"action":"inspect_returning_catch","dice":{"favor":2}})
+                self.assertEqual(state, snapshot)
+                spent = mythos.step(state, "inspect_returning_catch",
+                                    {"action":"inspect_returning_catch","dice":{"favor":0,"drama":1}})
+                self.assertEqual(spent["dxd"]["drama"]["available"],0)
+                self.assertEqual(spent["dxd"]["favor"],state["dxd"]["favor"])
+                test = next(t for t in reversed(spent["dxd"]["tests"]) if t["action"] == "inspect_returning_catch")
+                self.assertEqual(test["inputs"]["base"],3)
+                self.assertEqual(test["drama_context"]["spent"],1)
+                mythos.verify(spent)
             state = mythos.narrative_step(state, {"kind":"complete","id":"focus"})
             state = mythos.narrative_step(state, {"kind":"close_session","confirmation":"end game session"})
             self.assertEqual(state["dxd"]["drama"]["available"], 0)
