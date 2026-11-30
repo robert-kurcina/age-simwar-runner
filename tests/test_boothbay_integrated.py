@@ -1,6 +1,5 @@
 """Existing Boothbay adventure, reviewed integrated rules profile; no state injection."""
 import contextlib
-import copy
 import io
 import json
 import tempfile
@@ -53,8 +52,26 @@ class BoothbayIntegratedTests(unittest.TestCase):
         state = mythos.narrative_step(state, {"kind":"drama_award","test":eligible["test"],"affordance":"leverage"})
         self.assertEqual(state["dxd"]["drama"]["available"], 1)
         mythos.verify(state)
-        # Spend on an actual available Psychology Test if the route permits;
-        # the dedicated Drama regression covers other branches independently.
+        # A committed checkpoint preserves awarded resources and source
+        # identity independently of the current conversation.
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "session.json"
+            mythos.save(path, state)
+            public = mythos.inspect(path)
+            self.assertEqual(public["drama"]["available"], 1)
+            self.assertEqual(mythos._verified_read(path), state)
+            private = mythos.gm_context(state, compact=True)
+            self.assertIn("contextual_memory", private["referee"])
+            self.assertNotIn("referee", public)
+            self.assertNotIn("contextual_memory", public)
+            before = path.read_bytes()
+            with self.assertRaises(ValueError):
+                mythos.narrative(path, {"kind":"drama_award","test":eligible["test"],"affordance":"leverage"}, public["revision"])
+            self.assertEqual(path.read_bytes(), before)
+            with self.assertRaises(ValueError):
+                mythos.act(path, "observe", "stale-revision")
+            self.assertEqual(path.read_bytes(), before)
+        # Require an actual expenditure, not a silently skipped branch.
         for option in mythos.options(state, rules):
             if option.get("test", {}).get("attribute") not in ("INT", "KNO", "PRE", "POW"):
                 continue
@@ -63,8 +80,12 @@ class BoothbayIntegratedTests(unittest.TestCase):
             except ValueError:
                 continue
             if spent["dxd"]["drama"]["available"] == 0:
+                self.assertEqual(spent['dxd']['drama']['expenditures'][-1]['amount'], 1)
+                self.assertEqual(spent['dxd']['favor'], state['dxd']['favor'])
                 mythos.verify(spent)
                 break
+        else:
+            self.fail('no resolved native Drama expenditure in integrated trajectory')
         # Explicit session closure expires the award; not checkpoint restore.
         state = mythos.narrative_step(state, {"kind":"complete","id":"hold"})
         state = mythos.narrative_step(state, {"kind":"close_session","confirmation":"end game session"})
