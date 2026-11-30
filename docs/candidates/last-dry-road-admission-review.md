@@ -91,3 +91,7 @@ Author-approved creative direction: independent adult Alice Shaw, 19, at refuge 
 ## Draft-16 CI correction
 
 #432 merged with Tests 46526036435 and bundle 46526036488 failed. All 13 reported unit errors originated at initialization: Alice's Service Affinity KNO (7) was below INT (8). Correct Affinity to INT in fixture and runtime binding, retain other Attributes and native validation; add direct derivation and bound-fixture consistency regression. No other character capabilities or event outcomes altered. CI pending, no playable admission.
+
+## Draft-17 participatory coastal episode
+
+Glass Kelp Book X at vault-fear revision 60fb6ebae4448d212146209cd218d948ce9368ac supports attached wet colonies, fragment survival constraints and loss of coordination on separation. Local retaining gear, partial detachment, water timing and drift are new authored fiction, not canonical species powers or historical engineering certification. One timed release clock after 10:30 strain, excluded by securing or earlier player release, and one delayed landing obstruction clock. Dry-side assigned worker intervention uses existing native Craft; relief overlay excludes gear operations. Preparation of alternate receiving point does not assert delivery or rescue. No new route geometry or casualty. Regression compares prevention, intentional early release, natural release, scoped observation, terminal replay. Existing drain/road unchanged. CI and admission pending.
