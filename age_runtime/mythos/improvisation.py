@@ -144,16 +144,19 @@ def validate_request(state, rules, request):
         if not request["evidence"]:
             raise ValueError("follow-up requires acquired evidence")
         capability = request["capability"]
-        if capability not in ("survey", "inspect_object") or capability not in rules.get("local_proposals", {}):
+        if not isinstance(capability, str) or capability not in rules.get("local_proposals", {}):
             raise ValueError("unsupported follow-up capability")
         from age_runtime.mythos import establishment, proposals
         spec = rules["local_proposals"][capability]
+        method = spec.get("discovery_method", capability)
+        if method not in ("survey", "inspect_object") or not proposals.qualification_met(state, spec):
+            raise ValueError("investigative method unavailable or qualification unmet")
         target = request["target"]
         if not isinstance(target, str):
             raise ValueError("invalid follow-up target")
-        if capability == "survey" and target != state["location"]:
+        if method == "survey" and target != state["location"]:
             raise ValueError("survey must concern present location")
-        if capability == "inspect_object" and not proposals.object_available(establishment.local_entities(state).get(target), spec):
+        if method == "inspect_object" and not proposals.object_available(establishment.local_entities(state).get(target), spec):
             raise ValueError("object must be locally available for examination")
         earlier = [e for e in records(state) if e["operation"] == "opportunity"]
         if any(e["id"] == request["id"] for e in earlier):
@@ -195,11 +198,12 @@ def validate_request(state, rules, request):
         if type(source) is not int or not 0 <= source < len(local):
             raise ValueError("discovery requires completed local investigation")
         record = local[source]
-        if record["kind"] == "inspect_object" and request.get("target") != record["target"]:
+        method = record.get("discovery_method", record["kind"])
+        if method == "inspect_object" and request.get("target") != record["target"]:
             raise ValueError("discovery target must match examined object")
-        if record["kind"] == "survey" and request.get("target") != record["target"]:
+        if method == "survey" and request.get("target") != record["target"]:
             raise ValueError("discovery target must match surveyed location")
-        if (not record["passed"] or record["turn"] != state["turn"] or record["kind"] not in ("inspect_object", "survey")
+        if (not record["passed"] or record["turn"] != state["turn"] or method not in ("inspect_object", "survey")
                 or record.get("location", record["target"]) != state["location"]):
             raise ValueError("discovery requires successful current local examination or survey")
         if any(e["operation"] == "discover" and (e["id"] == request["id"] or e["source"] == source) for e in records(state)):
