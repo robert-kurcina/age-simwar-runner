@@ -9,8 +9,8 @@ LIBRARY = json.loads((Path(__file__).resolve().parents[1] / "frameworks/mythos/f
 class MetaphysicalSourcesTests(unittest.TestCase):
     def test_boothbay_runtime_binding(self):
         story, rules = mythos.load("boothbay-expanded")
-        self.assertEqual(rules["metaphysical_sources"]["mechanisms"], ["q_shift", "memsics"])
-        self.assertEqual(set(story["metaphysical_context"]["mechanisms"]), {"q_shift", "memsics"})
+        self.assertEqual(rules["metaphysical_sources"]["mechanisms"], ["q_shift", "boothbay_q_shift", "memsics"])
+        self.assertEqual(set(story["metaphysical_context"]["mechanisms"]), {"q_shift", "boothbay_q_shift", "memsics"})
         self.assertNotIn("t_shift", story["metaphysical_context"]["mechanisms"])
 
     def test_reviewed_premises_project_without_state(self):
@@ -23,7 +23,7 @@ class MetaphysicalSourcesTests(unittest.TestCase):
         self.assertTrue(LIBRARY["mechanisms"]["q_shift"]["established"])
 
     def test_name_only_cannot_be_selected(self):
-        for ident in ("t_shift", "g_shift", "l_shift", "g_star_shift"):
+        for ident in ("g_star_shift",):
             with self.assertRaises(ValueError):
                 metaphysical_sources.validate_selection({"version": 1, "mechanisms": [ident]}, LIBRARY)
 
@@ -34,7 +34,20 @@ class MetaphysicalSourcesTests(unittest.TestCase):
 
     def test_name_only_cannot_acquire_invented_effect(self):
         bad = copy.deepcopy(LIBRARY)
-        bad["mechanisms"]["t_shift"]["established"] = ["Arbitrary time travel"]
+        bad["mechanisms"]["g_star_shift"]["established"] = ["Arbitrary time travel"]
+        with self.assertRaises(ValueError):
+            metaphysical_sources.validate_library(bad)
+
+    def test_general_shift_does_not_import_boothbay(self):
+        packet = metaphysical_sources.projection({"version": 1, "mechanisms": ["q_shift", "t_shift", "g_shift", "l_shift"]}, LIBRARY)
+        for entry in packet["mechanisms"].values():
+            self.assertEqual(entry["source"]["repository"], "robert-kurcina/vault-sh44ser")
+            self.assertNotIn("Boothbay", str(entry))
+        self.assertNotIn("boothbay_q_shift", packet["mechanisms"])
+
+    def test_invalid_entry_source(self):
+        bad = copy.deepcopy(LIBRARY)
+        bad["mechanisms"]["q_shift"]["source"]["blob_sha"] = "unpinned"
         with self.assertRaises(ValueError):
             metaphysical_sources.validate_library(bad)
 
