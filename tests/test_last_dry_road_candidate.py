@@ -54,3 +54,40 @@ class LastDryRoadCandidateTests(unittest.TestCase):
             self.assertIn("edith_arrival_confirmed", confirmed["flags"])
             self.assertNotIn("household_departure_agreed", confirmed["flags"])
             mythos.verify(confirmed)
+
+    def test_unrestored_road_closes_at_crossing_boundary(self):
+        with patch.object(mythos, "load", self.load):
+            state = mythos.initial(self.sid, 17)
+            for action in ("wait:120", "wait:60", "wait:30",
+                           "wait:10", "wait:10"):
+                state = mythos.step(state, action)
+            self.assertEqual(state["time"], "1927-10-24T11:50:00")
+            state = mythos.step(state, "move:Workers' Row")
+            self.assertEqual(state["time"], "1927-10-24T12:00:00")
+            self.assertIn("low_route_closed", state["flags"])
+            self.assertEqual(state["location"], "Station Yard")
+            self.assertEqual(state["last_result"]["interrupted"], "route_closed")
+            route = next(a["route"] for a in mythos.options(state, self.rules)
+                         if a["id"] == "move:Workers' Row")
+            self.assertEqual(route["seconds"], 3600)
+            mythos.verify(state)
+
+    def test_early_clearance_preserves_road(self):
+        with patch.object(mythos, "load", self.load):
+            for seed in range(1, 41):
+                state = mythos.initial(self.sid, seed)
+                state = mythos.step(state, "consult_mercer")
+                state = mythos.step(state, "inspect_intake")
+                state = mythos.step(state, "clear_intake")
+                if "drainage_restored" in state["flags"]:
+                    break
+            else:
+                self.fail("no successful clearance in bounded seed search")
+            for _ in range(3):
+                state = mythos.step(state, "wait:120")
+            self.assertNotIn("low_route_closed", state["flags"])
+            state = mythos.step(state, "move:Station Yard")
+            route = next(a["route"] for a in mythos.options(state, self.rules)
+                         if a["id"] == "move:Workers' Row")
+            self.assertEqual(route["seconds"], 600)
+            mythos.verify(state)
