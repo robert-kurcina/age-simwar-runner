@@ -52,3 +52,11 @@ opportunities, establishes permitted effects through existing transactions,
 and narrates only what the PC can observe. No forced disclosure or fabricated
 scientific mechanism. The four Fear! scenarios remain qualification candidates;
 Ram Island/Castine legacy reconciliation and Last Dry Road admission remain open.
+
+## Catastrophic fantastic developments — author-approved direction 2026-11-30
+
+Catastrophe is not destiny. A fantastic process may cause profound damage or displacement, but consequences arise from its established mechanism, exposure, timing, limits, and independent decisions. Establish which developments are unavoidable under current circumstances, which can be prevented or mitigated, and which are only possibilities. Do not require catastrophe, a monster confrontation, a twist, or escalation to cosmological stakes. Genuine local success survives discovery of a broader problem; do not expand threats merely to invalidate it. The Pivoton remains the narrative center, not necessarily the causal center of the world.
+
+Develop possible manifestations, observable precursors, distinct human impacts, institutional responses, and emergent consequences. Consider relationships, livelihoods, bodies, identity, belief, authority, opportunities, community and recovery; express material impacts through actual individuals and grounded developments, not a checklist or imposed PC emotion. Wonder, beneficial adaptation, ordinary warmth and meaningful relief are legitimate. Independent factions have partial knowledge and bounded means; affected people retain agency. No offscreen casualty or rescue assertion without established authority; no post-death gameplay.
+
+Use [the dramatic enrichment package](fear-dramatic-enrichment.md) for scenario design and existing clocks, actors, mystery/causal references, native DXD and ledgers for supported effects. Invent plausible new opportunities within source and session constraints, establish consequential facts through authorized transactions before narration, and defer only the specific unsupported effect. This guidance does not establish new Metacycle properties, canon events, mandatory mechanical bindings or unrestricted runtime authority.
