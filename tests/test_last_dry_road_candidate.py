@@ -107,3 +107,34 @@ class LastDryRoadCandidateTests(unittest.TestCase):
                              ["Intake Platform", "Station Yard"])
             self.assertEqual(state["last_result"]["transition"]["seconds"], 300)
             mythos.verify(state)
+
+    def test_environmental_context_is_private_and_rebuildable(self):
+        from contextlib import closing
+        from age_runtime.mythos import narrative_memory
+        with patch.object(mythos, "load", self.load):
+            state = mythos.initial(self.sid, 17)
+            for action in ("wait:120", "wait:120"):
+                state = mythos.step(state, action)
+            before = copy.deepcopy(state)
+            public = mythos.view(state, full_history=True)
+            with closing(narrative_memory.open_index(
+                    state, public, mythos.digest(state), rules=self.rules)) as db:
+                records = narrative_memory.retrieve(db, scope="gm", event_clock="route_loss")
+                clock = next(r["data"] for r in records if r["kind"] == "environment_clock")
+                self.assertTrue(clock["resolved"])
+                self.assertFalse(clock["eligible_now"])
+                self.assertEqual(clock["marks"], 4)
+                self.assertEqual(clock["history"][-1]["at"], "1927-10-24T12:00:00")
+                routes = [r["data"] for r in records if r["kind"] == "environment_route"]
+                self.assertEqual(len(routes), 2)
+                self.assertTrue(all(not r["available_for_pc_now"] for r in routes))
+                self.assertFalse(narrative_memory.retrieve(db, scope="player", kind="environment_clock"))
+                with self.assertRaises(ValueError):
+                    narrative_memory.retrieve(db, scope="player", event_clock="route_loss")
+                context = narrative_memory.contextual(db, state, [])
+                self.assertTrue(any(r["kind"] == "environment_clock"
+                                    for r in context["private_continuity"]))
+                self.assertFalse(any(r["kind"].startswith("environment_")
+                                     for r in context["player_recollections"]))
+            self.assertEqual(state, before)
+            mythos.verify(state)
