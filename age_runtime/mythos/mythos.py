@@ -1227,9 +1227,18 @@ def view(state, *, full_history=False):
 
 def gm_context(state, *, compact=False):
     story, rules = load(state["scenario"])
-    return projections.referee_view(state, story, rules, options(state, rules),
-                                     npc_available, digest, DEMEANORS,
-                                     compact=compact)
+    legal = options(state, rules)
+    packet = projections.referee_view(state, story, rules, legal,
+                                      npc_available, digest, DEMEANORS,
+                                      compact=compact)
+    if compact and not state["ending"]:
+        from age_runtime.mythos import narrative_memory
+        public = projections.player_view(state, rules, legal, npc_available,
+                                         digest, DEMEANORS, full_history=True)
+        participants = [p["id"] for p in packet["referee"]["participants"]]
+        packet["referee"]["contextual_memory"] = narrative_memory.contextual_projection(
+            state, public, rules, participants)
+    return packet
 
 
 def inspect_gm(path, *, compact=False):
