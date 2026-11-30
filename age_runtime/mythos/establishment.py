@@ -17,6 +17,9 @@ def record(state, rules, request, npc_available=None):
     if not isinstance(request, dict) or len(request) != 1:
         raise ValueError("invalid establishment request")
     operation, payload = next(iter(request.items()))
+    if operation == "mystery":
+        from age_runtime.mythos import improvisation
+        return improvisation.validate_request(state, rules, payload)
     if operation == "pc_objective":
         return record_pc_objective(state, payload)
     if operation == "details":
