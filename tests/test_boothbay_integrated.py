@@ -53,6 +53,18 @@ class BoothbayIntegratedTests(unittest.TestCase):
         state = mythos.narrative_step(state, {"kind":"drama_award","test":eligible["test"],"affordance":"leverage"})
         self.assertEqual(state["dxd"]["drama"]["available"], 1)
         mythos.verify(state)
+        # Spend on an actual available Psychology Test if the route permits;
+        # the dedicated Drama regression covers other branches independently.
+        for option in mythos.options(state, rules):
+            if option.get("test", {}).get("attribute") not in ("INT", "KNO", "PRE", "POW"):
+                continue
+            try:
+                spent = mythos.step(state, option["id"], {"action":option["id"],"dice":{"favor":0,"drama":1}})
+            except ValueError:
+                continue
+            if spent["dxd"]["drama"]["available"] == 0:
+                mythos.verify(spent)
+                break
         # Explicit session closure expires the award; not checkpoint restore.
         state = mythos.narrative_step(state, {"kind":"complete","id":"hold"})
         state = mythos.narrative_step(state, {"kind":"close_session","confirmation":"end game session"})
