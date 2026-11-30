@@ -2,16 +2,17 @@
   "status": "unregistered design candidate; not reviewed or playable",
   "assumptions": [
     "Fictional site and simplified drainage model; timing not historical tide prediction.",
-    "One maintenance protagonist initially; relief profile deferred pending separate permission binding.",
+    "Two separately materialized curated protagonist variants; relief overlay retains distinct permissions.",
     "Edith can independently travel on the ungated high route using reviewed GM NPC travel; confirm her actual arrival locally. Daughter not modeled as an actor; no household rescue or casualty claim.",
     "Provisional authored local observation of connected growth contracting after disturbance uses native Shock (Surprise), not automatic Fear from unfamiliar fauna. No attack, diagnosis or new biological mechanism inferred.",
     "A route closure interrupts PC travel at the next clock boundary and retains the last completed node; no partial position or injury is inferred. A closure at the exact arrival boundary takes precedence. Occupational costs and native specializations remain provisional.",
-    "Assuaging is voluntary safe quiet activity, not a new automatic Stress bonus. Mercer's one-time offered and accepted Leadership support is a provisional reviewed interaction. Index Minutes is piloted as nearest nonnegative R10 duration index; temporary floor relief ends with the episode. Author interpretation required before general activation."
+    "Assuaging is voluntary safe quiet activity, not a new automatic Stress bonus. Mercer's one-time offered and accepted Leadership support is a provisional reviewed interaction. Index Minutes is piloted as nearest nonnegative R10 duration index; temporary floor relief ends with the episode. Author interpretation required before general activation.",
+    "Reviewed local survey establishes only time spent observing the accessible surroundings, not new routes, safety guarantees or clues. Actual dialogue and acknowledged agreements can record voluntary arrangements; GM review must ground consent and emotional effects in the actual exchange. Independent NPC travel remains distinct from preparation."
   ],
   "story": {
     "story_config": {
       "title": "The Last Dry Road",
-      "version": "draft-9",
+      "version": "draft-10",
       "setting": {
         "time_period": "1927",
         "date_range": "October 24, 1927",
@@ -310,6 +311,23 @@
           "skill": "Leadership"
         },
         "discovery": "Mercer listens and offers reassurance without claiming to understand the unusual movement."
+      },
+      {
+        "id": "help_edith_prepare",
+        "label": "Help Edith prepare her belongings with her agreement",
+        "location": "Workers' Row",
+        "npc": "resident",
+        "minutes": 20,
+        "interval_seconds": 600,
+        "activity": "active",
+        "requires_flags": [
+          "household_needs_known",
+          "household_departure_agreed"
+        ],
+        "grant": [
+          "edith_belongings_prepared"
+        ],
+        "discovery": "With Edith's agreement you help prepare her belongings. She decides when to leave; neither departure nor arrival is established."
       }
     ],
     "events": [
@@ -343,7 +361,8 @@
       "drainage_restored": "drainage_restored",
       "household_departure_agreed": "household_departure_agreed",
       "low_route_closed": "low_route_closed",
-      "edith_arrival_confirmed": "edith_arrival_confirmed"
+      "edith_arrival_confirmed": "edith_arrival_confirmed",
+      "edith_belongings_prepared": "edith_belongings_prepared"
     },
     "setting": "Fear!",
     "resolution": "dxd",
@@ -850,6 +869,37 @@
     },
     "pending_morale_choice": true,
     "drama_dice": true,
-    "demeanor": true
+    "demeanor": true,
+    "epistemic_dialogue": true,
+    "dialogue_requires_encounter": true,
+    "relational_continuity": true,
+    "narrative_agreements": true,
+    "gm_proposals": {
+      "assist_household": {
+        "practical_reassurance": {
+          "attribute": "PRE",
+          "skill": "Discipline",
+          "tn": 7,
+          "significance": "important",
+          "decision": true,
+          "interaction": "ordinary"
+        }
+      }
+    },
+    "local_proposals": {
+      "survey": {
+        "target": "location",
+        "resolution": "certain",
+        "seconds": 600,
+        "label": "Survey the high road approach",
+        "qualification": {
+          "locations": [
+            "Workers' Row",
+            "High Road Refuge"
+          ]
+        },
+        "established": "local_route_observation"
+      }
+    }
   }
 }
