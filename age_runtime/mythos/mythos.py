@@ -144,6 +144,7 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
     fear_behavior.validate(rules)
     from age_runtime.mythos import morale_support
     morale_support.validate(rules)
+    morale_support.validate_recovery(rules)
     narrative_events.validate_dated(rules)
     epistemic.validate_propositions(rules)
     from age_runtime.mythos import pc_leverage
@@ -848,7 +849,7 @@ def _step(state, rules, action, proposal=None, commitment=None):
             return finish_activity(state, rules, action, a, False, reason, proposal)
         if deadline_limited:
             return finish_activity(state, rules, action, a, False, "deadline", proposal)
-        if rules.get("npc_lifecycle") and engaged and state["npcs"][engaged].get("activity", {}).get("sleep_episode") != sleep_episode:
+        if (rules.get("npc_lifecycle") or a.get("ameliorative")) and engaged and state["npcs"][engaged].get("activity", {}).get("sleep_episode") != sleep_episode:
             return finish_activity(state, rules, action, a, False, "npc_sleep_interruption", proposal)
         if not _local_action_available(state, rules, a):
             return finish_activity(state, rules, action, a, False, "availability_changed", proposal)
@@ -983,6 +984,10 @@ def finish_resolved_action(state, rules, action, a, proposal, primary_result, su
     clock = state["dxd"].get("activity")
     npc = state["npcs"].get(a.get("npc"))
     activity_observers = set(activity_observers)
+    support_result = None
+    if success and a.get("ameliorative"):
+        from age_runtime.mythos import morale_support
+        support_result = morale_support.apply_recovery(state, a)
     if a.get("danger_beat"):
         beats.record(state, rules, a, primary_result)
     if a.get("local_capability"):
@@ -992,6 +997,8 @@ def finish_resolved_action(state, rules, action, a, proposal, primary_result, su
     if clock:
         dxd_conditions.refresh_sleep_limit(state["dxd"]["concerns"], clock, state["dxd"]["attributes"])
     state["last_result"] = {"action": action, "success": success}
+    if support_result is not None:
+        state["last_result"]["ameliorative"] = support_result
     if "task_duration" in a:
         state["last_result"]["task_duration"] = copy.deepcopy(a["task_duration"])
     if rules.get("routine_observations"):
