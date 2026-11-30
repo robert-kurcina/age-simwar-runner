@@ -47,6 +47,8 @@ class LastDryRoadCandidateTests(TerminalRehearsalMixin, unittest.TestCase):
                 packet = mythos.gm_context(state, compact=compact)
                 participants = packet["referee"]["participants"]
                 mercer = next(p for p in participants if p["id"] == "foreperson")
+                self.assertIn("Paragraph Packing", packet["rendering_contract"]["instruction"])
+                self.assertIn("dialogue attribution", packet["rendering_contract"]["instruction"])
                 self.assertIn("physical", mercer["portrayal"])
                 self.assertIn("speech", mercer["portrayal"])
                 self.assertFalse(any(p["id"] == "daughter" for p in participants))
