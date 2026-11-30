@@ -34,6 +34,26 @@ def validate(config, locations):
         if edge.get("opens") and edge.get("closes") and edge["opens"] >= edge["closes"]:
             raise ValueError("invalid route time window")
 
+def edge_seconds(edge):
+    return duration(edge) * TERRAIN_MULTIPLIER[edge["terrain"]]
+
+
+def edge_available(edge, at, flags):
+    """Shared physical/time eligibility; caller supplies authorized flags."""
+    if (edge["terrain"] == "Impassable"
+            or not all(f in flags for f in edge.get("requires_flags", []))
+            or any(f in flags for f in edge.get("excludes_flags", []))):
+        return False
+    arrival = at + timedelta(seconds=edge_seconds(edge))
+    return (not edge.get("opens") or at >= datetime.fromisoformat(edge["opens"])) and (
+        not edge.get("closes") or arrival <= datetime.fromisoformat(edge["closes"]))
+
+
+def trip_edges(config, trip):
+    by_pair = {(e["from"], e["to"]): e for e in config["edges"]}
+    return [by_pair[pair] for pair in zip(trip["nodes"], trip["nodes"][1:])]
+
+
 def route(config, origin, destination, at, flags):
     """Earliest feasible route without implicit waiting; stable tie-breaking.
 
@@ -52,17 +72,10 @@ def route(config, origin, destination, at, flags):
         for edge in config["edges"]:
             if edge["from"] != path[-1] or edge["to"] in path:
                 continue
-            if (edge["terrain"] == "Impassable"
-                    or not all(f in flags for f in edge.get("requires_flags", []))
-                    or any(f in flags for f in edge.get("excludes_flags", []))):
-                continue
-            cost = duration(edge) * TERRAIN_MULTIPLIER[edge["terrain"]]
             departure = start + timedelta(seconds=seconds)
-            arrival = departure + timedelta(seconds=cost)
-            if edge.get("opens") and departure < datetime.fromisoformat(edge["opens"]):
+            if not edge_available(edge, departure, flags):
                 continue
-            if edge.get("closes") and arrival > datetime.fromisoformat(edge["closes"]):
-                continue
+            cost = edge_seconds(edge)
             heappush(queue, (seconds + cost, path + (edge["to"],), grades + (edge["terrain"],)))
     return None
 

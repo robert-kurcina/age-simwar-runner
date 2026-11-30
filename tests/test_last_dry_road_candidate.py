@@ -91,3 +91,19 @@ class LastDryRoadCandidateTests(unittest.TestCase):
                          if a["id"] == "move:Workers' Row")
             self.assertEqual(route["seconds"], 600)
             mythos.verify(state)
+
+    def test_completed_edge_survives_later_closure(self):
+        with patch.object(mythos, "load", self.load):
+            state = mythos.initial(self.sid, 17)
+            state = mythos.step(state, "move:Intake Platform")
+            for action in ("wait:120", "wait:60", "wait:30", "wait:10", "wait:10"):
+                state = mythos.step(state, action)
+            self.assertEqual(state["time"], "1927-10-24T11:55:00")
+            state = mythos.step(state, "move:Workers' Row")
+            self.assertEqual(state["time"], "1927-10-24T12:00:00")
+            self.assertEqual(state["location"], "Station Yard")
+            self.assertEqual(state["last_result"]["interrupted"], "route_closed")
+            self.assertEqual(state["last_result"]["transition"]["nodes"],
+                             ["Intake Platform", "Station Yard"])
+            self.assertEqual(state["last_result"]["transition"]["seconds"], 300)
+            mythos.verify(state)

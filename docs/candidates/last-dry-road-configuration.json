@@ -5,12 +5,12 @@
     "One maintenance protagonist initially; relief profile deferred pending separate permission binding.",
     "Edith can independently travel on the ungated high route using reviewed GM NPC travel; confirm her actual arrival locally. Daughter not modeled as an actor; no household rescue or casualty claim.",
     "No native Morale trigger or creature attack yet authorized.",
-    "A route closure interrupts PC travel at the next clock boundary and retains the last anchored origin; no partial position or injury is inferred. A closure at the exact arrival boundary takes precedence. Occupational costs and native specializations remain provisional."
+    "A route closure interrupts PC travel at the next clock boundary and retains the last completed node; no partial position or injury is inferred. A closure at the exact arrival boundary takes precedence. Occupational costs and native specializations remain provisional."
   ],
   "story": {
     "story_config": {
       "title": "The Last Dry Road",
-      "version": "draft-4",
+      "version": "draft-5",
       "setting": {
         "time_period": "1927",
         "date_range": "October 24, 1927",
@@ -696,7 +696,8 @@
           "terrain": "Clear"
         }
       ],
-      "provenance": "Authored abstract topology, not surveyed geography."
+      "provenance": "Authored abstract topology, not surveyed geography.",
+      "sequential_travel": true
     },
     "activity": {
       "initial_awake_seconds": 0,
