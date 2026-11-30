@@ -1020,6 +1020,8 @@ def apply_memory(state, event, memory):
     Only the latest Turn's already-triggered Inspiration is eligible.
     Wording is untrusted narrative input, not a source of new facts.
     """
+    if state.get("pending_morale"):
+        raise ValueError("resolve pending Morale Test first")
     if state["ending"]:
         raise ValueError("session ended; memory editing unavailable")
     if not isinstance(event, str) or not isinstance(memory, str):
@@ -1190,6 +1192,11 @@ def verify(state):
             continue
         if isinstance(operation, dict) and "narrative" in operation:
             _apply_narrative(replay, config, operation["narrative"])
+            if operation["narrative"].get("kind") == "resolve_morale":
+                while cursor < len(edits) and edits[cursor]["turn"] == replay["turn"]:
+                    e = edits[cursor]
+                    apply_memory(replay, e["event"], e["memory"])
+                    cursor += 1
             continue
         if isinstance(operation, dict) and "commitment" in operation:
             replay = _step(replay, config, operation["action"], operation.get("proposal"), operation["commitment"])
@@ -1198,7 +1205,7 @@ def verify(state):
             replay = _step(replay, config, proposal["action"], proposal)
         else:
             replay = _step(replay, config, operation)
-        while cursor < len(edits) and edits[cursor]["turn"] == replay["turn"]:
+        while not replay.get("pending_morale") and cursor < len(edits) and edits[cursor]["turn"] == replay["turn"]:
             e = edits[cursor]
             apply_memory(replay, e["event"], e["memory"])
             cursor += 1
