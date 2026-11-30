@@ -1,0 +1,192 @@
+"""Private improvisational commitments, folded from the existing replay history.
+
+A stimulus is not a fact. A commitment is not a mechanical effect or disclosure.
+"""
+import copy
+import hashlib
+import json
+import re
+
+from age_runtime.mythos import epistemic
+
+TABLES = {
+    "event": ("interruption", "unexpected arrival", "missing resource", "ordinary accident", "unseasonable recurrence", "delayed consequence"),
+    "encounter": ("reluctant witness", "independent competitor", "intermediary", "defector", "mistaken identity", "uninvolved bystander"),
+    "discovery": ("misplaced record", "unusual residue", "mundane object with unexpected provenance", "negative evidence", "incomplete specimen", "contradictory measurement"),
+    "complication": ("conflicting testimony", "compromised custody", "limited access", "independent coincidence", "divided loyalty", "unreliable inference"),
+    "phenomenon": ("asymmetry", "delayed response", "environmental dependence", "threshold", "recurrence", "absence under otherwise similar conditions"),
+    "revelation": ("shared provenance", "distinct causes", "mistaken causation", "unexpected purpose", "ordinary explanation", "previously overlooked limitation"),
+    "consequence": ("institutional interest", "commercial exploitation", "ecological adaptation", "unintended benefit", "resource exhaustion", "change of allegiance"),
+}
+LIMIT = 128
+
+
+def records(state):
+    return [{**copy.deepcopy(e["establish"]["mystery"]), "history_index": i}
+            for i, e in enumerate(state["history"]) if isinstance(e, dict)
+            and "mystery" in e.get("establish", {})]
+
+
+def _text(value, maximum=400):
+    if not isinstance(value, str) or not value.strip() or len(value) > maximum or any(ord(c) < 32 for c in value):
+        raise ValueError("invalid mystery text")
+    return value.strip()
+
+
+def _id(value, prefix):
+    if not isinstance(value, str) or not re.fullmatch(prefix + r":[a-z][a-z0-9_]{0,63}", value):
+        raise ValueError("invalid mystery identity")
+
+
+def _refs(values, allowed, maximum=12):
+    if (not isinstance(values, list) or len(values) > maximum
+            or any(not isinstance(v, str) or v not in allowed for v in values)
+            or len(set(values)) != len(values)):
+        raise ValueError("invalid mystery references")
+
+
+def fold(state):
+    threads, commitments, links, evidence, draws = {}, {}, [], [], []
+    for item in records(state):
+        op = item["operation"]
+        if op == "create":
+            threads[item["id"]] = item
+        elif op == "commit":
+            commitments[item["id"]] = item
+        elif op == "link":
+            links.append(item)
+        elif op == "evidence":
+            evidence.append(item)
+        elif op == "draw":
+            draws.append(item)
+    return threads, commitments, links, evidence, draws
+
+
+def _thread_ids(rules, threads):
+    return set(rules.get("mystery_graph", {}).get("threads", {})) | set(threads)
+
+
+def validate_request(state, rules, request):
+    if not rules.get("mystery_improvisation") or state.get("ending"):
+        raise ValueError("mystery improvisation unavailable")
+    if not isinstance(request, dict) or not isinstance(request.get("operation"), str):
+        raise ValueError("invalid mystery operation")
+    if len(records(state)) >= LIMIT:
+        raise ValueError("mystery continuity record limit")
+    threads, commitments, links, evidence, draws = fold(state)
+    ids = _thread_ids(rules, threads)
+    op = request["operation"]
+    fields = {
+        "create": {"operation", "id", "question", "basis", "related"},
+        "commit": {"operation", "id", "thread", "subject", "property", "conditions", "value", "basis", "prior", "evidence"},
+        "link": {"operation", "from", "to", "basis"},
+        "evidence": {"operation", "thread", "proposition", "basis"},
+        "draw": {"operation", "thread", "category", "turn"},
+        "discover": {"operation", "id", "thread", "commitment", "source", "target", "text", "basis"},
+    }
+    if op not in fields or set(request) != fields[op]:
+        raise ValueError("invalid mystery fields")
+    if op == "create":
+        _id(request["id"], "myst")
+        if request["id"] in ids:
+            raise ValueError("reuse mystery identity")
+        _text(request["question"])
+        _text(request["basis"])
+        _refs(request["related"], ids)
+    elif op == "commit":
+        _id(request["id"], "law")
+        _id(request["subject"], "phen")
+        if request["id"] in commitments or not isinstance(request["thread"], str) or request["thread"] not in ids:
+            raise ValueError("invalid commitment identity or thread")
+        for key in ("property", "conditions", "value", "basis"):
+            _text(request[key])
+        _refs(request["prior"], set(commitments), LIMIT)
+        _refs(request["evidence"], set(epistemic.registry(state, rules)))
+        if any(not epistemic.sources(state, rules, "pc", pid) for pid in request["evidence"]):
+            raise ValueError("commitment evidence must be earned; hidden explanations are private GM decisions, not observed facts")
+        # Same phenomenon/property is immutable, even across threads.
+        # Further detail must use a distinct property and cite prior commitments.
+        prop = " ".join(request["property"].casefold().split())
+        for old in commitments.values():
+            if old["subject"] == request["subject"] and " ".join(old["property"].casefold().split()) == prop:
+                raise ValueError("property already committed; retain original and add a distinct compatible refinement")
+        prior_for_subject = {k for k, v in commitments.items() if v["subject"] == request["subject"]}
+        if prior_for_subject and not prior_for_subject <= set(request["prior"]):
+            raise ValueError("refinement must reference all prior subject commitments")
+    elif op == "link":
+        _refs([request["from"], request["to"]], ids)
+        _text(request["basis"])
+        pair = {request["from"], request["to"]}
+        if any({v["from"], v["to"]} == pair for v in links):
+            raise ValueError("mystery link already recorded")
+    elif op == "evidence":
+        _refs([request["thread"]], ids)
+        _refs([request["proposition"]], set(epistemic.registry(state, rules)))
+        if not epistemic.sources(state, rules, "pc", request["proposition"]):
+            raise ValueError("evidence link requires earned PC access")
+        _text(request["basis"])
+        if any((e["thread"], e["proposition"]) == (request["thread"], request["proposition"]) for e in evidence):
+            raise ValueError("evidence already linked")
+    elif op == "discover":
+        _id(request["id"], "obs")
+        _refs([request["thread"]], ids)
+        _refs([request["commitment"]], set(commitments))
+        if commitments[request["commitment"]]["thread"] != request["thread"]:
+            raise ValueError("discovery requires commitment in the selected thread")
+        _text(request["text"])
+        _text(request["basis"])
+        source = request["source"]
+        local = state.get("local_records", [])
+        if type(source) is not int or not 0 <= source < len(local):
+            raise ValueError("discovery requires completed local investigation")
+        record = local[source]
+        if record["kind"] == "inspect_object" and request.get("target") != record["target"]:
+            raise ValueError("discovery target must match examined object")
+        if record["kind"] == "survey" and request.get("target") != record["target"]:
+            raise ValueError("discovery target must match surveyed location")
+        if (not record["passed"] or record["turn"] != state["turn"] or record["kind"] not in ("inspect_object", "survey")
+                or record.get("location", record["target"]) != state["location"]):
+            raise ValueError("discovery requires successful current local examination or survey")
+        if any(e["operation"] == "discover" and (e["id"] == request["id"] or e["source"] == source) for e in records(state)):
+            raise ValueError("reuse prior discovery; investigation already interpreted")
+    else:
+        _refs([request["thread"]], ids)
+        if not isinstance(request["category"], str) or request["category"] not in TABLES:
+            raise ValueError("unknown stimulus category")
+        if type(request["turn"]) is not int or request["turn"] != state["turn"]:
+            raise ValueError("stimulus must use current turn")
+        if any(d["turn"] == state["turn"] and d["thread"] == request["thread"] for d in draws):
+            raise ValueError("one stimulus draw per thread per turn")
+
+
+def stimulus(state, item):
+    key = json.dumps([state["seed"], state["scenario"], item["turn"], item["thread"], item["category"]], separators=(",", ":"))
+    index = int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big") % len(TABLES[item["category"]])
+    return {**item, "idea": TABLES[item["category"]][index]}
+
+
+def public_discoveries(state):
+    return [{"id": e["id"], "text": e["text"]}
+            for e in records(state) if e["operation"] == "discover"]
+
+
+def projection(state, rules):
+    if not rules.get("mystery_improvisation") or state.get("ending"):
+        return None
+    threads, commitments, links, evidence, draws = fold(state)
+    registry = epistemic.registry(state, rules)
+    return {
+        "threads": list(threads.values()),
+        "commitments": list(commitments.values()),
+        "links": links,
+        "evidence": [{**e, "kind": registry[e["proposition"]]["kind"],
+                      "access": epistemic.sources(state, rules, "pc", e["proposition"])} for e in evidence],
+        "discoveries": [e for e in records(state) if e["operation"] == "discover"],
+        "stimuli": [stimulus(state, d) for d in draws[-8:]],
+        "stimulus_categories": list(TABLES),
+        "remaining_records": LIMIT - len(records(state)),
+        "authority": ("Private GM continuity. Commitments are immutable descriptive causal decisions, not proof, player knowledge or mechanical effects. "
+                      "Reuse stable phenomenon IDs across threads, review all prior commitments, canon and actual observations. "
+                      "A link is an investigative association, not proof of common cause. Stimuli are optional ideas, never events. "
+                      "Adopt, adapt, defer or discard; do not force twists. Use native resolution and earned disclosures separately."),
+    }

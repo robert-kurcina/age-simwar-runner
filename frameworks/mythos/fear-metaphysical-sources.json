@@ -106,8 +106,25 @@
     },
     "g_star_shift": {
       "label": "G*-Shift",
-      "authority": "name-only",
-      "section": "Sources of Mystery (definition not recovered)"
+      "authority": "documented-premise",
+      "section": "Reading the Distinction / Gate Shift (G* shorthand clarified by author, 2026-11-29)",
+      "established": [
+        "G*-Shift denotes G-Shifting with any applicable combination of T-, Q- and L-Shift destination relations.",
+        "GL, GQ, GT and GTQL are documented examples of spatial, Frame and historical destination constraints on a maintained Gate.",
+        "T-Shifting is historically constrained Q-Shifting, not an independent editable time axis."
+      ],
+      "limits": [
+        "The designation does not grant all combinations to a particular Gate; its construction and demonstrated capability control.",
+        "A sequence of discrete translocations does not establish a sustained partition.",
+        "No origin-history rewriting, automatic duplication, or universal closure failure.",
+        "Generalized G-Shifting remains GTL 15, potentially Late GTL 15."
+      ],
+      "use": "Specify the actual combination of destination constraints, partition, access and closure conditions in the scenario. Do not infer additional capabilities from the wildcard.",
+      "source": {
+        "repository": "robert-kurcina/vault-sh44ser",
+        "path": "02_Metaphysics/01_Metaphysics/04_Frame_Parallels/17_T-Shifting_Q-Shifting.md",
+        "blob_sha": "b3f0300379a3ff63c10bea8860d0d10cea1e4547"
+      }
     },
     "boothbay_q_shift": {
       "label": "Boothbay rotating Q-Shift network",

@@ -133,6 +133,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
     epistemic.validate_propositions(rules)
     from age_runtime.mythos import mystery_graph
     mystery_graph.validate(rules)
+    if rules.get("mystery_improvisation") and (not rules.get("narrative_establishment") or not rules.get("mystery_graph")):
+        raise ValueError("mystery improvisation requires establishment and a reviewed mystery graph")
     proposals.validate_local(rules)
     if "bounded_waiting" in rules:
         waits = rules["bounded_waiting"]
@@ -1045,7 +1047,7 @@ def _apply_establishment(state, rules, request):
         social_demeanor(state, rules, request["social_demeanor"])
     else:
         establishment.record(state, rules, request, npc_available)
-    if not (isinstance(request, dict) and set(request) == {"pc_objective"}):
+    if not (isinstance(request, dict) and set(request) in ({"pc_objective"}, {"mystery"})):
         npc_agenda.observe_boundary(state, rules)
     state["history"].append({"establish": copy.deepcopy(request)})
 

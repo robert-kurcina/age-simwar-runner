@@ -1,6 +1,13 @@
 {
   "version": 7,
-  "metaphysical_sources": {"version": 1, "mechanisms": ["q_shift", "boothbay_q_shift", "memsics"]},
+  "metaphysical_sources": {
+    "version": 1,
+    "mechanisms": [
+      "q_shift",
+      "boothbay_q_shift",
+      "memsics"
+    ]
+  },
   "bounded_waiting": [
     10,
     30,
@@ -1137,7 +1144,60 @@
       "grant": [
         "municipal_access"
       ],
-      "discovery": "You accept access to public records, not a promise to suppress verified evidence."
+      "discovery": "You accept access to public records, not a promise to suppress verified evidence.",
+      "excludes_flags": [
+        "municipal_access_deferred",
+        "municipal_access"
+      ]
+    },
+    {
+      "id": "check_municipal_access",
+      "label": "Ask at Town Hall about access to the register",
+      "location": "Town Hall",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "gilman",
+      "requires_flags": [
+        "municipal_offer",
+        "municipal_access_deferred"
+      ],
+      "excludes_flags": [
+        "municipal_access",
+        "municipal_review_notice"
+      ],
+      "grant": [
+        "municipal_review_notice"
+      ],
+      "discovery": "Gilman says new discretionary access is deferred pending supervised review. He does not explain the underlying inquiry."
+    },
+    {
+      "id": "request_supervised_register",
+      "label": "Ask Gilman to permit a supervised review of the register",
+      "location": "Town Hall",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "gilman",
+      "requires_flags": [
+        "municipal_review_notice"
+      ],
+      "excludes_flags": [
+        "municipal_access"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "municipal_access"
+      ],
+      "discovery": "Gilman agrees to a supervised examination of the register. You have not agreed to conceal verified evidence.",
+      "failure_observation": "Gilman declines to grant supervised access at present."
     },
     {
       "id": "review_municipal_register",
@@ -1183,6 +1243,76 @@
       "disclosure": "croft_register",
       "discovery": "Croft says the census taker left voluntarily; she denies seeing him again.",
       "failure_observation": "Croft refuses to discuss former guests."
+    },
+    {
+      "id": "read_croft_invitation",
+      "label": "Examine the notices in the boarding house common room",
+      "location": "Sailor's Rest Boarding House",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "croft_invitation_posted"
+      ],
+      "grant": [
+        "croft_invitation_seen"
+      ],
+      "discovery": "A handwritten invitation offers a private discussion of the benefits of the Change. It names Croft but carries no official endorsement."
+    },
+    {
+      "id": "ask_croft_endorsement",
+      "label": "Ask Croft whether her discussion has official support",
+      "location": "Sailor's Rest Boarding House",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "croft",
+      "requires_flags": [
+        "croft_invitation_seen"
+      ],
+      "grant": [
+        "croft_refusal_reported"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "discovery": "Croft admits the chief declined to endorse her gathering. She insists that he cannot decide what her guests believe.",
+      "failure_observation": "Croft declines to discuss her correspondence."
+    },
+    {
+      "id": "request_croft_deferral",
+      "label": "Ask Croft to defer her planned discussion pending medical review",
+      "location": "Sailor's Rest Boarding House",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "croft",
+      "requires_flags": [
+        "croft_invitation_seen",
+        "medical_account"
+      ],
+      "excludes_flags": [
+        "croft_window_elapsed",
+        "croft_discussion_deferred"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "croft_discussion_deferred"
+      ],
+      "discovery": "Croft reluctantly agrees to defer the scheduled discussion. She has not abandoned her beliefs or agreed to surrender her specimens.",
+      "failure_observation": "Croft refuses to defer the discussion on the evidence presented."
     },
     {
       "id": "ask_ruth_call",
@@ -1965,6 +2095,13 @@
       "at": "1927-10-13T16:30:00",
       "grant": [
         "pack_feeding"
+      ]
+    },
+    {
+      "id": "croft_recruitment_preparation",
+      "at": "1927-10-13T09:00:00",
+      "grant": [
+        "croft_recruitment_prepared"
       ]
     }
   ],
@@ -3636,7 +3773,8 @@
         ],
         "related": [
           "missing_person",
-          "wet_ecology"
+          "wet_ecology",
+          "communion_divisions"
         ],
         "clocks": [
           "medical_scrutiny"
@@ -3670,14 +3808,35 @@
         "depth": "technological",
         "evidence": [
           "call_report",
-          "register_discrepancy"
+          "register_discrepancy",
+          "municipal_review_notice"
         ],
         "related": [
           "missing_person",
           "wet_ecology"
         ],
         "clocks": [],
-        "review": "Revisit records if independent evidence becomes available; neither Q-Shift nor caller identity is established by this report."
+        "review": "Revisit records if independent evidence becomes available; neither Q-Shift nor caller identity is established by this report. A change in access policy is not proof of complicity or the cause of the contradictory record."
+      },
+      "communion_divisions": {
+        "question": "Who supports the Change, and where do their interests diverge?",
+        "depth": "conspiratorial",
+        "evidence": [
+          "croft_invitation",
+          "croft_refusal_report",
+          "municipal_review_notice"
+        ],
+        "related": [
+          "human_changes",
+          "missing_person"
+        ],
+        "clocks": [
+          "croft_invitation_delivery",
+          "chief_refusal_delivery",
+          "croft_invites_guests",
+          "croft_discussion_window"
+        ],
+        "review": "Distinguish individual beliefs, institutional authority and actual conduct. No shared consciousness, compulsory loyalty, known membership of attendees, or proof of a link to disappearances follows from the invitation."
       }
     }
   },
@@ -3725,6 +3884,42 @@
         "actor": "Elias",
         "basis": "Agreed local detour.",
         "gm_review": "Only actual recipients know the warning; no blanket safety."
+      },
+      "municipal_notice_receipt": {
+        "domain": "disclosure",
+        "actor": "Burroughs → Gilman",
+        "basis": "Following the official medical inquiry, Burroughs elects to send a limited municipal safety notice to the mayor; the completed clock establishes delivery, not merely suspicion.",
+        "gm_review": "Gilman receives notice of an official inquiry into unusual local symptoms, not patient identity, medical records, PC location, full findings or proof of alien causation. This is a reviewed scenario-specific referral, not shared institutional omniscience."
+      },
+      "municipal_access_review": {
+        "domain": "institution",
+        "actor": "Mayor Gilman",
+        "basis": "Gilman has received the limited notice and wants to preserve influence while avoiding further scrutiny of his activities.",
+        "gm_review": "Gilman temporarily defers NEW discretionary register-access offers pending supervised review; do not erase prior permission, acquired evidence or public access rights. This is a provisional fictional local decision, not a claim about 1927 law. The chief has not agreed to suppression."
+      },
+      "croft_invitation_delivery": {
+        "domain": "disclosure",
+        "actor": "Croft → Burroughs",
+        "basis": "Croft independently prepares a private discussion and sends the chief a request for endorsement.",
+        "gm_review": "The completed clock establishes receipt by Burroughs only. It does not establish mayoral authorization, participant consent, specimen exposure or knowledge of Hale's report."
+      },
+      "chief_refusal_delivery": {
+        "domain": "disclosure",
+        "actor": "Burroughs → Croft",
+        "basis": "Burroughs receives the request and refuses to endorse an unreviewed gathering because he fears unsafe experimentation.",
+        "gm_review": "Receipt means Croft learns the chief will not endorse the meeting, not that he has issued a legal ban or disclosed anyone's medical information. Do not assume he has informed Gilman."
+      },
+      "croft_invites_guests": {
+        "domain": "cooptation",
+        "actor": "Mrs. Croft",
+        "basis": "Croft receives the chief's refusal but continues her own recruitment objective by posting a private-discussion invitation in the boarding house common room.",
+        "gm_review": "No attendee, allegiance, biological effect, coercion, or acceptance has been established. This is recruitment activity only. The chief's refusal does not imply a prohibition."
+      },
+      "croft_discussion_window": {
+        "domain": "cooptation",
+        "actor": "Mrs. Croft",
+        "basis": "Croft's invitation creates a scheduled opportunity to discuss her beliefs; the window closes unless she agrees to defer.",
+        "gm_review": "Completion establishes only that Croft's scheduled opportunity has elapsed. Do not invent attendance, exposure, recruitment success or new physiological changes. A later agreement cannot erase the elapsed window."
       }
     }
   },
@@ -3870,6 +4065,81 @@
       "grant": [
         "inlet_detour_shared"
       ]
+    },
+    "municipal_notice_receipt": {
+      "name": "Limited notice delivered to mayor",
+      "source": "Burroughs sends a municipal safety notice",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "medical_scrutiny"
+      ],
+      "grant": [
+        "mayor_notice_received"
+      ]
+    },
+    "municipal_access_review": {
+      "name": "Mayor defers new discretionary access",
+      "source": "Gilman responds to limited notice",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "mayor_notice_received"
+      ],
+      "grant": [
+        "municipal_access_deferred"
+      ]
+    },
+    "croft_invitation_delivery": {
+      "name": "Croft's endorsement request received",
+      "source": "Croft delivers a private invitation",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "croft_recruitment_prepared"
+      ],
+      "grant": [
+        "chief_croft_request_received"
+      ]
+    },
+    "chief_refusal_delivery": {
+      "name": "Chief's refusal reaches Croft",
+      "source": "Burroughs returns his reply",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "chief_croft_request_received"
+      ],
+      "grant": [
+        "croft_chief_refusal_received"
+      ]
+    },
+    "croft_invites_guests": {
+      "name": "Croft posts invitation",
+      "source": "Croft proceeds without endorsement",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "croft_chief_refusal_received"
+      ],
+      "grant": [
+        "croft_invitation_posted"
+      ]
+    },
+    "croft_discussion_window": {
+      "name": "Croft's discussion window elapses",
+      "source": "Scheduled private discussion opportunity",
+      "segments": 1,
+      "interval_seconds": 14400,
+      "requires_flags": [
+        "croft_invitation_posted"
+      ],
+      "excludes_flags": [
+        "croft_discussion_deferred"
+      ],
+      "grant": [
+        "croft_window_elapsed"
+      ]
     }
   },
   "encounter_exposure_locations": [
@@ -3994,6 +4264,7 @@
   "epistemic_dialogue": true,
   "relational_continuity": true,
   "narrative_establishment": true,
+  "mystery_improvisation": true,
   "narrative_properties": true,
   "narrative_custody": true,
   "narrative_agreements": true,
@@ -4095,6 +4366,24 @@
       "text": "Unfamiliar social quadrupeds forage at the margin and coordinate through posture and calls.",
       "kind": "fact",
       "flag": "pack_observed",
+      "initial_knowers": []
+    },
+    "municipal_review_notice": {
+      "text": "Gilman said that new discretionary access to the register was deferred pending supervised review.",
+      "kind": "report",
+      "flag": "municipal_review_notice",
+      "initial_knowers": []
+    },
+    "croft_invitation": {
+      "text": "Croft posted an invitation to a private discussion of the Change, without an official endorsement on the notice.",
+      "kind": "fact",
+      "flag": "croft_invitation_seen",
+      "initial_knowers": []
+    },
+    "croft_refusal_report": {
+      "text": "Croft says Burroughs declined to endorse her discussion.",
+      "kind": "report",
+      "flag": "croft_refusal_reported",
       "initial_knowers": []
     }
   },

@@ -23,9 +23,17 @@ class MetaphysicalSourcesTests(unittest.TestCase):
         self.assertTrue(LIBRARY["mechanisms"]["q_shift"]["established"])
 
     def test_name_only_cannot_be_selected(self):
-        for ident in ("g_star_shift",):
-            with self.assertRaises(ValueError):
-                metaphysical_sources.validate_selection({"version": 1, "mechanisms": [ident]}, LIBRARY)
+        library = copy.deepcopy(LIBRARY)
+        library["mechanisms"]["reserved"] = {"label": "Reserved", "authority": "name-only", "section": "Test fixture"}
+        with self.assertRaises(ValueError):
+            metaphysical_sources.validate_selection({"version": 1, "mechanisms": ["reserved"]}, library)
+
+    def test_g_star_is_documented_composite(self):
+        packet = metaphysical_sources.projection({"version": 1, "mechanisms": ["g_star_shift"]}, LIBRARY)
+        entry = packet["mechanisms"]["g_star_shift"]
+        self.assertEqual(entry["authority"], "documented-premise")
+        self.assertIn("GL, GQ, GT and GTQL", entry["established"][1])
+        self.assertEqual(entry["source"], LIBRARY["mechanisms"]["g_shift"]["source"])
 
     def test_invalid_reference_or_duplicates_fail_closed(self):
         for ids in (["missing"], ["memsics", "memsics"], []):
@@ -34,12 +42,12 @@ class MetaphysicalSourcesTests(unittest.TestCase):
 
     def test_name_only_cannot_acquire_invented_effect(self):
         bad = copy.deepcopy(LIBRARY)
-        bad["mechanisms"]["g_star_shift"]["established"] = ["Arbitrary time travel"]
+        bad["mechanisms"]["reserved"] = {"label": "Reserved", "authority": "name-only", "section": "Test fixture", "established": ["Arbitrary time travel"]}
         with self.assertRaises(ValueError):
             metaphysical_sources.validate_library(bad)
 
     def test_general_shift_does_not_import_boothbay(self):
-        packet = metaphysical_sources.projection({"version": 1, "mechanisms": ["q_shift", "t_shift", "g_shift", "l_shift"]}, LIBRARY)
+        packet = metaphysical_sources.projection({"version": 1, "mechanisms": ["q_shift", "t_shift", "g_shift", "l_shift", "g_star_shift"]}, LIBRARY)
         for entry in packet["mechanisms"].values():
             self.assertEqual(entry["source"]["repository"], "robert-kurcina/vault-sh44ser")
             self.assertNotIn("Boothbay", str(entry))
