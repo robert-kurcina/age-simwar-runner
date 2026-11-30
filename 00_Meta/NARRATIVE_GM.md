@@ -47,6 +47,18 @@ memories, commitments or decisions. Distinguish subjective possibilities from
 facts and never reveal private NPC knowledge. No new objective operations
 after terminal closure.
 
+## Improvisational mystery continuity (when enabled)
+
+The private referee packet `mystery_improvisation` provides continuity for GM-invented mysteries. Configured threads are starting points, not a plot boundary. Use revision-bound establish with a single `mystery` operation or an ordered narrative batch. Record consequential inventions before relying on them.
+
+- Create: `{"mystery":{"operation":"create","id":"myst:resonance","question":"Why does the specimen vibrate?","basis":"New question prompted by observed circumstances","related":["wet_ecology"]}}`.
+- Draw: `{"mystery":{"operation":"draw","thread":"myst:resonance","category":"phenomenon","turn":0}}`. Use the actual current turn. Categories: event, encounter, discovery, complication, phenomenon, revelation, consequence. One draw per thread per turn. Read the result from the private packet; adopt, adapt, defer or discard it. Do not manufacture threads merely to reroll.
+- Commit: `{"mystery":{"operation":"commit","id":"law:sample_response","thread":"myst:resonance","subject":"phen:sample","property":"vibration response","conditions":"Intact sample under the specified conditions","value":"Responds consistently","basis":"Reviewed GM causal decision","prior":[],"evidence":[]}}`. Reuse stable phenomenon identities across threads; include all previous subject commitment IDs in prior and actual earned proposition IDs in evidence.
+- Link: `{"mystery":{"operation":"link","from":"myst:resonance","to":"human_changes","basis":"Possible relation for review"}}`. Association is not proof of common cause.
+- Evidence: `{"mystery":{"operation":"evidence","thread":"myst:resonance","proposition":"catch_observation","basis":"Relevant acquired observation"}}`. Preserve fact, report, inference and hypothesis distinctions.
+
+Magic A* is Magic A*: retain original commitments, add compatible properties or explanations, and review canonical constraints and prior observations. Actual changes in material state require existing native operations. Leave explanations open when useful. Ordinary explanations, unrelated mysteries, rejected stimuli and unresolved questions are legitimate. A private commitment or stimulus is not a mechanical effect, actor knowledge, clue grant, action availability or permission to narrate an unearned observation. Apply existing native resolution and information delivery. Do not force a solution or invent executable effects beyond supported authority. This pilot cannot mechanically verify arbitrary natural-language consistency.
+
 ## NPC decisions and continuity
 
 - Reconcile established motivation, active/deferred objectives, actor-owned evidence, current Concerns, Demeanor, obligations and competing commitments before significant decisions. A goal is not execution; a claim is not truth; an apology is not automatic forgiveness. Priority is advisory. Use the existing dialogue `reaction` fields `trust` and `loyalty` only for distinct, grounded NPC-to-PC subjective appraisals; omitted fields remain unchanged, a projected null means unassessed, and PC reciprocity is never inferred. Loyalty concerns allegiance or commitment, not necessarily confidence in reliability. Do not add modifiers, grant consent or conclude betrayal from a low appraisal, broken promise or conflicting account alone. Review recent resolved commitments alongside active obligations, actual acknowledgement claims and current Concerns; recovery does not erase relationship history.
