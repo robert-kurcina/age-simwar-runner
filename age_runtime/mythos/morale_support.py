@@ -77,7 +77,7 @@ def validate_recovery(rules):
                 or spec["skill"] not in ("Leadership", "Discipline", "Banter", "Manners", "Wise")
                 or action.get("npc") not in rules["npcs"]
                 or not rules.get("activity") or not rules.get("npc_temporal")
-                or action.get("activity") != "quiet" or action.get("repeatable")
+                or action.get("activity") != "quiet" or action.get("safe") or action.get("repeatable")
                 or "test" in action or action.get("morale_success")
                 or pacing.duration(action) < 60):
             raise ValueError("invalid reviewed ameliorative activity")
@@ -98,8 +98,7 @@ def apply_recovery(state, action):
     if not support_level(npc["skills"], spec["skill"]):
         raise ValueError("ameliorative Skill unavailable")
     seconds = action["local_seconds"]
-    minutes = seconds / 60
-    index = max(0, min(enumerate((10, *SCALARS)), key=lambda pair: (abs(pair[1]-minutes), -pair[0]))[0])
+    index = min(enumerate((10, *SCALARS)), key=lambda pair: (abs(pair[1]*60-seconds), -pair[0]))[0]
     pc = state["dxd"]
     concerns = pc["concerns"]
     before = dxd_conditions.degrees(concerns)["stress"]
