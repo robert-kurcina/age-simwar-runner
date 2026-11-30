@@ -54,3 +54,57 @@ def record(state, request):
                            spotlight=pacing.current(state)["id"], affordance=request["affordance"],
                            reference=f"test:{candidate['test']}"):
         raise ValueError("Drama award unavailable")
+
+
+def circumstance_candidates(state, rules):
+    """Representative non-Test affordance: a completed leverage negotiation.
+
+    An acknowledged agreement is the resolved circumstance, not proof that
+    the promise will be fulfilled. GM still reviews actual player intent.
+    """
+    from age_runtime.mythos import pc_leverage
+    pool = state["dxd"].get("drama")
+    if not pool or state["ending"] or state.get("pending_morale"):
+        return []
+    focus = pacing.current(state)
+    scene = pacing.scene_instance(state)
+    if (not focus or "opened_claim_cursor" not in focus
+            or focus["opened_scene_instance"] != scene
+            or pool["available"] >= dxd_drama.capacity(state["dxd"]["attributes"])
+            or any(a["scene"] == scene for a in pool["awards"])):
+        return []
+    claims = {e["id"]: e for e in state.get("dialogue", [])}
+    result = []
+    for agreement in state.get("agreement_history", [])[focus["opened_agreement_cursor"]:]:
+        if agreement["operation"] != "create" or agreement["turn"] != state["turn"]:
+            continue
+        if any(i <= focus["opened_claim_cursor"] for i in agreement["claim_ids"]):
+            continue
+        if any(t["turn"] == agreement["turn"] for t in state["dxd"]["tests"]):
+            continue
+        ref = "agreement:" + agreement["id"]
+        if any(a["reference"] == ref for a in pool["awards"]):
+            continue
+        for key, spec in sorted(rules.get("pc_leverage", {}).items()):
+            if agreement["npc"] != spec["target"] or not pc_leverage.available(state, rules, key):
+                continue
+            if any(claims[i]["speaker"] == "pc"
+                   and claims[i].get("proposition") == spec["proposition"]
+                   and claims[i].get("asserts") is True for i in agreement["claim_ids"]):
+                result.append({"agreement": agreement["id"], "leverage": key,
+                               "affordance": "leverage"})
+    return result
+
+
+def record_circumstance(state, rules, request):
+    if (set(request) != {"kind", "agreement", "leverage", "affordance"}
+            or request["affordance"] != "leverage"
+            or not any(all(request[k] == c[k] for k in c)
+                       for c in circumstance_candidates(state, rules))):
+        raise ValueError("Drama award requires resolved current-Spotlight leverage negotiation")
+    pc = state["dxd"]
+    if not dxd_drama.award(pc["drama"], pc["attributes"],
+                           scene=pacing.scene_instance(state),
+                           spotlight=pacing.current(state)["id"],
+                           affordance="leverage", reference="agreement:" + request["agreement"]):
+        raise ValueError("Drama award unavailable")
