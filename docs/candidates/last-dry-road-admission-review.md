@@ -87,3 +87,7 @@ Draft-14 freezes the bounded review inputs and clarifies the dry-side engineerin
 ## Draft-15 dramatic enrichment review
 
 Author-approved creative direction: independent adult Alice Shaw, 19, at refuge on opening; new authored NPC/profile and optional actual encounter, separate travel and confirmation. No inherited knowledge or automatic reunion. Scheduled 10:00 exposure of existing colonial wet growth at sheltered outer margin; not pump-dependent, not rapid growth or new Shift, no invented toxicity, casualties or regional collapse. Local observation and acknowledged report to Mercer, no automatic institutional action. Existing repair and route clock remain intact; tests compare scope, independent travel and replay. This implements one bounded spectacular revelation and participation through observation/reporting, not a catastrophic event that the player can cause or avert; further mechanism and consequence work remains. Source and author admission, recovery interpretation and CI pending.
+
+## Draft-16 CI correction
+
+#432 merged with Tests 46526036435 and bundle 46526036488 failed. All 13 reported unit errors originated at initialization: Alice's Service Affinity KNO (7) was below INT (8). Correct Affinity to INT in fixture and runtime binding, retain other Attributes and native validation; add direct derivation and bound-fixture consistency regression. No other character capabilities or event outcomes altered. CI pending, no playable admission.
