@@ -282,6 +282,8 @@ class LastDryRoadReliefTests(unittest.TestCase):
                     break
             else:
                 self.fail("no agreement in bounded seed search")
+            self.assertIn("relationship_changes", state)
+            self.assertTrue(any(r["npc"] == "resident" for r in state["relationship_changes"]) or state["dxd"]["tests"][-1]["result"]["margin"] == 0)
             state = mythos.step(state, "help_edith_prepare")
             self.assertIn("relief_supplies_prepared", state["flags"])
             self.assertIn("edith_belongings_prepared", state["flags"])
