@@ -78,7 +78,10 @@ class CompiledResourcePreviewTests(unittest.TestCase):
         self.assertEqual(state, before)
         test = next(t for t in reversed(executed["dxd"]["tests"])
                     if t["action"] == "inspect_returning_catch")
-        self.assertEqual(test["inputs"]["base"], 2)
+        self.assertEqual(test["dice_allocation"], {"favor": 0, "drama": 0})
+        self.assertEqual(test["drama_context"]["spent"], 0)
+        self.assertEqual(executed["dxd"]["favor"], before["dxd"]["favor"])
+        self.assertEqual(executed["dxd"]["drama"]["available"], before["dxd"]["drama"]["available"])
 
 
 if __name__ == "__main__":
