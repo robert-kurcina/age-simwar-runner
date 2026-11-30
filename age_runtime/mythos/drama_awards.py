@@ -33,6 +33,8 @@ def candidates(state):
             kinds.append("inspiration")
         if test.get("character_hook", {}).get("voluntary") is True:
             kinds.append("character_hook")
+        if test.get("pc_leverage"):
+            kinds.append("leverage")
         if kinds:
             result.append({"test": index, "action":test["action"], "affordances":kinds,
                            "passed":test["result"]["passed"]})
