@@ -6,7 +6,7 @@ from age_runtime.mythos import pacing
 def candidates(state):
     pc = state["dxd"]
     pool = pc.get("drama")
-    if pool is None or state["ending"]:
+    if pool is None or state["ending"] or state.get("pending_morale"):
         return []
     focus = pacing.current(state)
     scene = pacing.scene_instance(state)
