@@ -1246,7 +1246,7 @@
     },
     {
       "id": "read_croft_invitation",
-      "label": "Read the invitation in the boarding house common room",
+      "label": "Examine the notices in the boarding house common room",
       "location": "Sailor's Rest Boarding House",
       "minutes": 10,
       "interval_seconds": 600,
@@ -1268,8 +1268,7 @@
       "activity": "active",
       "npc": "croft",
       "requires_flags": [
-        "croft_invitation_seen",
-        "croft_chief_refusal_received"
+        "croft_invitation_seen"
       ],
       "grant": [
         "croft_refusal_reported"
@@ -1999,74 +1998,17 @@
   },
   "events": [
     {
-      "id": "evening",
-      "at": "1927-10-13T18:00:00",
-      "observation": "Evening settles over Boothbay; the harbor grows quiet.",
+      "id": "croft_recruitment_preparation",
+      "at": "1927-10-13T09:00:00",
       "grant": [
-        "evening_warning"
+        "croft_recruitment_prepared"
       ]
-    },
-    {
-      "id": "second_day",
-      "at": "1927-10-14T06:00:00",
-      "observation": "A new day begins. The morning light returns to the harbor."
-    },
-    {
-      "id": "midnight_patrols",
-      "at": "1927-10-14T00:00:00",
-      "grant": [
-        "patrol_risk"
-      ],
-      "observation": "It is midnight; moving toward the lighthouse now risks encountering patrols."
-    },
-    {
-      "id": "elias_isolation",
-      "at": "1927-10-14T06:00:00",
-      "grant": [
-        "elias_isolated"
-      ],
-      "visible_requires": [
-        "journal"
-      ],
-      "observation": "Elias has withdrawn into isolation; his earlier journal access remains usable."
     },
     {
       "id": "impossible_call",
       "at": "1927-10-13T10:00:00",
       "grant": [
         "impossible_call"
-      ]
-    },
-    {
-      "id": "patient_crisis",
-      "at": "1927-10-13T12:00:00",
-      "grant": [
-        "patient_crisis"
-      ]
-    },
-    {
-      "id": "reflection_phase",
-      "at": "1927-10-13T14:00:00",
-      "grant": [
-        "reflection_phase"
-      ]
-    },
-    {
-      "id": "crab_migration",
-      "at": "1927-10-13T13:00:00",
-      "grant": [
-        "crab_migration"
-      ],
-      "locations": [
-        "Creek Inlet South"
-      ],
-      "observation": "A dense aggregation of altered shore crabs moves landward along the wet channel."
-    },
-    {
-      "id": "ravelhound_presence",
-      "at": "1927-10-13T16:00:00",
-      "grant": [
-        "ravelhound_presence"
       ]
     },
     {
@@ -2081,6 +2023,24 @@
       "observation": "A wet branching mat catches on the lower landing. The upper steps remain clear."
     },
     {
+      "id": "patient_crisis",
+      "at": "1927-10-13T12:00:00",
+      "grant": [
+        "patient_crisis"
+      ]
+    },
+    {
+      "id": "crab_migration",
+      "at": "1927-10-13T13:00:00",
+      "grant": [
+        "crab_migration"
+      ],
+      "locations": [
+        "Creek Inlet South"
+      ],
+      "observation": "A dense aggregation of altered shore crabs moves landward along the wet channel."
+    },
+    {
       "id": "crabs_at_crossing",
       "at": "1927-10-13T13:30:00",
       "grant": [
@@ -2092,6 +2052,20 @@
       "observation": "Dozens of crabs crowd the low crossing; a dry detour remains available."
     },
     {
+      "id": "reflection_phase",
+      "at": "1927-10-13T14:00:00",
+      "grant": [
+        "reflection_phase"
+      ]
+    },
+    {
+      "id": "ravelhound_presence",
+      "at": "1927-10-13T16:00:00",
+      "grant": [
+        "ravelhound_presence"
+      ]
+    },
+    {
       "id": "pack_feeding",
       "at": "1927-10-13T16:30:00",
       "grant": [
@@ -2099,11 +2073,36 @@
       ]
     },
     {
-      "id": "croft_recruitment_preparation",
-      "at": "1927-10-13T09:00:00",
+      "id": "evening",
+      "at": "1927-10-13T18:00:00",
+      "observation": "Evening settles over Boothbay; the harbor grows quiet.",
       "grant": [
-        "croft_recruitment_prepared"
+        "evening_warning"
       ]
+    },
+    {
+      "id": "midnight_patrols",
+      "at": "1927-10-14T00:00:00",
+      "grant": [
+        "patrol_risk"
+      ],
+      "observation": "It is midnight; moving toward the lighthouse now risks encountering patrols."
+    },
+    {
+      "id": "second_day",
+      "at": "1927-10-14T06:00:00",
+      "observation": "A new day begins. The morning light returns to the harbor."
+    },
+    {
+      "id": "elias_isolation",
+      "at": "1927-10-14T06:00:00",
+      "grant": [
+        "elias_isolated"
+      ],
+      "visible_requires": [
+        "journal"
+      ],
+      "observation": "Elias has withdrawn into isolation; his earlier journal access remains usable."
     }
   ],
   "ending_text": {
