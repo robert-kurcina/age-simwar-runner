@@ -559,7 +559,7 @@ def advance_opposition(state, rules, action, success):
         state["flags"].append(cfg["grant"])
         state["observations"].append(cfg["observation"])
 
-def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=False, engaged=None):
+def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=False, engaged=None, travel_exclusions=()):
     """Apply recovery and events in chronological order, stopping at explicit interruptions."""
     pc = state["dxd"]
     clock = pc["activity"]
@@ -645,6 +645,9 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
         if mode not in ("sleep", "incapacitated") and clock["pending_sleep_seconds"] == 0:
             dxd_conditions.begin_sleep(pc["concerns"], clock, pc["attributes"])
             reason = "involuntary_sleep"
+            break
+        if mode == "travel" and any(flag in state["flags"] for flag in travel_exclusions):
+            reason = "route_closed"
             break
         # A notice at the exact finish cannot interrupt time already worked.
         # Its world effects still precede completion prerequisite checks.
@@ -758,13 +761,18 @@ def _step(state, rules, action, proposal=None, commitment=None):
     if "spatial" in rules and a["route"]["seconds"]:
         departure = state["time"]
         arrival = datetime.fromisoformat(departure) + timedelta(seconds=a["route"]["seconds"])
+        travel_exclusions = spatial.exclusion_flags(rules["spatial"], a["route"])
         if clock:
-            reason = activity_segment(state, rules, a["route"]["seconds"], "travel")
+            reason = activity_segment(state, rules, a["route"]["seconds"], "travel",
+                                      travel_exclusions=travel_exclusions)
             if reason:
                 # No partial edge position is modeled: retain the last anchored node.
                 return finish_activity(state, rules, action, a, False, reason, proposal)
         else:
             advance_events(state, rules, arrival, in_transit=True)
+            if any(flag in state["flags"] for flag in travel_exclusions):
+                state["time"] = arrival.isoformat()
+                return finish_activity(state, rules, action, a, False, "route_closed", proposal)
         state["transitions"].append({"turn": state["turn"], "start": departure, "arrival": arrival.isoformat(), **a["route"]})
     state["location"] = a.get("location", state["location"])
     fear_behavior.calm_at_safety(state, rules)
