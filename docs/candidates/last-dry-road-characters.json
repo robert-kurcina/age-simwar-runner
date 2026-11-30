@@ -146,10 +146,6 @@
             "Leadership": 2
           },
           "traits": {
-            "[Selfless > Residents]": {
-              "level": 1,
-              "explicit_only": true
-            },
             "[Emotional > Injury]": {
               "level": 1,
               "explicit_only": true
@@ -169,7 +165,7 @@
           "derived_attributes": "runtime"
         }
       },
-      "expected_intrinsic_min_stress": 2
+      "expected_intrinsic_min_stress": 1
     },
     "foreperson": {
       "name": "Thomas Mercer",
