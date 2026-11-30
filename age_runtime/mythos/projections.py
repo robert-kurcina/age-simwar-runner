@@ -41,6 +41,8 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
                                "scene_instance":pacing.scene_instance(state)}
         from age_runtime.mythos import drama_awards
         scene_view["drama"]["award_candidates"] = drama_awards.candidates(state)
+        if rules.get("pc_leverage"):
+            scene_view["drama"]["circumstance_candidates"] = drama_awards.circumstance_candidates(state, rules)
 
     if rules.get("pc_leverage"):
         from age_runtime.mythos import pc_leverage
