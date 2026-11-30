@@ -4,6 +4,8 @@ Status: author-review design candidate, not a registered scenario or completed e
 
 ## Current readiness — 2026-11-30
 
+Draft-17 implements the bounded participatory outer-landing mat episode with existing clocks, native Test and separate preparation. Exact timing and retaining gear are authored fictional assumptions; see admission review. CI pending.
+
 Draft-15 adds an independent adult daughter and optional visible coastal revelation, locally acknowledged warning and preserved repair outcome. See admission review for scope; no automatic reunion or broader disaster, no new resolver. Draft-14 remains recoverable at its prior revision. CI and explicit admission pending.
 
 Draft-14 supersedes the historical checkpoints below. See the [admission review](candidates/last-dry-road-admission-review.md) for pinned source findings, approved profile corrections and remaining author decisions. Both variants remain unregistered. Complete terminal regressions are prepared for CI; actual play is Phase III.

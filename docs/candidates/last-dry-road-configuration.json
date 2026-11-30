@@ -11,12 +11,13 @@
     "Contextual DXD affordance: practical reassurance through demonstrated self-control may use PRE + Discipline; reasoned persuasion may use PRE + Persuade. Neither establishes consent beyond the adjudicated arrangement or permits controlling Edith.",
     "Standalone authored Frame baseline: Last Dry Road, 1927-10-24; no shared session continuity with Boothbay. Local Glass Kelp-like colony and Ravelhound occurrence are authored, not an assertion of canonical geographic distribution. Their precise origins and transfer history remain unestablished; no gate event or new biological power is required.",
     "The fictional screened intake is accessible from a dry platform; the authored clearance action assumes safe access and an otherwise functioning drainage plant. If actual conditions invalidate those assumptions, no clearance success may be invented.",
-    "Draft-15 authored spectacle: 10:00 exposure of pre-existing colonies at a separate sheltered coastal margin, not a consequence of pump operation or instant growth. Visible from refuge only; later local inspection remains available. Timing is fictional; no actual tide prediction or regional ecological collapse. Player can observe, communicate or ignore; warnings are bounded acknowledged reports, not control of institutional response."
+    "Draft-15 authored spectacle: 10:00 exposure of pre-existing colonies at a separate sheltered coastal margin, not a consequence of pump operation or instant growth. Visible from refuge only; later local inspection remains available. Timing is fictional; no actual tide prediction or regional ecological collapse. Player can observe, communicate or ignore; warnings are bounded acknowledged reports, not control of institutional response.",
+    "Draft-17 authored bounded episode: existing outer-landing retaining gear and partly detached 5–30 m-scale wet colony, rising water and local drift. Separation disrupts coordination; no novel biological ability. Temporary securing prevents this episode only; intentional early release uses assigned dry-side gear (fictional reviewed authority assumption), no actual engineering instruction. Landing obstruction occurs 30 minutes after release; no regional dispersal, casualty, automatic delivery or effect on existing station drainage/road. Alternate delivery preparation is a separate local accomplishment, not a guaranteed mitigation outcome."
   ],
   "story": {
     "story_config": {
       "title": "The Last Dry Road",
-      "version": "draft-16",
+      "version": "draft-17",
       "setting": {
         "time_period": "1927",
         "date_range": "October 24, 1927",
@@ -72,7 +73,7 @@
       "dramatic_guidance": {
         "pivoton": "Allow repair, assistance, retreat and changed priorities. Do not prescribe guilt or heroism.",
         "scope": "Unregistered authored candidate; standalone Frame baseline, local occurrence and simplified drainage clock are authored. Recovery interpretation and playable admission remain outstanding.",
-        "spectacle": "A fixed morning exposure of existing extensive wet colonies is perceptible from the refuge overlook; not caused by the pump and not a new growth event. Establish scale through familiar landmarks, ordinary human reactions and practical decisions. Local repair remains meaningful. Alice is an independent adult with a separate location and objective; do not assume knowledge or reunion. Let relationships develop through actual encounters, assistance and voluntary choices. No forced emotion or regional catastrophe."
+        "spectacle": "A fixed morning exposure of existing extensive wet colonies is perceptible from the refuge overlook; not caused by the pump and not a new growth event. Establish scale through familiar landmarks, ordinary human reactions and practical decisions. Local repair remains meaningful. Alice is an independent adult with a separate location and objective; do not assume knowledge or reunion. Let relationships develop through actual encounters, assistance and voluntary choices. No forced emotion or regional catastrophe. A partially detached pre-existing mat is caught at the outer landing; incoming water eventually frees it into the landing approach. A station worker may secure the already installed retaining gear from dry footing, or intentionally release the mat early using the same authorized equipment. Relief workers can warn residents and prepare an alternate delivery point, not operate the gear. Distinguish averted release, earlier release, natural release and mitigated landing loss. No injury or regional spread inferred."
       }
     }
   },
@@ -427,6 +428,104 @@
         ],
         "discovery": "Alice is here at the refuge. This confirms her own location, not Edith's location or any household reunion.",
         "npc": "daughter"
+      },
+      {
+        "id": "inspect_landing_mat",
+        "label": "Examine the lifting mat and retaining gear from the overlook",
+        "location": "High Road Refuge",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "mat_strain_observed"
+        ],
+        "discovery": "A partly detached wet mat is caught by existing retaining gear at the outer landing. Its edge lifts as water moves underneath. The dry-side controls are accessible to assigned station workers only.",
+        "requires_flags": [
+          "mat_under_strain"
+        ],
+        "excludes_flags": [
+          "mat_released",
+          "mat_secured"
+        ]
+      },
+      {
+        "id": "secure_landing_mat",
+        "label": "Secure the existing retaining gear before the mat comes free",
+        "location": "High Road Refuge",
+        "minutes": 15,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "mat_secured"
+        ],
+        "discovery": "The existing retaining gear holds the mat through this episode. The landing approach remains unobstructed by this mat; later conditions are not guaranteed.",
+        "requires_flags": [
+          "mat_strain_observed",
+          "repair_authorized"
+        ],
+        "excludes_flags": [
+          "mat_released",
+          "mat_secured"
+        ],
+        "test": {
+          "attribute": "KNO",
+          "skill": "Craft > Pump maintenance",
+          "tn": 7,
+          "significance": "important",
+          "decision": true
+        },
+        "failure_observation": "The retaining gear is not secured. The mat remains under strain."
+      },
+      {
+        "id": "release_landing_mat",
+        "label": "Request and carry out an early controlled release from the dry-side gear",
+        "location": "High Road Refuge",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "mat_released",
+          "mat_released_early"
+        ],
+        "discovery": "The released mat folds into the water and starts drifting toward the outer landing approach. No person is established in its path.",
+        "requires_flags": [
+          "mat_strain_observed",
+          "repair_authorized"
+        ],
+        "excludes_flags": [
+          "mat_released",
+          "mat_secured"
+        ]
+      },
+      {
+        "id": "prepare_alternate_delivery",
+        "label": "Prepare a dry-land receiving point for displaced landing deliveries",
+        "location": "High Road Refuge",
+        "minutes": 15,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "alternate_delivery_prepared"
+        ],
+        "discovery": "A receiving point at the refuge is ready for deliveries diverted by land. No delivery, rescued person or institutional commitment has yet occurred.",
+        "requires_flags": [
+          "mat_strain_observed"
+        ]
+      },
+      {
+        "id": "inspect_landing_aftermath",
+        "label": "Observe the obstructed landing approach from high ground",
+        "location": "High Road Refuge",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "landing_loss_observed"
+        ],
+        "discovery": "The mat lies across the outer landing approach. Waterborne access at this landing is obstructed; the dry road and refuge are unaffected by this event.",
+        "requires_flags": [
+          "landing_obstructed"
+        ]
       }
     ],
     "events": [
@@ -447,6 +546,17 @@
           "High Road Refuge"
         ],
         "observation": "Beyond the exposed coastal margin, bands of translucent branching growth gleam across the shallows between familiar rocks and moorings. What looked like a clogged screen belongs to a much larger local phenomenon."
+      },
+      {
+        "id": "mat_strain",
+        "at": "1927-10-24T10:30:00",
+        "grant": [
+          "mat_under_strain"
+        ],
+        "locations": [
+          "High Road Refuge"
+        ],
+        "observation": "At the outer landing, a broad translucent mat pulls against a line of existing retaining gear. Water moves beneath its lifting edge."
       }
     ],
     "event_clocks": {
@@ -461,6 +571,46 @@
         "grant": [
           "low_route_closed"
         ]
+      },
+      "mat_release": {
+        "name": "Outer landing mat releases",
+        "source": "Rising water lifts a partly detached colony held by temporary retaining gear",
+        "segments": 1,
+        "interval_seconds": 3600,
+        "requires_flags": [
+          "mat_under_strain"
+        ],
+        "excludes_flags": [
+          "mat_secured",
+          "mat_released"
+        ],
+        "grant": [
+          "mat_released"
+        ],
+        "visibility": {
+          "locations": [
+            "High Road Refuge"
+          ]
+        },
+        "observation": "The broad mat lifts free and folds across the outer landing approach, its wet branches rolling over one another."
+      },
+      "landing_loss": {
+        "name": "Outer landing approach becomes obstructed",
+        "source": "Released mat drifts into the sheltered landing approach",
+        "segments": 1,
+        "interval_seconds": 1800,
+        "requires_flags": [
+          "mat_released"
+        ],
+        "grant": [
+          "landing_obstructed"
+        ],
+        "visibility": {
+          "locations": [
+            "High Road Refuge"
+          ]
+        },
+        "observation": "The drifting mat has lodged across the outer landing approach. The dry refuge and station road remain separate."
       }
     },
     "ending_text": {
@@ -475,7 +625,11 @@
       "edith_belongings_prepared": "edith_belongings_prepared",
       "coast_extent_observed": "coast_extent_observed",
       "mercer_coast_warned": "mercer_coast_warned",
-      "alice_location_confirmed": "alice_location_confirmed"
+      "alice_location_confirmed": "alice_location_confirmed",
+      "mat_secured": "mat_secured",
+      "mat_released_early": "mat_released_early",
+      "landing_loss_observed": "landing_loss_observed",
+      "alternate_delivery_prepared": "alternate_delivery_prepared"
     },
     "setting": "Fear!",
     "resolution": "dxd",
@@ -1033,6 +1187,20 @@
             "resident"
           ],
           "circumstance": "Rising water with restricted drainage"
+        },
+        "mat_release": {
+          "locations": [
+            "High Road Refuge"
+          ],
+          "actors": [],
+          "circumstance": "Water lifts a partly detached retained mat"
+        },
+        "landing_loss": {
+          "locations": [
+            "High Road Refuge"
+          ],
+          "actors": [],
+          "circumstance": "Released mat obstructs outer landing approach"
         }
       },
       "events": {
@@ -1051,6 +1219,13 @@
             "daughter"
           ],
           "circumstance": "A scheduled local exposure of existing wet colonies on the sheltered outer margin; independent of the station drainage clock"
+        },
+        "mat_strain": {
+          "locations": [
+            "High Road Refuge"
+          ],
+          "actors": [],
+          "circumstance": "Partly detached existing outer-landing colony under increasing water load"
         }
       }
     },
@@ -1086,6 +1261,23 @@
           ]
         },
         "established": "local_route_observation"
+      }
+    },
+    "fear_cascades": {
+      "version": 1,
+      "nodes": {
+        "mat_release": {
+          "domain": "ecology",
+          "actor": "Coastal water and existing colony",
+          "basis": "Pre-existing partly detached wet mat, local retaining gear and rising water",
+          "gm_review": "Natural release is delayed; securing retaining gear prevents this episode. Early intentional release uses reviewed dry-side authority, not a new biological capability."
+        },
+        "landing_loss": {
+          "domain": "ecology",
+          "actor": "Released wet mat",
+          "basis": "Actual release and authored local current",
+          "gm_review": "Only landing access is obstructed; no new growth, death, regional dispersal, or loss of the inland road. Alternative delivery preparation is separate."
+        }
       }
     }
   }

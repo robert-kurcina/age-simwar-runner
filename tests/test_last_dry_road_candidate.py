@@ -91,6 +91,49 @@ class LastDryRoadCandidateTests(TerminalRehearsalMixin, unittest.TestCase):
             self.assertNotIn("meet_alice", {a["id"] for a in mythos.options(state, self.rules)})
             mythos.verify(state)
 
+
+    def test_participatory_mat_release_and_prevention(self):
+        with patch.object(mythos, "load", self.load):
+            for seed in range(1, 41):
+                start = mythos.initial(self.sid, seed)
+                start = mythos.step(start, "consult_mercer")
+                start = mythos.step(start, "move:High Road Refuge")
+                # 08:40 at refuge; advance to 10:30 without moving.
+                for action in ("wait:60", "wait:30", "wait:10", "wait:10"):
+                    start = mythos.step(start, action)
+                self.assertEqual(start["time"], "1927-10-24T10:30:00")
+                start = mythos.step(start, "inspect_landing_mat")
+                secured = mythos.step(start, "secure_landing_mat")
+                if "mat_secured" in secured["flags"]:
+                    break
+            else:
+                self.fail("no successful securing in bounded seed search")
+            early = mythos.step(start, "release_landing_mat")
+            self.assertIn("mat_released_early", early["flags"])
+            self.assertNotIn("landing_obstructed", early["flags"])
+            early = mythos.step(early, "prepare_alternate_delivery")
+            self.assertNotIn("landing_obstructed", early["flags"])
+            early = mythos.step(early, "wait:30")
+            self.assertIn("landing_obstructed", early["flags"])
+            early = mythos.step(early, "inspect_landing_aftermath")
+            self.assert_terminal(early, {"mat_released_early": True,
+                                         "mat_secured": False,
+                                         "landing_loss_observed": True,
+                                         "alternate_delivery_prepared": True})
+            natural = mythos.step(start, "wait:120")
+            self.assertIn("mat_released", natural["flags"])
+            self.assertIn("landing_obstructed", natural["flags"])
+            self.assertNotIn("mat_released_early", natural["flags"])
+            self.assert_terminal(natural, {"mat_secured": False,
+                                            "mat_released_early": False,
+                                            "landing_loss_observed": False})
+            secured = mythos.step(secured, "wait:120")
+            self.assertNotIn("mat_released", secured["flags"])
+            self.assertNotIn("landing_obstructed", secured["flags"])
+            self.assert_terminal(secured, {"mat_secured": True,
+                                            "mat_released_early": False,
+                                            "landing_loss_observed": False})
+
     def test_route_loss_and_dry_alternative(self):
         config = self.rules["spatial"]
         spatial.validate(config, self.rules["locations"])
