@@ -54,6 +54,9 @@ def main():
         book.add_argument("--kind")
         book.add_argument("--query")
         book.add_argument("--limit", type=int, default=20)
+        if command == "gm-memory":
+            book.add_argument("--proposition")
+            book.add_argument("--thread")
     gm = sub.add_parser("gm")
     gm.add_argument("session", type=Path)
     gm.add_argument("--compact", action="store_true")
@@ -111,7 +114,9 @@ def main():
         result = narrative_memory.inspect_checkpoint(
             args.session, scope="player" if args.command == "memory-book" else "gm",
             actor=args.actor, location=args.location, kind=args.kind,
-            query=args.query, limit=args.limit)
+            query=args.query, limit=args.limit,
+            proposition=getattr(args, 'proposition', None),
+            thread=getattr(args, 'thread', None))
     elif args.command == "gm":
         result = mythos.inspect_gm(args.session, compact=args.compact)
     elif args.command == "propose":

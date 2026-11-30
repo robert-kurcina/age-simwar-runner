@@ -58,3 +58,44 @@ class NarrativeMemoryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 narrative_memory.retrieve(db, scope="unknown")
         self.assertEqual(state, before)
+
+    def test_private_provenance_and_thread_links(self):
+        state = mythos.initial("boothbay-expanded", 17)
+        _, rules = mythos.load("boothbay-expanded")
+        tid, thread = next(iter(rules["mystery_graph"]["threads"].items()))
+        pid = thread["evidence"][0]
+        actor = next(iter(state["npcs"]))
+        # Synthetic contradictory testimony exercises the derived knowledge
+        # index without treating its content as established world truth.
+        state["dialogue"] = [
+            {"id": i, "turn": i, "location": state["location"],
+             "speaker": actor, "listener": "pc", "claim": claim,
+             "proposition": pid, "asserts": asserts,
+             "speaker_intent": "unstated", "speaker_stance": "unstated",
+             "listener_stance": "unstated"}
+            for i, (claim, asserts) in enumerate(
+                [("account A", True), ("account B", False)], 1)
+        ]
+        before = copy.deepcopy(state)
+        public = mythos.view(state, full_history=True)
+        with closing(narrative_memory.open_index(
+                state, public, mythos.digest(state), rules=rules)) as db:
+            records = narrative_memory.retrieve(db, scope="gm", proposition=pid)
+            prop = next(e["data"] for e in records if e["kind"] == "proposition")
+            access = prop["actors"]["pc"]["access"]
+            self.assertEqual({s["asserts"] for s in access
+                              if s["kind"] == "received_claim"}, {True, False})
+            self.assertEqual(len([e for e in records if e["kind"] == "private_dialogue"]), 2)
+            linked = narrative_memory.retrieve(db, scope="gm", thread=tid)
+            self.assertTrue(any(e["kind"] == "mystery_thread" for e in linked))
+            self.assertTrue(any(e["kind"] == "proposition" and e["data"]["id"] == pid
+                                for e in linked))
+            self.assertFalse(narrative_memory.retrieve(db, scope="player", kind="proposition"))
+            self.assertFalse(narrative_memory.retrieve(db, scope="player", kind="mystery_thread"))
+            with self.assertRaises(ValueError):
+                narrative_memory.retrieve(db, scope="player", thread=tid)
+            claims = narrative_memory.retrieve(db, scope="player", kind="dialogue")
+            self.assertEqual({e["data"]["claim"] for e in claims}, {"account A", "account B"})
+            self.assertTrue(all("proposition" not in e["data"] and "asserts" not in e["data"]
+                                for e in claims))
+        self.assertEqual(state, before)
