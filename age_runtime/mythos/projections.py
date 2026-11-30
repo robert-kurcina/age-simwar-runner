@@ -42,6 +42,9 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
         from age_runtime.mythos import drama_awards
         scene_view["drama"]["award_candidates"] = drama_awards.candidates(state)
 
+    if rules.get("pc_leverage"):
+        from age_runtime.mythos import pc_leverage
+        scene_view["leverage"] = pc_leverage.projection(state, rules, legal)
     if rules.get("danger_beats"):
         scene_view["danger"] = beats.available(state, rules)
     if "commitments" in state["dxd"]:
@@ -110,7 +113,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     # Keep complete authoritative history in the checkpoint, not every prompt.
     recent = {k: public[k] for k in ("scenario", "time", "location", "turn",
               "ending", "last_result", "condition", "resources", "revision", "choices")}
-    recent.update({k: public[k] for k in ("scene", "pacing", "activity", "event_pressure", "local_records", "danger", "emotional_commitments", "established_details", "narrative_agreements", "pc_objectives", "improvised_discoveries", "drama", "dice_options", "pending_test") if k in public})
+    recent.update({k: public[k] for k in ("scene", "pacing", "activity", "event_pressure", "local_records", "danger", "emotional_commitments", "established_details", "narrative_agreements", "pc_objectives", "improvised_discoveries", "drama", "dice_options", "pending_test", "leverage") if k in public})
     if rules.get("voluntary_emphasis"):
         recent.update({k: public[k] for k in ("voluntary_emphasis", "character_emphasis_xp", "latest_emphasis_award")})
     if "fear_behavior" in public:

@@ -32,6 +32,7 @@ def resolve(state, rules, action, digest):
     if support and not spec.get("morale_event"):
         raise ValueError("Morale support requires a Morale Test")
     mods["bonus"] += sum(x["bonus"] for x in support)
+    mods["bonus"] += action.get("pc_leverage", {}).get("bonus", 0)
     condition = dxd_conditions.penalty_dice(pc["concerns"], decision=spec.get("decision", False))
     # Narrative application is limited to actual consequential safety/risk decisions.
     fear_penalty = (1 if rules.get("compulsory_fear") and pc["morale"]["fear"] == 1
@@ -140,7 +141,7 @@ def resolve(state, rules, action, digest):
                         "condition_penalty_dice": condition, **({"fear_penalty_dice": fear_penalty} if rules.get("compulsory_fear") else {}), **({"physical_location_penalties": physical} if physical else {}), "relationship": hook,
                         **({"emotional_commitment": emotional_dm, "commitment_leverage": leverage_dm} if "commitments" in pc else {}),
                         "inspiration": inspiration_dm, "emicted": emicted, "psychology": psychology, "progression": progression_dm},
-                        "gathered": gathered, **({"morale_support": copy.deepcopy(support)} if "morale_support" in action else {}), **({"character_hook": copy.deepcopy(action["character_hook"])} if "character_hook" in action else {}), **({"contextual": contextual, "npc_gathered": npc_gathered} if "character_profiles" in state else {}), "net_bonus": bonus, "net_penalty": penalty,
+                        "gathered": gathered, **({"pc_leverage": copy.deepcopy(action["pc_leverage"])} if "pc_leverage" in action else {}), **({"morale_support": copy.deepcopy(support)} if "morale_support" in action else {}), **({"character_hook": copy.deepcopy(action["character_hook"])} if "character_hook" in action else {}), **({"contextual": contextual, "npc_gathered": npc_gathered} if "character_profiles" in state else {}), "net_bonus": bonus, "net_penalty": penalty,
                         "probability": [chance.numerator, chance.denominator],
                         "initial_result": first, "inspired": inspired is not None,
                         "result": result})

@@ -131,6 +131,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
     morale_support.validate(rules)
     narrative_events.validate_dated(rules)
     epistemic.validate_propositions(rules)
+    from age_runtime.mythos import pc_leverage
+    pc_leverage.validate_rules(rules)
     from age_runtime.mythos import mystery_graph
     mystery_graph.validate(rules)
     if rules.get("mystery_improvisation") and (not rules.get("narrative_establishment") or not rules.get("mystery_graph")):
@@ -684,7 +686,11 @@ def _step(state, rules, action, proposal=None, commitment=None):
         if proposal is not None or commitment is not None or action not in {a["id"] for a in options(state, rules)}:
             raise ValueError("compulsory Fear requires withdrawal or awaiting Safety")
     from age_runtime.mythos import dice_allocation
-    request, dice_choice = dice_allocation.split(proposal, rules)
+    from age_runtime.mythos import pc_leverage
+    request, leverage_choice = pc_leverage.split(proposal, rules)
+    if leverage_choice is not None and proposal.get("action") != action:
+        raise ValueError("leverage action mismatch")
+    request, dice_choice = dice_allocation.split(request, rules)
     if dice_choice is not None and proposal.get("action") != action:
         raise ValueError("dice allocation action mismatch")
     request, emphasis = hooks.split(request, rules)
@@ -710,6 +716,7 @@ def _step(state, rules, action, proposal=None, commitment=None):
     if a["id"] != action:
         raise ValueError("proposal action mismatch")
     a = nominations.apply(state, rules, a, nomination)
+    a = pc_leverage.apply(state, rules, a, leverage_choice)
     dice_allocation.validate(state, rules, a.get("test"), dice_choice)
     if dice_choice is not None:
         a = dict(a, dice_choice=copy.deepcopy(dice_choice))
@@ -814,6 +821,8 @@ def _step(state, rules, action, proposal=None, commitment=None):
         pacing.reconcile_scene(state, rules)
         a = (hooks.apply_voluntary(state, rules, a, emphasis)
              if rules.get("voluntary_emphasis") else hooks.apply(state, rules, a))
+        if leverage_choice is not None and not pc_leverage.eligible(state, rules, a, leverage_choice):
+            return finish_activity(state, rules, action, a, False, "leverage_expired", proposal)
         success = resolve_dxd(state, rules, a)
     primary_result = state["dxd"]["tests"][-1]["result"] if "test" in a else None
     if primary_result is not None and not success:
@@ -1059,7 +1068,10 @@ def _apply_narrative(state, rules, request):
                                pending["activity_observers"], record_history=False)
         state["history"].append({"narrative": copy.deepcopy(request)})
         return
-    if isinstance(request, dict) and request.get("kind") == "drama_award":
+    if isinstance(request, dict) and request.get("kind") == "leverage_exposure":
+        from age_runtime.mythos import pc_leverage
+        pc_leverage.expose(state, rules, request)
+    elif isinstance(request, dict) and request.get("kind") == "drama_award":
         from age_runtime.mythos import drama_awards
         drama_awards.record(state, request)
     else:
