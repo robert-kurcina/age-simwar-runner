@@ -22,8 +22,8 @@ LIMIT = 128
 
 
 def records(state):
-    return [copy.deepcopy(e["establish"]["mystery"])
-            for e in state["history"] if isinstance(e, dict)
+    return [{**copy.deepcopy(e["establish"]["mystery"]), "history_index": i}
+            for i, e in enumerate(state["history"]) if isinstance(e, dict)
             and "mystery" in e.get("establish", {})]
 
 
@@ -38,8 +38,8 @@ def _id(value, prefix):
         raise ValueError("invalid mystery identity")
 
 
-def _refs(values, allowed):
-    if (not isinstance(values, list) or len(values) > 12
+def _refs(values, allowed, maximum=12):
+    if (not isinstance(values, list) or len(values) > maximum
             or any(not isinstance(v, str) or v not in allowed for v in values)
             or len(set(values)) != len(values)):
         raise ValueError("invalid mystery references")
@@ -78,7 +78,7 @@ def validate_request(state, rules, request):
     op = request["operation"]
     fields = {
         "create": {"operation", "id", "question", "basis", "related"},
-        "commit": {"operation", "id", "thread", "subject", "property", "conditions", "value", "basis", "prior"},
+        "commit": {"operation", "id", "thread", "subject", "property", "conditions", "value", "basis", "prior", "evidence"},
         "link": {"operation", "from", "to", "basis"},
         "evidence": {"operation", "thread", "proposition", "basis"},
         "draw": {"operation", "thread", "category", "turn"},
@@ -99,7 +99,10 @@ def validate_request(state, rules, request):
             raise ValueError("invalid commitment identity or thread")
         for key in ("property", "conditions", "value", "basis"):
             _text(request[key])
-        _refs(request["prior"], set(commitments))
+        _refs(request["prior"], set(commitments), LIMIT)
+        _refs(request["evidence"], set(epistemic.registry(state, rules)))
+        if any(not epistemic.sources(state, rules, "pc", pid) for pid in request["evidence"]):
+            raise ValueError("commitment evidence must be earned; hidden explanations are private GM decisions, not observed facts")
         # Same phenomenon/property is immutable, even across threads.
         # Further detail must use a distinct property and cite prior commitments.
         prop = " ".join(request["property"].casefold().split())
@@ -107,8 +110,8 @@ def validate_request(state, rules, request):
             if old["subject"] == request["subject"] and " ".join(old["property"].casefold().split()) == prop:
                 raise ValueError("property already committed; retain original and add a distinct compatible refinement")
         prior_for_subject = {k for k, v in commitments.items() if v["subject"] == request["subject"]}
-        if prior_for_subject and not prior_for_subject.intersection(request["prior"]):
-            raise ValueError("refinement must reference prior subject commitment")
+        if prior_for_subject and not prior_for_subject <= set(request["prior"]):
+            raise ValueError("refinement must reference all prior subject commitments")
     elif op == "link":
         _refs([request["from"], request["to"]], ids)
         _text(request["basis"])
