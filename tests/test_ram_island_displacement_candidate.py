@@ -54,3 +54,53 @@ class RamIslandDisplacementTests(unittest.TestCase):
             self.assertNotIn("progression", self.rules)
             self.assertEqual(state, before)
             mythos.verify(state)
+
+    def test_maritime_prevention_and_grounding_assistance(self):
+        with patch.object(mythos, "load", self.load):
+            for seed in range(1, 41):
+                start = mythos.initial(self.sid, seed)
+                state = mythos.step(start, "meet_keeper")
+                state = mythos.step(state, "move:Lighthouse")
+                # 08:25; 09:05 after waiting.
+                state = mythos.step(state, "wait:30")
+                state = mythos.step(state, "wait:10")
+                state = mythos.step(state, "observe_tender")
+                common = state
+                state = mythos.step(state, "ask_ward_warning")
+                self.assertIn("warning_authorized", state["flags"])
+                state = mythos.step(state, "display_tender_warning")
+                if "tender_warning_displayed" in state["flags"]:
+                    break
+            else:
+                self.fail("no timely successful warning in bounded seed search")
+            self.assertNotIn("tender_diverted", state["flags"])
+            self.assertNotIn("tender_grounded", state["flags"])
+            state = mythos.step(state, "wait:60")
+            self.assertIn("tender_diverted", state["flags"])
+            self.assertNotIn("tender_grounded", state["flags"])
+            state = mythos.step(state, "confirm_tender_diversion")
+            self.assertIn("diversion_observed", state["flags"])
+            self.assertNotIn("displacement_hypothesis", state["flags"])
+            safe = mythos.step(state, "depart")
+            self.assertTrue(safe["ending"]["diversion_observed"])
+            mythos.verify(safe)
+
+            # Same opening, no intervention. Grounding is independent of PC.
+            late = mythos.step(common, "move:Harbor Office")
+            late = mythos.step(late, "wait:60")
+            self.assertIn("tender_grounded", late["flags"])
+            self.assertNotIn("tender_diverted", late["flags"])
+            self.assertNotIn("grounding_observed", late["flags"])
+            self.assertFalse(any("tender stops at the shoal" in x for x in late["observations"]))
+            late = mythos.step(late, "inspect_grounded_tender")
+            late = mythos.step(late, "request_tender_assistance")
+            self.assertNotIn("assistance_received", late["flags"])
+            late = mythos.step(late, "wait:30")
+            self.assertIn("assistance_received", late["flags"])
+            late = mythos.step(late, "confirm_assistance_receipt")
+            late = mythos.step(late, "depart")
+            self.assertTrue(late["ending"]["grounding_observed"])
+            self.assertTrue(late["ending"]["assistance_receipt_confirmed"])
+            self.assertFalse(late["ending"]["diversion_observed"])
+            self.assertFalse(mythos.view(late)["choices"])
+            mythos.verify(late)

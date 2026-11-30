@@ -1,16 +1,17 @@
 {
-  "status": "Review-only draft-1; not registered or admitted. Opening Shift carrier and destination premise require explicit author review.",
+  "status": "Review-only draft-2; not registered or admitted. Opening Shift carrier and destination premise require explicit author review.",
   "assumptions": [
     "Source review: SH44SER 17_T-Shifting_Q-Shifting.md at d326c7f41646e9ffd3971af8fd41dd3f7955f8e4, blob b3f0300379a3ff63c10bea8860d0d10cea1e4547. One completed bounded technological Q-Shift preserves the travelers and skiff, not a transported piece of the origin Frame. No repeatability, active Gate, duplicate person, automatic Discordance or return permission.",
     "Opening displacement is an authored proposal, not an established canonical incident. Actual carrier, trigger and destination compatibility require author review. Destination resembles the remembered coastline but has independent history; precise Frame identifiers and historical geography remain provisional.",
     "Short same-day candidate replaces the legacy months-long compulsory transformation for this review only. Legacy IDs, files and checkpoints unchanged.",
     "Matteo and destination Ward and Bell are authored independent ordinary humans. Ward's resemblance to the uncle does not establish same identity. No forced familial relationship, rescue, emotion or native effect. Ward surname, Bell identity and portrayal newly authored.",
-    "The station/harbor layout and record details are fictional abstractions. No new traversal resolver. Native character data reused from reviewed fixtures, not a complete current Core DXD character generation audit. Local shelter and joint inquiry are agreements only, not completed rescue."
+    "The station/harbor layout and record details are fictional abstractions. No new traversal resolver. Native character data reused from reviewed fixtures, not a complete current Core DXD character generation audit. Local shelter and joint inquiry are agreements only, not completed rescue.",
+    "Draft-2 maritime episode: fictional destination tender, shallow shoal, fog, existing local warning board and crew recognition; not actual Ram Island geography, historical incident or navigational instructions. Ward explicitly permits the limited warning activity. Tender approach begins at 09:00, grounding clock at 10:00 unless actual diversion occurs. Warning response takes ten minutes; Warning must finish before 09:50 (reviewed conservative cutoff), so response cannot coincide with grounding; the runtime snapshots eligible clocks at a shared boundary. No automatic harm, sinking, rescue or replacement catastrophe. Grounding/diversion observations and assistance receipt are local earned facts. The harbor office is on the same fictionalized dry-land island network, not an assumed walk to the mainland."
   ],
   "story": {
     "story_config": {
       "title": "The Keeper at Ram Island — The Unfamiliar Light",
-      "version": "review-draft-1",
+      "version": "review-draft-2",
       "setting": {
         "time_period": "1926-08-28",
         "location": "Fictionalized Ram Island and adjacent harbor, destination Frame",
@@ -82,7 +83,7 @@
         },
         {
           "name": "Lighthouse",
-          "features": "Familiar tower with a visibly different lantern arrangement.",
+          "features": "Familiar tower with a visibly different lantern arrangement. A designated shore lookout with an existing station warning board can be accessed with Ward's permission.",
           "dangers": "Ordinary station machinery; no access without permission."
         },
         {
@@ -92,7 +93,7 @@
         },
         {
           "name": "Harbor Office",
-          "features": "Local harbor records and a public counter.",
+          "features": "Local harbor records and a public counter. The office has an ordinary local message arrangement with harbor boat operators.",
           "dangers": "No extraordinary hazard established."
         }
       ],
@@ -100,7 +101,8 @@
         "opening_truth": "Review-only proposed one-time completed technological Q-Shift of the occupied supply skiff, keeper, Matteo and their carried contents before opening. Origin and destination are separate viable Earth Frames. The island, its people and history were not transported. Carrier and exact harmonic selection remain unresolved; no active aperture, tether, return capability or player-operated Shift. Do not expose referee truth until earned.",
         "personal": "The destination keeper is a distinct person. The origin uncle's fate is unknown. Matteo is an independent displaced traveler with his own household; neither automatic loyalty nor compulsory reunion. Let the player choose what matters.",
         "literary": "Use persistent portrayal and Paragraph Packing. Ground emotions in observed behavior, actual knowledge and relationships; never prescribe PC grief or identity.",
-        "limits": "Authored provisional destination geography and station records, not real historical claims. No supernatural transformation, automatic Discordance, coerced identity, fabricated rescue or compulsory ending."
+        "limits": "Authored provisional destination geography and station records, not real historical claims. No supernatural transformation, automatic Discordance, coerced identity, fabricated rescue or compulsory ending.",
+        "maritime_duty": "A destination tender approaches a shoal in worsening visibility independently of the inquiry. Ward knows the local warning arrangement; the visitor has station experience but no destination station authority until Ward agrees. The already-established shore signal can be displayed from the public approach under his permission. It is a fictional local convention understood by this crew, not an actual nautical signaling instruction. The crew independently responds after a delay. Without timely warning, the tender grounds on a shallow shoal; no injury, sinking or death is established. A request for assistance is distinct from actual delivery or rescue. Do not manufacture a replacement disaster when the warning succeeds. The keeper may investigate, intervene, assist Matteo or conclude the inquiry."
       }
     }
   },
@@ -442,9 +444,153 @@
         "grant": [],
         "discovery": "You conclude your immediate inquiry without claiming a means of return.",
         "terminal": true
+      },
+      {
+        "id": "observe_tender",
+        "label": "Observe the approaching tender and the shoal from the lighthouse approach",
+        "location": "Lighthouse",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "tender_risk_observed"
+        ],
+        "discovery": "The tender's intermittent appearance in the fog suggests that it is approaching the shoal. Its exact intentions are not known. A local warning may be useful.",
+        "requires_flags": [
+          "tender_approaching"
+        ],
+        "excludes_flags": [
+          "tender_grounded",
+          "tender_diverted"
+        ]
+      },
+      {
+        "id": "ask_ward_warning",
+        "label": "Ask Ward about the local warning arrangement and permission to assist",
+        "location": "Station Cottage",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "warning_authorized"
+        ],
+        "discovery": "Ward explains that the station's existing warning board is understood by this tender's crew. He authorizes you to display it from the designated shore lookout. He retains responsibility for the light.",
+        "npc": "keeper",
+        "requires_flags": [
+          "keeper_met",
+          "tender_risk_observed"
+        ],
+        "excludes_flags": [
+          "tender_grounded",
+          "tender_diverted"
+        ]
+      },
+      {
+        "id": "display_tender_warning",
+        "label": "Display the authorized station warning from the lookout",
+        "location": "Lighthouse",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "tender_warning_displayed"
+        ],
+        "discovery": "You display the agreed local warning. The tender has not yet acknowledged or acted upon it.",
+        "requires_flags": [
+          "warning_authorized"
+        ],
+        "excludes_flags": [
+          "tender_grounded",
+          "tender_diverted",
+          "tender_warning_displayed"
+        ],
+        "test": {
+          "attribute": "KNO",
+          "skill": "Station keeping",
+          "tn": 7,
+          "significance": "important",
+          "decision": true
+        },
+        "failure_observation": "You have not successfully displayed the agreed warning. The tender continues its approach.",
+        "available_until": "1926-08-28T09:49:59"
+      },
+      {
+        "id": "confirm_tender_diversion",
+        "label": "Observe the tender after the warning",
+        "location": "Lighthouse",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "diversion_observed"
+        ],
+        "discovery": "The tender is now proceeding away from the shoal approach. Its later destination and safety are not established.",
+        "requires_flags": [
+          "tender_diverted"
+        ]
+      },
+      {
+        "id": "inspect_grounded_tender",
+        "label": "Observe the stopped tender from the shore lookout",
+        "location": "Lighthouse",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "grounding_observed"
+        ],
+        "discovery": "The tender remains aground at the shoal. From this position you cannot determine whether anyone is injured or whether assistance has already been requested.",
+        "requires_flags": [
+          "tender_grounded"
+        ]
+      },
+      {
+        "id": "request_tender_assistance",
+        "label": "Report the grounding and ask Bell to seek local assistance",
+        "location": "Harbor Office",
+        "minutes": 15,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "assistance_requested"
+        ],
+        "discovery": "Bell accepts the report and agrees to send a local request for assistance. No rescue or dispatch is confirmed.",
+        "npc": "clerk",
+        "requires_flags": [
+          "grounding_observed"
+        ]
+      },
+      {
+        "id": "confirm_assistance_receipt",
+        "label": "Ask Bell whether the assistance request was received",
+        "location": "Harbor Office",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "assistance_receipt_confirmed"
+        ],
+        "discovery": "Bell confirms that a local boat operator acknowledged the request. She has no confirmation of departure or rescue.",
+        "npc": "clerk",
+        "requires_flags": [
+          "assistance_received"
+        ]
       }
     ],
-    "events": [],
+    "events": [
+      {
+        "id": "tender_approach",
+        "at": "1926-08-28T09:00:00",
+        "grant": [
+          "tender_approaching"
+        ],
+        "locations": [
+          "Lighthouse",
+          "Landing"
+        ],
+        "observation": "A bank of fog drifts across the channel. A supply tender appears briefly beyond it, moving toward the shoal approach."
+      }
+    ],
     "ending_text": {
       "depart": "You conclude your immediate inquiry at the harbor. What you have established remains established; your future and access to home are unresolved.",
       "limit": "The day ends. Your established observations and arrangements remain; return is unresolved."
@@ -456,7 +602,14 @@
       "register_discrepancy": "register_discrepancy",
       "displacement_hypothesis": "displacement_hypothesis",
       "contact_arranged": "contact_arranged",
-      "shelter_agreed": "shelter_agreed"
+      "shelter_agreed": "shelter_agreed",
+      "tender_risk_observed": "tender_risk_observed",
+      "warning_authorized": "warning_authorized",
+      "tender_warning_displayed": "tender_warning_displayed",
+      "diversion_observed": "diversion_observed",
+      "grounding_observed": "grounding_observed",
+      "assistance_requested": "assistance_requested",
+      "assistance_receipt_confirmed": "assistance_receipt_confirmed"
     },
     "spatial": {
       "zones": {
@@ -547,11 +700,16 @@
     "scene": {
       "locations": {
         "Landing": "The skiff is moored at dry steps; the unfamiliar lantern is visible.",
-        "Lighthouse": "The tower can be viewed from its public approach.",
+        "Lighthouse": "The tower can be viewed from its public approach. The station's shore lookout is accessible only with Ward's permission.",
         "Station Cottage": "The destination keeper occupies this dwelling.",
-        "Harbor Office": "A public counter provides ordinary local record access by request."
+        "Harbor Office": "A public counter provides ordinary local record access by request. The clerk can arrange a local request for assistance, not command a rescue."
       },
-      "pressure": [],
+      "pressure": [
+        {
+          "flag": "tender_risk_observed",
+          "text": "The approaching tender has little time before reaching the shoal. Ward's authorization and a recognizable warning would be needed for a timely intervention."
+        }
+      ],
       "initial_frame": "arrival",
       "frames": {
         "arrival": {
@@ -618,6 +776,93 @@
         "kind": "report",
         "flag": "displacement_hypothesis",
         "initial_knowers": []
+      }
+    },
+    "event_clocks": {
+      "tender_grounding": {
+        "name": "Tender reaches the shoal",
+        "source": "Destination tender's continued approach in worsening visibility",
+        "segments": 1,
+        "interval_seconds": 3600,
+        "requires_flags": [
+          "tender_approaching"
+        ],
+        "excludes_flags": [
+          "tender_diverted"
+        ],
+        "grant": [
+          "tender_grounded"
+        ],
+        "visibility": {
+          "locations": [
+            "Lighthouse",
+            "Landing"
+          ]
+        },
+        "observation": "The tender stops at the shoal and remains there as the fog moves past. No injury or sinking is evident from here."
+      },
+      "tender_response": {
+        "name": "Tender responds to the warning",
+        "source": "Crew recognizes the established local station warning",
+        "segments": 1,
+        "interval_seconds": 600,
+        "requires_flags": [
+          "tender_warning_displayed"
+        ],
+        "excludes_flags": [
+          "tender_grounded"
+        ],
+        "grant": [
+          "tender_diverted"
+        ],
+        "visibility": {
+          "locations": [
+            "Lighthouse",
+            "Landing"
+          ]
+        },
+        "observation": "The tender turns away from the shoal approach toward the open channel. Its later passage is not yet known."
+      },
+      "assistance_request": {
+        "name": "Local assistance request received",
+        "source": "Harbor clerk sends a bounded request to the local boat operator",
+        "segments": 1,
+        "interval_seconds": 1800,
+        "requires_flags": [
+          "assistance_requested"
+        ],
+        "grant": [
+          "assistance_received"
+        ],
+        "visibility": {
+          "locations": [
+            "Harbor Office"
+          ]
+        },
+        "observation": "The clerk receives acknowledgment that the request reached a local boat operator. No departure or rescue is confirmed."
+      }
+    },
+    "fear_cascades": {
+      "version": 1,
+      "nodes": {
+        "tender_grounding": {
+          "domain": "institution",
+          "actor": "Destination tender crew",
+          "basis": "Established approach, shoal and declining visibility; one-hour provisional local event",
+          "gm_review": "Grounding only. Do not infer casualties, boat loss, helplessness or a rescue requirement. A timely acknowledged warning blocks this episode."
+        },
+        "tender_response": {
+          "domain": "institution",
+          "actor": "Destination tender crew",
+          "basis": "Actual authorized station warning displayed while the tender approaches",
+          "gm_review": "Response is a bounded change of course, not proof of safe passage or a new route home. Grounding precludes this preventive response."
+        },
+        "assistance_request": {
+          "domain": "disclosure",
+          "actor": "Nora Bell to local boat operator",
+          "basis": "Clerk agrees to relay an actual grounding report and requests assistance",
+          "gm_review": "Receipt only. No boat dispatched, crew consent, rescue, arrival or automatic wider knowledge."
+        }
       }
     }
   }
