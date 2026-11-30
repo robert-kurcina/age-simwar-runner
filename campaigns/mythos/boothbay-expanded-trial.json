@@ -2019,6 +2019,48 @@
         "landing_gear_caught"
       ],
       "discovery": "A loose empty basket is held by the wet growth below the upper steps. It is not part of your inventory."
+    },
+    {
+      "id": "request_regional_consult",
+      "label": "Ask Hale to seek an outside medical opinion",
+      "location": "Medical Office",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "hale",
+      "requires_flags": [
+        "medical_account",
+        "medical_pattern"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "regional_consult_requested"
+      ],
+      "discovery": "Hale agrees to initiate a limited telephone consultation about the anonymized breathing and pulse discrepancy. She will not identify the patient.",
+      "failure_observation": "Hale declines to refer the incomplete account at present."
+    },
+    {
+      "id": "ask_regional_reply",
+      "label": "Ask Hale whether her outside consultation has received a reply",
+      "location": "Medical Office",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "npc": "hale",
+      "requires_flags": [
+        "regional_consult_reply_received"
+      ],
+      "grant": [
+        "regional_consult_account"
+      ],
+      "discovery": "Hale says the outside physician requests comparable observations before offering an interpretation; no diagnosis or visit has been arranged."
     }
   ],
   "resources": {
@@ -3808,7 +3850,8 @@
         "evidence": [
           "eleanor_changes",
           "medical_report",
-          "ecological_account_basis"
+          "ecological_account_basis",
+          "regional_consult_account"
         ],
         "related": [
           "missing_person",
@@ -3816,7 +3859,10 @@
           "communion_divisions"
         ],
         "clocks": [
-          "medical_scrutiny"
+          "medical_scrutiny",
+          "regional_consult_receipt",
+          "regional_consult_review",
+          "regional_consult_reply"
         ],
         "review": "A report is not diagnosis; distinguish exposure, symbiosis and ordinary illness. No universal infection or instant transformation."
       },
@@ -3959,6 +4005,24 @@
         "actor": "Mrs. Croft",
         "basis": "Croft's invitation creates a scheduled opportunity to discuss her beliefs; the window closes unless she agrees to defer.",
         "gm_review": "Completion establishes only that Croft's scheduled opportunity has elapsed. Do not invent attendance, exposure, recruitment success or new physiological changes. A later agreement cannot erase the elapsed window."
+      },
+      "regional_consult_receipt": {
+        "domain": "disclosure",
+        "actor": "Hale → regional consulting physician",
+        "basis": "Hale has agreed to and initiated an anonymized telephone consultation through ordinary communications.",
+        "gm_review": "Only the reviewed breathing/pulse discrepancy and request for advice are transmitted. No patient identity, clinical record, specimen, journalist identity, other mystery evidence or supernatural interpretation. The regional physician is a provisional fictional offscreen participant, not a claim about an actual 1927 institution."
+      },
+      "regional_consult_review": {
+        "domain": "institution",
+        "actor": "Regional consulting physician",
+        "basis": "The outside physician has actually received the limited request and elects to consider it within professional competence.",
+        "gm_review": "The physician requests comparable observations before offering an interpretation. No diagnosis, legal authority, compulsory reporting, investigation team, funds, equipment or travel follows."
+      },
+      "regional_consult_reply": {
+        "domain": "disclosure",
+        "actor": "Regional consulting physician → Hale",
+        "basis": "The outside physician has completed the bounded review and returns the request for comparable observations.",
+        "gm_review": "Only Hale receives the reply. Do not imply that the PC, police, mayor, exchange operator or wider medical community knows its content. The PC may learn it through actual conversation."
       }
     }
   },
@@ -4178,6 +4242,42 @@
       ],
       "grant": [
         "croft_window_elapsed"
+      ]
+    },
+    "regional_consult_receipt": {
+      "name": "Anonymized consultation request received",
+      "source": "Hale's limited telephone referral to an outside physician",
+      "segments": 1,
+      "interval_seconds": 3600,
+      "requires_flags": [
+        "regional_consult_requested"
+      ],
+      "grant": [
+        "regional_consult_received"
+      ]
+    },
+    "regional_consult_review": {
+      "name": "Outside physician reviews referral",
+      "source": "Independent regional physician considers the limited account",
+      "segments": 1,
+      "interval_seconds": 7200,
+      "requires_flags": [
+        "regional_consult_received"
+      ],
+      "grant": [
+        "regional_consult_reviewed"
+      ]
+    },
+    "regional_consult_reply": {
+      "name": "Consultation reply reaches Hale",
+      "source": "Outside physician returns a request for comparable observations",
+      "segments": 1,
+      "interval_seconds": 3600,
+      "requires_flags": [
+        "regional_consult_reviewed"
+      ],
+      "grant": [
+        "regional_consult_reply_received"
       ]
     }
   },
@@ -4423,6 +4523,12 @@
       "text": "Croft says Burroughs declined to endorse her discussion.",
       "kind": "report",
       "flag": "croft_refusal_reported",
+      "initial_knowers": []
+    },
+    "regional_consult_account": {
+      "text": "Hale reported that an outside physician requested comparable observations before interpreting the anonymized discrepancy.",
+      "kind": "report",
+      "flag": "regional_consult_account",
       "initial_knowers": []
     }
   },
