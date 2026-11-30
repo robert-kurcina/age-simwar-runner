@@ -139,3 +139,30 @@ class NarrativeMemoryTests(unittest.TestCase):
         self.assertNotIn("contextual_memory", mythos.view(state))
         self.assertEqual(packet, mythos.gm_context(state, compact=True))
         self.assertEqual(state, before)
+
+
+    def test_rendering_contract_is_private_and_survives_context_compaction(self):
+        from age_runtime.mythos import projections
+        for sid in ("boothbay-integrated", "castine"):
+            with self.subTest(scenario=sid):
+                state = mythos.initial(sid, 17)
+                before = copy.deepcopy(state)
+                full = mythos.gm_context(state)
+                compact = mythos.gm_context(state, compact=True)
+                self.assertEqual(next(iter(full)), "rendering_contract")
+                self.assertEqual(next(iter(compact)), "rendering_contract")
+                contract = full["rendering_contract"]
+                self.assertEqual(contract, compact["rendering_contract"])
+                self.assertEqual(contract["purpose"], "narrative_rendering")
+                self.assertIn("cohesive paragraphs", contract["instruction"])
+                self.assertIn("perceivable expression", contract["instruction"])
+                self.assertNotIn("rendering_contract", mythos.view(state))
+                self.assertNotIn("rendering_contract", full["player_surface"])
+                self.assertEqual(state, before)
+                # Pure projection helper: terminal guidance replaces, not
+                # supplements, the active prose contract.
+                ended = dict(state, ending={"reason": "depart"})
+                terminal = projections.rendering_contract(ended)
+                self.assertEqual(terminal["purpose"], "terminal_epilogue")
+                self.assertIn("No further gameplay", terminal["instruction"])
+                mythos.verify(state)
