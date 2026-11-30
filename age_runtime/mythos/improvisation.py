@@ -82,7 +82,7 @@ def validate_request(state, rules, request):
         "link": {"operation", "from", "to", "basis"},
         "evidence": {"operation", "thread", "proposition", "basis"},
         "draw": {"operation", "thread", "category", "turn"},
-        "discover": {"operation", "id", "thread", "commitment", "source", "text", "basis"},
+        "discover": {"operation", "id", "thread", "commitment", "source", "target", "text", "basis"},
     }
     if op not in fields or set(request) != fields[op]:
         raise ValueError("invalid mystery fields")
@@ -140,6 +140,10 @@ def validate_request(state, rules, request):
         if type(source) is not int or not 0 <= source < len(local):
             raise ValueError("discovery requires completed local investigation")
         record = local[source]
+        if record["kind"] == "inspect_object" and request.get("target") != record["target"]:
+            raise ValueError("discovery target must match examined object")
+        if record["kind"] == "survey" and request.get("target") != record["target"]:
+            raise ValueError("discovery target must match surveyed location")
         if (not record["passed"] or record["turn"] != state["turn"] or record["kind"] not in ("inspect_object", "survey")
                 or record.get("location", record["target"]) != state["location"]):
             raise ValueError("discovery requires successful current local examination or survey")
@@ -162,7 +166,7 @@ def stimulus(state, item):
 
 
 def public_discoveries(state):
-    return [{"id": e["id"], "text": e["text"], "source": e["source"]}
+    return [{"id": e["id"], "text": e["text"]}
             for e in records(state) if e["operation"] == "discover"]
 
 
