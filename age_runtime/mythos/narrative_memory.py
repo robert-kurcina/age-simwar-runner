@@ -148,6 +148,29 @@ def _index_provenance(db, state, rules, add):
             link(identity, "related_thread", other)
 
 
+def validate_environment(rules):
+    """Only explicit, scenario-local associations are admissible."""
+    cfg = rules["environmental_context"]
+    if not isinstance(cfg, dict) or set(cfg) - {"clocks", "events"} or "spatial" not in rules:
+        raise ValueError("invalid environmental context")
+    for group, known in (("clocks", set(rules.get("event_clocks", {}))),
+                         ("events", {e["id"] for e in rules.get("events", [])})):
+        entries = cfg.get(group, {})
+        if not isinstance(entries, dict) or set(entries) - known:
+            raise ValueError("unknown environmental event referent")
+        for spec in entries.values():
+            if not isinstance(spec, dict) or set(spec) - {"locations", "actors", "circumstance"}:
+                raise ValueError("invalid environmental association")
+            for field, allowed in (("locations", set(rules["locations"])),
+                                   ("actors", set(rules["npcs"]))):
+                values = spec.get(field, [])
+                if not isinstance(values, list) or any(not isinstance(v, str) or v not in allowed for v in values):
+                    raise ValueError("unknown environmental " + field)
+            if "circumstance" in spec and (not isinstance(spec["circumstance"], str)
+                    or not spec["circumstance"].strip() or len(spec["circumstance"]) > 240):
+                raise ValueError("invalid environmental circumstance")
+
+
 def _index_environment(db, state, rules, add):
     """Derived GM-only associations; no new facts or actor knowledge."""
     config = rules["spatial"]
@@ -156,6 +179,7 @@ def _index_environment(db, state, rules, add):
     clocks = rules.get("event_clocks", {})
     records = state.get("narrative_events", {})
     associations = rules["environmental_context"]
+    validate_environment(rules)
     def link(identity, kind, target):
         db.execute("INSERT OR IGNORE INTO reference VALUES (?, ?, ?)",
                    (identity, kind, target))
@@ -201,7 +225,7 @@ def _index_environment(db, state, rules, add):
         locations.update(association.get("locations", []))
         payload = {"id": key, "name": spec["name"], "source": spec["source"],
                    "marks": data["marks"], "segments": spec["segments"],
-                   "resolved": data["resolved"], "eligible_now": events.eligible(state, spec),
+                   "resolved": data["resolved"], "eligible_now": not data["resolved"] and events.eligible(state, spec),
                    "elapsed_segment_seconds": data["seconds"],
                    "interval_seconds": spec.get("interval_seconds"),
                    "grants": spec["grant"],
@@ -231,7 +255,7 @@ def open_index(state, public, revision, *, rules=None):
     return db
 
 
-def retrieve(db, *, scope, actor=None, location=None, kind=None, query=None, proposition=None, thread=None, limit=20):
+def retrieve(db, *, scope, actor=None, location=None, kind=None, query=None, proposition=None, thread=None, environment_location=None, event_clock=None, limit=20):
     """Exact scoped relational lookup; literal substring search, stable order."""
     if scope not in ("player", "gm") or type(limit) is not int or not 1 <= limit <= 100:
         raise ValueError("invalid memory retrieval scope or limit")
@@ -248,7 +272,8 @@ def retrieve(db, *, scope, actor=None, location=None, kind=None, query=None, pro
             raise ValueError("invalid memory actor")
         filters.append("EXISTS (SELECT 1 FROM participant p WHERE p.memory_id=m.id AND p.actor=?)")
         args.append(actor)
-    for ref_kind, value in (("proposition", proposition), ("thread", thread)):
+    for ref_kind, value in (("proposition", proposition), ("thread", thread),
+                            ("location", environment_location), ("event_clock", event_clock)):
         if value is not None:
             if scope != "gm" or not isinstance(value, str) or not value:
                 raise ValueError("private reference filter requires GM scope")
