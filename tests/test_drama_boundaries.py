@@ -3,7 +3,7 @@ import copy
 import unittest
 from unittest.mock import patch
 
-from age_runtime.mythos import mythos, pacing
+from age_runtime.mythos import mythos, pacing, drama_awards
 
 
 class DramaBoundaryTests(unittest.TestCase):
@@ -40,6 +40,47 @@ class DramaBoundaryTests(unittest.TestCase):
             self.assertEqual(state["turn"], snapshot["turn"])
             with self.assertRaises(ValueError):
                 mythos.narrative_step(state, request)
+            mythos.verify(state)
+
+    def test_resolved_voluntary_hook_award_and_session_expiry(self):
+        story, rules = mythos.load("boothbay-expanded")
+        rules["drama_dice"] = True
+        rules["voluntary_emphasis"] = True
+        rules["automatic_emphasis"] = False
+        action = next(a for a in rules["actions"]
+                      if a.get("test") and a["location"] == rules["start_location"]
+                      and not a.get("requires_flags") and not a.get("requires_any_flags")
+                      and not a.get("requires_used") and not a.get("requires")
+                      and a["test"].get("interaction") != "pivotal")
+        aid = action["id"]
+        rules["character_hooks"] = {"chosen_hook": {
+            "fact":"Professional responsibility creates personal pressure.",
+            "actions":[aid], "dm":-2, "emphasis":True}}
+        rules["persistent_circumstances"] = {}
+        with patch.object(mythos, "load", side_effect=lambda sid: (copy.deepcopy(story), copy.deepcopy(rules))):
+            state = mythos.initial("boothbay-expanded", 17)
+            state = mythos.narrative_step(state, {"kind":"open","id":"focus","label":"Investigate"})
+            req = {"kind":"drama_award","test":0,"affordance":"character_hook"}
+            with self.assertRaises(ValueError):
+                mythos.narrative_step(state, req)
+            normal = mythos.step(state, aid)
+            self.assertFalse(any("character_hook" in c["affordances"] for c in drama_awards.candidates(normal)))
+            state = mythos.step(state, aid, {"action":aid,"hook":"chosen_hook"})
+            self.assertTrue(any(c["test"] == 0 and "character_hook" in c["affordances"]
+                                for c in drama_awards.candidates(state)))
+            with self.assertRaises(ValueError):
+                mythos.narrative_step(state, dict(req, affordance="leverage"))
+            before = copy.deepcopy(state)
+            state = mythos.narrative_step(state, req)
+            self.assertEqual(state["dxd"]["drama"]["available"], 1)
+            self.assertEqual(state["time"], before["time"])
+            self.assertEqual(state["turn"], before["turn"])
+            self.assertFalse(drama_awards.candidates(state))
+            with self.assertRaises(ValueError):
+                mythos.narrative_step(state, req)
+            state = mythos.narrative_step(state, {"kind":"complete","id":"focus"})
+            state = mythos.narrative_step(state, {"kind":"close_session","confirmation":"end game session"})
+            self.assertEqual(state["dxd"]["drama"]["available"], 0)
             mythos.verify(state)
 
 
