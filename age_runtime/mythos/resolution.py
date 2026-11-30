@@ -110,7 +110,17 @@ def resolve(state, rules, action, digest):
         result = dxd.test(digest(seed_parts + ["inspiration"]), **retry)
         dxd_conditions.add(pc["concerns"], weariness=1)
     dxd_context.record(state, emotional_triggers, result)
-    pc["tests"].append({"turn": state["turn"], "action": action["id"],
+    drama_context = {}
+    if "drama" in pc:
+        from age_runtime.mythos import pacing
+        spotlight = pacing.current(state)
+        drama_context = {"drama_context": {
+            "scene": pacing.scene_instance(state),
+            "spotlight": spotlight["id"] if spotlight else None,
+            "session": pc["drama"]["session"],
+            "spent": 0,
+        }}
+    pc["tests"].append({"turn": state["turn"], "action": action["id"], **drama_context,
                         "inputs": args, "components": {"attribute": attr, "skill": skill,
                         "condition_penalty_dice": condition, **({"fear_penalty_dice": fear_penalty} if rules.get("compulsory_fear") else {}), **({"physical_location_penalties": physical} if physical else {}), "relationship": hook,
                         **({"emotional_commitment": emotional_dm, "commitment_leverage": leverage_dm} if "commitments" in pc else {}),
