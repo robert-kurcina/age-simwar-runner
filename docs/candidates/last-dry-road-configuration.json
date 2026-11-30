@@ -3,13 +3,14 @@
   "assumptions": [
     "Fictional site and simplified drainage model; timing not historical tide prediction.",
     "One maintenance protagonist initially; relief profile deferred pending separate permission binding.",
-    "Household agreement is not evacuation: actual accompanied movement and arrival require review before implementation. No offscreen rescue or casualty claims.",
-    "No native Morale trigger or creature attack yet authorized."
+    "Edith can independently travel on the ungated high route using reviewed GM NPC travel; confirm her actual arrival locally. Daughter not modeled as an actor; no household rescue or casualty claim.",
+    "No native Morale trigger or creature attack yet authorized.",
+    "Low-road exclusions are checked when planning travel; crossings already underway at the deadline remain an unresolved boundary issue. Occupational costs and native specializations remain provisional."
   ],
   "story": {
     "story_config": {
       "title": "The Last Dry Road",
-      "version": "draft-1",
+      "version": "draft-2",
       "setting": {
         "time_period": "1927",
         "date_range": "October 24, 1927",
@@ -100,7 +101,11 @@
         "public_role": "Resident",
         "location": "Workers' Row",
         "known_topics": [],
-        "reference_rating": 3
+        "reference_rating": 3,
+        "eligible_locations": [
+          "Workers' Row",
+          "High Road Refuge"
+        ]
       }
     },
     "actions": [
@@ -202,7 +207,8 @@
           "skill": "Persuade",
           "tn": 7,
           "significance": "important",
-          "decision": true
+          "decision": true,
+          "interaction": "ordinary"
         },
         "grant": [
           "household_departure_agreed"
@@ -223,7 +229,7 @@
           "safe": true
         },
         "interval_seconds": 600,
-        "activity": "low_energy"
+        "activity": "rest"
       },
       {
         "id": "depart",
@@ -233,6 +239,19 @@
         "terminal": true,
         "interval_seconds": 600,
         "activity": "active"
+      },
+      {
+        "id": "confirm_edith_arrival",
+        "label": "Speak with Edith at the high road refuge",
+        "location": "High Road Refuge",
+        "npc": "resident",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "edith_arrival_confirmed"
+        ],
+        "discovery": "Edith is here at the refuge. Her presence alone does not establish her daughter's whereabouts."
       }
     ],
     "events": [
@@ -265,7 +284,8 @@
     "ending_flags": {
       "drainage_restored": "drainage_restored",
       "household_departure_agreed": "household_departure_agreed",
-      "low_route_closed": "low_route_closed"
+      "low_route_closed": "low_route_closed",
+      "edith_arrival_confirmed": "edith_arrival_confirmed"
     },
     "setting": "Fear!",
     "resolution": "dxd",
@@ -416,6 +436,190 @@
           "trade": "Service",
           "affinity": "KNO"
         }
+      },
+      "character_profiles": {
+        "pc": {
+          "background": {
+            "age_years": 34,
+            "current_region": "Maine, United States",
+            "current_settlement": "Fictional coastal settlement",
+            "heritage": "Earth Human"
+          },
+          "intrinsics": {
+            "species": "Human",
+            "lineage": "Earth Human",
+            "trade": "Service",
+            "profession": "Maintenance fitter",
+            "professional_rank": 0,
+            "attribute_profile": "pc",
+            "pml": null
+          },
+          "proficiencies": {
+            "skills": {
+              "Craft > Pump maintenance": 3,
+              "Labor > Station maintenance": 2,
+              "Reasoning": 2,
+              "Discipline": 1
+            },
+            "traits": {
+              "[Doubt]": {
+                "level": 1,
+                "explicit_only": true
+              },
+              "[Bond > Sister]": {
+                "level": 1,
+                "explicit_only": true
+              }
+            },
+            "languages": {
+              "English": null
+            }
+          },
+          "utilities": {
+            "gear": "Station access, hand tools; no command of residents.",
+            "spells": [],
+            "magic_items": []
+          },
+          "properties": {
+            "body_profile": "pc",
+            "derived_attributes": "runtime"
+          }
+        },
+        "foreperson": {
+          "background": {
+            "age_years": 45,
+            "current_region": "Maine, United States",
+            "current_settlement": "Fictional coastal settlement",
+            "heritage": "Earth Human"
+          },
+          "intrinsics": {
+            "species": "Human",
+            "lineage": "Earth Human",
+            "trade": "Service",
+            "profession": "Station foreperson",
+            "professional_rank": 0,
+            "attribute_profile": "foreperson",
+            "pml": null
+          },
+          "proficiencies": {
+            "skills": {
+              "Craft > Pump maintenance": 2,
+              "Labor > Station maintenance": 2,
+              "Leadership": 2,
+              "Discipline": 1
+            },
+            "traits": {
+              "[Stubborn]": {
+                "level": 2,
+                "explicit_only": true
+              },
+              "[Bond > Son]": {
+                "level": 1,
+                "explicit_only": true
+              }
+            },
+            "languages": {
+              "English": null
+            }
+          },
+          "utilities": {
+            "gear": "Station work assignment authority; no general civic authority.",
+            "spells": [],
+            "magic_items": []
+          },
+          "properties": {
+            "body_profile": "foreperson",
+            "derived_attributes": "runtime"
+          }
+        },
+        "assistant": {
+          "background": {
+            "age_years": 24,
+            "current_region": "Maine, United States",
+            "current_settlement": "Fictional coastal settlement",
+            "heritage": "Earth Human"
+          },
+          "intrinsics": {
+            "species": "Human",
+            "lineage": "Earth Human",
+            "trade": "Service",
+            "profession": "Maintenance assistant",
+            "professional_rank": 0,
+            "attribute_profile": "assistant",
+            "pml": null
+          },
+          "proficiencies": {
+            "skills": {
+              "Labor > Station maintenance": 2,
+              "Craft > Pump maintenance": 1,
+              "Discipline": 1
+            },
+            "traits": {
+              "[Phobia > Deep Water]": {
+                "level": 2,
+                "explicit_only": true
+              }
+            },
+            "languages": {
+              "English": null
+            }
+          },
+          "utilities": {
+            "gear": "Dry-side tools and assigned access.",
+            "spells": [],
+            "magic_items": []
+          },
+          "properties": {
+            "body_profile": "assistant",
+            "derived_attributes": "runtime"
+          }
+        },
+        "resident": {
+          "background": {
+            "age_years": 38,
+            "current_region": "Maine, United States",
+            "current_settlement": "Fictional coastal settlement",
+            "heritage": "Earth Human"
+          },
+          "intrinsics": {
+            "species": "Human",
+            "lineage": "Earth Human",
+            "trade": "Service",
+            "profession": "Resident",
+            "professional_rank": 0,
+            "attribute_profile": "resident",
+            "pml": null
+          },
+          "proficiencies": {
+            "skills": {
+              "Persuade": 2,
+              "Labor > Household": 2,
+              "Discipline": 1
+            },
+            "traits": {
+              "[Bond > Daughter]": {
+                "level": 2,
+                "explicit_only": true
+              },
+              "[Emotional > Flooding]": {
+                "level": 1,
+                "explicit_only": true
+              }
+            },
+            "languages": {
+              "English": null
+            }
+          },
+          "utilities": {
+            "gear": "Household possessions; no station authority.",
+            "spells": [],
+            "magic_items": []
+          },
+          "properties": {
+            "body_profile": "resident",
+            "derived_attributes": "runtime"
+          }
+        }
       }
     },
     "spatial": {
@@ -507,6 +711,32 @@
     ],
     "player_dice_allocation": true,
     "automatic_emphasis": false,
-    "voluntary_emphasis": true
+    "voluntary_emphasis": true,
+    "interpersonal_duress": {
+      "stress_awards": {
+        "minor": 1,
+        "significant": 3,
+        "severe": 6
+      }
+    },
+    "intrinsic_psychology": true,
+    "npc_temporal": {
+      "initial_awake_seconds": {
+        "foreperson": 0,
+        "assistant": 0,
+        "resident": 0
+      }
+    },
+    "npc_travel": true,
+    "narrative_establishment": true,
+    "scene": {
+      "locations": {
+        "Station Yard": "The station yard remains above the threatened low route.",
+        "Intake Platform": "The dry-side platform overlooks the obstructed intake.",
+        "Workers' Row": "The workers' homes stand near the low road.",
+        "High Road Refuge": "Higher ground offers a place to rest."
+      },
+      "pressure": []
+    }
   }
 }

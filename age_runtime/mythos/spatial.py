@@ -26,6 +26,8 @@ def validate(config, locations):
         if pair[0] not in nodes or pair[1] not in nodes or pair[0] == pair[1] or pair in seen:
             raise ValueError("invalid or duplicate route edge")
         seen.add(pair)
+        from age_runtime.mythos.events import validate_scope
+        validate_scope(edge, set(locations))
         duration(edge)
         if edge["terrain"] not in (*TERRAIN_MULTIPLIER, "Impassable"):
             raise ValueError("unknown terrain grade")
@@ -50,7 +52,9 @@ def route(config, origin, destination, at, flags):
         for edge in config["edges"]:
             if edge["from"] != path[-1] or edge["to"] in path:
                 continue
-            if edge["terrain"] == "Impassable" or not all(f in flags for f in edge.get("requires_flags", [])):
+            if (edge["terrain"] == "Impassable"
+                    or not all(f in flags for f in edge.get("requires_flags", []))
+                    or any(f in flags for f in edge.get("excludes_flags", []))):
                 continue
             cost = duration(edge) * TERRAIN_MULTIPLIER[edge["terrain"]]
             departure = start + timedelta(seconds=seconds)
