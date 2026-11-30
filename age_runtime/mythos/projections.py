@@ -6,7 +6,7 @@ from age_runtime.mythos import (
     spatial, pacing, events as narrative_events, proposals, beats, continuity,
     nominations, hooks, epistemic, establishment, agreements, locks,
     timed_details, emotions, reminders, npc_time, action_observations,
-    behavior, expectations, npc_travel, npc_agency, npc_agenda, settlement_activity, incidental_people,
+    behavior, expectations, npc_travel, npc_agency, npc_agenda, settlement_activity, incidental_people, dice_allocation,
 )
 from age_runtime.core import dxd_conditions, dxd_morale, dxd_commitment, dxd_injury, dxd_physical_disability, dxd_hitpoints
 from age_runtime.core import opportunity_latitude as latitude
@@ -25,10 +25,8 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
     if "pacing" in state:
         scene_view["pacing"] = pacing.projection(state, rules)
     if rules.get("player_dice_allocation"):
-        from age_runtime.mythos import dice_allocation
         scene_view["dice_options"] = dice_allocation.projection(state, rules, legal)
     if state.get("pending_morale"):
-        from age_runtime.core import dxd_morale
         hazard = state["pending_morale"]["compiled"]["morale_success"]
         spec = dxd_morale.specification(hazard["kind"], hazard["trigger"])
         scene_view["pending_test"] = {"kind":"morale", "attribute":spec["attribute"],
