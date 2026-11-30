@@ -49,6 +49,18 @@ def load(sid):
                 if hp != profile["calculated"]["hitpoints"]:
                     raise ValueError("invalid native denizen Hitpoints")
     rules = read(ROOT / entry["rules"])
+    if "native_dxd_activation" in entry:
+        # A reviewed catalog profile, not a user-provided overlay. The merged
+        # rules are covered by the existing checkpoint source digest.
+        activation = entry["native_dxd_activation"]
+        required = {"drama_dice", "player_dice_allocation", "pending_morale_choice",
+                    "voluntary_emphasis", "automatic_emphasis", "pc_leverage"}
+        if (not isinstance(activation, dict) or set(activation) != required
+                or any(activation[k] is not True for k in required - {"automatic_emphasis", "pc_leverage"})
+                or activation["automatic_emphasis"] is not False
+                or not isinstance(activation["pc_leverage"], dict)):
+            raise ValueError("invalid reviewed native DXD activation")
+        rules.update(copy.deepcopy(activation))
     if "metaphysical_sources" in rules:
         from age_runtime.mythos import metaphysical_sources
         library_path = ROOT.parents[1] / "frameworks/mythos/fear-metaphysical-sources.json"

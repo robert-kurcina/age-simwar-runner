@@ -1,0 +1,89 @@
+"""Existing Boothbay adventure, reviewed integrated rules profile; no state injection."""
+import contextlib
+import copy
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from age_runtime.mythos import game, mythos
+
+
+class BoothbayIntegratedTests(unittest.TestCase):
+    def test_live_profile_and_replay(self):
+        sid = "boothbay-integrated"
+        _, rules = mythos.load(sid)
+        _, baseline = mythos.load("boothbay-expanded")
+        self.assertFalse(baseline.get("drama_dice"))
+        self.assertTrue(rules["drama_dice"])
+        self.assertEqual(rules["actions"], baseline["actions"])
+        for seed in range(1, 41):
+            state = mythos.initial(sid, seed)
+            self.assertEqual(mythos.view(state)["leverage"], [])
+            try:
+                state = mythos.step(state, "inspect_returning_catch",
+                                    {"action":"inspect_returning_catch","dice":{"favor":0}})
+                state = mythos.step(state, "document_returning_catch",
+                                    {"action":"document_returning_catch","dice":{"favor":0}})
+            except ValueError:
+                continue
+            if not state.get("pending_morale"):
+                continue
+            public = mythos.view(state)
+            self.assertEqual(public["pending_test"]["kind"], "morale")
+            self.assertFalse(public["choices"])
+            self.assertEqual(public["leverage"], [])
+            mythos.verify(state)
+            state = mythos.narrative_step(state, {"kind":"resolve_morale","dice":{"favor":0,"drama":0}})
+            if (not state["ending"] and "catch_record" in state["flags"]
+                    and "persuade_vane_hold" in {a["id"] for a in mythos.options(state, rules)}):
+                break
+        else:
+            self.fail("no eligible integrated trajectory in bounded seed search")
+        self.assertEqual(mythos.view(state)["leverage"][0]["id"], "catch")
+        state = mythos.narrative_step(state, {"kind":"open","id":"hold","label":"Negotiate preservation"})
+        state = mythos.step(state, "persuade_vane_hold",
+                            {"action":"persuade_vane_hold","leverage":"catch","dice":{"favor":0}})
+        last = state["dxd"]["tests"][-1]
+        self.assertEqual(last["pc_leverage"], {"id":"catch","bonus":1})
+        candidates = mythos.view(state)["drama"]["award_candidates"]
+        eligible = next(c for c in candidates if "leverage" in c["affordances"])
+        state = mythos.narrative_step(state, {"kind":"drama_award","test":eligible["test"],"affordance":"leverage"})
+        self.assertEqual(state["dxd"]["drama"]["available"], 1)
+        mythos.verify(state)
+        # Spend on an actual available Psychology Test if the route permits;
+        # the dedicated Drama regression covers other branches independently.
+        for option in mythos.options(state, rules):
+            if option.get("test", {}).get("attribute") not in ("INT", "KNO", "PRE", "POW"):
+                continue
+            try:
+                spent = mythos.step(state, option["id"], {"action":option["id"],"dice":{"favor":0,"drama":1}})
+            except ValueError:
+                continue
+            if spent["dxd"]["drama"]["available"] == 0:
+                mythos.verify(spent)
+                break
+        # Explicit session closure expires the award; not checkpoint restore.
+        state = mythos.narrative_step(state, {"kind":"complete","id":"hold"})
+        state = mythos.narrative_step(state, {"kind":"close_session","confirmation":"end game session"})
+        self.assertEqual(state["dxd"]["drama"]["available"], 0)
+        mythos.verify(state)
+
+    def test_cli_native_requests(self):
+        def invoke(*args):
+            output = io.StringIO()
+            with patch("sys.argv", ["game", *map(str,args)]), contextlib.redirect_stdout(output):
+                game.main()
+            return json.loads(output.getvalue())
+        with tempfile.TemporaryDirectory() as folder:
+            session = Path(folder) / "session.json"
+            request = Path(folder) / "request.json"
+            public = invoke("start","boothbay-integrated",session,"--seed",17)
+            request.write_text(json.dumps({"kind":"open","id":"first","label":"Inspect"}))
+            public = invoke("narrative-request",session,request,"--revision",public["revision"])
+            public = invoke("act",session,"inspect_returning_catch","--revision",public["revision"],"--favor",0)
+            state = mythos._verified_read(session)
+            self.assertEqual(state["dxd"]["tests"][-1]["inputs"]["favor"],0)
+            self.assertEqual(public, mythos.inspect(session))
