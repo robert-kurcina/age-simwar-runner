@@ -82,6 +82,7 @@ def validate_request(state, rules, request):
         "link": {"operation", "from", "to", "basis"},
         "evidence": {"operation", "thread", "proposition", "basis"},
         "draw": {"operation", "thread", "category", "turn"},
+        "discover": {"operation", "id", "thread", "commitment", "source", "text", "basis"},
     }
     if op not in fields or set(request) != fields[op]:
         raise ValueError("invalid mystery fields")
@@ -126,6 +127,24 @@ def validate_request(state, rules, request):
         _text(request["basis"])
         if any((e["thread"], e["proposition"]) == (request["thread"], request["proposition"]) for e in evidence):
             raise ValueError("evidence already linked")
+    elif op == "discover":
+        _id(request["id"], "obs")
+        _refs([request["thread"]], ids)
+        _refs([request["commitment"]], set(commitments))
+        if commitments[request["commitment"]]["thread"] != request["thread"]:
+            raise ValueError("discovery requires commitment in the selected thread")
+        _text(request["text"])
+        _text(request["basis"])
+        source = request["source"]
+        local = state.get("local_records", [])
+        if type(source) is not int or not 0 <= source < len(local):
+            raise ValueError("discovery requires completed local investigation")
+        record = local[source]
+        if (not record["passed"] or record["turn"] != state["turn"] or record["kind"] not in ("inspect_object", "survey")
+                or record.get("location", record["target"]) != state["location"]):
+            raise ValueError("discovery requires successful current local examination or survey")
+        if any(e["operation"] == "discover" and (e["id"] == request["id"] or e["source"] == source) for e in records(state)):
+            raise ValueError("reuse prior discovery; investigation already interpreted")
     else:
         _refs([request["thread"]], ids)
         if not isinstance(request["category"], str) or request["category"] not in TABLES:
@@ -142,6 +161,11 @@ def stimulus(state, item):
     return {**item, "idea": TABLES[item["category"]][index]}
 
 
+def public_discoveries(state):
+    return [{"id": e["id"], "text": e["text"], "source": e["source"]}
+            for e in records(state) if e["operation"] == "discover"]
+
+
 def projection(state, rules):
     if not rules.get("mystery_improvisation") or state.get("ending"):
         return None
@@ -153,6 +177,7 @@ def projection(state, rules):
         "links": links,
         "evidence": [{**e, "kind": registry[e["proposition"]]["kind"],
                       "access": epistemic.sources(state, rules, "pc", e["proposition"])} for e in evidence],
+        "discoveries": [e for e in records(state) if e["operation"] == "discover"],
         "stimuli": [stimulus(state, d) for d in draws[-8:]],
         "stimulus_categories": list(TABLES),
         "remaining_records": LIMIT - len(records(state)),
