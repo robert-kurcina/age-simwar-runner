@@ -62,7 +62,7 @@ def _build(db, state, public, revision):
     # secret intent, subjective stance or a private proposition identifier.
     for entry in epistemic.public_projection(state):
         add(f"public:dialogue:{entry['id']}", "dialogue", entry, entry["claim"],
-            ("player", "gm"), (entry["speaker"], entry["listener"]),
+            ("player",), (entry["speaker"], entry["listener"]),
             entry["turn"], entry["location"])
     for entry in state.get("dialogue", []):
         add(f"gm:dialogue:{entry['id']}", "private_dialogue", entry, entry["claim"],
