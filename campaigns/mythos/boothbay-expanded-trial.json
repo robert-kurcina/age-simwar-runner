@@ -64,6 +64,45 @@
         "significance": "minor",
         "success": "He recognizes the familiar knot pattern without establishing who tied it.",
         "failure": "He cannot confidently identify the knot pattern."
+      },
+      "hale": {
+        "minutes": 20,
+        "appearance": "Visible irregular tissue structure",
+        "test": {
+          "attribute": "KNO",
+          "skill": "Reasoning",
+          "tn": 10,
+          "decision": false
+        },
+        "significance": "minor",
+        "success": "Hale distinguishes a recurring structural arrangement from superficial damage; she cannot establish its origin, viability or clinical implications from appearance alone.",
+        "failure": "Hale cannot distinguish a recurring structure from damage with the available examination."
+      },
+      "ruth": {
+        "minutes": 10,
+        "appearance": "Telephone exchange routing annotations",
+        "test": {
+          "attribute": "KNO",
+          "skill": "Service > Telephone exchange",
+          "tn": 10,
+          "decision": false
+        },
+        "significance": "minor",
+        "success": "Ruth recognizes a discrepancy between the routing annotations and ordinary exchange notation; she cannot establish that the annotated call occurred or identify a caller.",
+        "failure": "Ruth cannot distinguish an irregularity from ordinary recording variation."
+      },
+      "vane": {
+        "minutes": 15,
+        "appearance": "Worn fishing gear markings",
+        "test": {
+          "attribute": "KNO",
+          "skill": "Fishing",
+          "tn": 10,
+          "decision": false
+        },
+        "significance": "minor",
+        "success": "Vane identifies wear consistent with a familiar fishing practice; he cannot determine the vessel, crew or exact location of use.",
+        "failure": "Vane cannot reliably distinguish the wear pattern."
       }
     },
     "social_tests": [
