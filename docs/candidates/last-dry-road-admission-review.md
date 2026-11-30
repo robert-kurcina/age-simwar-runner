@@ -1,0 +1,36 @@
+# The Last Dry Road — Phase II.2d source and playable-admission gate
+
+Status: **BLOCKED for playable admission**, review in progress; not registered. Reviewed against the `draft-10` candidate on `main` (2026-11-30). This document is a *review ledger*, not author approval, a canonical source export, or a claim that the listed issues have been resolved.
+
+## Scope and authority
+
+- Candidate: `docs/candidates/last-dry-road-configuration.json`; alternative PC overlay: `docs/candidates/last-dry-road-relief.json`; native fixtures: `docs/candidates/last-dry-road-characters.json`.
+- Fictional Maine-region settlement, dated 1927-10-24. No assertion of a documented historical station or October 24 tide event. Preserve scientific naturalism; do not infer a Q-Gate, a new species mechanism, a hidden antagonist, or supernatural causation from the visible mat or forager.
+- Read the *actual* pinned DXD/Fear! primary sections and period sources before closing each claim. Prior development notes cite Book IV `SL_8710` / `SL_8808` and Book VII `SL_6258` / `SL_6892`; those identifiers are **leads, not independently reviewed evidence in this increment**. Check current source-owner identity and exact revision before admitting. The `meta-dxd` control plane is not a substitute for the actual DXD game-rule corpus.
+- Provenance classifications must distinguish: **native canonical rule**, **historical/technical evidence**, **plausible inference**, **explicitly authored scenario fiction**, and **unresolved interpretation**. A scripted test proves only the behavior asserted in that test.
+
+## Material review gates
+
+| ID | Present candidate behavior | Required disposition before admission |
+|---|---|---|
+| R1 — Occupational legality | Walter has `Craft > Pump maintenance` 3 and `Labor > Station maintenance` 2; Ruth has `Medic > First aid` 2, `Persuade` 2, `Discipline` 2, `Leadership` 2. NPCs have native-profile entries. | Verify native Skill paths, specialization permission, costs, age/trade/professional eligibility, starting resources and applicable modifiers for **both PCs and consequential NPCs**. Correct only demonstrably illegal fields; do not invent occupation-specific top-level Skills. |
+| R2 — Interaction | Edith's agreement is an ordinary `PRE + Persuade` TN7 test. The alternate `PRE + Discipline` reassurance remains an authored proposal. | Confirm `PRE` / Interaction routing and Skill applicability from primary rules. Do **not** automatically treat emotional self-control as an alternative persuasion Skill or as consent. If unsupported, remove or replace only the alternate proposal; retain free-form player intent. A successful check is not a blanket license to control Edith. |
+| R3 — Stress and temporary floor | Mercer may offer accepted Leadership support; quiet safe rest is voluntary. The candidate uses a provisional duration-index interpretation and temporary `minStress` floor relief. | Verify source language for Index Minutes and temporary-floor onset, end, stacking and recovery. Until author rule decision, keep the special treatment candidate-only and avoid presentation as general DXD doctrine. Distinguish emotional relief from Morale/Rally. |
+| R4 — Engineering and chronology | A dry-side screen obstruction, portable tools, station foreperson authority, 45-minute clearance, and an 08:00–16:00 event clock support the premise. | Select a plausible 1927 drainage installation and mechanically possible obstruction/removal method. Review worker safety, elevation, water behavior, tool access, and why screen clearing would restore **drainage rather than necessarily a pump**. The timetable is fictional; do not claim real tide prediction or precise measured flow without sources. |
+| R5 — Independent actors and information | Edith can independently reach the refuge on a supported high route; departure and arrival require separate observed state. Her daughter is not an instantiated actor. | No automatic daughter movement, rescue, injury or death; no omniscient confirmation that an entire household is safe. Edith's statements about her daughter are her perspective. Either explicitly scope the daughter's whereabouts outside the modeled outcomes or add the minimum actor/observation needed **only if actual gameplay requires** a daughter outcome. |
+| R6 — NPC agency and PC scope | Mercer can assign station work but cannot command residents; Ruth has supplies and limited access, not Walter's repair authority. | Verify distinct initial actor authority, actual conversation and consent, commitments, movement and observation in each branch. An agreed plan, belongings prepared, independent departure and confirmed refuge arrival are four different state facts. |
+| R7 — Fear! fidelity | A wet mat and an animal foraging on prey are observable, not evidence of attack or a supernatural cause. Optional Shock is based on a concrete disturbance. | Keep threat escalation grounded in witnessed causal evidence, avoid mandatory Fear, invented monstrosity or misleading mysteries. Source-review the particular Fear!/DXD Shock trigger and any biological claim before admitting it as canonical. |
+| R8 — Terminal and practical branches | `depart` terminates at the high road; obstruction resolution and evacuation can diverge. | Run complete, exact-seed state histories for repair, evacuation/assistance, and changed or refused method (including a non-menu proposal). Validate real clock/route consequences, consistent terminal closure, no post-death continuation, no unauthorized rescue, and deterministic replay. |
+| R9 — Publication and admission | Files are authored fixtures, not a playable catalog entry. | Review whether any source excerpt, private vault bytes or character records would leak into distributable artifacts. Author must approve **this exact version** and any unresolved native-rule interpretation. Only then separately register for play. CI or this ledger alone cannot give approval. |
+
+## Minimum evidence to close
+
+1. Record repository, full commit SHA, path and exact primary section for each material native-rule or Fear! claim. For period engineering, provide dated and appropriate historical technical sources; label remaining simplifications authored.
+2. Run native character/Skill-cost legality for both variants and principal NPCs; enumerate any residual exceptions rather than silently allowing them.
+3. Review a real dialogue transcript and committed state for consent, independent NPC action and the unmodeled daughter. Keep player perceptions distinct from NPC private intentions.
+4. Exercise three **complete** contrasting trajectories with fixed seeds, scenario snapshots and replay assertions. Component-only tests are insufficient.
+5. Show the author the exact candidate versions, remaining authored assumptions, source interpretations, test results and limitations. Record explicit approval or rejection. **Do not mark playable merely because a pull request is merged.**
+
+## Narrow next implementation step
+
+First verify R1–R4 against their actual primary sources and period evidence; choose the smallest correction (especially the `Discipline` approach if unsupported). Then execute R5–R8 complete trajectory rehearsals. This gate deliberately adds **no** resolver, data schema, scenario registration, public source bundle, UX work, or generalized new system.
