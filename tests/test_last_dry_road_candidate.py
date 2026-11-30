@@ -138,3 +138,33 @@ class LastDryRoadCandidateTests(unittest.TestCase):
                                      for r in context["player_recollections"]))
             self.assertEqual(state, before)
             mythos.verify(state)
+
+    def test_optional_shock_and_safe_recovery(self):
+        with patch.object(mythos, "load", self.load):
+            for seed in range(1, 41):
+                state = mythos.initial(self.sid, seed)
+                state = mythos.step(state, "inspect_intake")
+                state = mythos.step(state, "wait:60")
+                # Ordinary distant animal observation is not itself a Morale event.
+                state = mythos.step(state, "observe_forager")
+                self.assertFalse(state["dxd"]["morale"]["events"])
+                before = state["dxd"]["concerns"]["stress"]
+                state = mythos.step(state, "observe_intake_response")
+                self.assertIn("pending_morale", state)
+                self.assertIn("intake_response_observed", state["flags"])
+                self.assertFalse(mythos.options(state, self.rules))
+                state = mythos.narrative_step(state, {
+                    "kind": "resolve_morale", "dice": {"favor": 0, "drama": 0}})
+                event = state["dxd"]["morale"]["events"][-1]
+                self.assertEqual((event["kind"], event["trigger"]), ("shock", "surprise"))
+                if not event["passed"] and state["dxd"]["concerns"]["stress"] > before:
+                    break
+            else:
+                self.fail("no failed Shock with increased Stress in bounded seed search")
+            stressed = state["dxd"]["concerns"]["stress"]
+            self.assertEqual(state["dxd"]["morale"]["fear"], 0)
+            state = mythos.step(state, "rest_high")
+            self.assertLess(state["dxd"]["concerns"]["stress"], stressed)
+            self.assertGreaterEqual(state["dxd"]["concerns"]["stress"], 2)
+            self.assertIn("intake_response_observed", state["flags"])
+            mythos.verify(state)

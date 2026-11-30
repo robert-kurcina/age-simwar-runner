@@ -4,13 +4,13 @@
     "Fictional site and simplified drainage model; timing not historical tide prediction.",
     "One maintenance protagonist initially; relief profile deferred pending separate permission binding.",
     "Edith can independently travel on the ungated high route using reviewed GM NPC travel; confirm her actual arrival locally. Daughter not modeled as an actor; no household rescue or casualty claim.",
-    "No native Morale trigger or creature attack yet authorized.",
+    "Provisional authored local observation of connected growth contracting after disturbance uses native Shock (Surprise), not automatic Fear from unfamiliar fauna. No attack, diagnosis or new biological mechanism inferred.",
     "A route closure interrupts PC travel at the next clock boundary and retains the last completed node; no partial position or injury is inferred. A closure at the exact arrival boundary takes precedence. Occupational costs and native specializations remain provisional."
   ],
   "story": {
     "story_config": {
       "title": "The Last Dry Road",
-      "version": "draft-6",
+      "version": "draft-7",
       "setting": {
         "time_period": "1927",
         "date_range": "October 24, 1927",
@@ -229,7 +229,8 @@
           "safe": true
         },
         "interval_seconds": 600,
-        "activity": "rest"
+        "activity": "rest",
+        "safe": true
       },
       {
         "id": "depart",
@@ -252,6 +253,36 @@
           "edith_arrival_confirmed"
         ],
         "discovery": "Edith is here at the refuge. Her presence alone does not establish her daughter's whereabouts."
+      },
+      {
+        "id": "observe_intake_response",
+        "label": "Watch the wet growth closely from the dry platform",
+        "location": "Intake Platform",
+        "minutes": 15,
+        "interval_seconds": 600,
+        "activity": "active",
+        "requires_flags": [
+          "obstruction_seen",
+          "forager_present"
+        ],
+        "excludes_flags": [
+          "drainage_restored"
+        ],
+        "available_from": "1927-10-24T09:00:00",
+        "grant": [
+          "intake_response_observed"
+        ],
+        "discovery": "As the animal disturbs the submerged edge of the mat, contraction travels visibly along the connected branches toward the intake. The movement is unexpected; neither its mechanism nor a connection to the animal's intentions is established.",
+        "morale_success": {
+          "kind": "shock",
+          "trigger": "surprise",
+          "inspiration": {
+            "tag": "composure",
+            "memory": "You concentrate on the familiar station fittings and the sequence of what you actually observed.",
+            "consequence": "meaningful"
+          },
+          "reaction": "The unexpected movement interrupts your composure for a moment."
+        }
       }
     ],
     "events": [
@@ -789,6 +820,8 @@
           "circumstance": "Independent animal foraging"
         }
       }
-    }
+    },
+    "pending_morale_choice": true,
+    "drama_dice": true
   }
 }
