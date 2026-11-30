@@ -679,7 +679,11 @@ def _step(state, rules, action, proposal=None, commitment=None):
     if fear_behavior.constrained(state, rules) and not dxd_hitpoints.incapacitated(state["dxd"]) and state["dxd"].get("activity", {}).get("status") != "asleep":
         if proposal is not None or commitment is not None or action not in {a["id"] for a in options(state, rules)}:
             raise ValueError("compulsory Fear requires withdrawal or awaiting Safety")
-    request, emphasis = hooks.split(proposal, rules)
+    from age_runtime.mythos import dice_allocation
+    request, dice_choice = dice_allocation.split(proposal, rules)
+    if dice_choice is not None and proposal.get("action") != action:
+        raise ValueError("dice allocation action mismatch")
+    request, emphasis = hooks.split(request, rules)
     if emphasis is not None and proposal.get("action") != action:
         raise ValueError("Character Emphasis action mismatch")
     request, nomination = nominations.split(request)
@@ -697,6 +701,9 @@ def _step(state, rules, action, proposal=None, commitment=None):
     if a["id"] != action:
         raise ValueError("proposal action mismatch")
     a = nominations.apply(state, rules, a, nomination)
+    dice_allocation.validate(state, rules, a.get("test"), dice_choice)
+    if dice_choice is not None:
+        a = dict(a, dice_choice=copy.deepcopy(dice_choice))
     if commitment is not None:
         dxd_commitment.validate(state, rules, a, commitment)
         a = dict(a, commitment=copy.deepcopy(commitment))
