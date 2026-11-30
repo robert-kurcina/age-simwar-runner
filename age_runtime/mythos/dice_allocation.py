@@ -34,17 +34,36 @@ def validate(state, rules, spec, choice):
         raise ValueError("dice allocation exceeds applicable resources")
 
 
-def projection(state, rules, legal):
-    if not rules.get("player_dice_allocation") or state["ending"]:
+def projection(state, rules, legal, npc_available):
+    """Resource limits for actual authorized methods, not hidden consequences."""
+    if (not rules.get("player_dice_allocation") or state["ending"]
+            or state.get("pending_morale")):
         return []
+    from age_runtime.mythos import proposals, beats
     result = []
-    for action in legal:
+    def add(action, approach=None):
         spec = action.get("test")
         if not spec:
-            continue
+            return
         allowed = limits(state, rules, spec)
         if any(allowed.values()):
             result.append({"action":action["id"], "attribute":spec["attribute"],
+                           **({"approach":approach} if approach is not None else {}),
                            "maximum":allowed, "significance":spec["significance"],
                            "reminder":spec["significance"] in ("important","critical")})
+    for action in legal:
+        add(action)
+        for approach in proposals.authored_approaches(action, rules):
+            request = {"action":action["id"], "approach":approach, "intent":"Resource preview"}
+            try:
+                compiled = proposals.compile_action(state, rules, request, [action])
+            except ValueError:
+                continue
+            add(compiled, approach)
+    for cap in proposals.local_capabilities(state, rules, npc_available):
+        request = {"action":cap["action"], "approach":cap["approach"], "intent":"Resource preview"}
+        add(proposals.compile_local(state, rules, request, npc_available), cap["approach"])
+    for cap in beats.available(state, rules):
+        request = {"action":cap["action"], "approach":cap["approach"], "intent":"Resource preview"}
+        add(beats.compile_beat(state, rules, request), cap["approach"])
     return result

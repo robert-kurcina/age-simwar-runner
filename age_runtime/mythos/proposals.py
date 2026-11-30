@@ -326,8 +326,6 @@ def compile_local(state, rules, request, npc_available):
     kind, target = cap["approach"], cap["target"]
     spec = rules["local_proposals"][kind]
     loc, seconds = state["location"], duration_range(spec)[1]
-    if not cap.get("resuming"):
-        state.get("pending_work", {}).pop(cap["action"], None)
     action = {"id": cap["action"], "label": cap.get("label", kind), "location": loc,
               "duration_seconds": seconds, "local_seconds": seconds, "interval_seconds": spec.get("variable_interval_seconds", 600),
               "activity": "active", "route": {"nodes": [loc], "seconds": 0, "minutes": 0, "terrain": []},

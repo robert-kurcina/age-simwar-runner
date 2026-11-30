@@ -696,6 +696,11 @@ def _step(state, rules, action, proposal=None, commitment=None):
         a = beats.compile_beat(state, rules, request)
     elif request is not None and action.startswith("local:"):
         a = proposals.compile_local(state, rules, request, npc_available)
+        # Compilers also serve read-only previews. Only execution may discard
+        # stale resumable work when its evidence no longer matches.
+        prior = proposals.pending_work(state, a["id"])
+        if prior and (not a["local_spec"].get("resumable") or prior["evidence"] != state["discoveries"]):
+            state["pending_work"].pop(a["id"], None)
     elif a is None:
         raise ValueError("action unavailable")
     elif request is not None:
