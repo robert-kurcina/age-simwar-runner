@@ -66,6 +66,14 @@ def route(config, origin, destination, at, flags):
             heappush(queue, (seconds + cost, path + (edge["to"],), grades + (edge["terrain"],)))
     return None
 
+def exclusion_flags(config, trip):
+    """Flags that can invalidate the actual chosen path, not alternatives."""
+    pairs = set(zip(trip["nodes"], trip["nodes"][1:]))
+    return frozenset(flag for edge in config["edges"]
+                     if (edge["from"], edge["to"]) in pairs
+                     for flag in edge.get("excludes_flags", []))
+
+
 def reachable(config, state):
     result = []
     for destination in sorted(config["nodes"]):
