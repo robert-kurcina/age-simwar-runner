@@ -11,6 +11,7 @@ Use a successful main-branch Chat runtime bundle, verify its revision and checks
 - Free-form intent: interpret reasonable requests, explain unsupported effects without inventing outcomes, and offer meaningful alternatives.
 - Character continuity: when a prior exchange becomes relevant, recall it naturally in dialogue; distinguish actual observation from testimony, and current circumstances from old impressions.
 - NPC initiative: allow grounded independent actions when warranted; preserve motives, availability, competing priorities, and consequences. Do not force an encounter merely to exercise a feature.
+- Native investigative momentum: observe whether accessible baseline information is delivered without artificial Tests, a credible non-menu method is adjudicated, and failure changes circumstances without erasing earned evidence or moving unavailable clues. Record actual opportunities and outcomes; do not manufacture cases to meet a quota. Evaluate GM Oath, improvisation, Rule of Cool and Verisimilitude together, not as extra mechanics.
 - Consequences and recovery: check whether adversity, changed relationships, rest and later interactions remain coherent without plot armor or automatic reconciliation.
 - Pacing: separate Scenes, Spotlights and elapsed fictional time; do not force a conclusion from a budget or require a player to exhaust action menus.
 - Resumption: preserve a verified checkpoint, inspect it and use recap/recall after a break. Confirm the same revision before further action and restore context without exposing private information.
