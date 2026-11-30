@@ -22,7 +22,6 @@
     "observe_intake_response",
     "accept_mercer_support"
   ],
-  "replace_actions": [],
   "add_actions": [
     {
       "id": "ask_mercer_relief_access",
@@ -84,7 +83,16 @@
   ],
   "limits": [
     "No repair authority or pump Skill; no automatic first aid treatment or rescue.",
-    "Relief starting permission for refuge and public paths only; dry platform requires explicit briefing. The same shared environmental events and clocks apply.",
+    "Relief starting permission for refuge and public paths only; entering dry platform requires explicit briefing. Returning to yard remains possible. Shared environmental events and clocks are unchanged.",
     "Walter is not instantiated as an autonomous NPC in this variant; station crew remains represented by Mercer and Pike. No independent repair is inferred. Curated Psychology requires player acceptance."
+  ],
+  "edge_requires": [
+    {
+      "from": "Station Yard",
+      "to": "Intake Platform",
+      "requires_flags": [
+        "relief_station_briefed"
+      ]
+    }
   ]
 }
