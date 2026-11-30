@@ -59,6 +59,13 @@ def resolve(state, rules, action, digest):
     components += [x["dm"] for x in support]
     favor = dxd.automatic_favor(available=pc["favor"], maximum=policy["maximum"],
                                 significance=spec["significance"], desired=policy["desired"])
+    from age_runtime.mythos import dice_allocation
+    choice = action.get("dice_choice")
+    dice_allocation.validate(state, rules, spec, choice)
+    drama = 0
+    if choice is not None:
+        favor = choice.get("favor", favor)
+        drama = choice.get("drama", 0)
     net = mods["bonus"] - mods["penalty"] - condition - psychology["penalty"] - sum(x["penalty"] for x in contextual)
     bonus = min(policy["maximum"], max(0, net))
     penalty = max(0, -net)
@@ -89,6 +96,14 @@ def resolve(state, rules, action, digest):
                            + spec.get("npc_adversity", 0))
     else:
         args.update(tn=spec["tn"] + voluntary_adjtn, dm=sum(components), penalty=penalty)
+    if drama:
+        from age_runtime.core import dxd_drama
+        if interaction == "pivotal":
+            args["active_drama"] = drama
+        else:
+            args["base"] = 2 + drama
+        dxd_drama.spend(pc["drama"], pc["attributes"], spec["attribute"], drama,
+                        f"test:{len(pc['tests'])}")
     pc["favor"] -= favor
     chance = dxd_inspiration.opposed_probability(**args) if interaction == "pivotal" else dxd_inspiration.probability(**args)
     seed_parts = [state["seed"], state["turn"]]
@@ -106,7 +121,7 @@ def resolve(state, rules, action, digest):
                     "tag": cue["tag"], "memory": cue["memory"],
                     "basis": cue["memory"], "source": "authored"}
         pc["inspirations"].append(inspired)
-        retry = dict(args, base=3)
+        retry = dict(args, base=args.get("base", 2) + 1)
         result = dxd.test(digest(seed_parts + ["inspiration"]), **retry)
         dxd_conditions.add(pc["concerns"], weariness=1)
     dxd_context.record(state, emotional_triggers, result)
@@ -118,10 +133,10 @@ def resolve(state, rules, action, digest):
             "scene": pacing.scene_instance(state),
             "spotlight": spotlight["id"] if spotlight else None,
             "session": pc["drama"]["session"],
-            "spent": 0,
+            "spent": drama,
         }}
     pc["tests"].append({"turn": state["turn"], "action": action["id"], **drama_context,
-                        "inputs": args, "components": {"attribute": attr, "skill": skill,
+                        "inputs": args, **({"dice_allocation": {"favor":favor,"drama":drama}} if choice is not None else {}), "components": {"attribute": attr, "skill": skill,
                         "condition_penalty_dice": condition, **({"fear_penalty_dice": fear_penalty} if rules.get("compulsory_fear") else {}), **({"physical_location_penalties": physical} if physical else {}), "relationship": hook,
                         **({"emotional_commitment": emotional_dm, "commitment_leverage": leverage_dm} if "commitments" in pc else {}),
                         "inspiration": inspiration_dm, "emicted": emicted, "psychology": psychology, "progression": progression_dm},
