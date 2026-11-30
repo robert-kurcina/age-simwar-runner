@@ -27,6 +27,13 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
     if rules.get("player_dice_allocation"):
         from age_runtime.mythos import dice_allocation
         scene_view["dice_options"] = dice_allocation.projection(state, rules, legal)
+    if state.get("pending_morale"):
+        from age_runtime.core import dxd_morale
+        hazard = state["pending_morale"]["compiled"]["morale_success"]
+        spec = dxd_morale.specification(hazard["kind"], hazard["trigger"])
+        scene_view["pending_test"] = {"kind":"morale", "attribute":spec["attribute"],
+                                      "maximum":dice_allocation.limits(state, rules, spec)}
+
     if "drama" in state["dxd"]:
         from age_runtime.core import dxd_drama
         pool = state["dxd"]["drama"]
@@ -105,7 +112,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     # Keep complete authoritative history in the checkpoint, not every prompt.
     recent = {k: public[k] for k in ("scenario", "time", "location", "turn",
               "ending", "last_result", "condition", "resources", "revision", "choices")}
-    recent.update({k: public[k] for k in ("scene", "pacing", "activity", "event_pressure", "local_records", "danger", "emotional_commitments", "established_details", "narrative_agreements", "pc_objectives", "improvised_discoveries") if k in public})
+    recent.update({k: public[k] for k in ("scene", "pacing", "activity", "event_pressure", "local_records", "danger", "emotional_commitments", "established_details", "narrative_agreements", "pc_objectives", "improvised_discoveries", "drama", "dice_options", "pending_test") if k in public})
     if rules.get("voluntary_emphasis"):
         recent.update({k: public[k] for k in ("voluntary_emphasis", "character_emphasis_xp", "latest_emphasis_award")})
     if "fear_behavior" in public:
