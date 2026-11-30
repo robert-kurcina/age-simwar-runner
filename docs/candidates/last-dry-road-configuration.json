@@ -1,0 +1,512 @@
+{
+  "status": "unregistered design candidate; not reviewed or playable",
+  "assumptions": [
+    "Fictional site and simplified drainage model; timing not historical tide prediction.",
+    "One maintenance protagonist initially; relief profile deferred pending separate permission binding.",
+    "Household agreement is not evacuation: actual accompanied movement and arrival require review before implementation. No offscreen rescue or casualty claims.",
+    "No native Morale trigger or creature attack yet authorized."
+  ],
+  "story": {
+    "story_config": {
+      "title": "The Last Dry Road",
+      "version": "draft-1",
+      "setting": {
+        "time_period": "1927",
+        "date_range": "October 24, 1927",
+        "location": "Fictional coastal settlement, Maine region",
+        "atmosphere": "Practical responsibility under rising water; unfamiliar ecology and competing human priorities."
+      },
+      "protagonist": {
+        "role": "Maintenance fitter",
+        "background": "Assigned station maintenance worker; personal commitments are player-directed.",
+        "starting_inventory": [
+          "Hand tools"
+        ],
+        "default_attributes": {},
+        "default_traits": {}
+      },
+      "antagonists": {
+        "primary_threat": "Drainage obstruction and rising water; independent animal foraging.",
+        "key_npcs": [
+          {
+            "name": "Thomas Mercer",
+            "role": "Station foreperson",
+            "motivation": "Protect workers and station; wants son safely evacuated.",
+            "secret": "No additional secret established.",
+            "attributes": {},
+            "traits": {}
+          },
+          {
+            "name": "Arthur Pike",
+            "role": "Maintenance assistant",
+            "motivation": "Keep employment and remain on dry footing; help within actual limits.",
+            "secret": "No additional secret established.",
+            "attributes": {},
+            "traits": {}
+          },
+          {
+            "name": "Edith Shaw",
+            "role": "Resident",
+            "motivation": "Get daughter to safety; retain agency over departure.",
+            "secret": "No additional secret established.",
+            "attributes": {},
+            "traits": {}
+          }
+        ]
+      },
+      "dramatic_guidance": {
+        "pivoton": "Allow repair, assistance, retreat and changed priorities. Do not prescribe guilt or heroism.",
+        "scope": "Unregistered authored candidate. Hydrology, native occupational qualifications, timing and denizen occurrence require independent review."
+      }
+    }
+  },
+  "rules": {
+    "version": 1,
+    "start": "1927-10-24T08:00:00",
+    "end": "1927-10-24T16:00:00",
+    "opening": "The station's intake is fouled. The low road may become inaccessible as water rises. Mercer is at the yard; residents are still in Workers' Row.",
+    "start_location": "Station Yard",
+    "locations": [
+      "Station Yard",
+      "Intake Platform",
+      "Workers' Row",
+      "High Road Refuge"
+    ],
+    "resources": {
+      "cash_cents": 0
+    },
+    "relationships": {
+      "foreperson": 0,
+      "assistant": 0,
+      "resident": 0
+    },
+    "npcs": {
+      "foreperson": {
+        "source_name": "Thomas Mercer",
+        "public_role": "Station foreperson",
+        "location": "Station Yard",
+        "known_topics": [],
+        "reference_rating": 3
+      },
+      "assistant": {
+        "source_name": "Arthur Pike",
+        "public_role": "Maintenance assistant",
+        "location": "Station Yard",
+        "known_topics": [],
+        "reference_rating": 3
+      },
+      "resident": {
+        "source_name": "Edith Shaw",
+        "public_role": "Resident",
+        "location": "Workers' Row",
+        "known_topics": [],
+        "reference_rating": 3
+      }
+    },
+    "actions": [
+      {
+        "id": "inspect_intake",
+        "label": "Inspect the intake from the dry platform",
+        "location": "Intake Platform",
+        "minutes": 15,
+        "grant": [
+          "obstruction_seen"
+        ],
+        "discovery": "A wet branching mat obstructs the intake screen. The visible obstruction does not establish the condition of the pump.",
+        "interval_seconds": 600,
+        "activity": "active"
+      },
+      {
+        "id": "consult_mercer",
+        "label": "Discuss work priorities with Mercer",
+        "location": "Station Yard",
+        "minutes": 15,
+        "npc": "foreperson",
+        "grant": [
+          "repair_authorized"
+        ],
+        "discovery": "Mercer confirms that clearing the screen from the dry side is within your assigned work; he cannot order residents to leave.",
+        "interval_seconds": 600,
+        "activity": "active"
+      },
+      {
+        "id": "clear_intake",
+        "label": "Attempt dry-side intake clearance with hand tools",
+        "location": "Intake Platform",
+        "minutes": 45,
+        "requires_flags": [
+          "obstruction_seen",
+          "repair_authorized"
+        ],
+        "excludes_flags": [
+          "low_route_closed"
+        ],
+        "available_until": "1927-10-24T11:59:59",
+        "test": {
+          "attribute": "KNO",
+          "skill": "Craft > Pump maintenance",
+          "tn": 7,
+          "significance": "important",
+          "decision": true
+        },
+        "grant": [
+          "drainage_restored"
+        ],
+        "discovery": "The obstruction is cleared and drainage resumes in this simplified model.",
+        "failure_observation": "The clearance attempt does not restore drainage. The evacuation option remains.",
+        "interval_seconds": 600,
+        "activity": "active"
+      },
+      {
+        "id": "observe_forager",
+        "label": "Observe the animal from the dry platform",
+        "location": "Intake Platform",
+        "minutes": 15,
+        "requires_flags": [
+          "forager_present"
+        ],
+        "grant": [
+          "forager_observed"
+        ],
+        "discovery": "An unfamiliar quadruped attends to prey at the wet margin. Its posture and feeding do not establish an attack.",
+        "interval_seconds": 600,
+        "activity": "active"
+      },
+      {
+        "id": "ask_edith",
+        "label": "Ask Edith what help she needs to leave",
+        "location": "Workers' Row",
+        "minutes": 15,
+        "npc": "resident",
+        "grant": [
+          "household_needs_known"
+        ],
+        "discovery": "Edith wants her daughter safely on high ground and asks for assistance with their belongings.",
+        "interval_seconds": 600,
+        "activity": "active"
+      },
+      {
+        "id": "assist_household",
+        "label": "Agree on a departure arrangement with Edith",
+        "location": "Workers' Row",
+        "minutes": 15,
+        "npc": "resident",
+        "requires_flags": [
+          "household_needs_known"
+        ],
+        "excludes_flags": [
+          "household_departure_agreed"
+        ],
+        "test": {
+          "attribute": "PRE",
+          "skill": "Persuade",
+          "tn": 7,
+          "significance": "important",
+          "decision": true
+        },
+        "grant": [
+          "household_departure_agreed"
+        ],
+        "discovery": "Edith accepts the proposed departure arrangement. Arrival and physical assistance are not yet established.",
+        "failure_observation": "Edith is not ready to accept this arrangement.",
+        "interval_seconds": 600,
+        "activity": "active"
+      },
+      {
+        "id": "rest_high",
+        "label": "Rest on high ground",
+        "location": "High Road Refuge",
+        "minutes": 30,
+        "repeatable": true,
+        "recovery": {
+          "restful": true,
+          "safe": true
+        },
+        "interval_seconds": 600,
+        "activity": "low_energy"
+      },
+      {
+        "id": "depart",
+        "label": "Conclude your involvement from the high road",
+        "location": "High Road Refuge",
+        "minutes": 10,
+        "terminal": true,
+        "interval_seconds": 600,
+        "activity": "active"
+      }
+    ],
+    "events": [
+      {
+        "id": "foraging",
+        "at": "1927-10-24T09:00:00",
+        "grant": [
+          "forager_present"
+        ]
+      }
+    ],
+    "event_clocks": {
+      "route_loss": {
+        "name": "Low road becomes inaccessible",
+        "source": "Rising water with restricted drainage",
+        "segments": 4,
+        "interval_seconds": 3600,
+        "excludes_flags": [
+          "drainage_restored"
+        ],
+        "grant": [
+          "low_route_closed"
+        ]
+      }
+    },
+    "ending_text": {
+      "depart": "You conclude your involvement. Only established outcomes are known.",
+      "limit": "The allotted time ends. Unresolved circumstances remain unresolved."
+    },
+    "ending_flags": {
+      "drainage_restored": "drainage_restored",
+      "household_departure_agreed": "household_departure_agreed",
+      "low_route_closed": "low_route_closed"
+    },
+    "setting": "Fear!",
+    "resolution": "dxd",
+    "dxd": {
+      "provenance": "Provisional authored review fixture; not a complete native occupational ledger.",
+      "attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 8,
+        "INT": 10,
+        "KNO": 10,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 9,
+        "FOR": 8
+      },
+      "skills": {
+        "Craft > Pump maintenance": 3,
+        "Labor > Station maintenance": 2,
+        "Reasoning": 2,
+        "Discipline": 1
+      },
+      "traits": {
+        "[Doubt]": {
+          "level": 1,
+          "explicit_only": true
+        },
+        "[Bond > Sister]": {
+          "level": 1,
+          "explicit_only": true
+        }
+      },
+      "favor": {
+        "initial": 3,
+        "maximum": 1,
+        "desired": {
+          "routine": 0,
+          "minor": 0,
+          "important": 1,
+          "critical": 1
+        },
+        "emicted": true
+      },
+      "inspiration": {
+        "enabled": true
+      },
+      "npc_attributes": {
+        "foreperson": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 10,
+          "PRE": 9,
+          "POW": 7,
+          "STR": 8,
+          "FOR": 8
+        },
+        "assistant": {
+          "CCA": 7,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 7,
+          "KNO": 8,
+          "PRE": 7,
+          "POW": 5,
+          "STR": 8,
+          "FOR": 8
+        },
+        "resident": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 8,
+          "POW": 6,
+          "STR": 7,
+          "FOR": 7
+        }
+      },
+      "body_profiles": {
+        "pc": {
+          "attribute_rolls": {
+            "CCA": 7,
+            "RCA": 7,
+            "REF": 8,
+            "INT": 10,
+            "KNO": 10,
+            "PRE": 7,
+            "POW": 7,
+            "STR": 9,
+            "FOR": 8
+          },
+          "stature": 50,
+          "build": 51,
+          "trade": "Service",
+          "affinity": "KNO"
+        },
+        "foreperson": {
+          "attribute_rolls": {
+            "CCA": 7,
+            "RCA": 7,
+            "REF": 7,
+            "INT": 8,
+            "KNO": 10,
+            "PRE": 9,
+            "POW": 7,
+            "STR": 8,
+            "FOR": 8
+          },
+          "stature": 50,
+          "build": 52,
+          "trade": "Service",
+          "affinity": "KNO"
+        },
+        "assistant": {
+          "attribute_rolls": {
+            "CCA": 7,
+            "RCA": 6,
+            "REF": 8,
+            "INT": 7,
+            "KNO": 8,
+            "PRE": 7,
+            "POW": 5,
+            "STR": 8,
+            "FOR": 8
+          },
+          "stature": 49,
+          "build": 49,
+          "trade": "Service",
+          "affinity": "KNO"
+        },
+        "resident": {
+          "attribute_rolls": {
+            "CCA": 6,
+            "RCA": 6,
+            "REF": 7,
+            "INT": 8,
+            "KNO": 8,
+            "PRE": 8,
+            "POW": 6,
+            "STR": 7,
+            "FOR": 7
+          },
+          "stature": 47,
+          "build": 48,
+          "trade": "Service",
+          "affinity": "KNO"
+        }
+      }
+    },
+    "spatial": {
+      "zones": {
+        "settlement": {}
+      },
+      "nodes": {
+        "Station Yard": {
+          "zone": "settlement"
+        },
+        "Intake Platform": {
+          "zone": "settlement"
+        },
+        "Workers' Row": {
+          "zone": "settlement"
+        },
+        "High Road Refuge": {
+          "zone": "settlement"
+        }
+      },
+      "edges": [
+        {
+          "from": "Station Yard",
+          "to": "Intake Platform",
+          "minutes": 5,
+          "terrain": "Clear"
+        },
+        {
+          "from": "Intake Platform",
+          "to": "Station Yard",
+          "minutes": 5,
+          "terrain": "Clear"
+        },
+        {
+          "from": "Station Yard",
+          "to": "Workers' Row",
+          "minutes": 10,
+          "terrain": "Clear",
+          "excludes_flags": [
+            "low_route_closed"
+          ]
+        },
+        {
+          "from": "Workers' Row",
+          "to": "Station Yard",
+          "minutes": 10,
+          "terrain": "Clear",
+          "excludes_flags": [
+            "low_route_closed"
+          ]
+        },
+        {
+          "from": "Station Yard",
+          "to": "High Road Refuge",
+          "minutes": 25,
+          "terrain": "Clear"
+        },
+        {
+          "from": "High Road Refuge",
+          "to": "Station Yard",
+          "minutes": 25,
+          "terrain": "Clear"
+        },
+        {
+          "from": "Workers' Row",
+          "to": "High Road Refuge",
+          "minutes": 35,
+          "terrain": "Clear"
+        },
+        {
+          "from": "High Road Refuge",
+          "to": "Workers' Row",
+          "minutes": 35,
+          "terrain": "Clear"
+        }
+      ],
+      "provenance": "Authored abstract topology, not surveyed geography."
+    },
+    "activity": {
+      "initial_awake_seconds": 0,
+      "sleep_location": "High Road Refuge",
+      "sleep_cost_cents": 0
+    },
+    "bounded_waiting": [
+      10,
+      30,
+      60,
+      120
+    ],
+    "player_dice_allocation": true,
+    "automatic_emphasis": false,
+    "voluntary_emphasis": true
+  }
+}
