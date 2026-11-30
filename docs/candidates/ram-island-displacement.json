@@ -1,0 +1,624 @@
+{
+  "status": "Review-only draft-1; not registered or admitted. Opening Shift carrier and destination premise require explicit author review.",
+  "assumptions": [
+    "Source review: SH44SER 17_T-Shifting_Q-Shifting.md at d326c7f41646e9ffd3971af8fd41dd3f7955f8e4, blob b3f0300379a3ff63c10bea8860d0d10cea1e4547. One completed bounded technological Q-Shift preserves the travelers and skiff, not a transported piece of the origin Frame. No repeatability, active Gate, duplicate person, automatic Discordance or return permission.",
+    "Opening displacement is an authored proposal, not an established canonical incident. Actual carrier, trigger and destination compatibility require author review. Destination resembles the remembered coastline but has independent history; precise Frame identifiers and historical geography remain provisional.",
+    "Short same-day candidate replaces the legacy months-long compulsory transformation for this review only. Legacy IDs, files and checkpoints unchanged.",
+    "Matteo and destination Ward and Bell are authored independent ordinary humans. Ward's resemblance to the uncle does not establish same identity. No forced familial relationship, rescue, emotion or native effect. Ward surname, Bell identity and portrayal newly authored.",
+    "The station/harbor layout and record details are fictional abstractions. No new traversal resolver. Native character data reused from reviewed fixtures, not a complete current Core DXD character generation audit. Local shelter and joint inquiry are agreements only, not completed rescue."
+  ],
+  "story": {
+    "story_config": {
+      "title": "The Keeper at Ram Island — The Unfamiliar Light",
+      "version": "review-draft-1",
+      "setting": {
+        "time_period": "1926-08-28",
+        "location": "Fictionalized Ram Island and adjacent harbor, destination Frame",
+        "atmosphere": "Estrangement, maritime duty, human attachment and uncertainty"
+      },
+      "protagonist": {
+        "role": "Lighthouse keeper",
+        "background": "Great War veteran; appointed in spring 1926. You remember your uncle Alistair arranging your appointment and carry his letter. Personal interpretation and objectives remain player-owned.",
+        "starting_inventory": [
+          "Keeper's logbook",
+          "Uncle's letter",
+          "Brass telescope"
+        ],
+        "default_attributes": {},
+        "default_traits": {}
+      },
+      "antagonists": {
+        "primary_threat": "Loss of accessible home Frame and ordinary maritime obligations",
+        "key_npcs": [
+          {
+            "name": "Matteo",
+            "role": "Supply boat operator",
+            "motivation": "Protect his own household, preserve the boat, find credible assistance without surrendering control.",
+            "secret": "He remembers his own household on the origin coast; no further secret established.",
+            "attributes": {},
+            "traits": {},
+            "portrayal": {
+              "physical": "Dark wavy hair, brown eyes, rounded chin.",
+              "behavior": "Often looks toward the boat before committing to plans; practical gestures.",
+              "speech": "Plain conversational English, occasional maritime vocabulary; no assumed nationality from name.",
+              "presentation": "Practical maritime clothing where established."
+            }
+          },
+          {
+            "name": "Alistair Ward",
+            "role": "Destination lighthouse keeper",
+            "motivation": "Maintain station safety and protect his own family and records; help strangers within his actual authority.",
+            "secret": "A distinct destination individual resembling the PC's uncle; never the origin uncle.",
+            "attributes": {},
+            "traits": {},
+            "portrayal": {
+              "physical": "Silvering hair, deep-set eyes, prominent cheekbones resembling the remembered uncle.",
+              "behavior": "Carefully considers dates and records before answering; measured movements.",
+              "speech": "Deliberate, practical station vocabulary, occasional formal address.",
+              "presentation": "Ordinary keeper's clothing where established."
+            }
+          },
+          {
+            "name": "Nora Bell",
+            "role": "Destination harbor clerk",
+            "motivation": "Maintain accurate records, offer ordinary assistance when feasible and avoid certifying unsupported identities.",
+            "secret": "No hidden allegiance or extraordinary knowledge.",
+            "attributes": {},
+            "traits": {},
+            "portrayal": {
+              "physical": "Dark blond hair, gray eyes, oval face.",
+              "behavior": "Attentive listening and careful handling of records when working.",
+              "speech": "Clear procedural English, precise questions, conversational outside official work.",
+              "presentation": "Practical office clothing where established."
+            }
+          }
+        ]
+      },
+      "locations": [
+        {
+          "name": "Landing",
+          "features": "Moored supply skiff and dry steps.",
+          "dangers": "Weather and tide; no active Shift."
+        },
+        {
+          "name": "Lighthouse",
+          "features": "Familiar tower with a visibly different lantern arrangement.",
+          "dangers": "Ordinary station machinery; no access without permission."
+        },
+        {
+          "name": "Station Cottage",
+          "features": "Occupied station dwelling, records available only with permission.",
+          "dangers": "No extraordinary hazard established."
+        },
+        {
+          "name": "Harbor Office",
+          "features": "Local harbor records and a public counter.",
+          "dangers": "No extraordinary hazard established."
+        }
+      ],
+      "dramatic_guidance": {
+        "opening_truth": "Review-only proposed one-time completed technological Q-Shift of the occupied supply skiff, keeper, Matteo and their carried contents before opening. Origin and destination are separate viable Earth Frames. The island, its people and history were not transported. Carrier and exact harmonic selection remain unresolved; no active aperture, tether, return capability or player-operated Shift. Do not expose referee truth until earned.",
+        "personal": "The destination keeper is a distinct person. The origin uncle's fate is unknown. Matteo is an independent displaced traveler with his own household; neither automatic loyalty nor compulsory reunion. Let the player choose what matters.",
+        "literary": "Use persistent portrayal and Paragraph Packing. Ground emotions in observed behavior, actual knowledge and relationships; never prescribe PC grief or identity.",
+        "limits": "Authored provisional destination geography and station records, not real historical claims. No supernatural transformation, automatic Discordance, coerced identity, fabricated rescue or compulsory ending."
+      }
+    }
+  },
+  "rules": {
+    "version": 1,
+    "setting": "Fear!",
+    "resolution": "dxd",
+    "start": "1926-08-28T08:00:00",
+    "end": "1926-08-28T18:00:00",
+    "opening": "Matteo brings the supply skiff against the landing. The lighthouse is where you expected it, but the lantern above the stonework has an unfamiliar arrangement of windows. Your uncle's letter and station log are still with you. Matteo secures the boat and asks whether you recognize the light.",
+    "start_location": "Landing",
+    "locations": [
+      "Landing",
+      "Lighthouse",
+      "Station Cottage",
+      "Harbor Office"
+    ],
+    "resources": {
+      "cash_cents": 1750
+    },
+    "relationships": {
+      "matteo": 0,
+      "keeper": 0,
+      "clerk": 0
+    },
+    "npcs": {
+      "matteo": {
+        "source_name": "Matteo",
+        "public_role": "Supply boat operator",
+        "location": "Landing",
+        "known_topics": [],
+        "reference_rating": 3
+      },
+      "keeper": {
+        "source_name": "Alistair Ward",
+        "public_role": "Lighthouse keeper",
+        "location": "Station Cottage",
+        "known_topics": [],
+        "reference_rating": 3
+      },
+      "clerk": {
+        "source_name": "Nora Bell",
+        "public_role": "Harbor clerk",
+        "location": "Harbor Office",
+        "known_topics": [],
+        "reference_rating": 3
+      }
+    },
+    "dxd": {
+      "provenance": "Provisional curated ordinary-human adaptation of legacy Ram Island; no inherited powers or quantified transformation.",
+      "attributes": {
+        "CCA": 8,
+        "RCA": 8,
+        "REF": 8,
+        "INT": 9,
+        "KNO": 9,
+        "PRE": 6,
+        "POW": 8,
+        "STR": 8,
+        "FOR": 8
+      },
+      "skills": {
+        "Observation": 2,
+        "Station keeping": 2,
+        "Interview": 1,
+        "Reasoning": 1
+      },
+      "traits": {},
+      "favor": {
+        "initial": 3,
+        "maximum": 1,
+        "desired": {
+          "routine": 0,
+          "minor": 0,
+          "important": 1,
+          "critical": 1
+        },
+        "emicted": true
+      },
+      "inspiration": {
+        "enabled": true
+      },
+      "npc_attributes": {
+        "matteo": {
+          "CCA": 8,
+          "RCA": 7,
+          "REF": 7,
+          "INT": 7,
+          "KNO": 7,
+          "PRE": 10,
+          "POW": 8,
+          "STR": 9,
+          "FOR": 9
+        },
+        "keeper": {
+          "CCA": 8,
+          "RCA": 8,
+          "REF": 7,
+          "INT": 9,
+          "KNO": 10,
+          "PRE": 10,
+          "POW": 11,
+          "STR": 8,
+          "FOR": 8
+        },
+        "clerk": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 8,
+          "POW": 6,
+          "STR": 7,
+          "FOR": 7
+        }
+      },
+      "body_profiles": {
+        "pc": {
+          "attribute_rolls": {
+            "CCA": 8,
+            "RCA": 8,
+            "REF": 8,
+            "INT": 9,
+            "KNO": 9,
+            "PRE": 6,
+            "POW": 8,
+            "STR": 8,
+            "FOR": 8
+          },
+          "stature": 50,
+          "build": 51,
+          "trade": "Service",
+          "affinity": "INT"
+        },
+        "matteo": {
+          "attribute_rolls": {
+            "CCA": 8,
+            "RCA": 7,
+            "REF": 7,
+            "INT": 7,
+            "KNO": 7,
+            "PRE": 10,
+            "POW": 8,
+            "STR": 9,
+            "FOR": 9
+          },
+          "stature": 50,
+          "build": 52,
+          "trade": "Merchant",
+          "affinity": "PRE"
+        },
+        "keeper": {
+          "attribute_rolls": {
+            "CCA": 8,
+            "RCA": 8,
+            "REF": 7,
+            "INT": 9,
+            "KNO": 10,
+            "PRE": 10,
+            "POW": 11,
+            "STR": 8,
+            "FOR": 8
+          },
+          "stature": 49,
+          "build": 50,
+          "trade": "Service",
+          "affinity": "POW"
+        },
+        "clerk": {
+          "attribute_rolls": {
+            "CCA": 6,
+            "RCA": 6,
+            "REF": 7,
+            "INT": 8,
+            "KNO": 8,
+            "PRE": 8,
+            "POW": 6,
+            "STR": 7,
+            "FOR": 7
+          },
+          "stature": 47,
+          "build": 48,
+          "trade": "Service",
+          "affinity": "KNO"
+        }
+      }
+    },
+    "actions": [
+      {
+        "id": "compare_light",
+        "label": "Compare the visible lantern with your station log",
+        "location": "Lighthouse",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "light_discrepancy"
+        ],
+        "discovery": "The window arrangement differs from your dated station notes. The tower's position is familiar; an unrecorded alteration remains possible."
+      },
+      {
+        "id": "talk_matteo",
+        "label": "Ask Matteo what he remembers of the voyage",
+        "location": "Landing",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "matteo_account"
+        ],
+        "discovery": "Matteo recalls the same departure and familiar approach. He cannot explain the changed lantern and wants to contact his household.",
+        "npc": "matteo"
+      },
+      {
+        "id": "meet_keeper",
+        "label": "Speak with the keeper at the cottage",
+        "location": "Station Cottage",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "keeper_met"
+        ],
+        "discovery": "The keeper resembles your uncle and introduces himself as Alistair Ward. He does not recognize you or claim your family history.",
+        "npc": "keeper"
+      },
+      {
+        "id": "compare_letter",
+        "label": "Show Ward your uncle's letter and ask about its dates",
+        "location": "Station Cottage",
+        "minutes": 15,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "keeper_discrepancy"
+        ],
+        "discovery": "Ward says the signature resembles his own but the appointment named in the letter is not one he arranged. He reports having held this station throughout that period.",
+        "npc": "keeper",
+        "requires_flags": [
+          "keeper_met"
+        ]
+      },
+      {
+        "id": "request_register",
+        "label": "Ask the clerk to consult the local station register",
+        "location": "Harbor Office",
+        "minutes": 15,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "register_discrepancy"
+        ],
+        "discovery": "The clerk shows a station register recording Ward's uninterrupted appointment. It contradicts your letter, but does not alone establish why.",
+        "npc": "clerk"
+      },
+      {
+        "id": "compare_records",
+        "label": "Compare your log, the letter and the local record",
+        "location": "Harbor Office",
+        "minutes": 15,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "displacement_hypothesis"
+        ],
+        "discovery": "The independent discrepancies resist a simple navigational explanation. A different history is a possible hypothesis; the transport process and means of return remain unknown.",
+        "requires_flags": [
+          "light_discrepancy",
+          "keeper_discrepancy",
+          "register_discrepancy"
+        ],
+        "test": {
+          "attribute": "INT",
+          "skill": "Reasoning",
+          "tn": 7,
+          "significance": "important",
+          "decision": false
+        },
+        "failure_observation": "You cannot yet reconcile the records; the original observations remain."
+      },
+      {
+        "id": "arrange_matteo_contact",
+        "label": "Ask Matteo whether he wants help arranging local inquiries",
+        "location": "Landing",
+        "minutes": 15,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "contact_arranged"
+        ],
+        "discovery": "Matteo agrees to a joint inquiry about his household. No message to the origin Frame or household reunion is established.",
+        "npc": "matteo",
+        "requires_flags": [
+          "matteo_account"
+        ],
+        "test": {
+          "attribute": "PRE",
+          "skill": "Interview",
+          "tn": 7,
+          "significance": "important",
+          "decision": true,
+          "interaction": "ordinary"
+        },
+        "failure_observation": "Matteo prefers to pursue his own inquiries."
+      },
+      {
+        "id": "request_local_shelter",
+        "label": "Ask Ward about a place to remain temporarily",
+        "location": "Station Cottage",
+        "minutes": 15,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "shelter_agreed"
+        ],
+        "discovery": "Ward offers temporary permission to remain in a dry room at the station. He has not accepted your account as proven or promised permanent lodging.",
+        "npc": "keeper",
+        "requires_flags": [
+          "keeper_met"
+        ],
+        "test": {
+          "attribute": "PRE",
+          "skill": "Interview",
+          "tn": 7,
+          "significance": "important",
+          "decision": true,
+          "interaction": "ordinary"
+        },
+        "failure_observation": "Ward declines to offer lodging at present."
+      },
+      {
+        "id": "depart",
+        "label": "Conclude the immediate inquiry",
+        "location": "Harbor Office",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [],
+        "discovery": "You conclude your immediate inquiry without claiming a means of return.",
+        "terminal": true
+      }
+    ],
+    "events": [],
+    "ending_text": {
+      "depart": "You conclude your immediate inquiry at the harbor. What you have established remains established; your future and access to home are unresolved.",
+      "limit": "The day ends. Your established observations and arrangements remain; return is unresolved."
+    },
+    "ending_flags": {
+      "light_discrepancy": "light_discrepancy",
+      "matteo_account": "matteo_account",
+      "keeper_discrepancy": "keeper_discrepancy",
+      "register_discrepancy": "register_discrepancy",
+      "displacement_hypothesis": "displacement_hypothesis",
+      "contact_arranged": "contact_arranged",
+      "shelter_agreed": "shelter_agreed"
+    },
+    "spatial": {
+      "zones": {
+        "coast": {}
+      },
+      "nodes": {
+        "Landing": {
+          "zone": "coast"
+        },
+        "Lighthouse": {
+          "zone": "coast"
+        },
+        "Station Cottage": {
+          "zone": "coast"
+        },
+        "Harbor Office": {
+          "zone": "coast"
+        }
+      },
+      "edges": [
+        {
+          "from": "Landing",
+          "to": "Lighthouse",
+          "minutes": 5,
+          "terrain": "Clear"
+        },
+        {
+          "from": "Lighthouse",
+          "to": "Landing",
+          "minutes": 5,
+          "terrain": "Clear"
+        },
+        {
+          "from": "Lighthouse",
+          "to": "Station Cottage",
+          "minutes": 5,
+          "terrain": "Clear"
+        },
+        {
+          "from": "Station Cottage",
+          "to": "Lighthouse",
+          "minutes": 5,
+          "terrain": "Clear"
+        },
+        {
+          "from": "Landing",
+          "to": "Harbor Office",
+          "minutes": 20,
+          "terrain": "Clear"
+        },
+        {
+          "from": "Harbor Office",
+          "to": "Landing",
+          "minutes": 20,
+          "terrain": "Clear"
+        }
+      ],
+      "provenance": "Provisional authored abstract topology; not a survey of Ram Island.",
+      "sequential_travel": true
+    },
+    "activity": {
+      "initial_awake_seconds": 0,
+      "sleep_location": "Landing",
+      "sleep_cost_cents": 0
+    },
+    "bounded_waiting": [
+      10,
+      30,
+      60,
+      120
+    ],
+    "player_dice_allocation": true,
+    "automatic_emphasis": false,
+    "voluntary_emphasis": true,
+    "pending_morale_choice": true,
+    "drama_dice": true,
+    "demeanor": true,
+    "epistemic_dialogue": true,
+    "dialogue_requires_encounter": true,
+    "relational_continuity": true,
+    "interpersonal_duress": {
+      "stress_awards": {
+        "minor": 1,
+        "significant": 3,
+        "severe": 6
+      }
+    },
+    "scene": {
+      "locations": {
+        "Landing": "The skiff is moored at dry steps; the unfamiliar lantern is visible.",
+        "Lighthouse": "The tower can be viewed from its public approach.",
+        "Station Cottage": "The destination keeper occupies this dwelling.",
+        "Harbor Office": "A public counter provides ordinary local record access by request."
+      },
+      "pressure": [],
+      "initial_frame": "arrival",
+      "frames": {
+        "arrival": {
+          "locations": [
+            "Landing",
+            "Lighthouse",
+            "Station Cottage",
+            "Harbor Office"
+          ],
+          "background": "An unfamiliar version of a remembered coast."
+        }
+      }
+    },
+    "pacing": {
+      "target_spotlights": 12
+    },
+    "gm_proposals": {},
+    "mystery_graph": {
+      "version": 1,
+      "threads": {
+        "displacement": {
+          "question": "Why do remembered and local records disagree?",
+          "depth": "technological",
+          "evidence": [
+            "light_discrepancy",
+            "matteo_account",
+            "keeper_discrepancy",
+            "register_discrepancy",
+            "displacement_hypothesis"
+          ],
+          "related": [],
+          "clocks": [],
+          "review": "Do not identify the Shift mechanism or claim access to home from these observations. Ward is not the origin uncle; appearance is not proof of identity."
+        }
+      }
+    },
+    "propositions": {
+      "light_discrepancy": {
+        "text": "The visible lantern arrangement differs from the keeper's carried log.",
+        "kind": "fact",
+        "flag": "light_discrepancy",
+        "initial_knowers": []
+      },
+      "matteo_account": {
+        "text": "Matteo recalls the same departure and cannot explain the changed lantern.",
+        "kind": "report",
+        "flag": "matteo_account",
+        "initial_knowers": []
+      },
+      "keeper_discrepancy": {
+        "text": "Ward denies arranging the appointment named in the carried letter.",
+        "kind": "report",
+        "flag": "keeper_discrepancy",
+        "initial_knowers": []
+      },
+      "register_discrepancy": {
+        "text": "The local register records Ward's uninterrupted appointment.",
+        "kind": "fact",
+        "flag": "register_discrepancy",
+        "initial_knowers": []
+      },
+      "displacement_hypothesis": {
+        "text": "The compared discrepancies support a provisional different-history hypothesis.",
+        "kind": "report",
+        "flag": "displacement_hypothesis",
+        "initial_knowers": []
+      }
+    }
+  }
+}
