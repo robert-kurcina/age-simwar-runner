@@ -22,7 +22,7 @@ def record(state, rules, request, npc_available, text):
         raise ValueError("NPC has conflicting pending event")
     # Pilot permits only ungated routes: PC-earned route knowledge is not NPC knowledge.
     config = dict(rules["spatial"], edges=[e for e in rules["spatial"]["edges"]
-                  if not e.get("requires_flags") and not e.get("opens") and not e.get("closes")])
+                  if not e.get("requires_flags") and not e.get("excludes_flags") and not e.get("opens") and not e.get("closes")])
     route = spatial.route(config, origin, destination, state["time"], [])
     if not route or not route["seconds"]:
         raise ValueError("no reviewed NPC route")
