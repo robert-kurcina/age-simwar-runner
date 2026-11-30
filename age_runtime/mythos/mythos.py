@@ -250,6 +250,11 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
                         "concerns": dxd_conditions.initial(derived["pc"]["attributes"]),
                         "inactive_major_attributes": {key: derived[key]["attributes"] for key in inactive_names},
                         "inactive_major_bodies": {key: derived[key] for key in inactive_names}}
+        if rules.get("drama_dice"):
+            if "pacing" not in state:
+                raise ValueError("Drama Dice require Scene and Spotlight pacing")
+            from age_runtime.core import dxd_drama
+            state["dxd"]["drama"] = dxd_drama.initial()
         if rules.get("native_hitpoints"):
             state["dxd"]["hitpoints"] = dxd_hitpoints.initial(derived["pc"]["physical"]["base_hitpoints"])
         if rules.get("native_injury"):
