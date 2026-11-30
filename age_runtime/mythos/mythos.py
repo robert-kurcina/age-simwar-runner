@@ -758,7 +758,40 @@ def _step(state, rules, action, proposal=None, commitment=None):
     if action == "await_assistance":
         reason = activity_segment(state, rules, a["duration_seconds"], "incapacitated")
         return finish_activity(state, rules, action, a, reason != "character_death", reason)
-    if "spatial" in rules and a["route"]["seconds"]:
+    if "spatial" in rules and a["route"]["seconds"] and rules["spatial"].get("sequential_travel"):
+        # Opt-in source-bound semantics preserve legacy checkpoint replay.
+        departure = state["time"]
+        completed = [state["location"]]
+        grades = []
+        seconds = 0
+        reason = None
+        for edge in spatial.trip_edges(rules["spatial"], a["route"]):
+            if not spatial.edge_available(edge, datetime.fromisoformat(state["time"]), state["flags"]):
+                reason = "route_closed"
+                break
+            cost = spatial.edge_seconds(edge)
+            if clock:
+                reason = activity_segment(state, rules, cost, "travel",
+                                          travel_exclusions=edge.get("excludes_flags", ()))
+            else:
+                arrival = datetime.fromisoformat(state["time"]) + timedelta(seconds=cost)
+                advance_events(state, rules, arrival, in_transit=True)
+                state["time"] = arrival.isoformat()
+                if any(flag in state["flags"] for flag in edge.get("excludes_flags", [])):
+                    reason = "route_closed"
+            if reason:
+                break
+            state["location"] = edge["to"]
+            completed.append(edge["to"])
+            grades.append(edge["terrain"])
+            seconds += cost
+        if seconds:
+            state["transitions"].append({"turn": state["turn"], "start": departure,
+                "arrival": (datetime.fromisoformat(departure) + timedelta(seconds=seconds)).isoformat(),
+                "nodes": completed, "seconds": seconds, "minutes": seconds / 60, "terrain": grades})
+        if reason:
+            return finish_activity(state, rules, action, a, False, reason, proposal)
+    elif "spatial" in rules and a["route"]["seconds"]:
         departure = state["time"]
         arrival = datetime.fromisoformat(departure) + timedelta(seconds=a["route"]["seconds"])
         travel_exclusions = spatial.exclusion_flags(rules["spatial"], a["route"])
