@@ -188,7 +188,9 @@ def validate_propositions(rules):
             raise ValueError("invalid initial knowers")
 
 def registry(state, rules):
-    return {**rules.get("propositions", {}), **state.get("dynamic_propositions", {})}
+    from age_runtime.mythos import improvisation
+    return {**rules.get("propositions", {}), **state.get("dynamic_propositions", {}),
+            **improvisation.observation_registry(state, rules)}
 
 def establish_hypothesis(state, rules, request, npc_available):
     """A proposition under consideration, never an established world fact."""
@@ -252,6 +254,8 @@ def sources(state, rules, actor, pid):
     result = []
     if actor in spec["initial_knowers"]:
         result.append({"kind": "hypothesis_origin", "id": spec["source"]} if spec["kind"] == "hypothesis" else {"kind": "authored_access"})
+    if actor == "pc" and "observation_source" in spec:
+        result.append({"kind": "earned_observation", "id": pid})
     if actor == "pc" and spec.get("flag") in state["flags"]:
         result.append({"kind": "earned", "flag": spec["flag"]})
     for e in state.get("dialogue", []):
@@ -287,7 +291,7 @@ def proposition_projection(state, rules, participants):
                 actors[actor]["account_ids"] = [e["id"] for e in received]
         if actors:
             result.append({"id": pid, "text": spec["text"], "kind": spec["kind"],
-                           "established": spec.get("flag") in state["flags"], "actors": actors})
+                           "established": "observation_source" in spec or spec.get("flag") in state["flags"], "actors": actors})
     return result
 
 def relational_projection(state, participants):
