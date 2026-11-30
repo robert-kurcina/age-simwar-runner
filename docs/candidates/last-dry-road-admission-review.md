@@ -49,3 +49,23 @@ Source owner: `robert-kurcina/vault-sarnalen` commit `009cb52ab896097b4eeaa33408
 | Book VII Assuaging Stress (3452), Rallying (3450), Shock Test (4988) | Voluntary self-regulation is supported; GM may award contextual +1/+2 DM. Rally is distinct. Unexpected behavior can qualify for Shock, with significance adjudicated in context. No automatic Fear for unfamiliar fauna. |
 
 Remaining: complete profile cost and eligibility review, exact ordinary Interaction authority, Fear! source and period engineering verification, author recovery interpretation, publication review and complete terminal rehearsals. This correction does not admit the scenario or change runtime recovery rules.
+
+## Profile affordability and engineering review — 2026-11-30
+
+Native source: vault-sarnalen revision `009cb52ab896097b4eeaa33408426b1e85db91bb`, Book III SL_SKILL_SOURCES_CHARACTER_CREATION, SL_AGE_SKILLPOINTS, SL_2048, SL_2052; Book IV detailed Skill and disability entries. Linear purchase audit of the listed positive Skills only (not a complete chargen reconstruction):
+
+| Profile | Age | Age pool | Listed cost | Unallocated |
+|---|---:|---:|---:|---:|
+| Walter | 34 | 26 | 19 | 7 |
+| Ruth | 30 | 25 | 22 | 3 |
+| Mercer | 45 | 29 | 15 | 14 |
+| Arthur | 24 | 24 | 7 | 17 |
+| Edith | 38 | 27 | 9 | 18 |
+
+Costs use Craft 2, Labor 1, Reasoning 4, Discipline 3, Medic 3, Persuade 2, Leadership 3. No disability credits, PML, or rank bonuses needed; no level exceeds 3. Do not interpret the remaining pool as awarded spendable runtime currency. Record professional/background/ordinary-life sources and check derived KNO/INT DM limits before declaring full legality. Craft 3 also requires a Goods/quality selection review. Book III's standard local heroic age budget is a conservative comparison, not a claim of an independently established Fear! generation package.
+
+Detailed Book IV Bond (5976) requires a named person and Respect/Friendship/Romance type; Emotional (6094) requires a specified topic category and named subject; Selfless (6550) requires a named Assembly or Belief. Ruth's Residents target is not established as either. Do not invent an assembly simply to preserve a trait, apply damage-transfer mechanics, or grant disability credits. Author review/candidate correction required; changing the trait may change intrinsic minStress and requires regression review. Keep ordinary compassion distinct from a mechanical disability.
+
+Historical screening: contemporary American drainage pumping is supported by the 1921 report [Land-drainage methods in America](https://paperspast.natlib.govt.nz/parliamentary/AJHR1921-I-II.2.1.4.9/1); the [Historic New Orleans Collection](https://hnoc.org/publishing/first-draft/pumps-built-and-sank-city-new-orleans) documents pre-1927 drainage pumps and debris-handling designs. These establish era plausibility, not the specific fictional Maine installation or safe hand clearance. Adopt only a bounded authored premise for review: a screened drainage intake accessible from an elevated dry maintenance platform, functioning pumping plant conditional on adequate inflow, obstruction removable without entering water or contacting moving machinery. Mercer authorizes only that bounded work; if access or safety fails, stop and reconsider. Exact equipment, clearance duration, flood clock and drainage capacity remain authored abstractions, not historical predictions. No actual operational safety certification or assertion that clearing any screen necessarily restores drainage. Further targeted rack/clearance evidence required before R4 closes.
+
+R1 affordability established; full legality remains open. R4 era plausibility established; exact installation review remains open. No changes to runtime or candidate profile data in this audit.
