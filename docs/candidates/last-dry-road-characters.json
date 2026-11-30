@@ -406,6 +406,77 @@
         }
       },
       "expected_intrinsic_min_stress": 2
+    },
+    "daughter": {
+      "name": "Alice Shaw",
+      "role": "NPC",
+      "objective": "Help prepare the refuge, then decide whether to return for her mother; wants her mother to keep her livelihood and dignity.",
+      "access": "Public paths and refuge; no station or medical authority.",
+      "attributes": {
+        "CCA": 6,
+        "RCA": 6,
+        "REF": 8,
+        "INT": 8,
+        "KNO": 7,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "body": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 8,
+          "KNO": 7,
+          "PRE": 8,
+          "POW": 7,
+          "STR": 7,
+          "FOR": 7
+        },
+        "stature": 47,
+        "build": 48,
+        "trade": "Service",
+        "affinity": "KNO"
+      },
+      "profile": {
+        "background": {
+          "age_years": 19,
+          "current_region": "Maine, United States",
+          "current_settlement": "Fictional coastal settlement",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Resident",
+          "professional_rank": 0,
+          "attribute_profile": "daughter",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Labor > Household": 1,
+            "Discipline": 1
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Household possessions; no station authority.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "daughter",
+          "derived_attributes": "runtime"
+        }
+      },
+      "expected_intrinsic_min_stress": 0
     }
   },
   "review": {
