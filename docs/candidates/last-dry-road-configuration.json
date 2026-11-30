@@ -7,12 +7,13 @@
     "Provisional authored local observation of connected growth contracting after disturbance uses native Shock (Surprise), not automatic Fear from unfamiliar fauna. No attack, diagnosis or new biological mechanism inferred.",
     "A route closure interrupts PC travel at the next clock boundary and retains the last completed node; no partial position or injury is inferred. A closure at the exact arrival boundary takes precedence. Occupational costs and native specializations remain provisional.",
     "Assuaging is voluntary safe quiet activity, not a new automatic Stress bonus. Mercer's one-time offered and accepted Leadership support is a provisional reviewed interaction. Index Minutes is piloted as nearest nonnegative R10 duration index; temporary floor relief ends with the episode. Author interpretation required before general activation.",
-    "Reviewed local survey establishes only time spent observing the accessible surroundings, not new routes, safety guarantees or clues. Actual dialogue and acknowledged agreements can record voluntary arrangements; GM review must ground consent and emotional effects in the actual exchange. Independent NPC travel remains distinct from preparation."
+    "Reviewed local survey establishes only time spent observing the accessible surroundings, not new routes, safety guarantees or clues. Actual dialogue and acknowledged agreements can record voluntary arrangements; GM review must ground consent and emotional effects in the actual exchange. Independent NPC travel remains distinct from preparation.",
+    "Calm practical reassurance uses Persuade for the agreement, not Discipline: Discipline concerns self-control and may be Ameliorative, but does not confer authority over another actor's choice."
   ],
   "story": {
     "story_config": {
       "title": "The Last Dry Road",
-      "version": "draft-10",
+      "version": "draft-11",
       "setting": {
         "time_period": "1927",
         "date_range": "October 24, 1927",
@@ -878,7 +879,7 @@
       "assist_household": {
         "practical_reassurance": {
           "attribute": "PRE",
-          "skill": "Discipline",
+          "skill": "Persuade",
           "tn": 7,
           "significance": "important",
           "decision": true,
