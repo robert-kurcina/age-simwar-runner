@@ -255,7 +255,8 @@ class LastDryRoadReliefTests(unittest.TestCase):
             self.assertEqual(state["dxd"]["skills"]["Medic > First aid"], 2)
             self.assertEqual(state["dxd"]["skills"]["Persuade"], 2)
             self.assertNotIn("Craft > Pump maintenance", state["dxd"]["skills"])
-            self.assertEqual(state["dxd"]["concerns"]["min_stress"], 2)
+            self.assertEqual(state["dxd"]["concerns"]["min_stress"], 1)
+            self.assertNotIn("[Selfless > Residents]", state["dxd"]["traits"])
             ids = {a["id"] for a in mythos.options(state, self.rules)}
             self.assertFalse(ids & {"clear_intake", "consult_mercer", "inspect_intake",
                                     "relief_inspect_intake", "move:Intake Platform"})
