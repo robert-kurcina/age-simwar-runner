@@ -10,7 +10,7 @@
   "story": {
     "story_config": {
       "title": "The Last Dry Road",
-      "version": "draft-2",
+      "version": "draft-3",
       "setting": {
         "time_period": "1927",
         "date_range": "October 24, 1927",
@@ -736,7 +736,32 @@
         "Workers' Row": "The workers' homes stand near the low road.",
         "High Road Refuge": "Higher ground offers a place to rest."
       },
-      "pressure": []
+      "pressure": [],
+      "initial_frame": "station",
+      "frames": {
+        "station": {
+          "locations": [
+            "Station Yard",
+            "Intake Platform"
+          ],
+          "background": "Station work and observation of the intake."
+        },
+        "residents": {
+          "locations": [
+            "Workers' Row"
+          ],
+          "background": "Residents consider their options and make arrangements."
+        },
+        "refuge": {
+          "locations": [
+            "High Road Refuge"
+          ],
+          "background": "High ground, arrival confirmation and recovery."
+        }
+      }
+    },
+    "pacing": {
+      "target_spotlights": 12
     }
   }
 }
