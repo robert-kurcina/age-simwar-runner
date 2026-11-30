@@ -5,12 +5,13 @@
     "One maintenance protagonist initially; relief profile deferred pending separate permission binding.",
     "Edith can independently travel on the ungated high route using reviewed GM NPC travel; confirm her actual arrival locally. Daughter not modeled as an actor; no household rescue or casualty claim.",
     "Provisional authored local observation of connected growth contracting after disturbance uses native Shock (Surprise), not automatic Fear from unfamiliar fauna. No attack, diagnosis or new biological mechanism inferred.",
-    "A route closure interrupts PC travel at the next clock boundary and retains the last completed node; no partial position or injury is inferred. A closure at the exact arrival boundary takes precedence. Occupational costs and native specializations remain provisional."
+    "A route closure interrupts PC travel at the next clock boundary and retains the last completed node; no partial position or injury is inferred. A closure at the exact arrival boundary takes precedence. Occupational costs and native specializations remain provisional.",
+    "Assuaging is voluntary safe quiet activity, not a new automatic Stress bonus. Mercer's one-time offered and accepted Leadership support is a provisional reviewed interaction. Index Minutes is piloted as nearest nonnegative R10 duration index; temporary floor relief ends with the episode. Author interpretation required before general activation."
   ],
   "story": {
     "story_config": {
       "title": "The Last Dry Road",
-      "version": "draft-7",
+      "version": "draft-8",
       "setting": {
         "time_period": "1927",
         "date_range": "October 24, 1927",
@@ -283,6 +284,32 @@
           },
           "reaction": "The unexpected movement interrupts your composure for a moment."
         }
+      },
+      {
+        "id": "assuage_high",
+        "label": "Take time to collect yourself in safety, in whatever manner you choose",
+        "location": "High Road Refuge",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "quiet",
+        "safe": true,
+        "repeatable": true
+      },
+      {
+        "id": "accept_mercer_support",
+        "label": "Accept Mercer's offer to talk through what you witnessed",
+        "location": "Station Yard",
+        "npc": "foreperson",
+        "minutes": 20,
+        "interval_seconds": 600,
+        "activity": "quiet",
+        "requires_flags": [
+          "intake_response_observed"
+        ],
+        "ameliorative": {
+          "skill": "Leadership"
+        },
+        "discovery": "Mercer listens and offers reassurance without claiming to understand the unusual movement."
       }
     ],
     "events": [

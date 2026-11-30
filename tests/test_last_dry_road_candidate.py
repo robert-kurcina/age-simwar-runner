@@ -168,3 +168,42 @@ class LastDryRoadCandidateTests(unittest.TestCase):
             self.assertGreaterEqual(state["dxd"]["concerns"]["stress"], 2)
             self.assertIn("intake_response_observed", state["flags"])
             mythos.verify(state)
+
+    def test_voluntary_support_and_assuaging_preserve_intrinsic_floor(self):
+        with patch.object(mythos, "load", self.load):
+            for seed in range(1, 41):
+                state = mythos.initial(self.sid, seed)
+                state = mythos.step(state, "inspect_intake")
+                state = mythos.step(state, "wait:60")
+                state = mythos.step(state, "observe_intake_response")
+                state = mythos.narrative_step(state, {
+                    "kind": "resolve_morale", "dice": {"favor": 0, "drama": 0}})
+                if state["dxd"]["concerns"]["stress"] >= 5:
+                    break
+            else:
+                self.fail("no eligible stressed protagonist in bounded seed search")
+            old = state["dxd"]["concerns"]["stress"]
+            traits = copy.deepcopy(state["dxd"]["traits"])
+            self.assertNotIn("accept_mercer_support", state["used"])
+            after = mythos.step(state, "accept_mercer_support")
+            support = after["last_result"]["ameliorative"]
+            self.assertEqual(support["source"], "foreperson")
+            self.assertEqual(support["duration_index"], 3)
+            self.assertEqual(support["stress_removed"], 3)
+            self.assertEqual(after["dxd"]["concerns"]["stress"], old - 3)
+            self.assertEqual(after["dxd"]["concerns"]["min_stress"], 2)
+            self.assertEqual(after["dxd"]["traits"], traits)
+            self.assertFalse(any(a["id"] == "accept_mercer_support"
+                                 for a in mythos.options(after, self.rules)))
+            recovered = mythos.step(after, "assuage_high")
+            self.assertLessEqual(recovered["dxd"]["concerns"]["stress"], old - 3)
+            self.assertGreaterEqual(recovered["dxd"]["concerns"]["stress"], 2)
+            mythos.verify(recovered)
+
+    def test_ameliorative_configuration_rejects_unowned_skill(self):
+        rules = copy.deepcopy(self.rules)
+        action = next(a for a in rules["actions"] if a["id"] == "accept_mercer_support")
+        action["ameliorative"]["skill"] = "Banter"
+        from age_runtime.mythos import morale_support
+        with self.assertRaises(ValueError):
+            morale_support.validate_recovery(rules)
