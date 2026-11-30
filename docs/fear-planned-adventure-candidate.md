@@ -2,6 +2,12 @@
 
 Status: author-review design candidate, not a registered scenario or completed evidence review. This public design sketch contains newly authored fictional circumstances and public runner design references, not private setting-source excerpts. A private executable candidate and independently chosen evidence requirements must be reviewed before registration.
 
+## Current readiness — 2026-11-30
+
+The [controlling Phase II queue](../PLAN_NARRATIVE.md#exclusive-active-phase-ii-queue--author-approved-2026-11-30) supersedes the older draft checkpoints below. Draft-7 exists in public authored review form, with seven passing component regressions; #415 Tests 46480065430 and bundle 46480065419 passed. Native profiles, independent Edith arrival, conditional route closure, sequential PC traversal, early clearance, private environmental context and optional Shock/safe recovery are mechanically exercised. No playable admission, complete contrasting terminal rehearsal, alternative relief profile or independent source/literary approval is claimed. Older draft notes retain historical limitations and next steps as evidence, not current queues.
+
+Remaining: one bounded native emotional recovery/support increment, distinct Ruth Bennett profile, practical and interpersonal affordances, pinned source/period/native review and explicit admission, then contrasting complete terminal rehearsals. No broader mechanics expansion unless an actual material gap requires it. Actual LLM experience belongs to Phase III. Do not treat public candidate source as blanket authorization to publish private vault material.
+
 ## Experimental question
 
 Can a short Fear! adventure produce meaningful psychological duress through a consequential professional obligation, an endangered community, independent nonhuman behavior and conflicting uses of limited time, while allowing competent intervention, earned relief and withdrawal? Use native DXD rather than a new horror subsystem. Distinguish this from Boothbay's journalist-led investigation: an identifiable practical task is available at opening, and evidence is valuable principally because it informs action.
