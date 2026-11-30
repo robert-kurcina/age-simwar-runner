@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 
-from age_runtime.mythos import improvisation, mythos
+from age_runtime.mythos import improvisation, mythos, epistemic
 
 
 class MysteryImprovisationTests(unittest.TestCase):
@@ -83,6 +83,28 @@ class MysteryImprovisationTests(unittest.TestCase):
                          [{"id":"obs:response", "text":"The sample vibrates."}])
         with self.assertRaises(ValueError):
             self.establish(**dict(request, id="obs:duplicate"))
+        self.assertEqual(epistemic.registry(self.state, self.rules)["obs:response"]["kind"], "fact")
+        self.assertTrue(epistemic.sources(self.state, self.rules, "pc", "obs:response"))
+        self.assertFalse(epistemic.sources(self.state, self.rules, "hale", "obs:response"))
+        self.establish(operation="evidence", thread="wet_ecology", proposition="obs:response", basis="Relevant observation")
+        self.commit(id="law:range", property="range", prior=["law:response"], evidence=["obs:response"])
+        self.assertEqual(improvisation.projection(self.state, self.rules)["evidence"][0]["kind"], "fact")
+
+    def test_context_draw_preserves_selection_and_replay(self):
+        self.create()
+        categories = improvisation.suggested_categories(self.state, self.rules, "myst:resonance")
+        self.assertEqual(categories.count("discovery"), 2)
+        with self.assertRaises(ValueError):
+            self.establish(operation="context_draw", thread="myst:resonance", turn=self.state["turn"], categories=["revelation"])
+        self.establish(operation="context_draw", thread="myst:resonance", turn=self.state["turn"], categories=categories)
+        before = improvisation.projection(self.state, self.rules)["stimuli"]
+        self.commit()
+        after = improvisation.projection(self.state, self.rules)
+        self.assertEqual(before, after["stimuli"])
+        self.assertEqual(after["context_draw_categories"]["myst:resonance"].count("phenomenon"), 2)
+        with self.assertRaises(ValueError):
+            self.establish(operation="draw", thread="myst:resonance", category="event", turn=self.state["turn"])
+        mythos.verify(self.state)
 
     def test_batch_atomicity(self):
         before = copy.deepcopy(self.state)
