@@ -7,10 +7,11 @@ import age_runtime.mythos.mythos as mythos
 class MythosTrialTests(unittest.TestCase):
     def test_catalog(self):
         c = {x["id"]: x for x in game.catalog()}
-        self.assertEqual(len(c["mythos"]["scenarios"]), 3)
+        self.assertEqual(len(c["mythos"]["scenarios"]), 4)
         entries = {x["id"]: x for x in c["mythos"]["scenarios"]}
         self.assertNotIn("boothbay", entries)
         self.assertEqual(entries["boothbay-expanded"]["title"], "Boothbay")
+        self.assertIn("boothbay-integrated", entries)
         self.assertEqual(mythos.load("boothbay")[1]["version"], 113)
         self.assertIn("civic-recovery", c)
 
