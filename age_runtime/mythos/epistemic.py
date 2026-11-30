@@ -72,7 +72,7 @@ def record(state, rules, request, npc_available):
         known = sources(state, rules, speaker, pid)
         if not known:
             raise ValueError("speaker lacks proposition access")
-        if speaker != "pc" and spec["kind"] != "hypothesis" and not sources(state, rules, "pc", pid):
+        if speaker != "pc" and spec["kind"] != "hypothesis" and "npc_observation_source" not in spec and not sources(state, rules, "pc", pid):
             raise ValueError("new canonical disclosures require authored action")
         listener_stance = request.get("listener_stance", "unstated")
         if listener_stance not in ("unstated", "believes", "doubts", "disbelieves", "unknown"):
@@ -137,6 +137,11 @@ def record_testimony(state, rules, request, npc_available):
         o = next((o for o in state.get("action_observations", []) if o["id"] == sid and o["npc"] == speaker), None)
         if not o:
             raise ValueError("speaker lacks observation")
+    elif kind == "npc_discovery":
+        spec = registry(state, rules).get(sid) if isinstance(sid, str) else None
+        if not spec or "npc_observation_source" not in spec or speaker not in spec["initial_knowers"]:
+            raise ValueError("speaker lacks own completed discovery")
+        metadata.update(proposition=sid, asserts=True)
     elif kind == "claim":
         c = next((c for c in ledger if c["id"] == sid and speaker in (c["speaker"], c["listener"])), None)
         if not c:
@@ -253,7 +258,10 @@ def sources(state, rules, actor, pid):
     spec = registry(state, rules)[pid]
     result = []
     if actor in spec["initial_knowers"]:
-        result.append({"kind": "hypothesis_origin", "id": spec["source"]} if spec["kind"] == "hypothesis" else {"kind": "authored_access"})
+        if "npc_observation_source" in spec:
+            result.append({"kind": "npc_discovery", "id": pid})
+        else:
+            result.append({"kind": "hypothesis_origin", "id": spec["source"]} if spec["kind"] == "hypothesis" else {"kind": "authored_access"})
     if actor == "pc" and "observation_source" in spec:
         result.append({"kind": "earned_observation", "id": pid})
     if actor == "pc" and spec.get("flag") in state["flags"]:
@@ -291,7 +299,7 @@ def proposition_projection(state, rules, participants):
                 actors[actor]["account_ids"] = [e["id"] for e in received]
         if actors:
             result.append({"id": pid, "text": spec["text"], "kind": spec["kind"],
-                           "established": "observation_source" in spec or spec.get("flag") in state["flags"], "actors": actors})
+                           "established": "observation_source" in spec or "npc_observation_source" in spec or spec.get("flag") in state["flags"], "actors": actors})
     return result
 
 def relational_projection(state, participants):
