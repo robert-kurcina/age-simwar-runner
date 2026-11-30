@@ -134,14 +134,16 @@ def validate_request(state, rules, request):
         if request["status"] not in ("open", "dormant", "resolved", "abandoned"):
             raise ValueError("invalid mystery lifecycle status")
         _text(request["basis"])
-        _refs(request["evidence"], thread_evidence(state, rules, request["thread"]))
+        _refs(request["evidence"], thread_evidence(state, rules, request["thread"]), LIMIT + len(rules.get("propositions", {})))
         _refs(request["commitments"], {key for key, c in commitments.items() if c["thread"] == request["thread"]})
         current = lifecycle(state, rules, request["thread"])
-        if current["status"] == request["status"]:
-            raise ValueError("mystery status unchanged")
+        if set(request["evidence"]) != thread_evidence(state, rules, request["thread"]):
+            raise ValueError("review must acknowledge all currently associated earned evidence")
+        if current["status"] == request["status"] and not current["unreviewed_evidence"]:
+            raise ValueError("mystery review has no new evidence or status change")
         if request["status"] == "resolved" and not request["evidence"]:
             raise ValueError("resolution requires acquired evidence")
-        if current["status"] == "resolved" and request["status"] == "open" and not set(request["evidence"]) - set(current["reviewed_evidence"]):
+        if current["status"] == "resolved" and request["status"] != "resolved" and (request["status"] != "open" or not set(request["evidence"]) - set(current["reviewed_evidence"])):
             raise ValueError("reopening a resolved mystery requires newly associated evidence")
     elif op == "discover":
         _id(request["id"], "obs")
@@ -232,7 +234,7 @@ def callback_candidates(state, rules, threads, links):
             if tid not in pair:
                 continue
             other = pair[1] if pair[0] == tid else pair[0]
-            shared = known[tid] & known[other]
+            shared = known[tid] & known[other] & set(row["unreviewed_evidence"])
             if shared:
                 result.append({"thread": tid, "kind": "shared_evidence", "related": other,
                                "evidence": sorted(shared)})
