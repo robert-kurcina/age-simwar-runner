@@ -3604,6 +3604,129 @@
     "sleep_location": "Sailor's Rest Boarding House",
     "sleep_cost_cents": 150
   },
+  "mystery_graph": {
+    "version": 1,
+    "threads": {
+      "missing_person": {
+        "question": "What happened to the missing people, and which records actually concern the same person?",
+        "depth": "personal",
+        "evidence": [
+          "badge_found",
+          "eleanor_disappearance",
+          "register_discrepancy",
+          "call_report"
+        ],
+        "related": [
+          "human_changes",
+          "communications"
+        ],
+        "clocks": [
+          "medical_scrutiny"
+        ],
+        "review": "Do not conflate Eleanor's brother with the census taker. Compare identities and dates; a voice is not identification. Preserve unresolved disappearance."
+      },
+      "human_changes": {
+        "question": "What explains reported physiological changes?",
+        "depth": "ecological",
+        "evidence": [
+          "eleanor_changes",
+          "medical_report",
+          "ecological_account_basis"
+        ],
+        "related": [
+          "missing_person",
+          "wet_ecology"
+        ],
+        "clocks": [
+          "medical_scrutiny"
+        ],
+        "review": "A report is not diagnosis; distinguish exposure, symbiosis and ordinary illness. No universal infection or instant transformation."
+      },
+      "wet_ecology": {
+        "question": "How do the observed coastal organisms and altered animals interact?",
+        "depth": "ecological",
+        "evidence": [
+          "tide_inference",
+          "catch_observation",
+          "ecological_account_basis",
+          "kelp_signal",
+          "crab_transport",
+          "pack_observation"
+        ],
+        "related": [
+          "human_changes",
+          "communications"
+        ],
+        "clocks": [
+          "fragment_dispersal",
+          "pack_foraging",
+          "local_precaution"
+        ],
+        "review": "Compare wet and detached tissue, timing and habitat. Association is not causal proof. Consider implications for infrastructure and trade."
+      },
+      "communications": {
+        "question": "What accounts for the reported disconnected-circuit voice and the contradictory record?",
+        "depth": "technological",
+        "evidence": [
+          "call_report",
+          "register_discrepancy"
+        ],
+        "related": [
+          "missing_person",
+          "wet_ecology"
+        ],
+        "clocks": [],
+        "review": "Revisit records if independent evidence becomes available; neither Q-Shift nor caller identity is established by this report."
+      }
+    }
+  },
+  "fear_cascades": {
+    "version": 1,
+    "nodes": {
+      "medical_scrutiny": {
+        "domain": "institution",
+        "actor": "Chief Burroughs / municipal administration",
+        "basis": "Hale's findings actually reported and acknowledged; the chief has committed to inquiry.",
+        "gm_review": "Treat scrutiny as inquiry, not confirmation of alien cause. Determine what the chief learns, whether he has authority and reason to refer it, and whether any competing party has learned of it. No automatic federal response."
+      },
+      "warning_arrangements": {
+        "domain": "disclosure",
+        "actor": "Eleanor",
+        "basis": "Agreed warning arrangement following a successful conversation.",
+        "gm_review": "Warnings reach only people she can actually contact. Their awareness is not proof or universal public knowledge."
+      },
+      "local_precaution": {
+        "domain": "institution",
+        "actor": "Vane's crew",
+        "basis": "Captain's accepted precaution concerning the catch.",
+        "gm_review": "Held specimens remain available only under existing access and custody rules; no automatic scientific conclusion."
+      },
+      "fragment_dispersal": {
+        "domain": "ecology",
+        "actor": "Knuckle Crabs",
+        "basis": "Established migration along moist habitat; dispersal can be interrupted by a barrier.",
+        "gm_review": "No coordinated intention; respect moisture, distance and actual fragment transport."
+      },
+      "pack_foraging": {
+        "domain": "ecology",
+        "actor": "Ravelhounds",
+        "basis": "Established local presence and landward prey-associated dispersal.",
+        "gm_review": "Predators may forage independently of the PC. Do not infer attack, teleportation, or pursuit."
+      },
+      "crew_route": {
+        "domain": "institution",
+        "actor": "Vane's crew",
+        "basis": "Agreed landing precaution.",
+        "gm_review": "Crew changes its own route; no presumption that other boats follow."
+      },
+      "detour_notice": {
+        "domain": "disclosure",
+        "actor": "Elias",
+        "basis": "Agreed local detour.",
+        "gm_review": "Only actual recipients know the warning; no blanket safety."
+      }
+    }
+  },
   "event_clocks": {
     "official_attention": {
       "name": "Official attention",

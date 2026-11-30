@@ -54,6 +54,8 @@ def validate_dated(rules):
 
 
 def validate(rules):
+    from age_runtime.mythos import fear_cascades
+    fear_cascades.validate(rules)
     locations = set(rules["locations"])
     actions = {a["id"] for a in rules["actions"]}
     for key, cfg in rules.get("event_clocks", {}).items():

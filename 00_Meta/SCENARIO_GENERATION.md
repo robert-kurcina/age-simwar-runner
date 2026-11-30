@@ -106,3 +106,9 @@ Optional `agreements` maps stable IDs to description, consent (two actor IDs map
 ### Runtime negotiation
 
 Opt in with `"dynamic_negotiation": true` and existing validated resource_transfers. Runtime terms select a nonempty unique list of transfer IDs involving exactly the two participants and a future Turn-boundary due_minute within the horizon. Proposer consents to own proposal; recipient alone accepts, rejects or counters it. No resource mutation until settlement; pending proposals expire, committed ones settle atomically or default. Commands and outcomes replay in external state. Terms are scenario-bounded; no new stock types, freeform deltas, debt, withdrawal or implicit political effects. Authored agreements retain their original resolution order; dynamic agreements settle afterward in ID order.
+
+## Fear! scientific horror and causal cascades
+
+For Fear! scenarios use [the causal cascade contract](../docs/fear-causal-cascades.md). Configure independent alien ecology, competing co-opted interests, actual disclosure and proportionate historically grounded institutional response. Use existing delayed clocks, prerequisites, exclusions and visibility; record actual causal basis and GM review per node. Do not equate writing an account with delivering it, or delivery with corroboration. Preserve scientific naturalism and player-dependent consequences.
+
+For Fear!, follow the [scientific mystery doctrine](../docs/fear-mystery-doctrine.md): explicitly establish Frame and dated baseline, canonical mechanism, manifestations, interpretations and limitations. Configure reviewed mystery threads using existing proposition and clock references; do not treat related threads as established causation. No invented Shift semantics or inherently unknowable explanation.
