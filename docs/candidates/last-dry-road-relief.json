@@ -1,6 +1,6 @@
 {
-  "status": "Unregistered alternative Pivoton review inputs; compile against draft-13; no catalog registration.",
-  "base_version": "draft-13",
+  "status": "Unregistered alternative Pivoton review inputs; compile against draft-14; no catalog registration.",
+  "base_version": "draft-14",
   "profile": "relief",
   "protagonist": {
     "role": "Relief worker",
