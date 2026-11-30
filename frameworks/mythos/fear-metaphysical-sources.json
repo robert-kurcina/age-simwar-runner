@@ -1,7 +1,7 @@
 {
   "version": 1,
   "setting": "Fear!",
-  "authority": "Reviewed source references and admission limits. No independent mechanics, manifestations or cross-Frame travel rules.",
+  "authority": "Reviewed Fear! premises and SH44SER traversal doctrine; per-entry sources override the default Fear! source. No independent mechanics or travel permissions.",
   "source": {
     "repository": "robert-kurcina/vault-fear",
     "path": "book-rewrite/02_Master_Manuscript_Entries/01_Setting_and_Cosmology.md",
@@ -26,6 +26,92 @@
     "q_shift": {
       "label": "Q-Shift",
       "authority": "documented-premise",
+      "section": "Reading the Distinction / Q-Shifting",
+      "established": [
+        "Traversal between Frame Parallels follows harmonic affinity rather than a requested historical date.",
+        "Personal and technological traversal may respond to different harmonic conditions.",
+        "The origin Frame is not overwritten; successful embodied traversal preserves Being continuity."
+      ],
+      "limits": [
+        "An address alone does not establish accessibility or safe arrival.",
+        "Repeated traversal risks Discordance.",
+        "Exact costs and Discordance severity procedures are not established here."
+      ],
+      "use": "Establish the actual carrier, destination relation, access and consequences; no automatic player traversal.",
+      "source": {
+        "repository": "robert-kurcina/vault-sh44ser",
+        "path": "02_Metaphysics/01_Metaphysics/04_Frame_Parallels/17_T-Shifting_Q-Shifting.md",
+        "blob_sha": "b3f0300379a3ff63c10bea8860d0d10cea1e4547"
+      }
+    },
+    "t_shift": {
+      "label": "T-Shift",
+      "authority": "documented-premise",
+      "section": "T-Shifting / T-Shifting and Paradox",
+      "established": [
+        "Historically constrained Q-Shifting targets a Time Coordinate or significant event.",
+        "The destination is another Frame; changes there do not overwrite the origin."
+      ],
+      "limits": [
+        "Historical similarity is not identity or guaranteed prediction.",
+        "No ordinary grandfather paradox or origin-history reset.",
+        "Traversal requires actual capability and harmonic suitability."
+      ],
+      "use": "Use historically displaced evidence only with reviewed provenance; no rollback of established play.",
+      "source": {
+        "repository": "robert-kurcina/vault-sh44ser",
+        "path": "02_Metaphysics/01_Metaphysics/04_Frame_Parallels/17_T-Shifting_Q-Shifting.md",
+        "blob_sha": "b3f0300379a3ff63c10bea8860d0d10cea1e4547"
+      }
+    },
+    "g_shift": {
+      "label": "G-Shift",
+      "authority": "documented-premise",
+      "section": "Reading the Distinction / Gate Shift",
+      "established": [
+        "Maintains a shared physical partition; a partially crossed body remains one material system.",
+        "GL, GQ, GT and GTQL express the actual spatial, Frame and historical destination constraints.",
+        "Generalized G-Shifting is GTL 15, potentially Late GTL 15."
+      ],
+      "limits": [
+        "A gate-shaped interface or repeated discrete jumps does not prove a maintained partition.",
+        "No automatic duplication or universal closure injury.",
+        "No ordinary local technology entitlement."
+      ],
+      "use": "Establish actual partition, carrier, destination and closure conditions before use.",
+      "source": {
+        "repository": "robert-kurcina/vault-sh44ser",
+        "path": "02_Metaphysics/01_Metaphysics/04_Frame_Parallels/17_T-Shifting_Q-Shifting.md",
+        "blob_sha": "b3f0300379a3ff63c10bea8860d0d10cea1e4547"
+      }
+    },
+    "l_shift": {
+      "label": "L-Shift",
+      "authority": "documented-premise",
+      "section": "Overview / Reading the Distinction",
+      "established": [
+        "Instantaneous relocation of an existing material system within one Frame Parallel."
+      ],
+      "limits": [
+        "Does not confer Q- or T-Shifting or a maintained Gate partition.",
+        "A successful Shift does not create another object or Being.",
+        "Actual destination access and capability must be established."
+      ],
+      "use": "Use only a reviewed local translocation mechanism and destination.",
+      "source": {
+        "repository": "robert-kurcina/vault-sh44ser",
+        "path": "02_Metaphysics/01_Metaphysics/04_Frame_Parallels/17_T-Shifting_Q-Shifting.md",
+        "blob_sha": "b3f0300379a3ff63c10bea8860d0d10cea1e4547"
+      }
+    },
+    "g_star_shift": {
+      "label": "G*-Shift",
+      "authority": "name-only",
+      "section": "Sources of Mystery (definition not recovered)"
+    },
+    "boothbay_q_shift": {
+      "label": "Boothbay rotating Q-Shift network",
+      "authority": "documented-premise",
       "section": "Referee-only foundation: MEMSics and Frame Parallels / Q-Shift gates",
       "established": [
         "Autonomous processes on the affected parallel formed rotating gates connecting several dozen Frame Parallels.",
@@ -37,27 +123,70 @@
         "Do not infer universal accessibility, knowledge, cause of every anomaly or an on-demand gate change.",
         "Connection rotation does not erase established organisms."
       ],
-      "use": "Boothbay's reviewed foundation may be cited; passage, manipulation or new introduction requires separately established constraints."
+      "use": "Boothbay's reviewed foundation may be cited; passage, manipulation or new introduction requires separately established constraints.",
+      "source": {
+        "repository": "robert-kurcina/vault-fear",
+        "path": "book-rewrite/02_Master_Manuscript_Entries/01_Setting_and_Cosmology.md",
+        "blob_sha": "36274674a1356843889f496d5aecc973a4623705"
+      }
     },
-    "t_shift": {
-      "label": "T-Shift",
-      "authority": "name-only",
-      "section": "Sources of Mystery"
+    "discordance": {
+      "label": "Discordance",
+      "authority": "documented-premise",
+      "section": "Institutional Organizations and Blighted Zones / Discordance",
+      "established": [
+        "Mustrum resonant with a different Frame can become disharmonic in the destination.",
+        "Continual exposure can increase Discordance and destabilize a Frame."
+      ],
+      "limits": [
+        "No universal numeric severity ladder, clock rate or automatic diagnosis is supplied.",
+        "Not every anomaly or illness is Discordance."
+      ],
+      "use": "Review actual cross-Frame exposure and local consequences; do not add automatic damage.",
+      "source": {
+        "repository": "robert-kurcina/vault-sh44ser",
+        "path": "02_Metaphysics/01_Metaphysics/04_Frame_Parallels/17_T-Shifting_Q-Shifting.md",
+        "blob_sha": "b3f0300379a3ff63c10bea8860d0d10cea1e4547"
+      }
     },
-    "g_shift": {
-      "label": "G-Shift",
-      "authority": "name-only",
-      "section": "Sources of Mystery"
+    "blighted_zones": {
+      "label": "Blighted Zones",
+      "authority": "documented-premise",
+      "section": "Blighted Frames and Blighted Zones / Natural Blighted Zones",
+      "established": [
+        "Unstable Frames can form related Blighted Zones with inadequate useful Mustrum access.",
+        "Not every Blighted Zone results from Shifter activity."
+      ],
+      "limits": [
+        "No universal size, onset timing or effect on every organism is supplied."
+      ],
+      "use": "Review the local Frame condition before establishing hazards.",
+      "source": {
+        "repository": "robert-kurcina/vault-sh44ser",
+        "path": "02_Metaphysics/01_Metaphysics/04_Frame_Parallels/17_T-Shifting_Q-Shifting.md",
+        "blob_sha": "b3f0300379a3ff63c10bea8860d0d10cea1e4547"
+      }
     },
-    "l_shift": {
-      "label": "L-Shift",
-      "authority": "name-only",
-      "section": "Sources of Mystery"
-    },
-    "g_star_shift": {
-      "label": "G*-Shift",
-      "authority": "name-only",
-      "section": "Sources of Mystery"
+    "hammer_space": {
+      "label": "Hammer-space",
+      "authority": "documented-premise",
+      "section": "Hammer-space / Quantum-Harmonic Destination Lock / Referee Procedure",
+      "established": [
+        "Storage occupies pre-existing physical regions with continuing material histories.",
+        "A qualified G-Shift lock can persist while its aperture is closed.",
+        "One stocked event does not yield unlimited copies through repeated retrieval."
+      ],
+      "limits": [
+        "No unlimited stock, arbitrary duplication or automatic misrouting.",
+        "Physical pressure, gravity, energy and environmental exchanges remain relevant.",
+        "A closed entrance does not erase its destination."
+      ],
+      "use": "Establish physical region, interface, custody, lock and operating limits.",
+      "source": {
+        "repository": "robert-kurcina/vault-sh44ser",
+        "path": "02_Metaphysics/01_Metaphysics/04_Frame_Parallels/28_Hammer_Space_Referee_Guidance.md",
+        "blob_sha": "4ef61fa91c0a0f6d85d2c689d082d8aa50cf47b1"
+      }
     }
   }
 }
