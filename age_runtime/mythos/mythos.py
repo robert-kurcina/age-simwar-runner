@@ -1074,6 +1074,9 @@ def _apply_narrative(state, rules, request):
     elif isinstance(request, dict) and request.get("kind") == "drama_award":
         from age_runtime.mythos import drama_awards
         drama_awards.record(state, request)
+    elif isinstance(request, dict) and request.get("kind") == "drama_circumstance":
+        from age_runtime.mythos import drama_awards
+        drama_awards.record_circumstance(state, rules, request)
     else:
         pacing.control(state, rules, request)
     state["history"].append({"narrative": copy.deepcopy(request)})
@@ -1098,6 +1101,8 @@ def _apply_dialogue(state, rules, request):
     if fear_behavior.constrained(state, rules):
         raise ValueError("compulsory Fear prevents ordinary dialogue until Safety")
     epistemic.record(state, rules, request, npc_available)
+    from age_runtime.mythos import pc_leverage
+    pc_leverage.record_disclosure(state, rules, state["dialogue"][-1])
     npc_time.interrupt(state, request["npc"])
     state["history"].append({"dialogue": copy.deepcopy(request)})
 

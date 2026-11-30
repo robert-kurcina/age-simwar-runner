@@ -107,7 +107,11 @@ def control(state, rules, request):
         p["spotlights"].append({"id": key, "label": label, "character": "pc",
                                 "opened_at": state["time"], "opened_turn": state["turn"],
                                 "opened_scene": p["scene"], "activities": [],
-                                **({"opened_scene_instance":scene_instance(state)} if "drama" in state["dxd"] else {}),
+                                **({"opened_scene_instance":scene_instance(state),
+                                    "opened_claim_cursor":len(state.get("dialogue", [])),
+                                    "opened_agreement_cursor":len(state.get("agreement_history", []))}
+                                   if "drama" in state["dxd"] and rules.get("pc_leverage") else
+                                   {"opened_scene_instance":scene_instance(state)} if "drama" in state["dxd"] else {}),
                                 "closed_at": None, "status": "active"})
         p["current"] = key
     elif kind in ("complete", "abandon") and set(request) == {"kind", "id"}:

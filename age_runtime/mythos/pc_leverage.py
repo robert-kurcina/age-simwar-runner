@@ -95,3 +95,15 @@ def expose(state, rules, request):
         "claim": claim["id"], "at": state["time"],
         "expires": (datetime.fromisoformat(state["time"]) +
                     timedelta(seconds=spec["spread_seconds"])).isoformat()}
+
+
+def record_disclosure(state, rules, claim):
+    """Derive first exposure from actual linked PC disclosure, not GM recall."""
+    if claim.get("speaker") != "pc" or claim.get("asserts") is not True:
+        return
+    for key, spec in sorted(rules.get("pc_leverage", {}).items()):
+        if (claim.get("proposition") == spec["proposition"]
+                and claim["listener"] != spec["target"]
+                and acquired(state, rules, key)
+                and key not in state.get("leverage_exposure", {})):
+            expose(state, rules, {"kind": "leverage_exposure", "id": key, "claim": claim["id"]})
