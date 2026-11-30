@@ -84,6 +84,7 @@ def validate_request(state, rules, request):
         "draw": {"operation", "thread", "category", "turn"},
         "context_draw": {"operation", "thread", "turn", "categories"},
         "review": {"operation", "thread", "status", "basis", "evidence", "commitments"},
+        "opportunity": {"operation", "id", "thread", "target", "capability", "label", "basis", "evidence"},
         "discover": {"operation", "id", "thread", "commitment", "source", "target", "text", "basis"},
     }
     if op not in fields or set(request) != fields[op]:
@@ -129,6 +130,32 @@ def validate_request(state, rules, request):
         _text(request["basis"])
         if any((e["thread"], e["proposition"]) == (request["thread"], request["proposition"]) for e in evidence):
             raise ValueError("evidence already linked")
+    elif op == "opportunity":
+        _id(request["id"], "opp")
+        _refs([request["thread"]], ids)
+        _text(request["label"], 100)
+        _text(request["basis"])
+        _refs(request["evidence"], thread_evidence(state, rules, request["thread"]))
+        if not request["evidence"]:
+            raise ValueError("follow-up requires acquired evidence")
+        capability = request["capability"]
+        if capability not in ("survey", "inspect_object") or capability not in rules.get("local_proposals", {}):
+            raise ValueError("unsupported follow-up capability")
+        from age_runtime.mythos import establishment, proposals
+        spec = rules["local_proposals"][capability]
+        target = request["target"]
+        if not isinstance(target, str):
+            raise ValueError("invalid follow-up target")
+        if capability == "survey" and target != state["location"]:
+            raise ValueError("survey must concern present location")
+        if capability == "inspect_object" and not proposals.object_available(establishment.local_entities(state).get(target), spec):
+            raise ValueError("object must be locally available for examination")
+        earlier = [e for e in records(state) if e["operation"] == "opportunity"]
+        if any(e["id"] == request["id"] for e in earlier):
+            raise ValueError("reuse opportunity identity")
+        prior_evidence = {pid for e in earlier if e["target"] == target and e["capability"] == capability for pid in e["evidence"]}
+        if not set(request["evidence"]) - prior_evidence:
+            raise ValueError("follow-up requires fresh evidence for this target and method")
     elif op == "review":
         _refs([request["thread"]], ids)
         if request["status"] not in ("open", "dormant", "resolved", "abandoned"):
@@ -285,6 +312,10 @@ def observation_registry(state, rules):
             for e in records(state) if e["operation"] == "discover"}
 
 
+def opportunities(state):
+    return [e for e in records(state) if e["operation"] == "opportunity"]
+
+
 def public_discoveries(state):
     return [{"id": e["id"], "text": e["text"]}
             for e in records(state) if e["operation"] == "discover"]
@@ -299,6 +330,7 @@ def projection(state, rules):
         "threads": list(threads.values()),
         "lifecycle": {tid: lifecycle(state, rules, tid) for tid in sorted(_thread_ids(rules, threads))},
         "callback_candidates": callback_candidates(state, rules, threads, links),
+        "opportunities": opportunities(state),
         "commitments": list(commitments.values()),
         "links": links,
         "evidence": [{**e, "kind": registry[e["proposition"]]["kind"],
