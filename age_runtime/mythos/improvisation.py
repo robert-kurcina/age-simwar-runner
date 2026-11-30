@@ -91,6 +91,7 @@ def validate_request(state, rules, request):
         "review": {"operation", "thread", "status", "basis", "evidence", "commitments"},
         "opportunity": {"operation", "id", "thread", "target", "capability", "label", "basis", "evidence"},
         "discover": {"operation", "id", "thread", "commitment", "source", "target", "text", "basis"},
+        "npc_discover": {"operation", "id", "thread", "commitment", "event", "text", "basis"},
     }
     if op not in fields or set(request) != fields[op]:
         raise ValueError("invalid mystery fields")
@@ -144,16 +145,19 @@ def validate_request(state, rules, request):
         if not request["evidence"]:
             raise ValueError("follow-up requires acquired evidence")
         capability = request["capability"]
-        if capability not in ("survey", "inspect_object") or capability not in rules.get("local_proposals", {}):
+        if not isinstance(capability, str) or capability not in rules.get("local_proposals", {}):
             raise ValueError("unsupported follow-up capability")
         from age_runtime.mythos import establishment, proposals
         spec = rules["local_proposals"][capability]
+        method = spec.get("discovery_method", capability)
+        if method not in ("survey", "inspect_object") or not proposals.qualification_met(state, spec):
+            raise ValueError("investigative method unavailable or qualification unmet")
         target = request["target"]
         if not isinstance(target, str):
             raise ValueError("invalid follow-up target")
-        if capability == "survey" and target != state["location"]:
+        if method == "survey" and target != state["location"]:
             raise ValueError("survey must concern present location")
-        if capability == "inspect_object" and not proposals.object_available(establishment.local_entities(state).get(target), spec):
+        if method == "inspect_object" and not proposals.object_available(establishment.local_entities(state).get(target), spec):
             raise ValueError("object must be locally available for examination")
         earlier = [e for e in records(state) if e["operation"] == "opportunity"]
         if any(e["id"] == request["id"] for e in earlier):
@@ -177,6 +181,24 @@ def validate_request(state, rules, request):
             raise ValueError("resolution requires acquired evidence")
         if current["status"] == "resolved" and request["status"] != "resolved" and (request["status"] != "open" or not set(request["evidence"]) - set(current["reviewed_evidence"])):
             raise ValueError("reopening a resolved mystery requires newly associated evidence")
+    elif op == "npc_discover":
+        _id(request["id"], "obs")
+        registry = epistemic.registry(state, rules)
+        if request["id"] in registry:
+            raise ValueError("reuse existing proposition identity")
+        _refs([request["thread"]], ids)
+        _refs([request["commitment"]], set(commitments))
+        if commitments[request["commitment"]]["thread"] != request["thread"]:
+            raise ValueError("discovery requires commitment in selected thread")
+        _text(request["text"])
+        _text(request["basis"])
+        if any(" ".join(spec["text"].casefold().split()) == " ".join(request["text"].casefold().split()) for spec in registry.values()):
+            raise ValueError("reuse existing observation or proposition")
+        event = next((e for e in state.get("timed_detail_events", []) if e["id"] == request["event"]), None)
+        if not event or event.get("authority") != "npc_native_test" or event["status"] != "completed" or not event.get("objective") or not event.get("test", {}).get("result", {}).get("passed"):
+            raise ValueError("NPC discovery requires successful completed objective-linked native Test")
+        if any(e["operation"] == "npc_discover" and e["event"] == request["event"] for e in records(state)):
+            raise ValueError("NPC investigation already interpreted")
     elif op == "discover":
         _id(request["id"], "obs")
         if request["id"] in epistemic.registry(state, rules):
@@ -195,11 +217,12 @@ def validate_request(state, rules, request):
         if type(source) is not int or not 0 <= source < len(local):
             raise ValueError("discovery requires completed local investigation")
         record = local[source]
-        if record["kind"] == "inspect_object" and request.get("target") != record["target"]:
+        method = record.get("discovery_method", record["kind"])
+        if method == "inspect_object" and request.get("target") != record["target"]:
             raise ValueError("discovery target must match examined object")
-        if record["kind"] == "survey" and request.get("target") != record["target"]:
+        if method == "survey" and request.get("target") != record["target"]:
             raise ValueError("discovery target must match surveyed location")
-        if (not record["passed"] or record["turn"] != state["turn"] or record["kind"] not in ("inspect_object", "survey")
+        if (not record["passed"] or record["turn"] != state["turn"] or method not in ("inspect_object", "survey")
                 or record.get("location", record["target"]) != state["location"]):
             raise ValueError("discovery requires successful current local examination or survey")
         if any(e["operation"] == "discover" and (e["id"] == request["id"] or e["source"] == source) for e in records(state)):
@@ -227,7 +250,7 @@ def thread_evidence(state, rules, thread):
             continue
         if e["operation"] == "evidence":
             ids.add(e["proposition"])
-        elif e["operation"] == "discover":
+        elif e["operation"] in ("discover", "npc_discover"):
             ids.add(e["id"])
     return {pid for pid in ids if pid in registry and epistemic.sources(state, rules, "pc", pid)}
 
@@ -313,9 +336,17 @@ def observation_registry(state, rules):
     """Earned observations share the proposition interface, not a new ledger."""
     if not rules.get("mystery_improvisation"):
         return {}
-    return {e["id"]: {"text": e["text"], "kind": "fact", "initial_knowers": [],
-                       "observation_source": e["source"]}
-            for e in records(state) if e["operation"] == "discover"}
+    result = {}
+    events = {e["id"]: e for e in state.get("timed_detail_events", [])}
+    for e in records(state):
+        if e["operation"] == "discover":
+            result[e["id"]] = {"text": e["text"], "kind": "fact", "initial_knowers": [],
+                               "observation_source": e["source"]}
+        elif e["operation"] == "npc_discover":
+            result[e["id"]] = {"text": e["text"], "kind": "fact",
+                               "initial_knowers": [events[e["event"]]["npc"]],
+                               "npc_observation_source": e["event"]}
+    return result
 
 
 def opportunities(state):
@@ -341,7 +372,7 @@ def projection(state, rules):
         "links": links,
         "evidence": [{**e, "kind": registry[e["proposition"]]["kind"],
                       "access": epistemic.sources(state, rules, "pc", e["proposition"])} for e in evidence],
-        "discoveries": [e for e in records(state) if e["operation"] == "discover"],
+        "discoveries": [e for e in records(state) if e["operation"] in ("discover", "npc_discover")],
         "evidence_candidates": [{"id": pid, "kind": spec["kind"], "text": spec["text"]}
                                 for pid, spec in registry.items()
                                 if epistemic.sources(state, rules, "pc", pid)],

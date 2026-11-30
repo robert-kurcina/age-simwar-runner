@@ -74,7 +74,7 @@ def validate_local(rules):
         if not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", kind) or not isinstance(spec, dict):
             raise ValueError("invalid capability identity")
         required = {"target", "resolution"}
-        allowed = required | {"seconds", "variable_interval_seconds", "test", "concern_failure", "established", "count_evidence", "requires_evidence", "object_effect", "resumable", "access"}
+        allowed = required | {"seconds", "variable_interval_seconds", "test", "concern_failure", "established", "count_evidence", "requires_evidence", "object_effect", "resumable", "access", "qualification", "label", "discovery_method"}
         if not required <= set(spec) or set(spec) - allowed:
             raise ValueError("invalid capability fields")
         if spec["target"] not in ("location", "npc", "object"):
@@ -89,6 +89,12 @@ def validate_local(rules):
         if "access" in spec and (spec["target"] != "object" or spec["access"] not in ("held", "held_or_unheld")):
             raise ValueError("invalid object access policy")
         duration_range(spec)
+        if "label" in spec:
+            establishment.text(spec["label"], 100)
+        if "discovery_method" in spec and (spec["discovery_method"] not in ("survey", "inspect_object") or spec["target"] != ("location" if spec["discovery_method"] == "survey" else "object")):
+            raise ValueError("invalid investigative method family")
+        if "qualification" in spec:
+            validate_qualification(rules, spec["qualification"])
         if "resumable" in spec and (type(spec["resumable"]) is not bool or
                 spec["target"] != "location" or "variable_interval_seconds" not in spec):
             raise ValueError("resumption requires reviewed variable location task")
@@ -107,7 +113,7 @@ def validate_local(rules):
             fields = {"attribute", "skill", "tn", "significance", "decision"}
             if not isinstance(test, dict) or not fields <= set(test) or set(test) - fields - {"interaction"}:
                 raise ValueError("invalid capability Test")
-            if (test["attribute"] not in rules["dxd"]["attributes"] or test["skill"] not in rules["dxd"]["skills"]
+            if (test["attribute"] not in rules["dxd"]["attributes"] or test["skill"] not in rules["dxd"]["skills"] and test["skill"] not in spec.get("qualification", {}).get("skills", {})
                     or type(test["tn"]) is not int or not 2 <= test["tn"] <= 18
                     or test["significance"] not in ("routine", "minor", "important", "critical")
                     or type(test["decision"]) is not bool):
@@ -120,6 +126,39 @@ def validate_local(rules):
                 raise ValueError("invalid capability Concern consequence")
         else:
             raise ValueError("unsupported capability resolution")
+
+
+def validate_qualification(rules, q):
+    if not isinstance(q, dict) or not q or set(q) - {"skills", "inventory", "locations"}:
+        raise ValueError("invalid capability qualification")
+    if "skills" in q:
+        skills = q["skills"]
+        if not isinstance(skills, dict) or not skills or len(skills) > 4:
+            raise ValueError("invalid qualification skills")
+        known = set(rules["dxd"].get("skills", {})) | set(rules["dxd"].get("skill_im", {}))
+        for profile in rules["dxd"].get("character_profiles", {}).values():
+            known.update(profile["proficiencies"]["skills"])
+        if any(name not in known or type(level) is not int or not 1 <= level <= 9 for name, level in skills.items()):
+            raise ValueError("unreviewed qualification Skill or level")
+    for key in ("inventory", "locations"):
+        if key in q:
+            values = q[key]
+            if not isinstance(values, list) or not values or len(values) > 8 or any(not isinstance(v, str) or not v.strip() for v in values) or len(set(values)) != len(values):
+                raise ValueError("invalid capability qualification references")
+            if key == "locations" and not set(values) <= set(rules["locations"]):
+                raise ValueError("unknown qualification location")
+
+
+def qualification_met(state, spec):
+    q = spec.get("qualification", {})
+    for name, minimum in q.get("skills", {}).items():
+        level = state["dxd"]["skills"].get(name, 0)
+        if isinstance(level, dict):
+            level = level.get("level", 0)
+        if level < minimum:
+            return False
+    return (all(item in state["inventory"] for item in q.get("inventory", []))
+            and ("locations" not in q or state["location"] in q["locations"]))
 
 
 def duration_range(spec):
@@ -194,6 +233,8 @@ def completion_available(state, rules, action, npc_available):
     spec = action.get("local_spec")
     if spec is None:
         return True
+    if not qualification_met(state, spec):
+        return False
     if spec["target"] == "object":
         entity = establishment.local_entities(state).get(action["object_target"])
         return (object_available(entity, spec)
@@ -221,6 +262,8 @@ def local_capabilities(state, rules, npc_available):
     result = []
     for kind, spec in cfg.items():
         minimum, maximum = duration_range(spec)
+        if not qualification_met(state, spec):
+            continue
         if len(state["discoveries"]) < spec.get("requires_evidence", 0):
             continue
         if spec["target"] == "object":
@@ -243,6 +286,7 @@ def local_capabilities(state, rules, npc_available):
             if unused and needed <= remaining:
                 result.append({"action": action, "approach": kind, "target": target,
                                "resolution": spec["resolution"],
+                               **({"label": spec["label"], "qualification": copy.deepcopy(spec["qualification"])} if "label" in spec and "qualification" in spec else {}),
                                **({"remaining_seconds": needed, "resuming": True} if prior else
                                   {"duration_range_seconds": [minimum, maximum],
                                    "time_interval_seconds": spec["variable_interval_seconds"],
@@ -254,7 +298,7 @@ def local_capabilities(state, rules, npc_available):
             kind, target = opportunity["capability"], opportunity["target"]
             spec = cfg[kind]
             action = "local:" + opportunity["id"]
-            if action in state["used"]:
+            if action in state["used"] or not qualification_met(state, spec):
                 continue
             if spec["target"] == "location" and target != state["location"]:
                 continue
@@ -284,7 +328,7 @@ def compile_local(state, rules, request, npc_available):
     loc, seconds = state["location"], duration_range(spec)[1]
     if not cap.get("resuming"):
         state.get("pending_work", {}).pop(cap["action"], None)
-    action = {"id": cap["action"], "label": kind, "location": loc,
+    action = {"id": cap["action"], "label": cap.get("label", kind), "location": loc,
               "duration_seconds": seconds, "local_seconds": seconds, "interval_seconds": spec.get("variable_interval_seconds", 600),
               "activity": "active", "route": {"nodes": [loc], "seconds": 0, "minutes": 0, "terrain": []},
               "local_capability": kind, "local_spec": copy.deepcopy(spec)}
@@ -312,6 +356,8 @@ def record_local(state, action, success, result):
     record = {"kind": kind, "target": action.get("object_target", action.get("npc", state["location"])),
               "at": state["time"], "turn": state["turn"], "passed": success,
               "effect": result["margin"] if result is not None else None}
+    if "discovery_method" in spec:
+        record["discovery_method"] = spec["discovery_method"]
     if "mystery_opportunity" in action:
         record["mystery_opportunity"] = action["mystery_opportunity"]
     if "object_target" in action:

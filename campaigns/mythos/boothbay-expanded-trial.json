@@ -4388,6 +4388,57 @@
     }
   },
   "local_proposals": {
+    "documentary_comparison": {
+      "label": "Compare documentary provenance and discrepancies",
+      "target": "object",
+      "access": "held_or_unheld",
+      "object_effect": "inspect",
+      "variable_interval_seconds": 60,
+      "resolution": "test",
+      "test": {
+        "attribute": "KNO",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "minor",
+        "decision": false
+      },
+      "qualification": {
+        "skills": {
+          "Investigate": 2,
+          "Reasoning": 1
+        },
+        "inventory": [
+          "Notepad (pristine)"
+        ]
+      },
+      "discovery_method": "inspect_object",
+      "established": "documentary_comparison_completed"
+    },
+    "coastal_reconstruction": {
+      "label": "Reconstruct coastal movement from local conditions",
+      "target": "location",
+      "seconds": 600,
+      "resolution": "test",
+      "test": {
+        "attribute": "INT",
+        "skill": "Seafaring > Sea-going",
+        "tn": 7,
+        "significance": "minor",
+        "decision": false
+      },
+      "qualification": {
+        "skills": {
+          "Seafaring > Sea-going": 2
+        },
+        "locations": [
+          "Harbor Docks",
+          "Creek Inlet South",
+          "Lighthouse (Western Point)"
+        ]
+      },
+      "discovery_method": "survey",
+      "established": "coastal_reconstruction_completed"
+    },
     "inspect_object": {
       "access": "held_or_unheld",
       "target": "object",
