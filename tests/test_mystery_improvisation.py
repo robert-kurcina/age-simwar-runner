@@ -63,6 +63,27 @@ class MysteryImprovisationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.commit()
 
+    def test_discovery_requires_successful_local_record(self):
+        self.create()
+        self.commit()
+        request = dict(operation="discover", id="obs:response", thread="myst:resonance",
+                       commitment="law:response", source=0, target=self.state["location"],
+                       text="The sample vibrates.", basis="Observed during local survey")
+        with self.assertRaises(ValueError):
+            self.establish(**request)
+        self.state["local_records"].append({"kind":"survey", "target":self.state["location"],
+                                            "turn":self.state["turn"], "passed":False})
+        with self.assertRaises(ValueError):
+            self.establish(**request)
+        self.state["local_records"][0]["passed"] = True
+        with self.assertRaises(ValueError):
+            self.establish(**dict(request, target="wrong location"))
+        self.establish(**request)
+        self.assertEqual(improvisation.public_discoveries(self.state),
+                         [{"id":"obs:response", "text":"The sample vibrates."}])
+        with self.assertRaises(ValueError):
+            self.establish(**dict(request, id="obs:duplicate"))
+
     def test_batch_atomicity(self):
         before = copy.deepcopy(self.state)
         with self.assertRaises(ValueError):
