@@ -87,6 +87,49 @@ class NovelInterventionTests(unittest.TestCase):
         self.command["requirements"] = copy.deepcopy(self.s["matrix_requirements"]["patron_a_routes"])
         runner.verify_checkpoint(self.s, self.submit())
 
+    def test_stronger_prerequisites_preserve_authority(self):
+        self.s["matrix_requirements"] = {"patron_a_routes":
+            {"regional_security": {"comparison": "at_least", "threshold": 4}}}
+        self.state = runner.initialize(self.s)
+        for comparison, threshold, accepted in (
+                ("at_least", 4, True), ("at_least", 5, True),
+                ("equal", 5, True), ("at_least", 3, False),
+                ("at_most", 5, False), ("equal", 3, False)):
+            command = copy.deepcopy(self.command)
+            command["requirements"] = {"regional_security":
+                {"comparison": comparison, "threshold": threshold}}
+            with self.subTest(comparison=comparison, threshold=threshold):
+                if accepted:
+                    pending = self.submit(command=command)
+                    runner.verify_checkpoint(self.s, pending)
+                    runner.verify_checkpoint(self.s, self.finish(pending))
+                else:
+                    with self.assertRaises(ValueError):
+                        self.submit(command=command)
+        # No debit when stronger, legitimate guard is not yet met.
+        command = copy.deepcopy(self.command)
+        command["requirements"] = {"regional_security":
+            {"comparison": "at_least", "threshold": 10}}
+        final = self.finish(self.submit(command=command))
+        self.assertEqual(final["requests"][0]["fulfillment"], "matrix_prerequisite_unmet")
+        self.assertEqual(final["values"]["patron_a_free"], 8)
+
+    def test_guard_implication_exhaustive_on_bounded_integer_domain(self):
+        from age_runtime.core.novel_interventions import requirement_implies
+        bounds = {"minimum": -2, "maximum": 3}
+        values = range(-2, 4)
+        rules = [{"comparison": op, "threshold": n}
+                 for op in ("at_least", "at_most", "equal") for n in values]
+        def allowed(rule):
+            n = rule["threshold"]
+            return {v for v in values if {"at_least": v >= n,
+                "at_most": v <= n, "equal": v == n}[rule["comparison"]]}
+        for proposed in rules:
+            for authored in rules:
+                self.assertEqual(requirement_implies(proposed, authored, bounds),
+                                 allowed(proposed) <= allowed(authored))
+        self.assertFalse(requirement_implies(None, rules[0], bounds))
+
     def rival_command(self):
         return {"id": "limited-counter", "intent": "Apply limited counterpressure",
                 "rationale": "Use existing counterpressure capability.",
