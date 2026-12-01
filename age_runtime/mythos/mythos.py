@@ -598,6 +598,10 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
         medical.interrupt_unavailable(state, rules, npc_available, engaged=engaged, moving=mode == "travel")
         npc_agenda.observe_boundary(state, rules, engaged=engaged)
         boundary = next(b for b in boundaries if b > cursor)
+        if "magic" in pc:
+            from age_runtime.core import dxd_magic_effects
+            boundary = dxd_magic_effects.next_boundary(
+                pc["magic"].get("effects", []), cursor, boundary)
         boundary = timed_details.next_boundary(state, cursor, boundary)
         boundary = npc_time.next_boundary(state, cursor, boundary)
         boundary = npc_travel.next_boundary(state, cursor, boundary)
