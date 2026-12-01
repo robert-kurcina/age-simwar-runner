@@ -174,3 +174,25 @@ class DXDCharacterTests(unittest.TestCase):
                          c.human_sleep_limit_hours(state["dxd"]["attributes"]["FOR"]))
         self.assertEqual(state["dxd"]["activity"]["property_rules"], "human-2026-11-30")
         self.assertEqual(original, mythos.initial("boothbay", 42))
+
+    def test_explicit_zed_adjustment_preserves_original_affinity(self):
+        raw = dict.fromkeys(c.ROLLED, 7)
+        raw.update(INT=11, KNO=10)
+        adjusted = dict(raw, INT=16, KNO=13)
+        body = {"stature": 50, "build": 50, "trade": "Wizard",
+                "affinity": "INT", "attribute_rolls": raw, "pml": 4}
+        baseline = c.derive(adjusted, body)
+        self.assertEqual(baseline["attributes"]["ZED"], 11)
+        for offset in (-1, 0, 2):
+            derived = c.derive(adjusted, dict(body, zed_adjustment=offset))
+            self.assertEqual(derived["attributes"]["ZED"], 11 + offset)
+            self.assertEqual(derived["attribute_rolls"], raw)
+            self.assertEqual(derived["affinity"], "INT")
+            self.assertEqual(c.manapool_index(derived["attributes"]["ZED"],
+                                             derived["attributes"]["SIZ"]), 14 + offset)
+        for offset in (True, 1.5, -11):
+            with self.assertRaises(ValueError):
+                c.derive(adjusted, dict(body, zed_adjustment=offset))
+        with self.assertRaises(ValueError):
+            c.derive(adjusted, dict(body, affinity=None, zed_adjustment=1), affinity_optional=True)
+        self.assertEqual(c.derive(adjusted, body), baseline)
