@@ -1,17 +1,18 @@
 {
-  "status": "Review-only draft-2; not registered or admitted. Exact opening mechanism and identities require author review.",
+  "status": "Review-only draft-3; not registered or admitted. Exact opening mechanism and identities require author review.",
   "assumptions": [
     "Independent receiving Frame, fictionalized local geography and institutional procedures. Proposed completed pre-opening GQ crossing of several people; no active Gate or runtime Shift, no asserted exact coordinates or closure mechanism. PC has not Shifted. The specific missing person and displaced Imogen are not established as the same individual.",
     "Retain legacy case, named actors and 1927 setting but not supernatural transformation, predetermined guilt, compulsory ritual, fixed route or prescribed emotion. All new testimony and local intake facts are authored scenario proposals, not historical claims.",
     "Public inspection restriction at noon is authored local administrative behavior, not a claim of real historical legal authority. Existing copies remain; no detention, confiscation, legal finding, rescue or mandatory disclosure.",
     "Core DXD native Investigate 2 and Persuade 2 replace legacy aliases. Existing curated profiles retained for legacy actors with broad Core Trade names; Imogen is newly curated. No complete chargen, derivation or NPC professional-package audit.",
     "Trade changes require reselecting Affinity among eligible original critical Attributes: Ree and Pike use POW. The woman at the shelter is not publicly identified as the missing person by the GM. Record and consented-account submissions are independently available; the shared receipt acknowledges a request, not a separate determination for every later submission.",
-    "Draft-2: a temporary shelter has one leaking section; a resident has asked for dry bedding. Martha owns a spare dry blanket, available for voluntary collection after her agreement. The player may carry it to the shelter and hand it to Zebediah for the resident. This establishes actual delivery to the designated recipient, not medical recovery, shelter repair, universal provision, or consent to relocate. At 14:00 the borrowed dry room ceases to be available due to an existing proprietor commitment; no automatic eviction, exposure injury or NPC movement. Relief remains possible afterward. These are authored local circumstances, not historical facts."
+    "Draft-2: a temporary shelter has one leaking section; a resident has asked for dry bedding. Martha owns a spare dry blanket, available for voluntary collection after her agreement. The player may carry it to the shelter and hand it to Zebediah for the resident. This establishes actual delivery to the designated recipient, not medical recovery, shelter repair, universal provision, or consent to relocate. At 14:00 the borrowed dry room ceases to be available due to an existing proprietor commitment; no automatic eviction, exposure injury or NPC movement. Relief remains possible afterward. These are authored local circumstances, not historical facts.",
+    "Draft-3: a displaced person has voluntarily lent Pike a printed railway timetable with a coastal branch absent from the local timetable. Pike permits inspection and transcription of nonpersonal route information. A local wharf timetable independently establishes a discrepancy; printing error, forgery and differing records remain possible. Neither source proves a Shift. Pike initially intends to circulate a typed list of names from his own relief register to prospective donors at 15:00; he believes it will help obtain assistance but has not sought permission for all names. The list has not yet been sent. The PC may learn the plan, raise the privacy concern, and obtain a bounded voluntary change to an anonymous needs summary through one native Persuade Test. Otherwise Pike sends the named list at 15:00. No private address, medical information, proof of malicious intent, recipient action, public circulation, automatic detention or forced harm is asserted. Fictional local documents, donor arrangement and timetable branch are not historical claims."
   ],
   "story": {
     "story_config": {
       "title": "The Salt-Stained Silence — The Disputed Names",
-      "version": "review-draft-2",
+      "version": "review-draft-3",
       "setting": {
         "time_period": "1927-11-02",
         "location": "Fictionalized Castine, Maine, receiving Frame",
@@ -147,10 +148,11 @@
       ],
       "dramatic_guidance": {
         "opening_truth": "Review-only proposed completed crossing of several people through a pre-existing nonhuman GQ partition before the opening. The receiving Frame and origin histories are independent. Partition is no longer accessible; no present traversal, closure injury or return capability. Exact carrier, endpoints, duration and historical relationship require author approval. The PC begins in the receiving Frame and has not personally Shifted.",
-        "institutional": "Cobb independently suspends public inspection of the disputed intake record at noon. A legitimately obtained copy remains in the PC's custody; restricted access does not destroy evidence, certify identity, authorize detention or make a witness guilty. Use ordinary institutional procedures, not invented historical law. A submitted discrepancy is a request for review, not a verdict.",
+        "institutional": "Cobb independently suspends public inspection of the disputed intake record at noon. A legitimately obtained copy remains in the PC's custody; restricted access does not destroy evidence, certify identity, authorize detention or make a witness guilty. Use ordinary institutional procedures, not invented historical law. A submitted discrepancy is a request for review, not a verdict. Pike intends to share a named relief list with a bounded group of prospective donors to substantiate requests for help. This is a genuine conflict between aid and confidentiality, not evidence of occult complicity. The PC may ask him to send anonymous needs instead. If agreed before the independent dispatch boundary, the anonymous summary replaces the named list; otherwise the named list is sent to the intended donors. Do not establish actual wider circulation, donor response, malicious intent, detention, identity verification or relief delivery. The PC may document or communicate the discrepancy independently of this intervention. A successful intervention is not followed by an invented replacement harm.",
         "personal": "Imogen is a person with agency, not a reward for solving the case. Her resemblance to the client photograph is not identity proof. Separate her testimony, consent to limited disclosure, actual communication and institutional acknowledgment. Ree's account and Zebediah's family claim are independent testimony. No forced allegiance, confession, rescue or emotional response.",
         "literary": "Use Paragraph Packing, PC-scoped observations and naturalistic characterization. Escalate concern through real consequences and conflicting human interests, not compulsory cruelty or another catastrophe.",
-        "relief": "The disputed case is not the only concern. A leaking section at the shelter has left a resident needing dry bedding. Zebediah may explain the need and accept delivery on behalf of that resident. Martha may make a spare blanket available through ordinary goodwill; collection and delivery are separate. A borrowed dry room becomes unavailable at 14:00 due to a prior commitment. The PC may arrange help before or after that development; do not infer actual relocation, injury, restored shelter, gratitude, or exposure from a clock or supply delivery. No mandatory Test for these established cooperative acts. Preserve the resident's privacy and choices; use grounded GM fiat for routine details."
+        "relief": "The disputed case is not the only concern. A leaking section at the shelter has left a resident needing dry bedding. Zebediah may explain the need and accept delivery on behalf of that resident. Martha may make a spare blanket available through ordinary goodwill; collection and delivery are separate. A borrowed dry room becomes unavailable at 14:00 due to a prior commitment. The PC may arrange help before or after that development; do not infer actual relocation, injury, restored shelter, gratitude, or exposure from a clock or supply delivery. No mandatory Test for these established cooperative acts. Preserve the resident's privacy and choices; use grounded GM fiat for routine details.",
+        "extraordinary": "A printed timetable voluntarily lent to Pike by an unnamed displaced person bears a coastal branch not found in the local wharf timetable. Each document is accessible independently. The investigator can compare both through native Investigate, or retain the observations without synthesis. The discrepancy concerns infrastructure rather than a second assertion about Imogen's identity; neither document is independently authenticated as an origin-Frame artifact. Do not reveal the GQ premise as fact from the documents, invent extra anomalies, or assume a return mechanism."
       }
     }
   },
@@ -230,7 +232,8 @@
         "public_role": "Minister",
         "location": "Congregational Church",
         "known_topics": [
-          "relief_account"
+          "relief_account",
+          "list_plan_known"
         ],
         "reference_rating": 3
       }
@@ -697,6 +700,133 @@
         ]
       },
       {
+        "id": "inspect_lent_timetable",
+        "label": "Ask Pike to inspect the lent railway timetable",
+        "location": "Congregational Church",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "lent_timetable_seen"
+        ],
+        "discovery": "Pike shows you a printed timetable lent by one of the newcomers. It lists a coastal branch and two stops unfamiliar to you. He permits transcription of the route information, not disclosure of the lender's identity.",
+        "npc": "minister"
+      },
+      {
+        "id": "inspect_local_timetable",
+        "label": "Examine the public timetable at the wharf",
+        "location": "Castine Wharf",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "local_timetable_seen"
+        ],
+        "discovery": "The local public timetable covers the corresponding coastal route but lists no such branch or stops. Its printed date is consistent with the period of the lent timetable."
+      },
+      {
+        "id": "compare_timetables",
+        "label": "Compare the two sets of route information",
+        "location": "Castine Wharf",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "route_discrepancy"
+        ],
+        "discovery": "The printed dates and route descriptions do not reconcile simply by reading the schedules differently. A different infrastructure history is a plausible hypothesis alongside erroneous or altered records. The transport mechanism remains unknown.",
+        "requires_flags": [
+          "lent_timetable_seen",
+          "local_timetable_seen"
+        ],
+        "test": {
+          "attribute": "INT",
+          "skill": "Investigate",
+          "tn": 7,
+          "significance": "important",
+          "decision": false
+        },
+        "failure_observation": "You cannot resolve the discrepancy yet; the two independently observed schedules remain available as evidence."
+      },
+      {
+        "id": "ask_relief_list",
+        "label": "Ask Pike how he intends to substantiate the relief request",
+        "location": "Congregational Church",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "list_plan_known"
+        ],
+        "discovery": "Pike says he intends to send a named list from his relief register to prospective donors at three o'clock. He hopes names will make the request credible, but acknowledges that he has not obtained everyone's permission.",
+        "npc": "minister",
+        "excludes_flags": [
+          "dispatch_due"
+        ],
+        "available_until": "1927-11-02T14:59:59"
+      },
+      {
+        "id": "request_anonymous_summary",
+        "label": "Ask Pike to send an anonymous statement of needs instead",
+        "location": "Congregational Church",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "anonymous_summary_agreed"
+        ],
+        "discovery": "Pike agrees to substitute a summary of material needs without names. He has not sent it yet, and no donor commitment is established.",
+        "npc": "minister",
+        "requires_flags": [
+          "list_plan_known"
+        ],
+        "excludes_flags": [
+          "dispatch_due"
+        ],
+        "available_until": "1927-11-02T14:59:59",
+        "test": {
+          "attribute": "PRE",
+          "skill": "Persuade",
+          "tn": 7,
+          "significance": "important",
+          "decision": true,
+          "interaction": "ordinary"
+        },
+        "failure_observation": "Pike remains concerned that an anonymous request will be discounted; he has not agreed to change the planned list."
+      },
+      {
+        "id": "confirm_named_dispatch",
+        "label": "Ask Pike what was sent to prospective donors",
+        "location": "Congregational Church",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "named_dispatch_known"
+        ],
+        "discovery": "Pike confirms that he sent the named relief list to the intended prospective donors. No recipient action or wider dissemination is known.",
+        "npc": "minister",
+        "requires_flags": [
+          "named_list_sent"
+        ]
+      },
+      {
+        "id": "confirm_anonymous_dispatch",
+        "label": "Ask Pike whether the revised request was sent",
+        "location": "Congregational Church",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "anonymous_dispatch_known"
+        ],
+        "discovery": "Pike confirms that the anonymous statement of needs was sent instead of the named list. No donation or delivery is confirmed.",
+        "npc": "minister",
+        "requires_flags": [
+          "anonymous_summary_sent"
+        ]
+      },
+      {
         "id": "depart",
         "label": "Conclude your immediate investigation",
         "location": "Castine Wharf",
@@ -730,6 +860,17 @@
           "Backwoods Shantytown"
         ],
         "observation": "Zebediah reports that the borrowed dry room is needed back by its proprietor. He is considering alternatives."
+      },
+      {
+        "id": "relief_dispatch_due",
+        "at": "1927-11-02T15:00:00",
+        "grant": [
+          "dispatch_due"
+        ],
+        "locations": [
+          "Congregational Church"
+        ],
+        "observation": "The appointed time for Pike's relief correspondence has arrived."
       }
     ],
     "ending_text": {
@@ -751,7 +892,14 @@
       "shelter_need_known": "shelter_need_known",
       "blanket_collected": "blanket_collected",
       "blanket_delivered": "blanket_delivered",
-      "room_loss_observed": "room_loss_observed"
+      "room_loss_observed": "room_loss_observed",
+      "lent_timetable_seen": "lent_timetable_seen",
+      "local_timetable_seen": "local_timetable_seen",
+      "route_discrepancy": "route_discrepancy",
+      "list_plan_known": "list_plan_known",
+      "anonymous_summary_agreed": "anonymous_summary_agreed",
+      "named_dispatch_known": "named_dispatch_known",
+      "anonymous_dispatch_known": "anonymous_dispatch_known"
     },
     "spatial": {
       "zones": {
@@ -896,7 +1044,8 @@
             "zebediah_account"
           ],
           "related": [
-            "institution"
+            "institution",
+            "infrastructure"
           ],
           "clocks": [],
           "review": "Resemblance, names, testimony and inconsistent records do not settle identity or guilt."
@@ -908,15 +1057,36 @@
             "relief_account",
             "review_confirmed",
             "shelter_need_known",
-            "room_loss_observed"
+            "room_loss_observed",
+            "list_plan_known",
+            "named_dispatch_known",
+            "anonymous_dispatch_known"
           ],
           "related": [
-            "identity"
+            "identity",
+            "infrastructure"
           ],
           "clocks": [
-            "review_receipt"
+            "review_receipt",
+            "named_dispatch",
+            "anonymous_dispatch"
           ],
           "review": "Preserve distinction between access, limited consent, actual submission and receipt; no legal finding inferred. Practical relief is distinct from adjudicating identity; delivery to an intermediary does not prove downstream receipt or recovery."
+        },
+        "infrastructure": {
+          "question": "Why do the two printed coastal schedules describe different infrastructure?",
+          "depth": "technological",
+          "evidence": [
+            "lent_timetable_seen",
+            "local_timetable_seen",
+            "route_discrepancy"
+          ],
+          "related": [
+            "identity",
+            "institution"
+          ],
+          "clocks": [],
+          "review": "Independent material records corroborate discrepancy, not a confirmed Frame history or mechanism. Do not conflate a document with authenticated provenance or a witness identity."
         }
       }
     },
@@ -992,6 +1162,44 @@
         "kind": "report",
         "flag": "room_loss_observed",
         "initial_knowers": []
+      },
+      "lent_timetable_seen": {
+        "text": "The lent printed timetable lists an unfamiliar coastal branch and two stops.",
+        "kind": "fact",
+        "flag": "lent_timetable_seen",
+        "initial_knowers": []
+      },
+      "local_timetable_seen": {
+        "text": "The local public timetable omits the branch and stops.",
+        "kind": "fact",
+        "flag": "local_timetable_seen",
+        "initial_knowers": []
+      },
+      "route_discrepancy": {
+        "text": "The schedules support a provisional infrastructure-history discrepancy; provenance is unresolved.",
+        "kind": "report",
+        "flag": "route_discrepancy",
+        "initial_knowers": []
+      },
+      "list_plan_known": {
+        "text": "Pike reports his planned named relief correspondence and lack of universal consent.",
+        "kind": "report",
+        "flag": "list_plan_known",
+        "initial_knowers": [
+          "minister"
+        ]
+      },
+      "named_dispatch_known": {
+        "text": "Pike confirms dispatch of the named list, not its receipt or further circulation.",
+        "kind": "report",
+        "flag": "named_dispatch_known",
+        "initial_knowers": []
+      },
+      "anonymous_dispatch_known": {
+        "text": "Pike confirms dispatch of the anonymous summary instead of the named list.",
+        "kind": "report",
+        "flag": "anonymous_dispatch_known",
+        "initial_knowers": []
       }
     },
     "event_clocks": {
@@ -1012,6 +1220,46 @@
           ]
         },
         "observation": "The office records acknowledgment of the discrepancy request. No adjudicated finding has been made."
+      },
+      "named_dispatch": {
+        "name": "Named relief list sent",
+        "source": "Pike's established relief correspondence plan",
+        "segments": 1,
+        "interval_seconds": 600,
+        "requires_flags": [
+          "dispatch_due"
+        ],
+        "grant": [
+          "named_list_sent"
+        ],
+        "visibility": {
+          "locations": [
+            "Congregational Church"
+          ]
+        },
+        "observation": "Pike sends the planned named relief list to the intended prospective donors.",
+        "excludes_flags": [
+          "anonymous_summary_agreed"
+        ]
+      },
+      "anonymous_dispatch": {
+        "name": "Anonymous relief summary sent",
+        "source": "Pike's established relief correspondence plan",
+        "segments": 1,
+        "interval_seconds": 600,
+        "requires_flags": [
+          "dispatch_due",
+          "anonymous_summary_agreed"
+        ],
+        "grant": [
+          "anonymous_summary_sent"
+        ],
+        "visibility": {
+          "locations": [
+            "Congregational Church"
+          ]
+        },
+        "observation": "Pike sends the agreed anonymous statement of needs to the intended prospective donors."
       }
     },
     "fear_cascades": {
@@ -1022,6 +1270,18 @@
           "actor": "Sheriff Cobb",
           "basis": "Actual request submitted from copied records or consented testimony",
           "gm_review": "Receipt only; no determination, arrest, exoneration, wider disclosure or guaranteed protection."
+        },
+        "named_dispatch": {
+          "domain": "disclosure",
+          "actor": "Reverend Pike",
+          "basis": "Established dispatch time and actual prior decision about relief correspondence",
+          "gm_review": "Bounded dispatch only. No receipt, further dissemination, coercion, donor commitment or aid established."
+        },
+        "anonymous_dispatch": {
+          "domain": "disclosure",
+          "actor": "Reverend Pike",
+          "basis": "Established dispatch time and actual prior decision about relief correspondence",
+          "gm_review": "Bounded dispatch only. No receipt, further dissemination, coercion, donor commitment or aid established."
         }
       }
     },
