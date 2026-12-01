@@ -2,11 +2,31 @@
 
 Status: author-directed closure after completing the Great War — 2026-11-27. No wider campaign expansion in this development cycle. This ordered roadmap supersedes all historical NEXT/WIP ordering below. Shared constraints and full-stack gate remain in [PLAN.md](PLAN.md). Author UAT and historical approval remain deferred.
 
+## Controlling Phase III correction — 2026-12-01
+
+Author approves reopening limited strategic implementation after experiential
+review: generalize ratcheting stakes and powder-keg conditions as
+[causal convergence](docs/causal-convergence.md), applicable to any generated
+scenario or campaign within its supported authority. This supersedes the
+earlier feature-closure prohibition only for the named work below. No new
+campaign scope, native ruleset, cross-scale integration, or service work.
+Earlier mechanical completion and independent acceptance gates remain valid.
+
+| Order | Status | Deliverable |
+|---|---|---|
+| III.S1 | WIP — proposed | Correct novel-order prerequisite implication; retain ownership, affordability, bounds and replay; qualify stronger/weaker/equality cases. |
+| III.S2 | WIP — contract drafted | Shared campaign-independent causal authoring contract. |
+| III.S3 | NEXT | Compile a bounded strategic process pattern into existing dated dependent events; validate reference, timing, visibility, bounds and authority, preserve baseline. Test prevention, adverse and beneficial convergence in synthetic fixtures. |
+| III.S4 | Pending | Audit and qualify existing diplomatic and reviewed development mechanisms for matrix use; repair only demonstrated gaps. No invented consent or new generic scheduler. |
+| III.S5 | Pending | Build private Corom variant using source-reviewed interacting processes, continuing obligations and divine/mortal authority; preserve the original. Compare different strategies and a second structural reference without private data publication. |
+| III.S6 | Pending | Qualify staff forewarning, changed opportunities, resource/commitment feedback and terminal consequences. Repeat contrasting actual model-led campaigns, record limitations and regrade experience. |
+| Gate | Pending | Independent model play and explicit author UAT; historical approval separate. |
+
 ## Current ordered roadmap — 2026-11-28
 
-**Controlling phased roadmap — reaffirmed 2026-11-30.** Follow the seven-phase [master roadmap](PLAN.md#development-phases-and-immediate-priorities); strategic feature closure remains in force. Phase I is mechanically qualified for the existing Great War baseline, not author accepted. Phase II uses contrasting existing eight-quarter Great War trajectories and retained Conflagration structural references; no new campaigns or mechanics. Phase III prioritizes actual independent model decisions, faction identity, matrix adjudication, understandable tradeoffs, staff briefing, decision confirmation, fresh-context continuity, replay and author-led acceptance (currently deferred). The blocked pinned Conflagration source-byte handoff and historical approval remain separate content issues, not new generalized engine work. Phases IV–VI are the deferred interactive service vertical slice, visual presentation and product-quality delivery after dual Chat-first approval; retain a strategic-specific map/staff/decision workspace, not narrative UI. Phase VII Grand Tactical is optional, P4 lowest priority, under the master gate and explicit author authorization. The existing ordered closure table below remains operative within these phases; all older checkpoints are historical evidence. Scope additions require demonstrated material defects, named exit requirements or explicit author direction.
+**Controlling phased roadmap — reaffirmed 2026-11-30.** Follow the seven-phase [master roadmap](PLAN.md#development-phases-and-immediate-priorities); strategic feature closure remains in force except for the controlling Phase III correction above. Phase I is mechanically qualified for the existing Great War baseline, not author accepted. Phase II uses contrasting existing eight-quarter Great War trajectories and retained Conflagration structural references; no new campaigns or mechanics. Phase III prioritizes actual independent model decisions, faction identity, matrix adjudication, understandable tradeoffs, staff briefing, decision confirmation, fresh-context continuity, replay and author-led acceptance (currently deferred). The blocked pinned Conflagration source-byte handoff and historical approval remain separate content issues, not new generalized engine work. Phases IV–VI are the deferred interactive service vertical slice, visual presentation and product-quality delivery after dual Chat-first approval; retain a strategic-specific map/staff/decision workspace, not narrative UI. Phase VII Grand Tactical is optional, P4 lowest priority, under the master gate and explicit author authorization. The existing ordered closure table below remains operative within these phases; all older checkpoints are historical evidence. Scope additions require demonstrated material defects, named exit requirements or explicit author direction.
 
-**Phase II re-scan (author-approved 2026-11-30):** Existing mechanical full-horizon Great War rehearsals and Conflagration structural references suffice for Phase II strategic preparation. No additional strategic implementation package or campaign is authorized. Continue independently into Phase III actual model play and author-led UAT when resumed; fix only observed material defects or blockers. Historical source approval and the pinned Conflagration byte-transfer blocker remain separate; neither is represented as resolved. All legacy NEXT/WIP headings below the controlling closure table are historical evidence, not active work. No change to dual independent approval gate, strategic matrix identity or Grand Tactical deferral.
+**Phase II re-scan (author-approved 2026-11-30):** Existing mechanical full-horizon Great War rehearsals and Conflagration structural references suffice for Phase II strategic preparation. No additional strategic implementation package or campaign was authorized at that review; see the controlling correction above. Continue independently into Phase III actual model play and author-led UAT when resumed; fix only observed material defects or blockers. Historical source approval and the pinned Conflagration byte-transfer blocker remain separate; neither is represented as resolved. All legacy NEXT/WIP headings below the controlling closure table are historical evidence, not active work. No change to dual independent approval gate, strategic matrix identity or Grand Tactical deferral.
 
 **Later-phase safeguards (author-approved 2026-11-30):** Adopt the shared [master contract](PLAN.md#game-system-integrity-misuse-safeguards-and-ip-author-approved-2026-11-30) at existing Phase III qualification and Phase IV/VI service gates. Preserve reviewed native/derived strategic matrix authority; player custom orders are intents, not rules or privileged commands. Test attempted redirection, prompt override, state/rules substitution and private faction information extraction alongside benign custom orders; rejected requests preserve state. No separate strategic generator or Phase II implementation expansion; retain existing Great War/Conflagration scope.
 
@@ -17,8 +37,7 @@ Author direction: implement an internally consistent management simulation, not 
 **Feature closure / UAT handoff:** PR #354 merged; Tests run 46209147673
 and Chat runtime bundle run 46209147661 both completed successfully. This
 establishes the repaired terminal reporting baseline, not author acceptance.
-Feature expansion is suspended; only demonstrated defects or material UAT
-blockers warrant changes. Preserve the existing master scope and gates.
+Feature expansion is suspended except for the controlling Phase III correction above; only demonstrated defects or material UAT blockers warrant other changes. Preserve the existing master scope and gates.
 
 | Priority / status | Deliverable and exit criterion |
 |---|---|

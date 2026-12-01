@@ -6,6 +6,17 @@ The engine supports distinct personal investigation and institutional simulation
 
 For new narrative scenarios, use Fear! or Sarna Len and the applicable native DXD rules. Fear! is the first generated qualification slice; Sarna Len follows with representative materially different capabilities. Do not propose SH44SER narrative gameplay as currently executable, substitute DXD for its native rules, or require full DXD catalogs or automated Character Design. Other DXD settings are deferred. Use an approved native sheet and the actual supported effects; identify missing capabilities rather than inventing them. This restriction does not change strategic scenario scope, including SH44SER Economy Design and the Great War. See [master plan](../PLAN.md) for experimental sufficiency and [narrative plan](../PLAN_NARRATIVE.md) for qualification.
 
+## Shared causal composition
+
+Apply the [Causal Convergence authoring contract](../docs/causal-convergence.md)
+to generated scenarios and campaign episodes. Compose independently advancing
+processes, credible interactions, changed commitments and opportunities, and
+legitimate relief or closure. Do not require a powder-keg, escalating difficulty,
+a particular ending or a fixed set of patterns. Bind each consequential
+development to existing scale-specific authority and reviewed sources.
+The authoring contract is not executable by itself; use the existing
+candidate review/admission workflow and preserve actor-local knowledge.
+
 ## Generation contract
 
 1. Establish fictional setting, provenance, scale, player role and intended gameplay length. Distinguish verified source facts from assumptions and fictional developments.
