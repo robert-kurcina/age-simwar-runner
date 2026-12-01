@@ -2061,6 +2061,140 @@
         "regional_consult_account"
       ],
       "discovery": "Hale says the outside physician requests comparable observations before offering an interpretation; no diagnosis or visit has been arranged."
+    },
+    {
+      "id": "observe_contact_object",
+      "label": "Examine the unfamiliar structure from the public quay",
+      "location": "Harbor Docks",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "contact_form_observed"
+      ],
+      "discovery": "The structure has repeated ribs and apertures of striking regularity. Water runs through it; no moving mechanism or active emission is apparent. Its form suggests manufacture, but neither material nor origin is established.",
+      "requires_flags": [
+        "contact_object_landed"
+      ],
+      "excludes_flags": [
+        "contact_object_removed"
+      ]
+    },
+    {
+      "id": "ask_vane_contact",
+      "label": "Ask Vane what he intends to do with the object",
+      "location": "Harbor Docks",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "contact_sale_known"
+      ],
+      "discovery": "Vane says he intends to transfer it to a buyer at noon. Keeping it here could cost him a sale; his crew has wages to meet. He will listen to a reasoned alternative.",
+      "npc": "vane",
+      "requires_flags": [
+        "contact_form_observed"
+      ],
+      "excludes_flags": [
+        "contact_object_removed"
+      ]
+    },
+    {
+      "id": "retain_contact_object",
+      "label": "Ask Vane to keep the object for examination",
+      "location": "Harbor Docks",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "contact_object_retained"
+      ],
+      "discovery": "Vane agrees to retain the structure at the quay rather than transfer it at noon. He reserves control over access and ownership. His decision costs him the expected immediate sale.",
+      "npc": "vane",
+      "requires_flags": [
+        "contact_sale_known"
+      ],
+      "excludes_flags": [
+        "contact_object_removed",
+        "contact_object_retained"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "failure_observation": "Vane declines to forgo the sale on the evidence presented."
+    },
+    {
+      "id": "review_contact_object",
+      "label": "Revisit the retained object with Vane's permission",
+      "location": "Harbor Docks",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "contact_detail_observed"
+      ],
+      "discovery": "Closer examination with permission reveals repeated joints and a regular interior pattern, without any established active function. The possibility of deliberate manufacture warrants further investigation; the origin remains unresolved.",
+      "npc": "vane",
+      "requires_flags": [
+        "contact_object_review_ready"
+      ],
+      "excludes_flags": [
+        "contact_object_removed"
+      ]
+    },
+    {
+      "id": "discuss_contact_hale",
+      "label": "Describe the object's observed form to Hale",
+      "location": "Medical Office",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "contact_hale_discussed"
+      ],
+      "discovery": "Hale listens and distinguishes the observed regularity from an explanation. She asks whether any independent observation supports manufacture and cautions against treating the object as evidence about her patients.",
+      "npc": "hale",
+      "requires_flags": [
+        "contact_form_observed"
+      ]
+    },
+    {
+      "id": "discuss_contact_eleanor",
+      "label": "Tell Eleanor what you saw on the quay",
+      "location": "Harbor Diner",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "contact_eleanor_discussed"
+      ],
+      "discovery": "Eleanor listens closely. She asks whether the object tells you anything about her brother, then acknowledges that its appearance alone cannot answer that question. She wants to know what the fishermen actually saw.",
+      "npc": "eleanor",
+      "requires_flags": [
+        "contact_form_observed",
+        "eleanor_account"
+      ]
+    },
+    {
+      "id": "discuss_contact_gilman",
+      "label": "Ask Gilman how the town should handle the unusual object",
+      "location": "Town Hall",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "contact_gilman_discussed"
+      ],
+      "discovery": "Gilman argues that a local examination could preserve the town's interests. He asks whether Vane still has the object. No transfer, municipal seizure or agreement is established.",
+      "npc": "gilman",
+      "requires_flags": [
+        "contact_form_observed"
+      ]
     }
   ],
   "resources": {
@@ -2184,6 +2318,17 @@
       "grant": [
         "croft_recruitment_prepared"
       ]
+    },
+    {
+      "id": "unfamiliar_object_landed",
+      "at": "1927-10-13T09:00:00",
+      "grant": [
+        "contact_object_landed"
+      ],
+      "locations": [
+        "Harbor Docks"
+      ],
+      "observation": "The crew sets an unfamiliar object on the quay: a curved, ribbed structure the length of a man's arm, water streaming through its regularly spaced apertures. Several workers stop to look."
     }
   ],
   "ending_text": {
@@ -3922,6 +4067,24 @@
           "croft_discussion_window"
         ],
         "review": "Distinguish individual beliefs, institutional authority and actual conduct. No shared consciousness, compulsory loyalty, known membership of attendees, or proof of a link to disappearances follows from the invitation."
+      },
+      "extraordinary_contact": {
+        "question": "Is the unfamiliar structure manufactured, and what might establish its origin?",
+        "depth": "technological",
+        "evidence": [
+          "contact_form",
+          "contact_detail",
+          "contact_vane_intent"
+        ],
+        "related": [
+          "wet_ecology",
+          "communications"
+        ],
+        "clocks": [
+          "contact_object_sale",
+          "contact_review"
+        ],
+        "review": "Observation supports a hypothesis, not confirmed civilization, functional device or connection to disappearances. Independent local removal or retention changes access, not the truth of prior evidence. Keep this optional."
       }
     }
   },
@@ -4023,6 +4186,18 @@
         "actor": "Regional consulting physician → Hale",
         "basis": "The outside physician has completed the bounded review and returns the request for comparable observations.",
         "gm_review": "Only Hale receives the reply. Do not imply that the PC, police, mayor, exchange operator or wider medical community knows its content. The PC may learn it through actual conversation."
+      },
+      "contact_object_sale": {
+        "domain": "institution",
+        "actor": "Vane and his crew",
+        "basis": "Ordinary intended commercial transfer of the unfamiliar landed object",
+        "gm_review": "Transfer removes local access only; no established buyer identity, destination or later effect. Separate from catch removal. Retaining it requires actual agreement."
+      },
+      "contact_review": {
+        "domain": "institution",
+        "actor": "Vane",
+        "basis": "Accepted request to retain the object for local examination",
+        "gm_review": "Object remains available under Vane's permission; no automatic ownership, functioning device or proof of extraterrestrial origin."
       }
     }
   },
@@ -4279,6 +4454,33 @@
       "grant": [
         "regional_consult_reply_received"
       ]
+    },
+    "contact_object_sale": {
+      "name": "Unfamiliar object leaves the harbor",
+      "source": "Vane's intended noon transfer to an ordinary buyer",
+      "segments": 1,
+      "interval_seconds": 10800,
+      "requires_flags": [
+        "contact_object_landed"
+      ],
+      "excludes_flags": [
+        "contact_object_retained"
+      ],
+      "grant": [
+        "contact_object_removed"
+      ]
+    },
+    "contact_review": {
+      "name": "Retained object available for review",
+      "source": "Vane's accepted decision to keep the object at the quay",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "contact_object_retained"
+      ],
+      "grant": [
+        "contact_object_review_ready"
+      ]
     }
   },
   "encounter_exposure_locations": [
@@ -4530,6 +4732,26 @@
       "kind": "report",
       "flag": "regional_consult_account",
       "initial_knowers": []
+    },
+    "contact_form": {
+      "text": "The landed object's repeated ribs and apertures suggest deliberate manufacture; origin and function remain unestablished.",
+      "kind": "fact",
+      "flag": "contact_form_observed",
+      "initial_knowers": []
+    },
+    "contact_detail": {
+      "text": "Closer examination showed regular joints and an interior pattern without established active function.",
+      "kind": "fact",
+      "flag": "contact_detail_observed",
+      "initial_knowers": []
+    },
+    "contact_vane_intent": {
+      "text": "Vane reported an intended noon transfer and the commercial cost of retaining the object.",
+      "kind": "report",
+      "flag": "contact_sale_known",
+      "initial_knowers": [
+        "vane"
+      ]
     }
   },
   "local_proposals": {

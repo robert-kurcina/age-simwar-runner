@@ -1,6 +1,6 @@
 # Fear! dramatic enrichment — Phase II.F
 
-Status: author-approved direction, partial candidate implementation (2026-11-30 plan review). Boothbay and Last Dry Road enrichments and Ram Island drafts 1–2 exist; earlier #430, #436 and #442 remain open at review and require reconciliation with current main. Castine reconstruction and exact candidate review/admission remain pending. Resume scenario work after bounded II.T qualification; no claim of complete Fear! admission or independent play acceptance. Runner design package, not new setting canon. Read [scientific mystery doctrine](fear-mystery-doctrine.md), [narrative plan](../PLAN_NARRATIVE.md) and existing scenario configurations. Preserve verified baselines and old checkpoints; version revised exact inputs separately. Private source review does not authorize public export.
+Status: author-approved direction, partial candidate implementation (2026-11-30 plan review). Boothbay and Last Dry Road enrichments and Ram Island drafts 1–3 exist; #430, #436 and #442 are reconciled and merged, with Tests passed. Ram Island draft-3 remains unadmitted. Castine reconstruction and exact candidate review/admission remain pending. Resume scenario work after bounded II.T qualification; no claim of complete Fear! admission or independent play acceptance. Runner design package, not new setting canon. Read [scientific mystery doctrine](fear-mystery-doctrine.md), [narrative plan](../PLAN_NARRATIVE.md) and existing scenario configurations. Preserve verified baselines and old checkpoints; version revised exact inputs separately. Private source review does not authorize public export.
 
 ## Design objective
 
@@ -28,3 +28,7 @@ Prepare distinct causal histories including local success with unresolved wider 
 ## Exit and non-goals
 
 Four reviewed playable Fear! adventures with distinct dramatic identities, meaningful complete contrasting trajectories and documented limitations, followed by the single Sarna Len slice. No claim of current playable admission for Last Dry Road; recovery-rule interpretation remains pending. Ram Island and Castine remain legacy until revised and reviewed. No claim of actual model literary competence, universal Metacycle simulation or production AAA assets. The strategic track and service gates are unchanged.
+
+## Phase II.F2 source review and causal candidates
+
+See [four extraordinary causal design candidates](fear-causal-design-candidates.md) for pinned traversal review, concrete scenario premises, human consequences, limits and unresolved capability decisions. These are proposals rather than executable events. Prefer bounded affected people and local outcomes over city-scale simulation.

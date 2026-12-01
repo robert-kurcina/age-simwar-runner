@@ -1,7 +1,7 @@
 {
   "story_config": {
     "title": "Boothbay",
-    "version": "2.2-qshift-foundation",
+    "version": "2.3-extraordinary-contact",
     "setting": {
       "time_period": "Prohibition Era (1927)",
       "date_range": "October 13-14, 1927",
@@ -312,7 +312,8 @@
       "independent_actors": "Vane protects crew wages; Hale protects patients; Ruth values accurate records; Gilman advocates adaptation through the Tidal Communion, Burroughs prioritizes order, Croft seeks participants for exposure. Animals pursue ecological needs, not human moral agendas. Distinguish colony signaling, aggregations and pack learning. No automatic hostility or coordinated invasion.",
       "choices": "Protecting the catch creates later observation opportunities at economic cost; neglect leaves the market clock running. Disclosing medical findings opens official inquiry and closes cooperation with Hale; earlier evidence persists. Acknowledging a broken assurance is optional and consequential. A successful relay is accomplishment, not mandatory ending. Do not manufacture automatic rescue, publication, transformation, arrest or persecution.",
       "literary": "Braid perception, action, dialogue and permitted interiority. Build scientific uncertainty, personal stakes and ordinary human warmth alongside genuine danger. Discoveries may enable adaptation, resistance or cooperation. No nihilistic conclusion, forced feelings, prescribed climax or plot armor.",
-      "scope": "Provisional naturalistic adaptation. Existing DXD Morale and Concerns represent distress from extraordinary perceptions. No full creature combat, infection or transformation resolver. Use only supported actions and committed effects; do not invent mechanical damage or biological capabilities."
+      "scope": "Provisional naturalistic adaptation. Existing DXD Morale and Concerns represent distress from extraordinary perceptions. No full creature combat, infection or transformation resolver. Use only supported actions and committed effects; do not invent mechanical damage or biological capabilities.",
+      "contact": "An unfamiliar shaped object is independently brought ashore by Vane's crew at 09:00. Its regular structure suggests fabrication but does not prove origin, function or civilization. Vane intends to send it away with an ordinary buyer at 12:00 unless persuaded to retain it; the choice is independent of the catch. A retained object remains available for subsequent examination, not automatically owned by the reporter. Distinguish Vane's economic priorities, Hale's caution about interpretation, Eleanor's concern for her brother, and Gilman's interest in municipal control. No guaranteed allegiance, diagnosis, artifact effect, gate operation or link to a disappearance. Forewarn foreseeable costs and uncertainty in ordinary literary prose. Render the actual physical spectacle only where witnessed; no mandatory revelation."
     },
     "regional_ecology": {
       "library": "frameworks/mythos/fear-zoology.json",

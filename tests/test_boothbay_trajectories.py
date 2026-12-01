@@ -66,3 +66,34 @@ class BoothbayTrajectoryTests(unittest.TestCase):
             self.assertEqual(finished["ending"]["reason"], "depart")
             self.assertFalse(mythos.view(finished)["choices"])
             mythos.verify(finished)
+
+    def test_contact_retention_or_independent_transfer(self):
+        sid = "boothbay-integrated"
+        _, rules = mythos.load(sid)
+        for seed in range(1, 41):
+            start = mythos.initial(sid, seed)
+            start = mythos.step(start, "wait:60")
+            self.assertIn("contact_object_landed", start["flags"])
+            self.assertNotIn("contact_form_observed", start["flags"])
+            common = mythos.step(start, "observe_contact_object")
+            common = mythos.step(common, "ask_vane_contact")
+            retained = mythos.step(common, "retain_contact_object")
+            if "contact_object_retained" in retained["flags"] and not retained["ending"]:
+                break
+        else:
+            self.fail("no successful retention in bounded seed search")
+        removed = mythos.step(common, "wait:240")
+        retained = mythos.step(retained, "wait:240")
+        self.assertIn("contact_object_removed", removed["flags"])
+        self.assertNotIn("contact_object_review_ready", removed["flags"])
+        self.assertNotIn("contact_object_removed", retained["flags"])
+        self.assertIn("contact_object_review_ready", retained["flags"])
+        self.assertIn("contact_form_observed", removed["flags"])
+        self.assertNotIn("review_contact_object", {a["id"] for a in mythos.options(removed, rules)})
+        retained = mythos.step(retained, "review_contact_object")
+        self.assertIn("contact_detail_observed", retained["flags"])
+        for state in (removed, retained):
+            finished = mythos.step(state, "depart")
+            self.assertEqual(finished["ending"]["reason"], "depart")
+            self.assertFalse(mythos.view(finished)["choices"])
+            mythos.verify(finished)
