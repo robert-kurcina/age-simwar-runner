@@ -154,6 +154,25 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
         from age_runtime.mythos import narrative_memory
         narrative_memory.validate_environment(rules)
     continuity.validate(rules)
+    # A neutral inquiry is a bounded, certain conversation, not a general
+    # conditional-effects interpreter. Its positive payload remains an ordinary
+    # authored action for proposition validation and native consequences.
+    for action in rules["actions"]:
+        inquiry = action.get("neutral_inquiry")
+        if "neutral_inquiry" not in action:
+            continue
+        allowed = {"id", "label", "location", "npc", "minutes", "seconds",
+                   "interval_seconds", "activity", "requires_flags", "excludes_flags",
+                   "grant", "discovery", "concern_success", "neutral_inquiry"}
+        if (not isinstance(inquiry, dict) or set(inquiry) != {"outcome_flag", "negative_observation"}
+                or any(not isinstance(v, str) or not v.strip() for v in inquiry.values())
+                or set(action) - allowed or action.get("npc") not in rules["npcs"]
+                or not action.get("grant") or not action.get("discovery")
+                or inquiry["outcome_flag"] in action.get("requires_flags", [])
+                or inquiry["outcome_flag"] in action["grant"]
+                or not any(inquiry["outcome_flag"] in cfg.get("grant", [])
+                           for cfg in rules.get("event_clocks", {}).values())):
+            raise ValueError("invalid bounded neutral inquiry")
     from age_runtime.mythos import contextual_flags
     contextual_flags.validate(rules)
     if rules.get("setting") == "Sarna Len":
@@ -943,6 +962,14 @@ def _step(state, rules, action, proposal=None, commitment=None):
             for key, amount in a.get("cost", {}).items():
                 state["resources"][key] -= amount
             return finish_activity(state, rules, action, a, False, "availability_changed", proposal)
+    # Read the committed outcome only after travel, activity and availability
+    # revalidation. A negative result consumes time, not the discovery opportunity.
+    inquiry = a.get("neutral_inquiry")
+    if inquiry and inquiry["outcome_flag"] not in state["flags"]:
+        a = dict(a, repeatable=True)
+        for field in ("grant", "discovery", "concern_success"):
+            a.pop(field, None)
+        state["observations"].append(inquiry["negative_observation"])
     if action != "observe" and not a.get("repeatable") and action not in state["used"]:
         state["used"].append(action)
     if not clock:
