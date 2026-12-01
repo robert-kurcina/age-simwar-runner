@@ -32,3 +32,25 @@ class TemporaryMagicTests(unittest.TestCase):
         for invalid in (0, -1, True):
             with self.assertRaises(ValueError):
                 e.read_magic_effect(at=at, dos=invalid)
+
+
+    def test_protection_shell_damage_and_dissipation(self):
+        at = "0286-01-01T12:00:00"
+        shell = e.protection_shell(at=at, prayer_passed=True)
+        self.assertEqual(shell["shell"], {"capacity": 10, "current": 10, "armor_rating": 10})
+        self.assertEqual(shell["expires"], "0286-01-01T12:10:00")
+        before = copy.deepcopy(shell)
+        first = e.shell_damage(shell, at=at, resolved_bodypoint_damage=4)
+        self.assertEqual(first["effect"]["shell"]["current"], 6)
+        self.assertFalse(first["dissipated"])
+        second = e.shell_damage(first["effect"], at=at, resolved_bodypoint_damage=8)
+        self.assertEqual((second["loss"], second["excess"]), (6, 2))
+        self.assertTrue(second["dissipated"])
+        self.assertEqual(e.active_effects([second["effect"]], at), [])
+        self.assertEqual(shell, before)
+        with self.assertRaises(ValueError):
+            e.shell_damage(second["effect"], at=at, resolved_bodypoint_damage=1)
+        with self.assertRaises(ValueError):
+            e.shell_damage(shell, at=shell["expires"], resolved_bodypoint_damage=1)
+        with self.assertRaises(ValueError):
+            e.protection_shell(at=at, prayer_passed=False)
