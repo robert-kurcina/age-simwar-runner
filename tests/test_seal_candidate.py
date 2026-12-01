@@ -52,3 +52,23 @@ class SealCandidateTests(unittest.TestCase):
             mythos.advance_events(early, rules, datetime.fromisoformat("0286-06-01T12:00:00"), in_transit=True)
             self.assertIn("buyer_offer_closed", early["flags"])
             self.assertNotIn("hear_purchase_offer", {a["id"] for a in mythos.options(early, rules)})
+
+
+    def test_float_and_optional_opposition_configuration(self):
+        from age_runtime.mythos import native_float, native_combat_magic, beats
+        root = Path(__file__).resolve().parents[1] / "docs/candidates"
+        story = json.loads((root / "seal-story-candidate.json").read_text())["story_config"]
+        rules = json.loads((root / "seal-rules-candidate.json").read_text())
+        native_float.validate(rules)
+        native_combat_magic.validate(rules)
+        with patch.object(mythos, "load", side_effect=lambda sid: (copy.deepcopy(story), copy.deepcopy(rules))):
+            state = mythos.initial("seal-candidate", 42)
+            state = mythos.step(state, "survey_gallery_crossing")
+            self.assertTrue(native_float.available(state, rules, "gallery_crossing"))
+            before = state["dxd"]["magic"]["living"]["current"]
+            crossed = mythos.narrative_step(state, {"kind":"float_crossing","route":"gallery_crossing"})
+            self.assertEqual(crossed["location"], "Gallery")
+            self.assertEqual(crossed["dxd"]["magic"]["living"]["current"], before - 1)
+            mythos.verify(crossed)
+            self.assertEqual(beats.available(state, rules), [])
+            self.assertTrue(any(a["id"] == "withdraw" for a in mythos.options(crossed, rules)))
