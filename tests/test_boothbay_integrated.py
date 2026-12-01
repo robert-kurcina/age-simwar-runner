@@ -1,5 +1,6 @@
 """Existing Boothbay adventure, reviewed integrated rules profile; no state injection."""
 import contextlib
+import copy
 import io
 import json
 import tempfile
@@ -11,6 +12,36 @@ from age_runtime.mythos import game, mythos
 
 
 class BoothbayIntegratedTests(unittest.TestCase):
+    def test_portrayal_continuity_in_existing_boothbay_profiles(self):
+        for sid in ("boothbay-expanded", "boothbay-integrated"):
+            with self.subTest(scenario=sid):
+                story, rules = mythos.load(sid)
+                authored = {n["name"]: n["portrayal"] for n in story["antagonists"]["key_npcs"]}
+                self.assertEqual(len(authored), 8)
+                for profile in authored.values():
+                    self.assertEqual(set(profile), {"physical", "behavior", "speech", "presentation"})
+                    self.assertTrue(all(isinstance(v, str) and v for v in profile.values()))
+                state = mythos.initial(sid, 17)
+                original = copy.deepcopy(state)
+                for compact in (False, True):
+                    packet = mythos.gm_context(state, compact=compact)
+                    participants = {p["id"]: p for p in packet["referee"]["participants"]}
+                    self.assertEqual(participants["vane"]["portrayal"], authored["Captain Arthur Vane"])
+                    self.assertNotIn("hale", participants)
+                    self.assertNotIn("portrayal", json.dumps(packet["player_surface"]))
+                    participants["vane"]["portrayal"]["physical"] = "not authoritative"
+                self.assertEqual(state, original)
+                self.assertNotIn("portrayal", json.dumps(mythos.view(state)))
+                with tempfile.TemporaryDirectory() as folder:
+                    path = Path(folder) / "session.json"
+                    mythos.save(path, state)
+                    resumed = mythos._verified_read(path)
+                    self.assertEqual(resumed, state)
+                    packet = mythos.gm_context(resumed, compact=True)
+                    vane = next(p for p in packet["referee"]["participants"] if p["id"] == "vane")
+                    self.assertEqual(vane["portrayal"], authored["Captain Arthur Vane"])
+                mythos.verify(state)
+
     def test_live_profile_and_replay(self):
         sid = "boothbay-integrated"
         _, rules = mythos.load(sid)

@@ -68,6 +68,12 @@
             "skills": [
               "Authority"
             ]
+          },
+          "portrayal": {
+            "physical": "Heavy brow, close-cropped dark hair graying above the ears, broad face.",
+            "behavior": "Habitually lets a question finish before answering; may study the other speaker's face while weighing an account.",
+            "speech": "Measured, plain official English; favors specific times, names and distinctions between what was seen and what was heard. Can soften register in personal conversation.",
+            "presentation": "Prefers orderly professional dress; actual uniform, equipment and visible skin condition depend on established circumstances."
           }
         },
         {
@@ -91,6 +97,12 @@
             "skills": [
               "Politician"
             ]
+          },
+          "portrayal": {
+            "physical": "Long face, neatly parted silvering hair, narrow chin, dark eyes.",
+            "behavior": "Measured open-handed gestures; tends to redirect discussion toward shared interests. May pause to allow others to answer.",
+            "speech": "Polished civic register; balanced clauses and qualifications, occasionally formal address. Can speak plainly in private.",
+            "presentation": "Prefers conventional, well-kept civic attire where appropriate; actual clothing is contextual."
           }
         },
         {
@@ -114,6 +126,12 @@
             "skills": [
               "Hospitality"
             ]
+          },
+          "portrayal": {
+            "physical": "Round face, dark brown hair streaked with gray, fine lines around the mouth.",
+            "behavior": "Often attends to practical details of hospitality while conversing; may hold a speaker's gaze when making an important point.",
+            "speech": "Conversational, attentive, sometimes uses terms of address appropriate to familiarity. May shift from practical domestic vocabulary to more carefully chosen abstractions.",
+            "presentation": "Neat, practical grooming and clothing preferences; no automatic props, visible abnormalities or disclosure of private conduct."
           }
         },
         {
@@ -140,6 +158,12 @@
             "skills": [
               "Observant"
             ]
+          },
+          "portrayal": {
+            "physical": "Chestnut hair, brown eyes, a slightly upturned nose and expressive eyebrows.",
+            "behavior": "Often looks directly at someone while asking a personal question; shifts attention between conversation and actual duties when working.",
+            "speech": "Local New England influence as a provisional literary cue; clear conversational sentences, concrete questions and occasional dry humor. No mandatory hesitation or grief display.",
+            "presentation": "Practical clothing appropriate to diner work when established; actual apron and possessions follow scene facts."
           }
         },
         {
@@ -163,6 +187,12 @@
             "skills": [
               "Survivalist"
             ]
+          },
+          "portrayal": {
+            "physical": "Weathered face, gray beard, deep-set eyes and a prominent nose.",
+            "behavior": "Sometimes pauses to consider a sequence of observations; economical gestures when explaining familiar coastal conditions.",
+            "speech": "Plain English with provisional coastal New England influence; precise practical descriptions of tides and weather, sparse qualifications. No exaggerated dialect spelling.",
+            "presentation": "Prefers practical maritime clothing; current health, visible symptoms and possessions are not inferred from baseline."
           }
         },
         {
@@ -171,7 +201,13 @@
           "secret": "His crew landed a catch that continued moving after unloading; he fears losing the season and his crew's wages.",
           "motivation": "Protect crew and livelihood; seek a defensible explanation before agreeing to destroy the catch.",
           "attributes": {},
-          "traits": {}
+          "traits": {},
+          "portrayal": {
+            "physical": "Broad face, receding brown-gray hair, gray eyes, strong-looking hands; no additional native size or strength claim.",
+            "behavior": "Economical gestures; may rub his chin when considering an unfamiliar problem; tends to direct attention toward work at hand.",
+            "speech": "Provisional coastal Maine English influence; practical maritime vocabulary, direct questions, measured phrasing, occasional understated humor.",
+            "presentation": "Prefers working maritime clothing, potentially a wool cap in appropriate conditions; actual dress and equipment require scene grounding."
+          }
         },
         {
           "name": "Ruth Bell",
@@ -179,7 +215,13 @@
           "secret": "A disconnected circuit carried a voice claiming to be the missing census taker. She has not established its identity.",
           "motivation": "Keep communications reliable; protect callers' confidence and her household.",
           "attributes": {},
-          "traits": {}
+          "traits": {},
+          "portrayal": {
+            "physical": "Dark hair, oval face, straight eyebrows, light brown eyes.",
+            "behavior": "Attentive listening; may pause to distinguish a speaker's exact words from her own interpretation. While actually working, attention can return to switchboard duties.",
+            "speech": "Clear, relatively clipped professional diction; often confirms names or repeats a material detail for accuracy. Informal register outside work.",
+            "presentation": "Neat everyday professional grooming; clothing, switchboard access and objects remain contextual."
+          }
         },
         {
           "name": "Dr. Miriam Hale",
@@ -187,7 +229,13 @@
           "secret": "A patient's breathing and pulse do not agree with her observations. She suspects an unknown condition, not a proven supernatural cause.",
           "motivation": "Protect patient confidentiality and determine what can actually be treated.",
           "attributes": {},
-          "traits": {}
+          "traits": {},
+          "portrayal": {
+            "physical": "Angular face, dark gray eyes, brown hair, pronounced cheekbones.",
+            "behavior": "May examine evidence before offering an interpretation; deliberate gestures during explanation; gives speakers time to finish.",
+            "speech": "Measured professional English, precise distinctions between observation and inference, accessible explanations when appropriate. No assumed foreign or elite accent.",
+            "presentation": "Practical professional grooming; no automatic white coat, medical instruments or access to confidential records."
+          }
         }
       ],
       "biological_change": {
