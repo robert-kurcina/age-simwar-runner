@@ -2,6 +2,7 @@
 from datetime import datetime, timedelta
 import copy
 from age_runtime.core import dxd_physical_disability, dxd_hitpoints
+from age_runtime.mythos import native_combat_magic
 
 
 def outcome(cfg, spec, key, default=None):
@@ -34,7 +35,7 @@ def available(state, rules):
         if datetime.fromisoformat(state["time"]) + timedelta(seconds=cfg["seconds"]) > datetime.fromisoformat(rules["end"]):
             continue
         for approach, spec in cfg["approaches"].items():
-            if not prerequisites(state, cfg, spec):
+            if not prerequisites(state, cfg, spec) or not native_combat_magic.available(state, spec):
                 continue
             try:
                 validate_consequences(state, rules, cfg, spec)
@@ -90,6 +91,7 @@ def compile_beat(state, rules, request):
             "duration_seconds": cfg["seconds"], "local_seconds": cfg["seconds"],
             "interval_seconds": 60, "activity": "active", "narrative_beat": True,
             "danger_beat": True, "beat_approach": offer["approach"], "test": dict(spec["test"]),
+            **({"native_spell": spec["native_spell"]} if "native_spell" in spec else {}),
             "grant": outcome(cfg, spec, "grant", []), "grant_failure": outcome(cfg, spec, "grant_failure", []),
             "concern_failure": outcome(cfg, spec, "concern_failure", {}),
             "failure_observation": outcome(cfg, spec, "failure_observation"),
