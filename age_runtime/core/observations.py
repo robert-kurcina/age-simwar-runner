@@ -236,6 +236,16 @@ def observe(s, state, actor_id):
             if before != report["value"]:
                 matrix_changes[key] = {"before": before, "value": report["value"],
                                        "delta": report["value"] - before}
+    # Exact historical event outcomes are scoped to the original participant.
+    # No inference from public property changes or disclosure of event guards.
+    dependent_history = [
+        {**deepcopy(row), "realized_changes": [
+            {k: entry[k] for k in ("key", "delta", "value")}
+            for entry in state["ledger"]
+            if entry["id"] == row["id"] and entry["minute"] == row["minute"]
+            and entry["key"] in keys and reports[entry["key"]].get("status") == "current"]}
+        for row in state.get("background_events", [])
+        if row["participant"] == actor_id]
     matrix = {"remaining_turns": (max(0, s["end_minute"] - state["minute"]) + s["turn_minutes"] - 1) // s["turn_minutes"],
               "reported_changes": matrix_changes,
               "properties": {key: {**spec, "reported_value": values.get(key)}
@@ -247,15 +257,9 @@ def observe(s, state, actor_id):
               **({"requirements": {name: matrix_requirements(s, values, name)
                                    for name in requests if name in s["matrix_requirements"]}}
                  if "matrix_requirements" in s else {}),
-              **({"recent_developments": [
-                    {**deepcopy(row), "realized_changes": [
-                        {k: entry[k] for k in ("key", "delta", "value")}
-                        for entry in state["ledger"]
-                        if entry["id"] == row["id"] and entry["minute"] == row["minute"]
-                        and entry["key"] in keys and reports[entry["key"]].get("status") == "current"]}
-                    for row in state.get("background_events", [])
-                    if row["participant"] == actor_id
-                    and row["minute"] == state["minute"]]}
+              **({"recent_developments": [row for row in dependent_history
+                                         if row["minute"] == state["minute"]],
+                  "development_history": dependent_history}
                  if s.get("dependent_events") else {}),
               "basis": "Authored contributions require successful accounting; independent opposition and bounds may change the net outcome."}
     observation = {
