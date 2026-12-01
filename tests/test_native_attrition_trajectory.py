@@ -76,7 +76,7 @@ class NativeAttritionTrajectory(unittest.TestCase):
                 state = self.act(state, action)
             if "journal" not in state["flags"]:
                 continue
-            for action in ("wait:60", "wait:30", "move:The Hollow Crown", "document_pack_warning"):
+            for action in ("wait:60", "wait:60", "move:The Hollow Crown", "document_pack_warning"):
                 state = self.act(state, action)
             if "pack_warning_known" not in state["flags"]:
                 continue
