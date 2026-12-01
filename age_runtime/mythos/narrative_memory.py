@@ -363,6 +363,13 @@ def contextual(db, state, participants, *, limit=12):
         if kind == "agreement" and data.get("status") == "active":
             score += 12
             reasons.append("active_obligation")
+        # A concluded commitment can matter when its actual participant
+        # returns. Keep active obligations ahead of these callbacks; do not
+        # promote expired permissions or unrelated off-scene agreements.
+        if (kind == "agreement" and actor_match and data.get("kind") == "commitment"
+                and data.get("status") in ("fulfilled", "broken", "released")):
+            score += 10
+            reasons.append("resolved_commitment")
         if kind == "mystery_thread":
             score += 10
             reasons.append("encountered_thread")
