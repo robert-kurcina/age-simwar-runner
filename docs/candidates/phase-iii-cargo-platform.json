@@ -60,13 +60,11 @@
         "requires_flags": [
           "gen_strain_seen"
         ],
-        "excludes_flags": [
-          "gen_dispatched"
-        ],
+        "excludes_flags": [],
         "grant": [
           "gen_deferred"
         ],
-        "discovery": "Ward agrees to hold the volunteers at the station."
+        "discovery": "Ward agrees to postpone any search that has not yet departed; he does not recall a party already underway."
       },
       {
         "id": "gen_warn_party",
@@ -85,20 +83,22 @@
       },
       {
         "id": "gen_find_searcher",
-        "label": "Check the shore below the landing",
+        "label": "Ask Matteo about the shore workers",
         "location": "Landing",
-        "npc": null,
+        "npc": "matteo",
         "minutes": 5,
         "requires_flags": [
-          "gen_stranded"
+          "gen_strain_seen"
         ],
-        "excludes_flags": [
-          "gen_recovered"
-        ],
+        "excludes_flags": [],
         "grant": [
           "gen_searcher_seen"
         ],
-        "discovery": "A volunteer calls from a narrow dry ledge behind fallen cargo timbers."
+        "discovery": "Matteo points to a volunteer on the dry ledge below the landing; the earlier separation is confirmed.",
+        "neutral_inquiry": {
+          "outcome_flag": "gen_stranded",
+          "negative_observation": "Matteo has no report of a stranded volunteer."
+        }
       },
       {
         "id": "gen_confront",
