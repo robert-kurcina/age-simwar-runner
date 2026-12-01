@@ -11,6 +11,15 @@ def eligible(state, spec):
             and not any(f in state["flags"] for f in spec.get("excludes_flags", []))
             and (not spec.get("locations") or state["location"] in spec["locations"]))
 
+def clock_eligible(state, cfg):
+    """Only explicitly personal execution requires a capable actor."""
+    from age_runtime.core import dxd_injury
+    actor = cfg.get("personal_actor")
+    return (eligible(state, cfg)
+            and (actor is None or not dxd_injury.incapacitated(
+                state["npcs"][actor].get("injury"))))
+
+
 def validate_scope(spec, locations, *, flag_keys=("requires_flags", "excludes_flags")):
     if "locations" in spec:
         scope = spec["locations"]
@@ -61,6 +70,10 @@ def validate(rules):
     for key, cfg in rules.get("event_clocks", {}).items():
         validate_scope(cfg, locations)
         validate_scope(cfg.get("visibility", {}), locations)
+        if "personal_actor" in cfg:
+            actor = cfg["personal_actor"]
+            if not isinstance(actor, str) or actor not in rules.get("native_npc_injury", []):
+                raise ValueError("personal Event Clock requires selected consequential NPC")
         if type(cfg["segments"]) is not int or cfg["segments"] <= 0 or not cfg.get("source") or not cfg.get("name"):
             raise ValueError("invalid Event Clock")
         if not cfg.get("triggers") and not cfg.get("interval_seconds"):
@@ -112,7 +125,7 @@ def advance_time(state, rules, seconds):
     # Snapshot eligibility before applying any same-boundary consequence.
     due = [(key, cfg) for key, cfg in rules.get("event_clocks", {}).items()
            if not state["narrative_events"]["clocks"][key]["resolved"]
-           and cfg.get("interval_seconds") and eligible(state, cfg)]
+           and cfg.get("interval_seconds") and clock_eligible(state, cfg)]
     for key, cfg in due:
         clock = state["narrative_events"]["clocks"][key]
         marks, clock["seconds"] = divmod(clock["seconds"] + seconds, cfg["interval_seconds"])
@@ -123,7 +136,7 @@ def next_boundary(state, rules):
     values = []
     for key, cfg in rules.get("event_clocks", {}).items():
         clock = state["narrative_events"]["clocks"][key]
-        if not clock["resolved"] and cfg.get("interval_seconds") and eligible(state, cfg):
+        if not clock["resolved"] and cfg.get("interval_seconds") and clock_eligible(state, cfg):
             values.append(cfg["interval_seconds"] - clock["seconds"])
     return min(values) if values else None
 
@@ -151,7 +164,7 @@ def complete_action(state, rules, action, success, local_seconds):
         return
     # Like timed clocks, evaluate eligibility against one pre-mark snapshot.
     due = [(key, cfg) for key, cfg in rules.get("event_clocks", {}).items()
-           if eligible(state, cfg)]
+           if clock_eligible(state, cfg)]
     for key, cfg in due:
         amount = sum(t["marks"] for t in cfg.get("triggers", [])
                      if t["action"] == action["id"] and t.get("outcome", "any") in

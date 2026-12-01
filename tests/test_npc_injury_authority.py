@@ -17,7 +17,10 @@ class NPCInjuryTests(unittest.TestCase):
         rules["native_npc_injury"] = [nid]
         key = "beat:npc_casualty_fixture"
         npc = opening["npcs"][nid]
-        amount = npc["body"]["physical"]["bodypoints"] + 2 * npc["dxd_attributes"]["SIZ"]
+        # Bodypoints are intentionally absent for legacy NPC profiles.
+        self.assertIsNone(npc["body"]["physical"]["bodypoints"])
+        rules["dxd"]["body_profiles"][nid]["bodypoint_adjustment"] = 0
+        amount = 3 * npc["dxd_attributes"]["SIZ"]
         rules["danger_beats"][key] = {
             "location": opening["location"], "seconds": 60,
             "objective": "Qualification rescue", "stakes": "Severe failure can be fatal to Vane.",
