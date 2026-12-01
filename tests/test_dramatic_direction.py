@@ -71,3 +71,38 @@ class DramaticDirectionTests(unittest.TestCase):
         result = npc_agency.adaptation_candidates(state, {"npc_objective_continuity": True})
         self.assertEqual(len(result), 1)
         self.assertEqual([c["source"]["id"] for c in result[0]["candidates"]], [2])
+
+    def test_relational_direction_preserves_direction_and_resolved_history(self):
+        state = {"relationships": {"a": 2, "b": 4, "c": 5}}
+        ref = {
+            "relational_context": {
+                "a": {"current": {"trust": {"text": "Cautious", "claim_id": 1}},
+                      "experiences": [{"claim_id": 1, "significance": "Prior help"}]},
+                "c": {"current": {"trust": {"text": "Private", "claim_id": 3}}}},
+            "contextual_reminders": {
+                "a": {"resolved_commitments": [{"id": "agr:help", "status": "broken"}]},
+                "b": {"active_agreements": [{"id": "agr:wait", "issuer": "b"}]}}}
+        before = copy.deepcopy((state, ref))
+        result = dramatic_direction.relational_direction(ref, state, {"a", "b"})
+        self.assertEqual([e["npc"] for e in result], ["b", "a"])
+        self.assertEqual(result[1]["resolved_commitments"][0]["status"], "broken")
+        self.assertEqual(result[1]["subjective_appraisals"]["trust"]["claim_id"], 1)
+        self.assertEqual(result[1]["direction"], {"observer": "a", "subject": "pc"})
+        self.assertEqual(result[1]["reciprocal_assessment"], "not-inferred")
+        self.assertEqual((state, ref), before)
+
+    def test_actual_shared_dialogue_enters_private_direction(self):
+        state = mythos.initial("boothbay-integrated", 42)
+        state = mythos.step(state, "talk_eleanor")
+        state = mythos.dialogue_step(state, {
+            "npc": "eleanor", "speaker": "pc",
+            "claim": "I will listen before deciding what to do.",
+            "stance": "unstated", "intent": "unstated"})
+        for compact in (False, True):
+            packet = mythos.gm_context(state, compact=compact)
+            review = packet["referee"]["dramatic_direction_review"]
+            actor = next(e for e in review["relational_direction"] if e["npc"] == "eleanor")
+            self.assertEqual(actor["shared_utterances"][-1]["claim"],
+                             "I will listen before deciding what to do.")
+            self.assertNotIn("relational_direction", packet["player_surface"])
+        mythos.verify(state)
