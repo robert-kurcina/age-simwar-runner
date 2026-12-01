@@ -107,21 +107,27 @@ class GeneratedCompositionTests(unittest.TestCase):
         self.assertEqual(admission.identity(package), self.sid)
 
     def test_dramatic_timing_contrasting_committed_replay(self):
+        # Ram Island's admitted overlay does not opt into GM proposals.
+        # Preserve that authority boundary and qualify on the enabled catalog.
         common = self.opening(42)
-        key = "gen_platform_failure"
-        request = {"dramatic_timing": {"clock": key, "seconds": 2700,
-                                       "basis": "The water rises more slowly than anticipated."}}
+        with self.assertRaises(ValueError):
+            mythos.establish_step(common, {"dramatic_timing": {
+                "clock": "gen_platform_failure", "seconds": 2700,
+                "basis": "Slower water rise."}})
+        common = mythos.step(mythos.initial("boothbay-integrated", 42), "wait:240")
+        key = "lower_landing_failure"
+        request = {"dramatic_timing": {"clock": key, "seconds": 3600,
+                                       "basis": "The crew works at reduced loading."}}
         adjusted = mythos.establish_step(common, request)
         self.assertEqual(adjusted["time"], common["time"])
         self.assertEqual(adjusted["flags"], common["flags"])
         self.assertEqual(adjusted["dxd"], common["dxd"])
-        # Identical elapsed action: baseline collapses, delayed pressure remains.
-        normal = self.act(common, "wait:120")
-        delayed = self.act(adjusted, "wait:120")
-        self.assertIn("gen_collapse", normal["flags"])
-        self.assertNotIn("gen_collapse", delayed["flags"])
+        normal = self.act(common, "wait:60")
+        delayed = self.act(adjusted, "wait:60")
+        self.assertIn("lower_landing_failed", normal["flags"])
+        self.assertNotIn("lower_landing_failed", delayed["flags"])
         delayed = self.act(delayed, "wait:60")
-        self.assertIn("gen_collapse", delayed["flags"])
+        self.assertIn("lower_landing_failed", delayed["flags"])
         for state in (normal, delayed):
             mythos.verify(state)
         locked = mythos.establish_step(common, {
