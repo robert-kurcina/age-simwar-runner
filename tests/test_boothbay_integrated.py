@@ -12,6 +12,36 @@ from age_runtime.mythos import game, mythos
 
 
 class BoothbayIntegratedTests(unittest.TestCase):
+    def test_pack_confrontation_preserves_avoidance_and_native_stakes(self):
+        from age_runtime.mythos import beats
+        from age_runtime.core import dxd_injury
+        for sid in ("boothbay-expanded", "boothbay-integrated"):
+            _, rules = mythos.load(sid)
+            key = "beat:pack_warning"
+            cfg = rules["danger_beats"][key]
+            self.assertIn("withdraw", cfg["approaches"])
+            state = mythos.initial(sid, 42)
+            self.assertFalse(any(x["action"] == key for x in beats.available(state, rules)))
+            # Isolated contract fixture, not an integrated gameplay replay.
+            state["location"] = cfg["location"]
+            state["flags"].extend(cfg["requires_flags"])
+            offers = {x["approach"] for x in beats.available(state, rules) if x["action"] == key}
+            self.assertIn("withdraw", offers)
+            self.assertIn("drive_off", offers)
+            action = beats.compile_beat(state, rules, {"action": key,
+                "approach": "drive_off", "intent": "Drive the animal back"})
+            self.assertEqual(action["test"]["attribute"], "CCA")
+            self.assertTrue(action["test"]["narrative"])
+            for passed, dof in ((True, 0), (False, 0), (False, 1)):
+                trial = copy.deepcopy(state)
+                before = trial["dxd"]["injury"]["injury"]
+                beats.record(trial, rules, action, {"passed": passed, "dof": dof, "dos": 0})
+                self.assertEqual(trial["dxd"]["injury"]["injury"],
+                    max(6, before + 1) if dof else before)
+                self.assertNotEqual(dxd_injury.projection(trial["dxd"]["injury"])["status"], "dead")
+            state["used"].append(key)
+            self.assertFalse(any(x["action"] == key for x in beats.available(state, rules)))
+
     def test_lower_landing_failure_clock_and_prevention(self):
         # Isolate causal clock contract from travel, Tests and unrelated clocks.
         from age_runtime.mythos import events
