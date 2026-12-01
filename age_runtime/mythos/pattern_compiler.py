@@ -163,3 +163,56 @@ def compile_betrayal(binding, *, npcs, existing_clock_ids=()):
     if restrained is not None:
         clock["excludes_flags"] = [restrained]
     return {key: clock}
+
+
+def compile_precaution_action(pattern, binding, *, rules):
+    """Bounded native persuasion intervention, not arbitrary Test authoring.
+
+    The evidence flag must be earned by a reviewed existing action.
+    A successful Test commits agreement, not effective precaution.
+    The generated label is independent of private catastrophe flags.
+    """
+    fields = {"npc", "location", "evidence", "label", "agreement_text",
+              "failure_text", "minutes"}
+    if not isinstance(binding, dict) or set(binding) != fields:
+        raise ValueError("invalid precaution action binding")
+    clocks = compile_catastrophe(pattern, locations=rules["locations"])
+    prefix = pattern["id"]
+    key = prefix + "_intervene"
+    if any(a["id"] == key for a in rules["actions"]):
+        raise ValueError("generated action identity collision")
+    npc = _identifier(binding["npc"])
+    location = _text(binding["location"], 120)
+    if npc not in rules.get("npcs", {}) or location not in rules["locations"]:
+        raise ValueError("unknown precaution participant or location")
+    profile = rules["npcs"][npc]
+    if location not in profile.get("eligible_locations", [profile.get("location")]):
+        raise ValueError("precaution participant unavailable at location")
+    evidence = _identifier(binding["evidence"])
+    if evidence in {pattern["hazard"], pattern["agreement"], pattern["effective"],
+                    pattern["disaster"], *pattern["additional_losses"]}:
+        raise ValueError("precaution requires distinct earned evidence")
+    producers = [a for a in rules["actions"] if evidence in a.get("grant", [])]
+    if not producers or any(pattern["hazard"] not in a.get("requires_flags", [])
+                            or not a.get("discovery") for a in producers):
+        raise ValueError("precaution evidence needs reviewed hazard observation")
+    for group in ("events", "encounter_table"):
+        if any(evidence in item.get("grant", []) for item in rules.get(group, [])):
+            raise ValueError("precaution evidence has non-observation producer")
+    if any(evidence in item.get("grant", []) for item in rules.get("event_clocks", {}).values()):
+        raise ValueError("precaution evidence has non-observation producer")
+    minutes = binding["minutes"]
+    if type(minutes) is not int or not 1 <= minutes <= 60:
+        raise ValueError("invalid precaution action duration")
+    if minutes * 60 + clocks[prefix + "_precaution"]["interval_seconds"] >= clocks[prefix + "_failure"]["interval_seconds"]:
+        raise ValueError("precaution cannot beat failure even without travel")
+    return {
+        "id": key, "label": _text(binding["label"]), "location": location,
+        "minutes": minutes, "interval_seconds": 60, "activity": "active", "npc": npc,
+        "requires_flags": [evidence],
+        "test": {"attribute": "PRE", "skill": "Persuade", "tn": 7,
+                 "significance": "important", "decision": True, "interaction": "ordinary"},
+        "grant": [pattern["agreement"]],
+        "discovery": _text(binding["agreement_text"]),
+        "failure_observation": _text(binding["failure_text"]),
+    }
