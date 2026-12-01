@@ -21,7 +21,9 @@
   "relationships": {
     "companion": 0,
     "guild": 0,
-    "examiner": 0
+    "examiner": 0,
+    "custodian": 0,
+    "purchaser": 0
   },
   "npcs": {
     "companion": {
@@ -44,6 +46,27 @@
       "location": "Chamber",
       "known_topics": [],
       "reference_rating": 3
+    },
+    "custodian": {
+      "source_name": "Sherash",
+      "public_role": "Vargsh custodian of the reused passage",
+      "location": "Maintenance Passage",
+      "known_topics": [
+        "custodian_account"
+      ],
+      "reference_rating": 3
+    },
+    "purchaser": {
+      "source_name": "Daren",
+      "public_role": "Prospective antiquities purchaser",
+      "location": "Entrance",
+      "known_topics": [
+        "purchase_interest"
+      ],
+      "reference_rating": 3,
+      "unavailable_flags": [
+        "buyer_offer_closed"
+      ]
     }
   },
   "dxd": {
@@ -138,6 +161,28 @@
         "POW": 8,
         "STR": 7,
         "FOR": 7
+      },
+      "custodian": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 9,
+        "KNO": 10,
+        "PRE": 8,
+        "POW": 8,
+        "STR": 7,
+        "FOR": 7
+      },
+      "purchaser": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 9,
+        "KNO": 9,
+        "PRE": 10,
+        "POW": 8,
+        "STR": 7,
+        "FOR": 7
       }
     },
     "body_profiles": {
@@ -218,6 +263,43 @@
         },
         "property_rules": "human-2026-11-30",
         "bodypoint_adjustment": 0
+      },
+      "custodian": {
+        "stature": 50,
+        "build": 50,
+        "trade": "Service",
+        "affinity": "KNO",
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 7,
+          "INT": 9,
+          "KNO": 10,
+          "PRE": 8,
+          "POW": 8,
+          "STR": 7,
+          "FOR": 7
+        },
+        "bodypoint_adjustment": 0
+      },
+      "purchaser": {
+        "stature": 50,
+        "build": 50,
+        "trade": "Merchant",
+        "affinity": "PRE",
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 7,
+          "INT": 9,
+          "KNO": 9,
+          "PRE": 10,
+          "POW": 8,
+          "STR": 7,
+          "FOR": 7
+        },
+        "bodypoint_adjustment": 0,
+        "property_rules": "human-2026-11-30"
       }
     },
     "character_profiles": {
@@ -431,6 +513,50 @@
         "utilities": {
           "gear": []
         }
+      },
+      "custodian": {
+        "background": {
+          "current_settlement": "Corom",
+          "review_status": "Later Loash-compatible linguistic portrayal, not verified lineage physiology. Neutral physical indices are compatibility placeholders; no physical, sensory or combat adjudication."
+        },
+        "intrinsics": {
+          "species": "Vargsh",
+          "trade": "Service",
+          "attribute_profile": "custodian"
+        },
+        "proficiencies": {
+          "skills": {},
+          "traits": {}
+        },
+        "properties": {
+          "body_profile": "custodian",
+          "derived_attributes": "runtime"
+        },
+        "utilities": {
+          "gear": []
+        }
+      },
+      "purchaser": {
+        "background": {
+          "current_settlement": "Corom",
+          "review_status": "Provisional Human NPC array, not full Character Design."
+        },
+        "intrinsics": {
+          "species": "Human",
+          "trade": "Merchant",
+          "attribute_profile": "purchaser"
+        },
+        "proficiencies": {
+          "skills": {},
+          "traits": {}
+        },
+        "properties": {
+          "body_profile": "purchaser",
+          "derived_attributes": "runtime"
+        },
+        "utilities": {
+          "gear": []
+        }
       }
     }
   },
@@ -548,7 +674,30 @@
   "narrative_custody": true,
   "consequential_objects": true,
   "npc_objective_continuity": true,
-  "events": [],
+  "events": [
+    {
+      "id": "buyer_offer_open",
+      "at": "0286-06-01T09:15:00",
+      "grant": [
+        "buyer_offer_open"
+      ],
+      "locations": [
+        "Entrance"
+      ],
+      "observation": "Daren finishes consulting the warehouse clerks and is ready to discuss prospective purchases."
+    },
+    {
+      "id": "buyer_offer_closed",
+      "at": "0286-06-01T12:00:00",
+      "grant": [
+        "buyer_offer_closed"
+      ],
+      "locations": [
+        "Entrance"
+      ],
+      "observation": "Daren closes the morning's purchase discussions. No property changes hands merely because the offer has expired."
+    }
+  ],
   "ending_flags": {
     "survey_completed": "survey_completed",
     "worker_located": "worker_located",
@@ -629,6 +778,60 @@
       "activity": "active"
     },
     {
+      "id": "hear_custodian",
+      "label": "Hear Sherash's account of the passage",
+      "location": "Maintenance Passage",
+      "npc": "custodian",
+      "minutes": 3,
+      "disclosure": "custodian_account",
+      "grant": [
+        "custodian_account"
+      ],
+      "discovery": "Sherash reports inherited maintenance responsibility, not title to the seal, and distinguishes recent repairs from older work.",
+      "activity": "active"
+    },
+    {
+      "id": "seek_custodian_access",
+      "label": "Request permission to examine the maintained recess without removing anything",
+      "location": "Maintenance Passage",
+      "npc": "custodian",
+      "minutes": 3,
+      "requires_flags": [
+        "custodian_account"
+      ],
+      "grant": [
+        "recess_examination_permitted"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "minor",
+        "decision": true
+      },
+      "failure_observation": "Sherash declines permission for the recess at present. The ordinary survey route remains open.",
+      "activity": "active"
+    },
+    {
+      "id": "hear_purchase_offer",
+      "label": "Discuss possible lawful purchases with Daren",
+      "location": "Entrance",
+      "npc": "purchaser",
+      "minutes": 3,
+      "requires_flags": [
+        "buyer_offer_open"
+      ],
+      "excludes_flags": [
+        "buyer_offer_closed"
+      ],
+      "grant": [
+        "purchase_interest"
+      ],
+      "disclosure": "purchase_interest",
+      "discovery": "Daren expresses interest in legally transferable finds. No sale or exclusive agreement has been made.",
+      "activity": "active"
+    },
+    {
       "id": "complete_survey",
       "label": "Deliver the completed survey",
       "location": "Entrance",
@@ -656,5 +859,27 @@
       "terminal": true,
       "activity": "active"
     }
-  ]
+  ],
+  "epistemic_dialogue": true,
+  "relational_continuity": true,
+  "social_epistemic": true,
+  "dialogue_requires_encounter": true,
+  "propositions": {
+    "custodian_account": {
+      "text": "Sherash reports that their household has maintained the reused passage in recent generations; the report does not establish ownership of the seal.",
+      "kind": "report",
+      "flag": "custodian_account",
+      "initial_knowers": [
+        "custodian"
+      ]
+    },
+    "purchase_interest": {
+      "text": "Daren offers to discuss buying legally transferable portable finds; the offer grants no ownership or excavation rights.",
+      "kind": "report",
+      "flag": "purchase_interest",
+      "initial_knowers": [
+        "purchaser"
+      ]
+    }
+  }
 }

@@ -28,3 +28,27 @@ class SealCandidateTests(unittest.TestCase):
             self.assertFalse(left["ending"]["compensation_earned"])
             self.assertEqual(left["resources"]["silver_pieces"], 0)
             self.assertNotIn("survey_completed", left["flags"])
+
+
+    def test_claims_and_purchase_window_are_independent_of_survey(self):
+        root = Path(__file__).resolve().parents[1] / "docs/candidates"
+        story = json.loads((root / "seal-story-candidate.json").read_text())["story_config"]
+        rules = json.loads((root / "seal-rules-candidate.json").read_text())
+        with patch.object(mythos, "load", side_effect=lambda sid: (copy.deepcopy(story), copy.deepcopy(rules))):
+            initial = mythos.initial("seal-candidate", 42)
+            self.assertNotIn("hear_purchase_offer", {a["id"] for a in mythos.options(initial, rules)})
+            state = mythos.step(initial, "hear_custodian")
+            self.assertIn("custodian_account", state["flags"])
+            self.assertNotIn("recess_examination_permitted", state["flags"])
+            self.assertNotIn("purchase_interest", state["flags"])
+            self.assertEqual(state["resources"]["silver_pieces"], 0)
+            mythos.verify(state)
+            # Exercise a dated event offscreen without manufacturing a claim.
+            early = copy.deepcopy(initial)
+            from datetime import datetime
+            mythos.advance_events(early, rules, datetime.fromisoformat("0286-06-01T09:15:00"), in_transit=True)
+            self.assertIn("buyer_offer_open", early["flags"])
+            self.assertNotIn("purchase_interest", early["flags"])
+            mythos.advance_events(early, rules, datetime.fromisoformat("0286-06-01T12:00:00"), in_transit=True)
+            self.assertIn("buyer_offer_closed", early["flags"])
+            self.assertNotIn("hear_purchase_offer", {a["id"] for a in mythos.options(early, rules)})
