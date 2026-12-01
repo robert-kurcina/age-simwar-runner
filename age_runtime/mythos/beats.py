@@ -2,7 +2,7 @@
 from datetime import datetime, timedelta
 import copy
 from age_runtime.core import dxd_physical_disability, dxd_hitpoints
-from age_runtime.mythos import native_combat_magic
+from age_runtime.mythos import native_combat_magic, npc_injury
 
 
 def outcome(cfg, spec, key, default=None):
@@ -20,6 +20,10 @@ def completion_available(state, rules, action):
         return True
     cfg = rules["danger_beats"][action["id"]]
     spec = cfg["approaches"][action["beat_approach"]]
+    try:
+        npc_injury.validate_beat(state, cfg, spec)
+    except ValueError:
+        return False
     return state["location"] == cfg["location"] and prerequisites(state, cfg, spec)
 
 def available(state, rules):
@@ -49,6 +53,7 @@ def available(state, rules):
 
 def validate_consequences(state, rules, cfg, spec):
     """Use the same native consequence preconditions in offers and compilation."""
+    npc_injury.validate_beat(state, cfg, spec)
     injury = outcome(cfg, spec, "resolved_injury_on_dof", 0)
     if type(injury) is not int or injury < 0:
         raise ValueError("invalid resolved Beat Injury")
@@ -117,6 +122,7 @@ def record(state, rules, action, result):
         if (outcome(cfg, spec, "resolved_stun_on_dof", False) and not state["dxd"]["hitpoints"]["current"]
                 and not dxd_hitpoints.incapacitated(state["dxd"]) and not state["dxd"]["hitpoints"].get("stun_pending")):
             dxd_hitpoints.stun_resistance(state["dxd"], f"{state['seed']}:{state['turn']}:beat")
+    npc_injury.apply_beat(state, cfg, spec, result)
     if result["passed"]:
         state["observations"].append(outcome(cfg, spec, "success_observation"))
         degree = outcome(cfg, spec, "degree_observation")
