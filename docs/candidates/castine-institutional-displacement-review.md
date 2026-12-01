@@ -15,3 +15,11 @@ Reuse the reviewed SH44SER chapter 17 traversal constraints in the Fear! causal 
 ## Qualification
 
 Review-only fixtures exercise retained record access after closure, a late alternative inquiry without consent, and a late consented account with no copied record. All terminal trajectories replay through existing engine. No new runtime code, rule amendments or registration. CI pending; actual literary quality, independent play and explicit admission remain separate. Further enrichment should be driven by meaningful human consequences and practical help, not exhaustive institutional simulation.
+
+## Draft-2 — practical relief
+
+Draft-1 merged and both CI workflows passed (#454). #455 optional Fear! Affinity also merged; Tests 46564308785 and bundle 46564308742 passed. No need to revise existing authored Affinity for this increment.
+
+A resident requests dry bedding after a shelter leak. Zebediah identifies a bounded need and agrees to accept delivery; Martha offers a spare blanket; the investigator may collect it and subsequently deliver it. No Test is necessary for these already cooperative mundane acts. At 14:00, an existing loan of a dry room ends, independently of the investigator. The room loss is an authored local circumstance, not automatic eviction, resident displacement, injury or mandatory failure. Earlier delivery remains meaningful; later delivery remains possible. Distinguish collection, actual handoff to an agreed intermediary and unverified downstream use. Flags record only the authored consequence, not a general-purpose inventory or custody system. No mechanical gratitude, witness consent or identity finding is awarded for assistance.
+
+Added contrasting terminal regressions for early delivery, collection without delivery, and late delivery after room loss. Existing evidence and consent paths remain intact. CI pending; draft-2 remains review-only. Proposed GQ premise and exact identities still require explicit author approval. No additional runtime or DXD mechanics.
