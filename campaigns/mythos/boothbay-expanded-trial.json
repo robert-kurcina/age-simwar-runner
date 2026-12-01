@@ -2013,7 +2013,8 @@
       ],
       "excludes_flags": [
         "landing_pattern",
-        "landing_withdrawn"
+        "landing_withdrawn",
+        "lower_landing_failed"
       ],
       "grant": [
         "landing_gear_caught"
@@ -2195,6 +2196,21 @@
       "requires_flags": [
         "contact_form_observed"
       ]
+    },
+    {
+      "id": "inspect_failed_lower_landing",
+      "label": "Inspect the damaged lower platform from the upper steps",
+      "location": "Harbor Docks",
+      "minutes": 5,
+      "interval_seconds": 60,
+      "activity": "active",
+      "requires_flags": [
+        "lower_landing_failed"
+      ],
+      "grant": [
+        "lower_landing_damage_known"
+      ],
+      "discovery": "Part of the lower working platform has collapsed into the water. The upper steps remain usable. The damage alone does not establish whether anyone was hurt."
     }
   ],
   "resources": {
@@ -4481,6 +4497,27 @@
       "grant": [
         "contact_object_review_ready"
       ]
+    },
+    "lower_landing_failure": {
+      "name": "Lower landing fails under continued working loads",
+      "source": "Fouled wet timbers and continued use of the lower landing",
+      "segments": 1,
+      "interval_seconds": 7200,
+      "requires_flags": [
+        "fouled_landing"
+      ],
+      "excludes_flags": [
+        "crew_clear_landing"
+      ],
+      "grant": [
+        "lower_landing_failed"
+      ],
+      "observation": "A section of the lower working platform gives way under its load and drops into the harbor. The upper steps remain clear. From here you cannot establish whether anyone was hurt.",
+      "visibility": {
+        "locations": [
+          "Harbor Docks"
+        ]
+      }
     }
   },
   "encounter_exposure_locations": [
@@ -5102,7 +5139,8 @@
       ],
       "excludes_flags": [
         "landing_pattern",
-        "landing_withdrawn"
+        "landing_withdrawn",
+        "lower_landing_failed"
       ],
       "objective": "Leave the fouled lower landing without losing footing",
       "stakes": "Failure risks fatigue and a minor resolved injury on a Degree of Failure; no infection is established.",

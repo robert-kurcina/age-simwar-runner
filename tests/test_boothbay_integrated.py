@@ -12,6 +12,44 @@ from age_runtime.mythos import game, mythos
 
 
 class BoothbayIntegratedTests(unittest.TestCase):
+    def test_lower_landing_failure_clock_and_prevention(self):
+        # Isolate causal clock contract from travel, Tests and unrelated clocks.
+        from age_runtime.mythos import events
+        for sid in ("boothbay-expanded", "boothbay-integrated"):
+            with self.subTest(scenario=sid):
+                _, rules = mythos.load(sid)
+                cfg = rules["event_clocks"]["lower_landing_failure"]
+                isolated = {"event_clocks": {"lower_landing_failure": cfg}}
+                for location, prevented in (
+                        ("Harbor Docks", False), ("Harbor Diner", False),
+                        ("Harbor Docks", True)):
+                    state = {"time": rules["start"], "location": location,
+                             "flags": [], "observations": [],
+                             "narrative_events": {"clocks": {
+                                 "lower_landing_failure": {
+                                     "marks": 0, "resolved": False, "seconds": 0}},
+                                 "ledger": []}}
+                    events.advance_time(state, isolated, 7200)
+                    self.assertFalse(state["narrative_events"]["ledger"])
+                    state["flags"].append("fouled_landing")
+                    events.advance_time(state, isolated, 7199)
+                    self.assertNotIn("lower_landing_failed", state["flags"])
+                    if prevented:
+                        state["flags"].append("crew_clear_landing")
+                    events.advance_time(state, isolated, 1)
+                    self.assertEqual("lower_landing_failed" in state["flags"],
+                                     not prevented)
+                    expected = int(not prevented and location == "Harbor Docks")
+                    self.assertEqual(len(state["observations"]), expected)
+                    before = copy.deepcopy(state)
+                    events.advance_time(state, isolated, 7200)
+                    self.assertEqual(state, before)
+                inspect = next(a for a in rules["actions"]
+                               if a["id"] == "inspect_failed_lower_landing")
+                self.assertIn("lower_landing_failed", inspect["requires_flags"])
+                self.assertIn("lower_landing_failed",
+                              rules["danger_beats"]["beat:fouled_landing"]["excludes_flags"])
+
     def test_portrayal_continuity_in_existing_boothbay_profiles(self):
         for sid in ("boothbay-expanded", "boothbay-integrated"):
             with self.subTest(scenario=sid):
