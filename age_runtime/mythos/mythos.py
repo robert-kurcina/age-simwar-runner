@@ -313,6 +313,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
     native_combat_magic.validate(rules)
     from age_runtime.mythos import native_float
     native_float.validate(rules)
+    from age_runtime.mythos import native_dispel
+    native_dispel.validate(rules)
     if "native_magic" in rules:
         # Reviewed opt-in only. No magic for neutral Fear! ZED placeholders.
         config = rules["native_magic"]
@@ -1180,6 +1182,16 @@ def _apply_narrative(state, rules, request):
             state["last_result"]["interrupted"] = entry["interruption"]
         if state["dxd"].get("injury") and dxd_injury.projection(state["dxd"]["injury"])["status"] == "dead":
             state["ending"] = ending_projection(state, rules, "character_death", "float_crossing")
+        else:
+            pacing.reconcile_scene(state, rules)
+    elif isinstance(request, dict) and request.get("kind") == "dispel_magic":
+        from age_runtime.mythos import native_dispel
+        entry = native_dispel.execute(state, rules, request, activity_segment)
+        state["last_result"] = {"action": "dispel_magic", "success": entry["completed"]}
+        if entry.get("interruption"):
+            state["last_result"]["interrupted"] = entry["interruption"]
+        if state["dxd"].get("injury") and dxd_injury.projection(state["dxd"]["injury"])["status"] == "dead":
+            state["ending"] = ending_projection(state, rules, "character_death", "dispel_magic")
         else:
             pacing.reconcile_scene(state, rules)
     elif isinstance(request, dict) and request.get("kind") == "leverage_exposure":

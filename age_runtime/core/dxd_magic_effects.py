@@ -25,12 +25,14 @@ def active_effects(effects, at):
     now = datetime.fromisoformat(at)
     return deepcopy([e for e in effects
                      if datetime.fromisoformat(e["start"]) <= now < datetime.fromisoformat(e["expires"])
-                     and e.get("shell", {}).get("current", 1) > 0])
+                     and e.get("shell", {}).get("current", 1) > 0
+                     and ("dispelled_at" not in e or now < datetime.fromisoformat(e["dispelled_at"]))])
 
 
 def next_boundary(effects, cursor, boundary):
     return min([boundary] + [datetime.fromisoformat(e["expires"]) for e in effects
                             if e.get("shell", {}).get("current", 1) > 0
+                            and "dispelled_at" not in e
                             and cursor < datetime.fromisoformat(e["expires"]) < boundary])
 
 
@@ -94,3 +96,37 @@ def float_effect(*, at):
     return {"spell": "Float", "start": start.isoformat(),
             "expires": (start + timedelta(seconds=60)).isoformat(),
             "skills": {}, "traits": {}, "movement": {"feet_per_turn": 10, "siz": 12}}
+
+
+def dispel_quote(*, target_level, target_mana, sustained=False):
+    """Conservative ordinary removal quote, not activation authority.
+
+    Book VI 2446–2455 and 5807–5811: match target spell mana, additional
+    mana per target level. Count mandatory living ignition toward the
+    matching payment; never discount ignition. Sustained removal is a
+    separate unresolved case, not full effect deletion.
+    """
+    dxd._int(target_level, "target Spell Level", 1)
+    dxd._int(target_mana, "target Spell mana", 1)
+    if sustained is not False:
+        raise ValueError("sustained Dispel requires separate native resolution")
+    return {"total": target_mana + target_level, "matching": target_mana,
+            "level_cost": target_level}
+
+
+def dispel_effect(effect, *, at, payment):
+    """Pure removal of an active reviewed non-sustained spell effect.
+
+    Preserve original expiry and provenance. No inferred target knowledge,
+    reach, caster authorization, or spending.
+    """
+    if not active_effects([effect], at):
+        raise ValueError("active effect required")
+    quote = dispel_quote(target_level=effect["level"], target_mana=effect["mana"],
+                         sustained=effect.get("sustained", False))
+    dxd._int(payment, "Dispel payment", 1)
+    if payment != quote["total"]:
+        raise ValueError("payment differs from ordinary Dispel quote")
+    after = deepcopy(effect)
+    after["dispelled_at"] = datetime.fromisoformat(at).isoformat()
+    return after
