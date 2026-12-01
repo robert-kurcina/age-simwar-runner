@@ -1015,7 +1015,19 @@ def _step(state, rules, action, proposal=None, commitment=None):
             dxd_conditions.recover(concerns, a.get("local_seconds", a["duration_seconds"]) // 60, **a.get("recovery", {}))
         dxd_morale.calm(state["dxd"]["morale"], safe=a.get("recovery", {}).get("safe", False) and (not rules.get("compulsory_fear") or fear_behavior.safe(state, rules)),
                         stress_degrees_removed=before - dxd_conditions.degrees(concerns)["stress"])
-        if success and "morale_success" in a:
+        # Injury Fear follows actual committed physical consequences. Reuse
+        # the existing secondary Morale choice; never test a dead/unconscious PC.
+        injury_morale = False
+        if (a.get("danger_beat") and a.get("morale_on_injury")
+                and not success and primary_result["dof"]):
+            before_injury = state["dxd"]["injury"]["injury"]
+            beats.record(state, rules, a, primary_result)
+            a = dict(a, beat_recorded=True)
+            if (state["dxd"]["injury"]["injury"] > before_injury
+                    and not dxd_hitpoints.incapacitated(state["dxd"])):
+                a["morale_success"] = a["morale_on_injury"]
+                injury_morale = True
+        if (success or injury_morale) and "morale_success" in a:
             from age_runtime.mythos import dice_allocation
             hazard = a["morale_success"]
             spec = dxd_morale.specification(hazard["kind"], hazard["trigger"])
@@ -1070,7 +1082,7 @@ def finish_resolved_action(state, rules, action, a, proposal, primary_result, su
     if success and a.get("ameliorative"):
         from age_runtime.mythos import morale_support
         support_result = morale_support.apply_recovery(state, a)
-    if a.get("danger_beat"):
+    if a.get("danger_beat") and not a.get("beat_recorded"):
         beats.record(state, rules, a, primary_result)
     if a.get("local_capability"):
         proposals.record_local(state, a, success, primary_result)
