@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "constantinople-1453-state-only-experiment",
+  "turn_minutes": 11520,
+  "end_minute": 69120,
+  "initial": {},
+  "events": [],
+  "constraints": [],
+  "actors": {
+    "byzantium": {"label": "Byzantine imperial government"},
+    "ottoman": {"label": "Ottoman imperial government"},
+    "giustiniani": {"label": "Giustiniani's contingent"},
+    "galata": {"label": "Genoese Galata authorities"},
+    "venetians": {"label": "Venetian representatives in the city"},
+    "papacy": {"label": "Papal authorities"}
+  },
+  "strategic_establishment": true,
+  "material_communications": true,
+  "runtime_propositions": true
+}

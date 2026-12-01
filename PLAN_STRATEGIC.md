@@ -27,18 +27,20 @@ distinct; no widened setting, cross-scale, service or Enterprise scope.
 
 | Order | Status | Deliverable / exit evidence |
 |---|---|---|
-| III.H1 | Partial — exploratory rehearsal; full comparative play pending | Run a matched vanilla and external-state trial using an existing premise; deliberately introduce previously unspecified people, relationships, facts and commitments. Record exact player intents, GM output, before/after state, context resets, what was retrieved and how the next GM judgment used it. Label execution mode accurately. |
-| III.H2 | Partial — communication integration gap identified by source audit | Audit the observed retrieval–interpretation–persistence loop against the [hypothesis qualification protocol](docs/strategic-hypothesis-qualification.md). Locate the first actual failure: missing representation, failed retrieval, misinterpretation, unjustified mechanic restriction, failed persistence or poor presentation. Test contradiction, supersession, visibility and fresh-context recall. |
-| III.H3a | NEXT — implementation submitted; CI and experiential qualification pending | Integrate existing material communication records into independent matrix decisions, player messaging and scoped briefing; no new state schema. Preserve sequential information visibility, explicit actor routing, atomic rejection, consent and replay. |
-| III.H3b | Conditional | Qualify knowledge propagation and contextual historical retrieval; fix only demonstrated gaps, not a general knowledge subsystem. |
-| III.H3c | Conditional | Refine player-facing strategic interpretation and GM dramatic direction through guidance and actual gameplay; avoid additional mechanics unless evidence warrants. |
+| III.H1 | Partial — state-only rehearsal executed; NEXT III.H1a–c experiential replay and matched A/B/reset | Run a matched vanilla and external-state trial using the approved Constantinople experimental premise; deliberately introduce previously unspecified people, relationships, facts and commitments. Record exact player intents, GM output, before/after state, context resets, what was retrieved and how the next GM judgment used it. Label execution mode accurately. |
+| III.H2 | Partial — communication integration and experiential constraints identified | Audit the observed retrieval–interpretation–persistence loop against the [hypothesis qualification protocol](docs/strategic-hypothesis-qualification.md). Locate the first actual failure: missing representation, failed retrieval, misinterpretation, unjustified mechanic restriction, failed persistence or poor presentation. Test contradiction, supersession, visibility and fresh-context recall. |
+| III.H3a | Merged (#552); prior reported focused regression passed; independent qualification pending | Integrate existing material communication records into independent matrix decisions, player messaging and scoped briefing; no new state schema. Preserve sequential information visibility, explicit actor routing, atomic rejection, consent and replay. |
+| III.H3b | DEFERRED until matched play demonstrates a retrieval failure | Qualify knowledge propagation and contextual historical retrieval; fix only demonstrated gaps, not a general knowledge subsystem. |
+| III.H3c | P1 — guidance refinement after experiential replay; runtime changes conditional | Refine player-facing strategic interpretation and GM dramatic direction through guidance and actual gameplay; avoid additional mechanics unless evidence warrants. |
 | III.H3 | Continuing constraint | Prefer GM doctrine, semantic retrieval, existing descriptive establishment and scoped memory before runtime changes. Qualify the minimal missing state expressiveness only if an actual consequential fact cannot be represented/retrieved. Reuse existing record authority; no second truth store, arbitrary state patching, or specialized subsystem for ordinary fictional facts. Repeat the failed interaction and its negative control. |
 | III.H4 | Pending | Add contextual deep-lore retrieval to the external-state trial using an authorized, pinned setting corpus. Compare with the same opening facts but no on-demand corpus access. Record exact source basis, relevance, use, erroneous retrieval and missed opportunities. Synthetic fixture knowledge alone is not deep-lore qualification. If private sources are unavailable, mark this arm blocked independently. |
 | III.H5 | Pending | Add existing selective native adjudication to the state-plus-lore arm. Compare whether the rules/engine improve material consistency without reducing feasible improvisation. Optionally test additional independent-faction or Concern orchestration one at a time if they address observed deficiencies. Retain, simplify, bypass or defer each capability according to evidence. |
 | III.H6 | Pending | Repeat a sufficiently long, contrasting campaign with unseen generated circumstances; verify that off-loaded state survives resets, semantic lore retrieval remains relevant, and the LLM produces coherent dramatic play and closure. Qualify generation on actual play, not a larger fixture library. |
 | Gate | Pending | Report comparative observations, failures and cost; make an explicit adopt/refine/reject recommendation for AGE. Independent model play and author UAT are separate requirements; historical approval is not implied. |
 
-**NEXT means complete the bounded communications integration and return to play.** Reuse the existing Chat-first interface, checkpoint,
+**NEXT means compelling-choice doctrine and experiential replay (III.H1a), followed by matched A/B and fresh-context qualification, not another runtime implementation package.** The author-approved [1453: The Last Siege state-only experiment](docs/strategic-constantinople-state-only.md) supersedes Disputed Succession as the primary comparative reference case; retain the latter for regressions. C1–C2 bounded premise and initial state are implemented, C3 manually mediated six-interval native state-only execution passed replay, but controlled A/B, independent inference and fresh LLM context qualification remain open. C4–C7 correspond to III.H4–H6 and transfer: deep lore, selective adjudication, comparison and generalization. No historical outcome is prescribed; no siege-specific runtime expansion. The author-supplied Kashmir and 1453 controls are documented in [Strategic experiential controls](docs/strategic-vanilla-control-review.md). Their fluid diplomacy and counterfactual closure contrast with earlier reported matrix friction, but different scenarios cannot isolate a causal effect. Freeze further speculative implementation. Compare the bounded Constantinople reference premise with ordinary textual state versus durable scoped retrieval/writeback only; hold GM guidance, opening, initial probes and context budget comparable. Keep native computation optional until its separate arm. Preserve a thinking opponent, consequences grounded in plausibility, actual resource limits where material, meaningful defeat and professional staff presentation. If vanilla is superior, isolate and simplify, bypass or defer the offending mechanism; do not preserve a feature merely because it exists. The explicit experimental reference-case exception does not admit a production historical setting or authorize other historical scenarios.
+
+Reuse the existing Chat-first interface, checkpoint,
 trial harness and local CLI as appropriate; a manually supervised ChatGPT
 dual-role rehearsal is valid exploratory evidence if labeled, but not an
 independent-model trial. Do not block all experimentation on loopback access.
@@ -46,6 +48,89 @@ If execution is unavailable, report the exact blocker and a reproducible
 handoff rather than substitute scripted tests or another launcher for
 gameplay. Do not wait for private Corom access to test source-independent
 state continuity; equally, do not claim deep-lore fidelity without sources.
+
+### Experiential quality qualification — author direction 2026-12-01
+
+The exploratory Constantinople rehearsals established that state-only play
+can preserve diplomatic continuity without requiring a matrix. They did
+not establish compelling entertainment, independent opposition, replayability
+or superiority to vanilla. The next increment is a shared GM-doctrine
+revision and comparative replay, not new runtime machinery.
+
+| Order | Priority / status | Deliverable and evidence |
+|---|---|---|
+| III.H1a | P0 — NEXT | Apply the choice and human-stakes doctrine below to the existing Constantinople premise. Prepare the same GM instructions for both arms; replay a six-decision state-only campaign as a smoke rehearsal, then conduct a matched vanilla/state-only comparison. Preserve opening facts and horizon, player priorities, initial intent probes and context budget. Do not treat an improved prompt as evidence of a state-system benefit. |
+| III.H1b | P0 | Examine actual choices, independently motivated opposition, earned accomplishments, credible setbacks, and consequential closure. Preserve representative player-facing briefings and actual decisions, not merely summaries or numbers. Identify dominated, redundant, unavailable, cosmetic or artificially constrained options. Include proactive and unconventional orders. |
+| III.H1c | P0 | Exercise a fair fresh-LLM-context recovery in both arms, with equivalent recap opportunity and scoped state retrieval in B. Test a named person's stakes, an earlier limitation or promise, a corrected report, an earned accomplishment and their effect on the next decision. A Python reload alone does not satisfy this gate. |
+| III.H2 | P0 — evidence review | Compare quality and friction against the earlier rehearsals and matched controls; isolate doctrine/presentation from representation/retrieval and material adjudication. Record actual failures, trade-offs and counterexamples. If B is worse than A, simplify or bypass the demonstrated cause. |
+| III.H3c | P1 — guidance first | Refine causal convergence, opportunity reachability and closure only from observed play; no mandatory dramatic events, success quotas or new subsystem. Reuse existing descriptive and communication records. |
+| III.H4 | P1 — separate increment | Add pinned, scoped contextual deep lore and qualify its effect on choices, institutions, motivations and plausible consequences. |
+| III.H5 | P2 — conditional | Introduce selective native computation only where actual play exposes consequential adjudication uncertainty; ablate independently of lore and state. |
+
+#### Strategic GM doctrine for compelling choices
+
+- **Materiality:** choices should plausibly alter circumstances or prospects;
+  distinguish a statement, intent, commitment, attempted action and outcome.
+- **Exclusivity:** present genuine competing uses of time, authority, scarce
+  assets or goodwill when circumstances warrant; do not invent arbitrary
+  incompatibilities or make all domains compulsory.
+- **Uncertainty:** convey what is known, uncertain or disputed; avoid both
+  guaranteed success and surprise based on information the player could
+  reasonably have acquired but was arbitrarily denied.
+- **Legibility:** state why a decision matters, its salient costs and risks,
+  and the feasible alternatives. No requirement to expose internal machinery.
+- **Personal investment:** give significant individuals plausible independent
+  responsibilities, loyalties, relationships, limits and concerns. Let them
+  communicate and initiate action. Persist meaningful commitments and changes
+  in cooperation using existing records, without universal numeric relationship
+  ratings or importing Narrative combat/emotional mechanics.
+- **Consequence:** let decisions produce lasting changes, including earned
+  successes and preventable losses. Revisit a prior consequence when relevant,
+  not as a mandatory reference each turn.
+
+Use the professional staff turn structure and five-domain menu as the
+reference presentation: results, independent opposition, assessment, two
+meaningfully distinct options per domain, optional communication and custom
+orders. Where options are constrained, explain why rather than fabricate
+a false choice. Custom initiatives receive the same plausibility standard as
+menu options. Multiple compatible orders are permitted.
+
+A compelling campaign is not an uninterrupted deterioration curve. Generate
+credible opportunities as well as threats from the circumstances and actors'
+interests: assistance, political bargains, preservation of valued institutions,
+unexpected discoveries and local accomplishments even in defeat. Opportunities
+must be feasible and their successes consequential; never guarantee a rescue,
+invent consent, or award a success merely for pacing. Opposition acts proactively
+toward its own objectives, may adapt, refuse or compromise, and need not
+escalate or oppose every action.
+
+Ratcheting stakes and powder-keg conditions arise from interacting causal
+pressures (material scarcity, coalition strain, uncertain relief, independent
+decisions). Forewarn when evidence permits; give players a real chance to
+prevent or redirect convergence. Preserve quiet periods and decisive successes.
+Dramatic Direction Review is a qualitative GM practice, not a drama meter,
+mandatory complication scheduler or permission to override plausibility.
+Historical reference outcomes are not scripted deadlines.
+
+Closure distinguishes primary objective achievement, meaningful secondary
+accomplishments, costs, lost opportunities, unresolved obligations and
+remaining uncertainty. A terminal experimental horizon is not necessarily
+a resolved crisis. No artificial victory, defeat or negotiated concession
+to satisfy the turn count. Retain the established no-post-death constraint
+where an embodied Pivoton is involved.
+
+#### Acceptance evidence (not automated scoring)
+
+Capture concrete decision episodes: what the player knew, the competing
+alternatives, chosen or custom intent, independent actor response, GM
+adjudication basis, resulting state and later consequences. Assess all six
+choice criteria, human investment, opposition initiative, opportunities for
+accomplishment, pacing, closure and internal consistency qualitatively.
+Include a counterexample where good play avoids a threatened crisis or
+achieves a meaningful success; do not force it into a particular run.
+Player enjoyment and AAA quality remain unqualified until independent play
+and author UAT. Do not equate replay validation, record counts or a polished
+briefing with compelling gameplay.
 
 ### Responsibility boundary
 
