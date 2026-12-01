@@ -110,6 +110,9 @@ HEIGHT_WEIGHT = (
 )
 CRITICAL = {
     "Academic": ("INT", "KNO", "POW"),
+    "Artisan": ("INT", "KNO", "POW"),
+    "Bureaucrat": ("INT", "KNO", "POW"),
+    "Politician": ("INT", "KNO", "POW"),
     "Cleric": ("INT", "KNO", "PRE", "POW"),
     "Entertainer": ("REF", "INT", "PRE"),
     "Knight": ("PRE", "POW", "STR", "FOR"),
@@ -124,12 +127,14 @@ CRITICAL = {
     "Default": ("REF", "STR", "FOR"),
 }
 
-def derive(attributes, body):
+def derive(attributes, body, *, affinity_optional=False):
     """Freeze a curated nine-Attribute array and explicit creation inputs.
 
     Stature and Build are final authored indices, not rolled here. The
     stored original rolls are distinct from adjusted values. Trade is an
     explicit adaptation used for Affinity; no setting magic is granted.
+    Fear! may omit Affinity; neutral ZED is compatibility only, not a
+    selected Attribute or a gameplay capability.
     """
     if set(attributes) != set(ROLLED):
         raise ValueError("nine non-derived DXD attributes required")
@@ -145,9 +150,13 @@ def derive(attributes, body):
     height = HEIGHT_WEIGHT[stature][0]
     _, weight, siz = HEIGHT_WEIGHT[build]
     critical = CRITICAL[body["trade"]]
-    affinity = body["affinity"]
-    if affinity not in critical or rolls[affinity] != max(rolls[k] for k in critical):
-        raise ValueError("Affinity must be highest original critical Attribute")
+    affinity = body.get("affinity")
+    if affinity is None and affinity_optional:
+        zed = 7  # Neutral legacy schema placeholder; no Affinity selected.
+    else:
+        if affinity not in critical or rolls[affinity] != max(rolls[k] for k in critical):
+            raise ValueError("Affinity must be highest original critical Attribute")
+        zed = rolls[affinity]
     # Exact signed arithmetic, truncate completed Walk and Run formulas.
     adj = dxd.attribute_dm(attributes["STR"]) + dxd.attribute_dm(attributes["REF"]) - dxd.attribute_dm(siz)
     def trunc_div(n, d):
@@ -155,7 +164,7 @@ def derive(attributes, body):
     walk = trunc_div(stature + 100 + 5 * adj, 20)
     jog = walk + 3
     run = trunc_div(2 * (jog + 3) + adj, 2)
-    result = dict(attributes, MOV=run, SIZ=siz, ZED=rolls[affinity])
+    result = dict(attributes, MOV=run, SIZ=siz, ZED=zed)
     dxd.validate_attributes(result)
     physical = physical_properties(result, stature, body)
     return {"physical": physical, "attributes": result, "stature": stature, "build": build,
