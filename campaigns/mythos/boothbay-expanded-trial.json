@@ -2481,12 +2481,34 @@
         "eleanor_search_trouble_known"
       ],
       "excludes_flags": [
-        "eleanor_searcher_recovered"
+        "eleanor_searcher_recovered",
+        "eleanor_searcher_seen"
       ],
       "grant": [
         "eleanor_searcher_seen"
       ],
       "discovery": "A man calls from behind fallen timber beyond the open approach. He is upright but cannot easily cross the unstable debris. The feeding animals are nearby; getting close to the man risks entering their defended margin. You can still leave to seek assistance."
+    },
+    {
+      "minutes": 5,
+      "interval_seconds": 60,
+      "activity": "active",
+      "id": "locate_eleanor_searcher_early",
+      "label": "Check the calls from beyond the fallen timber",
+      "location": "The Hollow Crown",
+      "requires_flags": [
+        "eleanor_lead_known",
+        "eleanor_search_trouble"
+      ],
+      "excludes_flags": [
+        "eleanor_searcher_recovered",
+        "eleanor_searcher_seen"
+      ],
+      "grant": [
+        "eleanor_searcher_seen"
+      ],
+      "discovery": "A man calls from behind fallen timber beyond the open approach. He is upright but cannot easily cross the unstable debris. The feeding animals are nearby; getting close to the man risks entering their defended margin. You can still leave to seek assistance.",
+      "local_only": true
     },
     {
       "minutes": 10,
@@ -4980,7 +5002,13 @@
       "excludes_flags": [
         "eleanor_search_safe_return",
         "pack_warning_shared"
-      ]
+      ],
+      "observation": "A man calls for help beyond fallen timber on the edge of the feeding territory.",
+      "visibility": {
+        "locations": [
+          "The Hollow Crown"
+        ]
+      }
     },
     "eleanor_search_safe_return": {
       "name": "The volunteers finish an uneventful search",
