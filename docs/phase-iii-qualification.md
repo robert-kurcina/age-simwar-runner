@@ -31,7 +31,7 @@ Only one bounded increment at a time. Preserve frozen Phase II sources and check
 
 | ID | Priority / status | Exercise and exit evidence |
 |---|---|---|
-| III.A0 | P0 NEXT | Reproduce Walter untrained Persuade crash against actual bundle; verify native untrained rule, fix generic resolution or invalid authored affordance as evidence warrants. No invented proficiency. Test trained/untrained, successful/failed and rejected atomicity; replay both Last Dry Road roles. |
+| III.A0 | P0 WIP (repair CI pending) | Reproduce Walter untrained Persuade crash against actual bundle; verify native untrained rule, fix generic resolution or invalid authored affordance as evidence warrants. No invented proficiency. Test trained/untrained, successful/failed and rejected atomicity; replay both Last Dry Road roles. |
 | III.A1 | P0 PENDING | Reproduce Seal ownership/custody friction. Facilitate ordinary authorized transfer using existing custody/consent authority, then Identify and activation. Preserve distinction between title, possession and permission; no assumed consent, forced expenditure or automatic title transfer. Test unavailable/refused and successful chains. |
 | III.A2 | P1 PENDING | Boothbay flagship control: pin baseline, run contrasting natural-language trajectories and retain public prose, intents, operations, revisions, replay and evaluator notes. Compare against same seeds/intent constraints where useful without prescribing outcomes. |
 | III.A3 | P1 PENDING | First treatment: refine existing GM rendering contract and dramatic direction guidance; compare same scenario without content changes. Assess agency, proportionate prose, pacing, perceptual characterization, native competence and interaction friction. |
@@ -46,6 +46,10 @@ Only one bounded increment at a time. Preserve frozen Phase II sources and check
 | III.N6 | P1 PENDING | Consolidate observed findings, targeted fixes, UX requirements and handoff. Repeat affected trajectories; report readiness separately from author-led UAT. |
 
 Strategic qualification remains separate, with no scope expansion. Phase IV requires separately recorded author-led acceptance of both modes.
+
+### III.A0 bounded correction
+
+Source inspection confirms Walter has Discipline 1, not Persuade; the registered scenario already authorizes PRE + Discipline for practical reassurance as an explicit reviewed GM approach. Bind that method as Walter's ordinary household-assistance action, with a matching label. Retain Ruth's Persuade, independent consent, TN, stakes and all other mechanics. Keep historical candidate source unchanged; exact materialization test accounts for this explicit Phase III delta. General untrained Skill adjudication remains unresolved and deferred until native evidence or another material blocker requires it. This does not license arbitrary Skill substitution. Existing checkpoints containing the changed action may need version-aware migration; do not claim old checkpoint compatibility until exercised. New registered trajectory tests and CI pending.
 
 ## Experiential quality target and design discipline
 
