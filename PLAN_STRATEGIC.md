@@ -2,7 +2,78 @@
 
 Status: author-directed closure after completing the Great War — 2026-11-27. No wider campaign expansion in this development cycle. This ordered roadmap supersedes all historical NEXT/WIP ordering below. Shared constraints and full-stack gate remain in [PLAN.md](PLAN.md). Author UAT and historical approval remain deferred.
 
-## Controlling Phase III correction — 2026-12-01
+## Controlling hypothesis-first experiential amendment — 2026-12-01
+
+Author direction: return to the central AGE hypothesis. Off-load durable world
+state and deep lore; let the LLM retrieve relevant context, interpret state
+and state change, improvise and adjudicate, and persist newly established
+facts and consequences outside the conversation. The intended advantage is
+greater internal consistency and continuity without sacrificing the LLM's
+native creativity, judgment or player-facing experience. Tools provide
+computation and native constraints where materially necessary; they do not
+replace ordinary GM reasoning. A matrix is a supported adjudication tool,
+not an exhaustive representation of everything that can happen.
+
+**Effective immediately:** the following ordered queue supersedes earlier
+NEXT/P0 instructions in this plan. Retain the preceding implementations,
+CI regressions and native/source/visibility/replay safeguards as assets.
+Freeze speculative feature expansion, additional handcrafted qualification
+fixtures, additional generic trial infrastructure, automatic scoring and
+advanced UX. An untested capability is unqualified, not a failed capability.
+Do not optimize a maturity score or count of merged PRs. Test the original
+hypothesis before investing in more mechanics. Existing Great War/private
+Corom source approval, independent-model and author UAT gates remain
+distinct; no widened setting, cross-scale, service or Enterprise scope.
+
+| Order | Status | Deliverable / exit evidence |
+|---|---|---|
+| III.H1 | NEXT — comparative play, not implementation | Run a matched vanilla and external-state trial using an existing premise; deliberately introduce previously unspecified people, relationships, facts and commitments. Record exact player intents, GM output, before/after state, context resets, what was retrieved and how the next GM judgment used it. Label execution mode accurately. |
+| III.H2 | Pending | Audit the observed retrieval–interpretation–persistence loop against the [hypothesis qualification protocol](docs/strategic-hypothesis-qualification.md). Locate the first actual failure: missing representation, failed retrieval, misinterpretation, unjustified mechanic restriction, failed persistence or poor presentation. Test contradiction, supersession, visibility and fresh-context recall. |
+| III.H3 | Pending; smallest evidenced correction only | Prefer GM doctrine, semantic retrieval, existing descriptive establishment and scoped memory before runtime changes. Qualify the minimal missing state expressiveness only if an actual consequential fact cannot be represented/retrieved. Reuse existing record authority; no second truth store, arbitrary state patching, or specialized subsystem for ordinary fictional facts. Repeat the failed interaction and its negative control. |
+| III.H4 | Pending | Add contextual deep-lore retrieval to the external-state trial using an authorized, pinned setting corpus. Compare with the same opening facts but no on-demand corpus access. Record exact source basis, relevance, use, erroneous retrieval and missed opportunities. Synthetic fixture knowledge alone is not deep-lore qualification. If private sources are unavailable, mark this arm blocked independently. |
+| III.H5 | Pending | Add existing selective native adjudication to the state-plus-lore arm. Compare whether the rules/engine improve material consistency without reducing feasible improvisation. Optionally test additional independent-faction or Concern orchestration one at a time if they address observed deficiencies. Retain, simplify, bypass or defer each capability according to evidence. |
+| III.H6 | Pending | Repeat a sufficiently long, contrasting campaign with unseen generated circumstances; verify that off-loaded state survives resets, semantic lore retrieval remains relevant, and the LLM produces coherent dramatic play and closure. Qualify generation on actual play, not a larger fixture library. |
+| Gate | Pending | Report comparative observations, failures and cost; make an explicit adopt/refine/reject recommendation for AGE. Independent model play and author UAT are separate requirements; historical approval is not implied. |
+
+**NEXT means play now.** Reuse the existing Chat-first interface, checkpoint,
+trial harness and local CLI as appropriate; a manually supervised ChatGPT
+dual-role rehearsal is valid exploratory evidence if labeled, but not an
+independent-model trial. Do not block all experimentation on loopback access.
+If execution is unavailable, report the exact blocker and a reproducible
+handoff rather than substitute scripted tests or another launcher for
+gameplay. Do not wait for private Corom access to test source-independent
+state continuity; equally, do not claim deep-lore fidelity without sources.
+
+### Responsibility boundary
+
+- Lore: authoritative knowledge, provenance, chronology, native rules.
+- State: externally persisted identities, facts, relationships, dispositions,
+  actor knowledge, obligations, history and resolved outcomes.
+- LLM GM: interpretation, plausibility, human dynamics, routine fiat,
+  strategic dramatic direction, staff presentation and creative proposals.
+- Tools: selective accounting, actual consent/authority, materially contested
+  native resolution, validation, scoped retrieval and deterministic replay.
+- Player: meaningful choices and consent to material commitments; never
+  force a preferred trajectory, predetermined crisis or artificial branch.
+
+Keep GM proposals, assumptions, claims and actual committed facts distinct.
+Use the lowest sufficient granularity. A newly established family relationship
+does not need a family subsystem or a numerical effect; an actual material
+commitment still requires supported authority and an appropriate record.
+A creative description cannot manufacture resources, consent, hidden
+knowledge or rewrite a resolved outcome. If a consequential effect is not
+supported, record the limitation and seek a grounded alternative.
+
+Player-facing experience is the GM's interpretation of grounded circumstances,
+not a raw dump of engine fields. Introduce strategic Dramatic Direction Review,
+human continuity, adaptive diplomacy and forewarning as concise GM practices
+first; add tools only for demonstrated failures. Evaluate against vanilla
+gameplay for creativity, agency, pacing, consistency and context burden.
+Preserve quiet and proactive play as well as crises; no compulsory escalation
+or guarantee of victory. The earlier III.S packages below are implementation
+history and supporting evidence, not additional automatic work items.
+
+## Earlier Phase III correction — 2026-12-01
 
 Author approves reopening limited strategic implementation after experiential
 review: generalize ratcheting stakes and powder-keg conditions as
@@ -19,8 +90,8 @@ beyond a fixed matrix. See the [adaptive referee contract](docs/strategic-adapti
 This is a bounded Phase III hypothesis, not a commitment to comprehensive
 dynamic world simulation. Keep the same authoritative engine, native setting
 boundaries and private sources. Use the existing request/replay history and
-Memory Book projections before adding any record type. The ordered queue
-below controls the work; only one bounded package is active at a time.
+Memory Book projections before adding any record type. The historical queue
+below records the preceding work; the hypothesis-first queue above controls the next increment.
 
 | Order | Status | Deliverable |
 |---|---|---|
@@ -48,7 +119,7 @@ below controls the work; only one bounded package is active at a time.
 
 ## Current ordered roadmap — 2026-11-28
 
-**Controlling phased roadmap — reaffirmed 2026-11-30.** Follow the seven-phase [master roadmap](PLAN.md#development-phases-and-immediate-priorities); strategic feature closure remains in force except for the controlling Phase III correction above. Phase I is mechanically qualified for the existing Great War baseline, not author accepted. Phase II uses contrasting existing eight-quarter Great War trajectories and retained Conflagration structural references; no new campaigns or mechanics. Phase III prioritizes actual independent model decisions, faction identity, matrix adjudication, understandable tradeoffs, staff briefing, decision confirmation, fresh-context continuity, replay and author-led acceptance (currently deferred). The blocked pinned Conflagration source-byte handoff and historical approval remain separate content issues, not new generalized engine work. Phases IV–VI are the deferred interactive service vertical slice, visual presentation and product-quality delivery after dual Chat-first approval; retain a strategic-specific map/staff/decision workspace, not narrative UI. Phase VII Grand Tactical is optional, P4 lowest priority, under the master gate and explicit author authorization. The existing ordered closure table below remains operative within these phases; all older checkpoints are historical evidence. Scope additions require demonstrated material defects, named exit requirements or explicit author direction.
+**Earlier phased roadmap — reaffirmed 2026-11-30; superseded in active strategic ordering by III.H above.** Follow the seven-phase [master roadmap](PLAN.md#development-phases-and-immediate-priorities); strategic feature closure remains in force except for the controlling Phase III correction above. Phase I is mechanically qualified for the existing Great War baseline, not author accepted. Phase II uses contrasting existing eight-quarter Great War trajectories and retained Conflagration structural references; no new campaigns or mechanics. Phase III prioritizes actual independent model decisions, faction identity, matrix adjudication, understandable tradeoffs, staff briefing, decision confirmation, fresh-context continuity, replay and author-led acceptance (currently deferred). The blocked pinned Conflagration source-byte handoff and historical approval remain separate content issues, not new generalized engine work. Phases IV–VI are the deferred interactive service vertical slice, visual presentation and product-quality delivery after dual Chat-first approval; retain a strategic-specific map/staff/decision workspace, not narrative UI. Phase VII Grand Tactical is optional, P4 lowest priority, under the master gate and explicit author authorization. The existing ordered closure table below remains operative within these phases; all older checkpoints are historical evidence. Scope additions require demonstrated material defects, named exit requirements or explicit author direction.
 
 **Phase II re-scan (author-approved 2026-11-30):** Existing mechanical full-horizon Great War rehearsals and Conflagration structural references suffice for Phase II strategic preparation. No additional strategic implementation package or campaign was authorized at that review; see the controlling correction above. Continue independently into Phase III actual model play and author-led UAT when resumed; fix only observed material defects or blockers. Historical source approval and the pinned Conflagration byte-transfer blocker remain separate; neither is represented as resolved. All legacy NEXT/WIP headings below the controlling closure table are historical evidence, not active work. No change to dual independent approval gate, strategic matrix identity or Grand Tactical deferral.
 
