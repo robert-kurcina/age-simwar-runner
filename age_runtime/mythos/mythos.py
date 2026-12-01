@@ -254,7 +254,9 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
                **cfg.get("inactive_major_attributes", {})}
         if len(raw) != 1 + len(cfg["npc_attributes"]) + len(cfg.get("inactive_major_attributes", {})) or set(raw) != set(bodies):
             raise ValueError("DXD body profile coverage mismatch")
-        derived = {key: dxd_character.derive(value, bodies[key]) for key, value in raw.items()}
+        derived = {key: dxd_character.derive(
+            value, bodies[key], affinity_optional=rules.get("setting") == "Fear!")
+            for key, value in raw.items()}
         active_names = {p["name"] for p in state["npcs"].values()}
         authored_names = {p["name"] for p in story["antagonists"]["key_npcs"]}
         inactive_names = set(cfg.get("inactive_major_attributes", {}))
