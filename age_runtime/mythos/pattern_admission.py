@@ -81,8 +81,9 @@ def compile_generation(base, generation):
         rules.setdefault("events", []).append({"id": key, "at": at.isoformat(),
                                                "grant": new_grants(event["grant"])})
     for item in generation["evidence"]:
-        _fields(item, ("id", "label", "location", "npc", "minutes",
-                       "requires_flags", "excludes_flags", "grant", "discovery"))
+        fields = ("id", "label", "location", "npc", "minutes",
+                  "requires_flags", "excludes_flags", "grant", "discovery")
+        _fields(item, fields + (("neutral_inquiry",) if "neutral_inquiry" in item else ()))
         key = compiler._identifier(item["id"])
         if key in occupied:
             raise ValueError("generated action identity collision")
@@ -101,6 +102,14 @@ def compile_generation(base, generation):
                   "grant": new_grants(item["grant"]), "discovery": compiler._text(item["discovery"])}
         if item["npc"] is not None:
             action["npc"] = item["npc"]
+        if "neutral_inquiry" in item:
+            inquiry = item["neutral_inquiry"]
+            _fields(inquiry, ("outcome_flag", "negative_observation"))
+            if item["npc"] is None:
+                raise ValueError("neutral evidence requires an available informant")
+            action["neutral_inquiry"] = {
+                "outcome_flag": compiler._identifier(inquiry["outcome_flag"]),
+                "negative_observation": compiler._text(inquiry["negative_observation"])}
         rules["actions"].append(action)
 
     catastrophe, rescue, betrayal = (patterns[k] for k in ("catastrophe", "rescue", "betrayal"))
@@ -112,6 +121,14 @@ def compile_generation(base, generation):
     rules["actions"].append(action)
     beat = compiler.compile_rescue_beat(rescue, generation["rescue"], rules=rules)
     rules.setdefault("danger_beats", {}).update(beat)
+    from age_runtime.core import dxd_modifiers
+    pc = rules["dxd"]
+    for spec in [action["test"]] + [method["test"] for cfg in beat.values()
+                                    for method in cfg["approaches"].values()]:
+        try:
+            dxd_modifiers.gather(pc["attributes"], pc["skills"], pc.get("traits", {}), spec)
+        except (KeyError, ValueError) as exc:
+            raise ValueError("generated method lacks native character capability") from exc
 
     inquiry = generation["inquiry"]
     _fields(inquiry, ("id", "location", "label", "minutes", "known", "positive", "negative"))
@@ -137,9 +154,14 @@ def compile_generation(base, generation):
     for item in generation["evidence"]:
         if not set(item["requires_flags"] + item["excludes_flags"]) <= reachable:
             raise ValueError("unbound generated evidence prerequisite")
-    # Certain evidence actions must not advertise private clock outcomes.
-    # Only the neutral inquiry above may directly test a hidden breach.
-    if any(betrayal["breached"] in item["requires_flags"] + item["excludes_flags"]
-           for item in generation["evidence"]):
-        raise ValueError("private breach cannot gate public evidence")
+    # Generated private reports and outcomes cannot advertise themselves
+    # through the public action menu. A neutral local inquiry is allowed
+    # to check the rescue complication at completion.
+    private = {betrayal["breached"], rescue["received"], rescue["dispatched"],
+               rescue["complication"], rescue["safe_return"], rescue["recovered"]}
+    for item in generation["evidence"]:
+        if private.intersection(item["requires_flags"] + item["excludes_flags"]):
+            raise ValueError("private outcome cannot gate public evidence")
+        if "neutral_inquiry" in item and item["neutral_inquiry"]["outcome_flag"] != rescue["complication"]:
+            raise ValueError("unsupported generated neutral evidence outcome")
     return rules
