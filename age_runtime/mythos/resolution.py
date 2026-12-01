@@ -80,6 +80,8 @@ def resolve(state, rules, action, digest):
         target_mods = dxd_modifiers.totals(npc_gathered)
         if "concerns" in npc:
             target_mods["penalty"] += dxd_conditions.penalty_dice(npc["concerns"], decision=spec.get("decision", False))
+        if "injury" in npc:
+            target_mods["penalty"] += dxd_injury.penalty_dice(npc["injury"])
         # NPCs do not receive the PC-only additional Attribute bonus.
         args = {"active_raw": pc["attributes"]["PRE"], "target_raw": npc_attrs["INT"],
                 "active_dm": sum(components) - dxd.attribute_dm(pc["attributes"]["PRE"]),
