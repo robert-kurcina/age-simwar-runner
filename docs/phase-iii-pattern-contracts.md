@@ -38,3 +38,7 @@ First compiler increment should emit one narrow clock structure with explicit ty
 ### Bounded rescue clock implementation
 
 For the first executable rescue pattern, bind a route-hazard classification that is stable at dispatch (not a live ecological flag that can first arise later). Exposure matures strictly before ordinary return. An actual receipt flag can prevent complication before its boundary; merely sending a warning cannot. Ordinary return needs no warning when no hazardous route was selected. Recovery is independent unless already completed by an authorized action. This narrower contract deliberately does not reproduce Boothbay's late hazard activation; validate the external producer obligation before admission. Future dynamic route changes require a reviewed extension, not inference from generic flags.
+
+### Bounded betrayal clock implementation
+
+The third compiler emits a private referral clock from explicit confidence and breach flags, distinct reviewed NPC references, bounded terms/motive/scope and optional actual restraint. The emitted clock records occurrence, not actor knowledge or automatic moral reaction. Retain semantic bindings in candidate provenance; an earned report/disclosure action must separately establish player knowledge and contextual native consequences. This does not prove the terms were actually agreed or the actor capable of transmitting; validate external producers and review actor authority before admission. An optional restraint taking effect at the breach boundary is too late under existing elapsed-time semantics.

@@ -123,3 +123,43 @@ def compile_rescue(binding, *, existing_clock_ids=()):
     if set(result) & set(existing_clock_ids):
         raise ValueError("generated clock identity collision")
     return result
+
+
+def compile_betrayal(binding, *, npcs, existing_clock_ids=()):
+    """Compile private, delayed breach of an established confidence.
+
+    An authored decision is represented by the required confidence flag.
+    Optional restraint must be an actual committed intervention flag, not
+    an inferred change of heart. Recipient, terms and motive are reviewed
+    authoring bindings; they do not grant epistemic access. An external
+    earned disclosure action must establish player knowledge separately.
+    """
+    fields = {"id", "confidence", "breached", "restrained", "confidant",
+              "recipient", "terms", "motive", "scope", "transmission"}
+    if not isinstance(binding, dict) or set(binding) != fields:
+        raise ValueError("invalid betrayal binding fields")
+    prefix = _identifier(binding["id"])
+    confidence, breached = (_identifier(binding[k]) for k in ("confidence", "breached"))
+    restrained = binding["restrained"]
+    flags = [confidence, breached]
+    if restrained is not None:
+        flags.append(_identifier(restrained))
+    if len(set(flags)) != len(flags):
+        raise ValueError("betrayal semantic roles must be distinct")
+    confidant, recipient = (_identifier(binding[k]) for k in ("confidant", "recipient"))
+    if confidant == recipient or confidant not in npcs or recipient not in npcs:
+        raise ValueError("betrayal requires distinct reviewed NPCs")
+    for key in ("terms", "motive", "scope"):
+        _text(binding[key])
+    transmission = binding["transmission"]
+    if not isinstance(transmission, dict) or set(transmission) != {"name", "source", "seconds"}:
+        raise ValueError("invalid betrayal transmission")
+    key = prefix + "_breach"
+    if key in existing_clock_ids:
+        raise ValueError("generated clock identity collision")
+    clock = {"name": _text(transmission["name"]), "source": _text(transmission["source"]),
+             "segments": 1, "interval_seconds": _seconds(transmission["seconds"]),
+             "requires_flags": [confidence], "grant": [breached]}
+    if restrained is not None:
+        clock["excludes_flags"] = [restrained]
+    return {key: clock}
