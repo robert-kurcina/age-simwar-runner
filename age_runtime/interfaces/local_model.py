@@ -71,6 +71,13 @@ def choose_matrix_faction(session, actor, model, base="http://127.0.0.1:1234/v1"
         guidance += ("Reviewed negotiation is also available: action may be an exact propose, "
                      "counter, accept, reject, withdraw, revoke or release command. "
                      "Use only visible terms and proposal IDs; one choice per interval.\\n")
+    if "communication_parties" in packet:
+        guidance += (
+            "Optionally add communications to the response: 1–4 messages, each with "
+            "id (unique), recipients (from communication_parties), and claim (max 400 "
+            "characters). Send only when useful; communicate intentions, requests, "
+            "warnings or responses without asserting unsupported knowledge or consent. "
+            "Speech is not a material order or proof. Keep action (possibly null).\\n")
     response = complete_json(guidance + json.dumps(packet, ensure_ascii=False),
                              model, base, timeout, max_tokens=4096)
     if isinstance(response, dict) and set(response) == {"packet_id", "recall_turns"}:
@@ -81,7 +88,8 @@ def choose_matrix_faction(session, actor, model, base="http://127.0.0.1:1234/v1"
         response = complete_json(guidance + "Recall supplied; return a decision or stop.\n"
                                  + json.dumps(packet, ensure_ascii=False),
                                  model, base, timeout, max_tokens=4096)
-    if (not isinstance(response, dict) or set(response) != {"packet_id", "action"}
+    if (not isinstance(response, dict) or (set(response) != {"packet_id", "action"}
+            and not ("communication_parties" in packet and set(response) == {"packet_id", "action", "communications"}))
             or response["packet_id"] != packet["packet_id"]):
         raise ValueError("unresolved or invalid faction decision")
     return response
@@ -98,7 +106,7 @@ def resolve_matrix_local(session, model, base="http://127.0.0.1:1234/v1", *, inf
     actors = pending_factions(session)
     if actors and not model:
         raise ValueError("independent factions require a configured model or external referee")
-    if scenario.get("dynamic_negotiation"):
+    if scenario.get("dynamic_negotiation") or scenario.get("material_communications"):
         from age_runtime.core.private_play import model_choice, update
         result = session
         for actor in actors:
