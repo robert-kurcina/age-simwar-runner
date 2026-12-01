@@ -67,6 +67,10 @@ def choose_matrix_faction(session, actor, model, base="http://127.0.0.1:1234/v1"
         "authored capabilities and prerequisites. If older orders are necessary, "
         "instead return exactly packet_id and recall_turns (1–8 distinct turn numbers). "
         "Never assume omitted history did not occur. Do not claim execution or consent.\n")
+    if packet["observation"].get("negotiation"):
+        guidance += ("Reviewed negotiation is also available: action may be an exact propose, "
+                     "counter, accept, reject, withdraw, revoke or release command. "
+                     "Use only visible terms and proposal IDs; one choice per interval.\\n")
     response = complete_json(guidance + json.dumps(packet, ensure_ascii=False),
                              model, base, timeout, max_tokens=4096)
     if isinstance(response, dict) and set(response) == {"packet_id", "recall_turns"}:
@@ -89,10 +93,25 @@ def resolve_matrix_local(session, model, base="http://127.0.0.1:1234/v1", *, inf
     from age_runtime.core.runner import digest
     verify(session)
     scenario = session["header"]["compiled"]["scenario"]
-    if not scenario.get("matrix_effects") or scenario.get("dynamic_negotiation"):
-        raise ValueError("local batch resolution requires a non-negotiating matrix scenario")
+    if not scenario.get("matrix_effects"):
+        raise ValueError("local resolution requires a matrix scenario")
     actors = pending_factions(session)
     if actors and not model:
         raise ValueError("independent factions require a configured model or external referee")
+    if scenario.get("dynamic_negotiation"):
+        from age_runtime.core.private_play import model_choice, update
+        result = session
+        for actor in actors:
+            result = model_choice(result, actor, infer(result, actor, model, base))
+        return update(result, turns=1)
     responses = {actor: infer(session, actor, model, base) for actor in actors}
     return resolve_turn(session, digest(session), responses)
+
+
+def propose_concern(session, prompts, model, base="http://127.0.0.1:1234/v1", timeout=120):
+    """Private GM inference; returns detached review, never confirms or advances."""
+    from age_runtime.core.concern_exchange import exchange, prompt, review
+    packet = exchange(session, prompts)
+    response = complete_json(prompt(packet), model, base, timeout, max_tokens=4096)
+    return {"exchange": packet, "response": response,
+            "review": review(session, packet, response), "model": model}

@@ -703,6 +703,17 @@ def main(argv=None):
     assessment.add_argument("actor")
     assessment.add_argument("assessment", type=Path)
     assessment.add_argument("--revision", required=True)
+    for name in ("concern-interpret", "concern-review", "concern-confirm", "concern-local"):
+        concern = commands.add_parser(name, help="Referee-only private concern exchange")
+        concern.add_argument("session", type=Path)
+        concern.add_argument("prompts", type=Path)
+        if name in ("concern-review", "concern-confirm"):
+            concern.add_argument("response", type=Path)
+        if name == "concern-confirm":
+            concern.add_argument("--approve", required=True)
+        if name == "concern-local":
+            concern.add_argument("--model", required=True)
+            concern.add_argument("--base", default="http://127.0.0.1:1234/v1")
     development = commands.add_parser("schedule-development", help="Referee-only: schedule a reviewed eligible development")
     development.add_argument("session", type=Path)
     development.add_argument("record", type=Path)
@@ -825,6 +836,23 @@ def main(argv=None):
             session = assess_proposition(read(a.session), a.actor, a.revision, read(a.assessment))
             save(a.session, session)
             result = briefing(session)
+        elif a.command in ("concern-interpret", "concern-review", "concern-confirm", "concern-local"):
+            from age_runtime.core.concern_exchange import exchange, prompt, review, confirm
+            session = read(a.session)
+            prompts = read(a.prompts)
+            if a.command == "concern-local":
+                from age_runtime.interfaces.local_model import propose_concern
+                result = propose_concern(session, prompts, a.model, a.base)
+            else:
+                packet = exchange(session, prompts)
+                if a.command == "concern-interpret":
+                    result = {"exchange": packet, "prompt": prompt(packet)}
+                elif a.command == "concern-review":
+                    result = review(session, packet, read(a.response))
+                else:
+                    session = confirm(session, packet, read(a.response), a.approve)
+                    save(a.session, session)
+                    result = briefing(session)
         elif a.command == "schedule-development":
             session = schedule_development(read(a.session), a.revision, read(a.record))
             save(a.session, session)
