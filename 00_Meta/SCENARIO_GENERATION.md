@@ -17,6 +17,10 @@ development to existing scale-specific authority and reviewed sources.
 The authoring contract is not executable by itself; use the existing
 candidate review/admission workflow and preserve actor-local knowledge.
 
+## Strategic Dynamic Concerns
+
+For strategic preparation and authorized in-play orchestration, consult the [Dynamic Strategic Concerns contract](../docs/strategic-concerns.md) and [GM corpus](../docs/strategic-concerns-corpus.md). Combine independent processes, human and institutional friction, cross-faction relationships, ordinary surprises and exceptional wildcards. Distinguish discovery from emergence, select by contextual relevance, preserve earned success and admit material consequences only through supported authority. This does not expand scenario scope or authorize in-play mutation of pinned configurations.
+
 ## Generation contract
 
 1. Establish fictional setting, provenance, scale, player role and intended gameplay length. Distinguish verified source facts from assumptions and fictional developments.
