@@ -553,6 +553,27 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertEqual(npc_agency.project(arrived)[goal["id"]]["status"], "active")
         self.assertNotIn("npc_agency", mythos.view(arrived))
         mythos.verify(arrived)
+        source = {"kind": "journey", "id": len(arrived["npc_travel"])}
+        self.assertFalse(npc_agency.owned_source(traveling, "burroughs", source))
+        self.assertFalse(npc_agency.owned_source(arrived, "eleanor", source))
+        self.assertTrue(npc_agency.owned_source(arrived, "burroughs", source))
+        cues = npc_agency.adaptation_candidates(arrived, mythos.load("boothbay")[1])
+        self.assertTrue(any(c["source"] == source for g in cues for c in g["candidates"]))
+        # Rejoin the traveler at his actual destination; no remote conversation.
+        arrived = mythos.step(arrived, "move:Harbor Diner")
+        review = {k: v for k, v in goal.items() if k != "goal"}
+        review.update(operation="review", status="deferred",
+                      intention="Wait for Eleanor rather than press the inquiry.",
+                      basis="He has arrived, but arrival is not an interview.",
+                      sources=[source])
+        revised = mythos.establish_step(arrived, {"npc_objective": review})
+        self.assertEqual(revised["npcs"]["burroughs"]["location"], "Harbor Diner")
+        self.assertEqual(revised["npc_travel"][-1]["status"], "completed")
+        self.assertEqual(npc_agency.project(revised)[goal["id"]]["status"], "deferred")
+        self.assertFalse(any(c["source"] == source for g in
+                             npc_agency.adaptation_candidates(revised, mythos.load("boothbay")[1])
+                             for c in g["candidates"]))
+        mythos.verify(revised)
 
     def test_npc_travel_requires_explicit_end_of_committed_activity(self):
         from age_runtime.mythos import npc_time
