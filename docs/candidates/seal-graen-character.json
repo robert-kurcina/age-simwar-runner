@@ -1,0 +1,420 @@
+{
+  "status": "curated mechanical review candidate; not admitted or casting-enabled",
+  "date": "286 CE",
+  "profiles": {
+    "pc": {
+      "name": "Graen",
+      "role": "Pivoton",
+      "attributes": {
+        "CCA": 6,
+        "RCA": 11,
+        "REF": 10,
+        "INT": 16,
+        "KNO": 14,
+        "PRE": 9,
+        "POW": 11,
+        "STR": 5,
+        "FOR": 8
+      },
+      "body": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 8,
+          "REF": 9,
+          "INT": 11,
+          "KNO": 11,
+          "PRE": 7,
+          "POW": 10,
+          "STR": 5,
+          "FOR": 8
+        },
+        "stature": 50,
+        "build": 50,
+        "trade": "Wizard",
+        "affinity": "INT",
+        "zed_adjustment": 0,
+        "pml": 4,
+        "bodypoint_adjustment": -1,
+        "property_rules": "human-2026-11-30"
+      },
+      "profile": {
+        "background": {
+          "age_years": 28,
+          "age_rank": 4,
+          "age_group": "Adult",
+          "current_region": "Djorkan Empire",
+          "current_settlement": "Corom",
+          "heritage": "Coastal / Cityfolk / Crafting",
+          "sex": "Male",
+          "social_rank": 1
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Sondgarat",
+          "trade": "Wizard",
+          "profession": "Spellbinder",
+          "professional_rank": 2,
+          "pml": 4,
+          "attribute_profile": "pc"
+        },
+        "proficiencies": {
+          "skills": {
+            "Barter": 5,
+            "Gossip": 1,
+            "Swim": 1,
+            "Fishing": 3,
+            "Navigation": 2,
+            "Reasoning": 3,
+            "§Letters": 2,
+            "History > Djorkan": 1,
+            "Lore > Crafting": 1,
+            "Politics > Djorkan": 1,
+            "Read > Coro": 3,
+            "Suss": 2,
+            "Craft > Woodworking": 3,
+            "Domus > Shopkeeper": 2,
+            "Implore": 3,
+            "Connections": 3,
+            "Read > Blacktongue": 3,
+            "Lore > Magic": 4,
+            "Investigate": 3,
+            "Cryptography": 2,
+            "Expert > Small Knife": 3,
+            "Medic > First Aid": 2,
+            "Discipline": 3,
+            "Persuade": 3
+          },
+          "traits": {
+            "Brawn": 2,
+            "v-Zedsurge": 4,
+            "[Doubt]": 1,
+            "[Solitary]": 2,
+            "Sturdy": 1,
+            "[Paranoid]": 1,
+            "v-Magic": 5
+          },
+          "skill_sources": {
+            "Barter": "Coastal 1 + Crafting 2 + Wizard 3",
+            "Gossip": "Coastal",
+            "Swim": "Coastal",
+            "Fishing": "Coastal",
+            "Navigation": "Coastal",
+            "Reasoning": "Wizard training / Cityfolk",
+            "§Letters": "Cityfolk; elective Read",
+            "History > Djorkan": "Cityfolk",
+            "Lore > Crafting": "Cityfolk",
+            "Politics > Djorkan": "Cityfolk",
+            "Read > Coro": "Cityfolk",
+            "Suss": "Crafting",
+            "Craft > Woodworking": "Crafting",
+            "Domus > Shopkeeper": "Crafting",
+            "Implore": "Crafting",
+            "Connections": "Wizard",
+            "Read > Blacktongue": "Wizard",
+            "Lore > Magic": "Spellbinder academy training; professional surcharge offset",
+            "Investigate": "Wizard training",
+            "Cryptography": "Wizard training",
+            "Expert > Small Knife": "Age Skillpoints",
+            "Medic > First Aid": "Age Skillpoints",
+            "Discipline": "Wizard training / Sondgarat",
+            "Persuade": "Age Skillpoints"
+          },
+          "languages": {
+            "Coro": 8,
+            "Common": 6
+          },
+          "interdisciplinary_electives": {
+            "§Letters": [
+              "Read"
+            ]
+          }
+        },
+        "properties": {
+          "body_profile": "pc",
+          "derived_attributes": "runtime"
+        },
+        "utilities": {
+          "gear": [
+            "Spellbook",
+            "Magestick",
+            "Leather Armor",
+            "Small Knife",
+            "Backpack",
+            "Small sacks",
+            "Large sack",
+            "Wardrobe"
+          ],
+          "spells": [
+            {
+              "name": "Identify",
+              "level": 1,
+              "type": "Common",
+              "ap": 2
+            },
+            {
+              "name": "Read Magic",
+              "level": 1,
+              "type": "Common",
+              "ap": 2
+            },
+            {
+              "name": "Dispel Magic",
+              "level": 1,
+              "type": "Common",
+              "ap": 3
+            },
+            {
+              "name": "Float",
+              "level": 1,
+              "type": "Common",
+              "ap": 2
+            },
+            {
+              "name": "Protection",
+              "level": 2,
+              "type": "Arcane",
+              "ap": 5
+            },
+            {
+              "name": "Magick Missiles",
+              "level": 2,
+              "type": "Arcane",
+              "ap": 3
+            }
+          ],
+          "magic_items": []
+        }
+      }
+    }
+  },
+  "review": {
+    "source_blobs": {
+      "Book III": "25ed010d1536edb25cb60aaceedbc7d3acb45993",
+      "Book IV": "2f3ba152e412c5c602d95095a706b16c20a0d5ef",
+      "Book VII": "92c9f0f2cfc8ee6ba2523ebc04aad9fb7fffc3ff"
+    },
+    "skillpoint_budget": {
+      "age": 25,
+      "pml": 30,
+      "trade_rank": 10,
+      "total": 65
+    },
+    "purchases": [
+      {
+        "skill": "Investigate",
+        "level": 3,
+        "im": 2,
+        "source": "Wizard training",
+        "cost": 6
+      },
+      {
+        "skill": "Cryptography",
+        "level": 2,
+        "im": 5,
+        "source": "Wizard training",
+        "cost": 10
+      },
+      {
+        "skill": "Expert > Small Knife",
+        "level": 3,
+        "im": 1,
+        "source": "Age Skillpoints",
+        "cost": 3
+      },
+      {
+        "skill": "Medic > First Aid",
+        "level": 2,
+        "im": 3,
+        "source": "Age Skillpoints",
+        "cost": 6
+      },
+      {
+        "skill": "Discipline",
+        "level": 3,
+        "im": 3,
+        "source": "Wizard training / Sondgarat",
+        "cost": 9
+      },
+      {
+        "skill": "Persuade",
+        "level": 3,
+        "im": 2,
+        "source": "Age Skillpoints",
+        "cost": 6
+      },
+      {
+        "skill": "Reasoning",
+        "level": 3,
+        "im": 4,
+        "source": "Wizard training / Cityfolk",
+        "cost": 12
+      },
+      {
+        "skill": "Lore > Magic",
+        "level": 4,
+        "im": 2,
+        "source": "Spellbinder academy training; professional surcharge offset",
+        "cost": 8
+      },
+      {
+        "skill": "Read > Coro",
+        "level": 3,
+        "im": 1,
+        "source": "Cityfolk",
+        "cost": 3
+      },
+      {
+        "skill": "Suss",
+        "level": 2,
+        "im": 1,
+        "source": "Crafting",
+        "cost": 2
+      }
+    ],
+    "baseline_talents": [
+      [
+        "Barter",
+        5,
+        "Coastal 1 + Crafting 2 + Wizard 3"
+      ],
+      [
+        "Gossip",
+        1,
+        "Coastal"
+      ],
+      [
+        "Swim",
+        1,
+        "Coastal"
+      ],
+      [
+        "Fishing",
+        3,
+        "Coastal"
+      ],
+      [
+        "Navigation",
+        2,
+        "Coastal"
+      ],
+      [
+        "Reasoning",
+        1,
+        "Cityfolk"
+      ],
+      [
+        "§Letters",
+        2,
+        "Cityfolk; elective Read"
+      ],
+      [
+        "History > Djorkan",
+        1,
+        "Cityfolk"
+      ],
+      [
+        "Lore > Crafting",
+        1,
+        "Cityfolk"
+      ],
+      [
+        "Politics > Djorkan",
+        1,
+        "Cityfolk"
+      ],
+      [
+        "Read > Coro",
+        1,
+        "Cityfolk"
+      ],
+      [
+        "Suss",
+        1,
+        "Crafting"
+      ],
+      [
+        "Craft > Woodworking",
+        3,
+        "Crafting"
+      ],
+      [
+        "Domus > Shopkeeper",
+        2,
+        "Crafting"
+      ],
+      [
+        "Implore",
+        3,
+        "Crafting"
+      ],
+      [
+        "Connections",
+        3,
+        "Wizard"
+      ],
+      [
+        "Read > Blacktongue",
+        3,
+        "Wizard"
+      ],
+      [
+        "Lore > Magic",
+        3,
+        "Wizard 1 + Spellbinder 2"
+      ]
+    ],
+    "ancestry_and_virtues": [
+      [
+        "Brawn",
+        2,
+        "Human baseline and attained male Young Adult bonus"
+      ],
+      [
+        "v-Zedsurge",
+        4,
+        "Human (3) + Wizard (1); duplicate rule"
+      ],
+      [
+        "Discipline",
+        1,
+        "Sondgarat"
+      ],
+      [
+        "[Doubt]",
+        1,
+        "Sondgarat"
+      ],
+      [
+        "[Solitary]",
+        2,
+        "Sondgarat"
+      ],
+      [
+        "Sturdy",
+        1,
+        "Human Adult bonus"
+      ],
+      [
+        "[Paranoid]",
+        1,
+        "Wizard"
+      ],
+      [
+        "v-Magic",
+        5,
+        "Wizard 3 + Spellbinder 2 duplicate => 4; PML 4 improvement"
+      ]
+    ],
+    "wealth_rank": 22,
+    "wealth_calculation": "Cityfolk 11 + Coastal 2 + Crafting 2 + KNO DM 4 + Affluent 3",
+    "body_calculation": "Stature 50 Human +2 Affluent -2 Wizard; Build 50 +1 Affluent -1 Sondgarat -2 Wizard -1 Spellbinder +1 FOR DM +2 Brawn",
+    "unresolved": [
+      "Confirm cumulative age bonus interpretation and native language choices; Common provisional.",
+      "Confirm narrow Skill specialization names, §Letters elective and broad-skill mapping before activation.",
+      "Confirm adult Disability selection: inherited Doubt, Solitary and Paranoid present; no additional disability compensation credited.",
+      "Confirm PML Virtuosity advancement interpretation and Favor baseline conflict between Books III/VII.",
+      "Runtime currently does not apply all PML Concern, Brawn carrying, Sturdy, breath training or magical effects; do not admit as full native sheet.",
+      "Wealth rank only, no unverified cash conversion or rare gear ownership."
+    ]
+  }
+}
