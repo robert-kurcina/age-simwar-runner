@@ -75,7 +75,8 @@ def _read_package(sid):
     except FileNotFoundError as exc:
         raise ValueError("scenario not admitted in trusted store") from exc
     if (not isinstance(package, dict)
-            or set(package) != {"version", "base", "base_source", "story", "rules"}
+            or set(package) not in ({"version", "base", "base_source", "story", "rules"},
+                                    {"version", "base", "base_source", "story", "rules", "generation"})
             or type(package["version"]) is not int or package["version"] != 1
             or identity(package) != sid):
         raise ValueError("admitted source identity mismatch")
@@ -112,12 +113,13 @@ def bind(sid):
 def admit(candidate):
     """Trusted operator call, never an in-play establishment operation.
 
-    First slice deliberately allows only an opening-text variant of a reviewed
-    catalog base. Broader pattern-generated fields require their own validator.
+    Opening-only variants remain supported. Generated variants use the bounded
+    typed composition validator; arbitrary rules overlays remain prohibited.
     """
     from age_runtime.mythos import mythos
     if (not isinstance(candidate, dict)
-            or set(candidate) != {"version", "base", "opening"}
+            or set(candidate) not in ({"version", "base", "opening"},
+                                      {"version", "base", "opening", "generation"})
             or type(candidate["version"]) is not int or candidate["version"] != 1
             or len(canonical(candidate)) > MAX_CANDIDATE):
         raise ValueError("invalid bounded admission candidate")
@@ -133,6 +135,11 @@ def admit(candidate):
     rules["opening"] = opening
     package = {"version": 1, "base": base, "base_source": base_source,
                "story": story, "rules": rules}
+    if "generation" in candidate:
+        from age_runtime.mythos import pattern_admission
+        rules = pattern_admission.compile_generation(rules, candidate["generation"])
+        package["rules"] = rules
+        package["generation"] = copy.deepcopy(candidate["generation"])
     sid = identity(package)
     # Existing native initialization validates resolved source; no catalog write.
     mythos._initial(sid, 0, copy.deepcopy(story), copy.deepcopy(rules))
