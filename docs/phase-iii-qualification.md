@@ -57,6 +57,10 @@ Source inspection confirms Walter has Discipline 1, not Persuade; the registered
 
 The runtime-owned rendering contract v2 adds concise dramatic direction, grounded reinterpretation, character-specific stakes, callbacks and proportional closure. Retain all v1 perceptual, paragraph-packing and native-authority safeguards. Terminal closure remains one to three sentences with no post-death play. Both compact/full GM projections use the same contract; player projections do not expose it. No source, mechanical state, NPC agenda, event or resolver changes. Use #492's pinned v1 control for matched prose comparisons; structural CI does not establish experiential improvement. Full prose controls, Seal custody qualification and old Walter checkpoint compatibility remain open.
 
+### III.A3 regression correction
+
+PR #493 merged, but Tests 46607181849 (686 tests, two failures on Python 3.10) and Chat runtime bundle 46607181877 failed the existing Boothbay/Castine terminal instruction assertion. Restore the unconditional "No further gameplay" instruction for all terminal outcomes; retain the new earned closure guidance and existing regression assertions. Add the same invariant to the v2 test. CI rerun required. The Boothbay integrated source is resolved via campaigns/mythos/campaign.json: boothbay-expanded.json and boothbay-expanded-trial.json with registration-level native DXD activation. Do not infer file names from registered IDs.
+
 ## Experiential quality target and design discipline
 
 Triple-A is an aspiration for authored-RPG craftsmanship, responsive human-GM-like facilitation and computer-RPG consistency in chat, not a claim of commercial parity or a graphics budget. Qualitative references: Baldur's Gate 3 (reactivity), Disco Elysium (psychology and voice), Detroit: Become Human (consequences), Alien: Isolation (tension/relief), Red Dead Redemption 2 (environment and relationships), Mass Effect 2 (personal stakes and companion arcs). These are inspiration, not imported mechanics or reproduced content.
