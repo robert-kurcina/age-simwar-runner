@@ -9,6 +9,7 @@ from age_runtime.core.economy import bottleneck, dependency_status, permission_s
 from age_runtime.core.diplomacy import history as diplomatic_history
 from age_runtime.core.establishment import view as established_context
 from age_runtime.core.event_generator import view as development_view
+from age_runtime.core.dynamic_developments import descriptions as dynamic_descriptions
 from age_runtime.core.phase_memory import view as historical_view
 
 def validate_views(s):
@@ -238,8 +239,9 @@ def observe(s, state, actor_id):
                                        "delta": report["value"] - before}
     # Exact historical event outcomes are scoped to the original participant.
     # No inference from public property changes or disclosure of event guards.
+    descriptions = dynamic_descriptions(state, actor_id)
     dependent_history = [
-        {**deepcopy(row), "realized_changes": [
+        {**deepcopy(row), **({"description": descriptions[row["id"]]} if row["id"] in descriptions else {}), "realized_changes": [
             {k: entry[k] for k in ("key", "delta", "value")}
             for entry in state["ledger"]
             if entry["id"] == row["id"] and entry["minute"] == row["minute"]
@@ -260,7 +262,7 @@ def observe(s, state, actor_id):
               **({"recent_developments": [row for row in dependent_history
                                          if row["minute"] == state["minute"]],
                   "development_history": dependent_history}
-                 if s.get("dependent_events") else {}),
+                 if s.get("dependent_events") or s.get("dynamic_developments") else {}),
               **({"permission_checks": {
                     name: matrix_permission_checks(s, state, name,
                         min(state["minute"] + s["turn_minutes"], s["end_minute"]))

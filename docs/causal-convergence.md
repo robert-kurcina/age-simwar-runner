@@ -118,3 +118,5 @@ Trusted scenario preparation may call `age_runtime.core.causal_compiler.compile_
 ## Dynamic Strategic Concerns
 
 The [DSC contract](strategic-concerns.md) and [GM corpus](strategic-concerns-corpus.md) extend causal composition with context-selected independent disruptions, latent relationships, human friction, exceptional wildcards and beneficial opportunities. They supply imaginative prompts, not executable authority. Material in-play admission remains separately qualified.
+
+The offline compiler also validates the opt-in prospective admission pilot (III.S4f.5), against a detached projection of pinned and admitted events. See [Dynamic Strategic Concerns](strategic-concerns.md). The scenario digest remains unchanged; replay reconstructs admissions from the request ledger.
