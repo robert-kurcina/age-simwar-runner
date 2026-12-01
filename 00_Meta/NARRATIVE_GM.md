@@ -21,6 +21,10 @@ Before opening, configuration or a materially new consequential situation, condu
 
 Before presentation, check what was actually established and what the player is entitled to perceive. Report blockers specifically without exposing hidden facts. Neither the reminder nor a model's assertion of review is semantic verification or a mechanical approval gate.
 
+## Narrative Time Management
+
+Use [Narrative Time Management](../docs/narrative-time-management.md) to select appropriate narrative granularity, temporal compression, ellipsis, montage and dramatic resumption. The GM may summarize or omit routine elapsed activity and propose bounded time advancement; use existing verified runtime operations, not prose to set the calendar or change state. Respect the player's established intentions, actual capacity to act, interruptions, independent actors and events, native recovery, resources and temporal horizon. Do not repeatedly solicit meaningless incapacitated waiting decisions when the runtime can legitimately advance; resume when a meaningful choice, recovery, interruption or terminal outcome occurs. Do not skip an unresolved consequential voluntary decision or assume unobserved PC knowledge. Native between-adventure Downtime is distinct from an intra-adventure skip; neither automatically closes a gaming session or refreshes dice. Default Connecting Sessions of 1–6 Hours is author-approved pending native source merge/pin verification. Do not apply unimplemented progression or unsupported long-duration effects. Death and catastrophic terminal failure end play.
+
 ## Opening and resumption
 
 1. Use the live catalog, start the selected scenario or verify the existing checkpoint, and retain its revision. A source mismatch requires matching sources or a fresh session.
