@@ -58,6 +58,13 @@ def render(session, emit):
             emit("Resource accounting: " + json.dumps(evidence["resource_accounting"]))
             emit("Uncertain final reports: " + json.dumps(evidence["uncertain_final_reports"]))
             emit(evidence["basis"])
+    if matrix:
+        for message in info.get("communications", [])[-8:]:
+            emit(f"Communication {message['id']} | {message['speaker']} → "
+                 + ", ".join(message["recipients"]) + ": " + message["claim"])
+        for detail in info.get("matrix", {}).get("recent_developments", []):
+            if "description" in detail:
+                emit(f"Development: {detail['description']} ({detail.get('status', 'reported')})")
     for request in info["own_requests"]:
         if matrix and request.get("turn", -1) < info["turn"] - 1 and request.get("status") != "validated_request":
             continue
@@ -113,10 +120,13 @@ def run(path, manifest=None, owners=None, model=None,
                 return
             matrix = "matrix" in info
             actions = info["available_requests"]
+            scenario = session["header"]["compiled"]["scenario"]
+            can_message = matrix and scenario.get("material_communications", False)
             for action, item in actions.items():
                 emit(f"{action}: {item['description']}")
             emit("Commands: action ID | next | quit" + (" | recall <turn>" if matrix else "")
                  + ((" | free-form orders" if matrix else " | say <request> | narrative") if model else "")
+                 + (" | message <faction ID> <text>" if can_message else "")
                  + (" | switch" if info["shared"] else ""))
             command = ask("> ").strip()
             if command == "quit":
@@ -140,6 +150,19 @@ def run(path, manifest=None, owners=None, model=None,
                     if selected is None:
                         continue
                     candidate = switch_perspective(session, selected)
+                elif can_message and command.startswith("message "):
+                    from age_runtime.core.private_play import communicate
+                    actor = session["header"]["actor"]
+                    parts = command.split(maxsplit=2)
+                    if len(parts) != 3 or parts[1] == actor or parts[1] not in scenario["actors"]:
+                        raise ValueError("choose another faction: " + ", ".join(
+                            a for a in scenario["actors"] if a != actor))
+                    recipient, claim = parts[1:]
+                    cid = "player-message-" + before[:24]
+                    candidate = communicate(session, actor, before,
+                        {"id": cid, "recipients": [recipient], "claim": claim})
+                    if ask(f"Send to {recipient}: {claim}? [y/N] ").strip().lower() != "y":
+                        continue
                 elif command == "next":
                     candidate = matrix_resolve(session, model, base) if matrix else update(session, turns=1)
                 elif command in actions:
