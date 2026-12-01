@@ -106,6 +106,33 @@ class GeneratedCompositionTests(unittest.TestCase):
         self.assertEqual(package["generation"], self.candidate["generation"])
         self.assertEqual(admission.identity(package), self.sid)
 
+    def test_dramatic_timing_contrasting_committed_replay(self):
+        common = self.opening(42)
+        key = "gen_platform_failure"
+        request = {"dramatic_timing": {"clock": key, "seconds": 2700,
+                                       "basis": "The water rises more slowly than anticipated."}}
+        adjusted = mythos.establish_step(common, request)
+        self.assertEqual(adjusted["time"], common["time"])
+        self.assertEqual(adjusted["flags"], common["flags"])
+        self.assertEqual(adjusted["dxd"], common["dxd"])
+        # Identical elapsed action: baseline collapses, delayed pressure remains.
+        normal = self.act(common, "wait:120")
+        delayed = self.act(adjusted, "wait:120")
+        self.assertIn("gen_collapse", normal["flags"])
+        self.assertNotIn("gen_collapse", delayed["flags"])
+        delayed = self.act(delayed, "wait:60")
+        self.assertIn("gen_collapse", delayed["flags"])
+        for state in (normal, delayed):
+            mythos.verify(state)
+        locked = mythos.establish_step(common, {
+            "dramatic_timing_lock": {"clock": key,
+                                     "basis": "The crew has established the available work interval."}})
+        before = copy.deepcopy(locked)
+        with self.assertRaises(ValueError):
+            mythos.establish_step(locked, request)
+        self.assertEqual(locked, before)
+        mythos.verify(locked)
+
     def test_reject_unsupported_and_hidden_producers(self):
         for field, value in (("test", {"tn": 1}), ("grant", ["gen_strain"]),
                              ("requires_flags", ["gen_breached"])):

@@ -140,6 +140,8 @@ def timing_adjustment(state, rules, request):
     clock = data["clocks"][key]
     if clock["resolved"] or not clock_eligible(state, cfg):
         raise ValueError("clock is not active")
+    if any(e.get("timing_lock") == key for e in data["ledger"]):
+        raise ValueError("clock timing already established")
     if any(e.get("adjustment") == key for e in data["ledger"]):
         raise ValueError("clock already adjusted")
     interval = cfg["interval_seconds"]
@@ -150,6 +152,28 @@ def timing_adjustment(state, rules, request):
         raise ValueError("adjustment must preserve future resolution")
     clock["timing_offset"] = delta
     data["ledger"].append({"adjustment": key, "at": state["time"], "seconds": delta, "basis": basis})
+
+
+def lock_timing(state, rules, request):
+    """Record an established timing constraint before communicating it.
+
+    The lock preserves the current schedule; it is not a new wall-clock
+    promise or a guarantee that the clock remains eligible.
+    """
+    if not rules.get("gm_proposals") or state.get("ending"):
+        raise ValueError("timing lock unavailable")
+    if not isinstance(request, dict) or set(request) != {"clock", "basis"}:
+        raise ValueError("invalid timing lock fields")
+    key, basis = request["clock"], request["basis"]
+    if not isinstance(key, str) or not isinstance(basis, str) or not basis.strip() or len(basis) > 240 or any(ord(c) < 32 for c in basis):
+        raise ValueError("invalid timing lock")
+    cfg = rules.get("event_clocks", {}).get(key)
+    if not cfg or not cfg.get("interval_seconds"):
+        raise ValueError("unknown timed clock")
+    data = state["narrative_events"]
+    if data["clocks"][key]["resolved"] or any(e.get("timing_lock") == key for e in data["ledger"]):
+        raise ValueError("clock resolved or already locked")
+    data["ledger"].append({"timing_lock": key, "at": state["time"], "basis": basis})
 
 
 def seconds_to_mark(clock, cfg):
