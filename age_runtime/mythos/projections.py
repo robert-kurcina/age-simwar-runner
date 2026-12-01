@@ -135,6 +135,21 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
         scene_view["magic_rads"] = magic["rads"]
         from age_runtime.mythos import native_identify
         scene_view["magical_identifications"] = native_identify.public_projection(state)
+        from age_runtime.mythos import native_float
+        # Expose only currently executable, perceived affordances; no hidden
+        # object properties or unobserved destinations.
+        scene_view["capability_book"]["local_magic_actions"] = [
+            {"kind": "float_crossing", "route": key, "destination": spec["to"]}
+            for key, spec in rules.get("native_float", {}).get("routes", {}).items()
+            if native_float.available(state, rules, key)]
+        scene_view["capability_book"]["local_magic_actions"] += [
+            {"kind": "identify_magic", "object": oid}
+            for oid in establishment.local_entities(state)
+            if native_identify.eligible(state, rules, oid)]
+        scene_view["capability_book"]["local_magic_actions"] += [
+            {"kind": "activate_radiance", "object": oid}
+            for oid in establishment.local_entities(state)
+            if native_items.available(state, rules, oid, establishment.local_entities)]
     if "activity" in state["dxd"]:
         clock = state["dxd"]["activity"]
         scene_view["activity"] = {k: clock[k] for k in ("status", "awake_seconds", "limit_seconds", "overdue_seconds", "sleep_seconds", "required_sleep_seconds", "activity", "pending_sleep_seconds")}

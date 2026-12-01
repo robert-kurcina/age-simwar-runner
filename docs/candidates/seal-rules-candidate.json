@@ -879,7 +879,8 @@
       "npc": "custodian",
       "minutes": 2,
       "requires_flags": [
-        "lamp_discovered"
+        "lamp_discovered",
+        "recess_examination_permitted"
       ],
       "grant": [
         "lamp_given"
