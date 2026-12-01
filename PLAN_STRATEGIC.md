@@ -12,15 +12,30 @@ earlier feature-closure prohibition only for the named work below. No new
 campaign scope, native ruleset, cross-scale integration, or service work.
 Earlier mechanical completion and independent acceptance gates remain valid.
 
+**Adaptive strategic referee amendment (author-approved):** The strategic
+experiment must test whether contextual GM fiat, persistent ad hoc rulings,
+selective reification and independent institutional activity improve gameplay
+beyond a fixed matrix. See the [adaptive referee contract](docs/strategic-adaptive-referee.md).
+This is a bounded Phase III hypothesis, not a commitment to comprehensive
+dynamic world simulation. Keep the same authoritative engine, native setting
+boundaries and private sources. Use the existing request/replay history and
+Memory Book projections before adding any record type. The ordered queue
+below controls the work; only one bounded package is active at a time.
+
 | Order | Status | Deliverable |
 |---|---|---|
-| III.S1 | WIP — proposed | Correct novel-order prerequisite implication; retain ownership, affordability, bounds and replay; qualify stronger/weaker/equality cases. |
-| III.S2 | WIP — contract drafted | Shared campaign-independent causal authoring contract. |
-| III.S3 | NEXT | Compile a bounded strategic process pattern into existing dated dependent events; validate reference, timing, visibility, bounds and authority, preserve baseline. Test prevention, adverse and beneficial convergence in synthetic fixtures. |
-| III.S4 | Pending | Audit and qualify existing diplomatic and reviewed development mechanisms for matrix use; repair only demonstrated gaps. No invented consent or new generic scheduler. |
-| III.S5 | Pending | Build private Corom variant using source-reviewed interacting processes, continuing obligations and divine/mortal authority; preserve the original. Compare different strategies and a second structural reference without private data publication. |
-| III.S6 | Pending | Qualify staff forewarning, changed opportunities, resource/commitment feedback and terminal consequences. Repeat contrasting actual model-led campaigns, record limitations and regrade experience. |
-| Gate | Pending | Independent model play and explicit author UAT; historical approval separate. |
+| III.S1 | DONE (CI, #517) | Novel-order prerequisite implication; preserve ownership, affordability, bounds and replay. Tests 46713326702 and bundle 46713326743 passed. |
+| III.S2 | DONE (guidance, #517) | Shared campaign-independent causal authoring contract; experiential benefit remains unqualified. |
+| III.S3 | NEXT P1 | Authority audit across establishment, rulings, permissions, communications, events, matrix actions, objectives, continuations, scoped retrieval and replay. Identify actual writable fields, owners, visibility, temporal semantics and bypasses. Establish negative controls and smallest representative vertical slice before deciding on schemas. |
+| III.S4a | Pending | Compile one bounded causal pattern into existing dated dependent events; test prevention, adverse and beneficial convergence, references, bounds, ordering and unchanged baseline. No general scheduler or runtime DSL. |
+| III.S4b | Pending | Qualify contextual strategic fiat and persistent precedents using existing records first: certain routine outcome, contested or unsupported intent, changed circumstances, scoped recall and explicit supersession. No inferred consent or arbitrary state patches. |
+| III.S4c | Pending, conditional | Selectively reify one consequential institution or undertaking: stable identity, source, ownership, jurisdiction, objective, actual capacity and ongoing obligation. Reuse existing actors/projects/accounts/agreements as applicable; dynamic actor or account admission only if the pilot demonstrably needs it. |
+| III.S4d | Pending | Qualify independent negotiation and authorized continuing activity in the matrix cycle, including refusal, delayed effect, changed plan and interrupted obligation. Audit existing compatibility restrictions; adapt only material gaps. |
+| III.S4e | Pending | Integrated adaptive-referee test: an unanticipated player initiative changes future affordances, an independent actor responds, an established commitment is recalled after context reset, and a later development uses the recorded result. Compare to fixed-matrix baseline; reject unsafe or unnecessary expansion. |
+| III.S5 | Pending | Source-reviewed private Corom variant and structurally different synthetic qualification case. Preserve original scenario; no publication of private evidence. |
+| III.S6 | Pending | Repeat contrasting campaigns; assess strategic depth, distinctiveness, credible new opportunities, pacing, staff forewarning, resource/commitment feedback, terminal debrief and cost of inference/recall. Distinguish AI dual-role rehearsal, isolated model play and human UAT. |
+| Gate | Pending | Independent model play and explicit author UAT; historical approval separate. Adopt/refine/reject experimental findings for full AGE. |
+
 
 ## Current ordered roadmap — 2026-11-28
 
