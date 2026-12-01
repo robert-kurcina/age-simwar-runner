@@ -245,12 +245,28 @@ def compile_rescue_beat(pattern, binding, *, rules):
     from age_runtime.mythos import pattern_validation
     producers = [r for r in pattern_validation._producers(rules) if evidence in r[4]]
     actions = {a["id"]: a for a in rules["actions"]}
-    if not producers or any(kind != "action" or pattern["complication"] not in required
-                            or evidence not in actions[aid].get("grant", [])
-                            or evidence in actions[aid].get("grant_failure", [])
-                            or actions[aid].get("location") != location
-                            or not actions[aid].get("discovery")
-                            for kind, aid, required, _, _ in producers):
+    # Prove a bounded chain of mandatory successful observations. Every
+    # producer of each intermediate flag must carry the same causal basis.
+    # An optional requires_any_flags dependency is not a proof.
+    records = pattern_validation._producers(rules)
+
+    def grounded(flag, visited):
+        if flag == pattern["complication"]:
+            return True
+        if flag in visited or len(visited) >= 8:
+            return False
+        sources = [r for r in records if flag in r[4]]
+        return bool(sources) and all(
+            kind == "action"
+            and flag in actions[aid].get("grant", [])
+            and flag not in actions[aid].get("grant_failure", [])
+            and actions[aid].get("discovery")
+            and any(grounded(req, visited | {flag}) for req in required)
+            for kind, aid, required, _, _ in sources)
+
+    if (not grounded(evidence, set()) or
+            any(kind != "action" or actions[aid].get("location") != location
+                for kind, aid, _, _, _ in producers)):
         raise ValueError("rescue evidence requires earned local observation")
     objects = binding["objects"]
     if not isinstance(objects, list) or not 1 <= len(objects) <= 8:
