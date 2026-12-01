@@ -91,6 +91,8 @@ def _record_details(state, rules, details, npc_available):
         eid = item["id"]
         if not isinstance(eid, str) or not re.fullmatch(r"inc:[a-z][a-z0-9_]{0,63}", eid):
             raise ValueError("invalid incidental identity")
+        if eid in rules.get("native_items", {}):
+            raise ValueError("reviewed object requires authored discovery")
         if item["kind"] not in ("fixture", "object", "setting_detail"):
             raise ValueError("invalid incidental kind")
         label = text(item["label"], 80)
@@ -184,6 +186,9 @@ def transfer(state, rules, transfers, npc_available):
             raise ValueError("transfer requires local incidental object")
         if eid in seen or old == new or entities[eid].get("custodian") != old:
             raise ValueError("custody precondition mismatch")
+        from age_runtime.mythos import native_items
+        if not native_items.transfer_allowed(state, rules, eid, old, new):
+            raise ValueError("reviewed item custody not authorized")
         seen.add(eid)
         if "pc" not in (old, new):
             raise ValueError("transfer requires PC participation")
