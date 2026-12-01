@@ -2380,6 +2380,21 @@
       "relationship": {
         "croft": -1
       }
+    },
+    {
+      "id": "survey_contested_margin",
+      "label": "Survey the changed feeding territory from the open approach",
+      "location": "The Hollow Crown",
+      "minutes": 5,
+      "interval_seconds": 60,
+      "activity": "active",
+      "requires_flags": [
+        "pack_contested_margin"
+      ],
+      "grant": [
+        "pack_contested_seen"
+      ],
+      "discovery": "The feeding animals have crowded around a narrow strip of cover. Several compete for the same prey. A torn carcass lies among them, and the nearest animals turn sharply at movement along the confined margin. The open approach remains clear. Entering the cover would put you within reach of multiple animals, with poor footing and a difficult retreat."
     }
   ],
   "resources": {
@@ -4389,6 +4404,12 @@
         "actor": "Croft → Gilman",
         "basis": "After receiving the journalist's confidential description, Croft chooses to identify its source to Gilman despite her explicit assurance.",
         "gm_review": "This is an authored breach limited to the journalist's identity and reported catch movements. Gilman receives no unrelated notes, patient details, private history, endorsement, consent or proof of adaptation. Do not narrate the betrayal until actual disclosure; the inquiry's availability is a possible metagame cue to assess in rehearsal."
+      },
+      "pack_contested_margin": {
+        "domain": "ecology",
+        "actor": "Ravelhounds",
+        "basis": "Prey concentration and continuing competition at the inland feeding site after established landward foraging.",
+        "gm_review": "A bounded local change, not pursuit of the reporter or an expanding invasion. No attack until deliberate exposure; existing dry approach remains open. Do not infer contact or threat to an NPC not actually present."
       }
     }
   },
@@ -4745,6 +4766,18 @@
       ],
       "grant": [
         "croft_confidence_disclosed"
+      ]
+    },
+    "pack_contested_margin": {
+      "name": "Feeding territory contracts around inland prey",
+      "source": "Continued predation and competition around concentrated prey",
+      "segments": 1,
+      "interval_seconds": 7200,
+      "requires_flags": [
+        "pack_inland"
+      ],
+      "grant": [
+        "pack_contested_margin"
       ]
     }
   },
@@ -5664,6 +5697,86 @@
       "success_observation": "Working with the crew, you help bring the stranded man onto the intact landing. He is breathing. They arrange medical assistance.",
       "failure_observation": "Your effort does not free the stranded worker. The crew continue their rescue from the upper landing.",
       "degree_observation": "The crew can now attend to the rescued man without keeping him exposed on the broken platform."
+    },
+    "beat:contested_feeding_margin": {
+      "location": "The Hollow Crown",
+      "requires_flags": [
+        "pack_contested_margin",
+        "pack_contested_seen"
+      ],
+      "excludes_flags": [
+        "pack_contested_resolved"
+      ],
+      "objective": "Reach and examine the prey remains inside the defended margin",
+      "stakes": "The open approach is safe for withdrawal. Entering the confined margin risks multiple animal attacks and a fall; a Degree of Failure can leave you dying. Neither the carcass nor the animals are established as a missing person.",
+      "terrain": "Narrow uneven strip of scrub surrounded by feeding animals, beside an unobstructed open approach",
+      "objects": [
+        "Torn prey remains",
+        "Open approach"
+      ],
+      "seconds": 60,
+      "approaches": {
+        "withdraw": {
+          "description": "Leave the contested area without entering cover",
+          "test": {
+            "attribute": "REF",
+            "tn": 7,
+            "significance": "minor",
+            "decision": false,
+            "narrative": true
+          },
+          "grant": [
+            "pack_contested_resolved"
+          ],
+          "grant_failure": [
+            "pack_contested_resolved"
+          ],
+          "success_observation": "You withdraw along the open approach without entering the feeding territory.",
+          "failure_observation": "You stumble on the rough approach but leave the feeding territory without contact.",
+          "concern_failure": {
+            "fatigue": 1,
+            "stress": 1
+          }
+        },
+        "enter": {
+          "description": "Enter the confined feeding margin, inspect the prey remains and attempt to get clear",
+          "test": {
+            "attribute": "REF",
+            "tn": 13,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          },
+          "allow_incapacity": true,
+          "resolved_injury_on_dof": 24,
+          "morale_on_injury": {
+            "kind": "fear",
+            "trigger": "injury",
+            "inspiration": {
+              "tag": "composure",
+              "memory": "You recall staying oriented under immediate physical danger.",
+              "consequence": "meaningful"
+            },
+            "reaction": "The injury and the immediate danger leave you shaken."
+          },
+          "grant": [
+            "pack_contested_resolved",
+            "pack_prey_examined"
+          ],
+          "grant_failure": [
+            "pack_contested_resolved"
+          ],
+          "success_observation": "You glimpse the remains closely enough to identify crushed crab shells and torn animal tissue, then regain the open approach. The animals remain in the cover.",
+          "failure_observation": "Several animals close in as you try to reach the remains. Your attempt to examine them fails.",
+          "concern_failure": {
+            "stress": 4,
+            "fatigue": 2
+          },
+          "degree_failure_concern": {
+            "stress": 2
+          }
+        }
+      }
     }
   },
   "narrative_functions": {
