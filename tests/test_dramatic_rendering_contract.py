@@ -31,7 +31,7 @@ class DramaticRenderingContractTests(unittest.TestCase):
             self.assertEqual(contract["purpose"], "terminal_epilogue")
             self.assertEqual(contract["version"], 2)
             for phrase in ("one-to-three-sentence", "player-known history", "never post-death play",
-                           "no invented aftermath"):
+                           "no invented aftermath", "No further gameplay"):
                 self.assertIn(phrase, contract["instruction"])
         self.assertEqual(state, before)
         mythos.verify(state)

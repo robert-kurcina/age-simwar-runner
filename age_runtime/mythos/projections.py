@@ -16,7 +16,7 @@ def rendering_contract(state, rules=None):
     """Runtime-owned GM instruction; never sourced from scenario or memory."""
     if state["ending"]:
         return {"purpose": "terminal_epilogue", "version": 2,
-                "instruction": "Render only a grounded one-to-three-sentence terminal epilogue. Distinguish this journey through an earned accomplishment, unresolved concern or witnessed consequence from the player-known history, when available. Death or catastrophic failure warrants brief closure, never post-death play. Respect incomplete evidence and voluntary withdrawal; no invented aftermath, new discoveries, promised rewards, assigned PC feelings or choices."}
+                "instruction": "Render only a grounded one-to-three-sentence terminal epilogue. No further gameplay. Distinguish this journey through an earned accomplishment, unresolved concern or witnessed consequence from the player-known history, when available. Death or catastrophic failure warrants brief closure, never post-death play. Respect incomplete evidence and voluntary withdrawal; no invented aftermath, new discoveries, promised rewards, assigned PC feelings or choices."}
     return {
         "purpose": "narrative_rendering", "version": 2,
         "instruction": (
