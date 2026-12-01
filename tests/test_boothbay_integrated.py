@@ -21,6 +21,8 @@ class BoothbayIntegratedTests(unittest.TestCase):
                 for profile in authored.values():
                     self.assertEqual(set(profile), {"physical", "behavior", "speech", "presentation"})
                     self.assertTrue(all(isinstance(v, str) and v for v in profile.values()))
+                    self.assertIn("Interpretive tension (GM only; not prescribed conduct):", profile["behavior"])
+                self.assertIn("livelihood", authored["Captain Arthur Vane"]["behavior"])
                 state = mythos.initial(sid, 17)
                 original = copy.deepcopy(state)
                 for compact in (False, True):
