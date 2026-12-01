@@ -7,7 +7,7 @@ from copy import deepcopy
 from age_runtime.core import dxd_magic
 
 
-def project(profile, *, living=None):
+def project(profile, *, living=None, inventory=None):
     utilities = profile["utilities"]
     entries = []
     for spell in utilities.get("spells", []):
@@ -17,7 +17,7 @@ def project(profile, *, living=None):
                         "level": spell["level"], "type": spell["type"], "ap": spell["ap"],
                         "possession": "acquired", "availability": "not evaluated",
                         "applicability": "context dependent", "execution_supported": False})
-    gear = utilities.get("gear", [])
+    gear = utilities.get("gear", []) if inventory is None else inventory
     # Legacy Fear profiles have descriptive gear text, not item records.
     if isinstance(gear, list):
         for name in gear:
