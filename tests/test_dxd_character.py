@@ -97,3 +97,44 @@ class DXDCharacterTests(unittest.TestCase):
                 self.assertEqual(before, state)
                 context["pc"]["skills"].clear()
                 self.assertEqual(before, state)
+
+
+    def test_optional_fear_affinity_and_approved_trade_sets(self):
+        raw = dict.fromkeys(c.ROLLED, 7)
+        raw.update(INT=9, KNO=10, PRE=12)
+        for trade in ("Academic", "Artisan", "Bureaucrat", "Politician", "Service"):
+            with self.subTest(trade=trade):
+                self.assertEqual(c.CRITICAL[trade], ("INT", "KNO", "POW"))
+                body = {"stature": 50, "build": 50, "trade": trade,
+                        "attribute_rolls": raw}
+                p = c.derive(raw, body, affinity_optional=True)
+                self.assertIsNone(p["affinity"])
+                self.assertEqual(p["attributes"]["ZED"], 7)
+                with self.assertRaises(ValueError):
+                    c.derive(raw, body)
+                explicit = dict(body, affinity="KNO")
+                self.assertEqual(c.derive(raw, explicit),
+                                 c.derive(raw, explicit, affinity_optional=True))
+                self.assertEqual(c.derive(raw, explicit)["attributes"]["ZED"], 10)
+                with self.assertRaises(ValueError):
+                    c.derive(raw, dict(body, affinity="PRE"), affinity_optional=True)
+
+    def test_fear_initialization_accepts_missing_affinity_without_changing_legacy(self):
+        story, rules = mythos.load("castine")
+        self.assertEqual(rules["setting"], "Fear!")
+        baseline = mythos._initial("castine", 42, story, rules)
+        revised = copy.deepcopy(rules)
+        for body in revised["dxd"]["body_profiles"].values():
+            body.pop("affinity", None)
+        state = mythos._initial("castine", 42, story, revised)
+        self.assertIsNone(state["dxd"]["body"]["affinity"])
+        self.assertEqual(state["dxd"]["attributes"]["ZED"], 7)
+        for key, value in baseline["dxd"]["attributes"].items():
+            if key != "ZED":
+                self.assertEqual(state["dxd"]["attributes"][key], value)
+        for profile in state["npcs"].values():
+            self.assertIsNone(profile["body"]["affinity"])
+            self.assertEqual(profile["dxd_attributes"]["ZED"], 7)
+        self.assertEqual(baseline, mythos._initial("castine", 42, story, rules))
+        with self.assertRaises(ValueError):
+            mythos._initial("castine", 42, story, dict(revised, setting="Sarna Len"))
