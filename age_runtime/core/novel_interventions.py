@@ -63,6 +63,10 @@ def specification(s, actor, command):
     for name, effects in s["matrix_effects"].items():
         if s["action_catalog"][name]["actors"] != [actor]:
             continue
+        # Until novel orders can carry exact permission bindings, they may
+        # not derive capability or expenditure envelope from gated actions.
+        if name in s.get("matrix_permissions", {}):
+            continue
         cost = s.get(kind + "_actions", {}).get(name)
         if cost is None:
             continue
