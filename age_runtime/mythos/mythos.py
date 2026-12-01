@@ -415,7 +415,8 @@ def _available_local_npcs(state, rules):
 
 def action_prerequisites(state, rules, action):
     """Shared factual prerequisites, independent of offer or completion time."""
-    return (not any(f in state["flags"] for f in action.get("excludes_flags", []))
+    return ((not action.get("local_only") or state["location"] == action.get("location"))
+            and not any(f in state["flags"] for f in action.get("excludes_flags", []))
             and all(f in state["flags"] for f in action.get("requires_flags", []))
             and (not action.get("requires_any_flags") or any(f in state["flags"] for f in action["requires_any_flags"]))
             and all(f in state["used"] for f in action.get("requires_used", []))
