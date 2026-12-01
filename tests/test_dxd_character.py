@@ -226,3 +226,24 @@ class DXDCharacterTests(unittest.TestCase):
         self.assertGreaterEqual(proficiency["skills"]["Investigate"], 2)
         self.assertGreaterEqual(proficiency["skills"]["Lore > Magic"], 2)
         self.assertTrue(review["unresolved"])
+
+
+    def test_seal_native_profile_and_opt_in_pml_concerns(self):
+        import json
+        from pathlib import Path
+        from age_runtime.core import dxd_conditions
+        root = Path(__file__).resolve().parents[1] / "docs/candidates"
+        candidate = json.loads((root / "seal-graen-character.json").read_text())["profiles"]["pc"]
+        rules = json.loads((root / "seal-rules-candidate.json").read_text())
+        story = json.loads((root / "seal-story-candidate.json").read_text())["story_config"]
+        self.assertEqual(candidate["attributes"], rules["dxd"]["attributes"])
+        self.assertEqual(candidate["body"], rules["dxd"]["body_profiles"]["pc"])
+        self.assertEqual(candidate["profile"], rules["dxd"]["character_profiles"]["pc"])
+        state = mythos._initial("seal-candidate", 42, story, rules)
+        pc = state["dxd"]
+        base = dxd_conditions.capacities(pc["attributes"])
+        self.assertEqual(pc["concerns"]["capacity"], dict(base,
+            endurance=base["endurance"]+2, resilience=base["resilience"]+2,
+            recovery_rate=base["recovery_rate"]+1))
+        self.assertIn("drama", pc)
+        self.assertEqual(pc["favor"], rules["dxd"]["favor"]["initial"])

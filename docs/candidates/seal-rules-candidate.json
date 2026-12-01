@@ -558,7 +558,8 @@
           "gear": []
         }
       }
-    }
+    },
+    "pml_concern_adjustments": true
   },
   "activity": {
     "initial_awake_seconds": 7200,
@@ -1147,5 +1148,7 @@
       "salvage_clear_route",
       "pillar_cover_established"
     ]
-  }
+  },
+  "player_dice_allocation": true,
+  "drama_dice": true
 }
