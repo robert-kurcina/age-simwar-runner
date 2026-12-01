@@ -130,6 +130,8 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
         from age_runtime.core import dxd_magic_effects
         scene_view["capability_book"]["active_effects"] = dxd_magic_effects.active_effects(
             magic.get("effects", []), state["time"])
+        from age_runtime.mythos import native_items
+        scene_view["capability_book"]["held_magic_items"] = native_items.project(state, establishment.local_entities(state))
         scene_view["magic_rads"] = magic["rads"]
         from age_runtime.mythos import native_identify
         scene_view["magical_identifications"] = native_identify.public_projection(state)

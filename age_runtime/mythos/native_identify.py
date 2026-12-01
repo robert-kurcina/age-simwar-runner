@@ -77,6 +77,10 @@ def execute(state, rules, request, advance):
              "payment": result["payment"], "completed": bool(complete)}
     if complete:
         entry["facts"] = deepcopy(rules["native_identify"]["objects"][oid])
+        from age_runtime.mythos import native_items
+        current = native_items.charges(state, oid)
+        if current is not None:
+            entry["facts"]["charges"] = current
     else:
         entry["interruption"] = reason or "target_unavailable"
     magic.setdefault("uses", []).append(entry)
