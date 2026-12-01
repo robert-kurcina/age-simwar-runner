@@ -233,3 +233,70 @@ class BetrayalCompilerTests(unittest.TestCase):
                                      "seconds": 600})
         clocks = pattern_compiler.compile_betrayal(binding, npcs=["patron", "magistrate"])
         self.assertEqual(clocks["patron_breach"]["grant"], ["testimony_referred"])
+
+
+class PrecautionActionTests(unittest.TestCase):
+    def setUp(self):
+        self.story, self.rules = mythos.load("boothbay-integrated")
+        self.pattern = boothbay_binding(self.rules)
+        self.binding = {"npc": "vane", "location": "Harbor Docks",
+                        "evidence": "landing_pattern", "minutes": 15,
+                        "label": "Ask Vane to redirect the crew",
+                        "agreement_text": "Vane agrees to redirect the crew.",
+                        "failure_text": "Vane does not agree to redirect the crew."}
+
+    def test_native_action_shape_and_earned_evidence(self):
+        a = pattern_compiler.compile_precaution_action(
+            self.pattern, self.binding, rules=self.rules)
+        self.assertEqual(a["grant"], ["landing_crew_warned"])
+        self.assertEqual(a["requires_flags"], ["landing_pattern"])
+        self.assertNotIn("crew_clear_landing", a["grant"])
+        self.assertEqual(a["test"], next(x["test"] for x in self.rules["actions"]
+                                        if x["id"] == "advise_vane_landing"))
+        self.assertNotIn("excludes_flags", a)
+
+    def test_actual_generated_action_and_replay(self):
+        from unittest.mock import patch
+        a = pattern_compiler.compile_precaution_action(
+            self.pattern, self.binding, rules=self.rules)
+        rules = copy.deepcopy(self.rules)
+        # Replace only the authored intervention in this controlled source.
+        # Original catastrophe clocks remain the comparison authority.
+        rules["actions"] = [a if x["id"] == "advise_vane_landing" else x
+                            for x in rules["actions"]]
+        # Preserve the authored id for existing cross-references.
+        a["id"] = "advise_vane_landing"
+        source = (self.story, rules)
+        with patch.object(mythos, "load", side_effect=lambda sid: copy.deepcopy(source)):
+            successes = 0
+            for seed in range(1, 21):
+                state = mythos.initial("boothbay-integrated", seed)
+                state = mythos.step(state, "wait:120")
+                state = mythos.step(state, "wait:60")
+                if "examine_fouled_landing" not in {x["id"] for x in mythos.options(state, rules)}:
+                    continue
+                state = mythos.step(state, "examine_fouled_landing")
+                if a["id"] not in {x["id"] for x in mythos.options(state, rules)}:
+                    continue
+                state = mythos.step(state, a["id"])
+                if state.get("pending_morale"):
+                    state = mythos.narrative_step(state, {"kind": "resolve_morale",
+                                                         "dice": {"favor": 0, "drama": 0}})
+                mythos.verify(state)
+                if "landing_crew_warned" in state["flags"]:
+                    self.assertNotIn("crew_clear_landing", state["flags"])
+                    state = mythos.step(state, "wait:30")
+                    self.assertIn("crew_clear_landing", state["flags"])
+                    self.assertNotIn("lower_landing_failed", state["flags"])
+                    mythos.verify(state)
+                    successes += 1
+                    break
+            self.assertGreater(successes, 0)
+
+    def test_invalid_action_bindings(self):
+        for key, value in (("npc", "unknown"), ("location", "Harbor Diner"),
+                           ("evidence", "fouled_landing"), ("evidence", "unknown"),
+                           ("minutes", True), ("test", {"tn": 1})):
+            with self.assertRaises(ValueError):
+                pattern_compiler.compile_precaution_action(
+                    self.pattern, dict(self.binding, **{key: value}), rules=self.rules)
