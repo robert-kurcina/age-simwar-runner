@@ -4,7 +4,8 @@ Books III and VI (reviewed Book VI blob d0d3dc73e83f88a3af7f057329870dc5dc41d687
 Caller must establish connectivity, ownership, exhalation, VSE, time, effect
 eligibility and all consequences before committing a magical use.
 """
-from age_runtime.core import dxd, dxd_character
+from copy import deepcopy
+from age_runtime.core import dxd, dxd_character, dxd_conditions
 
 
 def initial_manapool(attributes, *, zucked=0):
@@ -70,3 +71,56 @@ def recovery_quote(living, siz, before_seconds, after_seconds):
     dxd._int(after_seconds, "after seconds", before_seconds)
     return min(living["maximum"], current + max(1, siz) *
                (after_seconds // 600 - before_seconds // 600))
+
+
+def invoke_ordinary(living, connected_dead, concerns, rads, *, base_ap, spell_level,
+                    flow, living_cost, dead_costs=None, zedsurge=0, vse=False,
+                    can_exhale=True, reviewed_extra_cost=0, living_only=False):
+    """Atomic candidate transition for reviewed ordinary invocation only.
+
+    Inputs are authoritative snapshots supplied by a future session caller.
+    No Cellburn, special Rad modifiers, held spells or effect resolution.
+    AP/Delay returned as obligations, not a tactical clock or successful cast.
+    The caller must validate spell ownership, applicable extra costs, actual
+    AP/time, conditions, and authorization before adopting this result.
+    """
+    for label, value, minimum in (("base AP", base_ap, 0),
+                                  ("Spell Level", spell_level, 1),
+                                  ("Flow", flow, 0),
+                                  ("reviewed extra cost", reviewed_extra_cost, 0),
+                                  ("Rads", rads, 0)):
+        dxd._int(value, label, minimum)
+    if flow > min(base_ap, spell_level):
+        raise ValueError("Flow exceeds ordinary substitution allowance")
+    quote = quote_use(living, connected_dead, living_cost=living_cost,
+                      dead_costs=dead_costs, zedsurge=zedsurge, vse=vse,
+                      can_exhale=can_exhale, living_only=living_only)
+    if quote["total"] != 1 + flow + reviewed_extra_cost:
+        raise ValueError("payment differs from reviewed invocation cost")
+    if quote["cellburn"]:
+        raise ValueError("Cellburn execution not supported by ordinary invocation")
+    # Work on copies; validation or concern errors never debit caller inputs.
+    after_living = deepcopy(living)
+    after_living["current"] = quote["living_after"]
+    after_dead = deepcopy(connected_dead)
+    for key, current in quote["dead_after"].items():
+        after_dead[key]["current"] = current
+    after_concerns = deepcopy(concerns)
+    dxd_conditions.add(after_concerns, fatigue=quote["fatigue"])
+    return {"living": after_living, "dead": after_dead,
+            "concerns": after_concerns, "rads": rads + living_cost,
+            "ap": base_ap - flow, "delay": base_ap - flow == 0,
+            "payment": {"living": living_cost, "dead": dict(dead_costs or {}),
+                        "total": quote["total"], "fatigue": quote["fatigue"],
+                        "rads": living_cost, "cellburn": 0},
+            "nonuse_seconds": 0, "effect_resolved": False}
+
+
+def advance_nonuse(living, siz, nonuse_seconds, elapsed_seconds):
+    """Pure transition for an actual uninterrupted period without living use."""
+    dxd._int(nonuse_seconds, "non-use seconds", 0)
+    dxd._int(elapsed_seconds, "elapsed seconds", 0)
+    after = nonuse_seconds + elapsed_seconds
+    pool = deepcopy(living)
+    pool["current"] = recovery_quote(living, siz, nonuse_seconds, after)
+    return {"living": pool, "nonuse_seconds": after}
