@@ -216,3 +216,84 @@ def compile_precaution_action(pattern, binding, *, rules):
         "discovery": _text(binding["agreement_text"]),
         "failure_observation": _text(binding["failure_text"]),
     }
+
+
+def compile_rescue_beat(pattern, binding, *, rules):
+    """Compile one bounded rescue objective with a reviewed native method.
+
+    The first slice uses coordination from a relatively safe approach.
+    Physical danger is optional through a separately reviewed native Beat
+    template; do not derive Injury from narrative intensity.
+    """
+    import copy
+    fields = {"location", "evidence", "objective", "stakes", "terrain",
+              "objects", "description", "success_text", "failure_text",
+              "reviewed_danger"}
+    if not isinstance(binding, dict) or set(binding) != fields:
+        raise ValueError("invalid rescue intervention binding")
+    compile_rescue(pattern)
+    key = "beat:" + pattern["id"] + "_assist"
+    if key in rules.get("danger_beats", {}) or any(a["id"] == key for a in rules["actions"]):
+        raise ValueError("generated rescue identity collision")
+    location = _text(binding["location"], 120)
+    if location not in rules["locations"]:
+        raise ValueError("unknown rescue location")
+    evidence = _identifier(binding["evidence"])
+    if evidence in {pattern[k] for k in ("trigger", "received", "deferred", "dispatched",
+                   "hazard", "warning_received", "complication", "safe_return", "recovered")}:
+        raise ValueError("rescue requires distinct local evidence")
+    from age_runtime.mythos import pattern_validation
+    producers = [r for r in pattern_validation._producers(rules) if evidence in r[4]]
+    actions = {a["id"]: a for a in rules["actions"]}
+    if not producers or any(kind != "action" or pattern["complication"] not in required
+                            or evidence not in actions[aid].get("grant", [])
+                            or evidence in actions[aid].get("grant_failure", [])
+                            or actions[aid].get("location") != location
+                            or not actions[aid].get("discovery")
+                            for kind, aid, required, _, _ in producers):
+        raise ValueError("rescue evidence requires earned local observation")
+    objects = binding["objects"]
+    if not isinstance(objects, list) or not 1 <= len(objects) <= 8:
+        raise ValueError("invalid rescue objects")
+    objects = [_text(obj, 120) for obj in objects]
+    if 60 >= pattern["rescue"]["seconds"]:
+        raise ValueError("rescue cannot finish before independent assistance")
+    method = {"description": _text(binding["description"]),
+              "test": {"attribute": "INT", "skill": "Reasoning", "tn": 10,
+                       "significance": "important", "decision": True, "narrative": True}}
+    approaches = {"coordinate": method}
+    reviewed = binding["reviewed_danger"]
+    if reviewed is not None:
+        # A trusted authored method, not arbitrary candidate mechanics.
+        if not isinstance(reviewed, dict) or set(reviewed) != {"beat", "approach", "description", "success_text", "failure_text"}:
+            raise ValueError("invalid reviewed rescue danger binding")
+        source = rules.get("danger_beats", {}).get(reviewed["beat"], {})
+        spec = source.get("approaches", {}).get(reviewed["approach"])
+        if (not isinstance(spec, dict) or source.get("location") != location
+                or source.get("seconds") != 60 or not rules.get("native_injury_lifecycle")
+                or not rules.get("native_injury")
+                or spec.get("allow_incapacity") is not True
+                or type(spec.get("resolved_injury_on_dof")) is not int
+                or spec["resolved_injury_on_dof"] <= 0
+                or spec.get("test", {}).get("attribute") != "REF"
+                or spec.get("test", {}).get("narrative") is not True):
+            raise ValueError("unsupported reviewed rescue danger method")
+        # Copy only reviewed native physical consequence and Test fields;
+        # never copy source-specific flags, NPC Injury or special effects.
+        direct = {k: copy.deepcopy(spec[k]) for k in
+                  ("test", "allow_incapacity", "resolved_injury_on_dof", "morale_on_injury",
+                   "concern_failure") if k in spec}
+        direct.update(description=_text(reviewed["description"]),
+                      success_observation=_text(reviewed["success_text"]),
+                      failure_observation=_text(reviewed["failure_text"]))
+        approaches["enter"] = direct
+    return {key: {
+        "location": location, "requires_flags": [pattern["complication"], evidence],
+        "excludes_flags": [pattern["recovered"]],
+        "objective": _text(binding["objective"]), "stakes": _text(binding["stakes"]),
+        "terrain": _text(binding["terrain"]), "objects": objects, "seconds": 60,
+        "approaches": approaches, "grant": [pattern["recovered"]], "grant_failure": [],
+        "concern_failure": {"stress": 1},
+        "success_observation": _text(binding["success_text"]),
+        "failure_observation": _text(binding["failure_text"]),
+    }}
