@@ -73,7 +73,8 @@
             "physical": "Heavy brow, close-cropped dark hair graying above the ears, broad face.",
             "behavior": "Habitually lets a question finish before answering; may study the other speaker's face while weighing an account.",
             "speech": "Measured, plain official English; favors specific times, names and distinctions between what was seen and what was heard. Can soften register in personal conversation.",
-            "presentation": "Prefers orderly professional dress; actual uniform, equipment and visible skin condition depend on established circumstances."
+            "presentation": "Prefers orderly professional dress; actual uniform, equipment and visible skin condition depend on established circumstances.",
+            "dramatic_tension": "Public order and honest accounting may conflict with his wish to contain alarming information. Allow conduct to reflect actual evidence, relationships and circumstances without assuming corruption, remorse or confession."
           }
         },
         {
@@ -102,7 +103,8 @@
             "physical": "Long face, neatly parted silvering hair, narrow chin, dark eyes.",
             "behavior": "Measured open-handed gestures; tends to redirect discussion toward shared interests. May pause to allow others to answer.",
             "speech": "Polished civic register; balanced clauses and qualifications, occasionally formal address. Can speak plainly in private.",
-            "presentation": "Prefers conventional, well-kept civic attire where appropriate; actual clothing is contextual."
+            "presentation": "Prefers conventional, well-kept civic attire where appropriate; actual clothing is contextual.",
+            "dramatic_tension": "His belief in adaptation can conflict with preserving voluntary participation. Let a persuasive civic argument coexist with its actual risks; do not make agreement, coercion or a confession automatic."
           }
         },
         {
@@ -131,7 +133,8 @@
             "physical": "Round face, dark brown hair streaked with gray, fine lines around the mouth.",
             "behavior": "Often attends to practical details of hospitality while conversing; may hold a speaker's gaze when making an important point.",
             "speech": "Conversational, attentive, sometimes uses terms of address appropriate to familiarity. May shift from practical domestic vocabulary to more carefully chosen abstractions.",
-            "presentation": "Neat, practical grooming and clothing preferences; no automatic props, visible abnormalities or disclosure of private conduct."
+            "presentation": "Neat, practical grooming and clothing preferences; no automatic props, visible abnormalities or disclosure of private conduct.",
+            "dramatic_tension": "Hospitality and recruitment can coexist without making every kindness deceptive. Show the significance of a genuine refusal or boundary through actual conduct; do not imply concealed activity has been witnessed."
           }
         },
         {
@@ -163,7 +166,8 @@
             "physical": "Chestnut hair, brown eyes, a slightly upturned nose and expressive eyebrows.",
             "behavior": "Often looks directly at someone while asking a personal question; shifts attention between conversation and actual duties when working.",
             "speech": "Local New England influence as a provisional literary cue; clear conversational sentences, concrete questions and occasional dry humor. No mandatory hesitation or grief display.",
-            "presentation": "Practical clothing appropriate to diner work when established; actual apron and possessions follow scene facts."
+            "presentation": "Practical clothing appropriate to diner work when established; actual apron and possessions follow scene facts.",
+            "dramatic_tension": "Her wish to warn outsiders can conflict with protecting her relatives from scrutiny. Treat trust as a response to actual listening, discretion and fulfilled commitments, not an automatic reward for investigation. Her brother's fate remains unresolved; she may value a limited practical kindness more than another question."
           }
         },
         {
@@ -192,7 +196,8 @@
             "physical": "Weathered face, gray beard, deep-set eyes and a prominent nose.",
             "behavior": "Sometimes pauses to consider a sequence of observations; economical gestures when explaining familiar coastal conditions.",
             "speech": "Plain English with provisional coastal New England influence; precise practical descriptions of tides and weather, sparse qualifications. No exaggerated dialect spelling.",
-            "presentation": "Prefers practical maritime clothing; current health, visible symptoms and possessions are not inferred from baseline."
+            "presentation": "Prefers practical maritime clothing; current health, visible symptoms and possessions are not inferred from baseline.",
+            "dramatic_tension": "His wish to preserve observations can conflict with limiting exposure to others. A refusal need not express hostility or concealment; respect it without implying a specific private reason is known. An alternative observation method may preserve investigative momentum without reopening his decision."
           }
         },
         {
@@ -206,7 +211,8 @@
             "physical": "Broad face, receding brown-gray hair, gray eyes, strong-looking hands; no additional native size or strength claim.",
             "behavior": "Economical gestures; may rub his chin when considering an unfamiliar problem; tends to direct attention toward work at hand.",
             "speech": "Provisional coastal Maine English influence; practical maritime vocabulary, direct questions, measured phrasing, occasional understated humor.",
-            "presentation": "Prefers working maritime clothing, potentially a wool cap in appropriate conditions; actual dress and equipment require scene grounding."
+            "presentation": "Prefers working maritime clothing, potentially a wool cap in appropriate conditions; actual dress and equipment require scene grounding.",
+            "dramatic_tension": "An unusual catch or object is both evidence and livelihood. Distinguish a defensible practical proposal from an accusation or demand; do not assume sacrifice of wages, consent, or a change of allegiance."
           }
         },
         {
@@ -220,7 +226,8 @@
             "physical": "Dark hair, oval face, straight eyebrows, light brown eyes.",
             "behavior": "Attentive listening; may pause to distinguish a speaker's exact words from her own interpretation. While actually working, attention can return to switchboard duties.",
             "speech": "Clear, relatively clipped professional diction; often confirms names or repeats a material detail for accuracy. Informal register outside work.",
-            "presentation": "Neat everyday professional grooming; clothing, switchboard access and objects remain contextual."
+            "presentation": "Neat everyday professional grooming; clothing, switchboard access and objects remain contextual.",
+            "dramatic_tension": "Accuracy and protecting callers can pull in different directions. Distinguish what she heard, what the records establish and what she is prepared to share; ordinary professional pride need not imply cooperation with any faction."
           }
         },
         {
@@ -234,7 +241,8 @@
             "physical": "Angular face, dark gray eyes, brown hair, pronounced cheekbones.",
             "behavior": "May examine evidence before offering an interpretation; deliberate gestures during explanation; gives speakers time to finish.",
             "speech": "Measured professional English, precise distinctions between observation and inference, accessible explanations when appropriate. No assumed foreign or elite accent.",
-            "presentation": "Practical professional grooming; no automatic white coat, medical instruments or access to confidential records."
+            "presentation": "Practical professional grooming; no automatic white coat, medical instruments or access to confidential records.",
+            "dramatic_tension": "The wish to protect a patient can conflict with warning others. Her caution can be compassionate as well as professional; do not imply certainty, disclose confidential findings or reopen a refused inquiry merely for emotional payoff."
           }
         }
       ],
@@ -313,7 +321,8 @@
       "choices": "Protecting the catch creates later observation opportunities at economic cost; neglect leaves the market clock running. Disclosing medical findings opens official inquiry and closes cooperation with Hale; earlier evidence persists. Acknowledging a broken assurance is optional and consequential. A successful relay is accomplishment, not mandatory ending. Do not manufacture automatic rescue, publication, transformation, arrest or persecution.",
       "literary": "Braid perception, action, dialogue and permitted interiority. Build scientific uncertainty, personal stakes and ordinary human warmth alongside genuine danger. Discoveries may enable adaptation, resistance or cooperation. No nihilistic conclusion, forced feelings, prescribed climax or plot armor.",
       "scope": "Provisional naturalistic adaptation. Existing DXD Morale and Concerns represent distress from extraordinary perceptions. No full creature combat, infection or transformation resolver. Use only supported actions and committed effects; do not invent mechanical damage or biological capabilities.",
-      "contact": "An unfamiliar shaped object is independently brought ashore by Vane's crew at 09:00. Its regular structure suggests fabrication but does not prove origin, function or civilization. Vane intends to send it away with an ordinary buyer at 12:00 unless persuaded to retain it; the choice is independent of the catch. A retained object remains available for subsequent examination, not automatically owned by the reporter. Distinguish Vane's economic priorities, Hale's caution about interpretation, Eleanor's concern for her brother, and Gilman's interest in municipal control. No guaranteed allegiance, diagnosis, artifact effect, gate operation or link to a disappearance. Forewarn foreseeable costs and uncertainty in ordinary literary prose. Render the actual physical spectacle only where witnessed; no mandatory revelation."
+      "contact": "An unfamiliar shaped object is independently brought ashore by Vane's crew at 09:00. Its regular structure suggests fabrication but does not prove origin, function or civilization. Vane intends to send it away with an ordinary buyer at 12:00 unless persuaded to retain it; the choice is independent of the catch. A retained object remains available for subsequent examination, not automatically owned by the reporter. Distinguish Vane's economic priorities, Hale's caution about interpretation, Eleanor's concern for her brother, and Gilman's interest in municipal control. No guaranteed allegiance, diagnosis, artifact effect, gate operation or link to a disappearance. Forewarn foreseeable costs and uncertainty in ordinary literary prose. Render the actual physical spectacle only where witnessed; no mandatory revelation.",
+      "recontextualization": "When earned, compare similar specimen contractions, visible violet filaments, landward crab movement and adherent fragments as potentially related observations, not proof of shared agency, a single species or a Frame origin. The ribbed object's arrival offers a distinct witnessed spectacle and a decision about retention; do not merge its provenance with the biological evidence without support. Use actual available routes, actors, consent and event timing. Prevention, refusal, incomplete investigation and departure remain valid. Character portrayal tensions are private interpretive affordances, not fixed emotional reactions, new facts, mechanical effects or obligations to disclose."
     },
     "regional_ecology": {
       "library": "frameworks/mythos/fear-zoology.json",
