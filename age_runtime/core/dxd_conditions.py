@@ -78,14 +78,18 @@ def describe(state):
 # Opt-in second-resolution activity accounting. Legacy callers retain recover().
 from random import Random
 from age_runtime.core import dxd
-from age_runtime.core.dxd_character import sleep_limit_hours
+from age_runtime.core.dxd_character import sleep_limit_hours, human_sleep_limit_hours
 
 ACTIVITIES = ("active", "quiet", "rest", "low_energy", "restorative", "travel", "sleep")
 
-def activity_initial(attributes, awake_seconds=0):
+def activity_initial(attributes, awake_seconds=0, *, property_rules="legacy"):
     if type(awake_seconds) is not int or awake_seconds < 0:
         raise ValueError("invalid sleep timing")
-    return {"awake_seconds": awake_seconds, "limit_seconds": sleep_limit_hours(attributes["FOR"]) * 3600,
+    if property_rules not in ("legacy", "human-2026-11-30"):
+        raise ValueError("unsupported physical property rules")
+    limit = (human_sleep_limit_hours if property_rules == "human-2026-11-30" else sleep_limit_hours)(attributes["FOR"])
+    return {**({"property_rules": property_rules} if property_rules != "legacy" else {}),
+            "awake_seconds": awake_seconds, "limit_seconds": limit * 3600,
             "overdue_seconds": 0,
             "sleep_seconds": 0, "required_sleep_seconds": 0, "status": "awake",
             "remainder": {}, "activity": None, "checks": [], "pending_sleep_seconds": None,
@@ -93,7 +97,8 @@ def activity_initial(attributes, awake_seconds=0):
 
 def refresh_sleep_limit(state, clock, attributes):
     d = degrees(state)
-    clock["limit_seconds"] = sleep_limit_hours(attributes["FOR"], d["weariness"], d["stress"]) * 3600
+    limit = human_sleep_limit_hours if clock.get("property_rules") == "human-2026-11-30" else sleep_limit_hours
+    clock["limit_seconds"] = limit(attributes["FOR"], d["weariness"], d["stress"]) * 3600
     if clock["status"] != "awake" or clock["awake_seconds"] <= clock["limit_seconds"]:
         clock["overdue_seconds"] = 0
 
