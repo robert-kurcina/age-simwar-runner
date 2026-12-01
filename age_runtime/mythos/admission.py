@@ -76,7 +76,8 @@ def _read_package(sid):
         raise ValueError("scenario not admitted in trusted store") from exc
     if (not isinstance(package, dict)
             or set(package) not in ({"version", "base", "base_source", "story", "rules"},
-                                    {"version", "base", "base_source", "story", "rules", "generation"})
+                                    {"version", "base", "base_source", "story", "rules", "generation"},
+                                    {"version", "base", "base_source", "story", "rules", "generation", "engine_source"})
             or type(package["version"]) is not int or package["version"] != 1
             or identity(package) != sid):
         raise ValueError("admitted source identity mismatch")
@@ -110,6 +111,14 @@ def bind(sid):
         _BOUND.reset(token)
 
 
+def engine_source():
+    """Fingerprint installed AGE Python sources, not the enclosing bundle."""
+    root = Path(__file__).resolve().parents[1]
+    manifest = {path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+                for path in sorted(root.rglob("*.py")) if path.is_file()}
+    return hashlib.sha256(canonical(manifest)).hexdigest()
+
+
 def admit(candidate):
     """Trusted operator call, never an in-play establishment operation.
 
@@ -140,6 +149,7 @@ def admit(candidate):
         rules = pattern_admission.compile_generation(rules, candidate["generation"])
         package["rules"] = rules
         package["generation"] = copy.deepcopy(candidate["generation"])
+        package["engine_source"] = engine_source()
     sid = identity(package)
     # Existing native initialization validates resolved source; no catalog write.
     mythos._initial(sid, 0, copy.deepcopy(story), copy.deepcopy(rules))
