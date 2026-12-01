@@ -42,6 +42,49 @@ class BoothbayIntegratedTests(unittest.TestCase):
             state["used"].append(key)
             self.assertFalse(any(x["action"] == key for x in beats.available(state, rules)))
 
+    def test_landing_casualties_and_rescue_are_causally_bounded(self):
+        from age_runtime.mythos import events, beats
+        for sid in ("boothbay-expanded", "boothbay-integrated"):
+            _, rules = mythos.load(sid)
+            keys = ("lower_landing_failure", "landing_crew_rescue", "landing_body_recovery")
+            isolated = {"event_clocks": {k: rules["event_clocks"][k] for k in keys}}
+            for prevent, assist in ((True, False), (False, False), (False, True)):
+                # Clock/Beat contract fixture, not a complete playthrough.
+                state = mythos.initial(sid, 42)
+                state["flags"].append("fouled_landing")
+                state["location"] = "Harbor Diner"
+                if prevent:
+                    state["flags"].append("crew_clear_landing")
+                before = list(state["observations"])
+                events.advance_time(state, isolated, 7200)
+                self.assertEqual("landing_worker_dead" in state["flags"], not prevent)
+                self.assertEqual(state["observations"], before)
+                self.assertNotIn("landing_survivor_recovered", state["flags"])
+                if prevent:
+                    events.advance_time(state, isolated, 3600)
+                    self.assertNotIn("landing_body_recovered", state["flags"])
+                    continue
+                state["location"] = "Harbor Docks"
+                self.assertFalse(any(x["action"] == "beat:landing_rescue"
+                                     for x in beats.available(state, rules)))
+                state["flags"].append("landing_rescue_seen")
+                self.assertTrue(any(x["action"] == "beat:landing_rescue"
+                                    for x in beats.available(state, rules)))
+                if assist:
+                    action = beats.compile_beat(state, rules, {
+                        "action": "beat:landing_rescue", "approach": "haul",
+                        "intent": "Help the crew"})
+                    state["flags"].extend(action["grant"])
+                    beats.record(state, rules, action, {"passed": True, "dof": 0, "dos": 0})
+                events.advance_time(state, isolated, 1200)
+                self.assertIn("landing_survivor_recovered", state["flags"])
+                self.assertFalse(any(x["action"] == "beat:landing_rescue"
+                                     for x in beats.available(state, rules)))
+                self.assertEqual(state["narrative_events"]["clocks"]["landing_crew_rescue"]["resolved"], not assist)
+                events.advance_time(state, isolated, 600)
+                self.assertIn("landing_body_recovered", state["flags"])
+                self.assertNotIn("landing_fatality_known", state["flags"])
+
     def test_lower_landing_failure_clock_and_prevention(self):
         # Isolate causal clock contract from travel, Tests and unrelated clocks.
         from age_runtime.mythos import events
