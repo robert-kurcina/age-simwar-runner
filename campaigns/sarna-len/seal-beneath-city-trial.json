@@ -1,0 +1,1154 @@
+{
+  "version": 1,
+  "setting": "Sarna Len",
+  "resolution": "dxd",
+  "start": "0286-06-01T09:00:00",
+  "end": "0286-06-01T17:00:00",
+  "max_turns": 60,
+  "opening": "A guild survey representative has offered Graen a paid commission to record the disused passage beneath a bonded warehouse. Taren waits beside the survey table, eager to begin. A worker has not returned from the separate gallery; no harm is yet established.",
+  "start_location": "Entrance",
+  "locations": [
+    "Entrance",
+    "Approach",
+    "Chamber",
+    "Gallery",
+    "Maintenance Passage"
+  ],
+  "resources": {
+    "cash_cents": 0,
+    "silver_pieces": 0
+  },
+  "relationships": {
+    "companion": 0,
+    "guild": 0,
+    "examiner": 0,
+    "custodian": 0,
+    "purchaser": 0
+  },
+  "npcs": {
+    "companion": {
+      "source_name": "Taren",
+      "public_role": "Expedition companion",
+      "location": "Entrance",
+      "known_topics": [],
+      "reference_rating": 3
+    },
+    "guild": {
+      "source_name": "Mera",
+      "public_role": "Guild survey representative",
+      "location": "Entrance",
+      "known_topics": [],
+      "reference_rating": 3
+    },
+    "examiner": {
+      "source_name": "Ilar",
+      "public_role": "Marli-associated examiner",
+      "location": "Chamber",
+      "known_topics": [],
+      "reference_rating": 3
+    },
+    "custodian": {
+      "source_name": "Sherash",
+      "public_role": "Vargsh custodian of the reused passage",
+      "location": "Maintenance Passage",
+      "known_topics": [
+        "custodian_account"
+      ],
+      "reference_rating": 3
+    },
+    "purchaser": {
+      "source_name": "Daren",
+      "public_role": "Prospective antiquities purchaser",
+      "location": "Entrance",
+      "known_topics": [
+        "purchase_interest"
+      ],
+      "reference_rating": 3,
+      "unavailable_flags": [
+        "buyer_offer_closed"
+      ]
+    }
+  },
+  "dxd": {
+    "provenance": "Curated Graen candidate; provisional NPC native arrays, bounded pilot only.",
+    "attributes": {
+      "CCA": 6,
+      "RCA": 11,
+      "REF": 10,
+      "INT": 16,
+      "KNO": 14,
+      "PRE": 9,
+      "POW": 11,
+      "STR": 5,
+      "FOR": 8
+    },
+    "skills": {
+      "Barter": 5,
+      "Gossip": 1,
+      "Swim": 1,
+      "Fishing": 3,
+      "Navigation": 2,
+      "Reasoning": 3,
+      "§Letters": 2,
+      "History > Djorkan": 1,
+      "Lore > Crafting": 1,
+      "Politics > Djorkan": 1,
+      "Read > Coro": 3,
+      "Suss": 2,
+      "Craft > Woodworking": 3,
+      "Domus > Shopkeeper": 2,
+      "Implore": 3,
+      "Connections": 3,
+      "Read > Blacktongue": 3,
+      "Lore > Magic": 4,
+      "Investigate": 3,
+      "Cryptography": 2,
+      "Expert > Small Knife": 3,
+      "Medic > First Aid": 2,
+      "Discipline": 3,
+      "Persuade": 3
+    },
+    "traits": {
+      "Brawn": 2,
+      "v-Zedsurge": 4,
+      "[Doubt]": 1,
+      "[Solitary]": 2,
+      "Sturdy": 1,
+      "[Paranoid]": 1,
+      "v-Magic": 5
+    },
+    "favor": {
+      "initial": 4,
+      "maximum": 2,
+      "desired": {
+        "routine": 0,
+        "minor": 0,
+        "important": 0,
+        "critical": 0
+      },
+      "emicted": false
+    },
+    "npc_attributes": {
+      "companion": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 9,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 8,
+        "POW": 8,
+        "STR": 10,
+        "FOR": 9
+      },
+      "guild": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 8,
+        "POW": 8,
+        "STR": 7,
+        "FOR": 7
+      },
+      "examiner": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 8,
+        "POW": 8,
+        "STR": 7,
+        "FOR": 7
+      },
+      "custodian": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 9,
+        "KNO": 10,
+        "PRE": 8,
+        "POW": 8,
+        "STR": 7,
+        "FOR": 7
+      },
+      "purchaser": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 9,
+        "KNO": 9,
+        "PRE": 10,
+        "POW": 8,
+        "STR": 7,
+        "FOR": 7
+      }
+    },
+    "body_profiles": {
+      "pc": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 8,
+          "REF": 9,
+          "INT": 11,
+          "KNO": 11,
+          "PRE": 7,
+          "POW": 10,
+          "STR": 5,
+          "FOR": 8
+        },
+        "stature": 50,
+        "build": 50,
+        "trade": "Wizard",
+        "affinity": "INT",
+        "zed_adjustment": 0,
+        "pml": 4,
+        "bodypoint_adjustment": -1,
+        "property_rules": "human-2026-11-30"
+      },
+      "companion": {
+        "stature": 50,
+        "build": 50,
+        "trade": "Warrior",
+        "affinity": "STR",
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 9,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 8,
+          "POW": 8,
+          "STR": 10,
+          "FOR": 9
+        },
+        "property_rules": "human-2026-11-30",
+        "bodypoint_adjustment": 0
+      },
+      "guild": {
+        "stature": 50,
+        "build": 50,
+        "trade": "Merchant",
+        "affinity": "PRE",
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 8,
+          "POW": 8,
+          "STR": 7,
+          "FOR": 7
+        },
+        "property_rules": "human-2026-11-30",
+        "bodypoint_adjustment": 0
+      },
+      "examiner": {
+        "stature": 50,
+        "build": 50,
+        "trade": "Academic",
+        "affinity": "KNO",
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 8,
+          "POW": 8,
+          "STR": 7,
+          "FOR": 7
+        },
+        "property_rules": "human-2026-11-30",
+        "bodypoint_adjustment": 0
+      },
+      "custodian": {
+        "stature": 50,
+        "build": 50,
+        "trade": "Service",
+        "affinity": "KNO",
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 7,
+          "INT": 9,
+          "KNO": 10,
+          "PRE": 8,
+          "POW": 8,
+          "STR": 7,
+          "FOR": 7
+        },
+        "bodypoint_adjustment": 0
+      },
+      "purchaser": {
+        "stature": 50,
+        "build": 50,
+        "trade": "Merchant",
+        "affinity": "PRE",
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 7,
+          "INT": 9,
+          "KNO": 9,
+          "PRE": 10,
+          "POW": 8,
+          "STR": 7,
+          "FOR": 7
+        },
+        "bodypoint_adjustment": 0,
+        "property_rules": "human-2026-11-30"
+      }
+    },
+    "character_profiles": {
+      "pc": {
+        "background": {
+          "age_years": 28,
+          "age_rank": 4,
+          "age_group": "Adult",
+          "current_region": "Djorkan Empire",
+          "current_settlement": "Corom",
+          "heritage": "Coastal / Cityfolk / Crafting",
+          "sex": "Male",
+          "social_rank": 1
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Sondgarat",
+          "trade": "Wizard",
+          "profession": "Spellbinder",
+          "professional_rank": 2,
+          "pml": 4,
+          "attribute_profile": "pc"
+        },
+        "proficiencies": {
+          "skills": {
+            "Barter": 5,
+            "Gossip": 1,
+            "Swim": 1,
+            "Fishing": 3,
+            "Navigation": 2,
+            "Reasoning": 3,
+            "§Letters": 2,
+            "History > Djorkan": 1,
+            "Lore > Crafting": 1,
+            "Politics > Djorkan": 1,
+            "Read > Coro": 3,
+            "Suss": 2,
+            "Craft > Woodworking": 3,
+            "Domus > Shopkeeper": 2,
+            "Implore": 3,
+            "Connections": 3,
+            "Read > Blacktongue": 3,
+            "Lore > Magic": 4,
+            "Investigate": 3,
+            "Cryptography": 2,
+            "Expert > Small Knife": 3,
+            "Medic > First Aid": 2,
+            "Discipline": 3,
+            "Persuade": 3
+          },
+          "traits": {
+            "Brawn": 2,
+            "v-Zedsurge": 4,
+            "[Doubt]": 1,
+            "[Solitary]": 2,
+            "Sturdy": 1,
+            "[Paranoid]": 1,
+            "v-Magic": 5
+          },
+          "skill_sources": {
+            "Barter": "Coastal 1 + Crafting 2 + Wizard 3",
+            "Gossip": "Coastal",
+            "Swim": "Coastal",
+            "Fishing": "Coastal",
+            "Navigation": "Coastal",
+            "Reasoning": "Wizard training / Cityfolk",
+            "§Letters": "Cityfolk; elective Read",
+            "History > Djorkan": "Cityfolk",
+            "Lore > Crafting": "Cityfolk",
+            "Politics > Djorkan": "Cityfolk",
+            "Read > Coro": "Cityfolk",
+            "Suss": "Crafting",
+            "Craft > Woodworking": "Crafting",
+            "Domus > Shopkeeper": "Crafting",
+            "Implore": "Crafting",
+            "Connections": "Wizard",
+            "Read > Blacktongue": "Wizard",
+            "Lore > Magic": "Spellbinder academy training; professional surcharge offset",
+            "Investigate": "Wizard training",
+            "Cryptography": "Wizard training",
+            "Expert > Small Knife": "Age Skillpoints",
+            "Medic > First Aid": "Age Skillpoints",
+            "Discipline": "Wizard training / Sondgarat",
+            "Persuade": "Age Skillpoints"
+          },
+          "languages": {
+            "Coro": 8,
+            "Common": 6
+          },
+          "interdisciplinary_electives": {
+            "§Letters": [
+              "Read"
+            ]
+          }
+        },
+        "properties": {
+          "body_profile": "pc",
+          "derived_attributes": "runtime"
+        },
+        "utilities": {
+          "gear": [
+            "Spellbook",
+            "Magestick",
+            "Leather Armor",
+            "Small Knife",
+            "Backpack",
+            "Small sacks",
+            "Large sack",
+            "Wardrobe"
+          ],
+          "spells": [
+            {
+              "name": "Identify",
+              "level": 1,
+              "type": "Common",
+              "ap": 2
+            },
+            {
+              "name": "Read Magic",
+              "level": 1,
+              "type": "Common",
+              "ap": 2
+            },
+            {
+              "name": "Dispel Magic",
+              "level": 1,
+              "type": "Common",
+              "ap": 3
+            },
+            {
+              "name": "Float",
+              "level": 1,
+              "type": "Common",
+              "ap": 2
+            },
+            {
+              "name": "Protection",
+              "level": 2,
+              "type": "Arcane",
+              "ap": 5
+            },
+            {
+              "name": "Magick Missiles",
+              "level": 2,
+              "type": "Arcane",
+              "ap": 3
+            }
+          ],
+          "magic_items": []
+        }
+      },
+      "companion": {
+        "background": {
+          "current_settlement": "Corom"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "trade": "Warrior",
+          "attribute_profile": "companion"
+        },
+        "proficiencies": {
+          "skills": {},
+          "traits": {}
+        },
+        "properties": {
+          "body_profile": "companion",
+          "derived_attributes": "runtime"
+        },
+        "utilities": {
+          "gear": []
+        }
+      },
+      "guild": {
+        "background": {
+          "current_settlement": "Corom"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "trade": "Merchant",
+          "attribute_profile": "guild"
+        },
+        "proficiencies": {
+          "skills": {},
+          "traits": {}
+        },
+        "properties": {
+          "body_profile": "guild",
+          "derived_attributes": "runtime"
+        },
+        "utilities": {
+          "gear": []
+        }
+      },
+      "examiner": {
+        "background": {
+          "current_settlement": "Corom"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "trade": "Academic",
+          "attribute_profile": "examiner"
+        },
+        "proficiencies": {
+          "skills": {},
+          "traits": {}
+        },
+        "properties": {
+          "body_profile": "examiner",
+          "derived_attributes": "runtime"
+        },
+        "utilities": {
+          "gear": []
+        }
+      },
+      "custodian": {
+        "background": {
+          "current_settlement": "Corom",
+          "review_status": "Later Loash-compatible linguistic portrayal, not verified lineage physiology. Neutral physical indices are compatibility placeholders; no physical, sensory or combat adjudication."
+        },
+        "intrinsics": {
+          "species": "Vargsh",
+          "trade": "Service",
+          "attribute_profile": "custodian"
+        },
+        "proficiencies": {
+          "skills": {},
+          "traits": {}
+        },
+        "properties": {
+          "body_profile": "custodian",
+          "derived_attributes": "runtime"
+        },
+        "utilities": {
+          "gear": []
+        }
+      },
+      "purchaser": {
+        "background": {
+          "current_settlement": "Corom",
+          "review_status": "Provisional Human NPC array, not full Character Design."
+        },
+        "intrinsics": {
+          "species": "Human",
+          "trade": "Merchant",
+          "attribute_profile": "purchaser"
+        },
+        "proficiencies": {
+          "skills": {},
+          "traits": {}
+        },
+        "properties": {
+          "body_profile": "purchaser",
+          "derived_attributes": "runtime"
+        },
+        "utilities": {
+          "gear": []
+        }
+      }
+    },
+    "pml_concern_adjustments": true
+  },
+  "activity": {
+    "initial_awake_seconds": 7200,
+    "sleep_location": "Entrance",
+    "sleep_cost_cents": 0
+  },
+  "spatial": {
+    "nodes": {
+      "Entrance": {
+        "zone": "undercity"
+      },
+      "Approach": {
+        "zone": "undercity"
+      },
+      "Chamber": {
+        "zone": "undercity"
+      },
+      "Gallery": {
+        "zone": "undercity"
+      },
+      "Maintenance Passage": {
+        "zone": "undercity"
+      }
+    },
+    "zones": {
+      "undercity": {}
+    },
+    "edges": [
+      {
+        "from": "Entrance",
+        "to": "Approach",
+        "seconds": 60,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Approach",
+        "to": "Entrance",
+        "seconds": 60,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Approach",
+        "to": "Chamber",
+        "seconds": 60,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Chamber",
+        "to": "Approach",
+        "seconds": 60,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Chamber",
+        "to": "Maintenance Passage",
+        "seconds": 120,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Maintenance Passage",
+        "to": "Chamber",
+        "seconds": 120,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Maintenance Passage",
+        "to": "Gallery",
+        "seconds": 120,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Gallery",
+        "to": "Maintenance Passage",
+        "seconds": 120,
+        "terrain": "Clear"
+      }
+    ],
+    "sequential_travel": true
+  },
+  "scene": {
+    "locations": {
+      "Entrance": "Beneath a bonded warehouse, a stone stair descends beside a survey table and a lamp.",
+      "Approach": "Narrow masonry passage, with old tool marks and a dry recess. A substantial stone pier separates the approach from the chamber opening.",
+      "Chamber": "Pillars support a high gallery. An inset seal shines in a regular pattern. The gallery's broad landing is twenty feet along a clear diagonal above a dry, unobstructed floor; the maintenance passage offers ordinary walking access.",
+      "Gallery": "A broad, stable ledge overlooking the chamber, with an old survey marker.",
+      "Maintenance Passage": "An intersecting passage with a dry walking surface."
+    },
+    "pressure": [],
+    "initial_frame": "survey",
+    "frames": {
+      "survey": {
+        "locations": [
+          "Entrance",
+          "Approach",
+          "Chamber",
+          "Gallery",
+          "Maintenance Passage"
+        ],
+        "background": "Survey and independent local interests."
+      }
+    }
+  },
+  "pacing": {
+    "target_spotlights": 12
+  },
+  "observe_minutes": 1,
+  "native_magic": true,
+  "native_hitpoints": true,
+  "native_injury": true,
+  "native_injury_lifecycle": true,
+  "narrative_establishment": true,
+  "narrative_properties": true,
+  "narrative_custody": true,
+  "consequential_objects": true,
+  "npc_objective_continuity": true,
+  "events": [
+    {
+      "id": "buyer_offer_open",
+      "at": "0286-06-01T09:15:00",
+      "grant": [
+        "buyer_offer_open"
+      ],
+      "locations": [
+        "Entrance"
+      ],
+      "observation": "Daren finishes consulting the warehouse clerks and is ready to discuss prospective purchases."
+    },
+    {
+      "id": "buyer_offer_closed",
+      "at": "0286-06-01T12:00:00",
+      "grant": [
+        "buyer_offer_closed"
+      ],
+      "locations": [
+        "Entrance"
+      ],
+      "observation": "Daren closes the morning's purchase discussions. No property changes hands merely because the offer has expired."
+    },
+    {
+      "id": "salvage_arrival",
+      "at": "0286-06-01T09:25:00",
+      "grant": [
+        "salvagers_present"
+      ],
+      "locations": [
+        "Chamber",
+        "Approach"
+      ],
+      "observation": "Three independent salvage workers arrive at the chamber approach. Their leader calls for a share of any portable discoveries; the others wait beside the masonry pier."
+    },
+    {
+      "id": "salvage_departure",
+      "at": "0286-06-01T10:30:00",
+      "grant": [
+        "salvagers_departed"
+      ],
+      "locations": [
+        "Chamber",
+        "Approach"
+      ],
+      "observation": "The salvage party abandons this attempt to negotiate access and leaves the passage.",
+      "invalidate_context": [
+        "Chamber"
+      ]
+    }
+  ],
+  "ending_flags": {
+    "survey_completed": "survey_completed",
+    "worker_located": "worker_located",
+    "compensation_earned": "compensation_earned"
+  },
+  "ending_text": {
+    "complete_survey": "The guild accepts the survey record and pays the agreed compensation. Any unresolved ownership or historical questions remain open.",
+    "withdraw": "Graen ends the expedition with the knowledge and possessions actually acquired. The unfinished work remains unresolved.",
+    "limit": "The agreed survey window closes. Unfinished matters remain unresolved.",
+    "character_death": "Graen's adventure ends."
+  },
+  "actions": [
+    {
+      "id": "accept_survey",
+      "label": "Agree to the commission and its terms",
+      "location": "Entrance",
+      "npc": "guild",
+      "minutes": 2,
+      "grant": [
+        "commission_accepted"
+      ],
+      "discovery": "The agreed payment is ten silver pieces for a completed survey.",
+      "activity": "active"
+    },
+    {
+      "id": "consult_companion",
+      "label": "Discuss the expedition with Taren",
+      "location": "Entrance",
+      "npc": "companion",
+      "minutes": 2,
+      "grant": [
+        "companion_consulted"
+      ],
+      "activity": "active"
+    },
+    {
+      "id": "inspect_seal",
+      "label": "Record the luminous pattern and masonry",
+      "location": "Chamber",
+      "minutes": 5,
+      "requires_flags": [
+        "commission_accepted"
+      ],
+      "grant": [
+        "seal_recorded"
+      ],
+      "discovery": "The seal emits a regular luminous pattern; the surrounding masonry bears later repair marks.",
+      "activity": "active"
+    },
+    {
+      "id": "consult_examiner",
+      "label": "Compare observations with the examiner",
+      "location": "Chamber",
+      "npc": "examiner",
+      "minutes": 3,
+      "requires_flags": [
+        "seal_recorded"
+      ],
+      "grant": [
+        "examiner_consulted"
+      ],
+      "discovery": "The examiner distinguishes the visible repair marks from the still-unresolved origin of the seal.",
+      "activity": "active"
+    },
+    {
+      "id": "inspect_gallery",
+      "label": "Survey the gallery and check on the missing worker",
+      "location": "Gallery",
+      "minutes": 5,
+      "requires_flags": [
+        "commission_accepted"
+      ],
+      "grant": [
+        "gallery_recorded",
+        "worker_located"
+      ],
+      "discovery": "The worker is alive and has been delayed documenting a survey marker.",
+      "activity": "active"
+    },
+    {
+      "id": "hear_custodian",
+      "label": "Hear Sherash's account of the passage",
+      "location": "Maintenance Passage",
+      "npc": "custodian",
+      "minutes": 3,
+      "disclosure": "custodian_account",
+      "grant": [
+        "custodian_account"
+      ],
+      "discovery": "Sherash reports inherited maintenance responsibility, not title to the seal, and distinguishes recent repairs from older work.",
+      "activity": "active"
+    },
+    {
+      "id": "seek_custodian_access",
+      "label": "Request permission to examine the maintained recess without removing anything",
+      "location": "Maintenance Passage",
+      "npc": "custodian",
+      "minutes": 3,
+      "requires_flags": [
+        "custodian_account"
+      ],
+      "grant": [
+        "recess_examination_permitted"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "minor",
+        "decision": true
+      },
+      "failure_observation": "Sherash declines permission for the recess at present. The ordinary survey route remains open.",
+      "activity": "active"
+    },
+    {
+      "id": "hear_purchase_offer",
+      "label": "Discuss possible lawful purchases with Daren",
+      "location": "Entrance",
+      "npc": "purchaser",
+      "minutes": 3,
+      "requires_flags": [
+        "buyer_offer_open"
+      ],
+      "excludes_flags": [
+        "buyer_offer_closed"
+      ],
+      "grant": [
+        "purchase_interest"
+      ],
+      "disclosure": "purchase_interest",
+      "discovery": "Daren expresses interest in legally transferable finds. No sale or exclusive agreement has been made.",
+      "activity": "active"
+    },
+    {
+      "id": "examine_recess",
+      "label": "Examine the maintained recess",
+      "location": "Maintenance Passage",
+      "minutes": 2,
+      "requires_flags": [
+        "recess_examination_permitted"
+      ],
+      "grant": [
+        "lamp_discovered"
+      ],
+      "discovery": "Sherash shows you a small portable bronze lamp kept in the recess.",
+      "activity": "active"
+    },
+    {
+      "id": "receive_lamp",
+      "label": "Ask Sherash to give you the portable lamp",
+      "location": "Maintenance Passage",
+      "npc": "custodian",
+      "minutes": 2,
+      "requires_flags": [
+        "lamp_discovered",
+        "recess_examination_permitted"
+      ],
+      "grant": [
+        "lamp_given"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "minor",
+        "decision": true
+      },
+      "failure_observation": "Sherash declines to give away the lamp. Examination remains permitted.",
+      "activity": "active"
+    },
+    {
+      "id": "survey_gallery_crossing",
+      "label": "Examine the direct path to the gallery and its landing",
+      "location": "Chamber",
+      "seconds": 30,
+      "grant": [
+        "gallery_clearance_known"
+      ],
+      "discovery": "The direct twenty-foot path is clear, with a broad landing and a dry floor below. The longer maintenance passage remains accessible.",
+      "activity": "active"
+    },
+    {
+      "id": "observe_salvagers",
+      "label": "Assess the salvage party and nearby terrain",
+      "location": "Chamber",
+      "seconds": 20,
+      "requires_flags": [
+        "salvagers_present"
+      ],
+      "excludes_flags": [
+        "salvagers_departed",
+        "salvage_resolved",
+        "salvage_exchange_failed"
+      ],
+      "grant": [
+        "salvage_contact",
+        "salvage_target_acquired",
+        "salvage_first_orm",
+        "salvage_clear_route"
+      ],
+      "discovery": "Three salvage workers stand at the near opening within the first ZED ORM; the nearest is visible with an unobstructed line from the chamber. Their leader seeks a commercial arrangement. A pillar affords substantial cover if you change position.",
+      "activity": "active",
+      "repeatable": true
+    },
+    {
+      "id": "take_pillar_cover",
+      "label": "Move behind the chamber pillar",
+      "location": "Chamber",
+      "seconds": 10,
+      "requires_flags": [
+        "salvage_contact"
+      ],
+      "excludes_flags": [
+        "salvagers_departed",
+        "salvage_resolved",
+        "pillar_cover_established",
+        "salvage_exchange_failed"
+      ],
+      "grant": [
+        "pillar_cover_established"
+      ],
+      "activity": "active",
+      "repeatable": true
+    },
+    {
+      "id": "negotiate_salvage",
+      "label": "Offer to record the competing claim without granting access or title",
+      "location": "Chamber",
+      "minutes": 2,
+      "requires_flags": [
+        "salvage_contact"
+      ],
+      "excludes_flags": [
+        "salvagers_departed",
+        "salvage_resolved"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "minor",
+        "decision": true
+      },
+      "grant": [
+        "salvage_resolved"
+      ],
+      "discovery": "The party agrees to take its claim to the guild rather than press the matter here.",
+      "failure_observation": "The party remains dissatisfied; the ordinary exit and maintenance route remain open.",
+      "activity": "active"
+    },
+    {
+      "id": "complete_survey",
+      "label": "Deliver the completed survey",
+      "location": "Entrance",
+      "npc": "guild",
+      "minutes": 5,
+      "requires_flags": [
+        "seal_recorded",
+        "gallery_recorded"
+      ],
+      "grant": [
+        "survey_completed",
+        "compensation_earned"
+      ],
+      "terminal": true,
+      "activity": "active",
+      "resource_reward": {
+        "silver_pieces": 10
+      }
+    },
+    {
+      "id": "withdraw",
+      "label": "End the expedition and depart",
+      "location": "Entrance",
+      "minutes": 1,
+      "terminal": true,
+      "activity": "active"
+    }
+  ],
+  "epistemic_dialogue": true,
+  "relational_continuity": true,
+  "social_epistemic": true,
+  "dialogue_requires_encounter": true,
+  "propositions": {
+    "custodian_account": {
+      "text": "Sherash reports that their household has maintained the reused passage in recent generations; the report does not establish ownership of the seal.",
+      "kind": "report",
+      "flag": "custodian_account",
+      "initial_knowers": [
+        "custodian"
+      ]
+    },
+    "purchase_interest": {
+      "text": "Daren offers to discuss buying legally transferable portable finds; the offer grants no ownership or excavation rights.",
+      "kind": "report",
+      "flag": "purchase_interest",
+      "initial_knowers": [
+        "purchaser"
+      ]
+    }
+  },
+  "native_items": {
+    "inc:radiance_lamp": {
+      "location": "Maintenance Passage",
+      "reveal_action": "examine_recess",
+      "permission_flag": "recess_examination_permitted",
+      "grant_action": "receive_lamp",
+      "owner": "custodian",
+      "label": "Small bronze lamp",
+      "description": "A palm-sized bronze lamp with a clear glass insert.",
+      "charges": 1,
+      "duration_seconds": 60
+    }
+  },
+  "native_identify": {
+    "invocation_seconds": 2,
+    "objects": {
+      "inc:radiance_lamp": {
+        "composition": "Bronze and glass",
+        "imbuements": "Radiance 1",
+        "charges": 1
+      }
+    }
+  },
+  "native_float": {
+    "invocation_seconds": 2,
+    "routes": {
+      "gallery_crossing": {
+        "from": "Chamber",
+        "to": "Gallery",
+        "feet": 20,
+        "requires_flags": [
+          "gallery_clearance_known"
+        ],
+        "excludes_flags": [
+          "gallery_crossing_blocked"
+        ]
+      }
+    }
+  },
+  "danger_beats": {
+    "beat:salvage_standoff": {
+      "location": "Chamber",
+      "requires_flags": [
+        "salvage_contact",
+        "salvagers_present"
+      ],
+      "excludes_flags": [
+        "salvagers_departed",
+        "salvage_resolved",
+        "salvage_exchange_failed"
+      ],
+      "objective": "Create space to disengage from the salvage party",
+      "stakes": "An exposed confrontation risks a minor Injury; no guaranteed defeat or forced combat. Ordinary withdrawal remains available.",
+      "terrain": "Pillared chamber and narrow opening; solid masonry protection only after actual movement.",
+      "objects": [
+        "Stone pillar",
+        "Chamber opening"
+      ],
+      "seconds": 20,
+      "approaches": {
+        "exposed_missiles": {
+          "description": "Use Magick Missiles against the acquired nearest opponent to create room to disengage",
+          "native_spell": "Magick Missiles",
+          "requires_flags": [
+            "salvage_target_acquired",
+            "salvage_first_orm",
+            "salvage_clear_route"
+          ],
+          "excludes_flags": [
+            "pillar_cover_established"
+          ],
+          "test": {
+            "attribute": "INT",
+            "tn": 10,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          },
+          "resolved_injury_on_dof": 1,
+          "success_observation": "The exchange makes the party back away from the opening; their claim remains unresolved.",
+          "failure_observation": "The party holds its position; the exchange fails to create the desired opening."
+        },
+        "covered_missiles": {
+          "description": "Use the pillar and a reviewed exposed firing angle to create room to disengage",
+          "native_spell": "Magick Missiles",
+          "requires_flags": [
+            "salvage_target_acquired",
+            "salvage_first_orm",
+            "salvage_clear_route",
+            "pillar_cover_established"
+          ],
+          "test": {
+            "attribute": "INT",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          },
+          "success_observation": "From the protected angle, the exchange persuades the party to back away from the opening.",
+          "failure_observation": "The party shifts behind the pier; the exchange does not create the desired opening."
+        }
+      },
+      "grant": [
+        "salvage_resolved"
+      ],
+      "grant_failure": [
+        "salvage_exchange_failed"
+      ],
+      "concern_failure": {
+        "stress": 2
+      }
+    }
+  },
+  "contextual_flags": {
+    "Chamber": [
+      "salvage_contact",
+      "salvage_target_acquired",
+      "salvage_first_orm",
+      "salvage_clear_route",
+      "pillar_cover_established"
+    ]
+  },
+  "player_dice_allocation": true,
+  "drama_dice": true
+}
