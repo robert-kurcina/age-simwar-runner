@@ -196,3 +196,33 @@ class DXDCharacterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.derive(adjusted, dict(body, affinity=None, zed_adjustment=1), affinity_optional=True)
         self.assertEqual(c.derive(adjusted, body), baseline)
+
+    def test_seal_graen_candidate_binding_and_creation_arithmetic(self):
+        import json
+        from pathlib import Path
+        from age_runtime.core import dxd
+        candidate = json.loads((Path(__file__).resolve().parents[1] /
+                                "docs/candidates/seal-graen-character.json").read_text())
+        pc = candidate["profiles"]["pc"]
+        profile = pc["profile"]
+        proficiency = profile["proficiencies"]
+        cfg = {"character_profiles": {"pc": profile}, "body_profiles": {"pc": pc["body"]},
+               "skills": proficiency["skills"], "traits": proficiency["traits"]}
+        c.validate_profile_bindings(cfg)
+        self.assertEqual(sorted(pc["body"]["attribute_rolls"].values()), [5, 6, 7, 8, 8, 9, 10, 11, 11])
+        derived = c.derive(pc["attributes"], pc["body"], property_rules=pc["body"]["property_rules"])
+        self.assertEqual(derived["attributes"]["ZED"], 11)
+        self.assertEqual(c.manapool_index(11, derived["attributes"]["SIZ"]), 14)
+        self.assertEqual(derived["physical"]["bodypoints"], 11)
+        self.assertEqual(derived["physical"]["base_hitpoints"], 30)
+        spells = profile["utilities"]["spells"]
+        self.assertEqual(len({spell["name"] for spell in spells}), 6)
+        self.assertEqual(sum(spell["level"] for spell in spells),
+                         dxd.attribute_dm(pc["attributes"]["INT"]) + 3)
+        review = candidate["review"]
+        self.assertEqual(sum(p["im"] * p["level"] for p in review["purchases"]), 65)
+        for purchase in review["purchases"]:
+            self.assertEqual(proficiency["skills"][purchase["skill"]], purchase["level"])
+        self.assertGreaterEqual(proficiency["skills"]["Investigate"], 2)
+        self.assertGreaterEqual(proficiency["skills"]["Lore > Magic"], 2)
+        self.assertTrue(review["unresolved"])
