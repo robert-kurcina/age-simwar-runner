@@ -34,3 +34,7 @@ First compiler increment should emit one narrow clock structure with explicit ty
 ## Open admission prerequisite
 
 #512 bounded opening-only admission pilot is merged; Tests 46711020605 and bundle 46711020653 were in progress at inspection. Do not mark F4d.2 complete before green CI and fresh-process qualification. Broader candidate admission remains blocked on typed compilation and validation. Engine-version pinning remains open.
+
+### Bounded rescue clock implementation
+
+For the first executable rescue pattern, bind a route-hazard classification that is stable at dispatch (not a live ecological flag that can first arise later). Exposure matures strictly before ordinary return. An actual receipt flag can prevent complication before its boundary; merely sending a warning cannot. Ordinary return needs no warning when no hazardous route was selected. Recovery is independent unless already completed by an authorized action. This narrower contract deliberately does not reproduce Boothbay's late hazard activation; validate the external producer obligation before admission. Future dynamic route changes require a reviewed extension, not inference from generic flags.

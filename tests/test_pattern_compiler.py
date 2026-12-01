@@ -91,3 +91,68 @@ class CatastropheCompilerTests(unittest.TestCase):
         clocks = pattern_compiler.compile_catastrophe(binding, locations=["Plant"])
         self.assertEqual(clocks["pump_failure"]["excludes_flags"], ["pump_stopped"])
         self.assertEqual(clocks["pump_precaution"]["grant"], ["pump_stopped"])
+
+
+class RescueCompilerTests(unittest.TestCase):
+    def binding(self):
+        data = {"id": "search", "trigger": "lead_available", "received": "lead_received",
+                "deferred": "search_deferred", "dispatched": "search_dispatched",
+                "hazard": "route_hazard_at_dispatch", "warning_received": "party_warned",
+                "complication": "party_stranded", "safe_return": "party_returned",
+                "recovered": "party_rescued"}
+        for name, seconds in (("report", 10), ("dispatch", 60), ("exposure", 30),
+                              ("return", 90), ("rescue", 120)):
+            data[name] = {"name": name, "source": "Reviewed local activity", "seconds": seconds}
+        return data
+
+    def test_rescue_paths_and_partitioning(self):
+        clocks = pattern_compiler.compile_rescue(self.binding())
+        rules = {"locations": ["Town"], "actions": [], "event_clocks": clocks}
+        for route, warn, defer, assist in (
+                (False, False, False, False), (True, True, False, False),
+                (True, False, False, False), (True, False, False, True),
+                (True, False, True, False)):
+            flags = ["lead_available"]
+            if route:
+                flags.append("route_hazard_at_dispatch")
+            if warn:
+                flags.append("party_warned")
+            if defer:
+                flags.append("search_deferred")
+            initial = {"flags": flags, "location": "Town", "observations": [],
+                       "time": "1927-10-13T18:00:00",
+                       "narrative_events": events.initial(rules)}
+            results = []
+            for partition in (1, 17, 300):
+                current = copy.deepcopy(initial)
+                elapsed = 0
+                while elapsed < 300:
+                    span = min(partition, 300 - elapsed,
+                               events.next_boundary(current, rules) or 300)
+                    events.advance_time(current, rules, span)
+                    elapsed += span
+                    if assist and "party_stranded" in current["flags"]:
+                        if "party_rescued" not in current["flags"]:
+                            current["flags"].append("party_rescued")
+                results.append(current)
+                self.assertEqual("search_dispatched" in current["flags"], not defer)
+                self.assertEqual("party_stranded" in current["flags"], route and not warn and not defer)
+                self.assertEqual("party_returned" in current["flags"], not defer and (not route or warn))
+                self.assertEqual("party_rescued" in current["flags"], route and not warn and not defer)
+                self.assertEqual(current["narrative_events"]["clocks"]["search_rescue"]["resolved"],
+                                 route and not warn and not defer and not assist)
+                self.assertFalse(current["observations"])
+            self.assertEqual(results[0]["flags"], results[1]["flags"])
+            self.assertEqual(results[0]["flags"], results[2]["flags"])
+
+    def test_bad_rescue_bindings(self):
+        data = self.binding()
+        data["return"]["seconds"] = data["exposure"]["seconds"]
+        with self.assertRaises(ValueError):
+            pattern_compiler.compile_rescue(data)
+        data = self.binding()
+        data["warning_received"] = data["received"]
+        with self.assertRaises(ValueError):
+            pattern_compiler.compile_rescue(data)
+        with self.assertRaises(ValueError):
+            pattern_compiler.compile_rescue(self.binding(), existing_clock_ids=["search_report"])
