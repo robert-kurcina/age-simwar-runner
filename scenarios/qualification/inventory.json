@@ -16,6 +16,15 @@
           "player_factions": [
             "water_board"
           ]
+        },
+        {
+          "id": "disputed-succession-synthetic",
+          "title": "The Disputed Succession",
+          "status": "draft-unreviewed",
+          "spec": "disputed-succession.json",
+          "player_factions": [
+            "council"
+          ]
         }
       ]
     }
