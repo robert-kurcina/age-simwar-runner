@@ -307,6 +307,9 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
                            if not state["narrative_events"]["clocks"][key]["resolved"]],
                 "last_test": {k: pc["tests"][-1]["result"][k] for k in ("passed", "margin", "dos", "dof")}
                              if pc["tests"] and pc["tests"][-1]["turn"] == state["turn"] else None}}
+    if rules.get("native_npc_injury"):
+        from age_runtime.mythos import npc_injury
+        packet["referee"]["npc_injury"] = npc_injury.projection(state)
     if rules.get("npc_agendas"):
         packet["referee"]["npc_agendas"] = npc_agenda.projection(state, rules)
     if "incidental_people" in state:
