@@ -52,14 +52,46 @@
       "title": "The Salt-Stained Silence",
       "file": "castine.json",
       "status": "trial",
-      "rules": "castine-trial.json"
+      "rules": "castine-trial.json",
+      "retired": true,
+      "source_title": "The Salt-Stained Silence"
     },
     {
       "id": "ram-island",
       "title": "The Keeper at Ram Island",
       "file": "ram-island.json",
       "status": "trial",
-      "rules": "ram-island-trial.json"
+      "rules": "ram-island-trial.json",
+      "retired": true,
+      "source_title": "The Keeper at Ram Island"
+    },
+    {
+      "id": "ram-island-revised",
+      "title": "The Keeper at Ram Island",
+      "file": "ram-island-revised.json",
+      "rules": "ram-island-revised-trial.json",
+      "status": "trial"
+    },
+    {
+      "id": "castine-revised",
+      "title": "The Salt-Stained Silence",
+      "file": "castine-revised.json",
+      "rules": "castine-revised-trial.json",
+      "status": "trial"
+    },
+    {
+      "id": "last-dry-road",
+      "title": "The Last Dry Road — Walter",
+      "file": "last-dry-road.json",
+      "rules": "last-dry-road-trial.json",
+      "status": "trial"
+    },
+    {
+      "id": "last-dry-road-relief",
+      "title": "The Last Dry Road — Ruth",
+      "file": "last-dry-road-relief.json",
+      "rules": "last-dry-road-relief-trial.json",
+      "status": "trial"
     }
   ],
   "setting": "Fear!"

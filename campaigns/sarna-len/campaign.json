@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "sarna-len",
+  "title": "Sarna Len",
+  "framework": "mythos",
+  "setting": "Sarna Len",
+  "scenarios": [
+    {
+      "id": "seal-beneath-city",
+      "title": "The Seal Beneath the City",
+      "file": "seal-beneath-city.json",
+      "rules": "seal-beneath-city-trial.json",
+      "status": "trial"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # The Seal Beneath the City — exact-version admission review
 
-Status: candidate prepared for bounded internal experimental admission; author approval and clean exact-version CI required. No catalog registration in this review. Merge alone does not approve admission.
+Status: author explicitly concurred on 2026-11-30 with the documented bounded internal trial scope. #485 Tests 46598115291 and bundle 46598115393 passed. Registration and exact-loader CI qualification follow.
 
 ## Reviewed inputs
 
@@ -17,7 +17,7 @@ Status: candidate prepared for bounded internal experimental admission; author a
 
 One curated Pivoton, Graen, Wizard/Spellbinder Rank 2, PML 4, age 28, in Corom, 286 CE. Experimental narrative trial only. Survey, optional investigation and commercial negotiation, missing worker located alive, optional portable Radiance lamp, ordinary walking or reviewed Float crossing, optional three-person salvage opposition, earned compensation and voluntary withdrawal. No guaranteed combat victory, required magical acquisition, ownership from mere possession, or Fear scoring.
 
-## Author decisions requested
+## Approved decisions
 
 - Accept the provisional local geography, dates, five NPC identities and motivations, salvage party, and ten-silver-piece commission as adventure-specific fiction, not new general canon.
 - Accept Graen's author-approved fast-track exception and provisional Book III HP/Favor convention (30 HP, 4 Favor, Max Advantage 2). Book VII above-first progression disagrees; do not resolve canon by implication. Skillpoint total is verified, individual source limits and languages remain provisional.

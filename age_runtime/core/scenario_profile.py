@@ -52,7 +52,7 @@ def profile(campaign_id, scenario_id):
                                          else {"max_turns": rules["max_turns"]}),
                                       "start": rules["start"], "end": rules["end"]}
                 result["conclusion"] = {"mode": "epilogue",
-                    "metrics": ["Truth Preserved", "Self Preserved", "Horror Contained"],
+                    "metrics": ([] if rules.get("setting") == "Sarna Len" else ["Truth Preserved", "Self Preserved", "Horror Contained"]),
                     "early_termination": True}
             else:
                 result["duration"] = None
