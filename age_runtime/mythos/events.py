@@ -20,6 +20,42 @@ def clock_eligible(state, cfg):
                 state["npcs"][actor].get("injury"))))
 
 
+def effective_interval(cfg, clock):
+    """A prospective adjustment changes the remaining deadline, not elapsed work."""
+    return cfg.get("interval_seconds", 0) + clock.get("timing_fiat", {}).get("delta_seconds", 0)
+
+
+def timing_limits(state, cfg, clock):
+    """Only opted-in, private, active, unresolved one-mark clocks are flexible."""
+    if (not cfg.get("dramatic_timing") or clock["resolved"] or clock.get("timing_fiat")
+            or not clock_eligible(state, cfg)):
+        return None
+    remaining = effective_interval(cfg, clock) - clock["seconds"]
+    # Keep at least one minute before any future consequence. Never fire now.
+    lower = max(-cfg["dramatic_timing"]["advance_seconds"], 60 - remaining)
+    upper = cfg["dramatic_timing"]["delay_seconds"]
+    if lower > upper:
+        return None
+    return {"min_delta_seconds": lower, "max_delta_seconds": upper}
+
+
+def adjust_timing(state, rules, request, text):
+    """GM Fiat within a reviewed window, recorded by ordinary establishment replay."""
+    if not isinstance(request, dict) or set(request) != {"clock", "delta_seconds", "basis"}:
+        raise ValueError("invalid dramatic timing request")
+    key, delta = request["clock"], request["delta_seconds"]
+    if not isinstance(key, str) or type(delta) is not int or not delta:
+        raise ValueError("invalid dramatic timing adjustment")
+    cfg = rules.get("event_clocks", {}).get(key)
+    clock = state.get("narrative_events", {}).get("clocks", {}).get(key)
+    limits = timing_limits(state, cfg, clock) if cfg and clock else None
+    if limits is None or not limits["min_delta_seconds"] <= delta <= limits["max_delta_seconds"]:
+        raise ValueError("dramatic timing unavailable or outside reviewed window")
+    basis = text(request["basis"], 240)
+    clock["timing_fiat"] = {"delta_seconds": delta, "basis": basis,
+                            "at": state["time"], "turn": state["turn"]}
+
+
 def validate_scope(spec, locations, *, flag_keys=("requires_flags", "excludes_flags")):
     if "locations" in spec:
         scope = spec["locations"]
@@ -85,6 +121,14 @@ def validate(rules):
                 raise ValueError("invalid Event Clock trigger")
         if not cfg.get("grant"):
             raise ValueError("Event Clock needs consequence")
+        if "dramatic_timing" in cfg:
+            policy = cfg["dramatic_timing"]
+            if (not isinstance(policy, dict) or set(policy) != {"advance_seconds", "delay_seconds"}
+                    or any(type(v) is not int or not 0 <= v <= 3600 for v in policy.values())
+                    or not any(policy.values()) or cfg["segments"] != 1 or cfg.get("visible")
+                    or cfg.get("triggers") or not cfg.get("interval_seconds")
+                    or not cfg.get("requires_flags") or cfg.get("locations")):
+                raise ValueError("invalid private dramatic timing policy")
     ids = set()
     for entry in rules.get("encounter_table", []):
         validate_scope(entry, locations)
@@ -128,7 +172,7 @@ def advance_time(state, rules, seconds):
            and cfg.get("interval_seconds") and clock_eligible(state, cfg)]
     for key, cfg in due:
         clock = state["narrative_events"]["clocks"][key]
-        marks, clock["seconds"] = divmod(clock["seconds"] + seconds, cfg["interval_seconds"])
+        marks, clock["seconds"] = divmod(clock["seconds"] + seconds, effective_interval(cfg, clock))
         mark(state, key, cfg, marks)
 
 def next_boundary(state, rules):
@@ -137,7 +181,7 @@ def next_boundary(state, rules):
     for key, cfg in rules.get("event_clocks", {}).items():
         clock = state["narrative_events"]["clocks"][key]
         if not clock["resolved"] and cfg.get("interval_seconds") and clock_eligible(state, cfg):
-            values.append(cfg["interval_seconds"] - clock["seconds"])
+            values.append(effective_interval(cfg, clock) - clock["seconds"])
     return min(values) if values else None
 
 def encounter_check(state, rules, kind):
