@@ -40,6 +40,9 @@ def record(state, rules, request, local_entities, text):
                    "authorization": authorization, "basis": basis, "remnants": remnants, **function,
                    "location": state["location"], "at": state["time"], "turn": state["turn"],
                    "sequence": len(state["history"])})
+    if oid in rules.get("native_items", {}):
+        from age_runtime.mythos import native_items
+        native_items.end_carried_effect(state, oid)
 
 def apply(entity, action):
     entity["lifecycle"] = action["outcome"]
