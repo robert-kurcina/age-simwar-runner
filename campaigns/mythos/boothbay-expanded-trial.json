@@ -2395,6 +2395,127 @@
         "pack_contested_seen"
       ],
       "discovery": "The feeding animals have crowded around a narrow strip of cover. Several compete for the same prey. A torn carcass lies among them, and the nearest animals turn sharply at movement along the confined margin. The open approach remains clear. Entering the cover would put you within reach of multiple animals, with poor footing and a difficult retreat."
+    },
+    {
+      "minutes": 10,
+      "interval_seconds": 60,
+      "activity": "active",
+      "id": "hear_eleanor_search_lead",
+      "label": "Ask Eleanor whether she has received any further news",
+      "location": "Harbor Diner",
+      "npc": "eleanor",
+      "requires_flags": [
+        "eleanor_lead_received"
+      ],
+      "grant": [
+        "eleanor_lead_known"
+      ],
+      "discovery": "Eleanor says a returning fisherman thought he saw a man resembling her brother near the Hollow Crown earlier today. She cannot verify the identification. Two neighbors are willing to look; she wants to coordinate their return from town."
+    },
+    {
+      "minutes": 10,
+      "interval_seconds": 60,
+      "activity": "active",
+      "id": "defer_eleanor_search",
+      "label": "Urge Eleanor to hold the search until the inland route has been assessed",
+      "location": "Harbor Diner",
+      "npc": "eleanor",
+      "requires_flags": [
+        "eleanor_lead_known"
+      ],
+      "excludes_flags": [
+        "eleanor_search_dispatched",
+        "eleanor_search_deferred"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "eleanor_search_deferred"
+      ],
+      "discovery": "Eleanor reluctantly agrees to ask the volunteers to stay in town until the route can be checked. Her brother's fate remains unresolved.",
+      "failure_observation": "Eleanor cannot bring herself to ask the volunteers to abandon the immediate lead."
+    },
+    {
+      "minutes": 10,
+      "interval_seconds": 60,
+      "activity": "active",
+      "id": "ask_eleanor_search_progress",
+      "label": "Ask Eleanor how the search is progressing",
+      "location": "Harbor Diner",
+      "npc": "eleanor",
+      "requires_flags": [
+        "eleanor_search_trouble"
+      ],
+      "grant": [
+        "eleanor_search_trouble_known"
+      ],
+      "discovery": "Eleanor says one volunteer returned alone. He reported that the other was stranded behind fallen timber near the edge of the feeding territory. She is trying to obtain help. She has no confirmation concerning her brother.",
+      "morale_success": {
+        "kind": "shock",
+        "trigger": "horrifying",
+        "inspiration": {
+          "tag": "composure",
+          "memory": "You recall attending to immediate facts when people are in danger.",
+          "consequence": "meaningful"
+        },
+        "reaction": "The prospect that another person may be lost in the search leaves you shaken."
+      }
+    },
+    {
+      "minutes": 5,
+      "interval_seconds": 60,
+      "activity": "active",
+      "id": "locate_eleanor_searcher",
+      "label": "Check the reported search area from the open approach",
+      "location": "The Hollow Crown",
+      "requires_flags": [
+        "eleanor_search_trouble_known"
+      ],
+      "excludes_flags": [
+        "eleanor_searcher_recovered"
+      ],
+      "grant": [
+        "eleanor_searcher_seen"
+      ],
+      "discovery": "A man calls from behind fallen timber beyond the open approach. He is upright but cannot easily cross the unstable debris. The feeding animals are nearby; getting close to the man risks entering their defended margin. You can still leave to seek assistance."
+    },
+    {
+      "minutes": 10,
+      "interval_seconds": 60,
+      "activity": "active",
+      "id": "learn_eleanor_search_outcome",
+      "label": "Ask Eleanor about the returned search volunteer",
+      "location": "Harbor Diner",
+      "npc": "eleanor",
+      "requires_flags": [
+        "eleanor_searcher_recovered"
+      ],
+      "grant": [
+        "eleanor_search_outcome_known"
+      ],
+      "discovery": "Eleanor confirms the separated volunteer has been brought back alive and is receiving assistance. She is distressed that the search endangered him. No evidence confirms the earlier sighting or establishes her brother's fate."
+    },
+    {
+      "minutes": 10,
+      "interval_seconds": 60,
+      "activity": "active",
+      "id": "learn_eleanor_safe_search_outcome",
+      "label": "Ask Eleanor what the volunteers found",
+      "location": "Harbor Diner",
+      "npc": "eleanor",
+      "requires_flags": [
+        "eleanor_search_safe_return"
+      ],
+      "grant": [
+        "eleanor_safe_search_known"
+      ],
+      "discovery": "Eleanor confirms both volunteers returned unharmed after taking the safer approach. Neither could confirm the reported sighting."
     }
   ],
   "resources": {
@@ -4178,14 +4299,18 @@
           "badge_found",
           "eleanor_disappearance",
           "register_discrepancy",
-          "call_report"
+          "call_report",
+          "eleanor_search_lead"
         ],
         "related": [
           "human_changes",
           "communications"
         ],
         "clocks": [
-          "medical_scrutiny"
+          "medical_scrutiny",
+          "eleanor_search_lead",
+          "eleanor_search_dispatch",
+          "eleanor_search_separation"
         ],
         "review": "Do not conflate Eleanor's brother with the census taker. Compare identities and dates; a voice is not identification. Preserve unresolved disappearance."
       },
@@ -4410,6 +4535,36 @@
         "actor": "Ravelhounds",
         "basis": "Prey concentration and continuing competition at the inland feeding site after established landward foraging.",
         "gm_review": "A bounded local change, not pursuit of the reporter or an expanding invasion. No attack until deliberate exposure; existing dry approach remains open. Do not infer contact or threat to an NPC not actually present."
+      },
+      "eleanor_search_lead": {
+        "domain": "institution",
+        "actor": "Returning fisher",
+        "basis": "A fisher reports a possible sighting to Eleanor",
+        "gm_review": "A report of a man resembling her brother near Hollow Crown earlier that day. No verified identity, survival or current position."
+      },
+      "eleanor_search_dispatch": {
+        "domain": "institution",
+        "actor": "Eleanor and two local volunteers",
+        "basis": "Volunteers leave to check the reported sighting",
+        "gm_review": "Eleanor coordinates from town; two incidental volunteers undertake the search. Do not move Eleanor or presume the reporter knows about the departure. The volunteers do not have PC-only route knowledge."
+      },
+      "eleanor_search_separation": {
+        "domain": "institution",
+        "actor": "Search volunteers",
+        "basis": "One volunteer returns to seek help after the pair are separated",
+        "gm_review": "One volunteer returns to town reporting the other stranded behind fallen timber outside the feeding margin. No attack or Injury is established merely by separation. The search has not established the brother's identity."
+      },
+      "eleanor_search_safe_return": {
+        "domain": "institution",
+        "actor": "Search volunteers",
+        "basis": "The volunteers finish an uneventful search",
+        "gm_review": "The pair use a safer approach because the warning was shared. No sighting confirmation. This is a completed search, not an automatic reunion."
+      },
+      "eleanor_search_independent_rescue": {
+        "domain": "institution",
+        "actor": "Returning volunteer and local crew",
+        "basis": "Local volunteers recover the separated searcher",
+        "gm_review": "Independent assistance succeeds after an hour; no second rescue if the Pivoton already helped. The man is alive, shaken and injured; no diagnosis or recovery prediction."
       }
     }
   },
@@ -4779,6 +4934,81 @@
       "grant": [
         "pack_contested_margin"
       ]
+    },
+    "eleanor_search_lead": {
+      "name": "A fisher reports a possible sighting to Eleanor",
+      "source": "Returning fisher",
+      "segments": 1,
+      "interval_seconds": 600,
+      "requires_flags": [
+        "evening_warning"
+      ],
+      "grant": [
+        "eleanor_lead_received"
+      ]
+    },
+    "eleanor_search_dispatch": {
+      "name": "Volunteers leave to check the reported sighting",
+      "source": "Eleanor and two local volunteers",
+      "segments": 1,
+      "interval_seconds": 3600,
+      "requires_flags": [
+        "eleanor_lead_received"
+      ],
+      "grant": [
+        "eleanor_search_dispatched"
+      ],
+      "excludes_flags": [
+        "eleanor_search_deferred"
+      ]
+    },
+    "eleanor_search_separation": {
+      "name": "One volunteer returns to seek help after the pair are separated",
+      "source": "Search volunteers",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "eleanor_search_dispatched",
+        "pack_contested_margin"
+      ],
+      "grant": [
+        "eleanor_search_trouble"
+      ],
+      "excludes_flags": [
+        "eleanor_search_safe_return",
+        "pack_warning_shared"
+      ]
+    },
+    "eleanor_search_safe_return": {
+      "name": "The volunteers finish an uneventful search",
+      "source": "Search volunteers",
+      "segments": 1,
+      "interval_seconds": 1200,
+      "requires_flags": [
+        "eleanor_search_dispatched",
+        "pack_warning_shared"
+      ],
+      "grant": [
+        "eleanor_search_safe_return"
+      ],
+      "excludes_flags": [
+        "eleanor_search_trouble"
+      ]
+    },
+    "eleanor_search_independent_rescue": {
+      "name": "Local volunteers recover the separated searcher",
+      "source": "Returning volunteer and local crew",
+      "segments": 1,
+      "interval_seconds": 3600,
+      "requires_flags": [
+        "eleanor_search_trouble"
+      ],
+      "grant": [
+        "eleanor_searcher_recovered"
+      ],
+      "excludes_flags": [
+        "eleanor_searcher_recovered"
+      ]
     }
   },
   "encounter_exposure_locations": [
@@ -5061,6 +5291,12 @@
       "text": "Gilman reported that Croft's note identified the journalist as the source of the confidential catch account.",
       "kind": "report",
       "flag": "croft_breach_known",
+      "initial_knowers": []
+    },
+    "eleanor_search_lead": {
+      "text": "Eleanor reports that a fisherman thought he saw a man resembling her missing brother near the Hollow Crown. Identity and current whereabouts remain unverified.",
+      "kind": "report",
+      "flag": "eleanor_lead_known",
       "initial_knowers": []
     }
   },
@@ -5774,6 +6010,87 @@
           },
           "degree_failure_concern": {
             "stress": 2
+          }
+        }
+      }
+    },
+    "beat:eleanor_search_rescue": {
+      "location": "The Hollow Crown",
+      "requires_flags": [
+        "eleanor_searcher_seen",
+        "eleanor_search_trouble"
+      ],
+      "excludes_flags": [
+        "eleanor_searcher_recovered",
+        "eleanor_search_rescue_attempted"
+      ],
+      "objective": "Help the separated search volunteer escape the unstable debris",
+      "stakes": "Help from the open approach is possible; entering the defended margin risks multiple attacks and potentially fatal Injury. Independent help is being sought.",
+      "terrain": "Fallen timber bordering a defended feeding margin",
+      "objects": [
+        "Open approach",
+        "Fallen timber"
+      ],
+      "seconds": 60,
+      "approaches": {
+        "guide": {
+          "description": "Guide the stranded volunteer toward the open approach without entering the margin",
+          "test": {
+            "attribute": "INT",
+            "skill": "Reasoning",
+            "tn": 10,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          },
+          "grant": [
+            "eleanor_searcher_recovered",
+            "eleanor_search_rescue_assisted",
+            "eleanor_search_rescue_attempted"
+          ],
+          "grant_failure": [
+            "eleanor_search_rescue_attempted"
+          ],
+          "success_observation": "The man follows your directions over the firmer timber and reaches the open approach. He is shaken and needs assistance.",
+          "failure_observation": "The man cannot follow your proposed route. He remains behind the timber; you are still on the open approach.",
+          "concern_failure": {
+            "stress": 2
+          }
+        },
+        "enter": {
+          "description": "Enter the defended margin to help the man over the timber",
+          "test": {
+            "attribute": "REF",
+            "tn": 13,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          },
+          "allow_incapacity": true,
+          "resolved_injury_on_dof": 24,
+          "morale_on_injury": {
+            "kind": "fear",
+            "trigger": "injury",
+            "inspiration": {
+              "tag": "composure",
+              "memory": "You recall trying to remain oriented under physical danger.",
+              "consequence": "meaningful"
+            },
+            "reaction": "The immediate attack and injury leave you shaken."
+          },
+          "grant": [
+            "eleanor_searcher_recovered",
+            "eleanor_search_rescue_assisted",
+            "eleanor_search_rescue_attempted"
+          ],
+          "grant_failure": [
+            "eleanor_search_rescue_attempted"
+          ],
+          "success_observation": "You help the man over the timber and both reach the open approach. He needs assistance.",
+          "failure_observation": "Animals close on you as you try to reach the man. The attempt fails; his rescue remains unresolved.",
+          "concern_failure": {
+            "stress": 4,
+            "fatigue": 2
           }
         }
       }
