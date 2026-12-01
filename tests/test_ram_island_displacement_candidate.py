@@ -168,3 +168,17 @@ class RamIslandDisplacementTests(unittest.TestCase):
             alternative = mythos.step(before, "depart")
             self.assertFalse(alternative["ending"]["ward_personal_account"])
             mythos.verify(alternative)
+
+    def test_native_skill_bindings_for_review_candidate(self):
+        self.assertEqual(self.rules["dxd"]["skills"], {
+            "Investigate": 2, "Seafaring": 2, "Persuade": 1, "Reasoning": 1,
+        })
+        tests = {a["id"]: a["test"]["skill"] for a in self.rules["actions"]
+                 if "test" in a}
+        self.assertEqual(tests, {
+            "compare_records": "Reasoning",
+            "arrange_matteo_contact": "Persuade",
+            "request_local_shelter": "Persuade",
+            "display_tender_warning": "Seafaring",
+        })
+        self.assertTrue(set(tests.values()) <= set(self.rules["dxd"]["skills"]))
