@@ -48,7 +48,7 @@ class NativeAttritionTrajectory(unittest.TestCase):
         continued = self.act(exposed, "study_pack_inland")
         record = next(t for t in reversed(continued["dxd"]["tests"])
                       if t["action"] == "study_pack_inland")
-        self.assertGreaterEqual(record["condition_penalty_dice"], 1)
+        self.assertGreaterEqual(record["components"]["condition_penalty_dice"], 1)
         self.assertEqual(continued["dxd"]["injury"]["injury"], 6)
         mythos.verify(continued)
 
