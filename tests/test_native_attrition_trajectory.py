@@ -71,11 +71,12 @@ class NativeAttritionTrajectory(unittest.TestCase):
         # Select a reproducible reachable trajectory, not a distribution estimate.
         for seed in range(1, 81):
             state = mythos.initial(self.SID, seed)
-            for action in ("move:Creek Inlet South", "visit_elias"):
+            for action in ("wait:240", "wait:60", "wait:60", "learn_landing_casualties",
+                           "move:Creek Inlet South", "visit_elias"):
                 state = self.act(state, action)
             if "journal" not in state["flags"]:
                 continue
-            for action in ("wait:480", "move:The Hollow Crown", "document_pack_warning"):
+            for action in ("wait:60", "wait:30", "move:The Hollow Crown", "document_pack_warning"):
                 state = self.act(state, action)
             if "pack_warning_known" not in state["flags"]:
                 continue
