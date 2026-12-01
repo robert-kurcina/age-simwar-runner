@@ -1,0 +1,1143 @@
+{
+  "version": 1,
+  "setting": "Fear!",
+  "resolution": "dxd",
+  "start": "1927-11-02T08:00:00",
+  "end": "1927-11-02T18:00:00",
+  "opening": "At the wharf you hear an argument about inconsistent names on a local intake list. You have come to Castine to find Imogen Vane, carrying the client's photograph and an institutional ledger excerpt. The town is receiving several unfamiliar people, and no one you have met can yet establish what happened to them.",
+  "start_location": "Castine Wharf",
+  "locations": [
+    "Castine Wharf",
+    "Higgins General Store",
+    "Backwoods Shantytown",
+    "Sheriff's Office",
+    "Congregational Church"
+  ],
+  "resources": {
+    "cash_cents": 3800
+  },
+  "relationships": {
+    "martha": 0,
+    "zebediah": 0,
+    "ree": 0,
+    "imogen": 0,
+    "sheriff": 0,
+    "minister": 0
+  },
+  "npcs": {
+    "martha": {
+      "source_name": "Martha Higgins",
+      "public_role": "General store proprietor",
+      "location": "Higgins General Store",
+      "known_topics": [
+        "martha_account"
+      ],
+      "reference_rating": 3
+    },
+    "zebediah": {
+      "source_name": "Zebediah",
+      "public_role": "Trapper",
+      "location": "Backwoods Shantytown",
+      "known_topics": [
+        "zebediah_account",
+        "shelter_need_known"
+      ],
+      "reference_rating": 3
+    },
+    "ree": {
+      "source_name": "Regis 'Ree' Rourke",
+      "public_role": "Man sought in connection with the case",
+      "location": "Backwoods Shantytown",
+      "known_topics": [
+        "ree_account"
+      ],
+      "reference_rating": 3
+    },
+    "imogen": {
+      "source_name": "Imogen Vane",
+      "public_role": "Woman at the temporary shelter",
+      "location": "Backwoods Shantytown",
+      "known_topics": [
+        "imogen_account"
+      ],
+      "reference_rating": 3
+    },
+    "sheriff": {
+      "source_name": "Sheriff Cobb",
+      "public_role": "Sheriff",
+      "location": "Sheriff's Office",
+      "known_topics": [],
+      "reference_rating": 3
+    },
+    "minister": {
+      "source_name": "Reverend Pike",
+      "public_role": "Minister",
+      "location": "Congregational Church",
+      "known_topics": [
+        "relief_account",
+        "list_plan_known"
+      ],
+      "reference_rating": 3
+    }
+  },
+  "dxd": {
+    "provenance": "Curated ordinary-human adaptation of legacy Castine; no inherited powers. Native Investigate and Persuade replace legacy aliases; no full chargen audit claimed.",
+    "attributes": {
+      "CCA": 8,
+      "RCA": 8,
+      "REF": 7,
+      "INT": 9,
+      "KNO": 9,
+      "PRE": 9,
+      "POW": 8,
+      "STR": 6,
+      "FOR": 7
+    },
+    "skills": {
+      "Investigate": 2,
+      "Persuade": 2
+    },
+    "traits": {},
+    "favor": {
+      "initial": 3,
+      "maximum": 1,
+      "desired": {
+        "routine": 0,
+        "minor": 0,
+        "important": 1,
+        "critical": 1
+      },
+      "emicted": true
+    },
+    "inspiration": {
+      "enabled": true
+    },
+    "npc_attributes": {
+      "martha": {
+        "CCA": 6,
+        "RCA": 6,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 10,
+        "POW": 8,
+        "STR": 7,
+        "FOR": 7
+      },
+      "zebediah": {
+        "CCA": 10,
+        "RCA": 9,
+        "REF": 9,
+        "INT": 9,
+        "KNO": 8,
+        "PRE": 6,
+        "POW": 10,
+        "STR": 9,
+        "FOR": 9
+      },
+      "ree": {
+        "CCA": 9,
+        "RCA": 8,
+        "REF": 8,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 8,
+        "POW": 10,
+        "STR": 9,
+        "FOR": 8
+      },
+      "sheriff": {
+        "CCA": 8,
+        "RCA": 9,
+        "REF": 8,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 9,
+        "POW": 10,
+        "STR": 9,
+        "FOR": 9
+      },
+      "minister": {
+        "CCA": 6,
+        "RCA": 6,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 10,
+        "PRE": 11,
+        "POW": 11,
+        "STR": 6,
+        "FOR": 7
+      },
+      "imogen": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 8,
+        "INT": 8,
+        "KNO": 7,
+        "PRE": 8,
+        "POW": 9,
+        "STR": 6,
+        "FOR": 7
+      }
+    },
+    "body_profiles": {
+      "pc": {
+        "stature": 50,
+        "build": 50,
+        "trade": "Service",
+        "affinity": "INT",
+        "attribute_rolls": {
+          "CCA": 8,
+          "RCA": 8,
+          "REF": 7,
+          "INT": 9,
+          "KNO": 9,
+          "PRE": 9,
+          "POW": 8,
+          "STR": 6,
+          "FOR": 7
+        }
+      },
+      "martha": {
+        "stature": 46,
+        "build": 47,
+        "trade": "Merchant",
+        "affinity": "PRE",
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 10,
+          "POW": 8,
+          "STR": 7,
+          "FOR": 7
+        }
+      },
+      "zebediah": {
+        "stature": 51,
+        "build": 54,
+        "trade": "Service",
+        "affinity": "POW",
+        "attribute_rolls": {
+          "CCA": 10,
+          "RCA": 9,
+          "REF": 9,
+          "INT": 9,
+          "KNO": 8,
+          "PRE": 6,
+          "POW": 10,
+          "STR": 9,
+          "FOR": 9
+        }
+      },
+      "ree": {
+        "stature": 50,
+        "build": 52,
+        "trade": "Service",
+        "affinity": "POW",
+        "attribute_rolls": {
+          "CCA": 9,
+          "RCA": 8,
+          "REF": 8,
+          "INT": 7,
+          "KNO": 7,
+          "PRE": 8,
+          "POW": 10,
+          "STR": 9,
+          "FOR": 8
+        }
+      },
+      "imogen": {
+        "stature": 47,
+        "build": 48,
+        "trade": "Service",
+        "affinity": "POW",
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 8,
+          "INT": 8,
+          "KNO": 7,
+          "PRE": 8,
+          "POW": 9,
+          "STR": 6,
+          "FOR": 7
+        }
+      },
+      "sheriff": {
+        "stature": 51,
+        "build": 53,
+        "trade": "Warrior",
+        "affinity": "POW",
+        "attribute_rolls": {
+          "CCA": 8,
+          "RCA": 9,
+          "REF": 8,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 9,
+          "FOR": 9
+        }
+      },
+      "minister": {
+        "stature": 49,
+        "build": 49,
+        "trade": "Service",
+        "affinity": "POW",
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 10,
+          "PRE": 11,
+          "POW": 11,
+          "STR": 6,
+          "FOR": 7
+        }
+      }
+    }
+  },
+  "actions": [
+    {
+      "id": "inspect_intake",
+      "label": "Ask to inspect the disputed public intake record",
+      "location": "Sheriff's Office",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "intake_seen"
+      ],
+      "discovery": "Cobb shows a disputed intake entry bearing the name Imogen Vane. Its arrival details conflict with the excerpt you carry. This is a record discrepancy, not a determination of identity.",
+      "npc": "sheriff",
+      "excludes_flags": [
+        "inspection_closed"
+      ],
+      "available_until": "1927-11-02T11:59:59"
+    },
+    {
+      "id": "copy_intake",
+      "label": "Ask permission to copy the relevant disputed entry",
+      "location": "Sheriff's Office",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "intake_copy"
+      ],
+      "discovery": "Cobb permits a copy of the disputed entry. It remains your record of what was shown, not a certified finding.",
+      "npc": "sheriff",
+      "requires_flags": [
+        "intake_seen"
+      ],
+      "excludes_flags": [
+        "inspection_closed"
+      ],
+      "available_until": "1927-11-02T11:59:59"
+    },
+    {
+      "id": "ask_martha",
+      "label": "Ask Martha about the unfamiliar arrivals",
+      "location": "Higgins General Store",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "martha_account"
+      ],
+      "discovery": "Martha reports offering temporary supplies to several unfamiliar people. After seeing your photograph, she says a woman at the shelter resembles the missing woman, but she does not know whether they are the same person.",
+      "npc": "martha"
+    },
+    {
+      "id": "meet_imogen",
+      "label": "Speak with the woman at the shelter",
+      "location": "Backwoods Shantytown",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "imogen_account"
+      ],
+      "discovery": "The woman introduces herself as Imogen Vane. She recognizes the name of the institution in your excerpt but describes a different history there. She wants to decide for herself what details may be passed on.",
+      "npc": "imogen"
+    },
+    {
+      "id": "speak_ree",
+      "label": "Ask Ree for his own account",
+      "location": "Backwoods Shantytown",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "ree_account"
+      ],
+      "discovery": "Ree says he assisted Imogen in leaving an institution. He disputes the allegation against him; neither his statement nor her resemblance proves innocence or guilt.",
+      "npc": "ree"
+    },
+    {
+      "id": "ask_zebediah",
+      "label": "Ask Zebediah about his family claim",
+      "location": "Backwoods Shantytown",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "zebediah_account"
+      ],
+      "discovery": "Zebediah says he regards Imogen as his daughter and recalls arranging a placement for her. His account is not independently verified genealogy.",
+      "npc": "zebediah"
+    },
+    {
+      "id": "ask_minister",
+      "label": "Ask what assistance the church is providing",
+      "location": "Congregational Church",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "relief_account"
+      ],
+      "discovery": "Pike describes a limited supply of blankets and a room available for conversation. He gives his own religious interpretation of the arrivals; he has no evidence of their physical origin.",
+      "npc": "minister"
+    },
+    {
+      "id": "request_disclosure_consent",
+      "label": "Ask Imogen whether you may relay her limited account",
+      "location": "Backwoods Shantytown",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "limited_consent"
+      ],
+      "discovery": "Imogen agrees that you may relay her account of the inconsistent institutional record, without her private address or a claim that she is the client’s missing person.",
+      "npc": "imogen",
+      "requires_flags": [
+        "imogen_account"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "failure_observation": "Imogen declines permission to relay her personal account. You may still seek review of your own records."
+    },
+    {
+      "id": "submit_record_discrepancy",
+      "label": "Submit your copied entry and request a review",
+      "location": "Sheriff's Office",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "record_review_requested",
+        "review_requested"
+      ],
+      "discovery": "Cobb accepts your request to review the discrepancy in the copied entry. No identity determination or finding against any person is made.",
+      "npc": "sheriff",
+      "requires_flags": [
+        "intake_copy"
+      ]
+    },
+    {
+      "id": "submit_consented_account",
+      "label": "Relay Imogen's limited account and request review",
+      "location": "Sheriff's Office",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "account_review_requested",
+        "review_requested"
+      ],
+      "discovery": "Cobb accepts the limited account for review. You do not disclose her private address or represent her identity as established.",
+      "npc": "sheriff",
+      "requires_flags": [
+        "limited_consent"
+      ]
+    },
+    {
+      "id": "confirm_review",
+      "label": "Ask whether the review request has been acknowledged",
+      "location": "Sheriff's Office",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "review_confirmed"
+      ],
+      "discovery": "Cobb confirms that the discrepancy has been recorded for review. There is no finding of identity, culpability or legal status.",
+      "npc": "sheriff",
+      "requires_flags": [
+        "review_received"
+      ]
+    },
+    {
+      "id": "ask_shelter_needs",
+      "label": "Ask Zebediah what practical help is needed",
+      "location": "Backwoods Shantytown",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "shelter_need_known"
+      ],
+      "discovery": "Zebediah describes a leaking section of the shelter and a resident who has requested dry bedding. He can accept a spare blanket for that resident; he has not requested that anyone be moved.",
+      "npc": "zebediah"
+    },
+    {
+      "id": "collect_dry_blanket",
+      "label": "Ask Martha for a spare dry blanket",
+      "location": "Higgins General Store",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "blanket_collected"
+      ],
+      "discovery": "Martha offers a spare dry blanket from her own stock for the resident. You take it with you for delivery.",
+      "npc": "martha",
+      "requires_flags": [
+        "shelter_need_known"
+      ]
+    },
+    {
+      "id": "deliver_dry_blanket",
+      "label": "Hand the dry blanket to Zebediah for the resident",
+      "location": "Backwoods Shantytown",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "blanket_delivered"
+      ],
+      "discovery": "Zebediah accepts the dry blanket on behalf of the resident who requested it. You have delivered it to the agreed intermediary; you have not established the resident's subsequent use or condition.",
+      "npc": "zebediah",
+      "requires_flags": [
+        "blanket_collected"
+      ]
+    },
+    {
+      "id": "ask_room_status",
+      "label": "Ask Zebediah about the borrowed dry room",
+      "location": "Backwoods Shantytown",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "room_loss_observed"
+      ],
+      "discovery": "Zebediah confirms the borrowed dry room is no longer available because its proprietor needs it back. He is considering alternatives; no resident's movement or injury is established.",
+      "npc": "zebediah",
+      "requires_flags": [
+        "dry_room_unavailable"
+      ]
+    },
+    {
+      "id": "inspect_lent_timetable",
+      "label": "Ask Pike to inspect the lent railway timetable",
+      "location": "Congregational Church",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "lent_timetable_seen"
+      ],
+      "discovery": "Pike shows you a printed timetable lent by one of the newcomers. It lists a coastal branch and two stops unfamiliar to you. He permits transcription of the route information, not disclosure of the lender's identity.",
+      "npc": "minister"
+    },
+    {
+      "id": "inspect_local_timetable",
+      "label": "Examine the public timetable at the wharf",
+      "location": "Castine Wharf",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "local_timetable_seen"
+      ],
+      "discovery": "The local public timetable covers the corresponding coastal route but lists no such branch or stops. Its printed date is consistent with the period of the lent timetable."
+    },
+    {
+      "id": "compare_timetables",
+      "label": "Compare the two sets of route information",
+      "location": "Castine Wharf",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "route_discrepancy"
+      ],
+      "discovery": "The printed dates and route descriptions do not reconcile simply by reading the schedules differently. A different infrastructure history is a plausible hypothesis alongside erroneous or altered records. The transport mechanism remains unknown.",
+      "requires_flags": [
+        "lent_timetable_seen",
+        "local_timetable_seen"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Investigate",
+        "tn": 7,
+        "significance": "important",
+        "decision": false
+      },
+      "failure_observation": "You cannot resolve the discrepancy yet; the two independently observed schedules remain available as evidence."
+    },
+    {
+      "id": "ask_relief_list",
+      "label": "Ask Pike how he intends to substantiate the relief request",
+      "location": "Congregational Church",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "list_plan_known"
+      ],
+      "discovery": "Pike says he intends to send a named list from his relief register to prospective donors at three o'clock. He hopes names will make the request credible, but acknowledges that he has not obtained everyone's permission.",
+      "npc": "minister",
+      "excludes_flags": [
+        "dispatch_due"
+      ],
+      "available_until": "1927-11-02T14:59:59"
+    },
+    {
+      "id": "request_anonymous_summary",
+      "label": "Ask Pike to send an anonymous statement of needs instead",
+      "location": "Congregational Church",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "anonymous_summary_agreed"
+      ],
+      "discovery": "Pike agrees to substitute a summary of material needs without names. He has not sent it yet, and no donor commitment is established.",
+      "npc": "minister",
+      "requires_flags": [
+        "list_plan_known"
+      ],
+      "excludes_flags": [
+        "dispatch_due"
+      ],
+      "available_until": "1927-11-02T14:59:59",
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "failure_observation": "Pike remains concerned that an anonymous request will be discounted; he has not agreed to change the planned list."
+    },
+    {
+      "id": "confirm_named_dispatch",
+      "label": "Ask Pike what was sent to prospective donors",
+      "location": "Congregational Church",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "named_dispatch_known"
+      ],
+      "discovery": "Pike confirms that he sent the named relief list to the intended prospective donors. No recipient action or wider dissemination is known.",
+      "npc": "minister",
+      "requires_flags": [
+        "named_list_sent"
+      ]
+    },
+    {
+      "id": "confirm_anonymous_dispatch",
+      "label": "Ask Pike whether the revised request was sent",
+      "location": "Congregational Church",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "anonymous_dispatch_known"
+      ],
+      "discovery": "Pike confirms that the anonymous statement of needs was sent instead of the named list. No donation or delivery is confirmed.",
+      "npc": "minister",
+      "requires_flags": [
+        "anonymous_summary_sent"
+      ]
+    },
+    {
+      "id": "depart",
+      "label": "Conclude your immediate investigation",
+      "location": "Castine Wharf",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [],
+      "discovery": "You conclude the immediate inquiry. The people you met retain their own decisions, and unresolved claims remain unresolved.",
+      "terminal": true
+    }
+  ],
+  "events": [
+    {
+      "id": "inspection_closes",
+      "at": "1927-11-02T12:00:00",
+      "grant": [
+        "inspection_closed"
+      ],
+      "locations": [
+        "Sheriff's Office"
+      ],
+      "observation": "The sheriff withdraws the disputed intake list from public inspection pending review. Previously obtained copies remain valid evidence of what was shown."
+    },
+    {
+      "id": "dry_room_commitment",
+      "at": "1927-11-02T14:00:00",
+      "grant": [
+        "dry_room_unavailable"
+      ],
+      "locations": [
+        "Backwoods Shantytown"
+      ],
+      "observation": "Zebediah reports that the borrowed dry room is needed back by its proprietor. He is considering alternatives."
+    },
+    {
+      "id": "relief_dispatch_due",
+      "at": "1927-11-02T15:00:00",
+      "grant": [
+        "dispatch_due"
+      ],
+      "locations": [
+        "Congregational Church"
+      ],
+      "observation": "The appointed time for Pike's relief correspondence has arrived."
+    }
+  ],
+  "ending_text": {
+    "depart": "You conclude the immediate inquiry. The evidence you obtained remains; the individual identities, future decisions and case outcome remain unresolved.",
+    "limit": "The day ends. The disputed case remains incomplete; established evidence and agreements persist."
+  },
+  "ending_flags": {
+    "intake_seen": "intake_seen",
+    "intake_copy": "intake_copy",
+    "martha_account": "martha_account",
+    "imogen_account": "imogen_account",
+    "ree_account": "ree_account",
+    "zebediah_account": "zebediah_account",
+    "relief_account": "relief_account",
+    "limited_consent": "limited_consent",
+    "record_review_requested": "record_review_requested",
+    "account_review_requested": "account_review_requested",
+    "review_confirmed": "review_confirmed",
+    "shelter_need_known": "shelter_need_known",
+    "blanket_collected": "blanket_collected",
+    "blanket_delivered": "blanket_delivered",
+    "room_loss_observed": "room_loss_observed",
+    "lent_timetable_seen": "lent_timetable_seen",
+    "local_timetable_seen": "local_timetable_seen",
+    "route_discrepancy": "route_discrepancy",
+    "list_plan_known": "list_plan_known",
+    "anonymous_summary_agreed": "anonymous_summary_agreed",
+    "named_dispatch_known": "named_dispatch_known",
+    "anonymous_dispatch_known": "anonymous_dispatch_known"
+  },
+  "spatial": {
+    "zones": {
+      "town": {}
+    },
+    "nodes": {
+      "Castine Wharf": {
+        "zone": "town"
+      },
+      "Higgins General Store": {
+        "zone": "town"
+      },
+      "Backwoods Shantytown": {
+        "zone": "town"
+      },
+      "Sheriff's Office": {
+        "zone": "town"
+      },
+      "Congregational Church": {
+        "zone": "town"
+      }
+    },
+    "edges": [
+      {
+        "from": "Castine Wharf",
+        "to": "Higgins General Store",
+        "minutes": 10,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Higgins General Store",
+        "to": "Castine Wharf",
+        "minutes": 10,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Higgins General Store",
+        "to": "Backwoods Shantytown",
+        "minutes": 20,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Backwoods Shantytown",
+        "to": "Higgins General Store",
+        "minutes": 20,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Higgins General Store",
+        "to": "Sheriff's Office",
+        "minutes": 10,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Sheriff's Office",
+        "to": "Higgins General Store",
+        "minutes": 10,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Higgins General Store",
+        "to": "Congregational Church",
+        "minutes": 10,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Congregational Church",
+        "to": "Higgins General Store",
+        "minutes": 10,
+        "terrain": "Clear"
+      }
+    ],
+    "provenance": "Authored abstract topology, not a historical survey.",
+    "sequential_travel": true
+  },
+  "activity": {
+    "initial_awake_seconds": 0,
+    "sleep_location": "Castine Wharf",
+    "sleep_cost_cents": 0
+  },
+  "bounded_waiting": [
+    10,
+    30,
+    60,
+    120
+  ],
+  "player_dice_allocation": true,
+  "automatic_emphasis": false,
+  "voluntary_emphasis": true,
+  "pending_morale_choice": true,
+  "drama_dice": true,
+  "demeanor": true,
+  "epistemic_dialogue": true,
+  "dialogue_requires_encounter": true,
+  "relational_continuity": true,
+  "interpersonal_duress": {
+    "stress_awards": {
+      "minor": 1,
+      "significant": 3,
+      "severe": 6
+    }
+  },
+  "scene": {
+    "locations": {
+      "Castine Wharf": "Arrival point and public harbor approach.",
+      "Higgins General Store": "Ordinary supplies, a proprietor with knowledge of temporary lodging.",
+      "Backwoods Shantytown": "Temporary shelter occupied by independent residents and newcomers.",
+      "Sheriff's Office": "A public counter and disputed intake record; access may be restricted.",
+      "Congregational Church": "Ordinary meeting room and charitable assistance."
+    },
+    "pressure": [],
+    "initial_frame": "inquiry",
+    "frames": {
+      "inquiry": {
+        "locations": [
+          "Castine Wharf",
+          "Higgins General Store",
+          "Backwoods Shantytown",
+          "Sheriff's Office",
+          "Congregational Church"
+        ],
+        "background": "Conflicting accounts and the human consequences of displacement."
+      }
+    }
+  },
+  "pacing": {
+    "target_spotlights": 12
+  },
+  "gm_proposals": {},
+  "mystery_graph": {
+    "version": 1,
+    "threads": {
+      "identity": {
+        "question": "Do the records and testimony refer to the same individual?",
+        "depth": "personal",
+        "evidence": [
+          "intake_seen",
+          "intake_copy",
+          "martha_account",
+          "imogen_account",
+          "ree_account",
+          "zebediah_account"
+        ],
+        "related": [
+          "institution",
+          "infrastructure"
+        ],
+        "clocks": [],
+        "review": "Resemblance, names, testimony and inconsistent records do not settle identity or guilt."
+      },
+      "institution": {
+        "question": "How will the disputed accounts be treated?",
+        "depth": "personal",
+        "evidence": [
+          "relief_account",
+          "review_confirmed",
+          "shelter_need_known",
+          "room_loss_observed",
+          "list_plan_known",
+          "named_dispatch_known",
+          "anonymous_dispatch_known"
+        ],
+        "related": [
+          "identity",
+          "infrastructure"
+        ],
+        "clocks": [
+          "review_receipt",
+          "named_dispatch",
+          "anonymous_dispatch"
+        ],
+        "review": "Preserve distinction between access, limited consent, actual submission and receipt; no legal finding inferred. Practical relief is distinct from adjudicating identity; delivery to an intermediary does not prove downstream receipt or recovery."
+      },
+      "infrastructure": {
+        "question": "Why do the two printed coastal schedules describe different infrastructure?",
+        "depth": "technological",
+        "evidence": [
+          "lent_timetable_seen",
+          "local_timetable_seen",
+          "route_discrepancy"
+        ],
+        "related": [
+          "identity",
+          "institution"
+        ],
+        "clocks": [],
+        "review": "Independent material records corroborate discrepancy, not a confirmed Frame history or mechanism. Do not conflate a document with authenticated provenance or a witness identity."
+      }
+    }
+  },
+  "propositions": {
+    "intake_seen": {
+      "text": "The intake entry displayed by Cobb bears the name Imogen Vane and differs from the carried excerpt in arrival details.",
+      "kind": "fact",
+      "flag": "intake_seen",
+      "initial_knowers": []
+    },
+    "intake_copy": {
+      "text": "The investigator obtained a copy of the displayed disputed entry with permission.",
+      "kind": "fact",
+      "flag": "intake_copy",
+      "initial_knowers": []
+    },
+    "martha_account": {
+      "text": "Martha reports offering temporary supplies to several unfamiliar people. She says a woman at the shelter resembles the missing woman's photograph, but she does not know whether they are the same person.",
+      "kind": "report",
+      "flag": "martha_account",
+      "initial_knowers": [
+        "martha"
+      ]
+    },
+    "imogen_account": {
+      "text": "The woman introduces herself as Imogen Vane. She recognizes the name of the institution in your excerpt but describes a different history there. She wants to decide for herself what details may be passed on.",
+      "kind": "report",
+      "flag": "imogen_account",
+      "initial_knowers": [
+        "imogen"
+      ]
+    },
+    "ree_account": {
+      "text": "Ree says he assisted Imogen in leaving an institution. He disputes the allegation against him; neither his statement nor her resemblance proves innocence or guilt.",
+      "kind": "report",
+      "flag": "ree_account",
+      "initial_knowers": [
+        "ree"
+      ]
+    },
+    "zebediah_account": {
+      "text": "Zebediah says he regards Imogen as his daughter and recalls arranging a placement for her. His account is not independently verified genealogy.",
+      "kind": "report",
+      "flag": "zebediah_account",
+      "initial_knowers": [
+        "zebediah"
+      ]
+    },
+    "relief_account": {
+      "text": "Pike describes a limited supply of blankets and a room available for conversation. He gives his own religious interpretation of the arrivals; he has no evidence of their physical origin.",
+      "kind": "report",
+      "flag": "relief_account",
+      "initial_knowers": [
+        "minister"
+      ]
+    },
+    "review_confirmed": {
+      "text": "Cobb reports that the request was acknowledged for review.",
+      "kind": "report",
+      "flag": "review_confirmed",
+      "initial_knowers": []
+    },
+    "shelter_need_known": {
+      "text": "Zebediah reports a leaking shelter section and a request for dry bedding.",
+      "kind": "report",
+      "flag": "shelter_need_known",
+      "initial_knowers": [
+        "zebediah"
+      ]
+    },
+    "room_loss_observed": {
+      "text": "Zebediah confirms the borrowed dry room is no longer available.",
+      "kind": "report",
+      "flag": "room_loss_observed",
+      "initial_knowers": []
+    },
+    "lent_timetable_seen": {
+      "text": "The lent printed timetable lists an unfamiliar coastal branch and two stops.",
+      "kind": "fact",
+      "flag": "lent_timetable_seen",
+      "initial_knowers": []
+    },
+    "local_timetable_seen": {
+      "text": "The local public timetable omits the branch and stops.",
+      "kind": "fact",
+      "flag": "local_timetable_seen",
+      "initial_knowers": []
+    },
+    "route_discrepancy": {
+      "text": "The schedules support a provisional infrastructure-history discrepancy; provenance is unresolved.",
+      "kind": "report",
+      "flag": "route_discrepancy",
+      "initial_knowers": []
+    },
+    "list_plan_known": {
+      "text": "Pike reports his planned named relief correspondence and lack of universal consent.",
+      "kind": "report",
+      "flag": "list_plan_known",
+      "initial_knowers": [
+        "minister"
+      ]
+    },
+    "named_dispatch_known": {
+      "text": "Pike confirms dispatch of the named list, not its receipt or further circulation.",
+      "kind": "report",
+      "flag": "named_dispatch_known",
+      "initial_knowers": []
+    },
+    "anonymous_dispatch_known": {
+      "text": "Pike confirms dispatch of the anonymous summary instead of the named list.",
+      "kind": "report",
+      "flag": "anonymous_dispatch_known",
+      "initial_knowers": []
+    }
+  },
+  "event_clocks": {
+    "review_receipt": {
+      "name": "Review request acknowledged",
+      "source": "Cobb records an actually submitted discrepancy",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "review_requested"
+      ],
+      "grant": [
+        "review_received"
+      ],
+      "visibility": {
+        "locations": [
+          "Sheriff's Office"
+        ]
+      },
+      "observation": "The office records acknowledgment of the discrepancy request. No adjudicated finding has been made."
+    },
+    "named_dispatch": {
+      "name": "Named relief list sent",
+      "source": "Pike's established relief correspondence plan",
+      "segments": 1,
+      "interval_seconds": 600,
+      "requires_flags": [
+        "dispatch_due"
+      ],
+      "grant": [
+        "named_list_sent"
+      ],
+      "visibility": {
+        "locations": [
+          "Congregational Church"
+        ]
+      },
+      "observation": "Pike sends the planned named relief list to the intended prospective donors.",
+      "excludes_flags": [
+        "anonymous_summary_agreed"
+      ]
+    },
+    "anonymous_dispatch": {
+      "name": "Anonymous relief summary sent",
+      "source": "Pike's established relief correspondence plan",
+      "segments": 1,
+      "interval_seconds": 600,
+      "requires_flags": [
+        "dispatch_due",
+        "anonymous_summary_agreed"
+      ],
+      "grant": [
+        "anonymous_summary_sent"
+      ],
+      "visibility": {
+        "locations": [
+          "Congregational Church"
+        ]
+      },
+      "observation": "Pike sends the agreed anonymous statement of needs to the intended prospective donors."
+    }
+  },
+  "fear_cascades": {
+    "version": 1,
+    "nodes": {
+      "review_receipt": {
+        "domain": "disclosure",
+        "actor": "Sheriff Cobb",
+        "basis": "Actual request submitted from copied records or consented testimony",
+        "gm_review": "Receipt only; no determination, arrest, exoneration, wider disclosure or guaranteed protection."
+      },
+      "named_dispatch": {
+        "domain": "disclosure",
+        "actor": "Reverend Pike",
+        "basis": "Established dispatch time and actual prior decision about relief correspondence",
+        "gm_review": "Bounded dispatch only. No receipt, further dissemination, coercion, donor commitment or aid established."
+      },
+      "anonymous_dispatch": {
+        "domain": "disclosure",
+        "actor": "Reverend Pike",
+        "basis": "Established dispatch time and actual prior decision about relief correspondence",
+        "gm_review": "Bounded dispatch only. No receipt, further dissemination, coercion, donor commitment or aid established."
+      }
+    }
+  },
+  "npc_temporal": {
+    "initial_awake_seconds": {
+      "martha": 0,
+      "zebediah": 0,
+      "ree": 0,
+      "imogen": 0,
+      "sheriff": 0,
+      "minister": 0
+    }
+  },
+  "npc_travel": true,
+  "narrative_establishment": true,
+  "npc_objective_continuity": true
+}
