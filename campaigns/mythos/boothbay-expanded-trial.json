@@ -445,6 +445,7 @@
     {
       "id": "rest_room",
       "label": "Rest at the boarding house",
+      "safe": true,
       "location": "Sailor's Rest Boarding House",
       "minutes": 180,
       "repeatable": true,
