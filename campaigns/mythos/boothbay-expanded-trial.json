@@ -2249,7 +2249,17 @@
       "grant": [
         "landing_fatality_known"
       ],
-      "discovery": "Workers at the landing confirm that one of their colleagues died in the collapse. Another was brought out alive. They are arranging care for the survivor; no diagnosis or final recovery is established."
+      "discovery": "Workers at the landing confirm that one of their colleagues died in the collapse. Another was brought out alive. They are arranging care for the survivor; no diagnosis or final recovery is established.",
+      "morale_success": {
+        "kind": "shock",
+        "trigger": "horrifying",
+        "inspiration": {
+          "tag": "composure",
+          "memory": "You remember attending to the living even when nothing further could be done for the dead.",
+          "consequence": "meaningful"
+        },
+        "reaction": "The account of the fatal accident leaves you shaken."
+      }
     },
     {
       "location": "Sailor's Rest Boarding House",
@@ -2347,7 +2357,10 @@
       "grant": [
         "croft_breach_known"
       ],
-      "discovery": "Gilman refers to a note from Croft naming you as the journalist who described the contracting catch. He asks whether you would speak at a municipal discussion. Croft has identified you despite her assurance. Gilman has not claimed you endorsed the Change."
+      "discovery": "Gilman refers to a note from Croft naming you as the journalist who described the contracting catch. He asks whether you would speak at a municipal discussion. Croft has identified you despite her assurance. Gilman has not claimed you endorsed the Change.",
+      "concern_success": {
+        "stress": 2
+      }
     },
     {
       "location": "Sailor's Rest Boarding House",
@@ -5571,7 +5584,17 @@
           "degree_failure_concern": {
             "stress": 2
           },
-          "degree_observation": "You have seen how quickly the animal responds when its defended space is entered."
+          "degree_observation": "You have seen how quickly the animal responds when its defended space is entered.",
+          "morale_on_injury": {
+            "kind": "fear",
+            "trigger": "injury",
+            "inspiration": {
+              "tag": "composure",
+              "memory": "You recall the need to stay oriented when hurt under pressure.",
+              "consequence": "meaningful"
+            },
+            "reaction": "The injury and the immediacy of the animal's attack leave you shaken."
+          }
         }
       },
       "grant": [

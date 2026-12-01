@@ -60,6 +60,16 @@ def validate_consequences(state, rules, cfg, spec):
     if injury and ("injury" not in state["dxd"] or injury >= state["dxd"]["injury"]["capacity"] or state["dxd"]["injury"]["injury"] + 1 >= state["dxd"]["injury"]["capacity"]):
         if not (rules.get("native_injury_lifecycle") and spec.get("allow_incapacity") is True and "injury" in state["dxd"]):
             raise ValueError("potentially incapacitating Injury requires explicit consequence authority")
+    hazard = outcome(cfg, spec, "morale_on_injury")
+    if hazard is not None:
+        if (not injury or not isinstance(hazard, dict)
+                or set(hazard) != {"kind", "trigger", "inspiration", "reaction"}
+                or hazard["kind"] != "fear" or hazard["trigger"] != "injury"
+                or not isinstance(hazard["reaction"], str) or not hazard["reaction"].strip()
+                or not isinstance(hazard["inspiration"], dict)
+                or set(hazard["inspiration"]) != {"tag", "memory", "consequence"}
+                or any(not isinstance(v, str) or not v.strip() for v in hazard["inspiration"].values())):
+            raise ValueError("reviewed Injury Fear requires native Injury and bounded Morale specification")
     hp = outcome(cfg, spec, "hitpoint_loss_on_dof", 0)
     subdue = outcome(cfg, spec, "resolved_subdue_on_dof", 0)
     if any(type(n) is not int or n < 0 for n in (hp, subdue)) or (hp and subdue) or (subdue and injury):
@@ -99,6 +109,8 @@ def compile_beat(state, rules, request):
             **({"native_spell": spec["native_spell"]} if "native_spell" in spec else {}),
             "grant": outcome(cfg, spec, "grant", []), "grant_failure": outcome(cfg, spec, "grant_failure", []),
             "concern_failure": outcome(cfg, spec, "concern_failure", {}),
+            **({"morale_on_injury": outcome(cfg, spec, "morale_on_injury")}
+               if outcome(cfg, spec, "morale_on_injury") is not None else {}),
             "failure_observation": outcome(cfg, spec, "failure_observation"),
             "route": {"nodes": [loc], "seconds": 0, "minutes": 0, "terrain": []}}
 
