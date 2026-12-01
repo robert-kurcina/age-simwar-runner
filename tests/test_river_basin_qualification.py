@@ -73,3 +73,12 @@ class RiverBasinQualificationTests(unittest.TestCase):
         self.assertEqual(state["state"]["values"]["clinic_supply"], 8)
         self.assertEqual(state["state"]["values"]["cooperative_supply"], 1)
         play.verify(state)
+        # Opening supply 1 cannot finance a debit of 2 despite incoming 2.
+        scenario = self.session["header"]["compiled"]["scenario"]
+        self.assertEqual(scenario["stock_actions"]["clinic_support"]["amount"], 2)
+        reduced = self.step(self.step(self.propose(self.session), cooperative={"kind": "accept", "id": "depot"}), ["repair", "public_notice"])
+        reduced = self.step(reduced, ["repair"])
+        self.assertEqual(reduced["state"]["values"]["repair_supply"], 1)
+        funded_later = self.step(reduced, ["clinic_support"], cooperative="donate")
+        self.assertEqual(funded_later["state"]["values"]["repair_supply"], 3)
+        self.assertEqual(funded_later["state"]["values"]["clinic_supply"], 6)
