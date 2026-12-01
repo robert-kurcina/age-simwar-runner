@@ -40,8 +40,9 @@ below controls the work; only one bounded package is active at a time.
 | III.S5b | Blocked on source review | Source-reviewed private Corom variant and structurally different synthetic qualification case. Preserve original scenario; no publication of private evidence. |
 | III.S5c | Merged (#540); CI not reverified | Generalize scenario configuration and quality review; generate a fresh premise without copying either fixture, then qualify actual native trajectories and gameplay. |
 | III.S5d | Merged (#542); CI not reverified | The Disputed Succession: situation-first configuration, mixed resources, continuing commitment, contested consent and contrasting political trajectories. |
-| III.S6a | Paired experimental trial workflow implemented; CI pending | Matched opening, scoped model roles, explicit Concern review, before/after evidence and timing; scripted tests only. |
-| III.S6b | Pending | Qualify player diplomacy and explicit synthetic interpretation consent; run actual model trials, unseen-premise generation and evaluate gameplay. | Repeat contrasting campaigns; assess strategic depth, distinctiveness, credible new opportunities, pacing, staff forewarning, resource/commitment feedback, terminal debrief and cost of inference/recall. Distinguish AI dual-role rehearsal, isolated model play and human UAT. |
+| III.S6a | Merged (#543); CI not reverified | Matched opening, scoped model roles, explicit Concern review, before/after evidence and timing; scripted tests only. |
+| III.S6b | Diplomacy and interpretation consent implemented; CI pending | Exact reviewed permission command and explicit actor-local synthetic player approval; atomic combined decisions. |
+| III.S6c | Pending | Run actual independent model trials and unseen-premise generation; assess strategic depth, distinctiveness, opportunities, pacing, forewarning, accounting, closure and inference cost. |
 | Gate | Pending | Independent model play and explicit author UAT; historical approval separate. Adopt/refine/reject experimental findings for full AGE. |
 
 
