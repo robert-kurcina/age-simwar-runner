@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "strategic-qualification",
+  "title": "Strategic qualification experiments",
+  "groups": [
+    {
+      "id": "civilian",
+      "title": "Civilian institutional qualification",
+      "status": "provisional",
+      "scenarios": [
+        {
+          "id": "river-basin-relief-synthetic",
+          "title": "River Basin Relief",
+          "status": "draft-unreviewed",
+          "spec": "river-basin-relief.json",
+          "player_factions": [
+            "water_board"
+          ]
+        }
+      ]
+    }
+  ]
+}
