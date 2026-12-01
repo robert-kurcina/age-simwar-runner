@@ -16,11 +16,20 @@ class FearHorrorAffordanceTests(unittest.TestCase):
         self.assertIn("Compunction", contract["instruction"])
         self.assertIn("Quiet turns need no fresh anomaly", contract["instruction"])
         self.assertEqual((state, rules), before)
-        for other in ({}, {"setting": "Sarna Len"}, None):
-            self.assertNotIn("Horror Affordance", rendering_contract(state, other)["instruction"])
+        self.assertIn("Progressive Adversity", contract["instruction"])
+        self.assertIn("Protagonist Mortality", contract["instruction"])
+        self.assertIn("Never manipulate Tests", contract["instruction"])
+        for other in ({}, {"setting": "Sarna Len"}, {"setting": "Riot!"}, None):
+            instruction = rendering_contract(state, other)["instruction"]
+            self.assertIn("Genre Fidelity without Adjudicative Bias", instruction)
+            self.assertNotIn("Horror Affordance", instruction)
+            self.assertNotIn("Progressive Adversity", instruction)
+            self.assertNotIn("Protagonist Mortality", instruction)
 
     def test_terminal_contract_takes_precedence(self):
         state = {"ending": {"reason": "depart"}}
         contract = rendering_contract(state, {"setting": "Fear!"})
         self.assertEqual(contract["purpose"], "terminal_epilogue")
         self.assertNotIn("Horror Affordance", contract["instruction"])
+        self.assertNotIn("Progressive Adversity", contract["instruction"])
+        self.assertNotIn("Genre Fidelity", contract["instruction"])
