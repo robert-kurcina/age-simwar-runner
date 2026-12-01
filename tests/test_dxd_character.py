@@ -138,3 +138,39 @@ class DXDCharacterTests(unittest.TestCase):
         self.assertEqual(baseline, mythos._initial("castine", 42, story, rules))
         with self.assertRaises(ValueError):
             mythos._initial("castine", 42, story, dict(revised, setting="Sarna Len"))
+
+
+    def test_versioned_human_properties_and_legacy_replay(self):
+        from age_runtime.core import dxd_conditions
+        raw = dict.fromkeys(c.ROLLED, 7)
+        body = {"stature": 50, "build": 50, "trade": "Wizard",
+                "affinity": "INT", "attribute_rolls": raw, "pml": 1}
+        current = c.derive(raw, body, property_rules="human-2026-11-30")
+        legacy = c.derive(raw, body)
+        self.assertEqual(current["physical"]["sleep_limit_hours"], 16)
+        self.assertEqual(current["physical"]["gasp_limit_turns"], 38)
+        self.assertEqual(legacy["physical"]["sleep_limit_hours"], 45)
+        self.assertEqual(legacy["physical"]["gasp_limit_turns"], 40)
+        self.assertEqual(c.human_sleep_limit_hours(19, 2, 1), 19)
+        self.assertEqual(c.human_gasp_limit_turns(1), 1)
+        self.assertEqual(c.manapool_index(7, 12), 10)
+        attrs = current["attributes"]
+        concerns = dxd_conditions.initial(attrs)
+        clock = dxd_conditions.activity_initial(attrs, 16 * 3600,
+                                                 property_rules="human-2026-11-30")
+        dxd_conditions.advance_activity(concerns, clock, 3599, "active", attributes=attrs)
+        self.assertEqual(concerns["weariness"], 3)
+        dxd_conditions.advance_activity(concerns, clock, 1, "active", attributes=attrs)
+        self.assertEqual(concerns["weariness"], 4)
+        story, rules = mythos.load("boothbay")
+        original = mythos.initial("boothbay", 42)
+        self.assertNotIn("property_rules", original["dxd"]["activity"])
+        mythos.verify(original)
+        revised = copy.deepcopy(rules)
+        revised["dxd"]["body_profiles"]["pc"]["property_rules"] = "human-2026-11-30"
+        state = mythos._initial("boothbay", 42, story, revised)
+        self.assertNotEqual(original["source"], state["source"])
+        self.assertEqual(state["dxd"]["body"]["physical"]["sleep_limit_hours"],
+                         c.human_sleep_limit_hours(state["dxd"]["attributes"]["FOR"]))
+        self.assertEqual(state["dxd"]["activity"]["property_rules"], "human-2026-11-30")
+        self.assertEqual(original, mythos.initial("boothbay", 42))

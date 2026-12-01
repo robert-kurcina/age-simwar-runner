@@ -17,7 +17,8 @@ def initialize(state, rules):
     if not rules.get("activity") or set(cfg["initial_awake_seconds"]) != set(state["npcs"]):
         raise ValueError("NPC temporal coverage mismatch")
     for nid, npc in state["npcs"].items():
-        npc["activity"] = dxd_conditions.activity_initial(npc["dxd_attributes"], cfg["initial_awake_seconds"][nid])
+        npc["activity"] = dxd_conditions.activity_initial(npc["dxd_attributes"], cfg["initial_awake_seconds"][nid],
+            property_rules=rules["dxd"]["body_profiles"][nid].get("property_rules", "legacy"))
         npc["morale"] = dxd_morale.initial()
         npc["activity_plan"] = None
         if rules.get("npc_lifecycle"):
