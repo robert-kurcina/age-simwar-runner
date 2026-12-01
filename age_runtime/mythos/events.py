@@ -118,6 +118,44 @@ def mark(state, key, cfg, amount):
         if cfg.get("observation") and eligible(state, cfg.get("visibility", {})):
             state["observations"].append(cfg["observation"])
 
+def timing_adjustment(state, rules, request):
+    """GM-only adjustment of uncommitted, hidden, purely timed pressure.
+
+    Preserve elapsed progress, mark thresholds, flags and all authored effects.
+    A bounded offset to the next timed mark is consumed by ordinary time.
+    """
+    if not rules.get("gm_proposals") or state.get("ending"):
+        raise ValueError("dramatic timing unavailable")
+    if not isinstance(request, dict) or set(request) != {"clock", "seconds", "basis"}:
+        raise ValueError("invalid timing adjustment fields")
+    key, delta, basis = request["clock"], request["seconds"], request["basis"]
+    if not isinstance(key, str) or type(delta) is not int or not delta:
+        raise ValueError("invalid timing adjustment")
+    if not isinstance(basis, str) or not basis.strip() or len(basis) > 240 or any(ord(c) < 32 for c in basis):
+        raise ValueError("invalid timing basis")
+    cfg = rules.get("event_clocks", {}).get(key)
+    if not cfg or not cfg.get("interval_seconds") or cfg.get("visible") or cfg.get("triggers") or cfg.get("personal_actor"):
+        raise ValueError("clock is not eligible for dramatic timing")
+    data = state["narrative_events"]
+    clock = data["clocks"][key]
+    if clock["resolved"] or not clock_eligible(state, cfg):
+        raise ValueError("clock is not active")
+    if any(e.get("adjustment") == key for e in data["ledger"]):
+        raise ValueError("clock already adjusted")
+    interval = cfg["interval_seconds"]
+    if abs(delta) > interval // 2:
+        raise ValueError("adjustment exceeds half an interval")
+    remaining = interval - clock["seconds"]
+    if remaining + delta <= 0:
+        raise ValueError("adjustment must preserve future resolution")
+    clock["timing_offset"] = delta
+    data["ledger"].append({"adjustment": key, "at": state["time"], "seconds": delta, "basis": basis})
+
+
+def seconds_to_mark(clock, cfg):
+    return cfg["interval_seconds"] - clock["seconds"] + clock.get("timing_offset", 0)
+
+
 def advance_time(state, rules, seconds):
     """Only time elapsed while eligible counts; no retroactive marks."""
     if "narrative_events" not in state:
@@ -128,8 +166,14 @@ def advance_time(state, rules, seconds):
            and cfg.get("interval_seconds") and clock_eligible(state, cfg)]
     for key, cfg in due:
         clock = state["narrative_events"]["clocks"][key]
-        marks, clock["seconds"] = divmod(clock["seconds"] + seconds, cfg["interval_seconds"])
-        mark(state, key, cfg, marks)
+        remaining = seconds_to_mark(clock, cfg)
+        if seconds < remaining:
+            clock["seconds"] += seconds
+            continue
+        excess = seconds - remaining
+        clock.pop("timing_offset", None)
+        marks, clock["seconds"] = divmod(excess, cfg["interval_seconds"])
+        mark(state, key, cfg, marks + 1)
 
 def next_boundary(state, rules):
     """Seconds to next eligible timed mark, or None."""
@@ -137,7 +181,7 @@ def next_boundary(state, rules):
     for key, cfg in rules.get("event_clocks", {}).items():
         clock = state["narrative_events"]["clocks"][key]
         if not clock["resolved"] and cfg.get("interval_seconds") and clock_eligible(state, cfg):
-            values.append(cfg["interval_seconds"] - clock["seconds"])
+            values.append(seconds_to_mark(clock, cfg))
     return min(values) if values else None
 
 def encounter_check(state, rules, kind):
