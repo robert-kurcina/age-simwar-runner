@@ -86,3 +86,11 @@ def shell_damage(effect, *, at, resolved_bodypoint_damage):
     after["shell"]["current"] = current - loss
     return {"effect": after, "loss": loss, "excess": resolved_bodypoint_damage - loss,
             "dissipated": loss == current}
+
+
+def float_effect(*, at):
+    """Baseline self-Float effect after ordinary reviewed invocation."""
+    start = datetime.fromisoformat(at)
+    return {"spell": "Float", "start": start.isoformat(),
+            "expires": (start + timedelta(seconds=60)).isoformat(),
+            "skills": {}, "traits": {}, "movement": {"feet_per_turn": 10, "siz": 12}}
