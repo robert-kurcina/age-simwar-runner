@@ -45,13 +45,18 @@ def projection(state, rules, packet):
                   and g["status"] in ("active", "deferred")]
         if nid not in participants and not active:
             continue
-        actors.append({"npc": nid, "local": nid in participants,
+        actors.append({"npc": nid, "local": npc["location"] == state["location"] and not any(
+                           e["npc"] == nid and e["status"] == "traveling"
+                           for e in state.get("npc_travel", [])),
                        "location": npc["location"],
                        "incapacitated": dxd_injury.incapacitated(npc.get("injury")),
                        "objectives": [npc_agency.objective_context(state, g) for g in active[:4]],
                        "journeys": [{"destination": e["destination"], "status": e["status"],
-                                     "objective": e.get("objective"), "due": e["due"]}
-                                    for e in state.get("npc_travel", []) if e["npc"] == nid][-3:]})
+                                     "objective": e.get("objective"), "due": e["due"],
+                                     **({"source": {"kind": "journey", "id": i}}
+                                        if e["status"] in ("completed", "interrupted") else {})}
+                                    for i, e in enumerate(state.get("npc_travel", []), 1)
+                                    if e["npc"] == nid][-3:]})
     threads = [t for t in ref.get("mystery_graph", {}).get("threads", [])
                if t["status"] == "encountered"]
     commitments = [a for a in agreements.project(state).values()

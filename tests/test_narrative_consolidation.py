@@ -553,6 +553,27 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertEqual(npc_agency.project(arrived)[goal["id"]]["status"], "active")
         self.assertNotIn("npc_agency", mythos.view(arrived))
         mythos.verify(arrived)
+        source = {"kind": "journey", "id": len(arrived["npc_travel"])}
+        self.assertFalse(npc_agency.owned_source(traveling, "burroughs", source))
+        self.assertFalse(npc_agency.owned_source(arrived, "eleanor", source))
+        self.assertTrue(npc_agency.owned_source(arrived, "burroughs", source))
+        cues = npc_agency.adaptation_candidates(arrived, mythos.load("boothbay")[1])
+        self.assertTrue(any(c["source"] == source for g in cues for c in g["candidates"]))
+        # Rejoin the traveler at his actual destination; no remote conversation.
+        arrived = mythos.step(arrived, "move:Harbor Diner")
+        review = {k: v for k, v in goal.items() if k != "goal"}
+        review.update(operation="review", status="deferred",
+                      intention="Wait for Eleanor rather than press the inquiry.",
+                      basis="He has arrived, but arrival is not an interview.",
+                      sources=[source])
+        revised = mythos.establish_step(arrived, {"npc_objective": review})
+        self.assertEqual(revised["npcs"]["burroughs"]["location"], "Harbor Diner")
+        self.assertEqual(revised["npc_travel"][-1]["status"], "completed")
+        self.assertEqual(npc_agency.project(revised)[goal["id"]]["status"], "deferred")
+        self.assertFalse(any(c["source"] == source for g in
+                             npc_agency.adaptation_candidates(revised, mythos.load("boothbay")[1])
+                             for c in g["candidates"]))
+        mythos.verify(revised)
 
     def test_npc_travel_requires_explicit_end_of_committed_activity(self):
         from age_runtime.mythos import npc_time
@@ -1312,6 +1333,29 @@ class NarrativeConsolidationTests(unittest.TestCase):
         invalid["local_proposals"]["review_notes"]["seconds"] = 60
         with self.assertRaises(ValueError):
             proposals.validate_local(invalid)
+
+    def test_adaptive_intent_native_authority_and_atomic_rejection(self):
+        state = mythos.initial("boothbay", 42)
+        # A new player intent within the existing ordinary local capability.
+        request = {"action": "local:survey:Harbor Docks", "approach": "survey",
+                   "intent": "Survey the waterfront for a safe way to assist without entering the water."}
+        before = copy.deepcopy(state)
+        self.assertNotIn(request["action"], {a["id"] for a in mythos.view(state)["choices"]})
+        gm = mythos.gm_context(state, compact=True)
+        self.assertEqual(gm["referee"]["intent_authority"]["status"], "active")
+        self.assertEqual(state, before)
+        # Unsupported method and physically inaccessible target do not spend
+        # time or consume a roll. This tests native rejection, not NLP.
+        for bad in (dict(request, approach="invented"),
+                    dict(request, action="local:survey:Nonexistent location")):
+            with self.assertRaises(ValueError):
+                mythos.step(state, bad["action"], bad)
+            self.assertEqual(state, before)
+        result = mythos.step(state, request["action"], request)
+        self.assertEqual(result["local_records"][-1]["kind"], "survey")
+        self.assertGreater(result["time"], state["time"])
+        self.assertEqual(state, before)
+        mythos.verify(result)
 
     def test_dated_notice_at_exact_task_completion_does_not_discard_work(self):
         from datetime import datetime, timedelta
