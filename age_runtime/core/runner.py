@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import tempfile
 from age_runtime.core.actors import validate_actors, evaluate
+from age_runtime.core import dynamic_developments
 from age_runtime.core.events import validate_dependent_events, resolve_dependent_events
 from age_runtime.core.economy import validate_projects, resolve_projects, validate_capacity_actions
 from age_runtime.core.observations import validate_views, observe
@@ -27,7 +28,7 @@ def validate(s):
     if not isinstance(s, dict):
         raise ValueError("scenario must be an object")
     required = {"version", "id", "turn_minutes", "end_minute", "initial", "events", "constraints"}
-    optional = {"actors", "action_catalog", "administrative_reviews_per_turn", "service_restoration", "community_assistance", "civic_agreement", "assistance_capacity", "dependent_events", "economy_projects", "capacity_actions", "model_factions", "game_length", "resource_transfers", "agreements", "dynamic_negotiation", "funding_reserves", "material_communications", "communication_propositions", "runtime_propositions", "communication_delay_minutes", "diplomatic_history", "strategic_establishment", "permission_terms", "event_templates", "phase_memory", "project_dependencies", "project_permissions", "reserve_accounts", "reserve_actions", "stock_accounts", "stock_actions", "stock_flows", "matrix_properties", "matrix_effects", "matrix_requirements", "matrix_permissions"}
+    optional = {"actors", "action_catalog", "administrative_reviews_per_turn", "service_restoration", "community_assistance", "civic_agreement", "assistance_capacity", "dependent_events", "economy_projects", "capacity_actions", "model_factions", "game_length", "resource_transfers", "agreements", "dynamic_negotiation", "funding_reserves", "material_communications", "communication_propositions", "runtime_propositions", "communication_delay_minutes", "diplomatic_history", "strategic_establishment", "permission_terms", "event_templates", "phase_memory", "project_dependencies", "project_permissions", "reserve_accounts", "reserve_actions", "stock_accounts", "stock_actions", "stock_flows", "matrix_properties", "matrix_effects", "matrix_requirements", "matrix_permissions", "dynamic_developments"}
     if required - s.keys():
         raise ValueError("missing scenario fields: " + ", ".join(sorted(required - s.keys())))
     if s.keys() - required - optional:
@@ -83,6 +84,7 @@ def validate(s):
     reserve_accounting.validate(s)
     stock_accounting.validate(s)
     matrix_effects.validate(s)
+    dynamic_developments.validate(s)
     factions = s.get("model_factions", [])
     if not isinstance(factions, list) or any(not isinstance(a, str) or a not in s.get("actors", {}) for a in factions) or len(set(factions)) != len(factions):
         raise ValueError("invalid model faction IDs")
@@ -97,7 +99,7 @@ def initialize(s):
     state = {"checkpoint_version": CHECKPOINT_VERSION, "scenario": digest(s), "minute": 0, "turn": 0,
             "values": copy.deepcopy(s["initial"]), "ledger": [], "checks": [],
             "actors": evaluate(s, s["initial"]), "requests": []}
-    if "dependent_events" in s:
+    if "dependent_events" in s or s.get("dynamic_developments"):
         state["background_events"] = []
     if "economy_projects" in s:
         state["project_results"] = []
@@ -126,7 +128,8 @@ def advance(s, state):
         raise ValueError("model faction choices required before advancing")
     end = min(start + s["turn_minutes"], s["end_minute"])
     result = copy.deepcopy(state)
-    times = sorted({x["minute"] for x in s["events"] + s["constraints"] + s.get("dependent_events", [])
+    event_scenario = dynamic_developments.overlay(s, result)
+    times = sorted({x["minute"] for x in s["events"] + s["constraints"] + event_scenario.get("dependent_events", [])
                     if start < x["minute"] <= end} | {end})
     for minute in times:
         for event in s["events"]:
@@ -151,7 +154,7 @@ def advance(s, state):
                 resolve_reviews(s, result, end)
             resolve_agreements(s, result, end)
             negotiation.resolve(s, result, end)
-        resolve_dependent_events(s, result, minute)
+        resolve_dependent_events(event_scenario, result, minute)
         event_generator.resolve(s, result, minute)
         if minute == end:
             resolve_projects(s, result, minute)
@@ -458,7 +461,9 @@ def schedule_development(s, state, revision, command):
     verify_checkpoint(s, state)
     if revision != digest(state):
         raise ValueError("stale development revision")
-    result = event_generator.append(s, state, command)
+    result = (dynamic_developments.append(s, state, command)
+              if isinstance(command, dict) and "stage" in command
+              else event_generator.append(s, state, command))
     verify_checkpoint(s, result)
     return result
 
@@ -501,6 +506,8 @@ def verify_checkpoint(s, state):
             elif record.get("origin") == "diplomatic_record":
                 expected = diplomacy.append(s, expected, record["actor"],
                     {k: v for k, v in record["diplomatic_record"].items() if k != "evidence"})
+            elif record.get("origin") == "dynamic_development":
+                expected = dynamic_developments.append(s, expected, record["development"])
             elif record.get("origin") == "generated_development":
                 expected = event_generator.append(s, expected, record["development"])
             elif record.get("origin") == "strategic_establishment":
