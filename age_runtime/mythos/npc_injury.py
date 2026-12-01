@@ -13,6 +13,8 @@ def initialize(state, rules):
         npc = state["npcs"].get(nid)
         if not npc or "body" not in npc or "concerns" not in npc:
             raise ValueError("NPC Injury requires native body and Concerns")
+        if npc["body"]["physical"]["bodypoints"] is None:
+            raise ValueError("NPC Injury requires explicit Bodypoint adjustment")
         npc["injury"] = dxd_injury.initial(
             npc["body"]["physical"]["bodypoints"], npc["dxd_attributes"]["SIZ"],
             npc["concerns"]["capacity"]["recovery_rate"])
