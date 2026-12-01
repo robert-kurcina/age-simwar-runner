@@ -38,6 +38,10 @@ class AdmittedNarrativeTests(unittest.TestCase):
         for a in candidate["rules"]["actions"]:
             if a["id"] == "accept_mercer_support":
                 a.pop("ameliorative",None)
+        # Reviewed Phase III Walter-only repair; retain frozen candidate and Ruth.
+        action = next(a for a in candidate["rules"]["actions"] if a["id"] == "assist_household")
+        action["test"]["skill"] = "Discipline"
+        action["label"] = "Discuss manageable departure arrangements with Edith calmly"
         self.assertEqual(mythos.load("last-dry-road"),(candidate["story"]["story_config"],candidate["rules"]))
         from tests.test_last_dry_road_candidate import relief_candidate
         self.assertEqual(mythos.load("last-dry-road-relief"),relief_candidate())
@@ -56,3 +60,33 @@ class AdmittedNarrativeTests(unittest.TestCase):
             state = mythos.step(state,action)
         self.assertEqual(state["resources"]["silver_pieces"],10)
         mythos.verify(state)
+
+
+    def test_walter_household_reassurance_uses_owned_skill(self):
+        successes = failures = 0
+        for seed in range(1, 41):
+            state = mythos.initial("last-dry-road", seed)
+            state = mythos.step(state, "ask_edith")
+            self.assertNotIn("Persuade", state["dxd"]["skills"])
+            self.assertEqual(state["dxd"]["skills"]["Discipline"], 1)
+            before = copy.deepcopy(state)
+            with self.assertRaises(ValueError):
+                mythos.step(state, "assist_household", {"action": "assist_household",
+                    "approach": "invented_skill", "intent": "Invent a proficiency"})
+            self.assertEqual(state, before)
+            state = mythos.step(state, "assist_household")
+            self.assertNotIn("edith_arrival_confirmed", state["flags"])
+            if "household_departure_agreed" in state["flags"]:
+                successes += 1
+                state = mythos.step(state, "help_edith_prepare")
+                self.assertIn("edith_belongings_prepared", state["flags"])
+            else:
+                failures += 1
+                self.assertNotIn("edith_belongings_prepared", state["flags"])
+            mythos.verify(state)
+            if successes and failures:
+                break
+        self.assertGreater(successes, 0)
+        self.assertGreater(failures, 0)
+        _, rules = mythos.load("last-dry-road-relief")
+        self.assertEqual(next(a for a in rules["actions"] if a["id"] == "assist_household")["test"]["skill"], "Persuade")
