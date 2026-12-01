@@ -1578,6 +1578,10 @@ def gm_context(state, *, compact=False):
         participants = [p["id"] for p in packet["referee"]["participants"]]
         packet["referee"]["contextual_memory"] = narrative_memory.contextual_projection(
             state, public, rules, participants)
+    from age_runtime.mythos import dramatic_direction
+    review = dramatic_direction.projection(state, rules, packet)
+    if review is not None:
+        packet["referee"]["dramatic_direction_review"] = review
     return packet
 
 

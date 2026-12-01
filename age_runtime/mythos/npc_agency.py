@@ -249,7 +249,7 @@ def adaptation_candidates(state, rules):
     Review history, rather than a separate cursor, prevents repeated prompts
     for an already cited source. No unseen PC action or shared faction mind.
     """
-    if state.get("ending") or not rules.get("mystery_improvisation"):
+    if state.get("ending") or not (rules.get("npc_agency") or rules.get("npc_objective_continuity")):
         return []
     current = project(state)
     result = []
