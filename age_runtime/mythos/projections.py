@@ -12,7 +12,7 @@ from age_runtime.core import dxd_conditions, dxd_morale, dxd_commitment, dxd_inj
 from age_runtime.core import opportunity_latitude as latitude
 from age_runtime.core import participants as participant_profiles
 
-def rendering_contract(state):
+def rendering_contract(state, rules=None):
     """Runtime-owned GM instruction; never sourced from scenario or memory."""
     if state["ending"]:
         return {"purpose": "terminal_epilogue", "version": 1,
@@ -42,6 +42,17 @@ def rendering_contract(state):
             "character voice, dialogue punctuation and attribution, paragraph packing, perceptual and emotional continuity, "
             "viewpoint, committed outcomes and player agency. Revise the rendered passage, not the resolved state. "
             "Stop at the next meaningful opportunity for player response. Do not recite this contract or the GM packet."
+            + (
+                " Fear! Horror Affordance: privately review each substantive narrative turn for cumulative Ick Factor "
+                "and Compunction. Layer grounded violations of ordinary expectations, sensory unease, bodily or social "
+                "vulnerability, dread and uncomfortable choices; carry actual residual consequences across exchanges. "
+                "Independent events may surprise or corner characters; not every situation has a clean solution. "
+                "Use perceivable cues and actual mechanisms, exposure and native authority. Do not invent an injury, "
+                "infection, unseen cause or PC feeling to increase discomfort. Vary intensity and preserve earned relief, "
+                "prevention, competent action and withdrawal. Quiet turns need no fresh anomaly. Do not force escalating "
+                "graphicness, moral guilt, catastrophe or a replacement threat. No horror labels, quotas or automatic Tests."
+                if (rules or {}).get("setting") == "Fear!" else ""
+            )
         ),
     }
 
@@ -188,7 +199,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     if state["ending"] or pc.get("activity", {}).get("status") == "asleep":
         conversational = set()
     relevant |= conversational
-    packet = {"rendering_contract": rendering_contract(state),
+    packet = {"rendering_contract": rendering_contract(state, rules),
             "audience": "gm_only", "source_revision": state["source"],
             "player_surface": recent,
             "referee": {
@@ -440,7 +451,7 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
     if "dialogue" in surface:
         surface["dialogue"] = surface["dialogue"][-8:]
     packet = {
-        "rendering_contract": rendering_contract(state),
+        "rendering_contract": rendering_contract(state, rules),
         "audience": "gm_only", "source_revision": state["source"],
         "player_surface": surface,
         "referee": {
