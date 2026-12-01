@@ -112,6 +112,14 @@ def compile_generation(base, generation):
     rules["actions"].append(action)
     beat = compiler.compile_rescue_beat(rescue, generation["rescue"], rules=rules)
     rules.setdefault("danger_beats", {}).update(beat)
+    from age_runtime.core import dxd_modifiers
+    pc = rules["dxd"]
+    for spec in [action["test"]] + [method["test"] for cfg in beat.values()
+                                    for method in cfg["approaches"].values()]:
+        try:
+            dxd_modifiers.gather(pc["attributes"], pc["skills"], pc.get("traits", {}), spec)
+        except (KeyError, ValueError) as exc:
+            raise ValueError("generated method lacks native character capability") from exc
 
     inquiry = generation["inquiry"]
     _fields(inquiry, ("id", "location", "label", "minutes", "known", "positive", "negative"))
