@@ -1,6 +1,6 @@
 # Narrative game development plan
 
-Status: Phase II DONE (bounded mechanical qualification); Phase III NEXT (P1) — 2026-11-30. Shared constraints, priority levels, status vocabulary and final full-stack gate: [master plan](PLAN.md). Keep this track's ordered deliverables current using DONE, WIP, NEXT, PENDING, BLOCKED, DEFERRED and REJECTED; attach exit evidence to completed work. Interactive service work is DEFERRED (Phases IV–VI, P3); the controlling phased roadmap below governs this track.
+Status: Phase II DONE (bounded mechanical qualification); Phase III WIP (P0/P1) — 2026-11-30. Shared constraints, priority levels, status vocabulary and final full-stack gate: [master plan](PLAN.md). Keep this track's ordered deliverables current using DONE, WIP, NEXT, PENDING, BLOCKED, DEFERRED and REJECTED; attach exit evidence to completed work. Interactive service work is DEFERRED (Phases IV–VI, P3); the controlling phased roadmap below governs this track.
 
 ## Current ordered implementation roadmap — 2026-11-27
 
@@ -16,11 +16,13 @@ Status: Phase II DONE (bounded mechanical qualification); Phase III NEXT (P1) �
 | II.F | DONE (admitted / CI) | Four Fear! adventures admitted, revised Ram Island/Castine and Last Dry Road registered, integrated Boothbay retained. #487 green. |
 | II.3 | DONE (admitted / CI) | Seal registered under Sarna Len; bounded native profile, magic and contrasting rehearsals qualified. #485 and #487 green. |
 | II.4 | DONE (freeze / evidence) | #487 Tests 46599327892 and bundle 46599327914 passed; five admitted adventures. Limitations and reusable preparation protocol recorded in Phase III plan. |
-| III | NEXT P1 / P0 acceptance | [Independent gameplay qualification](docs/phase-iii-qualification.md): actual distinct GM/player contexts, handoff, measurements, adversarial/benign controls, one ad hoc trial and separate author UAT. |
+| III | WIP P0/P1 / P0 acceptance | [Experiential quality and independent qualification](docs/phase-iii-qualification.md): III.A0 reproduce/fix reported Walter crash, III.A1 custody facilitation, Boothbay controlled quality pilot, evidence-led rollout, then independent play, handoff, integrity, ad hoc trial and separate UAT. |
 | IV | DEFERRED P3 | Interactive narrative UX vertical slice after joint Chat acceptance: evidence Memory Book, interactive Capability Book, character/resources, free-form intent and contextual choices, player-controlled previews, narrative/balanced/detailed visibility. |
 | V | DEFERRED P3 | Script-driven maps, consistent visual assets, small contextual images and visual Memory Book under master visibility and state authority. |
 | VI | DEFERRED P3 | Author-led usability refinement, accessibility, responsiveness, reliable save/resume, error recovery, scoped authorization and delivery. |
 | VII | DEFERRED P4 | Grand Tactical is optional and separate, lowest priority; see master gate. |
+
+**Active Phase III experiential amendment:** Author requested the triple-A-quality recommendations be incorporated into the plan. The [controlling queue](docs/phase-iii-qualification.md#ordered-active-qualification-queue-author-direction-2026-11-30) distinguishes autonomous rehearsal, independent qualification and author UAT; records preliminary grades as unverified reported observations; prioritizes defect reproduction, sequential Boothbay treatments, character/drama/mystery/participatory spectacle/callback/literary refinements and evidence-led rollout. Preserve native DXD, GM Oath, agency, setting truth and Phase II replay. No new dramatic subsystem or product scope. Only III.A0 is NEXT.
 
 ### Wish List — deferred product capabilities (author-approved 2026-11-30)
 

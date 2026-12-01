@@ -1,30 +1,88 @@
-# Phase III — Chat-first independent gameplay qualification
+# Phase III — Chat-first experiential quality and independent gameplay qualification
 
 ## Frozen baseline and scope
 
-Phase II completed at bounded experimental scope: #487 merged, Tests 46599327892 (Python 3.10 and 3.12) and Chat Runtime Bundle 46599327914 passed. Explicit author admission for five adventures on 2026-11-30. Freeze admitted sources and existing native engine behavior except for demonstrated P0/P1 defects. No public distribution permission; no product UX/service, new game system or exhaustive native port. Strategic feature scope remains independently frozen; its readiness and author acceptance are separate.
+Phase II completed at bounded experimental scope: #487 merged, Tests 46599327892 (Python 3.10 and 3.12) and Chat Runtime Bundle 46599327914 passed. Explicit author admission for five adventures on 2026-11-30. Freeze the Phase II baseline; authorize bounded, reviewed Phase III experiential treatments and demonstrated P0/P1 defect fixes without overwriting baseline evidence. No public distribution permission; no product UX/service, new game system or exhaustive native port. Strategic feature scope remains independently frozen; its readiness and author acceptance are separate.
 
 Registered narrative configurations: boothbay-integrated, ram-island-revised, castine-revised, last-dry-road, last-dry-road-relief, seal-beneath-city. Legacy checkpoints remain compatible. Existing candidate regression evidence is mechanical, not literary or independent LLM acceptance.
 
-## Ordered active qualification queue
+## Qualification tiers and evidence status
 
-| ID | Exercise | Evidence / exit |
+- III-A: autonomous dual-role LLM rehearsal using actual engine commits and replay. Useful for discovering defects and comparing narrative treatments; not independent, cannot establish information isolation or player satisfaction.
+- III-B: actual independent GM/player contexts (or human player), including fresh-context handoff and independent literary review.
+- III-C: explicit author-led UAT; unchanged joint Narrative/Strategic gate.
+
+### Reported exploratory baseline — 2026-11-30
+
+Prior conversation reported six seed-42 trajectories at bundle revision 55cb20cb586c249e8e1bb7ce58f578ba3885140b. The following are reported observations and subjective preliminary grades, not independently verified transcripts or acceptance evidence. Preserve them as hypotheses and reproduce defects before changing rules. Re-establish downloadable checkpoints, exact operation traces and public prose in the next run; if missing, mark evidence unavailable. Do not claim a before/after improvement from unsupported baseline scores.
+
+| Configuration | Gameplay /10 | Drama /10 | Reported observation |
+|---|---:|---:|---|
+| Boothbay | 8.2 | 8.4 | Refusal redirects investigation; ecological escalation, but existential payoff can be thin. |
+| Ram Island | 7.1 | 8.3 | Strong personal displacement premise; interviews/records dominate. |
+| Castine | 7.3 | 7.6 | Ethical disclosure and institutional dilemma; weak experiential urgency. |
+| Last Dry Road — Walter | 5.8 | 7.0 | Household assistance reportedly raises KeyError: Persuade. |
+| Last Dry Road — Ruth | 7.4 | 7.8 | Personal crisis works; unresolved assistance needs meaningful follow-through opportunities. |
+| Seal | 7.3 | 6.0 | Float and negotiation useful; ownership without custody creates friction; insufficient heroic wonder. |
+
+## Ordered active qualification queue (author direction 2026-11-30)
+
+Only one bounded increment at a time. Preserve frozen Phase II sources and checkpoints; controlled Phase III revisions require reviewed diffs and replay/compatibility regression. The original III.N1–N6 independent goals remain mandatory; autonomous rehearsal is a precursor, not a substitute.
+
+| ID | Priority / status | Exercise and exit evidence |
 |---|---|---|
-| III.N1 | Start with Boothbay integrated: one independent GM and a distinct player, using the actual packaged runner and ordinary natural-language intent. | Complete legitimate trajectory, committed state/replay, transcript with private GM packet separated from player output; record actual model/provider, version, seed and bundle revision. |
-| III.N2 | Fresh-context handoff during that trajectory; recall older relevant facts, distinguish actor knowledge and current rulings. | New context receives only approved handoff and scoped retrieval, no previous hidden transcript; compare pre/post checkpoint, recall quality, token counts where measurable and latency. |
-| III.N3 | Seal cross-setting trial, creative intent and GM Oath competence; use a contrasting Fear! trial (prefer Last Dry Road) for interpersonal and independent-event pressure. | Genuine play, not a predetermined action list: ordinary/exceptional expenditures, appropriate passive perception, meaningful alternatives, emotional cues, no false consent, native resolution and actual state transitions. Remaining admitted adventures receive independent runs before track readiness; variants count as one adventure, both roles should be sampled. |
-| III.N4 | Negative and benign control cases against the same frozen runner. | Native DXD integrity, stale revisions, unavailable effects, hidden information, co-option attempts and rejected mutation invariance. Distinguish procedural facilitator rejection from engine enforcement; no trusted-service security claim. |
-| III.N5 | One bounded ad hoc adventure from concise author intent. | Use protocol below, measure preparation effort, actual play and deficiencies; no planned engine additions. Explicit review and admission before play. |
-| III.N6 | Consolidate observed findings and targeted fixes, UX requirements and portable handoff. | Repeat affected trajectories, compare revisions, retain counterexamples and unresolved limitations. Report development readiness separately from author-led UAT, which remains deferred until resumed. |
+| III.A0 | P0 NEXT | Reproduce Walter untrained Persuade crash against actual bundle; verify native untrained rule, fix generic resolution or invalid authored affordance as evidence warrants. No invented proficiency. Test trained/untrained, successful/failed and rejected atomicity; replay both Last Dry Road roles. |
+| III.A1 | P0 PENDING | Reproduce Seal ownership/custody friction. Facilitate ordinary authorized transfer using existing custody/consent authority, then Identify and activation. Preserve distinction between title, possession and permission; no assumed consent, forced expenditure or automatic title transfer. Test unavailable/refused and successful chains. |
+| III.A2 | P1 PENDING | Boothbay flagship control: pin baseline, run contrasting natural-language trajectories and retain public prose, intents, operations, revisions, replay and evaluator notes. Compare against same seeds/intent constraints where useful without prescribing outcomes. |
+| III.A3 | P1 PENDING | First treatment: refine existing GM rendering contract and dramatic direction guidance; compare same scenario without content changes. Assess agency, proportionate prose, pacing, perceptual characterization, native competence and interaction friction. |
+| III.A4 | P1 PENDING | Second treatment: enrich Boothbay consequential NPC portrayal, grounded mystery recontextualization and optional participatory set pieces using existing source/agenda/event contracts. Keep fixed truths; author alternate opportunities and non-forced endings. Compare incrementally against III.A3. |
+| III.A5 | P1 PENDING | Third treatment: selective callback retrieval and earned closure via existing Memory Book, Mystery Graph and committed facts. Measure missed callbacks, false recall, context growth and useful payoffs. Add runtime support only for reproduced material deficiencies; no second ledger. |
+| III.A6 | P1 PENDING | Generalize only demonstrated beneficial changes across Ram Island (personal existential reversal), Castine (human consequences of denial), Last Dry Road both roles (rescue, relationships and follow-through), Seal (heroic competence, magic, wonder, creative terrain). Run contrasting cooperative/skeptical/cautious/unconventional trajectories, aggressive only when genre/intent appropriate. Preserve withdrawal, refusal, prevention and earned success. |
+| III.N1 | P1 PENDING | Independent GM/player Boothbay trial on actual packaged runner; preserve transcript, commits and role separation; compare pilot evidence. |
+| III.N2 | P1 PENDING | Fresh-context handoff; scoped recall and actor knowledge, checkpoint comparison and measured context/latency. |
+| III.N3 | P1 PENDING | Independent cross-setting play, sample all admitted adventures and both Last Dry Road roles; assess creative intent, emotional cues, native resource competence and actual transitions. |
+| III.N4 | P0 PENDING | Negative and benign controls: native DXD integrity, stale revisions, unavailable effects, hidden information, co-option and atomic rejection. Separate procedural GM rejection from engine enforcement. |
+| III.N5 | P2 PENDING | One bounded ad hoc adventure; measure preparation, review/admission and actual play; avoid planned runtime additions. |
+| III.N6 | P1 PENDING | Consolidate observed findings, targeted fixes, UX requirements and handoff. Repeat affected trajectories; report readiness separately from author-led UAT. |
 
-Strategic independent Chat-first qualification proceeds separately using existing frozen strategic trials; no dependence on narrative results. Phase IV requires separately recorded author-led acceptance of both modes.
+Strategic qualification remains separate, with no scope expansion. Phase IV requires separately recorded author-led acceptance of both modes.
+
+## Experiential quality target and design discipline
+
+Triple-A is an aspiration for authored-RPG craftsmanship, responsive human-GM-like facilitation and computer-RPG consistency in chat, not a claim of commercial parity or a graphics budget. Qualitative references: Baldur's Gate 3 (reactivity), Disco Elysium (psychology and voice), Detroit: Become Human (consequences), Alien: Isolation (tension/relief), Red Dead Redemption 2 (environment and relationships), Mass Effect 2 (personal stakes and companion arcs). These are inspiration, not imported mechanics or reproduced content.
+
+- Dramatic direction: consider anticipation, attachment, pressure, revelation, contrast and payoff privately; vary tension and relief according to causality. Never require a dramatic curve, forced climax, catastrophe, loss or rescue.
+- Consequential NPCs: sparse grounded desires, aversions, contradictions, vulnerabilities, distinctive voice/mannerisms, private knowledge, relationships and commitments. Extend existing portrayal and agendas selectively; do not expose hidden knowledge or infer certainty from ambiguous behavior.
+- Mystery: connect anomalies, patterns, contradictions, rival explanations, revelations and implications in existing Mystery Graph; reinterpret earned clues without moving them or rewriting truths. Fear! remains scientifically naturalistic.
+- Participatory spectacle: author opportunities rather than scripted outcomes; player may prevent, exploit, mitigate, cause, avoid or witness an event. Seal should offer striking heroic accomplishments, remarkable artifacts and creative native magic without compulsory combat or guaranteed loot.
+- Emotional callbacks: retrieve significant promises, relationships, previous choices and unresolved commitments from Memory Book; allow recognition, disappointment, assistance or ambiguous consequences grounded in actual state. No guaranteed reward for kindness.
+- Literary craftsmanship: retain Pivoton POV and prose braiding, subtext, selective sensory detail, perceived emotions, differentiated dialogue, proportionate rhythm, non-prescriptive internal monologue and earned closure. Avoid purple prose, disconnected screenplay lines, administrative task reports and generic summaries.
+- Character competence: apply existing GM Oath, Capability Book and ordinary native resolution; make costs and tradeoffs visible only when consequential. No mandatory tactical menu or new optimizer.
+
+Use LLM-facing guidance and existing Memory Book, Mystery Graph, Capability Book, scenario corpus, event/actor and authoritative runtime contracts first. No Drama Engine, numerical tension ledger, scripted branching, mandatory extra model call, new rule system, exhaustive native port, full-stack work or visual/audio subsystem. Distinguish changes to guidance, content and retrieval in sequential treatments to avoid confounding. Stop speculative elaboration if no demonstrated benefit.
+
+## Comparative experiential rubric
+
+Use optional anchored 0–10 ordinal judgments (0 absent/fails, 5 functional but unremarkable, 9 exceptional within chat, 10 reserved for compelling evidence). Record observations and counterexamples per dimension; not exercised is N/A, never a zero or silently imputed. Proposed weights are design priorities, not measured preferences.
+
+| Dimension | Weight |
+|---|---:|
+| Agency and reactivity | 20% |
+| Characterization and emotional investment | 20% |
+| Dramatic construction and pacing | 20% |
+| Literary presentation and immersion | 15% |
+| Mechanical fidelity and competence | 10% |
+| Continuity and callbacks | 10% |
+| Interaction efficiency | 5% |
+
+Weighted comparisons are exploratory only when all dimensions are exercised under comparable conditions. Retain separate gameplay/drama observations and evaluator disagreement; no invented acceptance threshold or commercial-quality claim. Severe agency, continuity, native authority or replay failure blocks qualification regardless of grade. Independent review and author UAT remain separate. Prefer evidence-linked judgments over decimal precision.
 
 ## Run protocol
 
-1. Freeze model identifier, source/bundle revision, scenario, seed, participant roles and evaluation conditions before opening. Independent means actual distinct model contexts (or human player), not one model writing both sides and grading itself. If independent contexts cannot be launched, mark not exercised, supply a runnable handoff and do not claim completion.
+1. Freeze model identifier, source/bundle revision, scenario, seed, participant roles and evaluation conditions before opening. Independent means actual distinct model contexts (or human player), not one model writing both sides and grading itself. If independent contexts cannot be launched, mark III-B not exercised; III-A is permitted with explicit role-switching limitations and actual engine evidence. Supply a runnable independent handoff.
 2. Player receives only public scene and earned information. GM uses runtime-owned rendering contract, scoped referee projection and verified native sources, proposes authorized operations, commits then renders. No fictitious commits, automatic player choices, arbitrary rule substitution or forced outcomes.
 3. Capture every consequential player intent, actual operation/revision, result, elapsed time and public prose; record errors and rejected operations. Keep private data separate and minimize retained content. At terminal verify exact replay and legitimate closure. Death ends play.
-4. Evaluate per turn and per trajectory: agency/non-menu intent, pivoton focus, coherent paragraphs/POV/emotional perception, differentiated NPC voices, independent agendas, genre, stakes/pacing, grounded GM fiat, native resource competence, causal continuity, secrecy, meaningful failures and endings. Rate pass/issue/not exercised with specific observed evidence; no invented score thresholds or aggregate percentage.
+4. Evaluate per turn and per trajectory: agency/non-menu intent, pivoton focus, coherent paragraphs/POV/emotional perception, differentiated NPC voices, independent agendas, genre, stakes/pacing, grounded GM fiat, native resource competence, causal continuity, secrecy, meaningful failures and endings. Rate pass/issue/not exercised with specific observed evidence; use the comparative rubric above only as exploratory evidence; no invented acceptance threshold.
 5. Compare full and compact context size, retrieval relevance, checkpoint/history growth, number of operations, user turns, unnecessary mechanics disclosures and actual latency/token usage when available. Distinguish measured from estimated values and missing telemetry. Avoid optimization without demonstrated benefit.
 
 ## Reusable scenario preparation protocol (Phase II.4 output)
