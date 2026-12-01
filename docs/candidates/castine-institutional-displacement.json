@@ -182,28 +182,36 @@
         "source_name": "Martha Higgins",
         "public_role": "General store proprietor",
         "location": "Higgins General Store",
-        "known_topics": [],
+        "known_topics": [
+          "martha_account"
+        ],
         "reference_rating": 3
       },
       "zebediah": {
         "source_name": "Zebediah",
         "public_role": "Trapper",
         "location": "Backwoods Shantytown",
-        "known_topics": [],
+        "known_topics": [
+          "zebediah_account"
+        ],
         "reference_rating": 3
       },
       "ree": {
         "source_name": "Regis 'Ree' Rourke",
         "public_role": "Man sought in connection with the case",
         "location": "Backwoods Shantytown",
-        "known_topics": [],
+        "known_topics": [
+          "ree_account"
+        ],
         "reference_rating": 3
       },
       "imogen": {
         "source_name": "Imogen Vane",
         "public_role": "Missing woman sought by the investigator",
         "location": "Backwoods Shantytown",
-        "known_topics": [],
+        "known_topics": [
+          "imogen_account"
+        ],
         "reference_rating": 3
       },
       "sheriff": {
@@ -217,7 +225,9 @@
         "source_name": "Reverend Pike",
         "public_role": "Minister",
         "location": "Congregational Church",
-        "known_topics": [],
+        "known_topics": [
+          "relief_account"
+        ],
         "reference_rating": 3
       }
     },
@@ -819,7 +829,7 @@
         },
         "institution": {
           "question": "How will the disputed accounts be treated?",
-          "depth": "institutional",
+          "depth": "personal",
           "evidence": [
             "relief_account",
             "review_confirmed"
@@ -836,13 +846,13 @@
     },
     "propositions": {
       "intake_seen": {
-        "text": "Cobb shows a disputed intake entry bearing the name Imogen Vane. Its arrival details conflict with the excerpt you carry. This is a record discrepancy, not a determination of identity.",
+        "text": "The intake entry displayed by Cobb bears the name Imogen Vane and differs from the carried excerpt in arrival details.",
         "kind": "fact",
         "flag": "intake_seen",
         "initial_knowers": []
       },
       "intake_copy": {
-        "text": "Cobb permits a copy of the disputed entry. It remains your record of what was shown, not a certified finding.",
+        "text": "The investigator obtained a copy of the displayed disputed entry with permission.",
         "kind": "fact",
         "flag": "intake_copy",
         "initial_knowers": []
@@ -851,34 +861,44 @@
         "text": "Martha reports offering temporary supplies to several unfamiliar people. She says a woman at the shelter resembles the missing woman's photograph, but she does not know whether they are the same person.",
         "kind": "report",
         "flag": "martha_account",
-        "initial_knowers": []
+        "initial_knowers": [
+          "martha"
+        ]
       },
       "imogen_account": {
         "text": "The woman introduces herself as Imogen Vane. She recognizes the name of the institution in your excerpt but describes a different history there. She wants to decide for herself what details may be passed on.",
         "kind": "report",
         "flag": "imogen_account",
-        "initial_knowers": []
+        "initial_knowers": [
+          "imogen"
+        ]
       },
       "ree_account": {
         "text": "Ree says he assisted Imogen in leaving an institution. He disputes the allegation against him; neither his statement nor her resemblance proves innocence or guilt.",
         "kind": "report",
         "flag": "ree_account",
-        "initial_knowers": []
+        "initial_knowers": [
+          "ree"
+        ]
       },
       "zebediah_account": {
         "text": "Zebediah says he regards Imogen as his daughter and recalls arranging a placement for her. His account is not independently verified genealogy.",
         "kind": "report",
         "flag": "zebediah_account",
-        "initial_knowers": []
+        "initial_knowers": [
+          "zebediah"
+        ]
       },
       "relief_account": {
         "text": "Pike describes a limited supply of blankets and a room available for conversation. He gives his own religious interpretation of the arrivals; he has no evidence of their physical origin.",
         "kind": "report",
         "flag": "relief_account",
-        "initial_knowers": []
+        "initial_knowers": [
+          "minister"
+        ]
       },
       "review_confirmed": {
-        "text": "Cobb confirms that the discrepancy has been recorded for review. There is no finding of identity, culpability or legal status.",
+        "text": "Cobb reports that the request was acknowledged for review.",
         "kind": "report",
         "flag": "review_confirmed",
         "initial_knowers": []
