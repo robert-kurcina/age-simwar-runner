@@ -49,6 +49,22 @@
           "secret": "Suspects a repair rather than an original inscription; lacks proof.",
           "attributes": {},
           "traits": {}
+        },
+        {
+          "name": "Sherash",
+          "role": "Vargsh custodian of the reused passage",
+          "motivation": "Preserve the passage and inherited maintenance responsibility; distinguish permission to inspect from permission to remove.",
+          "secret": "Knows recent maintenance and family testimony, but cannot establish the origin of the ancient seal or interpret ancestral resonance. Will consider documented non-destructive access.",
+          "attributes": {},
+          "traits": {}
+        },
+        {
+          "name": "Daren",
+          "role": "Prospective antiquities purchaser",
+          "motivation": "Obtain first opportunity to negotiate for portable discoveries before competing buyers; avoid buying disputed property.",
+          "secret": "Has money and commercial contacts but no title, permission to excavate, or authority to compel a sale.",
+          "attributes": {},
+          "traits": {}
         }
       ]
     },
