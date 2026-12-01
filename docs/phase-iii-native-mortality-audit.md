@@ -17,3 +17,7 @@ Add test-only, source-bound reviewed Beat fixture using actual registered Boothb
 ## Next implementation gate
 
 Exercise actual supported native consequences before authoring dangerous encounters. Audit all NPC participation surfaces before introducing any persistent casualty authority; a single availability flag cannot guarantee that a dead actor stops agendas, travels, speaks or participates. Prefer reviewed scenario-specific consequences and native lifecycle reuse where demonstrably sufficient. Do not claim complete tactical Damage adjudication or create a duplicate NPC ledger. Nonlethal intervention and rescue, native NPC mortality, co-option, and actual catastrophic failure remain open. After #498 merge, reconcile this evidence into the controlling queue. 
+
+## Fixture correction after #499
+
+Tests 46613800338 ran 689 tests and failed two assertions requiring a native Degree of Failure; bundle 46613800289 also failed. The test-only TN7 important Test automatically received one Favor die, so its minimum unmodified roll of 3 cannot reach margin -5 at TN7. Native DoF is floor of negative margin divided by five. Change only the synthetic fixture to TN10 and minor significance (no automatic Favor at the initial pool); both success and DoF are reachable without mocked dice. Assert ordinary failure without DoF leaves Injury unchanged. This is a qualification fixture choice, not a recommendation for lethal minor encounters in actual play. Retain all terminal and replay assertions. CI required; NPC casualty authority remains open.
