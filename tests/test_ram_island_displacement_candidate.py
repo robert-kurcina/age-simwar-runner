@@ -104,3 +104,47 @@ class RamIslandDisplacementTests(unittest.TestCase):
             self.assertFalse(late["ending"]["diversion_observed"])
             self.assertFalse(mythos.view(late)["choices"])
             mythos.verify(late)
+
+    def test_household_reply_is_not_automatic_family_knowledge(self):
+        with patch.object(mythos, "load", self.load):
+            for seed in range(1, 41):
+                state = mythos.initial(self.sid, seed)
+                state = mythos.step(state, "talk_matteo")
+                state = mythos.step(state, "ask_matteo_household")
+                state = mythos.step(state, "arrange_matteo_contact")
+                if "contact_arranged" in state["flags"]:
+                    break
+            else:
+                self.fail("no voluntary joint inquiry in bounded seed search")
+            state = mythos.step(state, "submit_household_inquiry")
+            self.assertNotIn("household_reply_received", state["flags"])
+            state = mythos.step(state, "move:Landing")
+            state = mythos.step(state, "wait:60")
+            self.assertIn("household_reply_received", state["flags"])
+            self.assertNotIn("household_reply_read", state["flags"])
+            self.assertFalse(any("reply to the address inquiry reaches" in x for x in state["observations"]))
+            before = copy.deepcopy(state)
+            state = mythos.establish_step(state, {"npc_travel": {
+                "npc": "matteo", "destination": "Harbor Office",
+                "basis": "Matteo independently decides to inquire at the harbor office."}})
+            self.assertEqual(state["npcs"]["matteo"]["location"], "Landing")
+            self.assertEqual(state["npc_travel"][-1]["status"], "traveling")
+            state = mythos.step(state, "read_household_reply")
+            self.assertEqual(state["npcs"]["matteo"]["location"], "Harbor Office")
+            self.assertEqual(state["npc_travel"][-1]["status"], "completed")
+            self.assertNotIn("matteo_reply_shared", state["flags"])
+            self.assertIn("household_reply_read", state["flags"])
+            state = mythos.step(state, "share_household_reply_office")
+            self.assertIn("matteo_reply_shared", state["flags"])
+            state = mythos.step(state, "record_displaced_account")
+            state = mythos.step(state, "depart")
+            self.assertTrue(state["ending"]["matteo_reply_shared"])
+            self.assertTrue(state["ending"]["account_recorded"])
+            self.assertFalse(state["ending"]["displacement_hypothesis"])
+            mythos.verify(state)
+            # Same received reply, no travel, no reading or sharing.
+            alternate = mythos.step(before, "depart")
+            self.assertEqual(alternate["npcs"]["matteo"]["location"], "Landing")
+            self.assertFalse(alternate["ending"]["household_reply_read"])
+            self.assertFalse(alternate["ending"]["matteo_reply_shared"])
+            mythos.verify(alternate)
