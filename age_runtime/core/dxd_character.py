@@ -127,7 +127,7 @@ CRITICAL = {
     "Default": ("REF", "STR", "FOR"),
 }
 
-def derive(attributes, body, *, affinity_optional=False):
+def derive(attributes, body, *, affinity_optional=False, property_rules="legacy"):
     """Freeze a curated nine-Attribute array and explicit creation inputs.
 
     Stature and Build are final authored indices, not rolled here. The
@@ -166,7 +166,7 @@ def derive(attributes, body, *, affinity_optional=False):
     run = trunc_div(2 * (jog + 3) + adj, 2)
     result = dict(attributes, MOV=run, SIZ=siz, ZED=zed)
     dxd.validate_attributes(result)
-    physical = physical_properties(result, stature, body)
+    physical = physical_properties(result, stature, body, property_rules=property_rules)
     return {"physical": physical, "attributes": result, "stature": stature, "build": build,
             "height_inches": height, "weight_pounds": weight,
             "profile": (stature + build) // 2, "walk": walk, "jog": jog,
@@ -186,11 +186,37 @@ def sleep_limit_hours(fortitude, weariness_degrees=0, stress_degrees=0):
         raise ValueError("invalid Concern Degrees")
     return SCALARS[max(1, fortitude - weariness_degrees - stress_degrees) - 1] - 5
 
-def physical_properties(a, stature, body):
+def human_sleep_limit_hours(fortitude, weariness_degrees=0, stress_degrees=0):
+    """Current Human Book III rule; legacy snapshots retain their original formula."""
+    dxd._int(fortitude, "FOR", 1)
+    for value in (weariness_degrees, stress_degrees):
+        dxd._int(value, "Concern Degree", 0)
+    return 16 + dxd.attribute_dm(fortitude) - weariness_degrees - stress_degrees
+
+
+def human_gasp_limit_turns(fortitude):
+    """Current Human baseline, prior to contextual respiratory adjustments."""
+    dxd._int(fortitude, "FOR", 1)
+    if fortitude > len(SCALARS):
+        raise ValueError("FOR outside supported scalar range")
+    return max(1, SCALARS[fortitude - 1] - 12)
+
+
+def manapool_index(zed, siz):
+    """Native Sarna Len initial living mana; SIZ before Overweight adjustment."""
+    dxd._int(zed, "ZED", 1)
+    return zed + dxd.attribute_dm(siz)
+
+
+def physical_properties(a, stature, body, *, property_rules="legacy"):
+
     """Ordinary human baseline; no implicit PML, ancestry or injury modifiers."""
     dxd.validate_attributes(a)
     for_dm = dxd.attribute_dm(a["FOR"])
-    baseline_sleep_limit = sleep_limit_hours(a["FOR"])
+    if property_rules not in ("legacy", "human-2026-11-30"):
+        raise ValueError("unsupported physical property rules")
+    current_human = property_rules == "human-2026-11-30"
+    baseline_sleep_limit = (human_sleep_limit_hours if current_human else sleep_limit_hours)(a["FOR"])
     scalar = SCALARS[a["FOR"] - 1]
     lift = a["SIZ"] + a["STR"] // 2 - 9
     shoulder = max(a["STR"], a["SIZ"]) - 9
@@ -211,7 +237,7 @@ def physical_properties(a, stature, body):
             "maximum_burden": {k: v + 5 + for_dm for k, v in basic.items()},
             "jump": {"upward": upward, "broad": upward + stature // 10,
                      "downward": max(a["MOV"] - 12, upward + 3)},
-            "gasp_limit_turns": scalar - 10, "sleep_limit_hours": baseline_sleep_limit}
+            "gasp_limit_turns": human_gasp_limit_turns(a["FOR"]) if current_human else scalar - 10, "sleep_limit_hours": baseline_sleep_limit}
 
 
 def validate_profile_bindings(cfg):
