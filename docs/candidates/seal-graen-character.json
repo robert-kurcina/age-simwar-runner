@@ -1,5 +1,5 @@
 {
-  "status": "curated mechanical review candidate; not admitted or casting-enabled",
+  "status": "Bound experimental character; partial native execution, not admitted",
   "date": "286 CE",
   "profiles": {
     "pc": {
@@ -413,8 +413,15 @@
       "Confirm narrow Skill specialization names, §Letters elective and broad-skill mapping before activation.",
       "Confirm adult Disability selection: inherited Doubt, Solitary and Paranoid present; no additional disability compensation credited.",
       "Confirm PML Virtuosity advancement interpretation and Favor baseline conflict between Books III/VII.",
-      "Runtime currently does not apply all PML Concern, Brawn carrying, Sturdy, breath training or magical effects; do not admit as full native sheet.",
-      "Wealth rank only, no unverified cash conversion or rare gear ownership."
-    ]
+      "Wealth rank only, no unverified cash conversion or rare gear ownership.",
+      "PML Concern adjustments applied in opt-in scenario; Brawn carrying, Sturdy, Resistance Tests, breath training and remaining magical effects not fully implemented. Native Human sleep pivotal DM remains separate qualification item."
+    ],
+    "verified": {
+      "skillpoint_budget": "Book III 5058–5125: 25 Age +30 PML +10 Rank =65; linear IM times target level, not cumulative triangular cost; level 4 Lore > Magic source offset explicitly approved for pilot.",
+      "zed": "Original tied maximum critical INT/KNO 11; selected INT; ZED 11; SIZ 12; Manapool 14.",
+      "zucked": "Book III PML and Trait Adjustments explicitly reduces Manapool by X; current arithmetic is supported.",
+      "pml_concerns": "Book III: +2 Endurance, +2 Resilience, +2 Resistance, +1 Recovery Rate for PML 4 using integer truncation.",
+      "pml_conflict": "Book III +3×PML HP and +PML Favor versus Book VII fast-track above-first table. Preserve current explicit HP/Favor convention pending author reconciliation; not a full canonical qualification."
+    }
   }
 }
