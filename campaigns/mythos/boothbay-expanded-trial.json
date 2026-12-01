@@ -2348,12 +2348,15 @@
       "interval_seconds": 60,
       "activity": "active",
       "id": "ask_gilman_about_croft",
-      "label": "Ask Gilman about Croft's proposal and her use of your observations",
+      "label": "Ask Gilman about Croft's proposal and any correspondence",
       "minutes": 10,
       "requires_flags": [
-        "croft_confidential_catch_shared",
-        "croft_confidence_disclosed"
+        "croft_confidential_catch_shared"
       ],
+      "neutral_inquiry": {
+        "outcome_flag": "croft_confidence_disclosed",
+        "negative_observation": "Gilman has no correspondence from Croft identifying you as the source of the catch account at this time."
+      },
       "grant": [
         "croft_breach_known"
       ],
