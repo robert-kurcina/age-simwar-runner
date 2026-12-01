@@ -12,7 +12,7 @@ _SUCCESS = frozenset({"reserved", "spent", "released", "consumed",
 
 
 def validate(s):
-    if not any(k in s for k in ("matrix_properties", "matrix_effects", "matrix_requirements")):
+    if not any(k in s for k in ("matrix_properties", "matrix_effects", "matrix_requirements", "matrix_permissions")):
         return
     props, effects = s.get("matrix_properties"), s.get("matrix_effects")
     if not isinstance(props, dict) or not props or not isinstance(effects, dict) or not effects:
@@ -60,6 +60,39 @@ def validate(s):
                 raise ValueError("invalid or unobservable matrix requirement")
 
 
+    permissions = s.get("matrix_permissions", {})
+    if not isinstance(permissions, dict):
+        raise ValueError("invalid matrix permission bindings")
+    for action, ids in permissions.items():
+        if (action not in actions or not isinstance(ids, list) or not ids
+                or any(not isinstance(pid, str) for pid in ids)
+                or len(set(ids)) != len(ids)):
+            raise ValueError("invalid matrix permission binding")
+        actor = s["action_catalog"][action]["actors"][0]
+        for pid in ids:
+            term = s.get("permission_terms", {}).get(pid)
+            if not s.get("dynamic_negotiation") or not term or term["grantee"] != actor:
+                raise ValueError("matrix permission requires exact grantee authority")
+        if s.get("reserve_actions", {}).get(action, {}).get("operation") == "release":
+            raise ValueError("permission cannot prevent release of own capacity")
+
+
+def permission_checks(s, state, action, resolution_minute):
+    """Consent must remain active through execution (expiry is exclusive)."""
+    result = []
+    for pid in s.get("matrix_permissions", {}).get(action, []):
+        term = s["permission_terms"][pid]
+        active = next((p for p in state.get("negotiations", {}).values()
+                       if p.get("permission") == pid and p["status"] == "active"
+                       and p["due_minute"] > resolution_minute), None)
+        result.append({"permission": pid, "issuer": term["issuer"],
+                       "grantee": term["grantee"], "resolution_minute": resolution_minute,
+                       "met": active is not None,
+                       **({"proposal": active["id"], "due_minute": active["due_minute"]}
+                          if active is not None else {})})
+    return result
+
+
 def requirements(s, values, action):
     """Evaluate authored positional/capability conditions on one snapshot."""
     result = []
@@ -73,14 +106,21 @@ def requirements(s, values, action):
     return result
 
 
-def eligible_orders(s, state, reviewed):
+def eligible_orders(s, state, reviewed, resolution_minute=None):
     """Reject ineligible orders before any debit; all see opening conditions."""
+    if resolution_minute is None:
+        resolution_minute = min(state["minute"] + s["turn_minutes"], s["end_minute"])
     eligible = []
     for record in reviewed:
         checks = requirements(s, state["values"], record["action"])
         if checks:
             record["matrix_requirements"] = checks
-        if any(not row["met"] for row in checks):
+        permissions = permission_checks(s, state, record["action"], resolution_minute)
+        if permissions:
+            record["matrix_permissions"] = permissions
+        if any(not row["met"] for row in permissions):
+            record["fulfillment"] = "matrix_permission_unmet"
+        elif any(not row["met"] for row in checks):
             record["fulfillment"] = "matrix_prerequisite_unmet"
         else:
             eligible.append(record)
