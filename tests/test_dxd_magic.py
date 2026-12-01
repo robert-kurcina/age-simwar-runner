@@ -97,3 +97,56 @@ class NativeMagicFoundationTests(unittest.TestCase):
         self.assertEqual(second, dxd_magic.advance_nonuse(pool, 12, 0, 600))
         self.assertEqual(second["living"]["current"], 13)
         self.assertEqual(pool["current"], 1)
+
+
+    def test_opt_in_session_mana_and_projection_replay(self):
+        from unittest.mock import patch
+        from age_runtime.mythos import mythos, projections
+        story, rules = mythos.load("boothbay")
+        # Synthetic integration fixture only, not a registered Sarna Len adventure.
+        # Retain existing reviewed activity/actions to exercise shared clock.
+        story, rules = copy.deepcopy(story), copy.deepcopy(rules)
+        baseline = mythos._initial("boothbay", 42, story, rules)
+        self.assertNotIn("magic", baseline["dxd"])
+        rules["native_magic"] = True
+        with self.assertRaises(ValueError):
+            mythos._initial("boothbay", 42, story, rules)
+        rules["setting"] = "Sarna Len"
+        pc = rules["dxd"]["character_profiles"]["pc"]
+        pc["utilities"]["spells"] = copy.deepcopy(self.pc["profile"]["utilities"]["spells"])
+        # Use an actual eligible affinity, never a neutral compatibility ZED.
+        body = rules["dxd"]["body_profiles"]["pc"]
+        body["affinity"] = max(dxd_character.CRITICAL[body["trade"]],
+                               key=lambda k: body["attribute_rolls"][k])
+        with patch.object(mythos, "load", side_effect=lambda sid: (copy.deepcopy(story), copy.deepcopy(rules))):
+            state = mythos.initial("boothbay", 42)
+            self.assertEqual(state["dxd"]["magic"]["living"],
+                             dxd_magic.initial_manapool(state["dxd"]["attributes"]))
+            mythos.verify(state)
+            public = mythos.view(state)
+            self.assertEqual(len([e for e in public["capability_book"]["entries"]
+                                  if e["kind"] == "spell"]), 6)
+            self.assertEqual(public["capability_book"]["living_mana"],
+                             state["dxd"]["magic"]["living"])
+            before = copy.deepcopy(state)
+            public["capability_book"]["entries"].clear()
+            self.assertEqual(state, before)
+            # Advance a legal ordinary action and replay the same elapsed interval.
+            action = next(a["id"] for a in mythos.options(state, rules)
+                          if a["duration_seconds"] > 0 and not a.get("test"))
+            advanced = mythos.step(state, action)
+            self.assertGreater(advanced["dxd"]["magic"]["nonuse_seconds"], 0)
+            mythos.verify(advanced)
+            corrupted = copy.deepcopy(advanced)
+            corrupted["dxd"]["magic"]["living"]["current"] -= 1
+            with self.assertRaises(ValueError):
+                mythos.verify(corrupted)
+            # A deliberately depleted unit fixture exercises recovery only;
+            # it is not presented as a replayable magical expenditure.
+            depleted = copy.deepcopy(before)
+            depleted["dxd"]["magic"]["living"]["current"] = 0
+            mythos.activity_segment(depleted, rules, 600, "active")
+            self.assertEqual(depleted["dxd"]["magic"]["living"]["current"],
+                             min(depleted["dxd"]["attributes"]["SIZ"],
+                                 depleted["dxd"]["magic"]["living"]["maximum"]))
+            self.assertNotIn("magic", baseline["dxd"])
