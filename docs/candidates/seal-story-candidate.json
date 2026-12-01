@@ -1,0 +1,83 @@
+{
+  "story_config": {
+    "title": "The Seal Beneath the City",
+    "version": "0.1-candidate",
+    "setting": {
+      "time_period": "286 CE",
+      "location": "Corom, Djorkan Empire",
+      "atmosphere": "Heroic fantasy: discovery, wonder and professional opportunity."
+    },
+    "protagonist": {
+      "role": "Contracted Wizard / Spellbinder",
+      "background": "Graen, a young professional Arcanist undertaking a guild survey.",
+      "starting_inventory": [
+        "Spellbook",
+        "Magestick",
+        "Leather Armor",
+        "Small Knife",
+        "Backpack",
+        "Small sacks",
+        "Large sack",
+        "Wardrobe"
+      ],
+      "default_attributes": {},
+      "default_traits": {}
+    },
+    "antagonists": {
+      "primary_threat": "Competing interests and material uncertainty; no predetermined antagonist.",
+      "key_npcs": [
+        {
+          "name": "Taren",
+          "role": "Expedition companion",
+          "motivation": "Earn professional recognition and a fair share of the expedition; prefers everyone to return alive.",
+          "secret": "Will not agree to an obviously reckless crossing.",
+          "attributes": {},
+          "traits": {}
+        },
+        {
+          "name": "Mera",
+          "role": "Guild survey representative",
+          "motivation": "Secure a reliable inventory and safe survey without prejudicing competing ownership claims.",
+          "secret": "Will pay only for the agreed completed survey.",
+          "attributes": {},
+          "traits": {}
+        },
+        {
+          "name": "Ilar",
+          "role": "Marli-associated examiner",
+          "motivation": "Understand the pattern without destroying the original seal.",
+          "secret": "Suspects a repair rather than an original inscription; lacks proof.",
+          "attributes": {},
+          "traits": {}
+        }
+      ]
+    },
+    "locations": [
+      {
+        "name": "Entrance",
+        "features": "Beneath a bonded warehouse, a stone stair descends beside a survey table and a lamp.",
+        "dangers": []
+      },
+      {
+        "name": "Approach",
+        "features": "Narrow masonry passage, with old tool marks and a dry recess.",
+        "dangers": []
+      },
+      {
+        "name": "Chamber",
+        "features": "Pillars support a high gallery. An inset seal shines in a regular pattern.",
+        "dangers": []
+      },
+      {
+        "name": "Gallery",
+        "features": "A broad, stable ledge overlooking the chamber, with an old survey marker.",
+        "dangers": []
+      },
+      {
+        "name": "Maintenance Passage",
+        "features": "An intersecting passage with a dry walking surface.",
+        "dangers": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,660 @@
+{
+  "version": 1,
+  "setting": "Sarna Len",
+  "resolution": "dxd",
+  "start": "0286-06-01T09:00:00",
+  "end": "0286-06-01T17:00:00",
+  "max_turns": 60,
+  "opening": "A guild survey representative has offered Graen a paid commission to record the disused passage beneath a bonded warehouse. Taren waits beside the survey table, eager to begin. A worker has not returned from the separate gallery; no harm is yet established.",
+  "start_location": "Entrance",
+  "locations": [
+    "Entrance",
+    "Approach",
+    "Chamber",
+    "Gallery",
+    "Maintenance Passage"
+  ],
+  "resources": {
+    "cash_cents": 0,
+    "silver_pieces": 0
+  },
+  "relationships": {
+    "companion": 0,
+    "guild": 0,
+    "examiner": 0
+  },
+  "npcs": {
+    "companion": {
+      "source_name": "Taren",
+      "public_role": "Expedition companion",
+      "location": "Entrance",
+      "known_topics": [],
+      "reference_rating": 3
+    },
+    "guild": {
+      "source_name": "Mera",
+      "public_role": "Guild survey representative",
+      "location": "Entrance",
+      "known_topics": [],
+      "reference_rating": 3
+    },
+    "examiner": {
+      "source_name": "Ilar",
+      "public_role": "Marli-associated examiner",
+      "location": "Chamber",
+      "known_topics": [],
+      "reference_rating": 3
+    }
+  },
+  "dxd": {
+    "provenance": "Curated Graen candidate; provisional NPC native arrays, bounded pilot only.",
+    "attributes": {
+      "CCA": 6,
+      "RCA": 11,
+      "REF": 10,
+      "INT": 16,
+      "KNO": 14,
+      "PRE": 9,
+      "POW": 11,
+      "STR": 5,
+      "FOR": 8
+    },
+    "skills": {
+      "Barter": 5,
+      "Gossip": 1,
+      "Swim": 1,
+      "Fishing": 3,
+      "Navigation": 2,
+      "Reasoning": 3,
+      "§Letters": 2,
+      "History > Djorkan": 1,
+      "Lore > Crafting": 1,
+      "Politics > Djorkan": 1,
+      "Read > Coro": 3,
+      "Suss": 2,
+      "Craft > Woodworking": 3,
+      "Domus > Shopkeeper": 2,
+      "Implore": 3,
+      "Connections": 3,
+      "Read > Blacktongue": 3,
+      "Lore > Magic": 4,
+      "Investigate": 3,
+      "Cryptography": 2,
+      "Expert > Small Knife": 3,
+      "Medic > First Aid": 2,
+      "Discipline": 3,
+      "Persuade": 3
+    },
+    "traits": {
+      "Brawn": 2,
+      "v-Zedsurge": 4,
+      "[Doubt]": 1,
+      "[Solitary]": 2,
+      "Sturdy": 1,
+      "[Paranoid]": 1,
+      "v-Magic": 5
+    },
+    "favor": {
+      "initial": 4,
+      "maximum": 2,
+      "desired": {
+        "routine": 0,
+        "minor": 0,
+        "important": 0,
+        "critical": 0
+      },
+      "emicted": false
+    },
+    "npc_attributes": {
+      "companion": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 9,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 8,
+        "POW": 8,
+        "STR": 10,
+        "FOR": 9
+      },
+      "guild": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 8,
+        "POW": 8,
+        "STR": 7,
+        "FOR": 7
+      },
+      "examiner": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 8,
+        "POW": 8,
+        "STR": 7,
+        "FOR": 7
+      }
+    },
+    "body_profiles": {
+      "pc": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 8,
+          "REF": 9,
+          "INT": 11,
+          "KNO": 11,
+          "PRE": 7,
+          "POW": 10,
+          "STR": 5,
+          "FOR": 8
+        },
+        "stature": 50,
+        "build": 50,
+        "trade": "Wizard",
+        "affinity": "INT",
+        "zed_adjustment": 0,
+        "pml": 4,
+        "bodypoint_adjustment": -1,
+        "property_rules": "human-2026-11-30"
+      },
+      "companion": {
+        "stature": 50,
+        "build": 50,
+        "trade": "Warrior",
+        "affinity": "STR",
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 9,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 8,
+          "POW": 8,
+          "STR": 10,
+          "FOR": 9
+        },
+        "property_rules": "human-2026-11-30",
+        "bodypoint_adjustment": 0
+      },
+      "guild": {
+        "stature": 50,
+        "build": 50,
+        "trade": "Merchant",
+        "affinity": "PRE",
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 8,
+          "POW": 8,
+          "STR": 7,
+          "FOR": 7
+        },
+        "property_rules": "human-2026-11-30",
+        "bodypoint_adjustment": 0
+      },
+      "examiner": {
+        "stature": 50,
+        "build": 50,
+        "trade": "Academic",
+        "affinity": "KNO",
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 8,
+          "POW": 8,
+          "STR": 7,
+          "FOR": 7
+        },
+        "property_rules": "human-2026-11-30",
+        "bodypoint_adjustment": 0
+      }
+    },
+    "character_profiles": {
+      "pc": {
+        "background": {
+          "age_years": 28,
+          "age_rank": 4,
+          "age_group": "Adult",
+          "current_region": "Djorkan Empire",
+          "current_settlement": "Corom",
+          "heritage": "Coastal / Cityfolk / Crafting",
+          "sex": "Male",
+          "social_rank": 1
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Sondgarat",
+          "trade": "Wizard",
+          "profession": "Spellbinder",
+          "professional_rank": 2,
+          "pml": 4,
+          "attribute_profile": "pc"
+        },
+        "proficiencies": {
+          "skills": {
+            "Barter": 5,
+            "Gossip": 1,
+            "Swim": 1,
+            "Fishing": 3,
+            "Navigation": 2,
+            "Reasoning": 3,
+            "§Letters": 2,
+            "History > Djorkan": 1,
+            "Lore > Crafting": 1,
+            "Politics > Djorkan": 1,
+            "Read > Coro": 3,
+            "Suss": 2,
+            "Craft > Woodworking": 3,
+            "Domus > Shopkeeper": 2,
+            "Implore": 3,
+            "Connections": 3,
+            "Read > Blacktongue": 3,
+            "Lore > Magic": 4,
+            "Investigate": 3,
+            "Cryptography": 2,
+            "Expert > Small Knife": 3,
+            "Medic > First Aid": 2,
+            "Discipline": 3,
+            "Persuade": 3
+          },
+          "traits": {
+            "Brawn": 2,
+            "v-Zedsurge": 4,
+            "[Doubt]": 1,
+            "[Solitary]": 2,
+            "Sturdy": 1,
+            "[Paranoid]": 1,
+            "v-Magic": 5
+          },
+          "skill_sources": {
+            "Barter": "Coastal 1 + Crafting 2 + Wizard 3",
+            "Gossip": "Coastal",
+            "Swim": "Coastal",
+            "Fishing": "Coastal",
+            "Navigation": "Coastal",
+            "Reasoning": "Wizard training / Cityfolk",
+            "§Letters": "Cityfolk; elective Read",
+            "History > Djorkan": "Cityfolk",
+            "Lore > Crafting": "Cityfolk",
+            "Politics > Djorkan": "Cityfolk",
+            "Read > Coro": "Cityfolk",
+            "Suss": "Crafting",
+            "Craft > Woodworking": "Crafting",
+            "Domus > Shopkeeper": "Crafting",
+            "Implore": "Crafting",
+            "Connections": "Wizard",
+            "Read > Blacktongue": "Wizard",
+            "Lore > Magic": "Spellbinder academy training; professional surcharge offset",
+            "Investigate": "Wizard training",
+            "Cryptography": "Wizard training",
+            "Expert > Small Knife": "Age Skillpoints",
+            "Medic > First Aid": "Age Skillpoints",
+            "Discipline": "Wizard training / Sondgarat",
+            "Persuade": "Age Skillpoints"
+          },
+          "languages": {
+            "Coro": 8,
+            "Common": 6
+          },
+          "interdisciplinary_electives": {
+            "§Letters": [
+              "Read"
+            ]
+          }
+        },
+        "properties": {
+          "body_profile": "pc",
+          "derived_attributes": "runtime"
+        },
+        "utilities": {
+          "gear": [
+            "Spellbook",
+            "Magestick",
+            "Leather Armor",
+            "Small Knife",
+            "Backpack",
+            "Small sacks",
+            "Large sack",
+            "Wardrobe"
+          ],
+          "spells": [
+            {
+              "name": "Identify",
+              "level": 1,
+              "type": "Common",
+              "ap": 2
+            },
+            {
+              "name": "Read Magic",
+              "level": 1,
+              "type": "Common",
+              "ap": 2
+            },
+            {
+              "name": "Dispel Magic",
+              "level": 1,
+              "type": "Common",
+              "ap": 3
+            },
+            {
+              "name": "Float",
+              "level": 1,
+              "type": "Common",
+              "ap": 2
+            },
+            {
+              "name": "Protection",
+              "level": 2,
+              "type": "Arcane",
+              "ap": 5
+            },
+            {
+              "name": "Magick Missiles",
+              "level": 2,
+              "type": "Arcane",
+              "ap": 3
+            }
+          ],
+          "magic_items": []
+        }
+      },
+      "companion": {
+        "background": {
+          "current_settlement": "Corom"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "trade": "Warrior",
+          "attribute_profile": "companion"
+        },
+        "proficiencies": {
+          "skills": {},
+          "traits": {}
+        },
+        "properties": {
+          "body_profile": "companion",
+          "derived_attributes": "runtime"
+        },
+        "utilities": {
+          "gear": []
+        }
+      },
+      "guild": {
+        "background": {
+          "current_settlement": "Corom"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "trade": "Merchant",
+          "attribute_profile": "guild"
+        },
+        "proficiencies": {
+          "skills": {},
+          "traits": {}
+        },
+        "properties": {
+          "body_profile": "guild",
+          "derived_attributes": "runtime"
+        },
+        "utilities": {
+          "gear": []
+        }
+      },
+      "examiner": {
+        "background": {
+          "current_settlement": "Corom"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "trade": "Academic",
+          "attribute_profile": "examiner"
+        },
+        "proficiencies": {
+          "skills": {},
+          "traits": {}
+        },
+        "properties": {
+          "body_profile": "examiner",
+          "derived_attributes": "runtime"
+        },
+        "utilities": {
+          "gear": []
+        }
+      }
+    }
+  },
+  "activity": {
+    "initial_awake_seconds": 7200,
+    "sleep_location": "Entrance",
+    "sleep_cost_cents": 0
+  },
+  "spatial": {
+    "nodes": {
+      "Entrance": {
+        "zone": "undercity"
+      },
+      "Approach": {
+        "zone": "undercity"
+      },
+      "Chamber": {
+        "zone": "undercity"
+      },
+      "Gallery": {
+        "zone": "undercity"
+      },
+      "Maintenance Passage": {
+        "zone": "undercity"
+      }
+    },
+    "zones": {
+      "undercity": {}
+    },
+    "edges": [
+      {
+        "from": "Entrance",
+        "to": "Approach",
+        "seconds": 60,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Approach",
+        "to": "Entrance",
+        "seconds": 60,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Approach",
+        "to": "Chamber",
+        "seconds": 60,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Chamber",
+        "to": "Approach",
+        "seconds": 60,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Chamber",
+        "to": "Maintenance Passage",
+        "seconds": 120,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Maintenance Passage",
+        "to": "Chamber",
+        "seconds": 120,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Maintenance Passage",
+        "to": "Gallery",
+        "seconds": 120,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Gallery",
+        "to": "Maintenance Passage",
+        "seconds": 120,
+        "terrain": "Clear"
+      }
+    ],
+    "sequential_travel": true
+  },
+  "scene": {
+    "locations": {
+      "Entrance": "Beneath a bonded warehouse, a stone stair descends beside a survey table and a lamp.",
+      "Approach": "Narrow masonry passage, with old tool marks and a dry recess.",
+      "Chamber": "Pillars support a high gallery. An inset seal shines in a regular pattern.",
+      "Gallery": "A broad, stable ledge overlooking the chamber, with an old survey marker.",
+      "Maintenance Passage": "An intersecting passage with a dry walking surface."
+    },
+    "pressure": [],
+    "initial_frame": "survey",
+    "frames": {
+      "survey": {
+        "locations": [
+          "Entrance",
+          "Approach",
+          "Chamber",
+          "Gallery",
+          "Maintenance Passage"
+        ],
+        "background": "Survey and independent local interests."
+      }
+    }
+  },
+  "pacing": {
+    "target_spotlights": 12
+  },
+  "observe_minutes": 1,
+  "native_magic": true,
+  "native_hitpoints": true,
+  "native_injury": true,
+  "native_injury_lifecycle": true,
+  "narrative_establishment": true,
+  "narrative_properties": true,
+  "narrative_custody": true,
+  "consequential_objects": true,
+  "npc_objective_continuity": true,
+  "events": [],
+  "ending_flags": {
+    "survey_completed": "survey_completed",
+    "worker_located": "worker_located",
+    "compensation_earned": "compensation_earned"
+  },
+  "ending_text": {
+    "complete_survey": "The guild accepts the survey record and pays the agreed compensation. Any unresolved ownership or historical questions remain open.",
+    "withdraw": "Graen ends the expedition with the knowledge and possessions actually acquired. The unfinished work remains unresolved.",
+    "limit": "The agreed survey window closes. Unfinished matters remain unresolved.",
+    "character_death": "Graen's adventure ends."
+  },
+  "actions": [
+    {
+      "id": "accept_survey",
+      "label": "Agree to the commission and its terms",
+      "location": "Entrance",
+      "npc": "guild",
+      "minutes": 2,
+      "grant": [
+        "commission_accepted"
+      ],
+      "discovery": "The agreed payment is ten silver pieces for a completed survey.",
+      "activity": "active"
+    },
+    {
+      "id": "consult_companion",
+      "label": "Discuss the expedition with Taren",
+      "location": "Entrance",
+      "npc": "companion",
+      "minutes": 2,
+      "grant": [
+        "companion_consulted"
+      ],
+      "activity": "active"
+    },
+    {
+      "id": "inspect_seal",
+      "label": "Record the luminous pattern and masonry",
+      "location": "Chamber",
+      "minutes": 5,
+      "requires_flags": [
+        "commission_accepted"
+      ],
+      "grant": [
+        "seal_recorded"
+      ],
+      "discovery": "The seal emits a regular luminous pattern; the surrounding masonry bears later repair marks.",
+      "activity": "active"
+    },
+    {
+      "id": "consult_examiner",
+      "label": "Compare observations with the examiner",
+      "location": "Chamber",
+      "npc": "examiner",
+      "minutes": 3,
+      "requires_flags": [
+        "seal_recorded"
+      ],
+      "grant": [
+        "examiner_consulted"
+      ],
+      "discovery": "The examiner distinguishes the visible repair marks from the still-unresolved origin of the seal.",
+      "activity": "active"
+    },
+    {
+      "id": "inspect_gallery",
+      "label": "Survey the gallery and check on the missing worker",
+      "location": "Gallery",
+      "minutes": 5,
+      "requires_flags": [
+        "commission_accepted"
+      ],
+      "grant": [
+        "gallery_recorded",
+        "worker_located"
+      ],
+      "discovery": "The worker is alive and has been delayed documenting a survey marker.",
+      "activity": "active"
+    },
+    {
+      "id": "complete_survey",
+      "label": "Deliver the completed survey",
+      "location": "Entrance",
+      "npc": "guild",
+      "minutes": 5,
+      "requires_flags": [
+        "seal_recorded",
+        "gallery_recorded"
+      ],
+      "grant": [
+        "survey_completed",
+        "compensation_earned"
+      ],
+      "terminal": true,
+      "activity": "active",
+      "resource_reward": {
+        "silver_pieces": 10
+      }
+    },
+    {
+      "id": "withdraw",
+      "label": "End the expedition and depart",
+      "location": "Entrance",
+      "minutes": 1,
+      "terminal": true,
+      "activity": "active"
+    }
+  ]
+}

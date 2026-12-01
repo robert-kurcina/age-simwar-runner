@@ -142,6 +142,13 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
         from age_runtime.mythos import narrative_memory
         narrative_memory.validate_environment(rules)
     continuity.validate(rules)
+    if rules.get("setting") == "Sarna Len":
+        for action in rules["actions"]:
+            reward = action.get("resource_reward", {})
+            if (not isinstance(reward, dict) or set(reward) - set(rules["resources"])
+                    or any(type(v) is not int or v < 1 for v in reward.values())
+                    or (reward and action.get("repeatable"))):
+                raise ValueError("invalid reviewed nonrepeatable adventure reward")
     fear_behavior.validate(rules)
     from age_runtime.mythos import morale_support
     morale_support.validate(rules)
@@ -947,6 +954,11 @@ def _step(state, rules, action, proposal=None, commitment=None):
             npc["disclosed"].append(a["disclosure"])
         if "discovery" in a and a["discovery"] not in state["discoveries"]:
             state["discoveries"].append(a["discovery"])
+        if rules.get("setting") == "Sarna Len":
+            # Only the original source action can authorize a reward.
+            authored = next((x for x in rules["actions"] if x["id"] == action), {})
+            for key, amount in authored.get("resource_reward", {}).items():
+                state["resources"][key] += amount
         for flag in a.get("grant", []):
             if flag not in state["flags"]:
                 state["flags"].append(flag)
@@ -1110,7 +1122,7 @@ def ending_projection(state, rules, reason, action):
         "account_entrusted": "account_entrusted"})
     return {"reason": reason, "evidence_count": len(state["discoveries"]),
             **{key: flag in state["flags"] for key, flag in flags.items()},
-            "epilogue": ("Your character has died. The investigation ends here." if reason == "character_death" and reason not in rules["ending_text"] else rules["ending_text"][reason]), "scores": scores(state, action)}
+            "epilogue": ("Your character has died. The investigation ends here." if reason == "character_death" and reason not in rules["ending_text"] else rules["ending_text"][reason]), "scores": ({} if rules.get("setting") == "Sarna Len" else scores(state, action))}
 
 
 def scores(state, action):
