@@ -1,0 +1,1201 @@
+{
+  "version": 1,
+  "start": "1927-10-24T08:00:00",
+  "end": "1927-10-24T16:00:00",
+  "opening": "The station's intake is fouled. The low road may become inaccessible as water rises. Mercer is at the yard; residents are still in Workers' Row.",
+  "start_location": "Station Yard",
+  "locations": [
+    "Station Yard",
+    "Intake Platform",
+    "Workers' Row",
+    "High Road Refuge"
+  ],
+  "resources": {
+    "cash_cents": 0
+  },
+  "relationships": {
+    "foreperson": 0,
+    "assistant": 0,
+    "resident": 0,
+    "daughter": 0
+  },
+  "npcs": {
+    "foreperson": {
+      "source_name": "Thomas Mercer",
+      "public_role": "Station foreperson",
+      "location": "Station Yard",
+      "known_topics": [],
+      "reference_rating": 3
+    },
+    "assistant": {
+      "source_name": "Arthur Pike",
+      "public_role": "Maintenance assistant",
+      "location": "Station Yard",
+      "known_topics": [],
+      "reference_rating": 3
+    },
+    "resident": {
+      "source_name": "Edith Shaw",
+      "public_role": "Resident",
+      "location": "Workers' Row",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Workers' Row",
+        "High Road Refuge"
+      ]
+    },
+    "daughter": {
+      "source_name": "Alice Shaw",
+      "public_role": "Resident helping at refuge",
+      "location": "High Road Refuge",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "High Road Refuge",
+        "Workers' Row"
+      ]
+    }
+  },
+  "actions": [
+    {
+      "id": "inspect_intake",
+      "label": "Inspect the intake from the dry platform",
+      "location": "Intake Platform",
+      "minutes": 15,
+      "grant": [
+        "obstruction_seen"
+      ],
+      "discovery": "A wet branching mat obstructs the intake screen. The visible obstruction does not establish the condition of the pump.",
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "consult_mercer",
+      "label": "Discuss work priorities with Mercer",
+      "location": "Station Yard",
+      "minutes": 15,
+      "npc": "foreperson",
+      "grant": [
+        "repair_authorized"
+      ],
+      "discovery": "Mercer confirms that clearing the screen from the dry side is within your assigned work; he cannot order residents to leave.",
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "clear_intake",
+      "label": "Attempt dry-side intake clearance with hand tools",
+      "location": "Intake Platform",
+      "minutes": 45,
+      "requires_flags": [
+        "obstruction_seen",
+        "repair_authorized"
+      ],
+      "excludes_flags": [
+        "low_route_closed"
+      ],
+      "available_until": "1927-10-24T11:59:59",
+      "test": {
+        "attribute": "KNO",
+        "skill": "Craft > Pump maintenance",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "drainage_restored"
+      ],
+      "discovery": "The obstruction is cleared and drainage resumes in this simplified model.",
+      "failure_observation": "The clearance attempt does not restore drainage. The evacuation option remains.",
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "observe_forager",
+      "label": "Observe the animal from the dry platform",
+      "location": "Intake Platform",
+      "minutes": 15,
+      "requires_flags": [
+        "forager_present"
+      ],
+      "grant": [
+        "forager_observed"
+      ],
+      "discovery": "An unfamiliar quadruped attends to prey at the wet margin. Its posture and feeding do not establish an attack.",
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "ask_edith",
+      "label": "Ask Edith what help she needs to leave",
+      "location": "Workers' Row",
+      "minutes": 15,
+      "npc": "resident",
+      "grant": [
+        "household_needs_known"
+      ],
+      "discovery": "Edith wants to know whether Alice reached the refuge, and asks for help preparing belongings before she leaves. She has not personally confirmed Alice's location.",
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "assist_household",
+      "label": "Agree on a departure arrangement with Edith",
+      "location": "Workers' Row",
+      "minutes": 15,
+      "npc": "resident",
+      "requires_flags": [
+        "household_needs_known"
+      ],
+      "excludes_flags": [
+        "household_departure_agreed"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "household_departure_agreed"
+      ],
+      "discovery": "Edith accepts the proposed departure arrangement. Arrival and physical assistance are not yet established.",
+      "failure_observation": "Edith is not ready to accept this arrangement.",
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "rest_high",
+      "label": "Rest on high ground",
+      "location": "High Road Refuge",
+      "minutes": 30,
+      "repeatable": true,
+      "recovery": {
+        "restful": true,
+        "safe": true
+      },
+      "interval_seconds": 600,
+      "activity": "rest",
+      "safe": true
+    },
+    {
+      "id": "depart",
+      "label": "Conclude your involvement from the high road",
+      "location": "High Road Refuge",
+      "minutes": 10,
+      "terminal": true,
+      "interval_seconds": 600,
+      "activity": "active"
+    },
+    {
+      "id": "confirm_edith_arrival",
+      "label": "Speak with Edith at the high road refuge",
+      "location": "High Road Refuge",
+      "npc": "resident",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "edith_arrival_confirmed"
+      ],
+      "discovery": "Edith is here at the refuge. Her presence does not by itself establish Alice's current location or a reunion."
+    },
+    {
+      "id": "observe_intake_response",
+      "label": "Watch the wet growth closely from the dry platform",
+      "location": "Intake Platform",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "obstruction_seen",
+        "forager_present"
+      ],
+      "excludes_flags": [
+        "drainage_restored"
+      ],
+      "available_from": "1927-10-24T09:00:00",
+      "grant": [
+        "intake_response_observed"
+      ],
+      "discovery": "As the animal disturbs the submerged edge of the mat, contraction travels visibly along the connected branches toward the intake. The movement is unexpected; neither its mechanism nor a connection to the animal's intentions is established.",
+      "morale_success": {
+        "kind": "shock",
+        "trigger": "surprise",
+        "inspiration": {
+          "tag": "composure",
+          "memory": "You concentrate on the familiar station fittings and the sequence of what you actually observed.",
+          "consequence": "meaningful"
+        },
+        "reaction": "The unexpected movement interrupts your composure for a moment."
+      }
+    },
+    {
+      "id": "assuage_high",
+      "label": "Take time to collect yourself in safety, in whatever manner you choose",
+      "location": "High Road Refuge",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "quiet",
+      "safe": true,
+      "repeatable": true
+    },
+    {
+      "id": "accept_mercer_support",
+      "label": "Accept Mercer's offer to talk through what you witnessed",
+      "location": "Station Yard",
+      "npc": "foreperson",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "quiet",
+      "requires_flags": [
+        "intake_response_observed"
+      ],
+      "discovery": "Mercer listens and offers reassurance without claiming to understand the unusual movement."
+    },
+    {
+      "id": "help_edith_prepare",
+      "label": "Help Edith prepare her belongings with her agreement",
+      "location": "Workers' Row",
+      "npc": "resident",
+      "minutes": 20,
+      "interval_seconds": 600,
+      "activity": "active",
+      "requires_flags": [
+        "household_needs_known",
+        "household_departure_agreed"
+      ],
+      "grant": [
+        "edith_belongings_prepared"
+      ],
+      "discovery": "With Edith's agreement you help prepare her belongings. She decides when to leave; neither departure nor arrival is established."
+    },
+    {
+      "id": "observe_exposed_coast",
+      "label": "Look across the exposed coastal margin",
+      "location": "High Road Refuge",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "coast_extent_observed"
+      ],
+      "discovery": "Translucent connected branches span multiple wet patches among familiar rocks and moorings. Their visible extent exceeds the station screen; no regional census, toxicity or growth rate is established.",
+      "requires_flags": [
+        "coast_exposed"
+      ]
+    },
+    {
+      "id": "meet_alice",
+      "label": "Speak with Alice about the refuge and her mother",
+      "location": "High Road Refuge",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "alice_met_at_refuge"
+      ],
+      "discovery": "Alice says she came early to help prepare a place for neighbors. She is concerned that leaving the house will cost her mother more than a morning's work. She asks what you have actually heard from Edith.",
+      "npc": "daughter"
+    },
+    {
+      "id": "share_coast_observation",
+      "label": "Show Alice the exposed growth from the overlook",
+      "location": "High Road Refuge",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "alice_coast_discussed"
+      ],
+      "discovery": "You and Alice look out across the exposed margin. She recognizes the familiar moorings and says she had not realized the growth extended so far. She asks what can be done without sending anyone onto the wet shore.",
+      "npc": "daughter",
+      "requires_flags": [
+        "coast_extent_observed",
+        "alice_met_at_refuge"
+      ]
+    },
+    {
+      "id": "warn_mercer_coast",
+      "label": "Report the observed extent of growth to Mercer",
+      "location": "Station Yard",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "mercer_coast_warned"
+      ],
+      "discovery": "You report the observed growth extent. Mercer acknowledges the report and says he will keep the crew on assigned dry-side work; no regional investigation or authority response has been established.",
+      "npc": "foreperson",
+      "requires_flags": [
+        "coast_extent_observed"
+      ]
+    },
+    {
+      "id": "confirm_alice_location",
+      "label": "Confirm Alice is at the refuge",
+      "location": "High Road Refuge",
+      "minutes": 5,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "alice_location_confirmed"
+      ],
+      "discovery": "Alice is here at the refuge. This confirms her own location, not Edith's location or any household reunion.",
+      "npc": "daughter"
+    },
+    {
+      "id": "inspect_landing_mat",
+      "label": "Examine the lifting mat and retaining gear from the overlook",
+      "location": "High Road Refuge",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "mat_strain_observed"
+      ],
+      "discovery": "A partly detached wet mat is caught by existing retaining gear at the outer landing. Its edge lifts as water moves underneath. The dry-side controls are accessible to assigned station workers only.",
+      "requires_flags": [
+        "mat_under_strain"
+      ],
+      "excludes_flags": [
+        "mat_released",
+        "mat_secured"
+      ]
+    },
+    {
+      "id": "secure_landing_mat",
+      "label": "Secure the existing retaining gear before the mat comes free",
+      "location": "High Road Refuge",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "mat_secured"
+      ],
+      "discovery": "The existing retaining gear holds the mat through this episode. The landing approach remains unobstructed by this mat; later conditions are not guaranteed.",
+      "requires_flags": [
+        "mat_strain_observed",
+        "repair_authorized"
+      ],
+      "excludes_flags": [
+        "mat_released",
+        "mat_secured"
+      ],
+      "test": {
+        "attribute": "KNO",
+        "skill": "Craft > Pump maintenance",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "failure_observation": "The retaining gear is not secured. The mat remains under strain."
+    },
+    {
+      "id": "release_landing_mat",
+      "label": "Request and carry out an early controlled release from the dry-side gear",
+      "location": "High Road Refuge",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "mat_released",
+        "mat_released_early"
+      ],
+      "discovery": "The released mat folds into the water and starts drifting toward the outer landing approach. No person is established in its path.",
+      "requires_flags": [
+        "mat_strain_observed",
+        "repair_authorized"
+      ],
+      "excludes_flags": [
+        "mat_released",
+        "mat_secured"
+      ]
+    },
+    {
+      "id": "prepare_alternate_delivery",
+      "label": "Prepare a dry-land receiving point for displaced landing deliveries",
+      "location": "High Road Refuge",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "alternate_delivery_prepared"
+      ],
+      "discovery": "A receiving point at the refuge is ready for deliveries diverted by land. No delivery, rescued person or institutional commitment has yet occurred.",
+      "requires_flags": [
+        "mat_strain_observed"
+      ]
+    },
+    {
+      "id": "inspect_landing_aftermath",
+      "label": "Observe the obstructed landing approach from high ground",
+      "location": "High Road Refuge",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "landing_loss_observed"
+      ],
+      "discovery": "The mat lies across the outer landing approach. Waterborne access at this landing is obstructed; the dry road and refuge are unaffected by this event.",
+      "requires_flags": [
+        "landing_obstructed"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "foraging",
+      "at": "1927-10-24T09:00:00",
+      "grant": [
+        "forager_present"
+      ]
+    },
+    {
+      "id": "coast_exposure",
+      "at": "1927-10-24T10:00:00",
+      "grant": [
+        "coast_exposed"
+      ],
+      "locations": [
+        "High Road Refuge"
+      ],
+      "observation": "Beyond the exposed coastal margin, bands of translucent branching growth gleam across the shallows between familiar rocks and moorings. What looked like a clogged screen belongs to a much larger local phenomenon."
+    },
+    {
+      "id": "mat_strain",
+      "at": "1927-10-24T10:30:00",
+      "grant": [
+        "mat_under_strain"
+      ],
+      "locations": [
+        "High Road Refuge"
+      ],
+      "observation": "At the outer landing, a broad translucent mat pulls against a line of existing retaining gear. Water moves beneath its lifting edge."
+    }
+  ],
+  "event_clocks": {
+    "route_loss": {
+      "name": "Low road becomes inaccessible",
+      "source": "Rising water with restricted drainage",
+      "segments": 4,
+      "interval_seconds": 3600,
+      "excludes_flags": [
+        "drainage_restored"
+      ],
+      "grant": [
+        "low_route_closed"
+      ]
+    },
+    "mat_release": {
+      "name": "Outer landing mat releases",
+      "source": "Rising water lifts a partly detached colony held by temporary retaining gear",
+      "segments": 1,
+      "interval_seconds": 3600,
+      "requires_flags": [
+        "mat_under_strain"
+      ],
+      "excludes_flags": [
+        "mat_secured",
+        "mat_released"
+      ],
+      "grant": [
+        "mat_released"
+      ],
+      "visibility": {
+        "locations": [
+          "High Road Refuge"
+        ]
+      },
+      "observation": "The broad mat lifts free and folds across the outer landing approach, its wet branches rolling over one another."
+    },
+    "landing_loss": {
+      "name": "Outer landing approach becomes obstructed",
+      "source": "Released mat drifts into the sheltered landing approach",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "mat_released"
+      ],
+      "grant": [
+        "landing_obstructed"
+      ],
+      "visibility": {
+        "locations": [
+          "High Road Refuge"
+        ]
+      },
+      "observation": "The drifting mat has lodged across the outer landing approach. The dry refuge and station road remain separate."
+    }
+  },
+  "ending_text": {
+    "depart": "You conclude your involvement. Only established outcomes are known.",
+    "limit": "The allotted time ends. Unresolved circumstances remain unresolved."
+  },
+  "ending_flags": {
+    "drainage_restored": "drainage_restored",
+    "household_departure_agreed": "household_departure_agreed",
+    "low_route_closed": "low_route_closed",
+    "edith_arrival_confirmed": "edith_arrival_confirmed",
+    "edith_belongings_prepared": "edith_belongings_prepared",
+    "coast_extent_observed": "coast_extent_observed",
+    "mercer_coast_warned": "mercer_coast_warned",
+    "alice_location_confirmed": "alice_location_confirmed",
+    "mat_secured": "mat_secured",
+    "mat_released_early": "mat_released_early",
+    "landing_loss_observed": "landing_loss_observed",
+    "alternate_delivery_prepared": "alternate_delivery_prepared"
+  },
+  "setting": "Fear!",
+  "resolution": "dxd",
+  "dxd": {
+    "provenance": "Provisional authored review fixture; not a complete native occupational ledger.",
+    "attributes": {
+      "CCA": 7,
+      "RCA": 7,
+      "REF": 8,
+      "INT": 10,
+      "KNO": 10,
+      "PRE": 7,
+      "POW": 7,
+      "STR": 9,
+      "FOR": 8
+    },
+    "skills": {
+      "Craft > Pump maintenance": 3,
+      "Labor > Station maintenance": 2,
+      "Reasoning": 2,
+      "Discipline": 1
+    },
+    "traits": {
+      "[Doubt]": {
+        "level": 1,
+        "explicit_only": true
+      },
+      "[Bond > Sister]": {
+        "level": 1,
+        "explicit_only": true
+      }
+    },
+    "favor": {
+      "initial": 3,
+      "maximum": 1,
+      "desired": {
+        "routine": 0,
+        "minor": 0,
+        "important": 1,
+        "critical": 1
+      },
+      "emicted": true
+    },
+    "inspiration": {
+      "enabled": true
+    },
+    "npc_attributes": {
+      "foreperson": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 10,
+        "PRE": 9,
+        "POW": 7,
+        "STR": 8,
+        "FOR": 8
+      },
+      "assistant": {
+        "CCA": 7,
+        "RCA": 6,
+        "REF": 8,
+        "INT": 7,
+        "KNO": 8,
+        "PRE": 7,
+        "POW": 5,
+        "STR": 8,
+        "FOR": 8
+      },
+      "resident": {
+        "CCA": 6,
+        "RCA": 6,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 8,
+        "POW": 6,
+        "STR": 7,
+        "FOR": 7
+      },
+      "daughter": {
+        "CCA": 6,
+        "RCA": 6,
+        "REF": 8,
+        "INT": 8,
+        "KNO": 7,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      }
+    },
+    "body_profiles": {
+      "pc": {
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 7,
+          "POW": 7,
+          "STR": 9,
+          "FOR": 8
+        },
+        "stature": 50,
+        "build": 51,
+        "trade": "Service",
+        "affinity": "KNO"
+      },
+      "foreperson": {
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 10,
+          "PRE": 9,
+          "POW": 7,
+          "STR": 8,
+          "FOR": 8
+        },
+        "stature": 50,
+        "build": 52,
+        "trade": "Service",
+        "affinity": "KNO"
+      },
+      "assistant": {
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 7,
+          "KNO": 8,
+          "PRE": 7,
+          "POW": 5,
+          "STR": 8,
+          "FOR": 8
+        },
+        "stature": 49,
+        "build": 49,
+        "trade": "Service",
+        "affinity": "KNO"
+      },
+      "resident": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 8,
+          "POW": 6,
+          "STR": 7,
+          "FOR": 7
+        },
+        "stature": 47,
+        "build": 48,
+        "trade": "Service",
+        "affinity": "KNO"
+      },
+      "daughter": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 8,
+          "KNO": 7,
+          "PRE": 8,
+          "POW": 7,
+          "STR": 7,
+          "FOR": 7
+        },
+        "stature": 47,
+        "build": 48,
+        "trade": "Service",
+        "affinity": "INT"
+      }
+    },
+    "character_profiles": {
+      "pc": {
+        "background": {
+          "age_years": 34,
+          "current_region": "Maine, United States",
+          "current_settlement": "Fictional coastal settlement",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Maintenance fitter",
+          "professional_rank": 0,
+          "attribute_profile": "pc",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Craft > Pump maintenance": 3,
+            "Labor > Station maintenance": 2,
+            "Reasoning": 2,
+            "Discipline": 1
+          },
+          "traits": {
+            "[Doubt]": {
+              "level": 1,
+              "explicit_only": true
+            },
+            "[Bond > Sister]": {
+              "level": 1,
+              "explicit_only": true
+            }
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Station access, hand tools; no command of residents.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "pc",
+          "derived_attributes": "runtime"
+        }
+      },
+      "foreperson": {
+        "background": {
+          "age_years": 45,
+          "current_region": "Maine, United States",
+          "current_settlement": "Fictional coastal settlement",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Station foreperson",
+          "professional_rank": 0,
+          "attribute_profile": "foreperson",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Craft > Pump maintenance": 2,
+            "Labor > Station maintenance": 2,
+            "Leadership": 2,
+            "Discipline": 1
+          },
+          "traits": {
+            "[Stubborn]": {
+              "level": 2,
+              "explicit_only": true
+            },
+            "[Bond > Son]": {
+              "level": 1,
+              "explicit_only": true
+            }
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Station work assignment authority; no general civic authority.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "foreperson",
+          "derived_attributes": "runtime"
+        }
+      },
+      "assistant": {
+        "background": {
+          "age_years": 24,
+          "current_region": "Maine, United States",
+          "current_settlement": "Fictional coastal settlement",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Maintenance assistant",
+          "professional_rank": 0,
+          "attribute_profile": "assistant",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Labor > Station maintenance": 2,
+            "Craft > Pump maintenance": 1,
+            "Discipline": 1
+          },
+          "traits": {
+            "[Phobia > Deep Water]": {
+              "level": 2,
+              "explicit_only": true
+            }
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Dry-side tools and assigned access.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "assistant",
+          "derived_attributes": "runtime"
+        }
+      },
+      "resident": {
+        "background": {
+          "age_years": 38,
+          "current_region": "Maine, United States",
+          "current_settlement": "Fictional coastal settlement",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Resident",
+          "professional_rank": 0,
+          "attribute_profile": "resident",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Persuade": 2,
+            "Labor > Household": 2,
+            "Discipline": 1
+          },
+          "traits": {
+            "[Bond > Daughter]": {
+              "level": 2,
+              "explicit_only": true
+            },
+            "[Emotional > Flooding]": {
+              "level": 1,
+              "explicit_only": true
+            }
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Household possessions; no station authority.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "resident",
+          "derived_attributes": "runtime"
+        }
+      },
+      "daughter": {
+        "background": {
+          "age_years": 19,
+          "current_region": "Maine, United States",
+          "current_settlement": "Fictional coastal settlement",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Resident",
+          "professional_rank": 0,
+          "attribute_profile": "daughter",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Labor > Household": 1,
+            "Discipline": 1
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Household possessions; no station authority.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "daughter",
+          "derived_attributes": "runtime"
+        }
+      }
+    }
+  },
+  "spatial": {
+    "zones": {
+      "settlement": {}
+    },
+    "nodes": {
+      "Station Yard": {
+        "zone": "settlement"
+      },
+      "Intake Platform": {
+        "zone": "settlement"
+      },
+      "Workers' Row": {
+        "zone": "settlement"
+      },
+      "High Road Refuge": {
+        "zone": "settlement"
+      }
+    },
+    "edges": [
+      {
+        "from": "Station Yard",
+        "to": "Intake Platform",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Intake Platform",
+        "to": "Station Yard",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Station Yard",
+        "to": "Workers' Row",
+        "minutes": 10,
+        "terrain": "Clear",
+        "excludes_flags": [
+          "low_route_closed"
+        ]
+      },
+      {
+        "from": "Workers' Row",
+        "to": "Station Yard",
+        "minutes": 10,
+        "terrain": "Clear",
+        "excludes_flags": [
+          "low_route_closed"
+        ]
+      },
+      {
+        "from": "Station Yard",
+        "to": "High Road Refuge",
+        "minutes": 25,
+        "terrain": "Clear"
+      },
+      {
+        "from": "High Road Refuge",
+        "to": "Station Yard",
+        "minutes": 25,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Workers' Row",
+        "to": "High Road Refuge",
+        "minutes": 35,
+        "terrain": "Clear"
+      },
+      {
+        "from": "High Road Refuge",
+        "to": "Workers' Row",
+        "minutes": 35,
+        "terrain": "Clear"
+      }
+    ],
+    "provenance": "Authored abstract topology, not surveyed geography.",
+    "sequential_travel": true
+  },
+  "activity": {
+    "initial_awake_seconds": 0,
+    "sleep_location": "High Road Refuge",
+    "sleep_cost_cents": 0
+  },
+  "bounded_waiting": [
+    10,
+    30,
+    60,
+    120
+  ],
+  "player_dice_allocation": true,
+  "automatic_emphasis": false,
+  "voluntary_emphasis": true,
+  "interpersonal_duress": {
+    "stress_awards": {
+      "minor": 1,
+      "significant": 3,
+      "severe": 6
+    }
+  },
+  "intrinsic_psychology": true,
+  "npc_temporal": {
+    "initial_awake_seconds": {
+      "foreperson": 0,
+      "assistant": 0,
+      "resident": 0,
+      "daughter": 0
+    }
+  },
+  "npc_travel": true,
+  "narrative_establishment": true,
+  "scene": {
+    "locations": {
+      "Station Yard": "The station yard remains above the threatened low route.",
+      "Intake Platform": "The dry-side platform overlooks the obstructed intake.",
+      "Workers' Row": "The workers' homes stand near the low road.",
+      "High Road Refuge": "Higher ground offers rest and a view of the sheltered coastal margin; Alice is helping prepare the refuge at opening."
+    },
+    "pressure": [],
+    "initial_frame": "station",
+    "frames": {
+      "station": {
+        "locations": [
+          "Station Yard",
+          "Intake Platform"
+        ],
+        "background": "Station work and observation of the intake."
+      },
+      "residents": {
+        "locations": [
+          "Workers' Row"
+        ],
+        "background": "Residents consider their options and make arrangements."
+      },
+      "refuge": {
+        "locations": [
+          "High Road Refuge"
+        ],
+        "background": "High ground, arrival confirmation and recovery."
+      }
+    }
+  },
+  "pacing": {
+    "target_spotlights": 12
+  },
+  "environmental_context": {
+    "clocks": {
+      "route_loss": {
+        "locations": [
+          "Intake Platform",
+          "Station Yard",
+          "Workers' Row"
+        ],
+        "actors": [
+          "foreperson",
+          "assistant",
+          "resident"
+        ],
+        "circumstance": "Rising water with restricted drainage"
+      },
+      "mat_release": {
+        "locations": [
+          "High Road Refuge"
+        ],
+        "actors": [],
+        "circumstance": "Water lifts a partly detached retained mat"
+      },
+      "landing_loss": {
+        "locations": [
+          "High Road Refuge"
+        ],
+        "actors": [],
+        "circumstance": "Released mat obstructs outer landing approach"
+      }
+    },
+    "events": {
+      "foraging": {
+        "locations": [
+          "Intake Platform"
+        ],
+        "actors": [],
+        "circumstance": "Independent animal foraging"
+      },
+      "coast_exposure": {
+        "locations": [
+          "High Road Refuge"
+        ],
+        "actors": [
+          "daughter"
+        ],
+        "circumstance": "A scheduled local exposure of existing wet colonies on the sheltered outer margin; independent of the station drainage clock"
+      },
+      "mat_strain": {
+        "locations": [
+          "High Road Refuge"
+        ],
+        "actors": [],
+        "circumstance": "Partly detached existing outer-landing colony under increasing water load"
+      }
+    }
+  },
+  "pending_morale_choice": true,
+  "drama_dice": true,
+  "demeanor": true,
+  "epistemic_dialogue": true,
+  "dialogue_requires_encounter": true,
+  "relational_continuity": true,
+  "narrative_agreements": true,
+  "gm_proposals": {
+    "assist_household": {
+      "practical_reassurance": {
+        "attribute": "PRE",
+        "skill": "Discipline",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      }
+    }
+  },
+  "local_proposals": {
+    "survey": {
+      "target": "location",
+      "resolution": "certain",
+      "seconds": 600,
+      "label": "Survey the high road approach",
+      "qualification": {
+        "locations": [
+          "Workers' Row",
+          "High Road Refuge"
+        ]
+      },
+      "established": "local_route_observation"
+    }
+  },
+  "fear_cascades": {
+    "version": 1,
+    "nodes": {
+      "mat_release": {
+        "domain": "ecology",
+        "actor": "Coastal water and existing colony",
+        "basis": "Pre-existing partly detached wet mat, local retaining gear and rising water",
+        "gm_review": "Natural release is delayed; securing retaining gear prevents this episode. Early intentional release uses reviewed dry-side authority, not a new biological capability."
+      },
+      "landing_loss": {
+        "domain": "ecology",
+        "actor": "Released wet mat",
+        "basis": "Actual release and authored local current",
+        "gm_review": "Only landing access is obstructed; no new growth, death, regional dispersal, or loss of the inland road. Alternative delivery preparation is separate."
+      }
+    }
+  }
+}
