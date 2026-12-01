@@ -110,3 +110,7 @@ that genuinely change decisions. Use independent model play and author UAT
 before claiming acceptance. Historical calibration and reviewed private
 distribution remain separate. No broader campaign or production service
 expansion is authorized by this contract.
+
+### III.S4a candidate compiler
+
+Trusted scenario preparation may call `age_runtime.core.causal_compiler.compile_causal_pattern(scenario, stages)`. Each stage supplies native dependent-event fields plus an explicit `after` list of earlier producer IDs (empty for independent stages). The compiler returns a validated scenario copy; it never admits or mutates a running session. References require a shared producer output and consumer guard, not guaranteed completion or exclusive causation. Only native fields survive compilation. Same-boundary read/write and write/write conflicts involving new stages are rejected, including conflicts with preexisting events. Bounded non-account guards and effects only; no permissions, resource writes or new scheduler. Keep the source binding and rationale in detached candidate review. Re-run ordinary review and digest admission for the returned scenario. Tests compare adverse, prevented and beneficial trajectories to the unchanged baseline, plus renamed bindings and a different interval. This is mechanical qualification only, not independent campaign play.
