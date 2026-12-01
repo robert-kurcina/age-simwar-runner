@@ -1,0 +1,508 @@
+{
+  "version": 1,
+  "effective_date": "1901-01-01",
+  "scenario": {
+    "version": 1,
+    "id": "disputed-succession-synthetic",
+    "turn_minutes": 20160,
+    "end_minute": 120960,
+    "initial": {
+      "recognition": 2,
+      "continuity": 4,
+      "provincial_cooperation": 3,
+      "public_confidence": 4,
+      "claimant_support": 5,
+      "council_available": 7,
+      "council_depleted": 0,
+      "council_conference": 0,
+      "treasury_funds": 10,
+      "civic_funds": 5,
+      "assembly_available": 4,
+      "assembly_depleted": 0,
+      "claimant_available": 4,
+      "claimant_depleted": 0
+    },
+    "events": [],
+    "constraints": [],
+    "actors": {
+      "council": {
+        "label": "Provisional Governing Council",
+        "visible_keys": [
+          "recognition",
+          "continuity",
+          "provincial_cooperation",
+          "public_confidence",
+          "claimant_support",
+          "council_available",
+          "council_depleted",
+          "council_conference"
+        ],
+        "objectives": {
+          "recognition": {
+            "key": "recognition",
+            "comparison": "at_least",
+            "threshold": 7,
+            "description": "Secure broad institutional recognition"
+          },
+          "continuity": {
+            "key": "continuity",
+            "comparison": "at_least",
+            "threshold": 7,
+            "description": "Maintain administrative continuity"
+          },
+          "confidence": {
+            "key": "public_confidence",
+            "comparison": "at_least",
+            "threshold": 6,
+            "description": "Retain public confidence"
+          }
+        },
+        "strategy": {
+          "motivation": "Maintain services and obtain an accepted constitutional settlement; do not confuse personal claims with legal authority.",
+          "priorities": [
+            "recognition",
+            "continuity",
+            "confidence"
+          ]
+        }
+      },
+      "assembly": {
+        "label": "Provincial Assembly",
+        "visible_keys": [
+          "recognition",
+          "provincial_cooperation",
+          "public_confidence",
+          "claimant_support",
+          "assembly_available",
+          "assembly_depleted"
+        ],
+        "objectives": {
+          "cooperation": {
+            "key": "provincial_cooperation",
+            "comparison": "at_least",
+            "threshold": 7,
+            "description": "Secure meaningful provincial participation"
+          },
+          "confidence": {
+            "key": "public_confidence",
+            "comparison": "at_least",
+            "threshold": 6,
+            "description": "Maintain confidence in the settlement"
+          }
+        },
+        "strategy": {
+          "motivation": "Protect provincial jurisdiction while avoiding a collapse of common government; recognition is negotiable, not automatic.",
+          "priorities": [
+            "cooperation",
+            "confidence"
+          ]
+        }
+      },
+      "treasury": {
+        "label": "Treasury",
+        "visible_keys": [
+          "treasury_funds",
+          "continuity",
+          "public_confidence",
+          "recognition"
+        ],
+        "objectives": {
+          "services": {
+            "key": "continuity",
+            "comparison": "at_least",
+            "threshold": 7,
+            "description": "Sustain public obligations"
+          },
+          "solvency": {
+            "key": "treasury_funds",
+            "comparison": "at_least",
+            "threshold": 4,
+            "description": "Retain emergency fiscal capacity"
+          }
+        },
+        "strategy": {
+          "motivation": "Keep public obligations funded without exhausting the emergency treasury.",
+          "priorities": [
+            "services",
+            "solvency"
+          ]
+        },
+        "report_delay_minutes": {
+          "recognition": 20160
+        }
+      },
+      "civic": {
+        "label": "Civic Coalition",
+        "visible_keys": [
+          "civic_funds",
+          "public_confidence",
+          "continuity",
+          "provincial_cooperation"
+        ],
+        "objectives": {
+          "trust": {
+            "key": "public_confidence",
+            "comparison": "at_least",
+            "threshold": 7,
+            "description": "Restore public trust"
+          },
+          "services": {
+            "key": "continuity",
+            "comparison": "at_least",
+            "threshold": 6,
+            "description": "Protect essential services"
+          }
+        },
+        "strategy": {
+          "motivation": "Protect residents from administrative disruption and insist on meaningful participation rather than personal allegiance.",
+          "priorities": [
+            "trust",
+            "services"
+          ]
+        }
+      },
+      "claimant": {
+        "label": "Claimant's Administration",
+        "visible_keys": [
+          "claimant_support",
+          "recognition",
+          "provincial_cooperation",
+          "claimant_available",
+          "claimant_depleted"
+        ],
+        "objectives": {
+          "standing": {
+            "key": "claimant_support",
+            "comparison": "at_least",
+            "threshold": 6,
+            "description": "Preserve political standing"
+          },
+          "cooperation": {
+            "key": "provincial_cooperation",
+            "comparison": "at_least",
+            "threshold": 6,
+            "description": "Avoid provincial isolation"
+          }
+        },
+        "strategy": {
+          "motivation": "Preserve the claimant's political standing and provincial protections; a negotiated compromise may be preferable to isolation.",
+          "priorities": [
+            "standing",
+            "cooperation"
+          ]
+        }
+      }
+    },
+    "model_factions": [
+      "assembly",
+      "treasury",
+      "civic",
+      "claimant"
+    ],
+    "action_catalog": {
+      "maintain_services": {
+        "actors": [
+          "council"
+        ],
+        "description": "Assign administrators to maintain existing public services"
+      },
+      "public_hearings": {
+        "actors": [
+          "council"
+        ],
+        "description": "Hold public hearings and publish procedural safeguards"
+      },
+      "provincial_liaison": {
+        "actors": [
+          "council"
+        ],
+        "description": "Assign liaison staff to address provincial concerns"
+      },
+      "prepare_conference": {
+        "actors": [
+          "council"
+        ],
+        "description": "Commit administrative staff to prepare a joint constitutional conference"
+      },
+      "complete_conference": {
+        "actors": [
+          "council"
+        ],
+        "description": "Conclude the agreed constitutional conference"
+      },
+      "cancel_conference": {
+        "actors": [
+          "council"
+        ],
+        "description": "Release staff from the conference commitment"
+      },
+      "assembly_consultation": {
+        "actors": [
+          "assembly"
+        ],
+        "description": "Consult provincial delegates and develop common positions"
+      },
+      "assembly_endorsement": {
+        "actors": [
+          "assembly"
+        ],
+        "description": "Publish provincial endorsement of the provisional administration"
+      },
+      "fund_services": {
+        "actors": [
+          "treasury"
+        ],
+        "description": "Fund public obligations and essential services"
+      },
+      "publish_accounts": {
+        "actors": [
+          "treasury"
+        ],
+        "description": "Publish independently reviewed public accounts"
+      },
+      "civic_relief": {
+        "actors": [
+          "civic"
+        ],
+        "description": "Fund voluntary community assistance"
+      },
+      "civic_forum": {
+        "actors": [
+          "civic"
+        ],
+        "description": "Hold cross-community public forums"
+      },
+      "claimant_petition": {
+        "actors": [
+          "claimant"
+        ],
+        "description": "Present a lawful petition contesting provisional recognition"
+      },
+      "claimant_compromise": {
+        "actors": [
+          "claimant"
+        ],
+        "description": "Offer a provincial compromise without surrendering the claim"
+      }
+    },
+    "reserve_accounts": {
+      "council": {
+        "owner": "council",
+        "capacity": 7,
+        "available": "council_available",
+        "depleted": "council_depleted",
+        "commitments": {
+          "conference": "council_conference"
+        },
+        "recovery": 1
+      },
+      "assembly": {
+        "owner": "assembly",
+        "capacity": 4,
+        "available": "assembly_available",
+        "depleted": "assembly_depleted",
+        "commitments": {},
+        "recovery": 1
+      },
+      "claimant": {
+        "owner": "claimant",
+        "capacity": 4,
+        "available": "claimant_available",
+        "depleted": "claimant_depleted",
+        "commitments": {},
+        "recovery": 1
+      }
+    },
+    "reserve_actions": {
+      "maintain_services": {
+        "account": "council",
+        "operation": "spend",
+        "amount": 3,
+        "commitment": null
+      },
+      "public_hearings": {
+        "account": "council",
+        "operation": "spend",
+        "amount": 2,
+        "commitment": null
+      },
+      "provincial_liaison": {
+        "account": "council",
+        "operation": "spend",
+        "amount": 2,
+        "commitment": null
+      },
+      "prepare_conference": {
+        "account": "council",
+        "operation": "reserve",
+        "amount": 3,
+        "commitment": "conference"
+      },
+      "complete_conference": {
+        "account": "council",
+        "operation": "consume",
+        "amount": null,
+        "commitment": "conference"
+      },
+      "cancel_conference": {
+        "account": "council",
+        "operation": "release",
+        "amount": null,
+        "commitment": "conference"
+      },
+      "assembly_consultation": {
+        "account": "assembly",
+        "operation": "spend",
+        "amount": 2,
+        "commitment": null
+      },
+      "assembly_endorsement": {
+        "account": "assembly",
+        "operation": "spend",
+        "amount": 3,
+        "commitment": null
+      },
+      "claimant_petition": {
+        "account": "claimant",
+        "operation": "spend",
+        "amount": 2,
+        "commitment": null
+      },
+      "claimant_compromise": {
+        "account": "claimant",
+        "operation": "spend",
+        "amount": 2,
+        "commitment": null
+      }
+    },
+    "stock_accounts": {
+      "treasury": {
+        "owner": "treasury",
+        "key": "treasury_funds",
+        "unit": "synthetic_fiscal_units"
+      },
+      "civic": {
+        "owner": "civic",
+        "key": "civic_funds",
+        "unit": "synthetic_fiscal_units"
+      }
+    },
+    "stock_actions": {
+      "fund_services": {
+        "source": "treasury",
+        "destination": null,
+        "amount": 3,
+        "purpose": "Fund public obligations and essential services"
+      },
+      "publish_accounts": {
+        "source": "treasury",
+        "destination": null,
+        "amount": 1,
+        "purpose": "Publish independently reviewed public accounts"
+      },
+      "civic_relief": {
+        "source": "civic",
+        "destination": null,
+        "amount": 2,
+        "purpose": "Fund voluntary community assistance"
+      },
+      "civic_forum": {
+        "source": "civic",
+        "destination": null,
+        "amount": 1,
+        "purpose": "Hold cross-community public forums"
+      }
+    },
+    "matrix_properties": {
+      "recognition": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "continuity": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "provincial_cooperation": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "public_confidence": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "claimant_support": {
+        "minimum": 0,
+        "maximum": 10
+      }
+    },
+    "matrix_effects": {
+      "maintain_services": {
+        "continuity": 2
+      },
+      "public_hearings": {
+        "public_confidence": 2,
+        "recognition": 1
+      },
+      "provincial_liaison": {
+        "provincial_cooperation": 2
+      },
+      "complete_conference": {
+        "recognition": 3,
+        "provincial_cooperation": 2
+      },
+      "assembly_consultation": {
+        "provincial_cooperation": 2
+      },
+      "assembly_endorsement": {
+        "recognition": 2
+      },
+      "fund_services": {
+        "continuity": 2
+      },
+      "publish_accounts": {
+        "public_confidence": 1
+      },
+      "civic_relief": {
+        "continuity": 1,
+        "public_confidence": 1
+      },
+      "civic_forum": {
+        "public_confidence": 2,
+        "provincial_cooperation": 1
+      },
+      "claimant_petition": {
+        "claimant_support": 2,
+        "recognition": -1
+      },
+      "claimant_compromise": {
+        "provincial_cooperation": 2,
+        "claimant_support": 1
+      }
+    },
+    "dynamic_developments": true,
+    "strategic_establishment": true,
+    "dynamic_negotiation": true,
+    "permission_terms": {
+      "conference_access": {
+        "issuer": "assembly",
+        "grantee": "council",
+        "description": "Provincial Assembly authorizes a joint constitutional conference, not automatic recognition.",
+        "max_due_minute": 120960
+      }
+    },
+    "matrix_permissions": {
+      "complete_conference": [
+        "conference_access"
+      ]
+    },
+    "matrix_requirements": {
+      "complete_conference": {
+        "provincial_cooperation": {
+          "comparison": "at_least",
+          "threshold": 5
+        }
+      }
+    }
+  },
+  "initial_refs": {}
+}
