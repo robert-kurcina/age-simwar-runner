@@ -72,3 +72,20 @@ class SealCandidateTests(unittest.TestCase):
             mythos.verify(crossed)
             self.assertEqual(beats.available(state, rules), [])
             self.assertTrue(any(a["id"] == "withdraw" for a in mythos.options(crossed, rules)))
+
+
+    def test_context_reassessment_after_movement_and_dated_change(self):
+        from age_runtime.mythos import contextual_flags
+        root = Path(__file__).resolve().parents[1] / "docs/candidates"
+        rules = json.loads((root / "seal-rules-candidate.json").read_text())
+        contextual_flags.validate(rules)
+        state = {"location": "Chamber", "flags": ["seal_recorded", "salvage_contact",
+                 "pillar_cover_established", "salvage_target_acquired"]}
+        contextual_flags.relocate(state, rules, "Chamber")
+        self.assertIn("pillar_cover_established", state["flags"])
+        contextual_flags.relocate(state, rules, "Gallery")
+        contextual_flags.relocate(state, rules, "Chamber")
+        self.assertEqual(state["flags"], ["seal_recorded"])
+        state["flags"].append("salvage_contact")
+        contextual_flags.invalidate(state, rules, "Chamber")
+        self.assertEqual(state["flags"], ["seal_recorded"])
