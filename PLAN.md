@@ -250,7 +250,7 @@ The [narrative roadmap](PLAN_NARRATIVE.md#current-ordered-implementation-roadmap
 
 ## Grand Tactical entry gate — lowest priority (P4)
 
-Grand Tactical is a separate, deferred cross-scale experiment. It must not compete with Narrative or Strategic development, stabilization, qualification, or UAT. It is the lowest priority of this master plan, including relative to P3 delivery work.
+Grand Tactical is a separate, deferred longitudinal role-playing experiment: an embodied individual experiences personal time and concerns and, where authorized, manages events and communications between factions in strategic time. Horizons may range from an ordinary lifespan to centuries or longer where native sources support them; longevity alone does not define the hybrid. See [PLAN_GRAND.md](PLAN_GRAND.md#longitudinal-role-playing--author-direction-2026-12-01). No wider setting or scenario approval is implied. It must not compete with Narrative or Strategic development, stabilization, qualification, or UAT. It is the lowest priority of this master plan, including relative to P3 delivery work.
 
 **Mandatory entry gate (AND):** both [PLAN_NARRATIVE.md](PLAN_NARRATIVE.md) and [PLAN_STRATEGIC.md](PLAN_STRATEGIC.md) must record explicit author-led UAT approval of their respective independent gameplay modes. Mechanical completion, merged PRs, passing CI, facilitator trials, deferred UAT, or approval of only one track cannot satisfy this gate. Until both approvals are recorded, PLAN_GRAND.md remains DEFERRED; do not start cross-scale implementation, prototyping, integration or speculative prerequisite refactoring. Do not make Grand Tactical a prerequisite for either independent track or the existing full-stack entry gate.
 
