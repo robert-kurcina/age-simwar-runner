@@ -142,6 +142,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
         from age_runtime.mythos import narrative_memory
         narrative_memory.validate_environment(rules)
     continuity.validate(rules)
+    from age_runtime.mythos import contextual_flags
+    contextual_flags.validate(rules)
     if rules.get("setting") == "Sarna Len":
         for action in rules["actions"]:
             reward = action.get("resource_reward", {})
@@ -831,7 +833,8 @@ def _step(state, rules, action, proposal=None, commitment=None):
                     reason = "route_closed"
             if reason:
                 break
-            state["location"] = edge["to"]
+            from age_runtime.mythos import contextual_flags
+            contextual_flags.relocate(state, rules, edge["to"])
             completed.append(edge["to"])
             grades.append(edge["terrain"])
             seconds += cost
@@ -857,7 +860,8 @@ def _step(state, rules, action, proposal=None, commitment=None):
                 state["time"] = arrival.isoformat()
                 return finish_activity(state, rules, action, a, False, "route_closed", proposal)
         state["transitions"].append({"turn": state["turn"], "start": departure, "arrival": arrival.isoformat(), **a["route"]})
-    state["location"] = a.get("location", state["location"])
+    from age_runtime.mythos import contextual_flags
+    contextual_flags.relocate(state, rules, a.get("location", state["location"]))
     fear_behavior.calm_at_safety(state, rules)
     npc_agenda.observe_boundary(state, rules, engaged=a.get("npc"))
     if rules.get("routine_observations"):
@@ -1099,6 +1103,9 @@ def advance_events(state, rules, elapsed, *, in_transit=False):
         if event["id"] in state["events_seen"] or elapsed < datetime.fromisoformat(event["at"]):
             continue
         state["events_seen"].append(event["id"])
+        from age_runtime.mythos import contextual_flags
+        for location in event.get("invalidate_context", []):
+            contextual_flags.invalidate(state, rules, location)
         for flag in event.get("grant", []):
             if flag not in state["flags"]:
                 state["flags"].append(flag)
