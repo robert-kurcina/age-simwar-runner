@@ -2,6 +2,7 @@
 from datetime import datetime, timedelta
 import copy
 from age_runtime.mythos import spatial, npc_time, continuity
+from age_runtime.core import dxd_injury
 
 def pending(state, nid):
     return next((e for e in state.get("npc_travel", []) if e["npc"] == nid and e["status"] == "traveling"), None)
@@ -45,7 +46,7 @@ def resolve(state, rules, cursor):
         if e["status"] != "traveling" or datetime.fromisoformat(e["due"]) > cursor:
             continue
         npc, cfg = state["npcs"][e["npc"]], rules["npcs"][e["npc"]]
-        if (npc["location"] != e["origin"] or npc["activity"]["status"] != "awake"
+        if (dxd_injury.incapacitated(npc.get("injury")) or npc["location"] != e["origin"] or npc["activity"]["status"] != "awake"
                 or continuity.blocked(state, cfg) or not all(f in state["flags"] for f in cfg.get("requires_flags", []))):
             e["status"] = "interrupted"
         else:

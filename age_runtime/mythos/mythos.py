@@ -357,6 +357,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
     npc_agenda.validate(rules)
     settlement_activity.validate(rules)
     incidental_people.validate(rules)
+    from age_runtime.mythos import npc_injury
+    npc_injury.initialize(state, rules)
     npc_time.initialize(state, rules)
     npc_agenda.initialize_presence(state, rules)
     npc_agenda.observe_boundary(state, rules)
@@ -370,7 +372,8 @@ def npc_available(state, rules, action):
     npc = state["npcs"][nid]
     cfg = rules["npcs"][nid]
     destination = action.get("location")
-    return (not npc_travel.pending(state, nid)
+    return (not dxd_injury.incapacitated(npc.get("injury"))
+            and not npc_travel.pending(state, nid)
             and npc.get("activity", {}).get("status") != "asleep"
             and not continuity.blocked(state, cfg)
             and all(f in state["flags"] for f in cfg.get("requires_flags", []))
@@ -635,6 +638,8 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
             boundary = dxd_magic_effects.next_boundary(
                 pc["magic"].get("effects", []), cursor, boundary)
         boundary = timed_details.next_boundary(state, cursor, boundary)
+        from age_runtime.mythos import npc_injury
+        boundary = npc_injury.next_boundary(state, cursor, boundary)
         boundary = npc_time.next_boundary(state, cursor, boundary)
         boundary = npc_travel.next_boundary(state, cursor, boundary)
         if "narrative_events" in state:
@@ -689,6 +694,7 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
         cursor += timedelta(seconds=actual)
         state["time"] = cursor.isoformat()
         npc_time.advance(state, rules, actual, engaged=engaged)
+        npc_injury.advance(state, actual)
         narrative_events.advance_time(state, rules, actual)
         visible_events = advance_events(state, rules, cursor, in_transit=mode == "travel")
         narrative_events.advance_exposure(state, rules, actual, mode)

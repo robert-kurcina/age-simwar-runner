@@ -3,6 +3,7 @@ from datetime import datetime
 import copy
 
 from age_runtime.mythos import npc_travel, spatial
+from age_runtime.core import dxd_injury
 
 
 def validate(rules):
@@ -46,11 +47,12 @@ def projection(state, rules):
     result = {}
     for nid, windows in sorted(rules.get("npc_agendas", {}).items()):
         npc = state["npcs"][nid]
-        routine = expected(windows, now)
+        incapacitated = dxd_injury.incapacitated(npc.get("injury"))
+        routine = None if incapacitated else expected(windows, now)
         travel = npc_travel.pending(state, nid)
         pending = any(e["npc"] == nid and e["status"] == "scheduled"
                       for e in state.get("timed_detail_events", []))
-        constraints = []
+        constraints = ["physical_incapacity"] if incapacitated else []
         if npc.get("activity", {}).get("status") == "asleep":
             constraints.append("asleep")
         if travel:
@@ -107,7 +109,7 @@ def observe_boundary(state, rules, *, engaged=None):
         npc = state["npcs"][nid]
         if "offscreen_since" not in npc:
             continue
-        blocked = (nid == engaged or npc["location"] is None
+        blocked = (dxd_injury.incapacitated(npc.get("injury")) or nid == engaged or npc["location"] is None
                    or npc["location"] == state["location"]
                    or npc.get("activity", {}).get("status") != "awake"
                    or npc.get("activity_plan") or npc_travel.pending(state, nid)

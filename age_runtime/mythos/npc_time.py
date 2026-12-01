@@ -72,6 +72,9 @@ def lifecycle(state, rules, request, npc_available, text):
     if not isinstance(nid, str) or nid not in state["npcs"]:
         raise ValueError("unknown NPC")
     npc = state["npcs"][nid]
+    from age_runtime.core import dxd_injury
+    if dxd_injury.incapacitated(npc.get("injury")):
+        raise ValueError("physical incapacity prevents NPC lifecycle activity")
     location, clock = npc["location"], npc["activity"]
     if location is None:
         raise ValueError("NPC lifecycle requires established anchor")
@@ -236,7 +239,10 @@ def advance_abstract(state, rules, start, end, engaged=None):
 
 
 def next_boundary(state, cursor, finish):
+    from age_runtime.core import dxd_injury
     for npc in state["npcs"].values():
+        if dxd_injury.incapacitated(npc.get("injury")):
+            continue
         plan = npc.get("activity_plan")
         if plan:
             end = datetime.fromisoformat(plan["until"])
@@ -268,7 +274,10 @@ def advance(state, rules, seconds, engaged=None):
     # No assumed safe rest during unknown off-screen activity. The default
     # awake assumption is explicit scenario policy, not an occupation schedule.
     end = datetime.fromisoformat(state["time"])
+    from age_runtime.core import dxd_injury
     for nid, npc in sorted(state["npcs"].items()):
+        if dxd_injury.incapacitated(npc.get("injury")):
+            continue
         clock, concerns, attrs = npc["activity"], npc["concerns"], npc["dxd_attributes"]
         seed = f"{state['seed']}:npc:{nid}"
         remaining = seconds
