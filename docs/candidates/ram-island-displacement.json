@@ -1,5 +1,5 @@
 {
-  "status": "Review-only draft-4; not registered or admitted. Opening Shift carrier and destination premise require explicit author review.",
+  "status": "Review-only draft-5; native executable skill review applied; opening premise and admission require explicit author approval.",
   "assumptions": [
     "Source review: SH44SER 17_T-Shifting_Q-Shifting.md at d326c7f41646e9ffd3971af8fd41dd3f7955f8e4, blob b3f0300379a3ff63c10bea8860d0d10cea1e4547. One completed bounded technological Q-Shift preserves the travelers and skiff, not a transported piece of the origin Frame. No repeatability, active Gate, duplicate person, automatic Discordance or return permission.",
     "Opening displacement is an authored proposal, not an established canonical incident. Actual carrier, trigger and destination compatibility require author review. Destination resembles the remembered coastline but has independent history; precise Frame identifiers and historical geography remain provisional.",
@@ -8,12 +8,13 @@
     "The station/harbor layout and record details are fictional abstractions. No new traversal resolver. Native character data reused from reviewed fixtures, not a complete current Core DXD character generation audit. Local shelter and joint inquiry are agreements only, not completed rescue.",
     "Draft-2 maritime episode: fictional destination tender, shallow shoal, fog, existing local warning board and crew recognition; not actual Ram Island geography, historical incident or navigational instructions. Ward explicitly permits the limited warning activity. Tender approach begins at 09:00, grounding clock at 10:00 unless actual diversion occurs. Warning response takes ten minutes; Warning must finish before 09:50 (reviewed conservative cutoff), so response cannot coincide with grounding; the runtime snapshots eligible clocks at a shared boundary. No automatic harm, sinking, rescue or replacement catastrophe. Grounding/diversion observations and assistance receipt are local earned facts. The harbor office is on the same fictionalized dry-land island network, not an assumed walk to the mainland.",
     "Draft-3: Teresa and Lucia, remembered address and incompatible destination reply are fictional authored material. Existing local communications are abstract; no cross-Frame messages or actual historical directory asserted. Matteo's agreement is required for submitting his personal address inquiry. The player may read the reply without Matteo learning it; actual dialogue action is separate. NPC travel uses reviewed dry-land topology and a GM-established independent decision, not automatic travel or a player command. Ordinary record-taking creates neither proof nor police authority. Prior tender pressure wording removed because scene pressure only supports positive flag conditions and would remain stale after diversion or grounding.",
-    "Draft-4: Ward's personal recollection of the appointment season is authored destination testimony, not evidence of the origin uncle's fate. His separate willingness to listen is ordinary voluntary conversation, not adoption, identity recognition, or a mechanical relationship award. Pinned traversal review supports a completed envelope including both travelers and occupied craft; the proposed nonhuman technological carrier and actual trigger remain unapproved, with no assumed reusable device or precise coordinate."
+    "Draft-4: Ward's personal recollection of the appointment season is authored destination testimony, not evidence of the origin uncle's fate. His separate willingness to listen is ordinary voluntary conversation, not adoption, identity recognition, or a mechanical relationship award. Pinned traversal review supports a completed envelope including both travelers and occupied craft; the proposed nonhuman technological carrier and actual trigger remain unapproved, with no assumed reusable device or precise coordinate.",
+    "Draft-5 native skill review: Observation -> Investigate (difficult evidence, not generic sight); Interview -> Persuade (voluntary requests for cooperation, not fact acquisition); Station keeping -> Seafaring (judgment of vessel approach and timing of an authorized maritime warning, not general lighthouse engineering); Reasoning retained for evidence synthesis. Preserve levels, Attributes, test TNs and action timing. Do not infer professional credentials from Skill ownership. Mechanical-only curated NPC profiles remain sufficient for present ordinary testimony; elaborate source-backed NPC Skills only when consequential adjudication requires them."
   ],
   "story": {
     "story_config": {
       "title": "The Keeper at Ram Island — The Unfamiliar Light",
-      "version": "review-draft-4",
+      "version": "review-draft-5",
       "setting": {
         "time_period": "1926-08-28",
         "location": "Fictionalized Ram Island and adjacent harbor, destination Frame",
@@ -159,7 +160,7 @@
       }
     },
     "dxd": {
-      "provenance": "Provisional curated ordinary-human adaptation of legacy Ram Island; no inherited powers or quantified transformation.",
+      "provenance": "Curated ordinary-human adaptation of legacy Ram Island; executable Skills reviewed against Core DXD Book IV at aae10981c202c608ac2d458b6ec072500071f616. No inherited powers or quantified transformation. Body and Attribute values remain curated existing runtime inputs; no full native chargen qualification asserted.",
       "attributes": {
         "CCA": 8,
         "RCA": 8,
@@ -172,9 +173,9 @@
         "FOR": 8
       },
       "skills": {
-        "Observation": 2,
-        "Station keeping": 2,
-        "Interview": 1,
+        "Investigate": 2,
+        "Seafaring": 2,
+        "Persuade": 1,
         "Reasoning": 1
       },
       "traits": {},
@@ -424,7 +425,7 @@
         ],
         "test": {
           "attribute": "PRE",
-          "skill": "Interview",
+          "skill": "Persuade",
           "tn": 7,
           "significance": "important",
           "decision": true,
@@ -449,7 +450,7 @@
         ],
         "test": {
           "attribute": "PRE",
-          "skill": "Interview",
+          "skill": "Persuade",
           "tn": 7,
           "significance": "important",
           "decision": true,
@@ -510,7 +511,7 @@
       },
       {
         "id": "display_tender_warning",
-        "label": "Display the authorized station warning from the lookout",
+        "label": "Judge the tender's approach and display the authorized warning",
         "location": "Lighthouse",
         "minutes": 10,
         "interval_seconds": 600,
@@ -529,12 +530,12 @@
         ],
         "test": {
           "attribute": "KNO",
-          "skill": "Station keeping",
+          "skill": "Seafaring",
           "tn": 7,
           "significance": "important",
           "decision": true
         },
-        "failure_observation": "You have not successfully displayed the agreed warning. The tender continues its approach.",
+        "failure_observation": "You have not successfully timed and displayed the agreed warning for the approaching tender. It continues its approach.",
         "available_until": "1926-08-28T09:49:59"
       },
       {
