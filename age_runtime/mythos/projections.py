@@ -38,6 +38,8 @@ def rendering_contract(state, rules=None):
             "Distinguish perceived behavior from the Pivoton's interpretation and private NPC interiority; "
             "default to PC-scoped perception, with non-material privileged interiority only under an explicitly "
             "agreed viewpoint. Do not leak hidden facts, infer PC feelings or decisions, or invent consequential events. "
+            "Honor Genre Fidelity without Adjudicative Bias: realize the reviewed genre through grounded circumstances "
+            "and prose, never by manipulating adjudication or predetermined outcomes. Pivoton centrality confers no immunity. "
             "Use proportionate prose; routine actions may be brief. Before release, privately review paragraph cohesion, "
             "character voice, dialogue punctuation and attribution, paragraph packing, perceptual and emotional continuity, "
             "viewpoint, committed outcomes and player agency. Revise the rendered passage, not the resolved state. "
@@ -50,7 +52,12 @@ def rendering_contract(state, rules=None):
                 "Use perceivable cues and actual mechanisms, exposure and native authority. Do not invent an injury, "
                 "infection, unseen cause or PC feeling to increase discomfort. Vary intensity and preserve earned relief, "
                 "prevention, competent action and withdrawal. Quiet turns need no fresh anomaly. Do not force escalating "
-                "graphicness, moral guilt, catastrophe or a replacement threat. No horror labels, quotas or automatic Tests."
+                "graphicness, moral guilt, catastrophe or a replacement threat. No horror labels, quotas or automatic Tests. "
+                "Progressive Adversity and Protagonist Mortality: sustain compounding established pressures and "
+                "diminishing margins of safety where causally warranted. Characters may suffer, incur irreversible "
+                "loss, fail catastrophically or die. Preserve legitimate survival, early withdrawal, recovery and "
+                "successful prevention. Never manipulate Tests, clocks or consequences to guarantee suffering or defeat. "
+                "Stack circumstances against the characters, not adjudication against the player."
                 if (rules or {}).get("setting") == "Fear!" else ""
             )
         ),
