@@ -85,3 +85,43 @@ class CastineDisplacementTests(unittest.TestCase):
             self.assertFalse(ending["ending"]["record_review_requested"])
             self.assertFalse(ending["ending"]["intake_copy"])
             mythos.verify(ending)
+
+    def test_practical_relief_distinguishes_collection_delivery_and_room_loss(self):
+        with patch.object(mythos, "load", self.load):
+            start = mythos.initial(self.sid, 17)
+            state = mythos.step(start, "ask_shelter_needs")
+            state = mythos.step(state, "collect_dry_blanket")
+            self.assertIn("blanket_collected", state["flags"])
+            self.assertNotIn("blanket_delivered", state["flags"])
+            common = copy.deepcopy(state)
+            helped = mythos.step(state, "deliver_dry_blanket")
+            self.assertIn("blanket_delivered", helped["flags"])
+            self.assertNotIn("limited_consent", helped["flags"])
+            self.assertNotIn("review_requested", helped["flags"])
+            helped = mythos.step(helped, "move:Higgins General Store")
+            for _ in range(3):
+                helped = mythos.step(helped, "wait:120")
+            self.assertIn("dry_room_unavailable", helped["flags"])
+            self.assertNotIn("room_loss_observed", helped["flags"])
+            helped = mythos.step(helped, "ask_room_status")
+            helped = mythos.step(helped, "depart")
+            self.assertTrue(helped["ending"]["blanket_delivered"])
+            self.assertTrue(helped["ending"]["room_loss_observed"])
+            self.assertFalse(helped["ending"]["review_confirmed"])
+            mythos.verify(helped)
+
+            # Collection alone is not delivery. Late relief remains possible.
+            late = common
+            for _ in range(3):
+                late = mythos.step(late, "wait:120")
+            self.assertIn("dry_room_unavailable", late["flags"])
+            self.assertNotIn("blanket_delivered", late["flags"])
+            withdrew = mythos.step(late, "depart")
+            self.assertTrue(withdrew["ending"]["blanket_collected"])
+            self.assertFalse(withdrew["ending"]["blanket_delivered"])
+            mythos.verify(withdrew)
+            late = mythos.step(late, "deliver_dry_blanket")
+            late = mythos.step(late, "depart")
+            self.assertTrue(late["ending"]["blanket_delivered"])
+            self.assertFalse(late["ending"]["review_confirmed"])
+            mythos.verify(late)
