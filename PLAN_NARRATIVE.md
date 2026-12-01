@@ -22,6 +22,10 @@ Status: WIP (P1) — 2026-11-30. Shared constraints, priority levels, status voc
 | VI | DEFERRED P3 | Author-led usability refinement, accessibility, responsiveness, reliable save/resume, error recovery, scoped authorization and delivery. |
 | VII | DEFERRED P4 | Grand Tactical is optional and separate, lowest priority; see master gate. |
 
+### Wish List — deferred product capabilities (author-approved 2026-11-30)
+
+AGE is an experimental validation of key architectural and gameplay concepts, not a feature-complete RPG product. These ideas have no assigned implementation phase, priority, delivery commitment or Phase II/III acceptance dependency: four selectable Pivotons per adventure; optional Minor NPC participation by unselected characters; Name and Sex personalization; Roll Your Own; portable DXD character record; dxd-chargen import; generalized character/scenario-role binding; and interactive character selection. Preserve the existing Last Dry Road two-Pivoton experiment without generalizing its implementation merely for feature parity. The Seal Beneath the City requires one curated Pivoton only. Reopen a deferred feature only by explicit author decision after experimental qualification. Native rules, state authority, emergent choices, independent NPCs, continuity and representative gameplay remain the focus. Implement only demonstrated material capability gaps, not exhaustive coverage or product UX.
+
 ### Exclusive active Phase II queue — author-approved 2026-11-30
 
 This is the only operative narrative implementation queue for Phase II. All dated checkpoints and older NEXT/WIP tables below retain their historical wording for evidence; they neither reopen work nor authorize expansion. Only one bounded increment at a time.
