@@ -50,6 +50,9 @@ def project(view):
     # evidence need a separate qualification pass before trimming them.
     for key in ("project_results", "developments"):
         trim(result, key, key, lambda rows: _recent(rows, turn))
+    # Historical matrix events are available through full scoped recall.
+    trim(result.get("matrix", {}), "development_history", "matrix.development_history",
+         lambda rows: rows[-5:])
     # Keep all current claims and evidence sources; only superseded assessments
     # are reduced. Preserve the latest assessment including its provenance.
     for pid, prop in result.get("propositions", {}).items():
@@ -73,6 +76,15 @@ def project(view):
                   "before judging an older consequential matter. Absence is not evidence of nonexistence."
     }
     return result
+
+
+def developments_at_minute(view, minute):
+    """Exact read-only recall from the caller's full authorized view."""
+    current = view.get("minute", view.get("elapsed_minutes"))
+    if type(minute) is not int or not 0 <= minute <= current:
+        raise ValueError("invalid historical minute")
+    return deepcopy([r for r in view.get("matrix", {}).get("development_history", [])
+                     if r["minute"] == minute])
 
 
 def orders_at_turn(view, turn):

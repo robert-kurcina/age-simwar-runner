@@ -40,7 +40,7 @@ def prompt(packet):
         "prerequisites and respect owned balances. Distinguish intended contribution "
         "from actual outcome. Return empty orders if unresolved, conditional, unsupported "
         "or ambiguous; explain why, including any older evidence that needs retrieval. "
-        "Do not assume omitted history never occurred. Do not convert an unsupported part of an instruction "
+        "Treat recorded rulings as case-specific evidence, not reusable permission. Recheck current means, authority, timing and opposition; distinguish descriptive supersession from resolved material outcomes. Do not assume omitted history never occurred. Do not convert an unsupported part of an instruction "
         "into silent partial approval. No order is executed without confirmation.\n"
         + json.dumps(packet, ensure_ascii=False)
     )

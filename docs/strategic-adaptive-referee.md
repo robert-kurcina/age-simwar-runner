@@ -131,3 +131,7 @@ scheduler, generic effect language, exhaustive economic/population simulation,
 mandatory faction promotion, narrative Spotlight mechanics or cross-scale
 integration. Preserve the current independent Narrative and Strategic
 acceptance gate, deferred service scope and Grand Tactical authorization.
+
+### III.S4b scoped continuity pilot
+
+Full actor-local institutional recall now retains historical matrix dependent-event outcomes, including exact realized ledger changes within current visibility. Routine inference retains the latest five records; exact minute recall is available from the full authorized view. Existing reviewed orders and descriptive establishment remain separate authorities. Reassess old rulings against current conditions; do not infer consent or reusable permissions. The synthetic test checks serialized replay, old-order recall, explicit descriptive supersession, scope isolation and rejected unsupported orders. This does not establish semantic consistency of free-form LLM judgments, or independent experiential qualification. No new record type.
