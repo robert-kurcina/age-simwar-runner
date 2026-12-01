@@ -305,8 +305,10 @@ class NarrativeConsolidationTests(unittest.TestCase):
                 continue
             self.assertNotIn("compare_catch_and_landing",
                              {a["id"] for a in mythos.options(s, rules)})
-            for _ in range(2):
-                s = mythos.step(s, "wait:120")
+            # Catch work ends at 08:40; inspect after the 11:00 fouling
+            # but before the independent 13:00 platform collapse.
+            s = mythos.step(s, "wait:120")
+            s = mythos.step(s, "wait:30")
             s = mythos.step(s, "examine_fouled_landing")
             if "landing_pattern" not in s["flags"]:
                 continue
@@ -328,6 +330,15 @@ class NarrativeConsolidationTests(unittest.TestCase):
             self.assertNotIn("ecological_account_basis", s["flags"])
             self.assertIn("advise_vane_landing",
                           {a["id"] for a in mythos.options(result, rules)})
+            # Counterfactual from the same recorded evidence: waiting past
+            # collapse closes prevention, but does not erase earlier evidence.
+            late = mythos.step(result, "wait:120")
+            self.assertIn("lower_landing_failed", late["flags"])
+            self.assertIn("landing_pattern", late["flags"])
+            self.assertIn("ecological_account_basis", late["flags"])
+            self.assertNotIn("advise_vane_landing",
+                             {a["id"] for a in mythos.options(late, rules)})
+            mythos.verify(late)
             mythos.verify(s)
             # Complete the ecological route without acquiring the original
             # missing-person or tide evidence. No synthetic state mutation.
@@ -417,10 +428,16 @@ class NarrativeConsolidationTests(unittest.TestCase):
     def test_boothbay_warning_does_not_establish_physical_contact(self):
         story, rules = mythos.load("boothbay-expanded")
         warning = rules["danger_beats"]["beat:pack_warning"]
-        for approach in warning["approaches"].values():
+        # Warning/avoidance does not establish physical contact. The only
+        # reviewed exception is a deliberately chosen close confrontation.
+        self.assertEqual(set(warning["approaches"]),
+                         {"withdraw", "read_posture", "unnoticed_withdrawal", "drive_off"})
+        for key, approach in warning["approaches"].items():
             self.assertEqual(approach.get("resolved_injury_on_dof",
-                                         warning.get("resolved_injury_on_dof", 0)), 0)
+                                         warning.get("resolved_injury_on_dof", 0)),
+                             6 if key == "drive_off" else 0)
             self.assertNotIn("contact_attack", approach)
+        self.assertEqual(warning["approaches"]["drive_off"]["test"]["attribute"], "CCA")
         self.assertNotIn("beat:pack_disengage", rules["danger_beats"])
         self.assertNotIn("approach_pack_cover", {a["id"] for a in rules["actions"]})
         state = mythos.initial("boothbay-expanded", 42)
