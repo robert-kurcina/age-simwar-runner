@@ -8,13 +8,12 @@
         "id": "gen_platform_strain",
         "at": "1926-08-28T08:01:00",
         "grant": [
-          "gen_strain",
-          "gen_route_hazard"
+          "gen_strain"
         ]
       },
       {
         "id": "gen_search_lead",
-        "at": "1926-08-28T09:30:00",
+        "at": "1926-08-28T09:32:00",
         "grant": [
           "gen_lead"
         ]
@@ -148,7 +147,7 @@
           "received": "gen_received",
           "deferred": "gen_deferred",
           "dispatched": "gen_dispatched",
-          "hazard": "gen_route_hazard",
+          "hazard": "gen_collapse",
           "warning_received": "gen_warned",
           "complication": "gen_stranded",
           "safe_return": "gen_returned",
