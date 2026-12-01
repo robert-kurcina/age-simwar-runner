@@ -28,3 +28,7 @@ Prepare distinct causal histories including local success with unresolved wider 
 ## Exit and non-goals
 
 Four reviewed playable Fear! adventures with distinct dramatic identities, meaningful complete contrasting trajectories and documented limitations, followed by the single Sarna Len slice. No claim of current playable admission for Last Dry Road; recovery-rule interpretation remains pending. Ram Island and Castine remain legacy until revised and reviewed. No claim of actual model literary competence, universal Metacycle simulation or production AAA assets. The strategic track and service gates are unchanged.
+
+## Phase II.F2 source review and causal candidates
+
+See [four extraordinary causal design candidates](fear-causal-design-candidates.md) for pinned traversal review, concrete scenario premises, human consequences, limits and unresolved capability decisions. These are proposals rather than executable events. Prefer bounded affected people and local outcomes over city-scale simulation.
