@@ -149,7 +149,9 @@ def objective(state, rules, request, npc_available, text):
 
 def active_objective(state, nid, oid):
     goal = project(state).get(oid) if isinstance(oid, str) else None
-    return bool(goal and goal["npc"] == nid and goal["status"] == "active")
+    from age_runtime.core import dxd_injury
+    return bool(goal and goal["npc"] == nid and goal["status"] == "active"
+                and not dxd_injury.incapacitated(state["npcs"][nid].get("injury")))
 
 
 def objective_link(state, nid, request):
@@ -188,6 +190,9 @@ def modifiers(state, rules, nid, spec, significance):
     gathered = dxd_modifiers.gather(npc["dxd_attributes"], npc["skills"], npc["dxd_traits"], spec, player=False)
     mods = dxd_modifiers.totals(gathered)
     condition = dxd_conditions.penalty_dice(npc["concerns"], decision=spec.get("decision", False))
+    from age_runtime.core import dxd_injury
+    if "injury" in npc:
+        condition += dxd_injury.penalty_dice(npc["injury"])
     policy = rules["npc_agency"]["favor"]
     favor = dxd.automatic_favor(available=npc["favor"], maximum=policy["maximum"],
                                significance=significance, desired=policy["desired"])
