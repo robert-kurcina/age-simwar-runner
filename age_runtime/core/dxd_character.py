@@ -157,6 +157,12 @@ def derive(attributes, body, *, affinity_optional=False, property_rules="legacy"
         if affinity not in critical or rolls[affinity] != max(rolls[k] for k in critical):
             raise ValueError("Affinity must be highest original critical Attribute")
         zed = rolls[affinity]
+    # Explicit source-reviewed ZED offsets are opt-in. Preserve old snapshots
+    # and the Fear! neutral placeholder when no Affinity is selected.
+    if "zed_adjustment" in body:
+        if affinity is None:
+            raise ValueError("ZED adjustment requires actual Affinity")
+        zed += dxd._int(body["zed_adjustment"], "ZED adjustment")
     # Exact signed arithmetic, truncate completed Walk and Run formulas.
     adj = dxd.attribute_dm(attributes["STR"]) + dxd.attribute_dm(attributes["REF"]) - dxd.attribute_dm(siz)
     def trunc_div(n, d):
