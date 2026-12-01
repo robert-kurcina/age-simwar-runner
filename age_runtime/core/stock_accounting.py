@@ -16,10 +16,16 @@ def validate(s):
     if not isinstance(accounts, dict) or not accounts or not isinstance(actions, dict) or not isinstance(flows, list):
         raise ValueError("invalid stock accounting fields")
     if any(k in s for k in ("economy_projects", "capacity_actions", "funding_reserves",
-                            "resource_transfers", "agreements", "dynamic_negotiation",
+                            "resource_transfers", "agreements",
                             "event_templates", "service_restoration", "community_assistance",
-                            "civic_agreement", "assistance_capacity", "permission_terms")):
+                            "civic_agreement", "assistance_capacity")):
         raise ValueError("stock accounting cannot mix legacy fulfillment writers yet")
+    # Permission-only negotiation has no balance writer. Transfer settlement
+    # and legacy projects remain excluded; no permission implies a matrix effect.
+    if ("dynamic_negotiation" in s or "permission_terms" in s) and not (
+            s.get("dynamic_negotiation") is True and s.get("permission_terms")
+            and s.get("matrix_effects")):
+        raise ValueError("accounted negotiation requires reviewed matrix permissions")
     used = reserve_keys(s)
     external = {e["key"] for e in s["events"]} | {k for e in s.get("dependent_events", []) for k in e["updates"]}
     for aid, a in accounts.items():
