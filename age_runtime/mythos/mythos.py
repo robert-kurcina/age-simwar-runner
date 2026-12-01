@@ -322,6 +322,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
     native_float.validate(rules)
     from age_runtime.mythos import native_dispel
     native_dispel.validate(rules)
+    from age_runtime.mythos import native_items
+    native_items.validate(rules)
     if "native_magic" in rules:
         # Reviewed opt-in only. No magic for neutral Fear! ZED placeholders.
         config = rules["native_magic"]
@@ -1037,6 +1039,9 @@ def finish_resolved_action(state, rules, action, a, proposal, primary_result, su
     npc = state["npcs"].get(a.get("npc"))
     activity_observers = set(activity_observers)
     support_result = None
+    if success and rules.get("native_items"):
+        from age_runtime.mythos import native_items
+        native_items.complete(state, rules, action)
     if success and a.get("ameliorative"):
         from age_runtime.mythos import morale_support
         support_result = morale_support.apply_recovery(state, a)
@@ -1206,6 +1211,14 @@ def _apply_narrative(state, rules, request):
             state["ending"] = ending_projection(state, rules, "character_death", "dispel_magic")
         else:
             pacing.reconcile_scene(state, rules)
+    elif isinstance(request, dict) and request.get("kind") == "activate_radiance":
+        from age_runtime.mythos import native_items
+        entry = native_items.execute(state, rules, request, activity_segment, establishment.local_entities)
+        state["last_result"] = {"action": "activate_radiance", "success": entry["completed"]}
+        if entry.get("interruption"):
+            state["last_result"]["interrupted"] = entry["interruption"]
+        if state["dxd"].get("injury") and dxd_injury.projection(state["dxd"]["injury"])["status"] == "dead":
+            state["ending"] = ending_projection(state, rules, "character_death", "activate_radiance")
     elif isinstance(request, dict) and request.get("kind") == "leverage_exposure":
         from age_runtime.mythos import pc_leverage
         pc_leverage.expose(state, rules, request)
