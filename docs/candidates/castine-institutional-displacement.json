@@ -4,7 +4,8 @@
     "Independent receiving Frame, fictionalized local geography and institutional procedures. Proposed completed pre-opening GQ crossing of several people; no active Gate or runtime Shift, no asserted exact coordinates or closure mechanism. PC has not Shifted. The specific missing person and displaced Imogen are not established as the same individual.",
     "Retain legacy case, named actors and 1927 setting but not supernatural transformation, predetermined guilt, compulsory ritual, fixed route or prescribed emotion. All new testimony and local intake facts are authored scenario proposals, not historical claims.",
     "Public inspection restriction at noon is authored local administrative behavior, not a claim of real historical legal authority. Existing copies remain; no detention, confiscation, legal finding, rescue or mandatory disclosure.",
-    "Core DXD native Investigate 2 and Persuade 2 replace legacy aliases. Existing curated profiles retained for legacy actors with broad Core Trade names; Imogen is newly curated. No complete chargen, derivation or NPC professional-package audit."
+    "Core DXD native Investigate 2 and Persuade 2 replace legacy aliases. Existing curated profiles retained for legacy actors with broad Core Trade names; Imogen is newly curated. No complete chargen, derivation or NPC professional-package audit.",
+    "Trade changes require reselecting Affinity among eligible original critical Attributes: Ree and Pike use POW. The woman at the shelter is not publicly identified as the missing person by the GM. Record and consented-account submissions are independently available; the shared receipt acknowledges a request, not a separate determination for every later submission."
   ],
   "story": {
     "story_config": {
@@ -74,7 +75,7 @@
           },
           {
             "name": "Imogen Vane",
-            "role": "Missing woman sought by the investigator",
+            "role": "Woman at the temporary shelter",
             "motivation": "Choose her own residence and retain control of disclosure of her institutional history. She wants ordinary work and safety rather than a return to confinement.",
             "secret": "A displaced individual with her own continuous history; her resemblance to the client photograph does not establish that she is the particular woman sought.",
             "attributes": {},
@@ -207,7 +208,7 @@
       },
       "imogen": {
         "source_name": "Imogen Vane",
-        "public_role": "Missing woman sought by the investigator",
+        "public_role": "Woman at the temporary shelter",
         "location": "Backwoods Shantytown",
         "known_topics": [
           "imogen_account"
@@ -387,7 +388,7 @@
           "stature": 50,
           "build": 52,
           "trade": "Service",
-          "affinity": "CCA",
+          "affinity": "POW",
           "attribute_rolls": {
             "CCA": 9,
             "RCA": 8,
@@ -438,7 +439,7 @@
           "stature": 49,
           "build": 49,
           "trade": "Service",
-          "affinity": "PRE",
+          "affinity": "POW",
           "attribute_rolls": {
             "CCA": 6,
             "RCA": 6,
@@ -501,12 +502,12 @@
         "grant": [
           "martha_account"
         ],
-        "discovery": "Martha reports offering temporary supplies to several unfamiliar people. She says a woman at the shelter resembles the missing woman's photograph, but she does not know whether they are the same person.",
+        "discovery": "Martha reports offering temporary supplies to several unfamiliar people. After seeing your photograph, she says a woman at the shelter resembles the missing woman, but she does not know whether they are the same person.",
         "npc": "martha"
       },
       {
         "id": "meet_imogen",
-        "label": "Speak with the woman who calls herself Imogen",
+        "label": "Speak with the woman at the shelter",
         "location": "Backwoods Shantytown",
         "minutes": 20,
         "interval_seconds": 600,
@@ -596,9 +597,6 @@
         "npc": "sheriff",
         "requires_flags": [
           "intake_copy"
-        ],
-        "excludes_flags": [
-          "review_requested"
         ]
       },
       {
@@ -616,9 +614,6 @@
         "npc": "sheriff",
         "requires_flags": [
           "limited_consent"
-        ],
-        "excludes_flags": [
-          "review_requested"
         ]
       },
       {
