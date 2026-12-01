@@ -148,3 +148,23 @@ class RamIslandDisplacementTests(unittest.TestCase):
             self.assertFalse(alternate["ending"]["household_reply_read"])
             self.assertFalse(alternate["ending"]["matteo_reply_shared"])
             mythos.verify(alternate)
+
+    def test_ward_personal_history_is_optional_and_not_origin_proof(self):
+        with patch.object(mythos, "load", self.load):
+            state = mythos.initial(self.sid, 17)
+            state = mythos.step(state, "meet_keeper")
+            state = mythos.step(state, "compare_letter")
+            self.assertNotIn("ward_personal_account", state["flags"])
+            before = copy.deepcopy(state)
+            state = mythos.step(state, "ask_ward_personal_history")
+            self.assertIn("ward_personal_account", state["flags"])
+            self.assertNotIn("displacement_hypothesis", state["flags"])
+            self.assertEqual(state["relationships"], before["relationships"])
+            self.assertNotIn("shelter_agreed", state["flags"])
+            ending = mythos.step(state, "depart")
+            self.assertTrue(ending["ending"]["ward_personal_account"])
+            self.assertFalse(ending["ending"]["displacement_hypothesis"])
+            mythos.verify(ending)
+            alternative = mythos.step(before, "depart")
+            self.assertFalse(alternative["ending"]["ward_personal_account"])
+            mythos.verify(alternative)
