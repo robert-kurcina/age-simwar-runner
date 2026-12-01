@@ -307,6 +307,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
                 profile["concerns"]["capacity"]["resilience"] += profile.get("skills", {}).get("Grit", 0)
                 if rules.get("intrinsic_psychology"):
                     dxd_psychology.initialize_intrinsic(profile["concerns"], profile["dxd_traits"])
+    from age_runtime.mythos import native_identify
+    native_identify.validate(rules)
     if "native_magic" in rules:
         # Reviewed opt-in only. No magic for neutral Fear! ZED placeholders.
         config = rules["native_magic"]
@@ -1156,7 +1158,10 @@ def _apply_narrative(state, rules, request):
                                pending["activity_observers"], record_history=False)
         state["history"].append({"narrative": copy.deepcopy(request)})
         return
-    if isinstance(request, dict) and request.get("kind") == "leverage_exposure":
+    if isinstance(request, dict) and request.get("kind") == "identify_magic":
+        from age_runtime.mythos import native_identify
+        native_identify.execute(state, rules, request, activity_segment)
+    elif isinstance(request, dict) and request.get("kind") == "leverage_exposure":
         from age_runtime.mythos import pc_leverage
         pc_leverage.expose(state, rules, request)
     elif isinstance(request, dict) and request.get("kind") == "drama_award":

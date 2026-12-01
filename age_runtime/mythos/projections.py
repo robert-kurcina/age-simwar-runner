@@ -128,6 +128,8 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
             state["character_profiles"]["pc"], living=magic["living"],
             inventory=[item for item in state["inventory"] if not item.startswith(("$", "Flask"))])
         scene_view["magic_rads"] = magic["rads"]
+        from age_runtime.mythos import native_identify
+        scene_view["magical_identifications"] = native_identify.public_projection(state)
     if "activity" in state["dxd"]:
         clock = state["dxd"]["activity"]
         scene_view["activity"] = {k: clock[k] for k in ("status", "awake_seconds", "limit_seconds", "overdue_seconds", "sleep_seconds", "required_sleep_seconds", "activity", "pending_sleep_seconds")}
@@ -182,7 +184,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     # Keep complete authoritative history in the checkpoint, not every prompt.
     recent = {k: public[k] for k in ("scenario", "time", "location", "turn",
               "ending", "last_result", "condition", "resources", "revision", "choices")}
-    recent.update({k: public[k] for k in ("scene", "pacing", "activity", "event_pressure", "local_records", "danger", "emotional_commitments", "established_details", "narrative_agreements", "pc_objectives", "improvised_discoveries", "drama", "dice_options", "pending_test", "leverage", "capability_book", "magic_rads") if k in public})
+    recent.update({k: public[k] for k in ("scene", "pacing", "activity", "event_pressure", "local_records", "danger", "emotional_commitments", "established_details", "narrative_agreements", "pc_objectives", "improvised_discoveries", "drama", "dice_options", "pending_test", "leverage", "capability_book", "magic_rads", "magical_identifications") if k in public})
     if rules.get("voluntary_emphasis"):
         recent.update({k: public[k] for k in ("voluntary_emphasis", "character_emphasis_xp", "latest_emphasis_award")})
     if "fear_behavior" in public:
