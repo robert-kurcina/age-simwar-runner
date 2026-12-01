@@ -4,7 +4,7 @@ Not a world-state solver. The existing runtime remains authoritative.
 No admission, execution, inferred actor knowledge or automatic repair.
 """
 import copy
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from age_runtime.mythos import events, pattern_compiler
 
@@ -56,7 +56,7 @@ def _reachable(records):
         known = updated
 
 
-def _check_fixed_route(rules, records, binding):
+def _check_fixed_route(rules, records, binding, catastrophes):
     """Sufficient, intentionally narrow proof of dispatch-time stability.
 
     Hazard classification comes exclusively from dated events no later
@@ -71,7 +71,22 @@ def _check_fixed_route(rules, records, binding):
         if not sources or any(kind != "event" for kind, _ in sources):
             raise ValueError("rescue route and trigger require dated producers")
         return [dated[key] for _, key in sources]
-    if max(times(binding["hazard"])) > min(times(binding["trigger"])):
+    trigger_at = min(times(binding["trigger"]))
+    hazard = binding["hazard"]
+    # A generated catastrophe can classify a later route, but only when
+    # its failure deadline necessarily passes before the dated search trigger.
+    # A prevented failure never grants the disaster flag.
+    if hazard in catastrophes:
+        catastrophe = catastrophes[hazard]
+        expected = catastrophe["id"] + "_failure"
+        sources = [(kind, key) for kind, key, _, _, grants in records if hazard in grants]
+        if sources != [("clock", expected)]:
+            raise ValueError("dependent rescue requires exclusive catastrophe producer")
+        deadline = max(times(catastrophe["hazard"])) + timedelta(
+            seconds=catastrophe["failure"]["seconds"])
+        if deadline >= trigger_at:
+            raise ValueError("catastrophe classification must settle before search trigger")
+    elif max(times(hazard)) > trigger_at:
         raise ValueError("rescue hazard classification may occur after trigger")
 
 
@@ -138,9 +153,11 @@ def compose(rules, instances):
                     continue
                 raise ValueError("conflicting generated flag producer: " + flag)
 
+    catastrophes = {i["binding"]["disaster"]: i["binding"]
+                    for i in instances if i["kind"] == "catastrophe"}
     for instance in instances:
         if instance["kind"] == "rescue":
-            _check_fixed_route(merged, records, instance["binding"])
+            _check_fixed_route(merged, records, instance["binding"], catastrophes)
 
     # Two mutually excluding timed outcomes cannot generally be proved
     # exclusive under snapshot eligibility. Only the bounded rescue pair
