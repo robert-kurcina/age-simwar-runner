@@ -281,6 +281,16 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
                         "concerns": dxd_conditions.initial(derived["pc"]["attributes"]),
                         "inactive_major_attributes": {key: derived[key]["attributes"] for key in inactive_names},
                         "inactive_major_bodies": {key: derived[key] for key in inactive_names}}
+        if cfg.get("pml_concern_adjustments"):
+            if rules.get("setting") != "Sarna Len" or cfg["pml_concern_adjustments"] is not True:
+                raise ValueError("PML Concern adjustments require reviewed Sarna Len opt-in")
+            pml = bodies["pc"].get("pml")
+            if type(pml) is not int or pml < 1:
+                raise ValueError("PML Concern adjustments require explicit PML")
+            capacity = state["dxd"]["concerns"]["capacity"]
+            capacity["endurance"] += pml // 2
+            capacity["resilience"] += pml // 2
+            capacity["recovery_rate"] += pml // 3
         if rules.get("drama_dice"):
             if "pacing" not in state:
                 raise ValueError("Drama Dice require Scene and Spotlight pacing")
