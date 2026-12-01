@@ -360,7 +360,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     anchors = significance.projection(state, rules)
     if anchors is not None:
         packet["referee"]["dramatic_anchors"] = anchors
-    if rules.get("mystery_improvisation") and not state["ending"]:
+    if (rules.get("npc_agency") or rules.get("npc_objective_continuity")) and not state["ending"]:
         packet["referee"]["objective_adaptation_candidates"] = npc_agency.adaptation_candidates(state, rules)
     packet["referee"]["fidelity_review"] = fidelity_review(state)
     if compact:
@@ -575,7 +575,7 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
     anchors = significance.projection(state, rules)
     if anchors is not None:
         ref["dramatic_anchors"] = anchors
-    if rules.get("mystery_improvisation") and not state["ending"]:
+    if (rules.get("npc_agency") or rules.get("npc_objective_continuity")) and not state["ending"]:
         ref["objective_adaptation_candidates"] = npc_agency.adaptation_candidates(state, rules)
     ref["fidelity_review"] = fidelity_review(state)
     if compact:
