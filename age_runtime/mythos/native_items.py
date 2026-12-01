@@ -83,22 +83,30 @@ def project(state, entities):
             and entities[oid].get("lifecycle", "intact") == "intact"]
 
 
-def execute(state, rules, request, advance, entities):
-    if not isinstance(request, dict) or set(request) != {"kind", "object"} or request["kind"] != "activate_radiance":
-        raise ValueError("invalid Radiance request")
-    oid = request["object"]
+def available(state, rules, oid, entities):
     pc = state["dxd"]
     magic = pc.get("magic", {})
     spec = rules.get("native_items", {}).get(oid) if isinstance(oid, str) else None
     item = magic.get("items", {}).get(oid) if spec else None
     obj = entities(state).get(oid) if spec else None
-    if (not item or item["owner"] != "pc" or item["charges"] != 1
+    return not (not item or item["owner"] != "pc" or item["charges"] != 1
             or not obj or obj.get("custodian") != "pc" or obj.get("lifecycle", "intact") != "intact"
             or not any(e["object"] == oid for e in magic.get("identifications", []))
+            or magic.get("living", {}).get("current", 0) < 1
             or state["ending"] or state.get("pending_morale") or dxd_hitpoints.incapacitated(pc)
             or fear_behavior.constrained(state, rules) or pc.get("activity", {}).get("status") != "awake"
-            or datetime.fromisoformat(state["time"]) + timedelta(seconds=1) > datetime.fromisoformat(rules["end"])):
+            or datetime.fromisoformat(state["time"]) + timedelta(seconds=1) > datetime.fromisoformat(rules["end"]))
+
+
+def execute(state, rules, request, advance, entities):
+    if not isinstance(request, dict) or set(request) != {"kind", "object"} or request["kind"] != "activate_radiance":
+        raise ValueError("invalid Radiance request")
+    oid = request["object"]
+    if not available(state, rules, oid, entities):
         raise ValueError("Radiance unavailable")
+    pc = state["dxd"]
+    magic = pc["magic"]
+    item = magic["items"][oid]
     paid = dxd_magic.invoke_ordinary(magic["living"], {}, pc["concerns"], magic["rads"],
                                      base_ap=0, spell_level=1, flow=0, living_cost=1)
     magic.update(living=paid["living"], rads=paid["rads"], nonuse_seconds=0)
