@@ -1346,6 +1346,11 @@ def _apply_establishment(state, rules, request):
         raise ValueError("resolve pending Morale Test first")
     if state["ending"]:
         raise ValueError("session ended; further establishment unavailable")
+    if isinstance(request, dict) and set(request) == {"dramatic_timing_lock"}:
+        from age_runtime.mythos import events
+        events.lock_timing(state, rules, request["dramatic_timing_lock"])
+        state["history"].append({"establish": copy.deepcopy(request)})
+        return
     if isinstance(request, dict) and set(request) == {"dramatic_timing"}:
         from age_runtime.mythos import events
         events.timing_adjustment(state, rules, request["dramatic_timing"])
