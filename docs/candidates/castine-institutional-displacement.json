@@ -1,0 +1,932 @@
+{
+  "status": "Review-only draft-1; not registered or admitted. Exact opening mechanism and character identities require explicit author review.",
+  "assumptions": [
+    "Independent receiving Frame, fictionalized local geography and institutional procedures. Proposed completed pre-opening GQ crossing of several people; no active Gate or runtime Shift, no asserted exact coordinates or closure mechanism. PC has not Shifted. The specific missing person and displaced Imogen are not established as the same individual.",
+    "Retain legacy case, named actors and 1927 setting but not supernatural transformation, predetermined guilt, compulsory ritual, fixed route or prescribed emotion. All new testimony and local intake facts are authored scenario proposals, not historical claims.",
+    "Public inspection restriction at noon is authored local administrative behavior, not a claim of real historical legal authority. Existing copies remain; no detention, confiscation, legal finding, rescue or mandatory disclosure.",
+    "Core DXD native Investigate 2 and Persuade 2 replace legacy aliases. Existing curated profiles retained for legacy actors with broad Core Trade names; Imogen is newly curated. No complete chargen, derivation or NPC professional-package audit."
+  ],
+  "story": {
+    "story_config": {
+      "title": "The Salt-Stained Silence — The Disputed Names",
+      "version": "review-draft-1",
+      "setting": {
+        "time_period": "1927-11-02",
+        "location": "Fictionalized Castine, Maine, receiving Frame",
+        "atmosphere": "Institutional distrust, personal autonomy, refuge and contested identity"
+      },
+      "protagonist": {
+        "role": "Private investigator",
+        "background": "Former investigator dismissed after a disputed case; carries a client's photograph of Imogen Vane and an institutional ledger excerpt. The wrongful-conviction history is a role hook, not a prescribed emotional response.",
+        "starting_inventory": [
+          "Case file",
+          "Photograph of Imogen Vane",
+          "Institutional ledger excerpt",
+          "Railroad ticket stub"
+        ],
+        "default_attributes": {},
+        "default_traits": {}
+      },
+      "antagonists": {
+        "primary_threat": "Misidentification and exploitation of displaced individuals during institutional uncertainty",
+        "key_npcs": [
+          {
+            "name": "Martha Higgins",
+            "role": "General store proprietor",
+            "motivation": "Provide temporary practical help without ruining her business or exposing guests against their wishes.",
+            "secret": "Has offered temporary accommodation to unfamiliar arrivals, but cannot vouch for their histories.",
+            "attributes": {},
+            "traits": {},
+            "portrayal": {
+              "physical": "Keeps her apron tidy despite the crowded counter.",
+              "behavior": "Pauses to weigh competing demands before agreeing.",
+              "speech": "Practical, measured statements about supplies and obligations.",
+              "presentation": "Ordinary period-appropriate clothing where established."
+            }
+          },
+          {
+            "name": "Zebediah",
+            "role": "Trapper",
+            "motivation": "Protect vulnerable people and retain their freedom to decide where they go.",
+            "secret": "Claims a family relationship with Imogen; actual genealogy is not established by his testimony.",
+            "attributes": {},
+            "traits": {},
+            "portrayal": {
+              "physical": "Weathered face and work-worn hands.",
+              "behavior": "Stands apart when strangers arrive; watches the people he shelters.",
+              "speech": "Sparse, concrete answers; distinguishes personal recollection from hearsay.",
+              "presentation": "Ordinary period-appropriate clothing where established."
+            }
+          },
+          {
+            "name": "Regis 'Ree' Rourke",
+            "role": "Man sought in connection with the case",
+            "motivation": "Avoid another unsupported accusation; establish what actually happened to Imogen without surrendering her confidence.",
+            "secret": "Claims to have assisted Imogen in leaving an institution. His account does not establish innocence in any other matter.",
+            "attributes": {},
+            "traits": {},
+            "portrayal": {
+              "physical": "Travel-worn coat, tired eyes.",
+              "behavior": "Frequently checks who can hear him before answering.",
+              "speech": "Guarded, occasionally abrupt; speaks more freely when his words are not treated as confession.",
+              "presentation": "Ordinary period-appropriate clothing where established."
+            }
+          },
+          {
+            "name": "Imogen Vane",
+            "role": "Missing woman sought by the investigator",
+            "motivation": "Choose her own residence and retain control of disclosure of her institutional history. She wants ordinary work and safety rather than a return to confinement.",
+            "secret": "A displaced individual with her own continuous history; her resemblance to the client photograph does not establish that she is the particular woman sought.",
+            "attributes": {},
+            "traits": {},
+            "portrayal": {
+              "physical": "Dark hair tucked beneath a worn hat; a resemblance to the photograph.",
+              "behavior": "Keeps her own documents close and looks directly at people who address her.",
+              "speech": "Precise about what she remembers and what she will not authorize.",
+              "presentation": "Ordinary period-appropriate clothing where established."
+            }
+          },
+          {
+            "name": "Sheriff Cobb",
+            "role": "Sheriff",
+            "motivation": "Reconcile inconsistent records and contain local disorder; avoid exposing confidential personal records. Do not presume corruption or innocence.",
+            "secret": "Intends to restrict access to disputed intake records at noon while inconsistencies are reviewed. No arrest, confiscation or criminal finding authorized by the scenario.",
+            "attributes": {},
+            "traits": {},
+            "portrayal": {
+              "physical": "Neat uniform and a lined face.",
+              "behavior": "Sorts papers before answering and distinguishes allegation from official action.",
+              "speech": "Procedural, restrained; no invented legal power.",
+              "presentation": "Ordinary period-appropriate clothing where established."
+            }
+          },
+          {
+            "name": "Reverend Pike",
+            "role": "Minister",
+            "motivation": "Provide material relief while interpreting the arrivals through his own religious beliefs; belief is not a physical explanation.",
+            "secret": "Has offered blankets and a place to talk. His beliefs about the arrivals are unverified.",
+            "attributes": {},
+            "traits": {},
+            "portrayal": {
+              "physical": "Plain dark coat and worn cuffs.",
+              "behavior": "Makes room for conversation and practical requests.",
+              "speech": "Measured religious language; does not possess privileged knowledge of the phenomenon.",
+              "presentation": "Ordinary period-appropriate clothing where established."
+            }
+          }
+        ]
+      },
+      "locations": [
+        {
+          "name": "Castine Wharf",
+          "features": "Arrival point and public harbor approach.",
+          "dangers": "No automatic biological, ritual or supernatural effect."
+        },
+        {
+          "name": "Higgins General Store",
+          "features": "Ordinary supplies, a proprietor with knowledge of temporary lodging.",
+          "dangers": "No automatic biological, ritual or supernatural effect."
+        },
+        {
+          "name": "Backwoods Shantytown",
+          "features": "Temporary shelter occupied by independent residents and newcomers.",
+          "dangers": "No automatic biological, ritual or supernatural effect."
+        },
+        {
+          "name": "Sheriff's Office",
+          "features": "A public counter and disputed intake record; access may be restricted.",
+          "dangers": "No automatic biological, ritual or supernatural effect."
+        },
+        {
+          "name": "Congregational Church",
+          "features": "Ordinary meeting room and charitable assistance.",
+          "dangers": "No automatic biological, ritual or supernatural effect."
+        }
+      ],
+      "dramatic_guidance": {
+        "opening_truth": "Review-only proposed completed crossing of several people through a pre-existing nonhuman GQ partition before the opening. The receiving Frame and origin histories are independent. Partition is no longer accessible; no present traversal, closure injury or return capability. Exact carrier, endpoints, duration and historical relationship require author approval. The PC begins in the receiving Frame and has not personally Shifted.",
+        "institutional": "Cobb independently suspends public inspection of the disputed intake record at noon. A legitimately obtained copy remains in the PC's custody; restricted access does not destroy evidence, certify identity, authorize detention or make a witness guilty. Use ordinary institutional procedures, not invented historical law. A submitted discrepancy is a request for review, not a verdict.",
+        "personal": "Imogen is a person with agency, not a reward for solving the case. Her resemblance to the client photograph is not identity proof. Separate her testimony, consent to limited disclosure, actual communication and institutional acknowledgment. Ree's account and Zebediah's family claim are independent testimony. No forced allegiance, confession, rescue or emotional response.",
+        "literary": "Use Paragraph Packing, PC-scoped observations and naturalistic characterization. Escalate concern through real consequences and conflicting human interests, not compulsory cruelty or another catastrophe."
+      }
+    }
+  },
+  "rules": {
+    "version": 1,
+    "setting": "Fear!",
+    "resolution": "dxd",
+    "start": "1927-11-02T08:00:00",
+    "end": "1927-11-02T18:00:00",
+    "opening": "At the wharf you hear an argument about inconsistent names on a local intake list. You have come to Castine to find Imogen Vane, carrying the client's photograph and an institutional ledger excerpt. The town is receiving several unfamiliar people, and no one you have met can yet establish what happened to them.",
+    "start_location": "Castine Wharf",
+    "locations": [
+      "Castine Wharf",
+      "Higgins General Store",
+      "Backwoods Shantytown",
+      "Sheriff's Office",
+      "Congregational Church"
+    ],
+    "resources": {
+      "cash_cents": 3800
+    },
+    "relationships": {
+      "martha": 0,
+      "zebediah": 0,
+      "ree": 0,
+      "imogen": 0,
+      "sheriff": 0,
+      "minister": 0
+    },
+    "npcs": {
+      "martha": {
+        "source_name": "Martha Higgins",
+        "public_role": "General store proprietor",
+        "location": "Higgins General Store",
+        "known_topics": [],
+        "reference_rating": 3
+      },
+      "zebediah": {
+        "source_name": "Zebediah",
+        "public_role": "Trapper",
+        "location": "Backwoods Shantytown",
+        "known_topics": [],
+        "reference_rating": 3
+      },
+      "ree": {
+        "source_name": "Regis 'Ree' Rourke",
+        "public_role": "Man sought in connection with the case",
+        "location": "Backwoods Shantytown",
+        "known_topics": [],
+        "reference_rating": 3
+      },
+      "imogen": {
+        "source_name": "Imogen Vane",
+        "public_role": "Missing woman sought by the investigator",
+        "location": "Backwoods Shantytown",
+        "known_topics": [],
+        "reference_rating": 3
+      },
+      "sheriff": {
+        "source_name": "Sheriff Cobb",
+        "public_role": "Sheriff",
+        "location": "Sheriff's Office",
+        "known_topics": [],
+        "reference_rating": 3
+      },
+      "minister": {
+        "source_name": "Reverend Pike",
+        "public_role": "Minister",
+        "location": "Congregational Church",
+        "known_topics": [],
+        "reference_rating": 3
+      }
+    },
+    "dxd": {
+      "provenance": "Curated ordinary-human adaptation of legacy Castine; no inherited powers. Native Investigate and Persuade replace legacy aliases; no full chargen audit claimed.",
+      "attributes": {
+        "CCA": 8,
+        "RCA": 8,
+        "REF": 7,
+        "INT": 9,
+        "KNO": 9,
+        "PRE": 9,
+        "POW": 8,
+        "STR": 6,
+        "FOR": 7
+      },
+      "skills": {
+        "Investigate": 2,
+        "Persuade": 2
+      },
+      "traits": {},
+      "favor": {
+        "initial": 3,
+        "maximum": 1,
+        "desired": {
+          "routine": 0,
+          "minor": 0,
+          "important": 1,
+          "critical": 1
+        },
+        "emicted": true
+      },
+      "inspiration": {
+        "enabled": true
+      },
+      "npc_attributes": {
+        "martha": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 10,
+          "POW": 8,
+          "STR": 7,
+          "FOR": 7
+        },
+        "zebediah": {
+          "CCA": 10,
+          "RCA": 9,
+          "REF": 9,
+          "INT": 9,
+          "KNO": 8,
+          "PRE": 6,
+          "POW": 10,
+          "STR": 9,
+          "FOR": 9
+        },
+        "ree": {
+          "CCA": 9,
+          "RCA": 8,
+          "REF": 8,
+          "INT": 7,
+          "KNO": 7,
+          "PRE": 8,
+          "POW": 10,
+          "STR": 9,
+          "FOR": 8
+        },
+        "sheriff": {
+          "CCA": 8,
+          "RCA": 9,
+          "REF": 8,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 9,
+          "FOR": 9
+        },
+        "minister": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 10,
+          "PRE": 11,
+          "POW": 11,
+          "STR": 6,
+          "FOR": 7
+        },
+        "imogen": {
+          "CCA": 7,
+          "RCA": 7,
+          "REF": 8,
+          "INT": 8,
+          "KNO": 7,
+          "PRE": 8,
+          "POW": 9,
+          "STR": 6,
+          "FOR": 7
+        }
+      },
+      "body_profiles": {
+        "pc": {
+          "stature": 50,
+          "build": 50,
+          "trade": "Service",
+          "affinity": "INT",
+          "attribute_rolls": {
+            "CCA": 8,
+            "RCA": 8,
+            "REF": 7,
+            "INT": 9,
+            "KNO": 9,
+            "PRE": 9,
+            "POW": 8,
+            "STR": 6,
+            "FOR": 7
+          }
+        },
+        "martha": {
+          "stature": 46,
+          "build": 47,
+          "trade": "Merchant",
+          "affinity": "PRE",
+          "attribute_rolls": {
+            "CCA": 6,
+            "RCA": 6,
+            "REF": 7,
+            "INT": 8,
+            "KNO": 8,
+            "PRE": 10,
+            "POW": 8,
+            "STR": 7,
+            "FOR": 7
+          }
+        },
+        "zebediah": {
+          "stature": 51,
+          "build": 54,
+          "trade": "Service",
+          "affinity": "POW",
+          "attribute_rolls": {
+            "CCA": 10,
+            "RCA": 9,
+            "REF": 9,
+            "INT": 9,
+            "KNO": 8,
+            "PRE": 6,
+            "POW": 10,
+            "STR": 9,
+            "FOR": 9
+          }
+        },
+        "ree": {
+          "stature": 50,
+          "build": 52,
+          "trade": "Service",
+          "affinity": "CCA",
+          "attribute_rolls": {
+            "CCA": 9,
+            "RCA": 8,
+            "REF": 8,
+            "INT": 7,
+            "KNO": 7,
+            "PRE": 8,
+            "POW": 10,
+            "STR": 9,
+            "FOR": 8
+          }
+        },
+        "imogen": {
+          "stature": 47,
+          "build": 48,
+          "trade": "Service",
+          "affinity": "POW",
+          "attribute_rolls": {
+            "CCA": 7,
+            "RCA": 7,
+            "REF": 8,
+            "INT": 8,
+            "KNO": 7,
+            "PRE": 8,
+            "POW": 9,
+            "STR": 6,
+            "FOR": 7
+          }
+        },
+        "sheriff": {
+          "stature": 51,
+          "build": 53,
+          "trade": "Warrior",
+          "affinity": "POW",
+          "attribute_rolls": {
+            "CCA": 8,
+            "RCA": 9,
+            "REF": 8,
+            "INT": 8,
+            "KNO": 8,
+            "PRE": 9,
+            "POW": 10,
+            "STR": 9,
+            "FOR": 9
+          }
+        },
+        "minister": {
+          "stature": 49,
+          "build": 49,
+          "trade": "Service",
+          "affinity": "PRE",
+          "attribute_rolls": {
+            "CCA": 6,
+            "RCA": 6,
+            "REF": 7,
+            "INT": 8,
+            "KNO": 10,
+            "PRE": 11,
+            "POW": 11,
+            "STR": 6,
+            "FOR": 7
+          }
+        }
+      }
+    },
+    "actions": [
+      {
+        "id": "inspect_intake",
+        "label": "Ask to inspect the disputed public intake record",
+        "location": "Sheriff's Office",
+        "minutes": 20,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "intake_seen"
+        ],
+        "discovery": "Cobb shows a disputed intake entry bearing the name Imogen Vane. Its arrival details conflict with the excerpt you carry. This is a record discrepancy, not a determination of identity.",
+        "npc": "sheriff",
+        "excludes_flags": [
+          "inspection_closed"
+        ],
+        "available_until": "1927-11-02T11:59:59"
+      },
+      {
+        "id": "copy_intake",
+        "label": "Ask permission to copy the relevant disputed entry",
+        "location": "Sheriff's Office",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "intake_copy"
+        ],
+        "discovery": "Cobb permits a copy of the disputed entry. It remains your record of what was shown, not a certified finding.",
+        "npc": "sheriff",
+        "requires_flags": [
+          "intake_seen"
+        ],
+        "excludes_flags": [
+          "inspection_closed"
+        ],
+        "available_until": "1927-11-02T11:59:59"
+      },
+      {
+        "id": "ask_martha",
+        "label": "Ask Martha about the unfamiliar arrivals",
+        "location": "Higgins General Store",
+        "minutes": 20,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "martha_account"
+        ],
+        "discovery": "Martha reports offering temporary supplies to several unfamiliar people. She says a woman at the shelter resembles the missing woman's photograph, but she does not know whether they are the same person.",
+        "npc": "martha"
+      },
+      {
+        "id": "meet_imogen",
+        "label": "Speak with the woman who calls herself Imogen",
+        "location": "Backwoods Shantytown",
+        "minutes": 20,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "imogen_account"
+        ],
+        "discovery": "The woman introduces herself as Imogen Vane. She recognizes the name of the institution in your excerpt but describes a different history there. She wants to decide for herself what details may be passed on.",
+        "npc": "imogen"
+      },
+      {
+        "id": "speak_ree",
+        "label": "Ask Ree for his own account",
+        "location": "Backwoods Shantytown",
+        "minutes": 20,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "ree_account"
+        ],
+        "discovery": "Ree says he assisted Imogen in leaving an institution. He disputes the allegation against him; neither his statement nor her resemblance proves innocence or guilt.",
+        "npc": "ree"
+      },
+      {
+        "id": "ask_zebediah",
+        "label": "Ask Zebediah about his family claim",
+        "location": "Backwoods Shantytown",
+        "minutes": 20,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "zebediah_account"
+        ],
+        "discovery": "Zebediah says he regards Imogen as his daughter and recalls arranging a placement for her. His account is not independently verified genealogy.",
+        "npc": "zebediah"
+      },
+      {
+        "id": "ask_minister",
+        "label": "Ask what assistance the church is providing",
+        "location": "Congregational Church",
+        "minutes": 20,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "relief_account"
+        ],
+        "discovery": "Pike describes a limited supply of blankets and a room available for conversation. He gives his own religious interpretation of the arrivals; he has no evidence of their physical origin.",
+        "npc": "minister"
+      },
+      {
+        "id": "request_disclosure_consent",
+        "label": "Ask Imogen whether you may relay her limited account",
+        "location": "Backwoods Shantytown",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "limited_consent"
+        ],
+        "discovery": "Imogen agrees that you may relay her account of the inconsistent institutional record, without her private address or a claim that she is the client’s missing person.",
+        "npc": "imogen",
+        "requires_flags": [
+          "imogen_account"
+        ],
+        "test": {
+          "attribute": "PRE",
+          "skill": "Persuade",
+          "tn": 7,
+          "significance": "important",
+          "decision": true,
+          "interaction": "ordinary"
+        },
+        "failure_observation": "Imogen declines permission to relay her personal account. You may still seek review of your own records."
+      },
+      {
+        "id": "submit_record_discrepancy",
+        "label": "Submit your copied entry and request a review",
+        "location": "Sheriff's Office",
+        "minutes": 20,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "record_review_requested",
+          "review_requested"
+        ],
+        "discovery": "Cobb accepts your request to review the discrepancy in the copied entry. No identity determination or finding against any person is made.",
+        "npc": "sheriff",
+        "requires_flags": [
+          "intake_copy"
+        ],
+        "excludes_flags": [
+          "review_requested"
+        ]
+      },
+      {
+        "id": "submit_consented_account",
+        "label": "Relay Imogen's limited account and request review",
+        "location": "Sheriff's Office",
+        "minutes": 20,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "account_review_requested",
+          "review_requested"
+        ],
+        "discovery": "Cobb accepts the limited account for review. You do not disclose her private address or represent her identity as established.",
+        "npc": "sheriff",
+        "requires_flags": [
+          "limited_consent"
+        ],
+        "excludes_flags": [
+          "review_requested"
+        ]
+      },
+      {
+        "id": "confirm_review",
+        "label": "Ask whether the review request has been acknowledged",
+        "location": "Sheriff's Office",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "review_confirmed"
+        ],
+        "discovery": "Cobb confirms that the discrepancy has been recorded for review. There is no finding of identity, culpability or legal status.",
+        "npc": "sheriff",
+        "requires_flags": [
+          "review_received"
+        ]
+      },
+      {
+        "id": "depart",
+        "label": "Conclude your immediate investigation",
+        "location": "Castine Wharf",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [],
+        "discovery": "You conclude the immediate inquiry. The people you met retain their own decisions, and unresolved claims remain unresolved.",
+        "terminal": true
+      }
+    ],
+    "events": [
+      {
+        "id": "inspection_closes",
+        "at": "1927-11-02T12:00:00",
+        "grant": [
+          "inspection_closed"
+        ],
+        "locations": [
+          "Sheriff's Office"
+        ],
+        "observation": "The sheriff withdraws the disputed intake list from public inspection pending review. Previously obtained copies remain valid evidence of what was shown."
+      }
+    ],
+    "ending_text": {
+      "depart": "You conclude the immediate inquiry. The evidence you obtained remains; the individual identities, future decisions and case outcome remain unresolved.",
+      "limit": "The day ends. The disputed case remains incomplete; established evidence and agreements persist."
+    },
+    "ending_flags": {
+      "intake_seen": "intake_seen",
+      "intake_copy": "intake_copy",
+      "martha_account": "martha_account",
+      "imogen_account": "imogen_account",
+      "ree_account": "ree_account",
+      "zebediah_account": "zebediah_account",
+      "relief_account": "relief_account",
+      "limited_consent": "limited_consent",
+      "record_review_requested": "record_review_requested",
+      "account_review_requested": "account_review_requested",
+      "review_confirmed": "review_confirmed"
+    },
+    "spatial": {
+      "zones": {
+        "town": {}
+      },
+      "nodes": {
+        "Castine Wharf": {
+          "zone": "town"
+        },
+        "Higgins General Store": {
+          "zone": "town"
+        },
+        "Backwoods Shantytown": {
+          "zone": "town"
+        },
+        "Sheriff's Office": {
+          "zone": "town"
+        },
+        "Congregational Church": {
+          "zone": "town"
+        }
+      },
+      "edges": [
+        {
+          "from": "Castine Wharf",
+          "to": "Higgins General Store",
+          "minutes": 10,
+          "terrain": "Clear"
+        },
+        {
+          "from": "Higgins General Store",
+          "to": "Castine Wharf",
+          "minutes": 10,
+          "terrain": "Clear"
+        },
+        {
+          "from": "Higgins General Store",
+          "to": "Backwoods Shantytown",
+          "minutes": 20,
+          "terrain": "Clear"
+        },
+        {
+          "from": "Backwoods Shantytown",
+          "to": "Higgins General Store",
+          "minutes": 20,
+          "terrain": "Clear"
+        },
+        {
+          "from": "Higgins General Store",
+          "to": "Sheriff's Office",
+          "minutes": 10,
+          "terrain": "Clear"
+        },
+        {
+          "from": "Sheriff's Office",
+          "to": "Higgins General Store",
+          "minutes": 10,
+          "terrain": "Clear"
+        },
+        {
+          "from": "Higgins General Store",
+          "to": "Congregational Church",
+          "minutes": 10,
+          "terrain": "Clear"
+        },
+        {
+          "from": "Congregational Church",
+          "to": "Higgins General Store",
+          "minutes": 10,
+          "terrain": "Clear"
+        }
+      ],
+      "provenance": "Authored abstract topology, not a historical survey.",
+      "sequential_travel": true
+    },
+    "activity": {
+      "initial_awake_seconds": 0,
+      "sleep_location": "Castine Wharf",
+      "sleep_cost_cents": 0
+    },
+    "bounded_waiting": [
+      10,
+      30,
+      60,
+      120
+    ],
+    "player_dice_allocation": true,
+    "automatic_emphasis": false,
+    "voluntary_emphasis": true,
+    "pending_morale_choice": true,
+    "drama_dice": true,
+    "demeanor": true,
+    "epistemic_dialogue": true,
+    "dialogue_requires_encounter": true,
+    "relational_continuity": true,
+    "interpersonal_duress": {
+      "stress_awards": {
+        "minor": 1,
+        "significant": 3,
+        "severe": 6
+      }
+    },
+    "scene": {
+      "locations": {
+        "Castine Wharf": "Arrival point and public harbor approach.",
+        "Higgins General Store": "Ordinary supplies, a proprietor with knowledge of temporary lodging.",
+        "Backwoods Shantytown": "Temporary shelter occupied by independent residents and newcomers.",
+        "Sheriff's Office": "A public counter and disputed intake record; access may be restricted.",
+        "Congregational Church": "Ordinary meeting room and charitable assistance."
+      },
+      "pressure": [],
+      "initial_frame": "inquiry",
+      "frames": {
+        "inquiry": {
+          "locations": [
+            "Castine Wharf",
+            "Higgins General Store",
+            "Backwoods Shantytown",
+            "Sheriff's Office",
+            "Congregational Church"
+          ],
+          "background": "Conflicting accounts and the human consequences of displacement."
+        }
+      }
+    },
+    "pacing": {
+      "target_spotlights": 12
+    },
+    "gm_proposals": {},
+    "mystery_graph": {
+      "version": 1,
+      "threads": {
+        "identity": {
+          "question": "Do the records and testimony refer to the same individual?",
+          "depth": "personal",
+          "evidence": [
+            "intake_seen",
+            "intake_copy",
+            "martha_account",
+            "imogen_account",
+            "ree_account",
+            "zebediah_account"
+          ],
+          "related": [
+            "institution"
+          ],
+          "clocks": [],
+          "review": "Resemblance, names, testimony and inconsistent records do not settle identity or guilt."
+        },
+        "institution": {
+          "question": "How will the disputed accounts be treated?",
+          "depth": "institutional",
+          "evidence": [
+            "relief_account",
+            "review_confirmed"
+          ],
+          "related": [
+            "identity"
+          ],
+          "clocks": [
+            "review_receipt"
+          ],
+          "review": "Preserve distinction between access, limited consent, actual submission and receipt; no legal finding inferred."
+        }
+      }
+    },
+    "propositions": {
+      "intake_seen": {
+        "text": "Cobb shows a disputed intake entry bearing the name Imogen Vane. Its arrival details conflict with the excerpt you carry. This is a record discrepancy, not a determination of identity.",
+        "kind": "fact",
+        "flag": "intake_seen",
+        "initial_knowers": []
+      },
+      "intake_copy": {
+        "text": "Cobb permits a copy of the disputed entry. It remains your record of what was shown, not a certified finding.",
+        "kind": "fact",
+        "flag": "intake_copy",
+        "initial_knowers": []
+      },
+      "martha_account": {
+        "text": "Martha reports offering temporary supplies to several unfamiliar people. She says a woman at the shelter resembles the missing woman's photograph, but she does not know whether they are the same person.",
+        "kind": "report",
+        "flag": "martha_account",
+        "initial_knowers": []
+      },
+      "imogen_account": {
+        "text": "The woman introduces herself as Imogen Vane. She recognizes the name of the institution in your excerpt but describes a different history there. She wants to decide for herself what details may be passed on.",
+        "kind": "report",
+        "flag": "imogen_account",
+        "initial_knowers": []
+      },
+      "ree_account": {
+        "text": "Ree says he assisted Imogen in leaving an institution. He disputes the allegation against him; neither his statement nor her resemblance proves innocence or guilt.",
+        "kind": "report",
+        "flag": "ree_account",
+        "initial_knowers": []
+      },
+      "zebediah_account": {
+        "text": "Zebediah says he regards Imogen as his daughter and recalls arranging a placement for her. His account is not independently verified genealogy.",
+        "kind": "report",
+        "flag": "zebediah_account",
+        "initial_knowers": []
+      },
+      "relief_account": {
+        "text": "Pike describes a limited supply of blankets and a room available for conversation. He gives his own religious interpretation of the arrivals; he has no evidence of their physical origin.",
+        "kind": "report",
+        "flag": "relief_account",
+        "initial_knowers": []
+      },
+      "review_confirmed": {
+        "text": "Cobb confirms that the discrepancy has been recorded for review. There is no finding of identity, culpability or legal status.",
+        "kind": "report",
+        "flag": "review_confirmed",
+        "initial_knowers": []
+      }
+    },
+    "event_clocks": {
+      "review_receipt": {
+        "name": "Review request acknowledged",
+        "source": "Cobb records an actually submitted discrepancy",
+        "segments": 1,
+        "interval_seconds": 1800,
+        "requires_flags": [
+          "review_requested"
+        ],
+        "grant": [
+          "review_received"
+        ],
+        "visibility": {
+          "locations": [
+            "Sheriff's Office"
+          ]
+        },
+        "observation": "The office records acknowledgment of the discrepancy request. No adjudicated finding has been made."
+      }
+    },
+    "fear_cascades": {
+      "version": 1,
+      "nodes": {
+        "review_receipt": {
+          "domain": "disclosure",
+          "actor": "Sheriff Cobb",
+          "basis": "Actual request submitted from copied records or consented testimony",
+          "gm_review": "Receipt only; no determination, arrest, exoneration, wider disclosure or guaranteed protection."
+        }
+      }
+    },
+    "npc_temporal": {
+      "initial_awake_seconds": {
+        "martha": 0,
+        "zebediah": 0,
+        "ree": 0,
+        "imogen": 0,
+        "sheriff": 0,
+        "minister": 0
+      }
+    },
+    "npc_travel": true,
+    "narrative_establishment": true,
+    "npc_objective_continuity": true
+  }
+}
