@@ -641,8 +641,8 @@
   "scene": {
     "locations": {
       "Entrance": "Beneath a bonded warehouse, a stone stair descends beside a survey table and a lamp.",
-      "Approach": "Narrow masonry passage, with old tool marks and a dry recess.",
-      "Chamber": "Pillars support a high gallery. An inset seal shines in a regular pattern.",
+      "Approach": "Narrow masonry passage, with old tool marks and a dry recess. A substantial stone pier separates the approach from the chamber opening.",
+      "Chamber": "Pillars support a high gallery. An inset seal shines in a regular pattern. The gallery's broad landing is twenty feet along a clear diagonal above a dry, unobstructed floor; the maintenance passage offers ordinary walking access.",
       "Gallery": "A broad, stable ledge overlooking the chamber, with an old survey marker.",
       "Maintenance Passage": "An intersecting passage with a dry walking surface."
     },
@@ -696,6 +696,30 @@
         "Entrance"
       ],
       "observation": "Daren closes the morning's purchase discussions. No property changes hands merely because the offer has expired."
+    },
+    {
+      "id": "salvage_arrival",
+      "at": "0286-06-01T09:25:00",
+      "grant": [
+        "salvagers_present"
+      ],
+      "locations": [
+        "Chamber",
+        "Approach"
+      ],
+      "observation": "Three independent salvage workers arrive at the chamber approach. Their leader calls for a share of any portable discoveries; the others wait beside the masonry pier."
+    },
+    {
+      "id": "salvage_departure",
+      "at": "0286-06-01T10:30:00",
+      "grant": [
+        "salvagers_departed"
+      ],
+      "locations": [
+        "Chamber",
+        "Approach"
+      ],
+      "observation": "The salvage party abandons this attempt to negotiate access and leaves the passage."
     }
   ],
   "ending_flags": {
@@ -868,6 +892,81 @@
       "activity": "active"
     },
     {
+      "id": "survey_gallery_crossing",
+      "label": "Examine the direct path to the gallery and its landing",
+      "location": "Chamber",
+      "seconds": 30,
+      "grant": [
+        "gallery_clearance_known"
+      ],
+      "discovery": "The direct twenty-foot path is clear, with a broad landing and a dry floor below. The longer maintenance passage remains accessible.",
+      "activity": "active"
+    },
+    {
+      "id": "observe_salvagers",
+      "label": "Assess the salvage party and nearby terrain",
+      "location": "Chamber",
+      "seconds": 20,
+      "requires_flags": [
+        "salvagers_present"
+      ],
+      "excludes_flags": [
+        "salvagers_departed",
+        "salvage_resolved"
+      ],
+      "grant": [
+        "salvage_contact",
+        "salvage_target_acquired",
+        "salvage_first_orm",
+        "salvage_clear_route"
+      ],
+      "discovery": "Three salvage workers stand at the near opening within the first ZED ORM; the nearest is visible with an unobstructed line from the chamber. Their leader seeks a commercial arrangement. A pillar affords substantial cover if you change position.",
+      "activity": "active"
+    },
+    {
+      "id": "take_pillar_cover",
+      "label": "Move behind the chamber pillar",
+      "location": "Chamber",
+      "seconds": 10,
+      "requires_flags": [
+        "salvage_contact"
+      ],
+      "excludes_flags": [
+        "salvagers_departed",
+        "salvage_resolved"
+      ],
+      "grant": [
+        "pillar_cover_established"
+      ],
+      "activity": "active"
+    },
+    {
+      "id": "negotiate_salvage",
+      "label": "Offer to record the competing claim without granting access or title",
+      "location": "Chamber",
+      "minutes": 2,
+      "requires_flags": [
+        "salvage_contact"
+      ],
+      "excludes_flags": [
+        "salvagers_departed",
+        "salvage_resolved"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "minor",
+        "decision": true
+      },
+      "grant": [
+        "salvage_resolved"
+      ],
+      "discovery": "The party agrees to take its claim to the guild rather than press the matter here.",
+      "failure_observation": "The party remains dissatisfied; the ordinary exit and maintenance route remain open.",
+      "activity": "active"
+    },
+    {
       "id": "complete_survey",
       "label": "Deliver the completed survey",
       "location": "Entrance",
@@ -938,6 +1037,95 @@
         "composition": "Bronze and glass",
         "imbuements": "Radiance 1",
         "charges": 1
+      }
+    }
+  },
+  "native_float": {
+    "invocation_seconds": 2,
+    "routes": {
+      "gallery_crossing": {
+        "from": "Chamber",
+        "to": "Gallery",
+        "feet": 20,
+        "requires_flags": [
+          "gallery_clearance_known"
+        ],
+        "excludes_flags": [
+          "gallery_crossing_blocked"
+        ]
+      }
+    }
+  },
+  "danger_beats": {
+    "beat:salvage_standoff": {
+      "location": "Chamber",
+      "requires_flags": [
+        "salvage_contact",
+        "salvagers_present"
+      ],
+      "excludes_flags": [
+        "salvagers_departed",
+        "salvage_resolved"
+      ],
+      "objective": "Create space to disengage from the salvage party",
+      "stakes": "An exposed confrontation risks a minor Injury; no guaranteed defeat or forced combat. Ordinary withdrawal remains available.",
+      "terrain": "Pillared chamber and narrow opening; solid masonry protection only after actual movement.",
+      "objects": [
+        "Stone pillar",
+        "Chamber opening"
+      ],
+      "seconds": 20,
+      "approaches": {
+        "exposed_missiles": {
+          "description": "Use Magick Missiles against the acquired nearest opponent to create room to disengage",
+          "native_spell": "Magick Missiles",
+          "requires_flags": [
+            "salvage_target_acquired",
+            "salvage_first_orm",
+            "salvage_clear_route"
+          ],
+          "excludes_flags": [
+            "pillar_cover_established"
+          ],
+          "test": {
+            "attribute": "INT",
+            "tn": 10,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          },
+          "resolved_injury_on_dof": 1,
+          "success_observation": "The exchange makes the party back away from the opening; their claim remains unresolved.",
+          "failure_observation": "The party holds its position; the exchange fails to create the desired opening."
+        },
+        "covered_missiles": {
+          "description": "Use the pillar and a reviewed exposed firing angle to create room to disengage",
+          "native_spell": "Magick Missiles",
+          "requires_flags": [
+            "salvage_target_acquired",
+            "salvage_first_orm",
+            "salvage_clear_route",
+            "pillar_cover_established"
+          ],
+          "test": {
+            "attribute": "INT",
+            "tn": 7,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          },
+          "success_observation": "From the protected angle, the exchange persuades the party to back away from the opening.",
+          "failure_observation": "The party shifts behind the pier; the exchange does not create the desired opening."
+        }
+      },
+      "grant": [
+        "salvage_resolved"
+      ],
+      "grant_failure": [
+        "salvage_exchange_failed"
+      ],
+      "concern_failure": {
+        "stress": 2
       }
     }
   }
