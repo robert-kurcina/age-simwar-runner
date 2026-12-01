@@ -1,6 +1,6 @@
 {
-  "status": "Unregistered alternative Pivoton review inputs; compile against draft-14; no catalog registration.",
-  "base_version": "draft-14",
+  "status": "Unregistered alternative Pivoton review inputs; compile against draft-18; no catalog registration.",
+  "base_version": "draft-18",
   "profile": "relief",
   "protagonist": {
     "role": "Relief worker",
@@ -20,7 +20,9 @@
     "clear_intake",
     "observe_forager",
     "observe_intake_response",
-    "accept_mercer_support"
+    "accept_mercer_support",
+    "secure_landing_mat",
+    "release_landing_mat"
   ],
   "add_actions": [
     {

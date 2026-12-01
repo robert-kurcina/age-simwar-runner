@@ -116,6 +116,12 @@ def main():
     establish.add_argument("session", type=Path)
     establish.add_argument("request", type=Path)
     establish.add_argument("--revision", required=True)
+    skip = sub.add_parser("time-skip", help="GM: compose bounded existing temporal activities")
+    skip.add_argument("session", type=Path)
+    skip.add_argument("--mode", choices=("waiting", "sleep", "incapacitated"), required=True)
+    skip.add_argument("--minutes", type=int, required=True)
+    skip.add_argument("--accepted-wait", action="store_true", help="Player explicitly accepted the waiting interval")
+    skip.add_argument("--revision", required=True)
     memory = sub.add_parser("memory")
     memory.add_argument("session", type=Path)
     memory.add_argument("event")
@@ -161,6 +167,9 @@ def main():
             proposal["nomination"] = json.loads(args.nomination.read_text(encoding="utf-8"))
         result = mythos.act(args.session, args.action, args.revision, resource_request(args, proposal),
                             {"context": args.context, "level": 1, "vignette": args.vignette})
+    elif args.command == "time-skip":
+        result = mythos.time_skip(args.session, {"mode": args.mode, "minutes": args.minutes,
+                                                "accepted_wait": args.accepted_wait}, args.revision)
     elif args.command == "establish":
         result = mythos.establish(args.session, json.loads(args.request.read_text(encoding="utf-8")), args.revision)
     elif args.command == "dialogue":

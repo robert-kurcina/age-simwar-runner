@@ -229,3 +229,13 @@ The existing privileged `python game.py gm SESSION` retains its established outp
 ## Contextual strategic decision exchanges
 
 Use `python play.py private decision-brief SESSION` for the player-facing decision context. Use `python play.py private faction-brief SESSION ACTOR` only as referee: it returns the original `packet` and an actor-local derived `decision_brief`. Submit the original nested `packet_id` with exactly the existing `action` field. The wrapper does not change the response contract, advance time, record consent or add state. Refresh it after relevant exchanges. Full briefing and institutional memory remain available.
+
+## Bounded narrative Time-Skip (trusted GM)
+
+```sh
+python game.py time-skip SESSION --mode waiting --minutes 60 --accepted-wait --revision REVISION
+python game.py time-skip SESSION --mode sleep --minutes 720 --revision REVISION
+python game.py time-skip SESSION --mode incapacitated --minutes 60 --revision REVISION
+```
+
+Use only for established intent or actual involuntary activity. Maximum 720 minutes and 48 existing legal operations per request; actual elapsed time may be shorter. No fractional native action, new calendar authority, or implicit care. The transient `time_skip` report gives actual elapsed time and coarse stop reason. Review observations and choices; operation-boundary stops cannot detect every meaningful event inside an existing action. See [design](narrative-time-management.md#first-executable-pilot).

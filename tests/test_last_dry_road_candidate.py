@@ -37,6 +37,130 @@ class LastDryRoadCandidateTests(TerminalRehearsalMixin, unittest.TestCase):
         self.assertEqual(sid, self.sid)
         return copy.deepcopy(self.story), copy.deepcopy(self.rules)
 
+
+    def test_portrayal_is_authored_scoped_and_non_mechanical(self):
+        from age_runtime.mythos import projections
+        with patch.object(mythos, "load", self.load):
+            state = mythos.initial(self.sid, 17)
+            original = copy.deepcopy(state)
+            for compact in (False, True):
+                packet = mythos.gm_context(state, compact=compact)
+                participants = packet["referee"]["participants"]
+                mercer = next(p for p in participants if p["id"] == "foreperson")
+                self.assertIn("Paragraph Packing", packet["rendering_contract"]["instruction"])
+                self.assertIn("dialogue attribution", packet["rendering_contract"]["instruction"])
+                self.assertIn("physical", mercer["portrayal"])
+                self.assertIn("speech", mercer["portrayal"])
+                self.assertFalse(any(p["id"] == "daughter" for p in participants))
+                self.assertNotIn("portrayal", json.dumps(packet["player_surface"]))
+            self.assertNotIn("portrayal", json.dumps(mythos.view(state)))
+            self.assertEqual(state, original)
+            profile = projections.npc_portrayal(self.story, "Thomas Mercer")
+            profile["portrayal"]["physical"] = "changed"
+            self.assertNotEqual(projections.npc_portrayal(self.story, "Thomas Mercer"), profile)
+            self.assertEqual(projections.npc_portrayal(self.story, "unprofiled"), {})
+            state = mythos.step(state, "move:High Road Refuge")
+            packet = mythos.gm_context(state, compact=True)
+            alice = next(p for p in packet["referee"]["participants"] if p["id"] == "daughter")
+            self.assertIn("behavior", alice["portrayal"])
+            mythos.verify(state)
+
+    def test_curated_profiles_derive_and_match_bound_fixtures(self):
+        from age_runtime.core import dxd_character
+        fixtures = json.loads(PATH.with_name("last-dry-road-characters.json").read_text())["profiles"]
+        for key, profile in fixtures.items():
+            with self.subTest(profile=key):
+                derived = dxd_character.derive(profile["attributes"], profile["body"])
+                critical = dxd_character.CRITICAL[profile["body"]["trade"]]
+                self.assertEqual(derived["attributes"]["ZED"],
+                                 max(profile["body"]["attribute_rolls"][k] for k in critical))
+                if key in self.rules["npcs"]:
+                    self.assertEqual(self.rules["dxd"]["body_profiles"][key], profile["body"])
+                    self.assertEqual(self.rules["dxd"]["npc_attributes"][key], profile["attributes"])
+
+    def test_spectacle_is_independent_and_locally_observable(self):
+        with patch.object(mythos, "load", self.load):
+            state = mythos.initial(self.sid, 17)
+            state = mythos.step(state, "wait:120")
+            self.assertIn("coast_exposed", state["flags"])
+            self.assertNotIn("coast_extent_observed", state["flags"])
+            self.assertFalse(any("bands of translucent" in x for x in state["observations"]))
+            state = mythos.step(state, "observe_exposed_coast")
+            self.assertIn("coast_extent_observed", state["flags"])
+            state = mythos.step(state, "meet_alice")
+            state = mythos.step(state, "share_coast_observation")
+            self.assertIn("alice_coast_discussed", state["flags"])
+            self.assertNotIn("mercer_coast_warned", state["flags"])
+            state = mythos.step(state, "warn_mercer_coast")
+            self.assertIn("mercer_coast_warned", state["flags"])
+            self.assertNotIn("drainage_restored", state["flags"])
+            state = mythos.step(state, "move:High Road Refuge")
+            self.assert_terminal(state, {"coast_extent_observed": True,
+                                         "mercer_coast_warned": True,
+                                         "drainage_restored": False})
+
+    def test_daughter_is_independent_not_an_automatic_reunion(self):
+        with patch.object(mythos, "load", self.load):
+            state = mythos.initial(self.sid, 17)
+            self.assertEqual(state["npcs"]["daughter"]["location"], "High Road Refuge")
+            self.assertEqual(state["npcs"]["resident"]["location"], "Workers' Row")
+            self.assertEqual(state["npcs"]["daughter"]["concerns"]["min_stress"], 0)
+            state = mythos.step(state, "confirm_alice_location")
+            self.assertIn("alice_location_confirmed", state["flags"])
+            self.assertNotIn("edith_arrival_confirmed", state["flags"])
+            state = mythos.establish_step(state, {"npc_travel": {
+                "npc": "daughter", "destination": "Workers' Row",
+                "basis": "Alice independently decides to look for her mother."}})
+            state = mythos.step(state, "wait:60")
+            self.assertEqual(state["npcs"]["daughter"]["location"], "Workers' Row")
+            self.assertEqual(state["npcs"]["resident"]["location"], "Workers' Row")
+            self.assertNotIn("edith_arrival_confirmed", state["flags"])
+            self.assertNotIn("meet_alice", {a["id"] for a in mythos.options(state, self.rules)})
+            mythos.verify(state)
+
+
+    def test_participatory_mat_release_and_prevention(self):
+        with patch.object(mythos, "load", self.load):
+            for seed in range(1, 41):
+                start = mythos.initial(self.sid, seed)
+                start = mythos.step(start, "consult_mercer")
+                start = mythos.step(start, "move:High Road Refuge")
+                # 08:40 at refuge; advance to 10:30 without moving.
+                for action in ("wait:60", "wait:30", "wait:10", "wait:10"):
+                    start = mythos.step(start, action)
+                self.assertEqual(start["time"], "1927-10-24T10:30:00")
+                start = mythos.step(start, "inspect_landing_mat")
+                secured = mythos.step(start, "secure_landing_mat")
+                if "mat_secured" in secured["flags"]:
+                    break
+            else:
+                self.fail("no successful securing in bounded seed search")
+            early = mythos.step(start, "release_landing_mat")
+            self.assertIn("mat_released_early", early["flags"])
+            self.assertNotIn("landing_obstructed", early["flags"])
+            early = mythos.step(early, "prepare_alternate_delivery")
+            self.assertNotIn("landing_obstructed", early["flags"])
+            early = mythos.step(early, "wait:30")
+            self.assertIn("landing_obstructed", early["flags"])
+            early = mythos.step(early, "inspect_landing_aftermath")
+            self.assert_terminal(early, {"mat_released_early": True,
+                                         "mat_secured": False,
+                                         "landing_loss_observed": True,
+                                         "alternate_delivery_prepared": True})
+            natural = mythos.step(start, "wait:120")
+            self.assertIn("mat_released", natural["flags"])
+            self.assertIn("landing_obstructed", natural["flags"])
+            self.assertNotIn("mat_released_early", natural["flags"])
+            self.assert_terminal(natural, {"mat_secured": False,
+                                            "mat_released_early": False,
+                                            "landing_loss_observed": False})
+            secured = mythos.step(secured, "wait:120")
+            self.assertNotIn("mat_released", secured["flags"])
+            self.assertNotIn("landing_obstructed", secured["flags"])
+            self.assert_terminal(secured, {"mat_secured": True,
+                                            "mat_released_early": False,
+                                            "landing_loss_observed": False})
+
     def test_route_loss_and_dry_alternative(self):
         config = self.rules["spatial"]
         spatial.validate(config, self.rules["locations"])
@@ -102,6 +226,7 @@ class LastDryRoadCandidateTests(TerminalRehearsalMixin, unittest.TestCase):
             for _ in range(3):
                 state = mythos.step(state, "wait:120")
             self.assertNotIn("low_route_closed", state["flags"])
+            self.assertIn("coast_exposed", state["flags"])
             state = mythos.step(state, "move:Station Yard")
             route = next(a["route"] for a in mythos.options(state, self.rules)
                          if a["id"] == "move:Workers' Row")
