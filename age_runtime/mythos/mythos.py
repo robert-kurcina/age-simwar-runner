@@ -255,7 +255,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
         if len(raw) != 1 + len(cfg["npc_attributes"]) + len(cfg.get("inactive_major_attributes", {})) or set(raw) != set(bodies):
             raise ValueError("DXD body profile coverage mismatch")
         derived = {key: dxd_character.derive(
-            value, bodies[key], affinity_optional=rules.get("setting") == "Fear!")
+            value, bodies[key], affinity_optional=rules.get("setting") == "Fear!",
+            property_rules=bodies[key].get("property_rules", "legacy"))
             for key, value in raw.items()}
         active_names = {p["name"] for p in state["npcs"].values()}
         authored_names = {p["name"] for p in story["antagonists"]["key_npcs"]}
@@ -292,7 +293,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
                 raise ValueError("intrinsic Psychology requires native profiles and NPC Concerns")
             dxd_psychology.initialize_intrinsic(state["dxd"]["concerns"], state["dxd"]["traits"])
         if "activity" in rules:
-            state["dxd"]["activity"] = dxd_conditions.activity_initial(derived["pc"]["attributes"], rules["activity"]["initial_awake_seconds"])
+            state["dxd"]["activity"] = dxd_conditions.activity_initial(derived["pc"]["attributes"], rules["activity"]["initial_awake_seconds"],
+                property_rules=bodies["pc"].get("property_rules", "legacy"))
         for nid, profile in state["npcs"].items():
             profile["dxd_attributes"] = derived[nid]["attributes"]
             profile["body"] = derived[nid]
