@@ -84,6 +84,18 @@ class PatternCompositionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "conflicting"):
             pattern_validation.compose(rules, patterns)
 
+    def test_dependent_route_requires_settled_catastrophe(self):
+        rules, patterns = fixture()
+        patterns[1]["binding"]["hazard"] = "failure"
+        with self.assertRaisesRegex(ValueError, "settle before"):
+            pattern_validation.compose(rules, patterns)
+        rules["events"][1]["at"] = "1927-10-13T08:06:00"
+        clocks = pattern_validation.compose(rules, patterns)
+        self.assertIn("failure", clocks["search_complication"]["requires_flags"])
+        rules["events"][1]["at"] = "1927-10-13T08:05:00"
+        with self.assertRaisesRegex(ValueError, "settle before"):
+            pattern_validation.compose(rules, patterns)
+
     def test_unproved_mutual_exclusion(self):
         rules, patterns = fixture()
         patterns[2]["binding"]["restrained"] = "failure"
