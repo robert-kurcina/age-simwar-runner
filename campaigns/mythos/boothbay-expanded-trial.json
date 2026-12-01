@@ -443,6 +443,26 @@
       "activity": "low_energy"
     },
     {
+      "id": "accept_elias_encouragement",
+      "label": "Accept Elias's offer to sit and regain your composure",
+      "location": "Creek Inlet South",
+      "npc": "elias",
+      "minutes": 30,
+      "interval_seconds": 600,
+      "activity": "quiet",
+      "requires_flags": [
+        "journal",
+        "pack_warning_withdrawn"
+      ],
+      "ameliorative": {
+        "skill": "Discipline"
+      },
+      "grant": [
+        "elias_encouragement_received"
+      ],
+      "discovery": "Elias makes room for you to sit. He encourages you to attend to what you can establish and what you can still do, rather than hurry back toward the feeding site."
+    },
+    {
       "id": "rest_room",
       "label": "Rest at the boarding house",
       "safe": true,
