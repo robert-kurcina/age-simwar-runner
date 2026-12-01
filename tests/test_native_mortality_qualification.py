@@ -25,8 +25,8 @@ class NativeMortalityQualification(unittest.TestCase):
             "terrain": "Qualification fixture only", "objects": [],
             "approaches": {"intervene": {
                 "description": "Attempt the objective",
-                "test": {"attribute": "REF", "tn": 7,
-                         "significance": "important", "decision": True,
+                "test": {"attribute": "REF", "tn": 10,
+                         "significance": "minor", "decision": True,
                          "narrative": True},
                 "allow_incapacity": True,
                 "resolved_injury_on_dof": amount}},
@@ -42,6 +42,10 @@ class NativeMortalityQualification(unittest.TestCase):
         self.assertTrue(any(x["action"] == self.ACTION
                             for x in beats.available(state, rules)))
         result = mythos.step(state, self.ACTION, request)
+        primary = result["dxd"]["tests"][-1]["result"]
+        if not primary["passed"] and not primary["dof"]:
+            self.assertEqual(result["dxd"]["injury"], state["dxd"]["injury"])
+        self.assertEqual(result["last_result"]["success"], primary["passed"])
         self.assertEqual(state, before)
         mythos.verify(result)
         return result
