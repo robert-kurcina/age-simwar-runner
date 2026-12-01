@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "effective_date": "1901-01-01",
+  "scenario": {
+    "version": 1,
+    "id": "river-basin-relief-synthetic",
+    "turn_minutes": 10080,
+    "end_minute": 60480,
+    "initial": {
+      "water_service": 4,
+      "public_confidence": 5,
+      "clinic_readiness": 3,
+      "repair_supply": 8,
+      "clinic_supply": 6,
+      "cooperative_supply": 5
+    },
+    "events": [],
+    "constraints": [],
+    "actors": {
+      "water_board": {
+        "label": "Water Board",
+        "visible_keys": [
+          "repair_supply",
+          "water_service",
+          "public_confidence",
+          "clinic_readiness"
+        ],
+        "objectives": {
+          "service": {
+            "key": "water_service",
+            "comparison": "at_least",
+            "threshold": 8,
+            "description": "Improve water service"
+          },
+          "inventory": {
+            "key": "repair_supply",
+            "comparison": "at_least",
+            "threshold": 2,
+            "description": "Retain emergency supplies"
+          }
+        },
+        "strategy": {
+          "motivation": "Restore water service while protecting finite repair materials.",
+          "priorities": [
+            "service",
+            "inventory"
+          ]
+        }
+      },
+      "clinic": {
+        "label": "Clinic Network",
+        "visible_keys": [
+          "clinic_supply",
+          "water_service",
+          "public_confidence",
+          "clinic_readiness"
+        ],
+        "objectives": {
+          "service": {
+            "key": "clinic_readiness",
+            "comparison": "at_least",
+            "threshold": 7,
+            "description": "Improve clinic readiness"
+          },
+          "inventory": {
+            "key": "clinic_supply",
+            "comparison": "at_least",
+            "threshold": 2,
+            "description": "Retain emergency supplies"
+          }
+        },
+        "strategy": {
+          "motivation": "Maintain medical readiness and retain emergency inventory.",
+          "priorities": [
+            "service",
+            "inventory"
+          ]
+        },
+        "report_delay_minutes": {
+          "water_service": 10080
+        }
+      },
+      "cooperative": {
+        "label": "Transport Cooperative",
+        "visible_keys": [
+          "cooperative_supply",
+          "water_service",
+          "public_confidence",
+          "clinic_readiness"
+        ],
+        "objectives": {
+          "service": {
+            "key": "public_confidence",
+            "comparison": "at_least",
+            "threshold": 7,
+            "description": "Improve public confidence"
+          },
+          "inventory": {
+            "key": "cooperative_supply",
+            "comparison": "at_least",
+            "threshold": 2,
+            "description": "Retain emergency supplies"
+          }
+        },
+        "strategy": {
+          "motivation": "Maintain public confidence while protecting transport supplies.",
+          "priorities": [
+            "service",
+            "inventory"
+          ]
+        },
+        "report_delay_minutes": {
+          "clinic_readiness": 10080
+        }
+      }
+    },
+    "model_factions": [
+      "clinic",
+      "cooperative"
+    ],
+    "action_catalog": {
+      "repair": {
+        "actors": [
+          "water_board"
+        ],
+        "description": "Repair damaged municipal water infrastructure"
+      },
+      "public_notice": {
+        "actors": [
+          "water_board"
+        ],
+        "description": "Fund public information and distribution coordination"
+      },
+      "clinic_support": {
+        "actors": [
+          "water_board"
+        ],
+        "description": "Transfer emergency supplies to clinics"
+      },
+      "treat": {
+        "actors": [
+          "clinic"
+        ],
+        "description": "Allocate clinic supplies to treatment readiness"
+      },
+      "deliver": {
+        "actors": [
+          "cooperative"
+        ],
+        "description": "Coordinate relief transport and public assistance"
+      },
+      "donate": {
+        "actors": [
+          "cooperative"
+        ],
+        "description": "Transfer materials to water board"
+      }
+    },
+    "stock_accounts": {
+      "water_board": {
+        "owner": "water_board",
+        "key": "repair_supply",
+        "unit": "synthetic_material"
+      },
+      "clinic": {
+        "owner": "clinic",
+        "key": "clinic_supply",
+        "unit": "synthetic_material"
+      },
+      "cooperative": {
+        "owner": "cooperative",
+        "key": "cooperative_supply",
+        "unit": "synthetic_material"
+      }
+    },
+    "stock_actions": {
+      "repair": {
+        "source": "water_board",
+        "destination": null,
+        "amount": 3,
+        "purpose": "Repair damaged municipal water infrastructure"
+      },
+      "public_notice": {
+        "source": "water_board",
+        "destination": null,
+        "amount": 1,
+        "purpose": "Fund public information and distribution coordination"
+      },
+      "clinic_support": {
+        "source": "water_board",
+        "destination": "clinic",
+        "amount": 2,
+        "purpose": "Transfer emergency supplies to clinics"
+      },
+      "treat": {
+        "source": "clinic",
+        "destination": null,
+        "amount": 2,
+        "purpose": "Allocate clinic supplies to treatment readiness"
+      },
+      "deliver": {
+        "source": "cooperative",
+        "destination": null,
+        "amount": 2,
+        "purpose": "Coordinate relief transport and public assistance"
+      },
+      "donate": {
+        "source": "cooperative",
+        "destination": "water_board",
+        "amount": 2,
+        "purpose": "Transfer materials to water board"
+      }
+    },
+    "matrix_properties": {
+      "water_service": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "public_confidence": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "clinic_readiness": {
+        "minimum": 0,
+        "maximum": 10
+      }
+    },
+    "matrix_effects": {
+      "repair": {
+        "water_service": 3
+      },
+      "public_notice": {
+        "public_confidence": 2
+      },
+      "treat": {
+        "clinic_readiness": 2
+      },
+      "deliver": {
+        "public_confidence": 2
+      }
+    },
+    "dynamic_developments": true,
+    "strategic_establishment": true,
+    "dynamic_negotiation": true,
+    "permission_terms": {
+      "transport_access": {
+        "issuer": "cooperative",
+        "grantee": "water_board",
+        "description": "Use cooperative depot for municipal repair operations.",
+        "max_due_minute": 60480
+      }
+    },
+    "matrix_permissions": {
+      "repair": [
+        "transport_access"
+      ]
+    }
+  },
+  "initial_refs": {}
+}
