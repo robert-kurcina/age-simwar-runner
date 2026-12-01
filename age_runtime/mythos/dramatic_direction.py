@@ -58,6 +58,43 @@ def risk_context(state, rules, public):
             ]}
 
 
+def relational_direction(ref, state, participants):
+    """Select existing relationship evidence for consequential decisions.
+
+    No new relationship value, reciprocal appraisal, or permission.
+    """
+    contexts = ref.get("relational_context", {})
+    reminders = ref.get("contextual_reminders", {})
+    result = []
+    for nid in sorted(participants):
+        shared = reminders.get(nid, {})
+        appraisal = contexts.get(nid, {})
+        obligations = shared.get("active_agreements", [])
+        outcomes = shared.get("resolved_commitments", [])
+        experiences = appraisal.get("experiences", [])
+        current = appraisal.get("current", {})
+        if not (obligations or outcomes or experiences or current
+                or shared.get("shared_actions") or shared.get("utterances")):
+            continue
+        result.append({
+            "npc": nid,
+            "direction": {"observer": nid, "subject": "pc"},
+            "demeanor": state["relationships"].get(nid),
+            "subjective_appraisals": current,
+            "significant_experiences": experiences[-2:],
+            "active_agreements": obligations[:3],
+            "resolved_commitments": outcomes[-3:],
+            "shared_actions": shared.get("shared_actions", [])[-2:],
+            "shared_utterances": shared.get("utterances", [])[-2:],
+            "reciprocal_assessment": "not-inferred"})
+    # Prefer people with obligations or consequential shared history over
+    # merely recent speech, without assigning a new relationship score.
+    result.sort(key=lambda e: (not bool(e["active_agreements"]),
+                              not bool(e["resolved_commitments"]),
+                              not bool(e["significant_experiences"]), e["npc"]))
+    return result[:4]
+
+
 def projection(state, rules, packet):
     if state.get("ending"):
         return None
@@ -116,6 +153,7 @@ def projection(state, rules, packet):
         "recent_player_evidence": public.get("discoveries", [])[-4:] + public.get("observations", [])[-4:],
         "encountered_threads": threads[:4],
         "commitments": commitments[-4:],
+        "relational_direction": relational_direction(ref, state, participants),
         "active_pressures": pressures[:4],
         "consequential_risk": risk_context(state, rules, public),
         "actors": actors[:8],
@@ -123,6 +161,7 @@ def projection(state, rules, packet):
                               for k in ("player_recollections", "private_continuity")},
         "procedure": [
             "Before consequential proposals, review only relevant dimensions; do not perform seven mandatory checks on routine turns.",
+            "For consequential interpersonal choices, recall actual shared conduct, fulfilled or broken obligations and actor-owned appraisals. NPC assistance has its own motive, availability and cost. Consider refusal, conditional help, competing duties and genuine reconciliation; do not infer PC affection, erase prior harm after recovery or impose a debt for unsolicited assistance.",
             "Choose an NPC objective and method from actor-owned evidence, capability, access and time. Reassess after committed outcome; never invent completed work.",
             "Preserve player intent. Prefer supported ordinary execution; disclose material trade-offs, feasible alternatives or actual limits instead of silently replacing the goal.",
             "For hidden active purely timed pressure, GM establishment dramatic_timing may adjust the next mark once by at most half an interval. Record a causal basis before commitment; never change an established outcome or promised deadline. Before narrating a firm timing constraint, commit dramatic_timing_lock with clock and basis. Distinguish estimates and conditional progress from guaranteed deadlines; do not promise an exact wall-clock time for a conditional clock.",
