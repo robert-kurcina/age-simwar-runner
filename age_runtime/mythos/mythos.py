@@ -309,6 +309,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
                     dxd_psychology.initialize_intrinsic(profile["concerns"], profile["dxd_traits"])
     from age_runtime.mythos import native_identify
     native_identify.validate(rules)
+    from age_runtime.mythos import native_combat_magic
+    native_combat_magic.validate(rules)
     if "native_magic" in rules:
         # Reviewed opt-in only. No magic for neutral Fear! ZED placeholders.
         config = rules["native_magic"]
@@ -863,6 +865,9 @@ def _step(state, rules, action, proposal=None, commitment=None):
         elif a.get("cost"):
             for key, amount in a["cost"].items():
                 state["resources"][key] -= amount
+        if a.get("native_spell"):
+            from age_runtime.mythos import native_combat_magic
+            native_combat_magic.pay(state, a)
         work_started = datetime.fromisoformat(state["time"])
         reason = activity_segment(state, rules, a.get("local_seconds", a["duration_seconds"]), mode,
                                   safe=a.get("safe", False), interruptible=mode in ("rest", "low_energy", "sleep", "restorative", "quiet") or a.get("local_spec", {}).get("resumable", False), engaged=engaged)
