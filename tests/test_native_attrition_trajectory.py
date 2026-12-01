@@ -66,3 +66,40 @@ class NativeAttritionTrajectory(unittest.TestCase):
                         before["dxd"]["concerns"]["stress"])
         self.assertEqual(resting["dxd"]["injury"]["injury"], 6)
         mythos.verify(resting)
+
+    def test_interpersonal_recovery_and_cumulative_stress(self):
+        # Select a reproducible reachable trajectory, not a distribution estimate.
+        for seed in range(1, 81):
+            state = mythos.initial(self.SID, seed)
+            for action in ("move:Creek Inlet South", "visit_elias"):
+                state = self.act(state, action)
+            if "journal" not in state["flags"]:
+                continue
+            for action in ("wait:480", "move:The Hollow Crown", "document_pack_warning"):
+                state = self.act(state, action)
+            if "pack_warning_known" not in state["flags"]:
+                continue
+            state = self.approach(state, "drive_off")
+            if state["ending"] or state["dxd"]["injury"]["injury"] != 6:
+                continue
+            state = self.act(state, "move:Creek Inlet South")
+            if "accept_elias_encouragement" not in {x["id"] for x in mythos.view(state)["choices"]}:
+                continue
+            before = state["dxd"]["concerns"]
+            if dxd_conditions.degrees(before)["stress"] < 1:
+                continue
+            break
+        else:
+            self.fail("No reachable injured and stressed Pivoton with available Elias")
+        # The player accepts a bounded episode, not an automatic emotional state.
+        after = self.act(state, "accept_elias_encouragement")
+        self.assertTrue(after["last_result"]["success"])
+        support = after["last_result"]["ameliorative"]
+        self.assertEqual(support["source"], "elias")
+        self.assertEqual(support["skill"], "Discipline")
+        self.assertGreater(support["stress_removed"], 0)
+        self.assertLess(after["dxd"]["concerns"]["stress"], before["stress"])
+        self.assertEqual(after["dxd"]["injury"], state["dxd"]["injury"])
+        self.assertGreater(after["time"], state["time"])
+        self.assertNotIn("accept_elias_encouragement", {x["id"] for x in mythos.view(after)["choices"]})
+        mythos.verify(after)
