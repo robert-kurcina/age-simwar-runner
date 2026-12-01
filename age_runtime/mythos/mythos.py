@@ -1244,6 +1244,104 @@ def batch_step(state, request):
             raise ValueError(f"narrative operation {index}: {exc}") from exc
     return result
 
+def time_skip_step(state, request):
+    """Compose ordinary legal activity steps on an isolated checkpoint.
+
+    Return (state, transient report). History contains only native actions;
+    the report is not checkpoint authority. Stop conservatively at existing
+    operation boundaries. This pilot does not subdivide native actions.
+    """
+    if (not isinstance(request, dict) or set(request) != {"mode", "minutes", "accepted_wait"}
+            or request["mode"] not in ("waiting", "sleep", "incapacitated")
+            or type(request["minutes"]) is not int or not 1 <= request["minutes"] <= 720
+            or type(request["accepted_wait"]) is not bool
+            or request["accepted_wait"] != (request["mode"] == "waiting")):
+        raise ValueError("invalid time-skip request; waiting requires explicit acceptance")
+    _, rules = load(state["scenario"])
+    if state["ending"] or state.get("pending_morale") or not state["dxd"].get("activity"):
+        raise ValueError("time-skip unavailable")
+    result = copy.deepcopy(state)
+    mode = request["mode"]
+    start = datetime.fromisoformat(result["time"])
+    budget = request["minutes"] * 60
+    steps = 0
+    reason = "operation_limit"
+
+    def choices(current):
+        return {a["id"] for a in options(current, rules) if not a["id"].startswith("wait:")}
+
+    while steps < 48:
+        elapsed = int((datetime.fromisoformat(result["time"]) - start).total_seconds())
+        if elapsed >= budget:
+            reason = "duration_reached"
+            break
+        pc = result["dxd"]
+        incapacitated = dxd_hitpoints.incapacitated(pc)
+        sleeping = pc["activity"]["status"] == "asleep"
+        if ((mode == "incapacitated" and not incapacitated)
+                or (mode == "sleep" and (incapacitated or not sleeping))
+                or (mode == "waiting" and (incapacitated or sleeping or fear_behavior.constrained(result, rules)))):
+            reason = "activity_changed"
+            break
+        legal = options(result, rules)
+        eligible = [a for a in legal if
+                    (a["id"].startswith("wait:") if mode == "waiting" else
+                     a["id"] == ("continue_sleep" if mode == "sleep" else "await_assistance"))
+                    and a.get("location", result["location"]) == result["location"]
+                    and not a.get("route", {}).get("seconds", 0)
+                    and 0 < a["duration_seconds"] <= budget - elapsed]
+        if not eligible:
+            reason = "no_fitting_activity"
+            break
+        action = min(eligible, key=lambda a: (a["duration_seconds"], a["id"]))
+        before_time = result["time"]
+        before_observations = len(result["observations"])
+        before_choices = choices(result)
+        result = _step(result, rules, action["id"])
+        steps += 1
+        if not before_time < result["time"]:
+            raise ValueError("time-skip activity failed to advance time")
+        if result["ending"]:
+            reason = "terminal"
+            break
+        if result.get("pending_morale"):
+            reason = "pending_decision"
+            break
+        if result["last_result"].get("interrupted") or not result["last_result"]["success"]:
+            reason = "interruption"
+            break
+        if len(result["observations"]) != before_observations:
+            reason = "observation"
+            break
+        if choices(result) != before_choices:
+            reason = "choices_changed"
+            break
+        if result["time"] >= rules["end"]:
+            reason = "horizon"
+            break
+        if int((datetime.fromisoformat(result["time"]) - start).total_seconds()) >= budget:
+            reason = "duration_reached"
+            break
+    if not steps:
+        raise ValueError("no legal time-skip activity fits request")
+    return result, {"mode": mode, "started": start.isoformat(), "ended": result["time"],
+                    "requested_seconds": budget,
+                    "elapsed_seconds": int((datetime.fromisoformat(result["time"]) - start).total_seconds()),
+                    "operations": steps, "stop": reason}
+
+
+def time_skip(path, request, revision):
+    """Verify/replay and save atomically through the existing commit boundary."""
+    report = {}
+    def transition(state, request):
+        result, summary = time_skip_step(state, request)
+        report.update(summary)
+        return result
+    public = _commit(path, revision, transition, request)
+    public["time_skip"] = report
+    return public
+
+
 def establish(path, request, revision):
     transition = batch_step if isinstance(request, dict) and "operations" in request else establish_step
     return _commit(path, revision, transition, request)
