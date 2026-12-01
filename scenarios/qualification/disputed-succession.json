@@ -481,6 +481,8 @@
     },
     "dynamic_developments": true,
     "strategic_establishment": true,
+    "material_communications": true,
+    "runtime_propositions": true,
     "dynamic_negotiation": true,
     "permission_terms": {
       "conference_access": {

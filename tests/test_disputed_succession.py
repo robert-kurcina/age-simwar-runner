@@ -99,6 +99,41 @@ class DisputedSuccessionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             concerns.exchange(result, prompts)
 
+    def test_communications_alongside_orders_and_scope(self):
+        session = play.communicate(self.session, "council", digest(self.session),
+            {"id": "opening-invitation", "recipients": ["assembly"],
+             "claim": "Will you convey a private invitation without endorsing either claimant?"})
+        packet = play.model_packet(session, "assembly")
+        self.assertEqual(packet["observation"]["communications"][0]["id"], "opening-invitation")
+        self.assertEqual(play.model_packet(session, "civic")["observation"]["communications"], [])
+        response = {"packet_id": packet["packet_id"], "action": "assembly_consultation",
+            "communications": [
+                {"id": "assembly-answer", "recipients": ["council"],
+                 "claim": "We will convey the invitation; no endorsement is offered."},
+                {"id": "assembly-invitation", "recipients": ["claimant"],
+                 "claim": "The council seeks an unofficial exchange."}]}
+        original = digest(session)
+        invalid = {**response, "action": "not_an_available_action"}
+        with self.assertRaises(ValueError):
+            play.model_choice(session, "assembly", invalid)
+        self.assertEqual(digest(session), original)
+        with self.assertRaises(ValueError):
+            play.model_choice(session, "assembly", {**response, "packet_id": "stale"})
+        staged = play.model_choice(session, "assembly", response)
+        self.assertEqual(staged["state"]["values"], session["state"]["values"])
+        self.assertEqual(staged["state"]["negotiations"], {})
+        self.assertNotIn("assembly", play.pending_factions(staged))
+        self.assertEqual([m["id"] for m in play.model_packet(staged, "claimant")["observation"]["communications"]],
+                         ["assembly-invitation"])
+        self.assertEqual(play.model_packet(staged, "civic")["observation"]["communications"], [])
+        result = self.step(staged)
+        restored = play.verify(json.loads(json.dumps(result)))
+        self.assertEqual(restored["state"]["values"]["provincial_cooperation"], 5)
+        self.assertEqual(restored["state"]["negotiations"], {})
+        self.assertEqual([m["id"] for m in play.briefing(restored)["communications"]],
+                         ["opening-invitation", "assembly-answer"])
+        self.assertEqual(play.model_packet(restored, "civic")["observation"]["communications"], [])
+
     def test_configuration_review(self):
         review = audit(self.s)
         self.assertEqual(review["actors"], 5)

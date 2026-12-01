@@ -438,6 +438,8 @@ def model_inference(session, actor, recall_turns=()):
     return {"packet_id": packet["packet_id"], "actor": actor,
             "observation": project(observation),
             "consequential_choices": matrix_choices(observation),
+            **({"communication_parties": [a for a in session["header"]["compiled"]["scenario"]["actors"] if a != actor]}
+               if "communications" in observation else {}),
             "recalled_orders": {str(turn): orders_at_turn(observation, turn) for turn in recall_turns},
             "scope": "Use only this faction's visible information; choose independently. "
                      "Return the original packet_id and action. Request older evidence when necessary."}
@@ -446,6 +448,22 @@ def model_inference(session, actor, recall_turns=()):
 def model_choice(session, actor, response):
     packet = model_packet(session, actor)
     s = session["header"]["compiled"]["scenario"]
+    # Optional speech accompanies, rather than consumes, the independent
+    # material decision. Validate the opening packet before staging anything.
+    if isinstance(response, dict) and "communications" in response:
+        if (not s.get("matrix_effects") or not s.get("material_communications")
+                or set(response) != {"packet_id", "action", "communications"}
+                or response["packet_id"] != packet["packet_id"]
+                or not isinstance(response["communications"], list)
+                or not 1 <= len(response["communications"]) <= 4):
+            raise ValueError("invalid faction communications package")
+        candidate = session
+        for command in response["communications"]:
+            candidate = communicate(candidate, actor, digest(candidate), command)
+        fresh = model_packet(candidate, actor)
+        state = accept_faction_choice(s, candidate["state"], actor, fresh,
+                                     {"packet_id": fresh["packet_id"], "action": response["action"]})
+        return verify({**candidate, "state": state})
     state = accept_faction_choice(s, session["state"], actor, packet, response)
     return verify({**session, "state": state})
 
@@ -571,6 +589,8 @@ def resolve_turn(session, revision, responses):
     # exchange for dynamic negotiations instead of accepting stale responses.
     if session["header"]["compiled"]["scenario"].get("dynamic_negotiation"):
         raise ValueError("dynamic negotiation requires sequential model-choice exchange before advance")
+    if session["header"]["compiled"]["scenario"].get("material_communications") and session["header"]["compiled"]["scenario"].get("matrix_effects"):
+        raise ValueError("matrix communications require sequential model-choice exchange before advance")
     result = session
     for actor in pending_factions(session):
         result = model_choice(result, actor, responses[actor])
