@@ -300,3 +300,76 @@ class PrecautionActionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 pattern_compiler.compile_precaution_action(
                     self.pattern, dict(self.binding, **{key: value}), rules=self.rules)
+
+
+class RescueInterventionTests(unittest.TestCase):
+    def setUp(self):
+        _, self.rules = mythos.load("boothbay-integrated")
+        self.pattern = RescueCompilerTests().binding()
+        self.pattern.update(id="eleanor_generated", complication="eleanor_search_trouble",
+                            recovered="eleanor_searcher_recovered")
+        self.pattern["rescue"]["seconds"] = 3600
+        self.binding = {
+            "location": "The Hollow Crown", "evidence": "eleanor_searcher_seen",
+            "objective": "Help the stranded volunteer", "stakes": "Independent help is being sought.",
+            "terrain": "Open approach beside fallen timber", "objects": ["Fallen timber"],
+            "description": "Coordinate from the open approach",
+            "success_text": "The volunteer reaches the open approach.",
+            "failure_text": "The volunteer remains stranded.",
+            "reviewed_danger": None,
+        }
+
+    def test_native_rescue_shape_and_danger_template(self):
+        result = pattern_compiler.compile_rescue_beat(self.pattern, self.binding, rules=self.rules)
+        beat = result["beat:eleanor_generated_assist"]
+        self.assertEqual(beat["requires_flags"], ["eleanor_search_trouble", "eleanor_searcher_seen"])
+        self.assertEqual(beat["excludes_flags"], ["eleanor_searcher_recovered"])
+        self.assertEqual(beat["grant"], ["eleanor_searcher_recovered"])
+        self.assertEqual(beat["grant_failure"], [])
+        self.assertEqual(set(beat["approaches"]), {"coordinate"})
+        self.binding["reviewed_danger"] = {
+            "beat": "beat:eleanor_search_rescue", "approach": "enter",
+            "description": "Enter the defended margin",
+            "success_text": "You help the volunteer reach the open approach.",
+            "failure_text": "The attempt fails amid the animals.",
+        }
+        beat = pattern_compiler.compile_rescue_beat(self.pattern, self.binding,
+                                                   rules=self.rules)["beat:eleanor_generated_assist"]
+        enter = beat["approaches"]["enter"]
+        self.assertEqual(enter["resolved_injury_on_dof"], 24)
+        self.assertTrue(enter["allow_incapacity"])
+        self.assertNotIn("grant", enter)
+        self.assertNotIn("grant_failure", enter)
+        self.assertEqual(enter["morale_on_injury"]["kind"], "fear")
+
+    def test_local_offer_and_native_resolution(self):
+        from age_runtime.mythos import beats
+        rules = copy.deepcopy(self.rules)
+        generated = pattern_compiler.compile_rescue_beat(self.pattern, self.binding, rules=rules)
+        rules["danger_beats"].update(generated)
+        key = "beat:eleanor_generated_assist"
+        # Isolated local offer fixture; no claim of full journey replay.
+        state = mythos.initial("boothbay-integrated", 42)
+        state["location"] = self.binding["location"]
+        state["flags"].append(self.pattern["complication"])
+        self.assertFalse(any(x["action"] == key for x in beats.available(state, rules)))
+        state["flags"].append(self.binding["evidence"])
+        action = beats.compile_beat(state, rules, {"action": key, "approach": "coordinate",
+                                                  "intent": "Help from the open approach"})
+        self.assertEqual(action["grant"], [self.pattern["recovered"]])
+        self.assertEqual(action["grant_failure"], [])
+        state["flags"].append(self.pattern["recovered"])
+        self.assertFalse(beats.completion_available(state, rules, action))
+        self.assertFalse(any(x["action"] == key for x in beats.available(state, rules)))
+
+    def test_invalid_local_and_danger_bindings(self):
+        for key, value in (("location", "Harbor Diner"), ("evidence", "eleanor_search_trouble"),
+                           ("objects", "timber"), ("test", {})):
+            with self.assertRaises(ValueError):
+                pattern_compiler.compile_rescue_beat(
+                    self.pattern, dict(self.binding, **{key: value}), rules=self.rules)
+        self.binding["reviewed_danger"] = {"beat": "unknown", "approach": "enter",
+                                          "description": "Enter", "success_text": "Success",
+                                          "failure_text": "Failure"}
+        with self.assertRaises(ValueError):
+            pattern_compiler.compile_rescue_beat(self.pattern, self.binding, rules=self.rules)
