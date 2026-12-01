@@ -1793,7 +1793,10 @@
       "grant": [
         "landing_pattern"
       ],
-      "discovery": "The mat catches loose material mechanically; it does not reach for the dry steps. You identify a clear upper approach."
+      "discovery": "The mat catches loose material mechanically; it does not reach for the dry steps. You identify a clear upper approach.",
+      "excludes_flags": [
+        "lower_landing_failed"
+      ]
     },
     {
       "id": "compare_catch_and_landing",
@@ -1844,7 +1847,10 @@
       "relationship": {
         "vane": 1
       },
-      "discovery": "Vane agrees to use the upper landing while the lower one is fouled."
+      "discovery": "Vane agrees to use the upper landing while the lower one is fouled.",
+      "excludes_flags": [
+        "lower_landing_failed"
+      ]
     },
     {
       "id": "study_crab_detour",
@@ -2210,7 +2216,40 @@
       "grant": [
         "lower_landing_damage_known"
       ],
-      "discovery": "Part of the lower working platform has collapsed into the water. The upper steps remain usable. The damage alone does not establish whether anyone was hurt."
+      "discovery": "Part of the lower working platform has collapsed into the water. The upper steps remain usable. The crew are attending to the wreckage; the damage alone does not establish the casualty count."
+    },
+    {
+      "id": "assess_landing_rescue",
+      "label": "Check the damaged landing for anyone needing assistance",
+      "location": "Harbor Docks",
+      "minutes": 1,
+      "interval_seconds": 60,
+      "activity": "active",
+      "requires_flags": [
+        "lower_landing_failed"
+      ],
+      "excludes_flags": [
+        "landing_survivor_recovered"
+      ],
+      "grant": [
+        "landing_rescue_seen"
+      ],
+      "discovery": "One dockworker is stranded on a broken section of platform above the water. Crew members are attempting to reach him from the intact landing. They could use another pair of hands."
+    },
+    {
+      "id": "learn_landing_casualties",
+      "label": "Ask about the landing accident",
+      "location": "Harbor Docks",
+      "minutes": 5,
+      "interval_seconds": 60,
+      "activity": "active",
+      "requires_flags": [
+        "landing_body_recovered"
+      ],
+      "grant": [
+        "landing_fatality_known"
+      ],
+      "discovery": "Workers at the landing confirm that one of their colleagues died in the collapse. Another was brought out alive. They are arranging care for the survivor; no diagnosis or final recovery is established."
     }
   ],
   "resources": {
@@ -3749,7 +3788,7 @@
         "text": "Your inquiries have attracted official attention. You can explain yourself, seek another route, or leave."
       }
     ],
-    "adaptation": "Naturalistic Fear! adaptation; original AIMythos source retained separately. Extraordinary phenomena follow biological and physical constraints. New species records, topology and occupations provisional. No supernatural mechanisms, automatic infection or full animal combat. Encounter modes use existing local danger and native injury authority, not full creature combat. Encounter numbers are descriptive ranges, not spawned actors. Minor resolved injuries are explicit provisional scenario consequences.",
+    "adaptation": "Naturalistic Fear! adaptation; original AIMythos source retained separately. Extraordinary phenomena follow biological and physical constraints. New species records, topology and occupations provisional. No supernatural mechanisms, automatic infection or full tactical animal combat. Reviewed narrative confrontations and incidental casualties have bounded consequences. Encounter modes use existing local danger and native injury authority, not full creature combat. Encounter numbers are descriptive ranges, not spawned actors. Minor resolved injuries are explicit provisional scenario consequences.",
     "initial_frame": "town_inquiry",
     "frames": {
       "town_inquiry": {
@@ -4510,9 +4549,50 @@
         "crew_clear_landing"
       ],
       "grant": [
+        "lower_landing_failed",
+        "landing_worker_dead"
+      ],
+      "observation": "A section of the lower working platform gives way under its load and drops into the harbor. Someone cries for help. The upper steps remain clear; from here you cannot establish the casualties.",
+      "visibility": {
+        "locations": [
+          "Harbor Docks"
+        ]
+      }
+    },
+    "landing_crew_rescue": {
+      "name": "Crew frees the stranded worker",
+      "source": "Independent rescue effort from the intact upper landing",
+      "segments": 1,
+      "interval_seconds": 1200,
+      "requires_flags": [
         "lower_landing_failed"
       ],
-      "observation": "A section of the lower working platform gives way under its load and drops into the harbor. The upper steps remain clear. From here you cannot establish whether anyone was hurt.",
+      "excludes_flags": [
+        "landing_survivor_recovered"
+      ],
+      "grant": [
+        "landing_survivor_recovered"
+      ],
+      "observation": "The crew bring the stranded worker onto the upper landing. He is breathing and they arrange medical assistance.",
+      "visibility": {
+        "locations": [
+          "Harbor Docks"
+        ]
+      }
+    },
+    "landing_body_recovery": {
+      "name": "Crew recovers the other worker",
+      "source": "Independent recovery effort following the platform collapse",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "lower_landing_failed",
+        "landing_worker_dead"
+      ],
+      "grant": [
+        "landing_body_recovered"
+      ],
+      "observation": "The crew recover the other worker's body from the wreckage and cover it. Their rescue of the surviving man has not undone this loss.",
       "visibility": {
         "locations": [
           "Harbor Docks"
@@ -5360,6 +5440,60 @@
       "success_observation": "You leave the area; the animals remain near the feeding site.",
       "failure_observation": "The animals orient toward your movement. You reach the open approach without established contact.",
       "degree_observation": "You identify where the animals' attention is concentrated."
+    },
+    "beat:landing_rescue": {
+      "location": "Harbor Docks",
+      "requires_flags": [
+        "lower_landing_failed",
+        "landing_rescue_seen"
+      ],
+      "excludes_flags": [
+        "landing_survivor_recovered"
+      ],
+      "objective": "Help the crew bring the stranded worker onto the intact landing",
+      "stakes": "Success hastens rescue. Failure delays your contribution; a Degree of Failure risks minor resolved Injury. The crew continue their own effort.",
+      "terrain": "Intact upper landing adjacent to a broken platform; no entry into the water required",
+      "objects": [
+        "Existing crew rescue gear",
+        "Intact upper landing"
+      ],
+      "seconds": 60,
+      "approaches": {
+        "haul": {
+          "description": "Join the crew's effort from the upper landing",
+          "test": {
+            "attribute": "STR",
+            "tn": 10,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        },
+        "coordinate": {
+          "description": "Help the crew coordinate their existing rescue effort",
+          "test": {
+            "attribute": "INT",
+            "skill": "Reasoning",
+            "tn": 10,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          }
+        }
+      },
+      "grant": [
+        "landing_survivor_recovered",
+        "landing_rescue_assisted"
+      ],
+      "grant_failure": [],
+      "concern_failure": {
+        "fatigue": 1,
+        "stress": 1
+      },
+      "resolved_injury_on_dof": 1,
+      "success_observation": "Working with the crew, you help bring the stranded man onto the intact landing. He is breathing. They arrange medical assistance.",
+      "failure_observation": "Your effort does not free the stranded worker. The crew continue their rescue from the upper landing.",
+      "degree_observation": "The crew can now attend to the rescued man without keeping him exposed on the broken platform."
     }
   },
   "narrative_functions": {
