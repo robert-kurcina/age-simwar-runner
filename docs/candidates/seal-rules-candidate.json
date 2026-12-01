@@ -832,6 +832,42 @@
       "activity": "active"
     },
     {
+      "id": "examine_recess",
+      "label": "Examine the maintained recess",
+      "location": "Maintenance Passage",
+      "minutes": 2,
+      "requires_flags": [
+        "recess_examination_permitted"
+      ],
+      "grant": [
+        "lamp_discovered"
+      ],
+      "discovery": "Sherash shows you a small portable bronze lamp kept in the recess.",
+      "activity": "active"
+    },
+    {
+      "id": "receive_lamp",
+      "label": "Ask Sherash to give you the portable lamp",
+      "location": "Maintenance Passage",
+      "npc": "custodian",
+      "minutes": 2,
+      "requires_flags": [
+        "lamp_discovered"
+      ],
+      "grant": [
+        "lamp_given"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "minor",
+        "decision": true
+      },
+      "failure_observation": "Sherash declines to give away the lamp. Examination remains permitted.",
+      "activity": "active"
+    },
+    {
       "id": "complete_survey",
       "label": "Deliver the completed survey",
       "location": "Entrance",
@@ -880,6 +916,29 @@
       "initial_knowers": [
         "purchaser"
       ]
+    }
+  },
+  "native_items": {
+    "inc:radiance_lamp": {
+      "location": "Maintenance Passage",
+      "reveal_action": "examine_recess",
+      "permission_flag": "recess_examination_permitted",
+      "grant_action": "receive_lamp",
+      "owner": "custodian",
+      "label": "Small bronze lamp",
+      "description": "A palm-sized bronze lamp with a clear glass insert.",
+      "charges": 1,
+      "duration_seconds": 60
+    }
+  },
+  "native_identify": {
+    "invocation_seconds": 2,
+    "objects": {
+      "inc:radiance_lamp": {
+        "composition": "Bronze and glass",
+        "imbuements": "Radiance 1",
+        "charges": 1
+      }
     }
   }
 }
