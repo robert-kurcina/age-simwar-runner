@@ -2,7 +2,7 @@
 import copy
 
 from age_runtime.mythos import agreements, establishment, npc_agency
-from age_runtime.core import dxd_injury
+from age_runtime.core import dxd_injury, dxd_conditions
 
 QUESTIONS = (
     ("anticipation", "What earned uncertainty or impending consequence can the player anticipate?"),
@@ -13,6 +13,49 @@ QUESTIONS = (
     ("consequence", "What actual cost, gain, loss or residual condition follows the proposed operation?"),
     ("contrast", "Would relief, ordinary humanity or quiet observation serve better than further escalation?"),
 )
+
+
+def condition_context(pc):
+    """Existing native thresholds, not a separate attrition mechanism."""
+    concerns = pc.get("concerns")
+    injury = pc.get("injury")
+    result = {}
+    if concerns:
+        result["concerns"] = {k: concerns[k] for k in ("fatigue", "stress", "weariness")}
+        result["degrees"] = dxd_conditions.degrees(concerns)
+        result["capacity"] = dict(concerns["capacity"])
+        result["condition_penalty_dice"] = {
+            "ordinary": dxd_conditions.penalty_dice(concerns),
+            "decision": dxd_conditions.penalty_dice(concerns, decision=True)}
+    if injury:
+        result["physical_injury"] = dxd_injury.projection(injury)
+        result["injury_penalty_dice"] = dxd_injury.penalty_dice(injury)
+    return result
+
+
+def risk_context(state, rules, public):
+    """Review only currently offered native methods; no predicted rolls."""
+    from age_runtime.mythos.beats import outcome
+    offers = []
+    for offer in public.get("danger", []):
+        cfg = rules["danger_beats"][offer["action"]]
+        spec = cfg["approaches"][offer["approach"]]
+        effects = {k: outcome(cfg, spec, k) for k in (
+            "resolved_injury_on_dof", "hitpoint_loss_on_dof",
+            "resolved_subdue_on_dof", "resolved_stun_on_dof",
+            "concern_failure", "degree_failure_concern", "morale_on_injury")
+            if outcome(cfg, spec, k)}
+        offers.append({"action": offer["action"], "approach": offer["approach"],
+                       "stakes": offer["stakes"], "seconds": offer["seconds"],
+                       "failure_consequences": effects})
+    return {"pivoton": condition_context(state["dxd"]),
+            "available_danger_methods": offers,
+            "guidance": [
+                "Optimize routine methods, not the player's acceptance of material risk. Explain perceivable danger and safer alternatives before commitment.",
+                "Use native consequences only for established exposures; no injury quotas, invented PC emotions, automatic Stress or arbitrary escalation.",
+                "Review current conditions and thresholds before further exposure. Consider urgency versus actual safe recovery, assistance, delegation or withdrawal.",
+                "After resolution, carry Injury, Stress, Weariness, impaired Tests and assistance into later choices and closure. Do not undo earned prevention."
+            ]}
 
 
 def projection(state, rules, packet):
@@ -50,6 +93,7 @@ def projection(state, rules, packet):
                            for e in state.get("npc_travel", [])),
                        "location": npc["location"],
                        "incapacitated": dxd_injury.incapacitated(npc.get("injury")),
+                       "condition": condition_context(npc),
                        "objectives": [npc_agency.objective_context(state, g) for g in active[:4]],
                        "journeys": [{"destination": e["destination"], "status": e["status"],
                                      "objective": e.get("objective"), "due": e["due"],
@@ -71,6 +115,7 @@ def projection(state, rules, packet):
         "encountered_threads": threads[:4],
         "commitments": commitments[-4:],
         "active_pressures": pressures[:4],
+        "consequential_risk": risk_context(state, rules, public),
         "actors": actors[:8],
         "memory_references": {k: [e["id"] for e in memory.get(k, [])][:6]
                               for k in ("player_recollections", "private_continuity")},

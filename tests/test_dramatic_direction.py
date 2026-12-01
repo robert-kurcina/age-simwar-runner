@@ -2,7 +2,8 @@
 import copy
 import unittest
 
-from age_runtime.mythos import mythos, npc_agency
+from age_runtime.mythos import mythos, npc_agency, dramatic_direction
+from age_runtime.core import dxd_conditions, dxd_injury
 
 
 class DramaticDirectionTests(unittest.TestCase):
@@ -26,6 +27,30 @@ class DramaticDirectionTests(unittest.TestCase):
                 self.assertNotIn("dramatic_direction_review", public)
                 self.assertEqual(state, before)
                 mythos.verify(state)
+
+    def test_native_thresholds_and_per_method_risk(self):
+        state = mythos.initial("boothbay-integrated", 42)
+        _, rules = mythos.load("boothbay-integrated")
+        # Controlled projection fixture, not a claim of actual exposure.
+        pc = state["dxd"]
+        dxd_conditions.add(pc["concerns"], stress=pc["concerns"]["capacity"]["resilience"])
+        dxd_injury.apply(pc["injury"], (pc["injury"]["capacity"] + 1) // 2)
+        state["location"] = "The Hollow Crown"
+        state["flags"].extend(["pack_contested_margin", "pack_contested_seen"])
+        before = copy.deepcopy(state)
+        public = mythos.view(state)
+        context = dramatic_direction.risk_context(state, rules, public)
+        self.assertEqual(context["pivoton"]["degrees"]["stress"], 1)
+        self.assertGreaterEqual(context["pivoton"]["condition_penalty_dice"]["decision"], 1)
+        self.assertEqual(context["pivoton"]["injury_penalty_dice"], 1)
+        offers = {o["approach"]: o for o in context["available_danger_methods"]
+                  if o["action"] == "beat:contested_feeding_margin"}
+        self.assertIn("enter", offers)
+        self.assertIn("withdraw", offers)
+        self.assertEqual(offers["enter"]["failure_consequences"]["resolved_injury_on_dof"], 24)
+        self.assertNotIn("resolved_injury_on_dof", offers["withdraw"]["failure_consequences"])
+        self.assertEqual(state, before)
+        self.assertNotIn("consequential_risk", public)
 
     def test_terminal_has_no_direction(self):
         state = mythos.initial("boothbay-integrated", 42)

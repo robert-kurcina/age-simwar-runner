@@ -272,3 +272,18 @@ Candidate implementation: Boothbay confidence inquiry is offered from the establ
 ### III.F4e.5–6 — adaptive journey and intent qualification
 
 Extend objective-linked NPC travel with actor-owned resolved journey references, identified by stable one-based append-only ledger positions. Pending journeys cannot be cited as outcomes; another actor cannot claim this evidence. Reassessment cues are suppressed after the source is cited. Journey completion remains physical arrival, not objective achievement. The reviewed trajectory rejoins the traveler before deferring his objective, retaining the actual destination and completed journey. Dramatic Direction Review distinguishes co-location from traveling and exposes resolved journey references privately. No new persisted ledger or retroactive relocation. Regression also exercises a free-form local survey through existing native capability and atomic rejection of unsupported method/target. CI pending. Interrupted-journey execution and changed objectives during transit still need representative qualification; no permission for remote reassessment or automatic action is introduced. LLM intent interpretation, actual matched literary scene comparison, and novel journey acceptance remain open. Next prioritize actual gameplay evidence and targeted fixes rather than new general-purpose mechanisms.
+
+### Experiential improvement amendment — 2026-12-01
+
+The autonomous rehearsal reported 12 abbreviated terminal journeys, zero Pivoton Injuries and maximum terminal Stress 2. These are provisional dual-role observations, not independent UAT. The following queue supersedes further speculative pattern expansion:
+
+| Increment | Priority | Acceptance evidence |
+|---|---|---|
+| III.E1 causal convergence | P0 | Explicit dependencies between independently authored developments; prevention suppresses dependent consequences, not unrelated hazards. Reject contradictory late precaution and report semantics. Contrast actual committed trajectories. |
+| III.E2 consequential opportunity | P0 | Compare knowledge acquisition, route time, setup and independent intervention deadlines. Provide credible earlier involvement and meaningful late contributions without freezing NPC activity. |
+| III.E3 risk and attrition | P0 | Actual native Injury, Degrees of Stress, impaired subsequent Tests, legitimate withdrawal and recovery; meaningful risk disclosure. Exercise multiple seeds without mandatory damage quotas. |
+| III.E4 investment and agency | P1 | NPC attachment, refusal, conflicting obligations, independent initiative and interpersonal assistance through actual committed exchanges. |
+| III.E5 convergence and closure | P1 | Distinct prevention, sacrifice, adverse outcomes and lasting character consequences in grounded literary scenes and terminal closure. |
+| III.E6 novel adventure | P1 | Apply generalizable findings to a materially new generated scenario and compare preparation, play, replay and independent literary review. |
+
+III.E3 first increment: extend private Dramatic Direction Review with actual native Concern capacities, Degrees, decision/ordinary penalty dice, Injury status/penalty and per-method reviewed danger effects. Include NPC conditions. Optimize routine methods but not acceptance of material risks; no invented player emotions or guaranteed harm. Controlled projection regression distinguishes risky entry from withdrawal and verifies no state mutation. Actual attrition trajectories and recovery trade-offs remain to be qualified. No changes to DXD thresholds. III.E1/E2 are still open; this increment does not repair causal coupling or rescue timing.
