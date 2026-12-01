@@ -21,10 +21,16 @@ def validate(s):
     # Explicitly isolate existing fulfillment mechanisms until their writer
     # ownership and cross-account semantics have been reconciled.
     if any(k in s for k in ("economy_projects", "capacity_actions", "funding_reserves",
-                            "resource_transfers", "agreements", "dynamic_negotiation",
+                            "resource_transfers", "agreements",
                             "event_templates", "service_restoration", "community_assistance",
-                            "civic_agreement", "assistance_capacity", "permission_terms")):
+                            "civic_agreement", "assistance_capacity")):
         raise ValueError("reserve accounting cannot mix other fulfillment mechanisms yet")
+    # Permission-only negotiation has no balance writer. Transfer settlement
+    # and legacy projects remain excluded; no permission implies a matrix effect.
+    if ("dynamic_negotiation" in s or "permission_terms" in s) and not (
+            s.get("dynamic_negotiation") is True and s.get("permission_terms")
+            and s.get("matrix_effects")):
+        raise ValueError("accounted negotiation requires reviewed matrix permissions")
     used = set()
     for aid, account in accounts.items():
         if (not isinstance(aid, str) or not aid or not isinstance(account, dict)
