@@ -21,6 +21,13 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 def load(sid):
+    from age_runtime.mythos import admission
+    if admission.is_admitted(sid):
+        return admission.load(sid)
+    return _load_catalog(sid)
+
+
+def _load_catalog(sid):
     matches = [(root, s) for root in (ROOT, ROOT.parent / "sarna-len")
                if (root / "campaign.json").is_file()
                for s in read(root / "campaign.json")["scenarios"] if s["id"] == sid]
@@ -1548,18 +1555,28 @@ def gm_context(state, *, compact=False):
 
 
 def inspect_gm(path, *, compact=False):
-    return gm_context(_verified_read(path), compact=compact)
+    from age_runtime.mythos import admission
+    state = read(path)
+    with admission.bind(state["scenario"]):
+        verify(state)
+        return gm_context(state, compact=compact)
 
 def start(sid, path, seed, opportunity_latitude=None):
     if path.exists():
         raise ValueError("session already exists")
-    state = initial(sid, seed, opportunity_latitude)
-    public = view(state)
-    save(path, state)
-    return public
+    from age_runtime.mythos import admission
+    with admission.bind(sid):
+        state = initial(sid, seed, opportunity_latitude)
+        public = view(state)
+        save(path, state)
+        return public
 
 def inspect(path, *, full_history=False):
-    return view(_verified_read(path), full_history=full_history)
+    from age_runtime.mythos import admission
+    state = read(path)
+    with admission.bind(state["scenario"]):
+        verify(state)
+        return view(state, full_history=full_history)
 
 def act(path, action, revision, proposal=None, commitment=None):
     return _commit(path, revision, step, action, proposal, commitment)
@@ -1584,12 +1601,15 @@ def _commit(path, revision, transition, *args):
     atomically replacing the checkpoint. A failed transition or projection
     never writes a partial result. Concurrent writers remain unsupported.
     """
-    state = _verified_read(path)
-    if digest(state) != revision:
-        raise ValueError("stale session revision")
-    result = transition(state, *args)
-    verify(result)
-    public = view(result)
-    save(path, result)
-    return public
+    from age_runtime.mythos import admission
+    state = read(path)
+    with admission.bind(state["scenario"]):
+        verify(state)
+        if digest(state) != revision:
+            raise ValueError("stale session revision")
+        result = transition(state, *args)
+        verify(result)
+        public = view(result)
+        save(path, result)
+        return public
 
