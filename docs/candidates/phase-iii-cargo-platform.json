@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "base": "ram-island-revised",
+  "opening": "The fog is lifting from the landing. A line of wet, unfamiliar growth has gathered around the old cargo platform. Matteo is concerned about the men working along the shore; Ward and Bell have their own obligations.",
+  "generation": {
+    "events": [
+      {
+        "id": "gen_platform_strain",
+        "at": "1926-08-28T08:01:00",
+        "grant": [
+          "gen_strain",
+          "gen_route_hazard"
+        ]
+      },
+      {
+        "id": "gen_search_lead",
+        "at": "1926-08-28T09:30:00",
+        "grant": [
+          "gen_lead"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "gen_inspect_platform",
+        "label": "Examine the cargo platform and its supports",
+        "location": "Landing",
+        "npc": null,
+        "minutes": 5,
+        "requires_flags": [
+          "gen_strain"
+        ],
+        "excludes_flags": [],
+        "grant": [
+          "gen_strain_seen"
+        ],
+        "discovery": "The wet growth pulls against a loosened support as the water rises. The cargo platform is visibly moving."
+      },
+      {
+        "id": "gen_confide",
+        "label": "Tell Matteo privately what you observed",
+        "location": "Landing",
+        "npc": "matteo",
+        "minutes": 5,
+        "requires_flags": [
+          "gen_strain_seen"
+        ],
+        "excludes_flags": [],
+        "grant": [
+          "gen_confidence"
+        ],
+        "discovery": "Matteo agrees not to identify you in correspondence about the platform. You describe the moving support."
+      },
+      {
+        "id": "gen_defer_search",
+        "label": "Ask Ward to hold the search until a safe route is checked",
+        "location": "Station Cottage",
+        "npc": "keeper",
+        "minutes": 5,
+        "requires_flags": [
+          "gen_strain_seen"
+        ],
+        "excludes_flags": [
+          "gen_dispatched"
+        ],
+        "grant": [
+          "gen_deferred"
+        ],
+        "discovery": "Ward agrees to hold the volunteers at the station."
+      },
+      {
+        "id": "gen_warn_party",
+        "label": "Relay the route warning to the volunteers through Ward",
+        "location": "Station Cottage",
+        "npc": "keeper",
+        "minutes": 5,
+        "requires_flags": [
+          "gen_strain_seen"
+        ],
+        "excludes_flags": [],
+        "grant": [
+          "gen_warned"
+        ],
+        "discovery": "Ward confirms that the volunteers have received the warning and will use the dry approach."
+      },
+      {
+        "id": "gen_find_searcher",
+        "label": "Check the shore below the landing",
+        "location": "Landing",
+        "npc": null,
+        "minutes": 5,
+        "requires_flags": [
+          "gen_stranded"
+        ],
+        "excludes_flags": [
+          "gen_recovered"
+        ],
+        "grant": [
+          "gen_searcher_seen"
+        ],
+        "discovery": "A volunteer calls from a narrow dry ledge behind fallen cargo timbers."
+      },
+      {
+        "id": "gen_confront",
+        "label": "Ask Matteo to explain his correspondence",
+        "location": "Landing",
+        "npc": "matteo",
+        "minutes": 5,
+        "requires_flags": [
+          "gen_breach_known"
+        ],
+        "excludes_flags": [],
+        "grant": [
+          "gen_confronted"
+        ],
+        "discovery": "Matteo acknowledges that he identified you, hoping to obtain help for the endangered men."
+      }
+    ],
+    "patterns": [
+      {
+        "kind": "catastrophe",
+        "binding": {
+          "id": "gen_platform",
+          "hazard": "gen_strain",
+          "agreement": "gen_order",
+          "effective": "gen_secured",
+          "disaster": "gen_collapse",
+          "additional_losses": [],
+          "precaution": {
+            "name": "Cargo platform secured",
+            "source": "Matteo's crew braces the support",
+            "seconds": 600
+          },
+          "failure": {
+            "name": "Cargo platform collapse",
+            "source": "Rising water and strain on the damaged support",
+            "seconds": 5400,
+            "location": "Landing",
+            "observation": "The cargo platform drops into the water. A surge carries the unsecured cargo into the channel."
+          }
+        }
+      },
+      {
+        "kind": "rescue",
+        "binding": {
+          "id": "gen_search",
+          "trigger": "gen_lead",
+          "received": "gen_received",
+          "deferred": "gen_deferred",
+          "dispatched": "gen_dispatched",
+          "hazard": "gen_route_hazard",
+          "warning_received": "gen_warned",
+          "complication": "gen_stranded",
+          "safe_return": "gen_returned",
+          "recovered": "gen_recovered",
+          "report": {
+            "name": "Search report received",
+            "source": "A shore worker reports a missing colleague",
+            "seconds": 60
+          },
+          "dispatch": {
+            "name": "Volunteers depart",
+            "source": "Ward's volunteers take the shore route",
+            "seconds": 1200
+          },
+          "exposure": {
+            "name": "Volunteer stranded",
+            "source": "Fallen cargo obstructs the shore route",
+            "seconds": 600
+          },
+          "return": {
+            "name": "Volunteers return",
+            "source": "Volunteers complete the search",
+            "seconds": 1800
+          },
+          "rescue": {
+            "name": "Independent assistance",
+            "source": "Local crew reaches the ledge by boat",
+            "seconds": 5400
+          }
+        }
+      },
+      {
+        "kind": "betrayal",
+        "binding": {
+          "id": "gen_note",
+          "confidence": "gen_confidence",
+          "breached": "gen_breached",
+          "restrained": null,
+          "confidant": "matteo",
+          "recipient": "clerk",
+          "terms": "Do not identify the witness in correspondence.",
+          "motive": "Obtain assistance before someone is hurt.",
+          "scope": "Witness identity and platform account.",
+          "transmission": {
+            "name": "Note reaches Bell",
+            "source": "Matteo sends a note to the office",
+            "seconds": 3600
+          }
+        }
+      }
+    ],
+    "precaution": {
+      "npc": "matteo",
+      "location": "Landing",
+      "evidence": "gen_strain_seen",
+      "label": "Persuade Matteo to brace the cargo platform",
+      "agreement_text": "Matteo agrees to have his crew brace the damaged support.",
+      "failure_text": "Matteo declines to commit his crew without further assurance.",
+      "minutes": 5
+    },
+    "rescue": {
+      "location": "Landing",
+      "evidence": "gen_searcher_seen",
+      "objective": "Coordinate the volunteer's extraction",
+      "stakes": "The volunteer is stranded while the water rises.",
+      "terrain": "A dry ledge and fallen cargo timbers.",
+      "objects": [
+        "Existing shore rope",
+        "Dry approach"
+      ],
+      "description": "Coordinate a rope-assisted extraction from the dry approach.",
+      "success_text": "The volunteer reaches the dry approach with assistance.",
+      "failure_text": "The attempt fails to establish a safe extraction route.",
+      "reviewed_danger": null
+    },
+    "inquiry": {
+      "id": "gen_inquire",
+      "location": "Harbor Office",
+      "label": "Ask Bell about correspondence concerning the platform",
+      "minutes": 5,
+      "known": "gen_breach_known",
+      "positive": "Bell shows you Matteo's note identifying you as the witness. He has broken his assurance.",
+      "negative": "Bell has not received correspondence identifying you as the witness."
+    }
+  }
+}
