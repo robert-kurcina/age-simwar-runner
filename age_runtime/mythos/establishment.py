@@ -212,6 +212,10 @@ def transfer(state, rules, transfers, npc_available):
                         "basis": basis, "location": state["location"],
                         "turn": state["turn"], "at": state["time"]})
     ledger.extend(pending)
+    from age_runtime.mythos import native_items
+    for entry in pending:
+        if entry["from"] == "pc" and entry["id"] in rules.get("native_items", {}):
+            native_items.end_carried_effect(state, entry["id"])
 
 def modify(state, rules, changes, npc_available=None):
     if not rules.get("narrative_properties"):
