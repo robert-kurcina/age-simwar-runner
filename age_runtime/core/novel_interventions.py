@@ -8,6 +8,32 @@ not a calibrated cost-effect model or a grant of new institutional authority.
 from copy import deepcopy
 
 
+def requirement_implies(proposed, authored, bounds):
+    """Every feasible value admitted by the proposed guard satisfies the authored guard.
+
+    Guards are single predicates per property over the same bounded integer
+    domain. No assumption about the current value or other properties.
+    Missing guards are rejected even for tautologies to preserve provenance.
+    """
+    if proposed is None:
+        return False
+
+    def interval(rule):
+        lo, hi = bounds["minimum"], bounds["maximum"]
+        threshold = rule["threshold"]
+        if rule["comparison"] == "at_least":
+            lo = max(lo, threshold)
+        elif rule["comparison"] == "at_most":
+            hi = min(hi, threshold)
+        else:
+            lo, hi = max(lo, threshold), min(hi, threshold)
+        return lo, hi
+
+    low, high = interval(proposed)
+    required_low, required_high = interval(authored)
+    return required_low <= low <= high <= required_high
+
+
 def specification(s, actor, command):
     if not s.get("matrix_effects") or actor not in s.get("actors", {}):
         raise ValueError("novel order requires a matrix participant")
@@ -53,12 +79,20 @@ def specification(s, actor, command):
     def visible(key):
         return (key in s["matrix_properties"] and key in profile.get("visible_keys", [])
                 and not profile.get("report_delay_minutes", {}).get(key, 0))
+    for key, rule in requirements.items():
+        if (not visible(key) or not isinstance(rule, dict)
+                or set(rule) != {"comparison", "threshold"}
+                or rule["comparison"] not in ("at_least", "at_most", "equal")
+                or type(rule["threshold"]) is not int
+                or not s["matrix_properties"][key]["minimum"] <= rule["threshold"] <= s["matrix_properties"][key]["maximum"]):
+            raise ValueError("invalid intervention prerequisite")
+
     for key, delta in effects.items():
         if not visible(key) or type(delta) is not int or not delta:
             raise ValueError("invalid or unobservable intervention effect")
         if not any(key in changes and changes[key] * delta > 0
                    and abs(changes[key]) >= abs(delta) and price <= amount
-                   and all(requirements.get(k) == rule for k, rule in
+                   and all(requirement_implies(requirements.get(k), rule, s['matrix_properties'][k]) for k, rule in
                            s.get("matrix_requirements", {}).get(name, {}).items())
                    for name, changes, price in candidates):
             raise ValueError("effect outside authored spending capability")
@@ -69,13 +103,6 @@ def specification(s, actor, command):
     if not any(magnitude * price <= amount * sum(abs(v) for v in changes.values())
                for _, changes, price in candidates):
         raise ValueError("intervention exceeds authored expenditure envelope")
-    for key, rule in requirements.items():
-        if (not visible(key) or not isinstance(rule, dict)
-                or set(rule) != {"comparison", "threshold"}
-                or rule["comparison"] not in ("at_least", "at_most", "equal")
-                or type(rule["threshold"]) is not int
-                or not s["matrix_properties"][key]["minimum"] <= rule["threshold"] <= s["matrix_properties"][key]["maximum"]):
-            raise ValueError("invalid intervention prerequisite")
     return deepcopy(command)
 
 
