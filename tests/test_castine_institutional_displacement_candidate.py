@@ -125,3 +125,64 @@ class CastineDisplacementTests(unittest.TestCase):
             self.assertTrue(late["ending"]["blanket_delivered"])
             self.assertFalse(late["ending"]["review_confirmed"])
             mythos.verify(late)
+
+    def test_independent_timetables_support_hypothesis_without_identity_proof(self):
+        with patch.object(mythos, "load", self.load):
+            for seed in range(1, 41):
+                state = mythos.initial(self.sid, seed)
+                state = mythos.step(state, "inspect_lent_timetable")
+                self.assertNotIn("local_timetable_seen", state["flags"])
+                self.assertNotIn("compare_timetables",
+                                 {a["id"] for a in mythos.options(state, self.rules)})
+                state = mythos.step(state, "inspect_local_timetable")
+                before = copy.deepcopy(state)
+                state = mythos.step(state, "compare_timetables")
+                if "route_discrepancy" in state["flags"]:
+                    break
+            else:
+                self.fail("no timetable comparison success in bounded seed search")
+            self.assertNotIn("imogen_account", state["flags"])
+            self.assertNotIn("limited_consent", state["flags"])
+            ending = mythos.step(state, "depart")
+            self.assertTrue(ending["ending"]["route_discrepancy"])
+            self.assertFalse(ending["ending"]["review_confirmed"])
+            mythos.verify(ending)
+            alternative = mythos.step(before, "depart")
+            self.assertTrue(alternative["ending"]["lent_timetable_seen"])
+            self.assertTrue(alternative["ending"]["local_timetable_seen"])
+            self.assertFalse(alternative["ending"]["route_discrepancy"])
+            mythos.verify(alternative)
+
+    def test_relief_disclosure_changes_only_after_actual_agreement(self):
+        with patch.object(mythos, "load", self.load):
+            for seed in range(1, 41):
+                start = mythos.initial(self.sid, seed)
+                known = mythos.step(start, "ask_relief_list")
+                agreed = mythos.step(known, "request_anonymous_summary")
+                if "anonymous_summary_agreed" in agreed["flags"]:
+                    break
+            else:
+                self.fail("no voluntary anonymous summary agreement in bounded seed search")
+            self.assertNotIn("anonymous_summary_sent", agreed["flags"])
+            for initial, expected, excluded, confirm in (
+                (known, "named_list_sent", "anonymous_summary_sent", "confirm_named_dispatch"),
+                (agreed, "anonymous_summary_sent", "named_list_sent", "confirm_anonymous_dispatch"),
+            ):
+                state = mythos.step(initial, "move:Higgins General Store")
+                for _ in range(4):
+                    state = mythos.step(state, "wait:120")
+                self.assertIn(expected, state["flags"])
+                self.assertNotIn(excluded, state["flags"])
+                self.assertNotIn("named_dispatch_known", state["flags"])
+                self.assertNotIn("anonymous_dispatch_known", state["flags"])
+                self.assertNotIn("request_anonymous_summary",
+                                 {a["id"] for a in mythos.options(state, self.rules)})
+                state = mythos.step(state, confirm)
+                ending = mythos.step(state, "depart")
+                self.assertEqual(ending["ending"]["anonymous_dispatch_known"],
+                                 expected == "anonymous_summary_sent")
+                self.assertEqual(ending["ending"]["named_dispatch_known"],
+                                 expected == "named_list_sent")
+                self.assertFalse(ending["ending"]["limited_consent"])
+                self.assertFalse(ending["ending"]["blanket_delivered"])
+                mythos.verify(ending)
