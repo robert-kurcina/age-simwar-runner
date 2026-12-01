@@ -24,12 +24,14 @@ def read_magic_effect(*, at, dos, excess_mana=0):
 def active_effects(effects, at):
     now = datetime.fromisoformat(at)
     return deepcopy([e for e in effects
-                     if datetime.fromisoformat(e["start"]) <= now < datetime.fromisoformat(e["expires"])])
+                     if datetime.fromisoformat(e["start"]) <= now < datetime.fromisoformat(e["expires"])
+                     and e.get("shell", {}).get("current", 1) > 0])
 
 
 def next_boundary(effects, cursor, boundary):
     return min([boundary] + [datetime.fromisoformat(e["expires"]) for e in effects
-                            if cursor < datetime.fromisoformat(e["expires"]) < boundary])
+                            if e.get("shell", {}).get("current", 1) > 0
+                            and cursor < datetime.fromisoformat(e["expires"]) < boundary])
 
 
 def capability_overlay(skills, traits, effects, at):
@@ -47,3 +49,40 @@ def capability_overlay(skills, traits, effects, at):
                 if not base or value > dxd_progression.level(base):
                     effective[group][key] = value
     return effective
+
+
+def protection_shell(*, at, prayer_passed):
+    """Baseline effect after a separately authorized successful Prayer Test.
+
+    Book VI Protection: 10 Bodypoints, AR 10, Duration 10 minutes.
+    No inferred Deity, Prayer, DoS allocation, another-target Link, Excess
+    Mana or successful invocation. This is not a public action constructor.
+    """
+    if prayer_passed is not True:
+        raise ValueError("Protection requires successful Prayer")
+    start = datetime.fromisoformat(at)
+    return {"spell": "Protection", "start": start.isoformat(),
+            "expires": (start + timedelta(minutes=10)).isoformat(),
+            "skills": {}, "traits": {},
+            "shell": {"capacity": 10, "current": 10, "armor_rating": 10}}
+
+
+def shell_damage(effect, *, at, resolved_bodypoint_damage):
+    """Reduce a shell by already adjudicated Bodypoint Damage.
+
+    Not a Damage Test, protection interception rule or overflow allocation.
+    Report any excess separately for the caller's native adjudication.
+    """
+    dxd._int(resolved_bodypoint_damage, "resolved shell Bodypoint Damage", 0)
+    if effect.get("spell") != "Protection" or not active_effects([effect], at):
+        raise ValueError("active Protection shell required")
+    shell = effect["shell"]
+    current = dxd._int(shell["current"], "current shell Bodypoints", 1)
+    capacity = dxd._int(shell["capacity"], "shell capacity", 1)
+    if current > capacity:
+        raise ValueError("shell exceeds capacity")
+    loss = min(current, resolved_bodypoint_damage)
+    after = deepcopy(effect)
+    after["shell"]["current"] = current - loss
+    return {"effect": after, "loss": loss, "excess": resolved_bodypoint_damage - loss,
+            "dissipated": loss == current}
