@@ -114,3 +114,7 @@ expansion is authorized by this contract.
 ### III.S4a candidate compiler
 
 Trusted scenario preparation may call `age_runtime.core.causal_compiler.compile_causal_pattern(scenario, stages)`. Each stage supplies native dependent-event fields plus an explicit `after` list of earlier producer IDs (empty for independent stages). The compiler returns a validated scenario copy; it never admits or mutates a running session. References require a shared producer output and consumer guard, not guaranteed completion or exclusive causation. Only native fields survive compilation. Same-boundary read/write and write/write conflicts involving new stages are rejected, including conflicts with preexisting events. Bounded non-account guards and effects only; no permissions, resource writes or new scheduler. Keep the source binding and rationale in detached candidate review. Re-run ordinary review and digest admission for the returned scenario. Tests compare adverse, prevented and beneficial trajectories to the unchanged baseline, plus renamed bindings and a different interval. This is mechanical qualification only, not independent campaign play.
+
+## Dynamic Strategic Concerns
+
+The [DSC contract](strategic-concerns.md) and [GM corpus](strategic-concerns-corpus.md) extend causal composition with context-selected independent disruptions, latent relationships, human friction, exceptional wildcards and beneficial opportunities. They supply imaginative prompts, not executable authority. Material in-play admission remains separately qualified.
