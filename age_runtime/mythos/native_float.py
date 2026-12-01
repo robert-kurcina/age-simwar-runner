@@ -85,7 +85,8 @@ def execute(state, rules, request, advance):
             reason = "route_closed"
     completed = not reason and route_open(state, route) and state["location"] == route["from"]
     if completed:
-        state["location"] = route["to"]
+        from age_runtime.mythos import contextual_flags
+        contextual_flags.relocate(state, rules, route["to"])
         state["transitions"].append({"turn": state["turn"], "start": departure,
             "arrival": state["time"], "nodes": [route["from"], route["to"]],
             "seconds": route["feet"], "minutes": route["feet"] / 60, "terrain": ["Float"]})

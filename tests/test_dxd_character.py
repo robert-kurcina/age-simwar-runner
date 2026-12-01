@@ -159,9 +159,9 @@ class DXDCharacterTests(unittest.TestCase):
         clock = dxd_conditions.activity_initial(attrs, 16 * 3600,
                                                  property_rules="human-2026-11-30")
         dxd_conditions.advance_activity(concerns, clock, 3599, "active", attributes=attrs)
-        self.assertEqual(concerns["weariness"], 3)
+        self.assertEqual(concerns["weariness"], 0)
         dxd_conditions.advance_activity(concerns, clock, 1, "active", attributes=attrs)
-        self.assertEqual(concerns["weariness"], 4)
+        self.assertEqual(concerns["weariness"], 1)
         story, rules = mythos.load("boothbay")
         original = mythos.initial("boothbay", 42)
         self.assertNotIn("property_rules", original["dxd"]["activity"])

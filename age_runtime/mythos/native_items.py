@@ -57,6 +57,16 @@ def transfer_allowed(state, rules, oid, old, new):
     return old == "pc" and new == spec["owner"]
 
 
+def end_carried_effect(state, oid):
+    """End the bounded carried-light pilot when custody or integrity changes."""
+    from age_runtime.core import dxd_magic_effects
+    magic = state["dxd"].get("magic", {})
+    for effect in magic.get("effects", []):
+        if effect.get("item") == oid and dxd_magic_effects.active_effects([effect], state["time"]):
+            effect["expires"] = state["time"]
+            effect["termination"] = "custody_or_integrity_changed"
+
+
 def charges(state, oid):
     return state["dxd"]["magic"].get("items", {}).get(oid, {}).get("charges")
 
@@ -66,7 +76,8 @@ def project(state, entities):
     known = {e["object"] for e in magic.get("identifications", [])}
     return [{"id": oid, "name": entities[oid]["label"], "ownership": item["owner"],
              "custody": "pc", "identified": oid in known,
-             **({"charges": item["charges"], "activation": "Radiance 1"} if oid in known else {})}
+             **({"charges": item["charges"], "activation": "Radiance 1",
+                 "activation_available": item["owner"] == "pc" and item["charges"] > 0} if oid in known else {})}
             for oid, item in magic.get("items", {}).items()
             if oid in entities and entities[oid].get("custodian") == "pc"
             and entities[oid].get("lifecycle", "intact") == "intact"]

@@ -719,7 +719,10 @@
         "Chamber",
         "Approach"
       ],
-      "observation": "The salvage party abandons this attempt to negotiate access and leaves the passage."
+      "observation": "The salvage party abandons this attempt to negotiate access and leaves the passage.",
+      "invalidate_context": [
+        "Chamber"
+      ]
     }
   ],
   "ending_flags": {
@@ -912,7 +915,8 @@
       ],
       "excludes_flags": [
         "salvagers_departed",
-        "salvage_resolved"
+        "salvage_resolved",
+        "salvage_exchange_failed"
       ],
       "grant": [
         "salvage_contact",
@@ -921,7 +925,8 @@
         "salvage_clear_route"
       ],
       "discovery": "Three salvage workers stand at the near opening within the first ZED ORM; the nearest is visible with an unobstructed line from the chamber. Their leader seeks a commercial arrangement. A pillar affords substantial cover if you change position.",
-      "activity": "active"
+      "activity": "active",
+      "repeatable": true
     },
     {
       "id": "take_pillar_cover",
@@ -933,12 +938,15 @@
       ],
       "excludes_flags": [
         "salvagers_departed",
-        "salvage_resolved"
+        "salvage_resolved",
+        "pillar_cover_established",
+        "salvage_exchange_failed"
       ],
       "grant": [
         "pillar_cover_established"
       ],
-      "activity": "active"
+      "activity": "active",
+      "repeatable": true
     },
     {
       "id": "negotiate_salvage",
@@ -1065,7 +1073,8 @@
       ],
       "excludes_flags": [
         "salvagers_departed",
-        "salvage_resolved"
+        "salvage_resolved",
+        "salvage_exchange_failed"
       ],
       "objective": "Create space to disengage from the salvage party",
       "stakes": "An exposed confrontation risks a minor Injury; no guaranteed defeat or forced combat. Ordinary withdrawal remains available.",
@@ -1128,5 +1137,14 @@
         "stress": 2
       }
     }
+  },
+  "contextual_flags": {
+    "Chamber": [
+      "salvage_contact",
+      "salvage_target_acquired",
+      "salvage_first_orm",
+      "salvage_clear_route",
+      "pillar_cover_established"
+    ]
   }
 }
