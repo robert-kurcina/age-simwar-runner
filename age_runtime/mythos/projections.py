@@ -15,10 +15,10 @@ from age_runtime.core import participants as participant_profiles
 def rendering_contract(state, rules=None):
     """Runtime-owned GM instruction; never sourced from scenario or memory."""
     if state["ending"]:
-        return {"purpose": "terminal_epilogue", "version": 1,
-                "instruction": "Render only a grounded one-to-three-sentence terminal epilogue. No further gameplay, invented aftermath or choices."}
+        return {"purpose": "terminal_epilogue", "version": 2,
+                "instruction": "Render only a grounded one-to-three-sentence terminal epilogue. Distinguish this journey through an earned accomplishment, unresolved concern or witnessed consequence from the player-known history, when available. Death or catastrophic failure warrants brief closure, never post-death play. Respect incomplete evidence and voluntary withdrawal; no invented aftermath, new discoveries, promised rewards, assigned PC feelings or choices."}
     return {
-        "purpose": "narrative_rendering", "version": 1,
+        "purpose": "narrative_rendering", "version": 2,
         "instruction": (
             "When rendering for the player, write immersive literary prose, not a screenplay, dialogue transcript, "
             "sequence of stage directions or mechanical report. Braid action, setting, perception, dialogue, delivery "
@@ -40,6 +40,14 @@ def rendering_contract(state, rules=None):
             "agreed viewpoint. Do not leak hidden facts, infer PC feelings or decisions, or invent consequential events. "
             "Honor Genre Fidelity without Adjudicative Bias: realize the reviewed genre through grounded circumstances "
             "and prose, never by manipulating adjudication or predetermined outcomes. Pivoton centrality confers no immunity. "
+            "Dramatic Direction: privately consider what the Pivoton anticipates, values, has learned and can still "
+            "influence. Connect an earned observation to relevant earlier evidence when it changes the apparent meaning; "
+            "distinguish a plausible inference from established truth. Let character-specific stakes, independent "
+            "agendas and actual consequences give choices weight. Prefer concrete lived experiences over task summaries. "
+            "Recall an earned relationship or commitment only when relevant; use grounded contrast and relief, "
+            "not a required escalation, revelation, confrontation or climax. Never relocate clues, fabricate a callback, "
+            "change adjudication or add danger solely to make a scene dramatic. A quiet success, credible refusal, "
+            "unanswered question or voluntary departure may be the appropriate payoff. "
             "Use proportionate prose; routine actions may be brief. Before release, privately review paragraph cohesion, "
             "character voice, dialogue punctuation and attribution, paragraph packing, perceptual and emotional continuity, "
             "viewpoint, committed outcomes and player agency. Revise the rendered passage, not the resolved state. "
