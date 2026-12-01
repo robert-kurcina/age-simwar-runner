@@ -20,6 +20,8 @@ def _producers(rules):
 
     def add(kind, key, spec, *, inherited=()):
         required = set(inherited) | set(spec.get("requires_flags", []))
+        if spec.get("neutral_inquiry"):
+            required.add(spec["neutral_inquiry"]["outcome_flag"])
         any_of = set(spec.get("requires_any_flags", []))
         grants = set(spec.get("grant", [])) | set(spec.get("grant_failure", []))
         if grants:
