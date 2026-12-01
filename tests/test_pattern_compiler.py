@@ -373,3 +373,25 @@ class RescueInterventionTests(unittest.TestCase):
                                           "failure_text": "Failure"}
         with self.assertRaises(ValueError):
             pattern_compiler.compile_rescue_beat(self.pattern, self.binding, rules=self.rules)
+
+
+    def test_report_chain_rejects_unearned_alternative(self):
+        rules = copy.deepcopy(self.rules)
+        # Existing Boothbay report then local inspection is a valid chain.
+        pattern_compiler.compile_rescue_beat(self.pattern, self.binding, rules=rules)
+        rules["actions"].append({"id": "unearned_report",
+                                 "grant": ["eleanor_search_trouble_known"],
+                                 "discovery": "An unsupported report."})
+        with self.assertRaisesRegex(ValueError, "earned local observation"):
+            pattern_compiler.compile_rescue_beat(self.pattern, self.binding, rules=rules)
+
+    def test_report_chain_rejects_optional_or_failure_basis(self):
+        for mode in ("optional", "failure"):
+            rules = copy.deepcopy(self.rules)
+            report = next(a for a in rules["actions"] if a["id"] == "ask_eleanor_search_progress")
+            if mode == "optional":
+                report["requires_any_flags"] = report.pop("requires_flags")
+            else:
+                report["grant_failure"] = list(report["grant"])
+            with self.assertRaisesRegex(ValueError, "earned local observation"):
+                pattern_compiler.compile_rescue_beat(self.pattern, self.binding, rules=rules)
