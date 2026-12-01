@@ -71,12 +71,16 @@ class NativeAttritionTrajectory(unittest.TestCase):
         # Select a reproducible reachable trajectory, not a distribution estimate.
         for seed in range(1, 81):
             state = mythos.initial(self.SID, seed)
-            for action in ("wait:240", "wait:60", "wait:60", "learn_landing_casualties",
+            state = self.act(state, "inspect_returning_catch")
+            if "catch_access" not in state["flags"]:
+                continue
+            for action in ("document_returning_catch", "wait:240", "wait:60", "wait:60", "learn_landing_casualties",
                            "move:Creek Inlet South", "visit_elias"):
                 state = self.act(state, action)
             if "journal" not in state["flags"]:
                 continue
-            for action in ("wait:60", "wait:60", "move:The Hollow Crown", "document_pack_warning"):
+            for action in ("wait:60", "observe_ravelhounds", "wait:60",
+                           "move:The Hollow Crown", "observe_stone_reflection", "document_pack_warning"):
                 state = self.act(state, action)
             if "pack_warning_known" not in state["flags"]:
                 continue
@@ -100,6 +104,8 @@ class NativeAttritionTrajectory(unittest.TestCase):
         self.assertEqual(support["skill"], "Discipline")
         self.assertGreater(support["stress_removed"], 0)
         self.assertLess(after["dxd"]["concerns"]["stress"], before["stress"])
+        self.assertLess(dxd_conditions.degrees(after["dxd"]["concerns"])["stress"],
+                        dxd_conditions.degrees(before)["stress"])
         self.assertEqual(after["dxd"]["injury"], state["dxd"]["injury"])
         self.assertGreater(after["time"], state["time"])
         self.assertNotIn("accept_elias_encouragement", {x["id"] for x in mythos.view(after)["choices"]})
