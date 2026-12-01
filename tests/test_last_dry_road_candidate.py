@@ -534,3 +534,23 @@ class LastDryRoadReliefTests(TerminalRehearsalMixin, unittest.TestCase):
                                          "edith_arrival_confirmed": False,
                                          "edith_belongings_prepared": False,
                                          "household_departure_agreed": False})
+
+    def test_late_relief_preparation_after_independent_landing_loss(self):
+        with patch.object(mythos, "load", self.load):
+            state = mythos.initial(self.sid, 17)
+            for action in ("wait:120", "wait:30", "inspect_landing_mat", "wait:120"):
+                state = mythos.step(state, action)
+            self.assertIn("mat_released", state["flags"])
+            self.assertIn("landing_obstructed", state["flags"])
+            self.assertNotIn("mat_released_early", state["flags"])
+            self.assertNotIn("alternate_delivery_prepared", state["flags"])
+            self.assertNotIn("repair_authorized", state["flags"])
+            state = mythos.step(state, "inspect_landing_aftermath")
+            state = mythos.step(state, "prepare_alternate_delivery")
+            self.assertIn("landing_obstructed", state["flags"])
+            self.assertIn("low_route_closed", state["flags"])
+            self.assert_terminal(state, {"alternate_delivery_prepared": True,
+                                         "landing_loss_observed": True,
+                                         "mat_secured": False,
+                                         "drainage_restored": False,
+                                         "edith_arrival_confirmed": False})
