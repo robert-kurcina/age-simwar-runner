@@ -12,6 +12,44 @@ from age_runtime.mythos import game, mythos
 
 
 class BoothbayIntegratedTests(unittest.TestCase):
+    def test_croft_recruitment_and_conditional_breach(self):
+        from age_runtime.mythos import events
+        for sid in ("boothbay-expanded", "boothbay-integrated"):
+            _, rules = mythos.load(sid)
+            actions = {a["id"]: a for a in rules["actions"]}
+            cfg = rules["event_clocks"]["croft_confidential_referral"]
+            isolated = {"event_clocks": {"croft_confidential_referral": cfg}}
+            state = mythos.initial(sid, 42)
+            state["flags"].extend(["croft_invitation_seen", "croft_proposal_heard",
+                                   "catch_record", "croft_endorsement_declined"])
+            self.assertFalse(mythos.action_prerequisites(state, rules,
+                             actions["allow_croft_limited_endorsement"]))
+            self.assertTrue(mythos.action_prerequisites(state, rules,
+                            actions["share_croft_confidential_catch"]))
+            before = list(state["observations"])
+            events.advance_time(state, isolated, 3600)
+            self.assertNotIn("croft_confidence_disclosed", state["flags"])
+            state["flags"].append("croft_confidential_catch_shared")
+            events.advance_time(state, isolated, 1799)
+            self.assertNotIn("croft_confidence_disclosed", state["flags"])
+            events.advance_time(state, isolated, 1)
+            self.assertIn("croft_confidence_disclosed", state["flags"])
+            self.assertNotIn("croft_breach_known", state["flags"])
+            self.assertNotIn("croft_endorsement_given", state["flags"])
+            self.assertEqual(state["observations"], before)
+            self.assertFalse(mythos.action_prerequisites(state, rules,
+                             actions["confront_croft_breach"]))
+            state["flags"].append("croft_breach_known")
+            self.assertTrue(mythos.action_prerequisites(state, rules,
+                            actions["confront_croft_breach"]))
+            permitted = mythos.initial(sid, 42)
+            permitted["flags"].extend(["croft_proposal_heard", "catch_record",
+                                       "croft_endorsement_given"])
+            self.assertFalse(mythos.action_prerequisites(permitted, rules,
+                             actions["share_croft_confidential_catch"]))
+            events.advance_time(permitted, isolated, 3600)
+            self.assertNotIn("croft_confidence_disclosed", permitted["flags"])
+
     def test_pack_confrontation_preserves_avoidance_and_native_stakes(self):
         from age_runtime.mythos import beats
         from age_runtime.core import dxd_injury
