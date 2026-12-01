@@ -1334,6 +1334,29 @@ class NarrativeConsolidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             proposals.validate_local(invalid)
 
+    def test_adaptive_intent_native_authority_and_atomic_rejection(self):
+        state = mythos.initial("boothbay", 42)
+        # A new player intent within the existing ordinary local capability.
+        request = {"action": "local:survey:Harbor Docks", "approach": "survey",
+                   "intent": "Survey the waterfront for a safe way to assist without entering the water."}
+        before = copy.deepcopy(state)
+        self.assertNotIn(request["action"], {a["id"] for a in mythos.view(state)["choices"]})
+        gm = mythos.gm_context(state, compact=True)
+        self.assertEqual(gm["referee"]["intent_authority"]["status"], "active")
+        self.assertEqual(state, before)
+        # Unsupported method and physically inaccessible target do not spend
+        # time or consume a roll. This tests native rejection, not NLP.
+        for bad in (dict(request, approach="invented"),
+                    dict(request, action="local:survey:Nonexistent location")):
+            with self.assertRaises(ValueError):
+                mythos.step(state, bad["action"], bad)
+            self.assertEqual(state, before)
+        result = mythos.step(state, request["action"], request)
+        self.assertEqual(result["local_records"][-1]["kind"], "survey")
+        self.assertGreater(result["time"], state["time"])
+        self.assertEqual(state, before)
+        mythos.verify(result)
+
     def test_dated_notice_at_exact_task_completion_does_not_discard_work(self):
         from datetime import datetime, timedelta
         from age_runtime.core import dxd
