@@ -1,0 +1,99 @@
+{
+  "story_config": {
+    "title": "The Keeper at Ram Island — The Unfamiliar Light",
+    "version": "review-draft-5",
+    "setting": {
+      "time_period": "1926-08-28",
+      "location": "Fictionalized Ram Island and adjacent harbor, destination Frame",
+      "atmosphere": "Estrangement, maritime duty, human attachment and uncertainty"
+    },
+    "protagonist": {
+      "role": "Lighthouse keeper",
+      "background": "Great War veteran; appointed in spring 1926. You remember your uncle Alistair arranging your appointment and carry his letter. Personal interpretation and objectives remain player-owned.",
+      "starting_inventory": [
+        "Keeper's logbook",
+        "Uncle's letter",
+        "Brass telescope"
+      ],
+      "default_attributes": {},
+      "default_traits": {}
+    },
+    "antagonists": {
+      "primary_threat": "Loss of accessible home Frame and ordinary maritime obligations",
+      "key_npcs": [
+        {
+          "name": "Matteo",
+          "role": "Supply boat operator",
+          "motivation": "Protect his own household, preserve the boat, find credible assistance without surrendering control.",
+          "secret": "Remembers his wife Teresa and daughter Lucia at their home on the origin coast. Does not know their current circumstances or any destination counterparts.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Dark wavy hair, brown eyes, rounded chin.",
+            "behavior": "Often looks toward the boat before committing to plans; practical gestures.",
+            "speech": "Plain conversational English, occasional maritime vocabulary; no assumed nationality from name.",
+            "presentation": "Practical maritime clothing where established."
+          }
+        },
+        {
+          "name": "Alistair Ward",
+          "role": "Destination lighthouse keeper",
+          "motivation": "Maintain station safety and protect his own family and records; help strangers within his actual authority.",
+          "secret": "A distinct destination individual resembling the PC's uncle; never the origin uncle.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Silvering hair, deep-set eyes, prominent cheekbones resembling the remembered uncle.",
+            "behavior": "Carefully considers dates and records before answering; measured movements.",
+            "speech": "Deliberate, practical station vocabulary, occasional formal address.",
+            "presentation": "Ordinary keeper's clothing where established."
+          }
+        },
+        {
+          "name": "Nora Bell",
+          "role": "Destination harbor clerk",
+          "motivation": "Maintain accurate records, offer ordinary assistance when feasible and avoid certifying unsupported identities.",
+          "secret": "No hidden allegiance or extraordinary knowledge.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Dark blond hair, gray eyes, oval face.",
+            "behavior": "Attentive listening and careful handling of records when working.",
+            "speech": "Clear procedural English, precise questions, conversational outside official work.",
+            "presentation": "Practical office clothing where established."
+          }
+        }
+      ]
+    },
+    "locations": [
+      {
+        "name": "Landing",
+        "features": "Moored supply skiff and dry steps.",
+        "dangers": "Weather and tide; no active Shift."
+      },
+      {
+        "name": "Lighthouse",
+        "features": "Familiar tower with a visibly different lantern arrangement. A designated shore lookout with an existing station warning board can be accessed with Ward's permission.",
+        "dangers": "Ordinary station machinery; no access without permission."
+      },
+      {
+        "name": "Station Cottage",
+        "features": "Occupied station dwelling, records available only with permission.",
+        "dangers": "No extraordinary hazard established."
+      },
+      {
+        "name": "Harbor Office",
+        "features": "Local harbor records and a public counter. The office has an ordinary local message arrangement with harbor boat operators. An ordinary local directory and message arrangement permit a bounded address inquiry; records do not establish origin identity.",
+        "dangers": "No extraordinary hazard established."
+      }
+    ],
+    "dramatic_guidance": {
+      "opening_truth": "Review-only proposed one-time completed technological Q-Shift of the occupied supply skiff, keeper, Matteo and their carried contents before opening. Origin and destination are separate viable Earth Frames. The island, its people and history were not transported. Carrier and exact harmonic selection remain unresolved; no active aperture, tether, return capability or player-operated Shift. Do not expose referee truth until earned.",
+      "personal": "The destination keeper is a distinct person. The origin uncle's fate is unknown. Matteo is an independent displaced traveler with his own household; neither automatic loyalty nor compulsory reunion. Let the player choose what matters. The keeper may voluntarily explain why the resemblance matters and ask Ward about his own spring of 1926. Ward's recollection offers an ordinary, incompatible personal history; let the PC interpret it. Avoid treating his resemblance as an entitlement to intimacy. Acknowledged uncertainty and a modest offer of practical company may be more affecting than another anomaly.",
+      "literary": "Use persistent portrayal and Paragraph Packing. Ground emotions in observed behavior, actual knowledge and relationships; never prescribe PC grief or identity.",
+      "limits": "Authored provisional destination geography and station records, not real historical claims. No supernatural transformation, automatic Discordance, coerced identity, fabricated rescue or compulsory ending.",
+      "maritime_duty": "A destination tender approaches a shoal in worsening visibility independently of the inquiry. Ward knows the local warning arrangement; the visitor has station experience but no destination station authority until Ward agrees. The already-established shore signal can be displayed from the public approach under his permission. It is a fictional local convention understood by this crew, not an actual nautical signaling instruction. The crew independently responds after a delay. Without timely warning, the tender grounds on a shallow shoal; no injury, sinking or death is established. A request for assistance is distinct from actual delivery or rescue. Do not manufacture a replacement disaster when the warning succeeds. The keeper may investigate, intervene, assist Matteo or conclude the inquiry.",
+      "household": "Matteo remembers his wife Teresa and their daughter Lucia at an address on the origin coast. These are his remembered family, not proven destination counterparts. He may independently go to the harbor office or remain with the skiff, depending on his own priorities and the actual exchange. The destination office holds an ordinary directory and receives a dated local reply through an existing message arrangement. A matching street address occupied by a different household is not proof of death, erasure, duplication or a means of return. Do not narrate Matteo receiving the reply merely because the player reads it; local confirmation or actual communication is required. He may reject the implication, seek further evidence, accept assistance or leave; no fixed grief response. The clerk may record their account as an unverified report, not certify their identity or detention. No automatic police escalation or loss of possessions."
+    }
+  }
+}
