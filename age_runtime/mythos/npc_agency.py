@@ -26,6 +26,15 @@ def source_record(state, npc, source):
     if kind == "claim" and type(sid) is int:
         return next((e for e in state.get("dialogue", []) if e["id"] == sid
                      and npc in (e["speaker"], e["listener"])), None)
+    if kind == "journey" and type(sid) is int:
+        # Append-only travel ledger: its one-based position is stable
+        # across replay and requires no new persisted identity.
+        journeys = state.get("npc_travel", [])
+        if 1 <= sid <= len(journeys):
+            entry = journeys[sid - 1]
+            if entry["npc"] == npc and entry["status"] in ("completed", "interrupted"):
+                return entry
+        return None
     if kind in ("observation", "pattern", "expectation", "test", "activity", "social_test"):
         ledger = {"observation": "action_observations", "pattern": "behavioral_recognition",
                   "expectation": "npc_expectations", "test": "timed_detail_events",
@@ -79,6 +88,7 @@ def objective_context(state, goal):
             "test": ("status", "assessment", "object", "due"),
             "activity": ("status", "assessment", "object", "due", "interruption"),
             "social_test": ("npc", "target", "assessment", "at", "turn"),
+            "journey": ("origin", "destination", "status", "at", "due", "resolved_at"),
         }[ref["kind"]]
         selected.append({"source": copy.deepcopy(ref), "record": {
             k: copy.deepcopy(record[k]) for k in fields if k in record}})
@@ -277,6 +287,15 @@ def adaptation_candidates(state, rules):
             candidates.append({"kind":"own_task_outcome", "source":{"kind":kind,"id":e["id"]},
                                "status":e["status"], "assessment":e.get("assessment"),
                                "passed":e.get("test", {}).get("result", {}).get("passed")})
+        for index, journey in enumerate(state.get("npc_travel", []), 1):
+            if (journey["npc"] != nid or journey.get("objective") != oid
+                    or journey["status"] not in ("completed", "interrupted")
+                    or ("journey", index) in used):
+                continue
+            candidates.append({"kind": "own_journey_outcome",
+                               "source": {"kind": "journey", "id": index},
+                               "status": journey["status"],
+                               "destination": journey["destination"]})
         if candidates:
             result.append({"npc":nid, "objective":oid, "status":goal["status"],
                            "intention":goal["intention"], "candidates":candidates[-6:]})
