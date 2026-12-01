@@ -141,7 +141,7 @@
     },
     {
       "id": "assist_household",
-      "label": "Agree on a departure arrangement with Edith",
+      "label": "Discuss manageable departure arrangements with Edith calmly",
       "location": "Workers' Row",
       "minutes": 15,
       "npc": "resident",
@@ -153,7 +153,7 @@
       ],
       "test": {
         "attribute": "PRE",
-        "skill": "Persuade",
+        "skill": "Discipline",
         "tn": 7,
         "significance": "important",
         "decision": true,
