@@ -2250,6 +2250,123 @@
         "landing_fatality_known"
       ],
       "discovery": "Workers at the landing confirm that one of their colleagues died in the collapse. Another was brought out alive. They are arranging care for the survivor; no diagnosis or final recovery is established."
+    },
+    {
+      "location": "Sailor's Rest Boarding House",
+      "npc": "croft",
+      "interval_seconds": 60,
+      "activity": "active",
+      "id": "hear_croft_proposal",
+      "label": "Hear Croft's proposal without committing to participate",
+      "minutes": 10,
+      "requires_flags": [
+        "croft_invitation_seen"
+      ],
+      "excludes_flags": [
+        "croft_window_elapsed",
+        "croft_discussion_deferred"
+      ],
+      "grant": [
+        "croft_proposal_heard"
+      ],
+      "discovery": "Croft says she believes association with the coastal growth can help people adapt. She asks whether she might cite your investigation as support for her discussion. She offers a private conversation about your observations. Her claims about adaptation are not demonstrated; hearing them is not agreement to exposure or endorsement."
+    },
+    {
+      "location": "Sailor's Rest Boarding House",
+      "npc": "croft",
+      "interval_seconds": 60,
+      "activity": "active",
+      "id": "decline_croft_endorsement",
+      "label": "Explicitly refuse to lend your name to Croft's recruitment",
+      "minutes": 5,
+      "requires_flags": [
+        "croft_proposal_heard"
+      ],
+      "excludes_flags": [
+        "croft_endorsement_declined",
+        "croft_endorsement_given"
+      ],
+      "grant": [
+        "croft_endorsement_declined"
+      ],
+      "discovery": "You tell Croft that she may not use your name to endorse the Change. She accepts that you have refused, although she remains convinced of its benefits."
+    },
+    {
+      "location": "Sailor's Rest Boarding House",
+      "npc": "croft",
+      "interval_seconds": 60,
+      "activity": "active",
+      "id": "allow_croft_limited_endorsement",
+      "label": "Permit Croft to identify you as willing to discuss evidence, but not as a supporter of the Change",
+      "minutes": 5,
+      "requires_flags": [
+        "croft_proposal_heard"
+      ],
+      "excludes_flags": [
+        "croft_endorsement_declined",
+        "croft_endorsement_given"
+      ],
+      "grant": [
+        "croft_endorsement_given"
+      ],
+      "discovery": "Croft accepts your stated limitation: she may identify you as a journalist willing to discuss observations. You have not endorsed her claims, consented to any experiment, or promised further participation."
+    },
+    {
+      "location": "Sailor's Rest Boarding House",
+      "npc": "croft",
+      "interval_seconds": 60,
+      "activity": "active",
+      "id": "share_croft_confidential_catch",
+      "label": "Privately describe the observed catch movements to Croft after she promises not to identify you to others",
+      "minutes": 10,
+      "requires_flags": [
+        "croft_proposal_heard",
+        "catch_record"
+      ],
+      "excludes_flags": [
+        "croft_endorsement_given",
+        "croft_confidential_catch_shared"
+      ],
+      "grant": [
+        "croft_confidential_catch_shared"
+      ],
+      "discovery": "Croft promises not to identify you to anyone else in connection with this conversation. You describe the observed similar contractions and attached filaments, without endorsing her interpretation. She listens closely."
+    },
+    {
+      "location": "Town Hall",
+      "npc": "gilman",
+      "interval_seconds": 60,
+      "activity": "active",
+      "id": "ask_gilman_about_croft",
+      "label": "Ask Gilman about Croft's proposal and her use of your observations",
+      "minutes": 10,
+      "requires_flags": [
+        "croft_confidential_catch_shared",
+        "croft_confidence_disclosed"
+      ],
+      "grant": [
+        "croft_breach_known"
+      ],
+      "discovery": "Gilman refers to a note from Croft naming you as the journalist who described the contracting catch. He asks whether you would speak at a municipal discussion. Croft has identified you despite her assurance. Gilman has not claimed you endorsed the Change."
+    },
+    {
+      "location": "Sailor's Rest Boarding House",
+      "npc": "croft",
+      "interval_seconds": 60,
+      "activity": "active",
+      "id": "confront_croft_breach",
+      "label": "Confront Croft with Gilman's account of her breach of confidence",
+      "minutes": 10,
+      "requires_flags": [
+        "croft_breach_known"
+      ],
+      "grant": [
+        "croft_breach_confronted"
+      ],
+      "discovery": "Croft acknowledges sending the note. She says she believed the prospect of municipal support justified identifying you. She does not deny her earlier assurance. You need not accept her justification.",
+      "relationship": {
+        "croft": -1
+      }
     }
   ],
   "resources": {
@@ -4253,6 +4370,12 @@
         "actor": "Vane",
         "basis": "Accepted request to retain the object for local examination",
         "gm_review": "Object remains available under Vane's permission; no automatic ownership, functioning device or proof of extraterrestrial origin."
+      },
+      "croft_confidential_referral": {
+        "domain": "cooptation",
+        "actor": "Croft → Gilman",
+        "basis": "After receiving the journalist's confidential description, Croft chooses to identify its source to Gilman despite her explicit assurance.",
+        "gm_review": "This is an authored breach limited to the journalist's identity and reported catch movements. Gilman receives no unrelated notes, patient details, private history, endorsement, consent or proof of adaptation. Do not narrate the betrayal until actual disclosure; the inquiry's availability is a possible metagame cue to assess in rehearsal."
       }
     }
   },
@@ -4598,6 +4721,18 @@
           "Harbor Docks"
         ]
       }
+    },
+    "croft_confidential_referral": {
+      "name": "Croft's private note reaches Gilman",
+      "source": "Croft elects to seek municipal support after a confidential conversation",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "croft_confidential_catch_shared"
+      ],
+      "grant": [
+        "croft_confidence_disclosed"
+      ]
     }
   },
   "encounter_exposure_locations": [
@@ -4869,6 +5004,18 @@
       "initial_knowers": [
         "vane"
       ]
+    },
+    "croft_proposal": {
+      "text": "Croft claims association with coastal growth can benefit adaptation and asks to cite the investigation.",
+      "kind": "report",
+      "flag": "croft_proposal_heard",
+      "initial_knowers": []
+    },
+    "croft_breach": {
+      "text": "Gilman reported that Croft's note identified the journalist as the source of the confidential catch account.",
+      "kind": "report",
+      "flag": "croft_breach_known",
+      "initial_knowers": []
     }
   },
   "local_proposals": {
