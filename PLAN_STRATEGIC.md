@@ -36,8 +36,9 @@ below controls the work; only one bounded package is active at a time.
 | III.S4f.5 | Merged (#534); CI not reverified | Qualify persistence, disclosure and supported prospective material adjudication during play; identify actual authority gaps before introducing new operations. |
 | III.S4f.6 | Merged (#536); CI passed per author; experiential review pending | Qualify compound crises, cross-faction human relationships, exceptional beneficial/adverse wildcards, preparedness and quiet controls. |
 | III.S4e | Merged (#538); CI passed per author; experiential review pending | Integrated adaptive-referee test: an unanticipated player initiative changes future affordances, an independent actor responds, an established commitment is recalled after context reset, and a later development uses the recorded result. Compare to fixed-matrix baseline; reject unsafe or unnecessary expansion. |
-| III.S5a | Contrasting synthetic fixture implemented; CI pending | Stock-only weekly River Basin Relief rehearsal with delayed reports, permission, transfers and prospective concerns. |
+| III.S5a | Merged (#539); CI not reverified | Stock-only weekly River Basin Relief rehearsal with delayed reports, permission, transfers and prospective concerns. |
 | III.S5b | Blocked on source review | Source-reviewed private Corom variant and structurally different synthetic qualification case. Preserve original scenario; no publication of private evidence. |
+| III.S5c | Generation contract and structural audit implemented; CI pending | Generalize scenario configuration and quality review; generate a fresh premise without copying either fixture, then qualify actual native trajectories and gameplay. |
 | III.S6 | Pending | Repeat contrasting campaigns; assess strategic depth, distinctiveness, credible new opportunities, pacing, staff forewarning, resource/commitment feedback, terminal debrief and cost of inference/recall. Distinguish AI dual-role rehearsal, isolated model play and human UAT. |
 | Gate | Pending | Independent model play and explicit author UAT; historical approval separate. Adopt/refine/reject experimental findings for full AGE. |
 
