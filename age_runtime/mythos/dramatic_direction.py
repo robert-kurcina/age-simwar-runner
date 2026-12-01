@@ -78,7 +78,9 @@ def projection(state, rules, packet):
         remaining = ((spec["segments"] - clock["marks"]) * spec["interval_seconds"]
                      - clock["seconds"] + clock.get("timing_offset", 0))
         pressures.append({"clock": key, "seconds_remaining_if_eligible": remaining,
-                          "source": spec["source"]})
+                          "source": spec["source"],
+                          "timing_locked": any(e.get("timing_lock") == key for e in state["narrative_events"]["ledger"]),
+                          "timing_adjusted": any(e.get("adjustment") == key for e in state["narrative_events"]["ledger"])})
     pressures.sort(key=lambda p: (p["seconds_remaining_if_eligible"], p["clock"]))
     participants = {p["id"] for p in ref.get("participants", [])}
     goals = npc_agency.project(state)
@@ -123,7 +125,7 @@ def projection(state, rules, packet):
             "Before consequential proposals, review only relevant dimensions; do not perform seven mandatory checks on routine turns.",
             "Choose an NPC objective and method from actor-owned evidence, capability, access and time. Reassess after committed outcome; never invent completed work.",
             "Preserve player intent. Prefer supported ordinary execution; disclose material trade-offs, feasible alternatives or actual limits instead of silently replacing the goal.",
-            "For hidden active purely timed pressure, GM establishment dramatic_timing may adjust the next mark once by at most half an interval. Record a causal basis before commitment; never change an established outcome or promised deadline.",
+            "For hidden active purely timed pressure, GM establishment dramatic_timing may adjust the next mark once by at most half an interval. Record a causal basis before commitment; never change an established outcome or promised deadline. Before narrating a firm timing constraint, commit dramatic_timing_lock with clock and basis. Distinguish estimates and conditional progress from guaranteed deadlines; do not promise an exact wall-clock time for a conditional clock.",
             "Use existing proposal, establishment and native Test operations; verify results before rendering. A dramatic candidate is not permission or a committed event.",
             "Retain uncertainty, prevention, refusal, withdrawal, relief and independent actor decisions. No compulsory climax, PC emotion, guaranteed victory or scripted loss."
         ],
