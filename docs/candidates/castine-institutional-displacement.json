@@ -1,16 +1,17 @@
 {
-  "status": "Review-only draft-1; not registered or admitted. Exact opening mechanism and character identities require explicit author review.",
+  "status": "Review-only draft-2; not registered or admitted. Exact opening mechanism and identities require author review.",
   "assumptions": [
     "Independent receiving Frame, fictionalized local geography and institutional procedures. Proposed completed pre-opening GQ crossing of several people; no active Gate or runtime Shift, no asserted exact coordinates or closure mechanism. PC has not Shifted. The specific missing person and displaced Imogen are not established as the same individual.",
     "Retain legacy case, named actors and 1927 setting but not supernatural transformation, predetermined guilt, compulsory ritual, fixed route or prescribed emotion. All new testimony and local intake facts are authored scenario proposals, not historical claims.",
     "Public inspection restriction at noon is authored local administrative behavior, not a claim of real historical legal authority. Existing copies remain; no detention, confiscation, legal finding, rescue or mandatory disclosure.",
     "Core DXD native Investigate 2 and Persuade 2 replace legacy aliases. Existing curated profiles retained for legacy actors with broad Core Trade names; Imogen is newly curated. No complete chargen, derivation or NPC professional-package audit.",
-    "Trade changes require reselecting Affinity among eligible original critical Attributes: Ree and Pike use POW. The woman at the shelter is not publicly identified as the missing person by the GM. Record and consented-account submissions are independently available; the shared receipt acknowledges a request, not a separate determination for every later submission."
+    "Trade changes require reselecting Affinity among eligible original critical Attributes: Ree and Pike use POW. The woman at the shelter is not publicly identified as the missing person by the GM. Record and consented-account submissions are independently available; the shared receipt acknowledges a request, not a separate determination for every later submission.",
+    "Draft-2: a temporary shelter has one leaking section; a resident has asked for dry bedding. Martha owns a spare dry blanket, available for voluntary collection after her agreement. The player may carry it to the shelter and hand it to Zebediah for the resident. This establishes actual delivery to the designated recipient, not medical recovery, shelter repair, universal provision, or consent to relocate. At 14:00 the borrowed dry room ceases to be available due to an existing proprietor commitment; no automatic eviction, exposure injury or NPC movement. Relief remains possible afterward. These are authored local circumstances, not historical facts."
   ],
   "story": {
     "story_config": {
       "title": "The Salt-Stained Silence — The Disputed Names",
-      "version": "review-draft-1",
+      "version": "review-draft-2",
       "setting": {
         "time_period": "1927-11-02",
         "location": "Fictionalized Castine, Maine, receiving Frame",
@@ -148,7 +149,8 @@
         "opening_truth": "Review-only proposed completed crossing of several people through a pre-existing nonhuman GQ partition before the opening. The receiving Frame and origin histories are independent. Partition is no longer accessible; no present traversal, closure injury or return capability. Exact carrier, endpoints, duration and historical relationship require author approval. The PC begins in the receiving Frame and has not personally Shifted.",
         "institutional": "Cobb independently suspends public inspection of the disputed intake record at noon. A legitimately obtained copy remains in the PC's custody; restricted access does not destroy evidence, certify identity, authorize detention or make a witness guilty. Use ordinary institutional procedures, not invented historical law. A submitted discrepancy is a request for review, not a verdict.",
         "personal": "Imogen is a person with agency, not a reward for solving the case. Her resemblance to the client photograph is not identity proof. Separate her testimony, consent to limited disclosure, actual communication and institutional acknowledgment. Ree's account and Zebediah's family claim are independent testimony. No forced allegiance, confession, rescue or emotional response.",
-        "literary": "Use Paragraph Packing, PC-scoped observations and naturalistic characterization. Escalate concern through real consequences and conflicting human interests, not compulsory cruelty or another catastrophe."
+        "literary": "Use Paragraph Packing, PC-scoped observations and naturalistic characterization. Escalate concern through real consequences and conflicting human interests, not compulsory cruelty or another catastrophe.",
+        "relief": "The disputed case is not the only concern. A leaking section at the shelter has left a resident needing dry bedding. Zebediah may explain the need and accept delivery on behalf of that resident. Martha may make a spare blanket available through ordinary goodwill; collection and delivery are separate. A borrowed dry room becomes unavailable at 14:00 due to a prior commitment. The PC may arrange help before or after that development; do not infer actual relocation, injury, restored shelter, gratitude, or exposure from a clock or supply delivery. No mandatory Test for these established cooperative acts. Preserve the resident's privacy and choices; use grounded GM fiat for routine details."
       }
     }
   },
@@ -193,7 +195,8 @@
         "public_role": "Trapper",
         "location": "Backwoods Shantytown",
         "known_topics": [
-          "zebediah_account"
+          "zebediah_account",
+          "shelter_need_known"
         ],
         "reference_rating": 3
       },
@@ -633,6 +636,67 @@
         ]
       },
       {
+        "id": "ask_shelter_needs",
+        "label": "Ask Zebediah what practical help is needed",
+        "location": "Backwoods Shantytown",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "shelter_need_known"
+        ],
+        "discovery": "Zebediah describes a leaking section of the shelter and a resident who has requested dry bedding. He can accept a spare blanket for that resident; he has not requested that anyone be moved.",
+        "npc": "zebediah"
+      },
+      {
+        "id": "collect_dry_blanket",
+        "label": "Ask Martha for a spare dry blanket",
+        "location": "Higgins General Store",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "blanket_collected"
+        ],
+        "discovery": "Martha offers a spare dry blanket from her own stock for the resident. You take it with you for delivery.",
+        "npc": "martha",
+        "requires_flags": [
+          "shelter_need_known"
+        ]
+      },
+      {
+        "id": "deliver_dry_blanket",
+        "label": "Hand the dry blanket to Zebediah for the resident",
+        "location": "Backwoods Shantytown",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "blanket_delivered"
+        ],
+        "discovery": "Zebediah accepts the dry blanket on behalf of the resident who requested it. You have delivered it to the agreed intermediary; you have not established the resident's subsequent use or condition.",
+        "npc": "zebediah",
+        "requires_flags": [
+          "blanket_collected"
+        ]
+      },
+      {
+        "id": "ask_room_status",
+        "label": "Ask Zebediah about the borrowed dry room",
+        "location": "Backwoods Shantytown",
+        "minutes": 10,
+        "interval_seconds": 600,
+        "activity": "active",
+        "grant": [
+          "room_loss_observed"
+        ],
+        "discovery": "Zebediah confirms the borrowed dry room is no longer available because its proprietor needs it back. He is considering alternatives; no resident's movement or injury is established.",
+        "npc": "zebediah",
+        "requires_flags": [
+          "dry_room_unavailable"
+        ]
+      },
+      {
         "id": "depart",
         "label": "Conclude your immediate investigation",
         "location": "Castine Wharf",
@@ -655,6 +719,17 @@
           "Sheriff's Office"
         ],
         "observation": "The sheriff withdraws the disputed intake list from public inspection pending review. Previously obtained copies remain valid evidence of what was shown."
+      },
+      {
+        "id": "dry_room_commitment",
+        "at": "1927-11-02T14:00:00",
+        "grant": [
+          "dry_room_unavailable"
+        ],
+        "locations": [
+          "Backwoods Shantytown"
+        ],
+        "observation": "Zebediah reports that the borrowed dry room is needed back by its proprietor. He is considering alternatives."
       }
     ],
     "ending_text": {
@@ -672,7 +747,11 @@
       "limited_consent": "limited_consent",
       "record_review_requested": "record_review_requested",
       "account_review_requested": "account_review_requested",
-      "review_confirmed": "review_confirmed"
+      "review_confirmed": "review_confirmed",
+      "shelter_need_known": "shelter_need_known",
+      "blanket_collected": "blanket_collected",
+      "blanket_delivered": "blanket_delivered",
+      "room_loss_observed": "room_loss_observed"
     },
     "spatial": {
       "zones": {
@@ -827,7 +906,9 @@
           "depth": "personal",
           "evidence": [
             "relief_account",
-            "review_confirmed"
+            "review_confirmed",
+            "shelter_need_known",
+            "room_loss_observed"
           ],
           "related": [
             "identity"
@@ -835,7 +916,7 @@
           "clocks": [
             "review_receipt"
           ],
-          "review": "Preserve distinction between access, limited consent, actual submission and receipt; no legal finding inferred."
+          "review": "Preserve distinction between access, limited consent, actual submission and receipt; no legal finding inferred. Practical relief is distinct from adjudicating identity; delivery to an intermediary does not prove downstream receipt or recovery."
         }
       }
     },
@@ -896,6 +977,20 @@
         "text": "Cobb reports that the request was acknowledged for review.",
         "kind": "report",
         "flag": "review_confirmed",
+        "initial_knowers": []
+      },
+      "shelter_need_known": {
+        "text": "Zebediah reports a leaking shelter section and a request for dry bedding.",
+        "kind": "report",
+        "flag": "shelter_need_known",
+        "initial_knowers": [
+          "zebediah"
+        ]
+      },
+      "room_loss_observed": {
+        "text": "Zebediah confirms the borrowed dry room is no longer available.",
+        "kind": "report",
+        "flag": "room_loss_observed",
         "initial_knowers": []
       }
     },
