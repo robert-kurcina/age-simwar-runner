@@ -5319,6 +5319,32 @@
           },
           "denizen_detection": "ravelhound",
           "stakes": "The pack's native Detect Trait makes unnoticed withdrawal harder. Detection may cause the animals to orient toward you, not attack."
+        },
+        "drive_off": {
+          "description": "Enter the defended feeding margin and try to drive the nearest animal back, then regain the open approach",
+          "objective": "Drive the nearest animal back long enough to withdraw",
+          "stakes": "Closing distance risks physical contact. Failure forces retreat; a Degree of Failure resolves a substantial Injury. Success creates temporary separation, not a kill or permanent clearance.",
+          "test": {
+            "attribute": "CCA",
+            "tn": 13,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          },
+          "resolved_injury_on_dof": 6,
+          "grant": [
+            "pack_warning_withdrawn",
+            "pack_driven_back"
+          ],
+          "grant_failure": [
+            "pack_warning_withdrawn"
+          ],
+          "success_observation": "The nearest animal recoils and you regain the open approach. The others remain near the feeding remains.",
+          "failure_observation": "The animal lunges as you close the distance. You break off and regain the open approach. The animal remains near the feeding site.",
+          "degree_failure_concern": {
+            "stress": 2
+          },
+          "degree_observation": "You have seen how quickly the animal responds when its defended space is entered."
         }
       },
       "grant": [
