@@ -24,7 +24,7 @@
       "default_traits": {}
     },
     "antagonists": {
-      "primary_threat": "Competing interests and material uncertainty; no predetermined antagonist.",
+      "primary_threat": "Competing interests: an independent three-person salvage party seeks access and bargaining leverage, not compulsory violence.",
       "key_npcs": [
         {
           "name": "Taren",
@@ -76,12 +76,12 @@
       },
       {
         "name": "Approach",
-        "features": "Narrow masonry passage, with old tool marks and a dry recess.",
+        "features": "Narrow masonry passage, with old tool marks and a dry recess. A substantial stone pier separates the approach from the chamber opening.",
         "dangers": []
       },
       {
         "name": "Chamber",
-        "features": "Pillars support a high gallery. An inset seal shines in a regular pattern.",
+        "features": "Pillars support a high gallery. An inset seal shines in a regular pattern. The gallery's broad landing is twenty feet along a clear diagonal above a dry, unobstructed floor; the maintenance passage offers ordinary walking access.",
         "dangers": []
       },
       {
