@@ -156,3 +156,80 @@ class RescueCompilerTests(unittest.TestCase):
             pattern_compiler.compile_rescue(data)
         with self.assertRaises(ValueError):
             pattern_compiler.compile_rescue(self.binding(), existing_clock_ids=["search_report"])
+
+
+class BetrayalCompilerTests(unittest.TestCase):
+    def binding(self):
+        _, rules = mythos.load("boothbay-integrated")
+        source = rules["event_clocks"]["croft_confidential_referral"]
+        return {
+            "id": "confidence", "confidence": "croft_confidential_catch_shared",
+            "breached": "croft_confidence_disclosed", "restrained": None,
+            "confidant": "croft", "recipient": "gilman",
+            "terms": "Do not identify the reporter.",
+            "motive": "Seek municipal support.",
+            "scope": "Reporter identity and the shared observations only.",
+            "transmission": {"name": source["name"], "source": source["source"],
+                             "seconds": 1800},
+        }, rules
+
+    def test_exact_private_clock_equivalence(self):
+        binding, rules = self.binding()
+        clocks = pattern_compiler.compile_betrayal(binding, npcs=rules["npcs"])
+        self.assertEqual(clocks["confidence_breach"],
+                         rules["event_clocks"]["croft_confidential_referral"])
+        for shared in (False, True):
+            cfg = {"locations": ["Town"], "actions": [], "event_clocks": clocks}
+            state = {"flags": [binding["confidence"]] if shared else [],
+                     "location": "Town", "observations": [],
+                     "time": "1927-10-13T18:00:00",
+                     "narrative_events": events.initial(cfg)}
+            events.advance_time(state, cfg, 1799)
+            self.assertNotIn(binding["breached"], state["flags"])
+            events.advance_time(state, cfg, 1)
+            self.assertEqual(binding["breached"] in state["flags"], shared)
+            self.assertNotIn("croft_breach_known", state["flags"])
+            self.assertEqual(state["observations"], [])
+            self.assertEqual(events.projection(state, cfg)["clocks"], [])
+            before = copy.deepcopy(state["narrative_events"]["ledger"])
+            events.advance_time(state, cfg, 1800)
+            self.assertEqual(state["narrative_events"]["ledger"], before)
+
+    def test_actual_restraint_before_boundary(self):
+        binding, rules = self.binding()
+        binding["restrained"] = "confidence_preserved"
+        clocks = pattern_compiler.compile_betrayal(binding, npcs=rules["npcs"])
+        cfg = {"locations": ["Town"], "actions": [], "event_clocks": clocks}
+        for restrain_at in (1799, 1800):
+            state = {"flags": [binding["confidence"]], "location": "Town",
+                     "observations": [], "time": "1927-10-13T18:00:00",
+                     "narrative_events": events.initial(cfg)}
+            events.advance_time(state, cfg, restrain_at)
+            state["flags"].append(binding["restrained"])
+            events.advance_time(state, cfg, 1800 - restrain_at + 60)
+            self.assertEqual(binding["breached"] in state["flags"], restrain_at == 1800)
+
+    def test_invalid_bindings(self):
+        binding, rules = self.binding()
+        for key, value in (("recipient", "croft"), ("recipient", "unknown"),
+                           ("restrained", binding["confidence"]),
+                           ("breached", binding["confidence"]),
+                           ("scope", ""), ("observation", "secret")):
+            bad = dict(binding, **{key: value})
+            with self.assertRaises(ValueError):
+                pattern_compiler.compile_betrayal(bad, npcs=rules["npcs"])
+        with self.assertRaises(ValueError):
+            pattern_compiler.compile_betrayal(binding, npcs=rules["npcs"],
+                                              existing_clock_ids=["confidence_breach"])
+
+    def test_other_setting_binding(self):
+        binding, _ = self.binding()
+        binding.update(id="patron", confidence="sealed_testimony_shared",
+                       breached="testimony_referred", confidant="patron",
+                       recipient="magistrate", terms="Keep the witness unnamed.",
+                       motive="Secure protection of the household.",
+                       scope="Witness identity only.",
+                       transmission={"name": "Private letter", "source": "Courier",
+                                     "seconds": 600})
+        clocks = pattern_compiler.compile_betrayal(binding, npcs=["patron", "magistrate"])
+        self.assertEqual(clocks["patron_breach"]["grant"], ["testimony_referred"])
