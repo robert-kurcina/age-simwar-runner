@@ -9,6 +9,7 @@ from age_runtime.core import participants as participant_profiles
 from age_runtime.core.runner import save
 from age_runtime.mythos import projections, resolution, npc_agenda, settlement_activity, incidental_people, fear_behavior
 from age_runtime.mythos import spatial, pacing, events as narrative_events, proposals, beats, continuity, nominations, hooks, epistemic, establishment, agreements, locks, timed_details, emotions, reminders, npc_time, action_observations, behavior, expectations, npc_travel, npc_agency, medical
+from age_runtime.core import dxd_magic
 from age_runtime.core import dxd, dxd_conditions, dxd_inspiration, dxd_character, dxd_modifiers, dxd_morale, dxd_psychology, dxd_commitment, dxd_context, dxd_progression, dxd_injury, dxd_hitpoints
 
 ROOT = Path(__file__).resolve().parents[2] / "campaigns" / "mythos"
@@ -306,6 +307,19 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
                 profile["concerns"]["capacity"]["resilience"] += profile.get("skills", {}).get("Grit", 0)
                 if rules.get("intrinsic_psychology"):
                     dxd_psychology.initialize_intrinsic(profile["concerns"], profile["dxd_traits"])
+    if "native_magic" in rules:
+        # Reviewed opt-in only. No magic for neutral Fear! ZED placeholders.
+        config = rules["native_magic"]
+        if (config is not True or rules.get("setting") != "Sarna Len"
+                or "activity" not in state["dxd"] or "pc" not in state.get("character_profiles", {})
+                or state["dxd"]["body"]["affinity"] is None):
+            raise ValueError("native magic requires reviewed Sarna Len profile and activity clock")
+        pc = state["dxd"]
+        zucked = pc["traits"].get("[Zucked]", 0)
+        if zucked:
+            zucked = dxd_progression.level(zucked)
+        pc["magic"] = {"living": dxd_magic.initial_manapool(pc["attributes"], zucked=zucked),
+                       "nonuse_seconds": 0, "rads": 0}
     npc_agenda.validate(rules)
     settlement_activity.validate(rules)
     incidental_people.validate(rules)
@@ -627,6 +641,13 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
                             stress_degrees_removed=max(0, before - dxd_conditions.degrees(pc["concerns"])["stress"]))
         else:
             dxd_morale.calm(pc["morale"], safe=safe, stress_degrees_removed=before - dxd_conditions.degrees(pc["concerns"])["stress"])
+        if "magic" in pc:
+            magic = pc["magic"]
+            # No sustained or deliberate magical use is enabled yet.
+            # Credit only the actual elapsed span, not requested duration.
+            transition = dxd_magic.advance_nonuse(magic["living"], pc["attributes"]["SIZ"],
+                                                   magic["nonuse_seconds"], actual)
+            magic.update(transition)
         cursor += timedelta(seconds=actual)
         state["time"] = cursor.isoformat()
         npc_time.advance(state, rules, actual, engaged=engaged)
