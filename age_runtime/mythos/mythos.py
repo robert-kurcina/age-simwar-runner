@@ -21,10 +21,15 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 def load(sid):
-    entry = next((s for s in read(ROOT / "campaign.json")["scenarios"] if s["id"] == sid), None)
+    matches = [(root, s) for root in (ROOT, ROOT.parent / "sarna-len")
+               if (root / "campaign.json").is_file()
+               for s in read(root / "campaign.json")["scenarios"] if s["id"] == sid]
+    if len(matches) != 1:
+        raise ValueError("scenario is not yet executable or identity ambiguous")
+    root, entry = matches[0]
     if not entry or entry["status"] != "trial":
         raise ValueError("scenario is not yet executable")
-    story = read(ROOT / entry["file"])["story_config"]
+    story = read(root / entry["file"])["story_config"]
     if "regional_ecology" in story:
         ecology = story["regional_ecology"]
         # Only the bundled reviewed library is admissible. Include selected
@@ -49,7 +54,7 @@ def load(sid):
                 hp = max(1, 10 + sum(expected[name] for name in ("REF", "POW", "PRE", "MOV")))
                 if hp != profile["calculated"]["hitpoints"]:
                     raise ValueError("invalid native denizen Hitpoints")
-    rules = read(ROOT / entry["rules"])
+    rules = read(root / entry["rules"])
     if "native_dxd_activation" in entry:
         # A reviewed catalog profile, not a user-provided overlay. The merged
         # rules are covered by the existing checkpoint source digest.
