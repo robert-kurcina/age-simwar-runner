@@ -130,6 +130,54 @@ class NarrativeMemoryTests(unittest.TestCase):
             self.assertIn("private-only-account", str(result["private_continuity"]))
         self.assertEqual(state, before)
 
+    def test_resolved_commitment_callback_is_participant_scoped(self):
+        # Synthetic index fixture: isolates ranking from agreement adjudication.
+        state = mythos.initial("boothbay-expanded", 42)
+        actor, other = list(state["npcs"])[:2]
+        loc = state["location"]
+        state["dialogue"] = [
+            {"id": i, "turn": i, "location": loc, "speaker": actor,
+             "listener": "pc", "claim": "routine exchange",
+             "speaker_intent": "unstated", "speaker_stance": "unstated"}
+            for i in range(1, 30)]
+        before = copy.deepcopy(state)
+        public = mythos.view(state, full_history=True)
+        public["narrative_agreements"] = [
+            {"id": ident, "npc": npc, "kind": kind, "status": status,
+             "terms": ident, "turn": 0, "location": loc}
+            for ident, npc, kind, status in (
+                ("agr:fulfilled", actor, "commitment", "fulfilled"),
+                ("agr:broken", actor, "commitment", "broken"),
+                ("agr:active", actor, "commitment", "active"),
+                ("agr:unrelated", other, "commitment", "fulfilled"),
+                ("agr:revoked", actor, "permission", "revoked"))]
+        with closing(narrative_memory.open_index(
+                state, public, mythos.digest(state))) as db:
+            result = narrative_memory.contextual(db, state, [actor], limit=6)
+            self.assertEqual(result, narrative_memory.contextual(
+                db, state, [actor], limit=6))
+            recollections = result["player_recollections"]
+            agreements = [r for r in recollections if r["kind"] == "agreement"]
+            self.assertEqual([r["data"]["id"] for r in agreements],
+                             ["agr:active", "agr:fulfilled", "agr:broken"])
+            self.assertIn("active_obligation", agreements[0]["reasons"])
+            for record in agreements[1:]:
+                self.assertIn("resolved_commitment", record["reasons"])
+                self.assertNotIn("active_obligation", record["reasons"])
+            self.assertLessEqual(len(recollections) +
+                                 len(result["private_continuity"]), 6)
+            # Returning to the same location without the participant is
+            # insufficient to promote a concluded commitment.
+            absent = narrative_memory.contextual(db, state, [other], limit=6)
+            self.assertFalse(any(
+                r["data"].get("id") in ("agr:fulfilled", "agr:broken")
+                and "resolved_commitment" in r["reasons"]
+                for r in absent["player_recollections"]))
+            # Exact lookup continues to expose the unchanged public record.
+            self.assertEqual(len(narrative_memory.retrieve(
+                db, scope="player", kind="agreement", actor=actor)), 4)
+        self.assertEqual(state, before)
+
     def test_compact_gm_context_contains_scoped_memory(self):
         state = mythos.initial("boothbay-expanded", 17)
         before = copy.deepcopy(state)
