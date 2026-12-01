@@ -12,6 +12,39 @@ from age_runtime.mythos import game, mythos
 
 
 class BoothbayIntegratedTests(unittest.TestCase):
+    def test_eleanor_search_has_independent_and_preventable_consequences(self):
+        from age_runtime.mythos import events
+        _, rules = mythos.load("boothbay-integrated")
+        keys = ("eleanor_search_lead", "eleanor_search_dispatch",
+                "eleanor_search_separation", "eleanor_search_safe_return",
+                "eleanor_search_independent_rescue")
+        isolated = {"event_clocks": {k: rules["event_clocks"][k] for k in keys}}
+        for branch in ("defer", "warn", "neglect", "assist"):
+            state = mythos.initial("boothbay-integrated", 42)
+            origin = state["npcs"]["eleanor"]["location"]
+            state["flags"].extend(["evening_warning", "pack_contested_margin"])
+            before = list(state["observations"])
+            events.advance_time(state, isolated, 600)
+            self.assertIn("eleanor_lead_received", state["flags"])
+            self.assertNotIn("eleanor_lead_known", state["flags"])
+            if branch == "defer":
+                state["flags"].append("eleanor_search_deferred")
+            if branch == "warn":
+                state["flags"].append("pack_warning_shared")
+            events.advance_time(state, isolated, 3600)
+            self.assertEqual("eleanor_search_dispatched" in state["flags"], branch != "defer")
+            events.advance_time(state, isolated, 1800)
+            self.assertEqual("eleanor_search_trouble" in state["flags"], branch in ("neglect", "assist"))
+            self.assertEqual("eleanor_search_safe_return" in state["flags"], branch == "warn")
+            if branch == "assist":
+                state["flags"].append("eleanor_searcher_recovered")
+            events.advance_time(state, isolated, 3600)
+            self.assertEqual("eleanor_searcher_recovered" in state["flags"], branch in ("neglect", "assist"))
+            self.assertEqual(state["narrative_events"]["clocks"]["eleanor_search_independent_rescue"]["resolved"], branch == "neglect")
+            self.assertNotIn("eleanor_search_trouble_known", state["flags"])
+            self.assertEqual(state["observations"], before)
+            self.assertEqual(state["npcs"]["eleanor"]["location"], origin)
+
     def test_croft_recruitment_and_conditional_breach(self):
         from age_runtime.mythos import events
         for sid in ("boothbay-expanded", "boothbay-integrated"):
