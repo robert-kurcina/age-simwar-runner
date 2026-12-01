@@ -50,6 +50,43 @@ class NativeMortalityQualification(unittest.TestCase):
         mythos.verify(result)
         return result
 
+    def test_authored_contested_margin_dying_and_withdrawal(self):
+        # Production consequence, isolated opening location/prerequisites.
+        # No fabricated dice outcomes; actual registered journey is F4f.
+        story, rules = mythos.load(self.SID)
+        key = "beat:contested_feeding_margin"
+        cfg = rules["danger_beats"][key]
+        cfg["location"] = mythos.initial(self.SID, 42)["location"]
+        cfg["requires_flags"] = []
+        with patch.object(mythos, "load", side_effect=lambda sid:
+                          (copy.deepcopy(story), copy.deepcopy(rules))):
+            opening = mythos.initial(self.SID, 42)
+            withdrawal = mythos.step(opening, key, {"action": key,
+                "approach": "withdraw", "intent": "Leave the feeding area"})
+            self.assertEqual(withdrawal["dxd"]["injury"]["injury"], 0)
+            mythos.verify(withdrawal)
+            dying = None
+            for seed in range(1, 101):
+                state = mythos.initial(self.SID, seed)
+                result = mythos.step(state, key, {"action": key,
+                    "approach": "enter", "intent": "Examine the remains",
+                    "dice": {"favor": 0}})
+                if dxd_injury.projection(result["dxd"]["injury"])["status"] == "dying":
+                    dying = result
+                    break
+            self.assertIsNotNone(dying, "exercise authored severe danger")
+            self.assertFalse(dying.get("pending_morale"))
+            self.assertFalse(any(e["event"] == key + ":morale"
+                                 for e in dying["dxd"]["morale"]["events"]))
+            self.assertEqual([a["id"] for a in mythos.options(dying, rules)],
+                             ["await_assistance"])
+            mythos.verify(dying)
+            for _ in range(dying["dxd"]["injury"]["size"] + 2):
+                if dying["ending"]:
+                    break
+                dying = mythos.step(dying, "await_assistance")
+            self.assert_terminal(dying, rules)
+
     def test_success_and_immediate_death_are_native_and_replayable(self):
         story, rules = self.fixture(dying=False)
         success = dead = None
