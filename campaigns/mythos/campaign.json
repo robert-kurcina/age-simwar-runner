@@ -209,6 +209,37 @@
       "status": "trial",
       "designation": "The Last Dry Road — Ruth — 24 Spotlight trial",
       "spotlight_target": 24
+    },
+    {
+      "id": "boothbay-integrated-s36-extended",
+      "title": "Boothbay — extended Story (36 Spotlights)",
+      "file": "boothbay-expanded.json",
+      "rules": "boothbay-expanded-trial.json",
+      "status": "trial",
+      "designation": "Experimental extended horizon; original dated events unchanged",
+      "native_dxd_activation": {
+        "drama_dice": true,
+        "player_dice_allocation": true,
+        "pending_morale_choice": true,
+        "voluntary_emphasis": true,
+        "automatic_emphasis": false,
+        "pc_leverage": {
+          "catch": {
+            "proposition": "catch_observation",
+            "target": "vane",
+            "actions": [
+              "persuade_vane_hold"
+            ],
+            "bonus": 1,
+            "spread_seconds": 86400
+          }
+        }
+      },
+      "spotlight_target": 36,
+      "story_horizon": {
+        "advisory_end": "1927-10-14T23:59:00",
+        "execution_end": "1927-10-27T08:00:00"
+      }
     }
   ],
   "setting": "Fear!"
