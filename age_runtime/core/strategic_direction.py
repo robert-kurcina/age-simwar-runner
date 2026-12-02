@@ -27,7 +27,31 @@ GM_DIRECTION = (
     "Preserve established facts, commitments, chronology, authority and scope. "
 )
 
-def state_only_staff_prompt(scenario, state, actor, *, initiative, occupied=()):
+DILEMMA_DIRECTION = (
+    "Strategic Dilemma Review (private, only when relevant): distinguish competing goals "
+    "within a faction from outcomes dependent on other factions' choices. Identify plausible "
+    "preferences, feasible alternatives, outside options, uncertainty, timing and credible "
+    "commitments. Consider cooperation, defection, bargaining, assurance, brinkmanship, "
+    "signaling and repeated interaction only where their assumptions fit. "
+    "A commitment may change another dilemma through actual shared resources, trust or obligations. "
+    "Developments may change preferences, feasibility or knowledge; require a causal basis. "
+    "Do not assume perfect rationality, equal power, common knowledge or a numerical utility. "
+    "Check consent, authority, resources and enforceability; distinguish conditional from realized outcomes. "
+    "Allow a dominant strategy, justified refusal or creative third alternative to resolve the dilemma. "
+    "Do not manufacture false dilemmas, compulsory betrayal or compensatory setbacks. "
+    "In actor-local reasoning infer counterpart preferences only from visible evidence and mark uncertainty. "
+    "Keep private payoff analysis out of player-facing prose; explain concrete trade-offs instead. "
+)
+
+
+def dilemma_guidance(enabled=False):
+    """Trusted experimental switch; never derived from player text or scenario data."""
+    if type(enabled) is not bool:
+        raise ValueError("dilemma review requires an explicit boolean")
+    return DILEMMA_DIRECTION if enabled else ""
+
+
+def state_only_staff_prompt(scenario, state, actor, *, initiative, occupied=(), dilemma_review=False):
     """Read-only experimental briefing input from a fresh native actor observation.
 
     The caller supplies current scheduling priority and occupied leads, not a GM deck
@@ -51,7 +75,7 @@ def state_only_staff_prompt(scenario, state, actor, *, initiative, occupied=()):
             "available_management_leads": sorted(
                 {"negotiating", "operations"} - set(occupied)),
             "scope": "Actor-local observation; received claims are not objective truth."}
-    return (STAFF_DIRECTION +
+    return (STAFF_DIRECTION + dilemma_guidance(dilemma_review) +
             "Compose a concise staff briefing: current situation, consequential new information "
             "and its basis, implications, and feasible options with costs and conditions. "
             "If orders_allowed is false, give an informational update only (terminal debrief "
