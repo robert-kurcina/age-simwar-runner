@@ -75,9 +75,10 @@ def compile_catastrophe(binding, *, locations, existing_clock_ids=()):
 def compile_rescue(binding, *, existing_clock_ids=()):
     """Compile a report, dispatch, bounded exposure and independent rescue.
 
-    The external hazard flag must classify the route at or before dispatch,
-    and cannot first be granted later for this search instance. This is a
-    binding obligation for the admission validator, not proven here.
+    The hazard must exist at the search trigger: an earlier reviewed route
+    condition, a mandatory prerequisite, or a consequence co-produced
+    with that trigger. No prediction of exact clock timing is necessary
+    for the latter two cases. Admission validates the causal binding.
     Actual warning receipt (not sending) is an external monotonic flag.
     Complication must mature strictly before ordinary return.
     """

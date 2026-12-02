@@ -2240,6 +2240,125 @@
       "discovery": "Part of the lower working platform has collapsed into the water. The upper steps remain usable. The crew are attending to the wreckage; the damage alone does not establish the casualty count."
     },
     {
+      "id": "meet_passenger_family",
+      "label": "Speak with the family waiting beside the passenger gangway",
+      "location": "Harbor Docks",
+      "local_only": true,
+      "minutes": 5,
+      "interval_seconds": 60,
+      "activity": "active",
+      "excludes_flags": [
+        "lower_landing_failed"
+      ],
+      "grant": [
+        "passenger_family_known"
+      ],
+      "discovery": "Miriam Porter and her young daughter Nell have come to collect a parcel from a delayed boat. They plan to wait near the passenger gangway. Miriam has no connection to the fishermen's unusual catch; Nell is more interested in the gulls than the water."
+    },
+    {
+      "id": "escort_passenger_family",
+      "label": "Help Miriam and Nell move to the intact upper steps",
+      "location": "Harbor Docks",
+      "local_only": true,
+      "minutes": 5,
+      "interval_seconds": 60,
+      "activity": "active",
+      "requires_flags": [
+        "passenger_family_known",
+        "fouled_landing"
+      ],
+      "excludes_flags": [
+        "lower_landing_failed"
+      ],
+      "grant": [
+        "passenger_family_clear"
+      ],
+      "discovery": "Miriam accepts the precaution and takes Nell and their parcel to the upper steps. They will wait there rather than use the lower gangway."
+    },
+    {
+      "id": "assess_passenger_rescue",
+      "label": "Look for a way to help the passengers cut off by the broken gangway",
+      "location": "Harbor Docks",
+      "local_only": true,
+      "minutes": 2,
+      "interval_seconds": 60,
+      "activity": "active",
+      "requires_flags": [
+        "passenger_child_cut_off"
+      ],
+      "excludes_flags": [
+        "passenger_child_safe"
+      ],
+      "grant": [
+        "passenger_child_seen"
+      ],
+      "discovery": "A porter has reached the child on the ledge beside the fallen gangway. Her mother introduces herself as Miriam Porter and calls to her daughter Nell from the upper steps. A crew is arranging a boat rescue. From the intact steps, a line could be prepared with help; the broken span offers a much quicker but dangerous way to reach them."
+    },
+    {
+      "id": "coordinate_passenger_rescue",
+      "label": "Organize a line from the intact steps to help Nell and the porter",
+      "location": "Harbor Docks",
+      "local_only": true,
+      "minutes": 10,
+      "interval_seconds": 60,
+      "activity": "active",
+      "requires_flags": [
+        "passenger_child_seen"
+      ],
+      "excludes_flags": [
+        "passenger_child_safe"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Reasoning",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "passenger_child_safe",
+        "passenger_rescue_assisted"
+      ],
+      "discovery": "The line and the crew's help bring Nell and the porter to the intact upper steps. Miriam receives her daughter; an attendant offers to check both survivors.",
+      "failure_observation": "The line cannot be secured in time. The boat crew continues arranging independent assistance.",
+      "concern_failure": {
+        "stress": 2
+      }
+    },
+    {
+      "id": "learn_passenger_reunion",
+      "label": "Ask the crew how the separated family fared",
+      "location": "Harbor Docks",
+      "local_only": true,
+      "minutes": 3,
+      "interval_seconds": 60,
+      "activity": "active",
+      "requires_flags": [
+        "passenger_child_safe"
+      ],
+      "grant": [
+        "passenger_reunion_known"
+      ],
+      "discovery": "The crew confirms that Miriam Porter and her daughter Nell were reunited and the porter reached safety. They have left the damaged landing for shelter. No medical prognosis has been established."
+    },
+    {
+      "id": "learn_passenger_injury",
+      "label": "Ask the crew about the child's condition",
+      "location": "Harbor Docks",
+      "local_only": true,
+      "minutes": 3,
+      "interval_seconds": 60,
+      "activity": "active",
+      "requires_flags": [
+        "passenger_child_safe",
+        "passenger_child_injured"
+      ],
+      "grant": [
+        "passenger_injury_known"
+      ],
+      "discovery": "The crew confirms Nell was injured before she could be brought to safety. Miriam is taking her for medical assessment; the child's prognosis is not known."
+    },
+    {
       "id": "assess_landing_rescue",
       "label": "Check the damaged landing for anyone needing assistance",
       "location": "Harbor Docks",
@@ -4554,6 +4673,30 @@
         "basis": "After receiving the journalist's confidential description, Croft chooses to identify its source to Gilman despite her explicit assurance.",
         "gm_review": "This is an authored breach limited to the journalist's identity and reported catch movements. Gilman receives no unrelated notes, patient details, private history, endorsement, consent or proof of adaptation. Do not narrate the betrayal until actual disclosure; the inquiry's availability is a possible metagame cue to assess in rehearsal."
       },
+      "passenger_gangway_failure": {
+        "domain": "ecology",
+        "actor": "Displaced harbor cargo",
+        "basis": "Dislodged cargo and an unsecured skiff strike the adjacent lower passenger gangway after the working platform fails",
+        "gm_review": "A local passage is destroyed, not the entire harbor. The intact upper steps remain usable. Do not infer harm to anyone merely from destruction."
+      },
+      "passenger_family_separation": {
+        "domain": "institution",
+        "actor": "Miriam Porter, Nell and an incidental porter",
+        "basis": "The broken gangway separates the waiting child from her mother; a porter reaches the child on the remaining ledge",
+        "gm_review": "Minor NPCs have ordinary lives independent of the Pivoton. Early escort prevents this exposure without preventing the structural collapse. Their identities and conditions may be retained qualitatively; no native NPC statistics are implied."
+      },
+      "passenger_child_exposure": {
+        "domain": "ecology",
+        "actor": "Stranded child and porter",
+        "basis": "Continued water movement and displaced debris reach the occupied ledge before extraction",
+        "gm_review": "The child is qualitatively injured, not assigned native Bodypoints or a diagnosis. Carry this consequence even after rescue. No automatic PC emotion or Stress follows merely from a private event."
+      },
+      "passenger_independent_rescue": {
+        "domain": "institution",
+        "actor": "Independent harbor crew",
+        "basis": "Independent harbor crew brings a boat alongside the ledge",
+        "gm_review": "Independent rescue is real and need not involve the Pivoton. Do not repeat it after successful player assistance or erase any prior injury. Preserve the family reunion."
+      },
       "pack_contested_margin": {
         "domain": "ecology",
         "actor": "Ravelhounds",
@@ -4889,6 +5032,87 @@
         "landing_worker_dead"
       ],
       "observation": "A section of the lower working platform gives way under its load and drops into the harbor. Someone cries for help. The upper steps remain clear; from here you cannot establish the casualties.",
+      "visibility": {
+        "locations": [
+          "Harbor Docks"
+        ]
+      }
+    },
+    "passenger_gangway_failure": {
+      "name": "Passenger gangway collapses",
+      "source": "Dislodged cargo and an unsecured skiff strike the adjacent lower passenger gangway after the working platform fails",
+      "segments": 1,
+      "interval_seconds": 300,
+      "requires_flags": [
+        "lower_landing_failed"
+      ],
+      "grant": [
+        "passenger_gangway_destroyed"
+      ],
+      "observation": "A skiff driven against the adjacent passenger gangway by the displaced cargo breaks the lower span. The passage is gone; the upper steps remain usable.",
+      "visibility": {
+        "locations": [
+          "Harbor Docks"
+        ]
+      }
+    },
+    "passenger_family_separation": {
+      "name": "Passenger family cut off",
+      "source": "The broken gangway separates the waiting child from her mother; a porter reaches the child on the remaining ledge",
+      "segments": 1,
+      "interval_seconds": 60,
+      "requires_flags": [
+        "passenger_gangway_destroyed"
+      ],
+      "excludes_flags": [
+        "passenger_family_clear"
+      ],
+      "grant": [
+        "passenger_child_cut_off"
+      ],
+      "observation": "A woman calls for her daughter from the upper steps. A porter answers from a ledge beyond the broken gangway. The child is with him, but they cannot return along the destroyed passage.",
+      "visibility": {
+        "locations": [
+          "Harbor Docks"
+        ]
+      }
+    },
+    "passenger_child_exposure": {
+      "name": "Rising water injures the stranded child",
+      "source": "Continued water movement and displaced debris reach the occupied ledge before extraction",
+      "segments": 1,
+      "interval_seconds": 900,
+      "requires_flags": [
+        "passenger_child_cut_off"
+      ],
+      "excludes_flags": [
+        "passenger_child_safe"
+      ],
+      "grant": [
+        "passenger_child_injured"
+      ],
+      "observation": "The porter calls for medical help after a surge reaches the ledge. The child has been hurt. From the upper steps her injuries cannot be assessed.",
+      "visibility": {
+        "locations": [
+          "Harbor Docks"
+        ]
+      }
+    },
+    "passenger_independent_rescue": {
+      "name": "Boat crew extracts the stranded passengers",
+      "source": "Independent harbor crew brings a boat alongside the ledge",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "passenger_child_cut_off"
+      ],
+      "excludes_flags": [
+        "passenger_child_safe"
+      ],
+      "grant": [
+        "passenger_child_safe"
+      ],
+      "observation": "The boat crew brings the child and porter onto the upper steps. The mother takes her daughter into her arms. An attendant helps them toward shelter.",
       "visibility": {
         "locations": [
           "Harbor Docks"
@@ -5903,6 +6127,61 @@
       "success_observation": "You leave the area; the animals remain near the feeding site.",
       "failure_observation": "The animals orient toward your movement. You reach the open approach without established contact.",
       "degree_observation": "You identify where the animals' attention is concentrated."
+    },
+    "beat:passenger_rescue": {
+      "location": "Harbor Docks",
+      "requires_flags": [
+        "passenger_child_seen"
+      ],
+      "excludes_flags": [
+        "passenger_child_safe"
+      ],
+      "objective": "Reach Nell and the porter before further exposure",
+      "stakes": "A direct crossing may save precious time, but a Degree of Failure risks substantial Injury. Preparing a line from the intact steps takes longer and is safer. The boat crew is also working independently.",
+      "terrain": "Broken lower gangway beside intact upper steps; narrow ledge above moving water",
+      "objects": [
+        "Broken span",
+        "Intact upper steps",
+        "Existing rescue lines"
+      ],
+      "seconds": 60,
+      "approaches": {
+        "cross": {
+          "description": "Risk the broken span to reach the stranded child and porter immediately",
+          "test": {
+            "attribute": "REF",
+            "tn": 10,
+            "significance": "important",
+            "decision": true,
+            "narrative": true
+          },
+          "resolved_injury_on_dof": 6,
+          "morale_on_injury": {
+            "kind": "fear",
+            "trigger": "injury",
+            "inspiration": {
+              "tag": "composure",
+              "memory": "You recall the need to stay oriented when hurt under pressure.",
+              "consequence": "meaningful"
+            },
+            "reaction": "The injury and the unstable footing leave you shaken."
+          },
+          "degree_failure_concern": {
+            "stress": 2
+          }
+        }
+      },
+      "grant": [
+        "passenger_child_safe",
+        "passenger_rescue_assisted"
+      ],
+      "grant_failure": [],
+      "concern_failure": {
+        "fatigue": 1,
+        "stress": 2
+      },
+      "success_observation": "You help the porter and Nell reach the intact steps. Miriam receives her daughter. The rescue crew attends to them.",
+      "failure_observation": "The broken span shifts under you and you are forced back. The child and porter remain on the ledge; the boat crew continues its work."
     },
     "beat:landing_rescue": {
       "location": "Harbor Docks",
