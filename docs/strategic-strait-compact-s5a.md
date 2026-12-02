@@ -59,3 +59,30 @@ The open-ended proposals and independent institutional sequencing worked; earlie
 ### Month-16 presentation correction for subsequent play
 
 Author observation: the administrative experience may be partly caused by displaying numerical trade-offs rather than concrete qualitative stakes. Apply the revised common qualitative Strategic guidance in both arms at the next uncommitted decision. Keep exact internal balances, costs, actual proposed contract terms and reserve protections; surface actor-known quantities where informed authorization requires them or on request. Explain strategic consequences in natural staff language; no visible stat vectors, universal adjective bands or abstract meters. Preserve the original Month 16 records and report, and label the shared presentation change when comparing later episodes. This is an experiential hypothesis, not proof of an anchoring advantage or a change to the fixture. Continue S5b, evaluate actual player decisions and opposition rather than count numerical options.
+
+
+## S5b continuation — month 32 (2026-12-02)
+
+PR #593 merged at 95fe190675791c52f78d5c862a0cef23549e9c6b; both Tests and Chat runtime bundle successful. Recovered actual original Month 16 uploaded checkpoint, verified digest aee4d834a3cd104e0967404302c484d6c6c2001fd3962c1222bfaf36e715fb05. Archived runtime eb608a9144eb69024c7e566166895aea2daf9c85, seven core blobs matching prior report, exact merged strategic_direction.py blob f9d933e2e0d553f04ea61449fecd4f40cd36b32e. Not a full current-build execution. Both arms receive same revised qualitative doctrine; preserved original transcripts. B resumed sixteen native months individually, 63 verified checkpoint files (60 distinct digests), 150 requests, 60 communications, 101 establishment items, 41 current entities. Month 32 digest 4c49478e4afe2864e17140b1d7187ab5b34ff37256cad04c70098c14f861154a. Scope checked at every save. Reproduction and private referee traces in strategic-s5b-month32.zip conversation artifact; not a player packet.
+
+Both arms remain manually authored by one ChatGPT, including market estimates, economic settlements, faction choices and player responses. No isolated model calls, independent player ratings, calibrated economic simulation or causal comparison. Native replay verifies recorded operations rather than economic predictions. Common rival initiative deliberately matched.
+
+| Decision | B native | A textual |
+|---|---|---|
+| M17 | Training accepted and paid 4; conditional road trial | Landing accepted and paid 6; conditional road trial |
+| M21 | Actual operating deficit; propose voluntary mixed-freight service | Actual deficit; negotiate freight rebates |
+| M24 | Authorize capped 3-credit scheduling trial with operators contributing 2 | Authorize capped 4-credit rebate trial against verified shipments |
+| M27 | Bookings and safety review satisfy standing continuation terms; no new decision | Evidence of incremental traffic insufficient; player stops new rebates, honors valid claims |
+| M32 | Operators continue service at own risk; successor convention proposal | One carrier reduces service; successor convention proposal |
+
+Both negotiate verified road upkeep (3.5 paid each, below cap), preserve public access, Guild autonomy and nonexclusive rights; Eastern League spends 6 on temporary rebates independently. B incurs operating shortfalls totaling 5 and pays 3 for scheduling; A shortfalls 6 and pays 1.5 in valid rebates. B cash 40.5, A cash 43, reserve 20 each, no unpaid commitments. Both preserve independent governance and open successor talks with reply due M33, convention expiry M48. B cumulative 10 material decisions, A 11. No terminal closure or future income assumed.
+
+Qualitative briefings describe specific constituencies, foregone alternatives and consequences, retain actual terms when needed for consent, and allow free-form intent. B's response emphasizes reliability rather than price; A's rebate is stopped when evidence is insufficient. More differentiated strategic choices and adverse consequences than first sixteen months; this is an illustrative reviewer judgment, not an independent experience rating or proof the presentation change caused the difference. Rival market competition and the different authored outcomes are confounds.
+
+| Month | Observation bytes | Projected bytes | Actual staff prompt bytes |
+|---:|---:|---:|---:|
+| 16 | 26098 | 26233 | 31411 |
+| 24 | 36175 | 34598 | 41488 |
+| 32 | 41882 | 39444 | 47195 |
+
+M16 prompt remeasured with revised helper (original preserved). Projection now removes old cash history only; old communications and compact remain in routine packet. B retrieves actual scoped ferry and Ridge terms at M24/M32 and applies public access, headworks and nonexclusive provisions, but no consequential fact absent from routine packet is demonstrated. No fresh-context handoff, measured tokens or inference latency. Context growth persists; do not assert optimized retrieval or anchoring advantage. NEXT: continue to legitimate closure with M33 response deadline, preserve history, pursue independent fresh-context handoff and UAT when available. No runtime changes indicated by this trial; no AAA qualification. Consider dedicated scoped-packet experiment only with obligation and correction preservation, not indiscriminate truncation.
