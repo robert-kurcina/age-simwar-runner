@@ -15,8 +15,7 @@ properties; missing experiential evidence is not a zero score.
 | C | B plus on-demand retrieval of authorized pinned deep setting lore/native rules | Does additional relevant source knowledge improve setting-specific interpretation and opportunity? |
 | D | C plus selective existing authoritative mechanical adjudication | Does computation/validation improve material consequences without constraining feasible creativity? |
 
-A short exploratory A/B pair comes first; do not require a new runner or full
-factorial study to begin. Keep a common opening, player role, broad objectives,
+The short reported exploratory rehearsals are not sufficient qualification. Under the [controlling long-horizon roadmap](strategic-experience-first.md#active-qualification-queue-supersedes-historical-sequencing), S5a/S5b now prioritize an extended matched A/B pair across dozens or more native turns where naturally supported, with actual consequential player choices, normal uninterrupted context and separate fair fresh-context tests. Do not require a new runner, further short variations or a full factorial study to begin. Keep a common opening, player role, broad objectives,
 model/version and comparable instructions; record differences in prompts,
 sampling and tool availability. Use the same player-intent script for a few
 controlled continuity probes, then allow free adaptation to actual divergent
@@ -44,6 +43,8 @@ claim access to the operator's loopback endpoint. Existing local trial CLI is
 a later engine-assisted comparison, not an implementation of all four arms.
 
 ## Core loop and continuity probes
+
+For each meaningful late decision distinguish availability of the earlier fact, recall request/result, correct interpretation, causal use in the decision and accepted writeback. A retrieved but ignored fact does not qualify anchoring. Use actual isolated fresh LLM contexts where possible, not merely reloaded Python state. Preselect common probe occasions without embedding answers in prompts; preserve both actors' knowledge boundaries. A fair vanilla recap is not an artificially amnesiac baseline. Capture context/packet growth and friction early/mid/late if measured. A target of 24 meaningful decisions is advisory; design for dozens of native intervals, allow earned closure and report an under-stressed memory test honestly.
 
 1. Retrieve relevant authoritative lore and current scoped state, including
    significant prior facts, dispositions, unresolved obligations and outcomes.
