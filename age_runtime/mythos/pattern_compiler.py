@@ -75,20 +75,18 @@ def compile_catastrophe(binding, *, locations, existing_clock_ids=()):
 def compile_rescue(binding, *, existing_clock_ids=()):
     """Compile a report, dispatch, bounded exposure and independent rescue.
 
-    The external hazard flag must classify the route at or before dispatch,
-    and cannot first be granted later for this search instance. This is a
-    binding obligation for the admission validator, not proven here.
+    The hazard must exist at the search trigger: an earlier reviewed route
+    condition, a mandatory prerequisite, or a consequence co-produced
+    with that trigger. No prediction of exact clock timing is necessary
+    for the latter two cases. Admission validates the causal binding.
     Actual warning receipt (not sending) is an external monotonic flag.
     Complication must mature strictly before ordinary return.
     """
     fields = {"id", "trigger", "received", "deferred", "dispatched",
               "hazard", "warning_received", "complication", "safe_return",
               "recovered", "report", "dispatch", "exposure", "return", "rescue"}
-    if not isinstance(binding, dict) or set(binding) not in (fields, fields | {"dynamic_hazard"}):
+    if not isinstance(binding, dict) or set(binding) != fields:
         raise ValueError("invalid rescue binding fields")
-    dynamic = binding.get("dynamic_hazard", False)
-    if type(dynamic) is not bool:
-        raise ValueError("invalid dynamic route binding")
     prefix = _identifier(binding["id"])
     roles = ("trigger", "received", "deferred", "dispatched", "hazard",
              "warning_received", "complication", "safe_return", "recovered")
@@ -108,8 +106,8 @@ def compile_rescue(binding, *, existing_clock_ids=()):
             result["excludes_flags"] = [flags[k] for k in excludes]
         return result
 
-    # A dynamic hazard can become real during the journey, or never arise.
-    # Ordinary return remains possible without that realized cause.
+    # A dispatch-time hazardous-route classification is stable for this
+    # bounded search. Ordinary return also covers non-hazardous routes.
     result = {
         prefix + "_report": clock("report", ["trigger"], [], "received"),
         prefix + "_dispatch": clock("dispatch", ["received"], ["deferred"], "dispatched"),
@@ -123,12 +121,6 @@ def compile_rescue(binding, *, existing_clock_ids=()):
     # No automatic inference that sending equals receipt.
     if result[prefix + "_complication"]["interval_seconds"] >= result[prefix + "_return"]["interval_seconds"]:
         raise ValueError("exposure must mature before ordinary return")
-    if dynamic:
-        # At a simultaneous boundary, the ordinary return wins: completed
-        # exposure must precede return, rather than strand a returned party.
-        # Existing clock execution uses snapshot eligibility, so the
-        # compiler binds an explicit completion priority for this pair.
-        result[prefix + "_complication"]["completion_after"] = [prefix + "_return"]
     if set(result) & set(existing_clock_ids):
         raise ValueError("generated clock identity collision")
     return result
