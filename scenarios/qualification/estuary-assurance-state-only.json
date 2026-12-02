@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "estuary-assurance-state-only-experiment",
+  "turn_minutes": 10080,
+  "end_minute": 40320,
+  "initial": {},
+  "events": [],
+  "constraints": [],
+  "actors": {
+    "north": {
+      "label": "Northbank Water Cooperative"
+    },
+    "south": {
+      "label": "Southbank Water Cooperative"
+    },
+    "board": {
+      "label": "Estuary Water Board"
+    }
+  },
+  "strategic_establishment": true,
+  "material_communications": true,
+  "runtime_propositions": true
+}
