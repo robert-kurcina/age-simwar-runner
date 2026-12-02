@@ -133,6 +133,10 @@ def projection(state, rules, packet):
                        "location": npc["location"],
                        "incapacitated": dxd_injury.incapacitated(npc.get("injury")),
                        "condition": condition_context(npc),
+                       "emotional_experiences": [dict(source={"kind": "emotion", "id": e["id"]},
+                            emotion=e["emotion"], intensity=e["intensity"], cause=e["cause"],
+                            expression=e["expression"], at=e["at"])
+                            for e in state.get("emotional_episodes", []) if e["npc"] == nid][-3:],
                        "objectives": [npc_agency.objective_context(state, g) for g in active[:4]],
                        "journeys": [{"destination": e["destination"], "status": e["status"],
                                      "objective": e.get("objective"), "due": e["due"],
@@ -163,6 +167,7 @@ def projection(state, rules, packet):
             "Before consequential proposals, review only relevant dimensions; do not perform seven mandatory checks on routine turns.",
             "At materially new scenes and disturbances, consider ordinary DXD Minor NPCs whose lives are independent of the Pivoton. Review collateral exposure, environmental destruction, competing rescue obligations and persistent aftermath. Use existing incidental identities, GM Fiat and native authority at appropriate fidelity; do not invent committed casualties or undo prevention. A reason to accept risk matters more than the occurrence of Injury.",
             "For consequential interpersonal choices, recall actual shared conduct, fulfilled or broken obligations and actor-owned appraisals. NPC assistance has its own motive, availability and cost. Consider refusal, conditional help, competing duties and genuine reconciliation; do not infer PC affection, erase prior harm after recovery or impose a debt for unsolicited assistance.",
+            "After a consequential loss, rescue or sacrifice, review affected NPCs and their own emotional experiences, current obligations and available means. An emotion may change an objective, priority or method through existing establishment; it does not automatically establish a new duty, incapacity or mechanical penalty. Consider independent follow-through, refusal, relief and gratitude; preserve prior consequences. Do not require a separate exchange for every background reaction.",
             "Choose an NPC objective and method from actor-owned evidence, capability, access and time. Reassess after committed outcome; never invent completed work.",
             "Preserve player intent. Prefer supported ordinary execution; disclose material trade-offs, feasible alternatives or actual limits instead of silently replacing the goal.",
             "For hidden active purely timed pressure, GM establishment dramatic_timing may adjust the next mark once by at most half an interval. Record a causal basis before commitment; never change an established outcome or promised deadline. Before narrating a firm timing constraint, commit dramatic_timing_lock with clock and basis. Distinguish estimates and conditional progress from guaranteed deadlines; do not promise an exact wall-clock time for a conditional clock.",

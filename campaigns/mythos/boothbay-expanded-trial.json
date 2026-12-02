@@ -2402,6 +2402,80 @@
       }
     },
     {
+      "id": "speak_vane_after_loss",
+      "label": "Speak with Vane about his crew and the damaged landing",
+      "npc": "vane",
+      "location": "Harbor Docks",
+      "local_only": true,
+      "minutes": 5,
+      "interval_seconds": 60,
+      "activity": "quiet",
+      "requires_flags": [
+        "landing_fatality_known"
+      ],
+      "grant": [
+        "vane_loss_account"
+      ],
+      "discovery": "Vane says he knew the dead man for years. His voice breaks as he folds the man's unused work gloves. He wants the surviving crew accounted for and the wreckage left undisturbed until the harbor authorities can inspect it. He asks you not to press him about the catch just now."
+    },
+    {
+      "id": "offer_vane_relief",
+      "label": "Offer to carry word of the loss to the harbor authorities",
+      "npc": "vane",
+      "location": "Harbor Docks",
+      "local_only": true,
+      "minutes": 5,
+      "interval_seconds": 60,
+      "activity": "quiet",
+      "requires_flags": [
+        "vane_loss_account"
+      ],
+      "excludes_flags": [
+        "vane_relief_report_received"
+      ],
+      "grant": [
+        "vane_relief_message"
+      ],
+      "discovery": "Vane accepts your offer to carry his account of the damaged landing and the confirmed death to Town Hall. He asks for help arranging support for the man's household, not an assurance that money will be forthcoming."
+    },
+    {
+      "id": "deliver_vane_relief_message",
+      "label": "Deliver Vane's account and request for household assistance",
+      "npc": "gilman",
+      "location": "Town Hall",
+      "minutes": 10,
+      "interval_seconds": 60,
+      "activity": "active",
+      "requires_flags": [
+        "vane_relief_message"
+      ],
+      "excludes_flags": [
+        "vane_relief_report_received"
+      ],
+      "grant": [
+        "vane_relief_report_received"
+      ],
+      "discovery": "Gilman accepts Vane's account and agrees to refer the household's needs for review. No payment or relief has yet been authorized."
+    },
+    {
+      "id": "confirm_vane_relief",
+      "label": "Tell Vane the request for assistance was received",
+      "npc": "vane",
+      "location": "Harbor Docks",
+      "local_only": true,
+      "minutes": 5,
+      "interval_seconds": 60,
+      "activity": "quiet",
+      "requires_flags": [
+        "vane_relief_report_received",
+        "vane_relief_message"
+      ],
+      "grant": [
+        "vane_relief_receipt_known"
+      ],
+      "discovery": "Vane listens without interrupting. He thanks you for carrying the request but says the household still needs help. He turns back to the work of accounting for his crew."
+    },
+    {
       "location": "Sailor's Rest Boarding House",
       "npc": "croft",
       "interval_seconds": 60,
@@ -2903,6 +2977,35 @@
               "action:accept_elias_encouragement"
             ],
             "summary": "Elias offered encouragement and you accepted time to regain composure."
+          }
+        ]
+      },
+      {
+        "id": "crew_aftermath",
+        "cases": [
+          {
+            "evidence": [
+              "action:confirm_vane_relief"
+            ],
+            "summary": "You carried Vane's request for household assistance to Town Hall and reported its receipt; relief itself is not confirmed."
+          },
+          {
+            "evidence": [
+              "action:deliver_vane_relief_message"
+            ],
+            "summary": "Vane's request for household assistance reached Town Hall; no payment was established."
+          },
+          {
+            "evidence": [
+              "action:offer_vane_relief"
+            ],
+            "summary": "You accepted a request to carry word of the crewman's death and the household's needs; completion was not established."
+          },
+          {
+            "evidence": [
+              "action:speak_vane_after_loss"
+            ],
+            "summary": "Vane disclosed his loss and his concern for the surviving crew and the dead man's household."
           }
         ]
       }
