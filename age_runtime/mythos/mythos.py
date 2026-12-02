@@ -1616,7 +1616,7 @@ def routine_living_step(state, request):
                     "elapsed_seconds": int((datetime.fromisoformat(result["time"]) -
                                             datetime.fromisoformat(started)).total_seconds()),
                     "executed_steps": completed, "requested_steps": len(request["steps"]),
-                    "stop": reason,
+                    "stop": reason, "last_result": copy.deepcopy(result["last_result"]),
                     "resource_changes": {k: result["resources"][k] - v
                                          for k, v in initial_resources.items()
                                          if result["resources"][k] != v}}
