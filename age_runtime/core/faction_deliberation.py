@@ -125,8 +125,8 @@ def gm_exchange(scenario, state, window, responses):
     _check_window(scenario, state, window)
     if not isinstance(responses, dict) or set(responses) != set(window["packets"]):
         raise ValueError("exactly one response per selected faction required")
-    choices = {a: validate_choice(packet, responses[a])
-               for a, packet in window["packets"].items()}
+    choices = {a: validate_choice(window["packets"][a], responses[a])
+               for a in sorted(window["packets"])}
     body = {"window_id": window["window_id"], "revision": window["revision"],
             "minute": window["minute"], "choices": choices,
             "established": entities(state),
