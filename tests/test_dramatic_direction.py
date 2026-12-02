@@ -28,6 +28,24 @@ class DramaticDirectionTests(unittest.TestCase):
                 self.assertEqual(state, before)
                 mythos.verify(state)
 
+    def test_dramatic_obligations_reach_both_private_contexts(self):
+        for sid in ("boothbay-integrated", "seal-beneath-city-s24"):
+            with self.subTest(sid=sid):
+                state = mythos.initial(sid, 42)
+                before = copy.deepcopy(state)
+                for compact in (False, True):
+                    packet = mythos.gm_context(state, compact=compact)
+                    review = packet["referee"]["dramatic_direction_review"]
+                    procedure = " ".join(review["procedure"])
+                    for phrase in ("causal succession", "dramatic punctuation",
+                                   "conditional stakes", "feasible third options",
+                                   "consequential dialogue", "earned closure",
+                                   "need not require a Test"):
+                        self.assertIn(phrase, procedure)
+                    self.assertNotIn("dramatic_direction_review", packet["player_surface"])
+                self.assertEqual(state, before)
+                mythos.verify(state)
+
     def test_native_thresholds_and_per_method_risk(self):
         state = mythos.initial("boothbay-integrated", 42)
         _, rules = mythos.load("boothbay-integrated")

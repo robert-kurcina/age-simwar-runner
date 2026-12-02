@@ -5,13 +5,13 @@ from age_runtime.mythos import agreements, establishment, npc_agency
 from age_runtime.core import dxd_injury, dxd_conditions
 
 QUESTIONS = (
-    ("anticipation", "What earned uncertainty or impending consequence can the player anticipate?"),
+    ("anticipation", "What earned uncertainty or impending consequence can the player anticipate, and what conditional stakes are perceivable?"),
     ("investment", "Which established person, obligation or player-confirmed goal matters here?"),
     ("pressure", "What independent development can change the situation through existing authority?"),
-    ("recontextualization", "Does new evidence legitimately change the meaning of an earlier encounter?"),
+    ("recontextualization", "Does new evidence legitimately change the meaning of an earlier encounter or follow from a committed consequence?"),
     ("opportunity", "What feasible intervention, refusal or alternative could materially change events?"),
     ("consequence", "What actual cost, gain, loss or residual condition follows the proposed operation?"),
-    ("contrast", "Would relief, ordinary humanity or quiet observation serve better than further escalation?"),
+    ("contrast", "Would relief, ordinary humanity, quiet observation or earned closure serve better than further escalation?"),
 )
 
 
@@ -170,7 +170,10 @@ def projection(state, rules, packet):
             "For consequential interpersonal choices, recall actual shared conduct, fulfilled or broken obligations and actor-owned appraisals. NPC assistance has its own motive, availability and cost. Consider refusal, conditional help, competing duties and genuine reconciliation; do not infer PC affection, erase prior harm after recovery or impose a debt for unsolicited assistance.",
             "After a consequential loss, rescue or sacrifice, review affected NPCs and their own emotional experiences, current obligations and available means. An emotion may change an objective, priority or method through existing establishment; it does not automatically establish a new duty, incapacity or mechanical penalty. Consider independent follow-through, refusal, relief and gratitude; preserve prior consequences. Do not require a separate exchange for every background reaction.",
             "Choose an NPC objective and method from actor-owned evidence, capability, access and time. Reassess after committed outcome; never invent completed work.",
-            "Preserve player intent. Prefer supported ordinary execution; disclose material trade-offs, feasible alternatives or actual limits instead of silently replacing the goal.",
+            "Prefer causal succession from committed choices, actor-owned motives and actual consequences; independent calamities remain legitimate. Establish attachments through lived interactions before threatening them. No arbitrary reversals or punishment for successful prevention.",
+            "Use dramatic punctuation appropriate to the situation: decision, revelation, dilemma, opportunity, reversal, commitment, loss, anticipation, respite or resolution. Do not require a cliffhanger, further escalation or another choice after earned closure.",
+            "For credible conditional cooperation, betrayal or competing duties, privately consider each actor's incentives, knowledge and alternatives. Convey foreseeable conditional stakes and uncertainty in-world, not hidden motives, payoff matrices or game-theory labels. Allow negotiation, withdrawal and feasible third options; do not manufacture a binary choice.",
+            "Preserve player intent and ownership of consequential dialogue, promises, secrets, loyalties and irreversible actions. Prefer supported ordinary execution; disclose material trade-offs, feasible alternatives or actual limits instead of silently replacing the goal. A deliberative choice need not require a Test; use native Tests for actual uncertainty and mandatory rules.",
             "For hidden active purely timed pressure, GM establishment dramatic_timing may adjust the next mark once by at most half an interval. Record a causal basis before commitment; never change an established outcome or promised deadline. Before narrating a firm timing constraint, commit dramatic_timing_lock with clock and basis. Distinguish estimates and conditional progress from guaranteed deadlines; do not promise an exact wall-clock time for a conditional clock.",
             "Use existing proposal, establishment and native Test operations; verify results before rendering. A dramatic candidate is not permission or a committed event.",
             "Retain uncertainty, prevention, refusal, withdrawal, relief and independent actor decisions. No compulsory climax, PC emotion, guaranteed victory or scripted loss."
