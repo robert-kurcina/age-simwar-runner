@@ -48,3 +48,30 @@ proposal = gm.propose_local(scenario, state, trace["window"],
 ```
 
 Regression tests cover exact actor coverage, no replacement of restraint, structural evidence and party validation, stale/tampered proposals, actual prompt passed to mocked adapter, P0 opt-out, failed inference and canonical speech staging. CI and real independent inference pending. P1c NEXT: derive strictly actor-scoped confirmation requests for concrete proposed terms; preserve exact consent and validate material authority; stage legitimate descriptive/native consequences atomically through existing authority. Do not expose private GM assessments or full-state hashes to factions, do not silently infer authorization from advisory review, and do not advance before legitimate response windows. P1d safe sequential temporal handoff, P1e actual independent pilot. No new authoritative ledger.
+
+
+## P1c — scoped consent and descriptive settlement writeback
+
+#602 merged at 80486aa196994a1a750f513e13ff5e7e72658973; both workflows passed. First authoritative consequence is a consensual descriptive agreement, not automatic fulfillment or a mechanical transfer. The trusted referee manually authors one concrete offer (stable new inc: ID, proposed initiator, parties, label, exact terms up to native 400 characters), verifies plausibility, means, actual obligations, material consenters and disclosure. Every related interaction party involving the initiator must be included; more parties may be required by the referee. This conservative first slice is not a general consent rule for adverse consequences or ordinary independent acts. A threatened faction cannot veto a legitimate adverse outcome merely by refusing consent. No automatic extraction of public terms from private GM deliberation or assumption that an affected-party candidate has authority. Private release approval binds the exact opening and reviewed proposal; actor packets contain only released terms, actor-local observation and own choice, including nonselected parties where required. Consent responses explicitly approve or decline exact packet; human is never inferred. No disclosure of other consent responses or private revision. Separate local calls; no remote fallback. Failure or refusal leaves state unchanged. A final trusted referee confirmation of exact receipt authorizes existing native establishment only; returned checkpoint is detached, replay verified, same time and native values. Terms must describe actual agreement, not completed projects or unearned resources; the referee is responsible for semantic judgment. Persist checkpoint AND private release/receipt/command with original P1a/P1b trace; native basis links receipt/review digests, native replay does not independently revalidate human/model signatures or semantic feasibility. Caller is trusted, hashes are revision/identity binding not security credentials. No automatic speech staging, time advance, private strategy persistence, existing-detail edits or generalized nonconsensual resolution.
+
+```python
+from age_runtime.core import strategic_settlement as ss
+# Private trusted referee, using original state, P1a window/choices and P1b exchange/proposal.
+args = (scenario, state, trace["window"], trace["responses"],
+        proposal["exchange"], proposal["proposal"])
+offer = {"id": "inc:survey_agreement", "initiator": "league",
+         "parties": ["league", "ridge"], "label": "Survey agreement",
+         "terms": "Agree to discuss a survey; no expenditure or work authorized."}
+release = ss.prepare(*args, offer)
+# Only after actual trusted disclosure/terms review:
+packets = ss.consent_packets(*args, release, release["release_id"])
+# Deliver separately; collect actual human/model replies against packet_id.
+# For local inference use ss.collect_local with explicit player identity/response.
+receipt = ss.review_consent(*args, release, release["release_id"], responses)
+# Only if all consent and trusted referee explicitly confirms exact receipt:
+result = ss.confirm(*args, release, release["release_id"], responses,
+                    receipt["confirmation_id"])
+# Persist result["checkpoint"] plus private trace/receipt; do not advance here.
+```
+
+Regression coverage: release/privacy/nonselected party, missing party, explicit refusal, wrong packet, native replay/scoped agreement and same time/values, altered/stale release, separate mocked consent calls and missing human, failure atomicity. CI pending; no real inference or human qualification. P1d NEXT: bounded sequential negotiation and temporal orchestration; generalized adjudication for independently authorized unilateral/nonconsensual descriptive outcomes and private strategy continuity are still needed before a substantive multi-agent pilot. Reuse existing native authority, distinguish commitment from fulfillment and actual costs; no opponent veto of ordinary adversity. P1e isolated pilot; retain other V4 gates.
