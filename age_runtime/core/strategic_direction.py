@@ -19,6 +19,33 @@ STAKES_DISCLOSURE = (
 )
 
 
+PUNCTUATED_STAFF = (
+    "Punctuated Strategic presentation: distinguish native Turns from Critical Decisions. "
+    "Summarize completed routine administration within actual standing orders; do not ask "
+    "the player to repeat authorized routine choices. Refer to established projects, people, "
+    "institutions, promises and earlier accomplishments where causally relevant, without "
+    "assigning the player feelings or inventing attachments. State material changes, elapsed "
+    "time, actual costs and remaining commitments. Stop for a new material choice, changed "
+    "risk, expired delegation, meaningful opportunity or deadline requiring player input. "
+    "Silence is not consent. Do not treat this guidance as authority to advance time, submit "
+    "an order, assume rival abstention or settle a negotiation. Do not summarize an outcome "
+    "before it is resolved. Allow quiet progress, respite and earned closure. "
+    "Keep optional episode labels subordinate to chronology; no compulsory cliffhanger. "
+)
+
+PUNCTUATED_GM = (
+    "Strategic Dramatic Obligations: prefer causal succession and independent faction "
+    "follow-through, including benefits of earlier commitments and credible callbacks. "
+    "Use named leaders and constituencies where materially relevant, not as compulsory "
+    "personal subplots. Select meaningful decision boundaries, not a crisis every Turn. "
+    "Consider whether a development changes stakes or a real response window; independent "
+    "calamities and quiet intervals are both legitimate. Never threaten an accomplishment "
+    "merely because the player values it. Preserve actual chronology, delegation, consent, "
+    "scope and terminal state. Resolve each native interval and each required faction choice "
+    "through existing authority; never infer permission for an unattended multi-Turn advance. "
+)
+
+
 STAFF_DIRECTION = (
     "Strategic Direction Review (private reasoning; do not print this checklist): "
     "Identify the faction's current ambitions, commitments, constraints and what changed. "
@@ -33,7 +60,7 @@ STAFF_DIRECTION = (
     "If the contest is resolved, debrief its established outcome rather than manufacture further orders. "
     "Use only actor-visible information in player-facing assessment; a claim is not proof. "
     "Never choose or execute the player's material decision. "
-) + STAKES_DISCLOSURE
+) + STAKES_DISCLOSURE + PUNCTUATED_STAFF
 
 GM_DIRECTION = (
     "Strategic Direction Review: direct independent factions by their own ambitions, knowledge, "
@@ -43,7 +70,7 @@ GM_DIRECTION = (
     "windows. Allow quiet periods, efficient success, declined opportunities and genuine defeat. "
     "Do not force escalation, a late reversal or artificial equality. "
     "Preserve established facts, commitments, chronology, authority and scope. "
-)
+) + PUNCTUATED_GM
 
 DILEMMA_DIRECTION = (
     "Strategic Dilemma Review (private, only when relevant): distinguish competing goals "
