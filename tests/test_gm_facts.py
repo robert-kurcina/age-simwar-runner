@@ -82,10 +82,24 @@ class GMFactTests(unittest.TestCase):
             "basis": "Additional working load accelerates failure."}})
         state = mythos.establish_step(state, {"dramatic_timing_lock": {
             "clock": "lower_landing_failure", "basis": "Timing now established."}})
+        # The lower landing clock is not itself a registered cascade node.
+        # Its non-mark ledger entries must not break any cascade projection.
+        for compact in (True, False):
+            context = mythos.gm_context(state, compact=compact)
+            self.assertTrue(context["referee"]["fear_cascades"]["nodes"])
+        mythos.verify(state)
+
+        # At 13:00 crab migration activates the registered fragment cascade.
+        state = mythos.step(state, "wait:120")
+        state = mythos.establish_step(state, {"dramatic_timing": {
+            "clock": "fragment_dispersal", "seconds": -600,
+            "basis": "Wet channel accelerates fragment transport."}})
+        state = mythos.establish_step(state, {"dramatic_timing_lock": {
+            "clock": "fragment_dispersal", "basis": "Timing now established."}})
         for compact in (True, False):
             context = mythos.gm_context(state, compact=compact)
             node = next(x for x in context["referee"]["fear_cascades"]["nodes"]
-                        if x["clock"] == "lower_landing_failure")
+                        if x["clock"] == "fragment_dispersal")
             self.assertEqual(node["next_mark_seconds"], 6600)
             self.assertIsNone(node["last_mark"])
         mythos.verify(state)
