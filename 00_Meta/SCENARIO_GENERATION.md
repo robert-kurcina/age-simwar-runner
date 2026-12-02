@@ -10,6 +10,8 @@ For new narrative scenarios, use Fear! or Sarna Len and the applicable native DX
 
 Prepare a distinctive initial situation, causal truths, vulnerable people and independent agendas, with optional complications held in the wings. Do not attempt to pre-author all developments. Apply [dramatic ambition and GM Fiat](../docs/narrative-gm-fiat.md) during play: introduce daring, causally credible monkey wrenches, extraordinary developments and competing obligations; persist consequential decisions. No required catastrophe, manufactured defeat or arbitrary native state changes.
 
+For Narrative premises, apply the [Dramatic Obligations](NARRATIVE_GM.md#dramatic-obligations-author-directed): establish credible attachments, independent actors, competing commitments and perceivable conditional stakes. Prepare causal possibilities rather than a fixed Chapter/Act sequence. Where interdependent incentives genuinely arise, identify each actor's available alternatives, knowledge and contingent costs privately; allow negotiation, prevention and earned closure. Do not require a betrayal, dilemma, cliffhanger or Test in every scene. Use existing reviewed fact, memory and native authority; no new dramatic state or payoff schema.
+
 ## Narrative Spotlight targets
 
 New Narrative adventures use advisory targets of 12 (short), 24 (standard default), or 36 (extended). Preserve legacy 6 sources. These are meaningful character-centered experiences, not action counts, mandatory encounters, deadlines, or minimums before earned closure. Do not manufacture pressure to fill a budget. Use minimum sufficient instrumentation and existing GM Fiat authority; qualify a premise's goal, conflict, constraint, leverage, consequence, discovery and personal investment before compiling it.
