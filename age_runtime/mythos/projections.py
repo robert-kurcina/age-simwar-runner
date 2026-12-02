@@ -186,6 +186,10 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
         scene_view["improvised_discoveries"] = improvisation.public_discoveries(state)
     if rules.get("narrative_establishment"):
         scene_view["pc_objectives"] = list(establishment.pc_objectives(state).values())
+    if "punctuated_intervals" in state:
+        scene_view["punctuated_intervals"] = [
+            {k: v for k, v in entry.items() if k != "basis"}
+            for entry in (state["punctuated_intervals"] if full_history else state["punctuated_intervals"][-4:])]
     if "gm_facts" in state:
         from age_runtime.mythos import gm_facts
         known = gm_facts.projection(state, actor="pc")
