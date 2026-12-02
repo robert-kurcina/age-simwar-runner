@@ -62,6 +62,13 @@ def _load_catalog(sid):
                 if hp != profile["calculated"]["hitpoints"]:
                     raise ValueError("invalid native denizen Hitpoints")
     rules = read(root / entry["rules"])
+    if "spotlight_target" in entry:
+        # Reviewed catalog pacing variant; no mutation of the original source.
+        # The resolved budget participates in the existing source digest.
+        target = entry["spotlight_target"]
+        if type(target) is not int or target not in pacing.RECOMMENDED_BUDGETS or "pacing" not in rules:
+            raise ValueError("invalid reviewed Spotlight target")
+        rules["pacing"]["target_spotlights"] = target
     if "native_dxd_activation" in entry:
         # A reviewed catalog profile, not a user-provided overlay. The merged
         # rules are covered by the existing checkpoint source digest.

@@ -6,6 +6,10 @@ The engine supports distinct personal investigation and institutional simulation
 
 For new narrative scenarios, use Fear! or Sarna Len and the applicable native DXD rules. Fear! is the first generated qualification slice; Sarna Len follows with representative materially different capabilities. Do not propose SH44SER narrative gameplay as currently executable, substitute DXD for its native rules, or require full DXD catalogs or automated Character Design. Other DXD settings are deferred. Use an approved native sheet and the actual supported effects; identify missing capabilities rather than inventing them. This restriction does not change strategic scenario scope, including SH44SER Economy Design and the Great War. See [master plan](../PLAN.md) for experimental sufficiency and [narrative plan](../PLAN_NARRATIVE.md) for qualification.
 
+## Narrative Spotlight targets
+
+New Narrative adventures use advisory targets of 12 (short), 24 (standard default), or 36 (extended). Preserve legacy 6 sources. These are meaningful character-centered experiences, not action counts, mandatory encounters, deadlines, or minimums before earned closure. Do not manufacture pressure to fill a budget. Use minimum sufficient instrumentation and existing GM Fiat authority; qualify a premise's goal, conflict, constraint, leverage, consequence, discovery and personal investment before compiling it.
+
 ## Authorial realization
 
 Apply [AGE authorial prose control](../docs/narrative-authorial-prose.md) to generated openings, observation text, dialogue and epilogues. Use the actual distinctive pressure at entry rather than manufactured portent or neutral prerequisite scenes. Do not invent aphorisms or quotable maxims, even in dialogue. Retain character and period register, causal detail and player knowledge boundaries. This governs prose, not candidate admission or mechanical authority.
