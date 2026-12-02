@@ -1,6 +1,6 @@
 """Actor-local matrix referee exchange. Inference never commits orders."""
 import json
-from age_runtime.core.strategic_direction import STAFF_DIRECTION
+from age_runtime.core.strategic_direction import STAFF_DIRECTION, dilemma_guidance
 from copy import deepcopy
 from age_runtime.core.runner import digest, submit_reviewed
 from age_runtime.core.private_play import briefing, verify
@@ -25,7 +25,7 @@ def exchange(session, instruction, recall_turns=()):
     return {"packet_id": digest(body), **body}
 
 
-def prompt(packet):
+def prompt(packet, *, dilemma_review=False):
     return (
         "Act as a strategic referee, not the player. Interpret the player's instruction "
         "using only the actor-visible briefing. Do not invent authority, resources, "
@@ -43,7 +43,7 @@ def prompt(packet):
         "or ambiguous; explain why, including any older evidence that needs retrieval. "
         "Treat recorded rulings as case-specific evidence, not reusable permission. Recheck current means, authority, timing and opposition; distinguish descriptive supersession from resolved material outcomes. Do not assume omitted history never occurred. Do not convert an unsupported part of an instruction "
         "into silent partial approval. No order is executed without confirmation.\n"
-        + STAFF_DIRECTION + "\n"
+        + STAFF_DIRECTION + dilemma_guidance(dilemma_review) + "\n"
         + json.dumps(packet, ensure_ascii=False)
     )
 
