@@ -1,0 +1,154 @@
+{
+  "details": [
+    {
+      "id": "inc:geography",
+      "kind": "administrative_detail",
+      "label": "The strait",
+      "description": "Maris controls the sheltered western harbor; Ridge controls the inland road and freshwater headworks. Eastern League owns an alternate eastern harbor, but its inland connection is poor. The Estuary Towns own ferry landings and floodplain villages. Pilot Guild coordinates skilled pilots; no faction owns the whole corridor.",
+      "audience": [
+        "maris",
+        "ridge",
+        "league",
+        "guild",
+        "towns",
+        "bank"
+      ],
+      "basis": "S5a synthetic experimental opening; not setting canon or a calibrated economic model."
+    },
+    {
+      "id": "inc:mandate",
+      "kind": "administrative_detail",
+      "label": "Four-year review",
+      "description": "A joint trade convention expires at the end of month 48. Maris seeks durable prosperity, independent control of its harbor, reliable inland access and public trust. Each faction may negotiate freely; no forced renewal, winner, crisis or historical ending. No post-horizon income is realized.",
+      "audience": [
+        "maris",
+        "ridge",
+        "league",
+        "guild",
+        "towns",
+        "bank"
+      ],
+      "basis": "S5a synthetic experimental opening; not setting canon or a calibrated economic model."
+    },
+    {
+      "id": "inc:commerce",
+      "kind": "administrative_detail",
+      "label": "Current commerce",
+      "description": "Maris has two public quays, a warehouse and a competent harbor staff. Existing commerce covers ordinary administration and reserves; no automatic surplus. A third quay, water upgrades or inland routes require negotiated access, funding, labor and time. Exact new costs and receipts require grounded recorded rulings.",
+      "audience": [
+        "maris",
+        "ridge",
+        "league",
+        "guild",
+        "towns",
+        "bank"
+      ],
+      "basis": "S5a synthetic experimental opening; not setting canon or a calibrated economic model."
+    },
+    {
+      "id": "inc:capacity",
+      "kind": "administrative_detail",
+      "label": "Project and fiscal limits",
+      "description": "Each institution can direct one major new undertaking at a time, unless it develops credible additional capacity. Routine work continues under explicit policy. New fiscal commitments require its own consent. No automatic grants, debt, exclusive rights or funds from words alone. No compulsory numerical project catalogue.",
+      "audience": [
+        "maris",
+        "ridge",
+        "league",
+        "guild",
+        "towns",
+        "bank"
+      ],
+      "basis": "S5a synthetic experimental opening; not setting canon or a calibrated economic model."
+    },
+    {
+      "id": "inc:convention",
+      "kind": "administrative_detail",
+      "label": "Existing convention",
+      "description": "Nonexclusive transit convention: each signatory retains governance and existing access; tariff changes require consultation, no authority to bind others. Its expiry is month 48. Ridge and Maris may agree new bilateral terms; no automatic access to Towns land or Guild labor.",
+      "audience": [
+        "maris",
+        "ridge",
+        "league",
+        "guild",
+        "towns",
+        "bank"
+      ],
+      "basis": "S5a synthetic experimental opening; not setting canon or a calibrated economic model."
+    },
+    {
+      "id": "inc:chronology",
+      "kind": "administrative_detail",
+      "label": "Time and information",
+      "description": "Thirty-day native months, with consequential decisions before any applicable response deadline. Cross-faction proposals normally allow at least one native boundary for response; shorter windows block advancement unless representable. Claims, private plans and actual consent are distinct. No preset event deck. Final extra minute is closure bookkeeping only.",
+      "audience": [
+        "maris",
+        "ridge",
+        "league",
+        "guild",
+        "towns",
+        "bank"
+      ],
+      "basis": "S5a synthetic experimental opening; not setting canon or a calibrated economic model."
+    },
+    {
+      "id": "inc:maris",
+      "kind": "administrative_detail",
+      "label": "Maris Assembly — private",
+      "description": "Available discretionary treasury 80 credits. Maintain a reserve of 20 unless explicitly revised by the player. Prioritize independent harbor governance, reliable inland trade, durable prosperity and trust. Speaker Iona Venn values accountable commitments; do not promise exclusivity without player approval.",
+      "audience": [
+        "maris"
+      ],
+      "basis": "S5a synthetic experimental opening; not setting canon or a calibrated economic model."
+    },
+    {
+      "id": "inc:ridge",
+      "kind": "administrative_detail",
+      "label": "Ridge Council — private",
+      "description": "Discretionary treasury 55 credits. Chair Soren Dal needs a reliable market for inland producers and water security. Prefers stable nonexclusive access and credible maintenance funding. Resists becoming dependent on one harbor; will accept a fair alternative to Maris.",
+      "audience": [
+        "ridge"
+      ],
+      "basis": "S5a synthetic experimental opening; not setting canon or a calibrated economic model."
+    },
+    {
+      "id": "inc:league",
+      "kind": "administrative_detail",
+      "label": "Eastern League — private",
+      "description": "Discretionary treasury 100 credits. Director Lysa Mer seeks to divert trade to its eastern harbor and improve inland access. Will invest patiently if commercially credible; prefers negotiated privileges to expensive duplication, but will not subsidize Maris without return.",
+      "audience": [
+        "league"
+      ],
+      "basis": "S5a synthetic experimental opening; not setting canon or a calibrated economic model."
+    },
+    {
+      "id": "inc:guild",
+      "kind": "administrative_detail",
+      "label": "Pilot Guild — private",
+      "description": "Discretionary treasury 25 credits. Master pilot Edda Rell wants safe working conditions, paid training and bargaining autonomy. Skilled pilots are scarce. Will coordinate shared training and services for credible compensation, not surrender control of staffing.",
+      "audience": [
+        "guild"
+      ],
+      "basis": "S5a synthetic experimental opening; not setting canon or a calibrated economic model."
+    },
+    {
+      "id": "inc:towns",
+      "kind": "administrative_detail",
+      "label": "Estuary Towns — private",
+      "description": "Discretionary treasury 30 credits. Convenor Tomas Hale needs flood resilience, ferry access and local autonomy. Land access requires town consent. Accepts development when livelihoods and protection improve; will resist displacement or unsupported promises.",
+      "audience": [
+        "towns"
+      ],
+      "basis": "S5a synthetic experimental opening; not setting canon or a calibrated economic model."
+    },
+    {
+      "id": "inc:bank",
+      "kind": "administrative_detail",
+      "label": "Mutual Credit House — private",
+      "description": "Lendable capital 90 credits, not player money. Director Neri Sol seeks solvent borrowers, credible revenue and transparent liabilities. Can negotiate staged credit or guarantees with actual consent and underwriting; cannot compel repayment or grant fictitious funds.",
+      "audience": [
+        "bank"
+      ],
+      "basis": "S5a synthetic experimental opening; not setting canon or a calibrated economic model."
+    }
+  ]
+}
