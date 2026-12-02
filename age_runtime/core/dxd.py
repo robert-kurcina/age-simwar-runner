@@ -80,22 +80,34 @@ def test(seed, *, tn=7, dm=0, base=2, bonus=0, penalty=0, favor=0,
     active = _roll(Random(seed), count, net, dm)
     return _result(active, tn, active["score"] >= tn)
 
-def active_wins_tie(*, active_raw, target_raw, active_is_pc=False, target_is_pc=False):
-    """PC wins against NPC; two PCs compare raw Attributes; otherwise Active wins."""
+def active_wins_tie(*, active_raw, target_raw, active_is_pc=False, target_is_pc=False,
+                    active_player_controlled=None, target_player_controlled=None):
+    """Compare raw Attributes only when both participants are player-controlled.
+
+    Explicit control for this Test overrides legacy PC identity flags, which
+    remain accepted for recorded inputs from the previous resolver.
+    """
     if type(active_is_pc) is not bool or type(target_is_pc) is not bool:
         raise ValueError("invalid opposed participant roles")
-    if active_is_pc != target_is_pc:
-        return active_is_pc
-    return not active_is_pc or active_raw >= target_raw
+    a = active_is_pc if active_player_controlled is None else active_player_controlled
+    b = target_is_pc if target_player_controlled is None else target_player_controlled
+    if type(a) is not bool or type(b) is not bool:
+        raise ValueError("invalid opposed participant control")
+    if a != b:
+        return a
+    return not a or active_raw >= target_raw
 
 
 def opposed(seed, *, active_raw, target_raw, active_is_pc=False, target_is_pc=False,
+            active_player_controlled=None, target_player_controlled=None,
             active_dm=0, target_dm=0,
             active_bonus=0, active_penalty=0, target_bonus=0, target_penalty=0,
             active_favor=0, target_favor=0, active_drama=0):
-    """Resolve an Opposed Test; omitted participant roles default to NPCs."""
+    """Resolve an Opposed Test using control at Test time, not character identity."""
     wins_tie = active_wins_tie(active_raw=active_raw, target_raw=target_raw,
-                               active_is_pc=active_is_pc, target_is_pc=target_is_pc)
+                               active_is_pc=active_is_pc, target_is_pc=target_is_pc,
+                               active_player_controlled=active_player_controlled,
+                               target_player_controlled=target_player_controlled)
     ac, an = _pool(2 + _int(active_drama, "Drama dice", 0), active_bonus, active_penalty, active_favor)
     tc, tn = _pool(2, target_bonus, target_penalty, target_favor)
     if an * tn > 0:
