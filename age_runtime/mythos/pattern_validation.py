@@ -57,12 +57,17 @@ def _reachable(records):
 
 
 def _check_fixed_route(rules, records, binding):
-    """Sufficient, intentionally narrow proof of dispatch-time stability.
+    """A route hazard must already exist at the search trigger.
 
-    Hazard classification comes exclusively from dated events no later
-    than the earliest dated trigger. Other trigger producers are rejected
-    for this slice, rather than assuming absence of a late hazard.
+    A co-produced or mandatory prerequisite flag proves causal ordering
+    without predicting the GM's timing. Otherwise retain the reviewed
+    dated-route contract; do not infer an unrelated later hazard.
     """
+    hazard, trigger = binding["hazard"], binding["trigger"]
+    sources = [r for r in records if trigger in r[4]]
+    if sources and all(hazard in required or hazard in grants
+                       for _, _, required, _, grants in sources):
+        return
     dated = {event["id"]: datetime.fromisoformat(event["at"])
              for event in rules.get("events", [])}
     def times(flag):
