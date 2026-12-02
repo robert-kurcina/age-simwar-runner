@@ -11,6 +11,15 @@
       "file": "seal-beneath-city.json",
       "rules": "seal-beneath-city-trial.json",
       "status": "trial"
+    },
+    {
+      "id": "seal-beneath-city-s24",
+      "title": "The Seal Beneath the City — 24 Spotlights",
+      "file": "seal-beneath-city.json",
+      "rules": "seal-beneath-city-trial.json",
+      "status": "trial",
+      "designation": "The Seal Beneath the City — 24 Spotlight trial",
+      "spotlight_target": 24
     }
   ]
 }
