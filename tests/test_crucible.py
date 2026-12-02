@@ -53,6 +53,23 @@ class CrucibleTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 crucible.packets(state, actors)
 
+    def test_own_objective_and_terminal_guard(self):
+        state = mythos.step(self.state, "move:Harbor Diner")
+        state = mythos.dialogue_step(state, {"npc": "eleanor", "speaker": "pc",
+            "claim": "I am looking for your brother.", "stance": "unstated", "intent": "unstated"})
+        state = mythos.establish_step(state, {"npc_objective": {
+            "operation": "create", "id": "goal:brother", "npc": "eleanor",
+            "goal": "Find her brother.", "priority": "urgent", "intention": "Ask about the inquiries.",
+            "basis": "PRIVATE REFEREE BASIS", "sources": [{"kind": "claim", "id": 1}]}})
+        packets = crucible.packets(state, ["eleanor", "hale"])
+        self.assertEqual(packets["eleanor"]["objectives"][0]["id"], "goal:brother")
+        self.assertEqual(packets["hale"]["objectives"], [])
+        self.assertNotIn("PRIVATE REFEREE BASIS", str(packets))
+        terminal = mythos.step(self.state, "depart")
+        self.assertTrue(terminal["ending"])
+        with self.assertRaisesRegex(ValueError, "session ended"):
+            crucible.packets(terminal, ["vane"])
+
     def test_actor_only_proposition_and_claim_metadata(self):
         # Synthetic projection-level negative control; not a committed checkpoint.
         state = self.state
