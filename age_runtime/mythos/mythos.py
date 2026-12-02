@@ -415,7 +415,8 @@ def _available_local_npcs(state, rules):
 
 def action_prerequisites(state, rules, action):
     """Shared factual prerequisites, independent of offer or completion time."""
-    return (not any(f in state["flags"] for f in action.get("excludes_flags", []))
+    return ((not action.get("local_only") or action.get("location") == state["location"])
+            and not any(f in state["flags"] for f in action.get("excludes_flags", []))
             and all(f in state["flags"] for f in action.get("requires_flags", []))
             and (not action.get("requires_any_flags") or any(f in state["flags"] for f in action["requires_any_flags"]))
             and all(f in state["used"] for f in action.get("requires_used", []))
@@ -490,7 +491,6 @@ def options(state, rules):
         return result
     candidates = [a for a in rules["actions"] if (a.get("repeatable") or a["id"] not in state["used"])
                   and action_prerequisites(state, rules, a)
-                  and (not a.get("local_only") or a.get("location") == state["location"])
                   and continuity.reconsideration_allowed(state, a)
                   and ("spatial" in rules or not a.get("available_from") or state["time"] >= a["available_from"])
                   and (not a.get("available_until") or state["time"] < a["available_until"])
