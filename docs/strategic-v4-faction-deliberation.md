@@ -33,3 +33,18 @@ No remote fallback. Missing/invalid/stale response or native failure raises; cal
 ## Evidence and next
 
 Tests on the frozen Strait Compact opening exercise scoped packets, common revision, explicit player and three separate mocked adapter deliveries, withheld prior responses, invalid/missing/stale replies, native speech replay and non-disclosure, atomic failed stage, timeout and terminal rejection. Mock calls verify actual adapter inputs, not independent inference or improved gameplay. No new scenario or resumed terminal campaign. P1b NEXT: trusted GM interaction proposal and material consent/resolution writeback; integrate P0 private reminders at that boundary; then real isolated pilot before speculative P2/P3 expansion. Local endpoint and actual independent model behavior remain unqualified. Preserve V4-A–D comparison, existing source/UAT/full-stack/Grand Tactical gates. 
+
+
+## P1b — private GM interaction proposal
+
+#601 merged at b4d862cb3dd809db447ab327250c0ccd06bf6114; Tests and Chat runtime bundle passed. Integrate P0 contextual direction at the actual private interaction inference boundary via strategic_interaction.exchange/propose_local, with an explicit boolean opt-out for controlled arms. No actor packet changes. Private exchange binds exact opening revision, all submitted choices, actor-visible observations and indexed established facts/recorded claims. Each selected faction requires an assessment; null intent cannot be replaced with invented initiative, non-null intent cannot be erased into abstention. Interaction candidates cite existing evidence and known parties (including affected nonselected parties); compatible goals do not imply consent. Proposals and hypotheses are not execution. Review validates structural references and revision only, not semantic truth, fairness, or resource feasibility. No executable commands or writes accepted. Affected-party list is advisory, not a consent packet. Canonical actor ordering fixes speech-stage determinism when equivalent private window dictionaries arrive in different insertion orders.
+
+```python
+from age_runtime.core import strategic_interaction as gm
+# trace is the private P1a collection from a verified common revision.
+proposal = gm.propose_local(scenario, state, trace["window"],
+    trace["responses"], model="YOUR_EXPLICIT_LOCAL_MODEL")
+# Private only; proposal["review"] is advisory, never commit it as an outcome.
+```
+
+Regression tests cover exact actor coverage, no replacement of restraint, structural evidence and party validation, stale/tampered proposals, actual prompt passed to mocked adapter, P0 opt-out, failed inference and canonical speech staging. CI and real independent inference pending. P1c NEXT: derive strictly actor-scoped confirmation requests for concrete proposed terms; preserve exact consent and validate material authority; stage legitimate descriptive/native consequences atomically through existing authority. Do not expose private GM assessments or full-state hashes to factions, do not silently infer authorization from advisory review, and do not advance before legitimate response windows. P1d safe sequential temporal handoff, P1e actual independent pilot. No new authoritative ledger.
