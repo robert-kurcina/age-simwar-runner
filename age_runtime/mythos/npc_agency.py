@@ -26,6 +26,9 @@ def source_record(state, npc, source):
     if kind == "claim" and type(sid) is int:
         return next((e for e in state.get("dialogue", []) if e["id"] == sid
                      and npc in (e["speaker"], e["listener"])), None)
+    if kind == "emotion" and isinstance(sid, str):
+        return next((e for e in state.get("emotional_episodes", [])
+                     if e["id"] == sid and e["npc"] == npc), None)
     if kind == "journey" and type(sid) is int:
         # Append-only travel ledger: its one-based position is stable
         # across replay and requires no new persisted identity.
@@ -89,6 +92,7 @@ def objective_context(state, goal):
             "activity": ("status", "assessment", "object", "due", "interruption"),
             "social_test": ("npc", "target", "assessment", "at", "turn"),
             "journey": ("origin", "destination", "status", "at", "due", "resolved_at"),
+            "emotion": ("emotion", "intensity", "cause", "expression", "at", "turn"),
         }[ref["kind"]]
         selected.append({"source": copy.deepcopy(ref), "record": {
             k: copy.deepcopy(record[k]) for k in fields if k in record}})
@@ -278,6 +282,12 @@ def adaptation_candidates(state, rules):
             if ref not in used and c.get("proposition"):
                 candidates.append({"kind":"received_account", "source":{"kind":ref[0], "id":ref[1]},
                                    "proposition":c["proposition"], "at":c["at"]})
+        for e in state.get("emotional_episodes", []):
+            if (e["npc"] == nid and (e["at"], e["turn"]) >= (baseline["at"], baseline["turn"])
+                    and ("emotion", e["id"]) not in used):
+                candidates.append({"kind": "own_emotional_experience",
+                                   "source": {"kind": "emotion", "id": e["id"]},
+                                   "intensity": e["intensity"], "cause": e["cause"], "at": e["at"]})
         for e in linked_activities(state, oid):
             if e["status"] not in ("completed", "interrupted", "prerequisite_unmet", "cancelled"):
                 continue
