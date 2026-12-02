@@ -654,7 +654,7 @@ def advance_opposition(state, rules, action, success):
         state["flags"].append(cfg["grant"])
         state["observations"].append(cfg["observation"])
 
-def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=False, engaged=None, travel_exclusions=()):
+def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=False, engaged=None, travel_exclusions=(), abstract=False):
     """Apply recovery and events in chronological order, stopping at explicit interruptions."""
     pc = state["dxd"]
     clock = pc["activity"]
@@ -757,6 +757,11 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
             break
         if mode == "travel" and any(flag in state["flags"] for flag in travel_exclusions):
             reason = "route_closed"
+            break
+        # Abstract quiet intervals stop at native compulsory restrictions,
+        # not at irrelevant changes to authored choice IDs.
+        if abstract and (state.get("pending_morale") or fear_behavior.constrained(state, rules)):
+            reason = "compulsory_interruption"
             break
         # A notice at the exact finish cannot interrupt time already worked.
         # Its world effects still precede completion prerequisite checks.
@@ -1261,6 +1266,54 @@ def apply_memory(state, event, memory):
     found[0]["source"] = "model"
     pc["memory_edits"].append({"turn": state["turn"], "event": event, "memory": memory})
 
+def _abstract_elapsed(state, rules, request):
+    """One stationary low-energy interval; use native chronological boundaries.
+
+    Trusted GM establishes feasibility and player acceptance prospectively.
+    No provision, travel, sleep initiation, safety or other new authority.
+    """
+    if (set(request) != {"kind", "minutes", "basis", "accepted"}
+            or type(request["minutes"]) is not int or not 1 <= request["minutes"] <= 720
+            or request["accepted"] is not True
+            or not isinstance(request["basis"], str)
+            or not 1 <= len(request["basis"].strip()) <= 240
+            or len(request["basis"]) > 240
+            or any(ord(c) < 32 or ord(c) == 127 for c in request["basis"])):
+        raise ValueError("invalid abstract elapsed request")
+    pc = state["dxd"]
+    clock = pc.get("activity")
+    if (state["ending"] or state.get("pending_morale") or not clock
+            or not rules.get("bounded_waiting") or "pacing" not in state
+            or pacing.current(state) is not None
+            or clock["status"] == "asleep" or dxd_hitpoints.incapacitated(pc)
+            or fear_behavior.constrained(state, rules)):
+        raise ValueError("abstract elapsed unavailable")
+    started = datetime.fromisoformat(state["time"])
+    remaining = int((datetime.fromisoformat(rules["end"]) - started).total_seconds())
+    if remaining <= 0:
+        raise ValueError("abstract elapsed unavailable at horizon")
+    requested = request["minutes"] * 60
+    state["turn"] += 1
+    if rules.get("routine_observations"):
+        state["routine_source"] = None
+    reason = activity_segment(state, rules, min(requested, remaining),
+                              "low_energy", interruptible=True, abstract=True)
+    actual = int((datetime.fromisoformat(state["time"]) - started).total_seconds())
+    if actual <= 0:
+        raise ValueError("abstract elapsed did not advance time")
+    dxd_conditions.refresh_sleep_limit(pc["concerns"], clock, pc["attributes"])
+    pacing.reconcile_scene(state, rules)
+    if state["time"] >= rules["end"]:
+        state["ending"] = ending_projection(state, rules, "limit", "abstract_elapsed")
+        reason = reason or "deadline"
+    elif reason == "character_death":
+        state["ending"] = ending_projection(state, rules, reason, "abstract_elapsed")
+    state["last_result"] = {"action": "abstract_elapsed",
+                            "success": actual == requested and reason is None,
+                            "elapsed_seconds": actual,
+                            **({"interrupted": reason} if reason else {})}
+
+
 def _apply_narrative(state, rules, request):
     if state.get("pending_morale"):
         if not isinstance(request, dict) or set(request) != {"kind", "dice"} or request["kind"] != "resolve_morale":
@@ -1278,7 +1331,9 @@ def _apply_narrative(state, rules, request):
                                pending["activity_observers"], record_history=False)
         state["history"].append({"narrative": copy.deepcopy(request)})
         return
-    if isinstance(request, dict) and request.get("kind") == "identify_magic":
+    if isinstance(request, dict) and request.get("kind") == "abstract_elapsed":
+        _abstract_elapsed(state, rules, request)
+    elif isinstance(request, dict) and request.get("kind") == "identify_magic":
         from age_runtime.mythos import native_identify
         native_identify.execute(state, rules, request, activity_segment)
     elif isinstance(request, dict) and request.get("kind") == "float_crossing":
@@ -1626,6 +1681,15 @@ def gm_context(state, *, compact=False):
             "Facts are persistent GM adjudications, not native state changes or automatic player knowledge. "
             "Reconcile authored options with established facts; use native operations for material mechanics. "
             "Retrieve older facts through Memory Book kind=gm_fact, scope=gm or player; actor filter selects knowledgeable actors."
+        )
+    if rules.get("bounded_waiting") and "pacing" in state and not state["ending"]:
+        packet["referee"]["abstract_elapsed_authority"] = (
+            "Trusted GM narrative-request: kind abstract_elapsed, minutes 1–720, "
+            "basis (short private explanation), accepted true. Stationary low-energy interval only; "
+            "close active Spotlight first and establish player acceptance and feasibility. "
+            "Do not cross known consequential decisions or hazards; native boundaries and visible "
+            "interrupting events may stop early. No travel, safe recovery, provisioning or sleep initiation. "
+            "Inspect actual elapsed time and result; never assume requested time passed."
         )
     from age_runtime.mythos import dramatic_direction
     review = dramatic_direction.projection(state, rules, packet)
