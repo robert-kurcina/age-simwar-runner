@@ -116,10 +116,10 @@ def resolve_matrix_local(session, model, base="http://127.0.0.1:1234/v1", *, inf
     return resolve_turn(session, digest(session), responses)
 
 
-def propose_concern(session, prompts, model, base="http://127.0.0.1:1234/v1", timeout=120, *, dilemma_review=False):
+def propose_concern(session, prompts, model, base="http://127.0.0.1:1234/v1", timeout=120, *, dilemma_review=False, contextual_direction=False):
     """Private GM inference; returns detached review, never confirms or advances."""
     from age_runtime.core.concern_exchange import exchange, prompt, review
-    packet = exchange(session, prompts)
+    packet = exchange(session, prompts, contextual_direction=contextual_direction)
     response = complete_json(prompt(packet), model, base, timeout, max_tokens=4096)
     return {"exchange": packet, "response": response,
             "review": review(session, packet, response), "model": model}
