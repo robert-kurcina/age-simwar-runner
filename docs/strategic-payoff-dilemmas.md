@@ -37,7 +37,7 @@ Use the structure only where its assumptions fit. These are not mutually exclusi
 
 ## Bounded qualification sequence
 
-S3 remains the existing Constantinople dependency-aware calamity trial, with its frozen treatment. Finish it without changing the intervention to game-theory guidance retrospectively. Then:
+The [controlling Strategic queue](strategic-experience-first.md#controlling-ordered-queue) now inserts S3p before the outstanding S3 trial. S3 remains the existing Constantinople dependency-aware calamity trial with its frozen treatment. Finish it without retrospective treatment changes. S3a is reported exploratory complete; the following table retains its original experimental contract for provenance. Subsequent S3b–d apply common stakes disclosure, a neutral opening probe and punctuated presentation, and S3d exercises factional investment and causal callbacks within the existing bounded series. No new payoff or time authority follows from this plan.
 
 | Step | Experimental treatment and exit evidence |
 |---|---|
@@ -63,7 +63,6 @@ Configured a four-week, three-faction synthetic assurance contest in `scenarios/
 Both arms use this same frozen opening, four weekly intervals, player Northbank, initial priority reliable supply and net savings without surrendering governance, and opening probe: inquire whether Board and Southbank will consider a conditional joint commitment with refundable escrow. Use normal Direction Review in both; only the explicit Dilemma Review instruction differs. A control GM may naturally reason about incentives; do not suppress that. Choose subsequent actions from current scoped briefings before adjudication, record counterpart consent and timing, account for actual outlays, refunds, work and realized savings. In the state-only prompt pass the current actor as eligible for a substantial decision (or None for information only), and occupied leads from actual commitments; no artificial scheduling advantage. At week four resolve completed alternatives, retained autonomy, actual net savings and outstanding commitments, or legitimate earlier closure. Do not credit future savings. Record whether explicit review yields a more valuable decision or merely verbosity. The premise is designed to allow a straightforward mutually beneficial solution, which is valid and may expose limited tension in a single assurance structure.
 
 The opt-in `dilemma_review` keyword defaults to False in staff/referee/Concern prompt builders and local inference adapters; existing calls and frozen controls are unchanged. The switch changes guidance only, not the actor observation, packet identity, response schema or execution authority. Tests cover exact treatment isolation and scoped initialization. S3 remains outstanding and must use its original treatment; implementing S3a ahead of that run does not close it. No runtime execution or CI claim in this increment.
-
 
 ## Stakes disclosure — author-directed presentation refinement
 
