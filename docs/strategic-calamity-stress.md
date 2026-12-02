@@ -81,3 +81,41 @@ retain, reduce, decouple or remove. Change draw rate, family mix or
 severity only in a later clearly labeled treatment. No claim that this
 single seed determines an optimal calamity frequency. No automatic
 adoption of forced draws in production Strategic gameplay.
+
+## Trial 1 — reported exploratory results, 2026-12-01
+
+The completed conversation report and accompanying constantinople-calamity-trial.zip report six executed intervals, 14 admitted cues of 15 attempted, 41 native records, successful checkpoint replay and a scoped private Ottoman information check. These are prior reported execution results, not independently rerun for this roadmap amendment. GM-authored decisions and resource estimates are not independent agent behavior or calibrated historical simulation.
+
+| Turn | Reported developments | Experiential finding |
+|---|---|---|
+| 1 | Trade interruption; apology-driven dissolution of a coordination council | Useful bilateral alternatives, contrived dissolution; GM unauthorized imperial apology |
+| 2 | Ottoman supplier fracture; ration proclamation copying error | Both factions face distinct political and material pressures |
+| 3 | Merchant bank failure; earthquake reveals cistern | Scarce labor allocation and a discoverable resource create leverage |
+| 4 | Respiratory illness; fabricated instigator; meteorite damages Ottoman supply yard | Opponent disruption and local opportunity, but cumulative credibility strains |
+| 5 | Flash flood; storm exposes wreck; volcanic winter blocked | Linked displacement and potential salvage; climate onset not justified in interval |
+| 6 | Overcrowding; public wager; waterspout | Conditional timber-sale permission, no delivery; farcical accumulation |
+
+Reported qualitative classification: six plausible, five extraordinary but coherent, three contrived, one blocked. The ordinary comparison ended with provision index 36 and 4,770 effectives; overload ended with index 14 and 4,950 effectives. Neither crisis resolved. These are illustrative GM judgments, not a causal estimate of calamity effects. Turn four was reported as the point of strained credibility, not an established universal threshold.
+
+Useful developments changed the strategic problem, affected opposing factions, or created an opportunity with a real cost. Flood-to-overcrowding was more intelligible than a succession of unrelated exceptional coincidences. The trial suggests ordinary play may be overly conservative, but does not establish player enjoyment, optimal frequency, or superiority to vanilla.
+
+Two defects require explicit negative controls in subsequent play: the GM attributed an unauthorized apology to the player, and an option prematurely disclosed a tremor-related development. Neither is excused by deliberately absurd cue density. A player action must derive from player intent, and a player-facing option must derive from scoped knowledge or clearly stated uncertainty. Keep the original trial and deck unchanged. Record attempted violations and actual corrections; never retcon the evidence. Distinguish a scoped-data leak from a GM using information outside the permitted projection. Replay validity is not evidence of semantic authorization.
+
+## Bounded follow-up series — before tuning
+
+Keep the same frozen six-interval premise, opening facts, shared GM guidance, initial priorities, terminal rule, state-only architecture and 15 attempted cues (2/2/2/3/3/3). New cue decks are precommitted, seeded, documented and held in the wings; do not reroll blocked prompts. Exact later player decisions may diverge as circumstances change. Treat early terminal outcomes as outcomes, not incomplete runs to be repaired. Apply the same agency and information safeguards in every new arm. Keep trial 1 as exploratory evidence with its defects, not as a clean control.
+
+| Order | Treatment | Question |
+|---|---|---|
+| III.H1s.1 | DONE — reported first overload run | Identify useful extremes and initial absurdity failures. |
+| III.H1s.2 | NEXT — independent seed, original pools and density | Does the observed pattern recur with a different draw? |
+| III.H1s.3 | Exceptional/absurd-heavy mix, same density | Is unusualness itself a problem, or does relevance dominate? |
+| III.H1s.4 | Opponent-facing calamities, same density and comparable cue mix | Do disruptions create strategic leverage rather than merely punish the player? |
+| III.H1s.5 | Causally connected developments, same attempted density | Does interdependence produce better decisions than unrelated coincidences? |
+| III.H1s.6 | Evidence review and tuning decision | Decide what to retain, reduce, defer or discard; compare to ordinary play. |
+
+For .3 predeclare the altered eligible pools and seed. For .4 predeclare eligible affected-party policy; do not manufacture player benefits or guarantee opponent losses. For .5 predeclare a dependency-aware selection or composition rule; distinguish an independent new shock from a downstream consequence, and count both separately rather than inflate the number of independent calamities. No compulsory connection or retrospective causal invention. These are exploratory treatments, not a factorial experiment; changing cue mix, recipient or dependency policy changes the treatment. If interpretation is ambiguous, repeat a targeted pair with the same cue deck and vary only the relevant policy. Do not expand into an unbounded seed sweep.
+
+Across runs preserve the cue-level evidence contract above, distinguish attempted/admitted/blocked/deferred/unopened events, independent shocks from consequences, offered opportunities from feasible ones, consent from fulfillment, and player-initiated versus GM-attributed actions. Examine decision burden, leverage, cumulative coincidence, durable gains, opponent adaptation, persistent consequences, premature disclosures and agency violations. Capture representative actual briefings and decisions, not merely event summaries. Qualitative classifications are judgments, not automatic scores. A deliberately implausible conjunction is acceptable in this test; impossible setting capabilities and contradictory state are not.
+
+**Tuning gate:** after the bounded series, compare evidence and decide whether to adjust frequency, severity, unusualness, affected factions, release timing or dependency selection. Prefer GM guidance using existing Concern records. Only add runtime enforcement if a demonstrated failure cannot be addressed with existing authority and scoped state. Preserve quiet periods and context-sensitive selection as ordinary defaults. Resume the pending matched vanilla/state-only and fresh-LLM-context qualification after this bounded series; no new production event policy, historical scenario admission or independent-model qualification claim.
