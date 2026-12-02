@@ -51,10 +51,13 @@ def opposed_probability(**args):
     active_raw, target_raw = args["active_raw"], args["target_raw"]
     active_dm = dxd.attribute_dm(active_raw) + args.get("active_dm", 0)
     target_dm = dxd.attribute_dm(target_raw) + args.get("target_dm", 0)
+    wins_tie = dxd.active_wins_tie(active_raw=active_raw, target_raw=target_raw,
+                                   active_is_pc=args.get("active_is_pc", False),
+                                   target_is_pc=args.get("target_is_pc", False))
     chance = Fraction(0)
     for score in range(tc + target_dm, 6 * tc + target_dm + 1):
         pool = {"base": tc, "dm": target_dm, "bonus": max(0, tn), "penalty": max(0, -tn)}
         mass = probability(tn=score, **pool) - probability(tn=score + 1, **pool)
-        chance += mass * probability(tn=score + int(active_raw < target_raw), base=ac,
+        chance += mass * probability(tn=score + int(not wins_tie), base=ac,
                                     dm=active_dm, bonus=max(0, an), penalty=max(0, -an))
     return chance
