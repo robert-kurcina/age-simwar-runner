@@ -1352,6 +1352,9 @@ def _apply_narrative(state, rules, request):
         return
     if isinstance(request, dict) and request.get("kind") == "abstract_elapsed":
         _abstract_elapsed(state, rules, request)
+    elif isinstance(request, dict) and request.get("kind") == "native_adjudication":
+        from age_runtime.mythos import native_adjudication
+        native_adjudication.execute(state, rules, request, activity_segment, resolve_dxd, ending_projection)
     elif isinstance(request, dict) and request.get("kind") == "identify_magic":
         from age_runtime.mythos import native_identify
         native_identify.execute(state, rules, request, activity_segment)
@@ -1863,6 +1866,18 @@ def gm_context(state, *, compact=False):
             "Use existing new_scene for a genuine later occurrence in the same frame; "
             "do not close the game session or reset resources merely because days passed."
         }
+    if rules.get("narrative_establishment") and state["dxd"].get("activity") and not state["ending"]:
+        packet["referee"]["native_adjudication_authority"] = (
+            "Trusted GM narrative-request native_adjudication: current local PC-known fact, "
+            "basis, stakes, seconds 1–3600, resolution test/morale/certain. "
+            "Test: owned attribute/skill/traits, tn, significance, decision, optional narrative; "
+            "on_success/on_failure may specify resolved Injury and nonnegative Concern exposure. "
+            "Morale: native kind/trigger; certain: exposure only. "
+            "Declare perceivable stakes and obtain actual player intent/allocation before execution; "
+            "explicit dice including zero when eligible. One adjudication per fact. "
+            "No arbitrary effects, healing, unsupported raw Damage, NPC effects or reroll. "
+            "Inspect actual result and interruptions; see GM protocol."
+        )
     from age_runtime.mythos import dramatic_direction
     review = dramatic_direction.projection(state, rules, packet)
     if review is not None:
