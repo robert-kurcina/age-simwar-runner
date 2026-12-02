@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "harbor-rivalry-state-only-experiment",
+  "turn_minutes": 10080,
+  "end_minute": 60480,
+  "initial": {},
+  "events": [],
+  "constraints": [],
+  "actors": {
+    "meridian": {
+      "label": "Meridian Trading Cooperative"
+    },
+    "haven": {
+      "label": "Haven Freight Consortium"
+    },
+    "guild": {
+      "label": "Independent Carriers Guild"
+    },
+    "authority": {
+      "label": "Port Authority"
+    },
+    "buyers": {
+      "label": "Regional Buyers Association"
+    }
+  },
+  "strategic_establishment": true,
+  "material_communications": true,
+  "runtime_propositions": true
+}
