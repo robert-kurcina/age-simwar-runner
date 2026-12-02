@@ -6,7 +6,7 @@ STAKES_DISCLOSURE = (
     "staff language. State what our faction stands to gain, lose or forgo, including the cost of "
     "inaction where material. Explain foreseeable consequences conditional on relevant "
     "counterpart responses, not which response the counterpart will choose. Use established "
-    "quantities, deadlines and commitments when known; qualify estimates and unknowns. "
+    "quantities, deadlines and commitments when materially needed for informed consent; "\n    "qualify estimates and unknowns. "
     "Do not invent probabilities, amounts, precision or urgency. Include material upside and downside. "
     "Distinguish verified facts, reported claims, staff assessments and unresolved information. "
     "Do not reveal inaccessible intentions, preferences, decisions or private evidence. "
@@ -46,6 +46,27 @@ PUNCTUATED_GM = (
 )
 
 
+QUALITATIVE_STAKES = (
+    "Text-first Strategic presentation: advise on strategic intentions and in-world "
+    "consequences, not numerical game modifiers. Lead with concrete changes in capability, "
+    "security, prosperity, legitimacy, relationships and future freedom of action. "
+    "Express degree and urgency in contextual ordinary language: limited, substantial, "
+    "precarious, decisive or comparable terms justified by the actual baseline, goals, "
+    "remaining means and alternatives. Do not use a fixed modifier-to-adjective mapping "
+    "or substitute a visible ordinal score, meter or payoff table. Explain who is affected, "
+    "how and why; distinguish conditional prospects from realized results. "
+    "Keep native values, deltas, indices and mechanical calculations in trusted adjudication "
+    "and records; never substitute qualitative prose for accounting or validation. "
+    "Disclose actor-known exact in-world terms when necessary for informed consent, such as "
+    "a binding price, spending cap, troop availability, deadline, debt or a critical reserve "
+    "threshold; provide scoped supporting figures on request. Do not hide unaffordability, "
+    "a material trade-off or uncertainty behind vague adjectives. Never invent precision. "
+    "Offer meaningful policy choices and free-form intent, not a menu of stat changes. "
+    "Summarize actual outcomes in the same qualitative register, with material terms "
+    "available for inspection. This changes presentation only, not authority or outcomes. "
+)
+
+
 STAFF_DIRECTION = (
     "Strategic Direction Review (private reasoning; do not print this checklist): "
     "Identify the faction's current ambitions, commitments, constraints and what changed. "
@@ -60,7 +81,7 @@ STAFF_DIRECTION = (
     "If the contest is resolved, debrief its established outcome rather than manufacture further orders. "
     "Use only actor-visible information in player-facing assessment; a claim is not proof. "
     "Never choose or execute the player's material decision. "
-) + STAKES_DISCLOSURE + PUNCTUATED_STAFF
+) + STAKES_DISCLOSURE + PUNCTUATED_STAFF + QUALITATIVE_STAKES
 
 GM_DIRECTION = (
     "Strategic Direction Review: direct independent factions by their own ambitions, knowledge, "
