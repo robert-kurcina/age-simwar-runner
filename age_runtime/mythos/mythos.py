@@ -154,6 +154,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
         from age_runtime.mythos import narrative_memory
         narrative_memory.validate_environment(rules)
     continuity.validate(rules)
+    from age_runtime.mythos import aftermath
+    aftermath.validate(rules)
     # A neutral inquiry is a bounded, certain conversation, not a general
     # conditional-effects interpreter. Its positive payload remains an ordinary
     # authored action for proposition validation and native consequences.
@@ -1200,12 +1202,15 @@ def ending_projection(state, rules, reason, action):
     flags = rules.get("ending_flags", {
         "account_prepared": "written_account", "account_relayed": "account_relayed",
         "account_entrusted": "account_entrusted"})
+    from age_runtime.mythos import aftermath
+    closure = aftermath.projection(state, rules)
     return {"reason": reason, "evidence_count": len(state["discoveries"]),
+            **({"aftermath": closure} if closure is not None else {}),
             **{key: flag in state["flags"] for key, flag in flags.items()},
-            "epilogue": ("Your character has died. The investigation ends here." if reason == "character_death" and reason not in rules["ending_text"] else rules["ending_text"][reason]), "scores": ({} if rules.get("setting") == "Sarna Len" else scores(state, action))}
+            "epilogue": ("Your character has died. The investigation ends here." if reason == "character_death" and reason not in rules["ending_text"] else rules["ending_text"][reason]), "scores": ({} if rules.get("setting") == "Sarna Len" else scores(state, action, consequential_closure=closure is not None))}
 
 
-def scores(state, action):
+def scores(state, action, *, consequential_closure=False):
     # Provisional trial rubric; integer tenths avoid floating point accumulation.
     truth = min(100, 10 + 8 * len(state["discoveries"]) + (10 if "written_account" in state["flags"] else 0)
                 + (20 if "account_relayed" in state["flags"] else 15 if "account_entrusted" in state["flags"] else 0))
@@ -1219,6 +1224,9 @@ def scores(state, action):
         self_preserved = max(10, self_preserved - 12 * (state["progression"]["stage"] - 1))
     if state["dxd"].get("injury") and dxd_injury.projection(state["dxd"]["injury"])["status"] == "dead":
         self_preserved = 0
+    if consequential_closure:
+        from age_runtime.mythos import aftermath
+        self_preserved = aftermath.preservation_score(self_preserved, state["dxd"])
     contained = min(100, 10 + 18 * state["containment"])
     return {"Truth Preserved": truth / 10, "Self Preserved": self_preserved / 10,
             "Horror Contained": contained / 10}
