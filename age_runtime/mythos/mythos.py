@@ -1281,6 +1281,9 @@ def _apply_narrative(state, rules, request):
     if isinstance(request, dict) and request.get("kind") == "identify_magic":
         from age_runtime.mythos import native_identify
         native_identify.execute(state, rules, request, activity_segment)
+    elif isinstance(request, dict) and request.get("kind") == "punctuate":
+        from age_runtime.mythos import punctuated_time
+        punctuated_time.execute(state, rules, request, activity_segment, ending_projection)
     elif isinstance(request, dict) and request.get("kind") == "float_crossing":
         from age_runtime.mythos import native_float
         entry = native_float.execute(state, rules, request, activity_segment)
@@ -1627,6 +1630,16 @@ def gm_context(state, *, compact=False):
             "Reconcile authored options with established facts; use native operations for material mechanics. "
             "Retrieve older facts through Memory Book kind=gm_fact, scope=gm or player; actor filter selects knowledgeable actors."
         )
+    if rules.get("narrative_establishment") and rules.get("activity") and not state["ending"]:
+        packet["referee"]["punctuated_time"] = {
+            "request": {"kind": "punctuate", "minutes": "positive integer, maximum 1440",
+                        "basis": "routine interval consistent with established player intent"},
+            "authority": "GM selects a stationary ordinary interval between Spotlights. "
+                         "One logical transition advances native time, not a sequence of menu waits. "
+                         "Inspect urgent commitments and danger before skipping; explicit interruptions, "
+                         "native incapacity and the existing horizon still apply. No assumed meals, "
+                         "lodging, relocation or overnight recovery in this first increment."
+        }
     from age_runtime.mythos import dramatic_direction
     review = dramatic_direction.projection(state, rules, packet)
     if review is not None:
