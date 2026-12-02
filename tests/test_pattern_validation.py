@@ -94,3 +94,16 @@ class PatternCompositionTests(unittest.TestCase):
         patterns[2]["binding"]["restrained"] = "alternative"
         with self.assertRaisesRegex(ValueError, "mutually exclusive"):
             pattern_validation.compose(rules, patterns)
+
+    def test_realized_cause_can_supply_search_hazard_and_trigger(self):
+        rules, patterns = fixture()
+        rules["events"][0]["grant"] = ["overheat"]
+        rules["events"].pop()
+        patterns[0]["binding"]["additional_losses"] = ["route_hazard", "lead"]
+        clocks = pattern_validation.compose(rules, patterns)
+        self.assertIn("route_hazard", clocks["plant_failure"]["grant"])
+        self.assertIn("lead", clocks["plant_failure"]["grant"])
+        # An independent report without the route condition is not a proof.
+        rules["actions"].append({"id": "unbound_report", "grant": ["lead"]})
+        with self.assertRaises(ValueError):
+            pattern_validation.compose(rules, patterns)
