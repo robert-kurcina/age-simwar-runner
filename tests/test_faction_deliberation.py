@@ -1,0 +1,152 @@
+import json
+from copy import deepcopy
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+from age_runtime.core import runner, faction_deliberation as fd
+from age_runtime.core.observations import observe
+
+
+class FactionDeliberationTests(unittest.TestCase):
+    def setUp(self):
+        root = Path(__file__).resolve().parents[1] / "scenarios/qualification"
+        self.s = json.loads((root / "strait-compact-s5a.json").read_text())
+        opening = json.loads((root / "strait-compact-s5a-opening.json").read_text())
+        state = runner.initialize(self.s)
+        self.state = runner.establish_context(self.s, state, runner.digest(state), opening)
+        self.actors = ["maris", "ridge", "league", "guild"]
+
+    @staticmethod
+    def choice(packet, intent=None, limits=None, messages=None):
+        return {"packet_id": packet["packet_id"], "intent": intent,
+                "limits": limits or [], "messages": messages or []}
+
+    def batch(self):
+        window = fd.open_window(self.s, self.state, self.actors)
+        responses = {actor: self.choice(p) for actor, p in window["packets"].items()}
+        responses["league"] = self.choice(window["packets"]["league"],
+            "Develop eastern producer distribution cooperatives.", ["No new debt."],
+            [{"recipients": ["ridge"], "claim": "Would Ridge consider a joint survey?"}])
+        return window, responses
+
+    def test_frozen_scoped_packets(self):
+        window, responses = self.batch()
+        self.assertEqual(window, fd.open_window(self.s, self.state, list(reversed(self.actors))))
+        north = window["packets"]["maris"]
+        self.assertNotIn("revision", north)
+        self.assertNotIn("inc:league", json.dumps(north))
+        self.assertIn("inc:maris", north["observation"]["established_context"])
+        self.assertEqual(north, fd.actor_packet(self.s, self.state, "maris"))
+        review = fd.gm_exchange(self.s, self.state, window, responses)
+        self.assertIn("inc:league", review["established"])
+        self.assertNotIn("responses", north)
+        self.assertIn("Develop eastern", fd.gm_prompt(review))
+        self.assertEqual(review["revision"], runner.digest(self.state))
+
+    def test_actual_adapter_delivery_with_explicit_player(self):
+        packet = fd.actor_packet(self.s, self.state, "maris")
+        human = self.choice(packet, "PLAYER_PRIVATE_INTENT", ["Reserve protected."])
+        before = runner.digest(self.state)
+        delivered = []
+
+        def infer(prompt, model, base, timeout, **kwargs):
+            data = json.loads(prompt.split("\n", 1)[1])
+            self.assertNotIn("PLAYER_PRIVATE_INTENT", prompt)
+            for other in delivered:
+                self.assertNotIn("PRIVATE_PLAN_" + other, prompt)
+            actor = data["actor"]
+            delivered.append(actor)
+            return self.choice(data, "PRIVATE_PLAN_" + actor)
+
+        with patch("age_runtime.interfaces.local_model.complete_json", side_effect=infer) as call:
+            trace = fd.collect_local(self.s, self.state, self.actors, player_actor="maris",
+                                     player_response=human, model="test")
+        self.assertEqual(call.call_count, 3)
+        self.assertEqual(delivered, ["guild", "league", "ridge"])
+        self.assertEqual(trace["responses"]["maris"], human)
+        self.assertEqual(runner.digest(self.state), before)
+        self.assertIn("PRIVATE_PLAN_league", trace["gm_prompt"])
+        with patch("age_runtime.interfaces.local_model.complete_json") as call:
+            with self.assertRaises(ValueError):
+                fd.collect_local(self.s, self.state, self.actors, player_actor="maris",
+                                 player_response=None, model="test")
+            call.assert_not_called()
+
+    def test_invalid_missing_and_stale_responses(self):
+        w, r = self.batch()
+        bad = deepcopy(r)
+        del bad["ridge"]
+        with self.assertRaises(ValueError):
+            fd.gm_exchange(self.s, self.state, w, bad)
+        bad = deepcopy(r)
+        bad["ridge"] = r["league"]
+        with self.assertRaises(ValueError):
+            fd.gm_exchange(self.s, self.state, w, bad)
+        bad = deepcopy(r)
+        bad["league"]["messages"][0]["recipients"] = ["league"]
+        with self.assertRaises(ValueError):
+            fd.gm_exchange(self.s, self.state, w, bad)
+        altered = deepcopy(w)
+        altered["packets"]["ridge"]["observation"]["minute"] += 1
+        with self.assertRaises(ValueError):
+            fd.gm_exchange(self.s, self.state, altered, r)
+        state = runner.advance(self.s, self.state)
+        with self.assertRaises(ValueError):
+            fd.gm_exchange(self.s, state, w, r)
+
+    def test_native_speech_stage_does_not_commit_private_intent(self):
+        w, r = self.batch()
+        review = fd.gm_exchange(self.s, self.state, w, r)
+        before = runner.digest(self.state)
+        with self.assertRaises(ValueError):
+            fd.stage_communications(self.s, self.state, w, r, "wrong")
+        result = fd.stage_communications(self.s, self.state, w, r, review["review_id"])
+        runner.verify_checkpoint(self.s, result)
+        self.assertEqual(result["minute"], self.state["minute"])
+        self.assertEqual(runner.digest(self.state), before)
+        self.assertEqual(len(result["requests"]), len(self.state["requests"]) + 1)
+        self.assertIn("joint survey", json.dumps(observe(self.s, result, "ridge")))
+        self.assertNotIn("joint survey", json.dumps(observe(self.s, result, "maris")))
+        self.assertNotIn("distribution cooperatives", json.dumps(result))
+        self.assertNotIn("No new debt", json.dumps(result))
+        with self.assertRaises(ValueError):
+            fd.stage_communications(self.s, result, w, r, review["review_id"])
+        fresh = fd.actor_packet(self.s, result, "ridge")
+        self.assertIn("joint survey", json.dumps(fresh))
+
+    def test_failed_stage_does_not_mutate_input(self):
+        w, r = self.batch()
+        r["ridge"] = self.choice(w["packets"]["ridge"], "Offer terms",
+            messages=[{"recipients": ["league"], "claim": "I can discuss terms."}])
+        review = fd.gm_exchange(self.s, self.state, w, r)
+        before = runner.digest(self.state)
+        native = runner.communicate
+        calls = []
+
+        def fail_second(*args):
+            calls.append(1)
+            if len(calls) == 2:
+                raise ValueError("synthetic native validation failure")
+            return native(*args)
+
+        with patch.object(runner, "communicate", side_effect=fail_second):
+            with self.assertRaises(ValueError):
+                fd.stage_communications(self.s, self.state, w, r, review["review_id"])
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(runner.digest(self.state), before)
+
+    def test_inference_failure_and_terminal(self):
+        before = runner.digest(self.state)
+        human = self.choice(fd.actor_packet(self.s, self.state, "maris"))
+        with patch("age_runtime.interfaces.local_model.complete_json",
+                   side_effect=TimeoutError("synthetic")):
+            with self.assertRaises(TimeoutError):
+                fd.collect_local(self.s, self.state, self.actors, player_actor="maris",
+                                 player_response=human, model="test")
+        self.assertEqual(runner.digest(self.state), before)
+        state = self.state
+        while state["minute"] < self.s["end_minute"]:
+            state = runner.advance(self.s, state)
+        with self.assertRaises(ValueError):
+            fd.open_window(self.s, state, self.actors)
