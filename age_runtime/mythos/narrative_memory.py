@@ -65,6 +65,16 @@ def _build(db, state, public, revision, rules=None):
                 actors=(payload["npc"],) if kind == "agreement" else (),
                 turn=payload.get("turn"), location=payload.get("location"))
 
+    # GM Fiat facts are authoritative checkpoint records. Index separate
+    # actor-known and private payloads; never leak basis or hidden successors.
+    from age_runtime.mythos import gm_facts
+    for item in gm_facts.projection(state):
+        add("gm:fact:" + item["id"], "gm_fact", item, encode(item),
+            ("gm",), item["known_by"], item["turn"], item["location"])
+    for item in gm_facts.projection(state, actor="pc"):
+        add("public:fact:" + item["id"], "gm_fact", item, item["description"],
+            ("player",), ("pc",), item["turn"], item["location"])
+
     # Separate public and private versions: do not share a row containing
     # secret intent, subjective stance or a private proposition identifier.
     for entry in epistemic.public_projection(state):
@@ -376,6 +386,9 @@ def contextual(db, state, participants, *, limit=12):
         if kind == "proposition":
             score += 6
             reasons.append("actor_knowledge")
+        if kind == "gm_fact":
+            score += 10
+            reasons.append("established_world_fact")
         if kind == "environment_clock" and data["resolved"]:
             score += 6
             reasons.append("committed_environment_change")
