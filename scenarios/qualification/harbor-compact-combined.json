@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "id": "harbor-compact-combined-revelations",
+  "scenario": "harbor-rivalry-state-only.json",
+  "opening": "harbor-rivalry-state-only-opening.json",
+  "opening_replacements": {
+    "inc:meridian": "Opening cash 32 credits. Seek preferred agreement with positive cash and retained independence; willing to offer bounded concessions but not transfer governance. Two owned carriers and staff available; no outstanding debt.",
+    "inc:haven": "Opening cash 56 credits. Seek preferred agreement and stable margins; willing to invest in dependable service and negotiated carrier access. Two owned carriers and staff available; no outstanding debt."
+  },
+  "initiative": {
+    "actors": [
+      "meridian",
+      "haven"
+    ],
+    "initial": -2,
+    "tie": "meridian",
+    "order_cost": 1,
+    "lead_cost": 1,
+    "leads": [
+      "negotiating",
+      "operations"
+    ],
+    "max_absolute": 6
+  },
+  "cue_seed": 14531205,
+  "cue_algorithm": "LCG32: n=(1664525*n+1013904223) mod 2^32; pop n mod remaining length from ordered pool",
+  "cue_pool": [
+    "DSC-019",
+    "DSC-028",
+    "DSC-117",
+    "DSC-177",
+    "DSC-209",
+    "DSC-228",
+    "DSC-251",
+    "DSC-254",
+    "DSC-258",
+    "DSC-267",
+    "DSC-279",
+    "DSC-282",
+    "DSC-351",
+    "DSC-376",
+    "DSC-401",
+    "W-031",
+    "W-034",
+    "W-049",
+    "W-053",
+    "W-085",
+    "W-097",
+    "W-100"
+  ],
+  "cue_wings": [
+    "DSC-258",
+    "DSC-228",
+    "DSC-351",
+    "DSC-254",
+    "DSC-401",
+    "W-049",
+    "DSC-267",
+    "DSC-279"
+  ],
+  "attempt_budget": [
+    1,
+    1,
+    2,
+    1,
+    2,
+    1
+  ],
+  "tender_policy": "Consider actual on-time service, feasible future bookings, paid or enforceable standby and bid price. Prefer sole award for two weekly if reliable fallback is documented and price <=9.5; otherwise consider feasible divided award, one weekly per firm, or no award. Lower qualified price wins among equivalent sole offers. Explicit buyer consent; no future revenue credited.",
+  "guild_policy": "One carrier available for annual contingent standby at 1 credit/week plus 2 when used, effective after award; other remains spot hire. No double reservation. Guild may refuse terms; no guaranteed award."
+}
