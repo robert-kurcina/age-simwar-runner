@@ -161,6 +161,7 @@ def projection(state, rules, packet):
                               for k in ("player_recollections", "private_continuity")},
         "procedure": [
             "Before consequential proposals, review only relevant dimensions; do not perform seven mandatory checks on routine turns.",
+            "At materially new scenes and disturbances, consider ordinary DXD Minor NPCs whose lives are independent of the Pivoton. Review collateral exposure, environmental destruction, competing rescue obligations and persistent aftermath. Use existing incidental identities, GM Fiat and native authority at appropriate fidelity; do not invent committed casualties or undo prevention. A reason to accept risk matters more than the occurrence of Injury.",
             "For consequential interpersonal choices, recall actual shared conduct, fulfilled or broken obligations and actor-owned appraisals. NPC assistance has its own motive, availability and cost. Consider refusal, conditional help, competing duties and genuine reconciliation; do not infer PC affection, erase prior harm after recovery or impose a debt for unsolicited assistance.",
             "Choose an NPC objective and method from actor-owned evidence, capability, access and time. Reassess after committed outcome; never invent completed work.",
             "Preserve player intent. Prefer supported ordinary execution; disclose material trade-offs, feasible alternatives or actual limits instead of silently replacing the goal.",

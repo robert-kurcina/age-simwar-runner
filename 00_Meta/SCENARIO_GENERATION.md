@@ -17,6 +17,10 @@ development to existing scale-specific authority and reviewed sources.
 The authoring contract is not executable by itself; use the existing
 candidate review/admission workflow and preserve actor-local knowledge.
 
+## Narrative collateral consequences and convergence
+
+Apply [Minor NPC collateral consequences](../docs/narrative-minor-npc-collateral.md) when designing materially destructive events and their aftermath. Establish ordinary people, causal exposure, independent responders, competing obligations and credible protection or rescue. Bind secondary effects to realized causes; preserve prevention and actual survivors. Use existing reviewed DXD Minor NPC and event authority, not a population simulator. Design meaningful objectives worth accepting risk for rather than isolated optional hazards. The contract is guidance, not new executable authority.
+
 ## Strategic Dynamic Concerns
 
 For strategic preparation and authorized in-play orchestration, consult the [Dynamic Strategic Concerns contract](../docs/strategic-concerns.md) and [GM corpus](../docs/strategic-concerns-corpus.md). Combine independent processes, human and institutional friction, cross-faction relationships, ordinary surprises and exceptional wildcards. Distinguish discovery from emergence, select by contextual relevance, preserve earned success and admit material consequences only through supported authority. This does not expand scenario scope or authorize in-play mutation of pinned configurations.
