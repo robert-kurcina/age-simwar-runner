@@ -55,6 +55,12 @@ class GeneratedCompositionTests(unittest.TestCase):
         self.assertNotIn("gen_collapse", protected["flags"])
         self.assertIn("gen_collapse", neglected["flags"])
         self.assertNotIn("gen_secured", neglected["flags"])
+        protected = self.act(protected, "wait:120")
+        neglected = self.act(neglected, "wait:120")
+        for flag in ("gen_route_hazard", "gen_lead", "gen_received", "gen_dispatched",
+                     "gen_stranded", "gen_recovered"):
+            self.assertNotIn(flag, protected["flags"])
+            self.assertIn(flag, neglected["flags"])
         for state in (protected, neglected):
             mythos.verify(state)
 
