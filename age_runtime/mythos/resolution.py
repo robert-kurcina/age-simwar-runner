@@ -84,7 +84,7 @@ def resolve(state, rules, action, digest):
             target_mods["penalty"] += dxd_injury.penalty_dice(npc["injury"])
         # NPCs do not receive the PC-only additional Attribute bonus.
         args = {"active_raw": pc["attributes"]["PRE"], "target_raw": npc_attrs["INT"],
-                "active_is_pc": True, "target_is_pc": False,
+                "active_player_controlled": True, "target_player_controlled": False,
                 "active_dm": sum(components) - dxd.attribute_dm(pc["attributes"]["PRE"]),
                 "active_bonus": bonus, "active_penalty": penalty, "active_favor": favor,
                 "target_dm": target_mods["dm"] - dxd.attribute_dm(npc_attrs["INT"]) + leverage_dm,
