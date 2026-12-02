@@ -37,6 +37,10 @@ Apply [Minor NPC collateral consequences](../docs/narrative-minor-npc-collateral
 
 For strategic preparation and authorized in-play orchestration, consult the [Dynamic Strategic Concerns contract](../docs/strategic-concerns.md) and [GM corpus](../docs/strategic-concerns-corpus.md). Combine independent processes, human and institutional friction, cross-faction relationships, ordinary surprises and exceptional wildcards. Distinguish discovery from emergence, select by contextual relevance, preserve earned success and admit material consequences only through supported authority. This does not expand scenario scope or authorize in-play mutation of pinned configurations.
 
+## Strategic payoff-dilemma qualification (experimental)
+
+For S3a–d only, use the [Strategic Dilemma Review](../docs/strategic-payoff-dilemmas.md) during premise qualification. Establish actual competing preferences, outside options, counterpart decisions, credible commitments and information boundaries; avoid artificial dilemmas and allow ingenious resolution. Freeze a common premise before matched play. Do not change existing reviewed scenarios or add numerical payoff mechanics.
+
 ## Strategic configuration quality
 
 Apply the [strategic scenario generation contract](../docs/strategic-generation-contract.md) before preparing an accounted matrix candidate. Derive the configuration from the institutional situation, not from copied scenario numbers. Run the detached `age_runtime.core.strategic_configuration_review.audit(scenario)` diagnostic and native trajectory tests; warnings require contextual review, not automatic rejection or approval. Preserve source and independent gameplay qualification gates.
