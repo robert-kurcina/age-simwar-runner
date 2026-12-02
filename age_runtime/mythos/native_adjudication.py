@@ -151,6 +151,8 @@ def execute(state, rules, request, activity_segment, resolve, ending_projection)
                 _apply_effects(state, request.get("on_success" if passed else "on_failure", {}))
     dxd_conditions.refresh_sleep_limit(pc["concerns"], pc["activity"], pc["attributes"])
     state["last_result"] = {"action": action_id, "success": passed, "elapsed_seconds": elapsed,
+                            **({"adjudication": {k: result[k] for k in ("passed", "dos", "dof", "margin")}}
+                               if not reason and request["resolution"] != "certain" else {}),
                             **({"interrupted": reason} if reason else {})}
     if pc.get("injury") and dxd_injury.projection(pc["injury"])["status"] == "dead":
         state["ending"] = ending_projection(state, rules, "character_death", action_id)
