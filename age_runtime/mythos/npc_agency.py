@@ -243,6 +243,7 @@ def social_test(state, rules, request, npc_available, text):
     ar = state["npcs"][nid]["dxd_attributes"][spec["active"]["attribute"]]
     br = state["npcs"][target]["dxd_attributes"][spec["opposition"]["attribute"]]
     args = {"active_raw": ar, "target_raw": br,
+            "active_is_pc": False, "target_is_pc": False,
             "active_dm": a["dm"]-dxd.attribute_dm(ar), "target_dm": b["dm"]-dxd.attribute_dm(br)}
     for side, values in (("active", a), ("target", b)):
         args.update({side+"_"+key: values[key] for key in ("bonus", "penalty", "favor")})
