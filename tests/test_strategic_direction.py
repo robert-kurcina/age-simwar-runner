@@ -108,3 +108,55 @@ class StrategicDirectionTests(unittest.TestCase):
         self.assertIn("not which response", STAKES_DISCLOSURE)
         self.assertIn("Never name or display", STAKES_DISCLOSURE)
         self.assertEqual(runner.digest(self.state), before)
+
+    def test_punctuated_guidance_is_shared_and_not_execution_authority(self):
+        from age_runtime.core.strategic_direction import PUNCTUATED_STAFF, PUNCTUATED_GM
+        before = runner.digest(self.state)
+        for enabled in (False, True):
+            text = state_only_staff_prompt(self.spec, self.state, "meridian",
+                initiative=None, dilemma_review=enabled)
+            self.assertIn(PUNCTUATED_STAFF, text)
+            self.assertFalse(json.loads(text.split("\n", 1)[1])["orders_allowed"])
+            self.assertIn(PUNCTUATED_STAFF,
+                          referee_exchange.prompt({"test": True}, dilemma_review=enabled))
+            self.assertIn(PUNCTUATED_GM,
+                          concern_exchange.prompt({"test": True}, dilemma_review=enabled))
+        self.assertEqual(runner.digest(self.state), before)
+        self.assertIn("Silence is not consent", PUNCTUATED_STAFF)
+        self.assertIn("never infer permission", PUNCTUATED_GM)
+
+    def test_punctuated_native_boundary_rehearsal(self):
+        # Scripted authority/chronology regression, not an experiential trial.
+        from age_runtime.core.observations import observe
+        s = self.spec
+        state = runner.establish_context(s, self.state, runner.digest(self.state),
+            {"details": [{"id": "inc:standing_policy", "kind": "administrative_detail",
+              "label": "Standing policy",
+              "description": "Player authorizes existing service only for one week; no new commitments.",
+              "audience": ["meridian"], "basis": "Synthetic player authorization"}]})
+        state = runner.advance(s, state)
+        self.assertEqual(state["minute"], s["turn_minutes"])
+        runner.verify_checkpoint(s, state)
+        # Independent rival communicates a material opportunity before the next advance.
+        state = runner.communicate(s, state, "haven", runner.digest(state),
+            {"id": "punctuation-offer", "recipients": ["meridian"],
+             "claim": "We offer a new shared service agreement, subject to your consent."})
+        before = runner.digest(state)
+        brief = state_only_staff_prompt(s, state, "meridian", initiative="meridian")
+        body = json.loads(brief.split("\n", 1)[1])
+        self.assertTrue(body["orders_allowed"])
+        self.assertIn("shared service agreement", brief)
+        self.assertNotIn("inc:haven", body["observation"]["established_context"])
+        self.assertEqual(runner.digest(state), before)
+        # Explicit player refusal, not inferred consent or automatic rival abstention.
+        state = runner.communicate(s, state, "meridian", runner.digest(state),
+            {"id": "punctuation-refusal", "recipients": ["haven"],
+             "claim": "We decline the new shared service agreement."})
+        self.assertIn("decline", json.dumps(observe(s, state, "haven")["communications"]))
+        for _ in range(5):
+            state = runner.advance(s, state)
+            runner.verify_checkpoint(s, state)
+        self.assertEqual(state["minute"], s["end_minute"])
+        self.assertEqual(runner.digest(runner.advance(s, state)), runner.digest(state))
+        final = state_only_staff_prompt(s, state, "meridian", initiative="meridian")
+        self.assertFalse(json.loads(final.split("\n", 1)[1])["orders_allowed"])
