@@ -2795,6 +2795,119 @@
       "observation": "The crew sets an unfamiliar object on the quay: a curved, ribbed structure the length of a man's arm, water streaming through its regularly spaced apertures. Several workers stop to look."
     }
   ],
+  "consequential_closure": {
+    "version": 1,
+    "threads": [
+      {
+        "id": "harbor",
+        "cases": [
+          {
+            "evidence": [
+              "clock:passenger_gangway_failure"
+            ],
+            "summary": "The lower landing failed and the adjacent passenger gangway was destroyed. The upper steps remained usable."
+          },
+          {
+            "evidence": [
+              "action:inspect_failed_lower_landing",
+              "clock:lower_landing_failure"
+            ],
+            "summary": "The lower working platform collapsed; the upper steps remained usable."
+          },
+          {
+            "evidence": [
+              "action:confirm_crew_landing"
+            ],
+            "summary": "The crew adopted the safer upper approach."
+          }
+        ]
+      },
+      {
+        "id": "dockworkers",
+        "cases": [
+          {
+            "evidence": [
+              "action:learn_landing_casualties",
+              "clock:landing_body_recovery"
+            ],
+            "summary": "One worker's death was confirmed. The loss remains part of the harbor's history."
+          },
+          {
+            "evidence": [
+              "clock:landing_crew_rescue"
+            ],
+            "summary": "A stranded worker was brought to safety alive; his eventual recovery is not established."
+          },
+          {
+            "evidence": [
+              "action:assess_landing_rescue"
+            ],
+            "summary": "A stranded worker was seen; no further outcome is confirmed by this evidence."
+          }
+        ]
+      },
+      {
+        "id": "passenger_family",
+        "cases": [
+          {
+            "evidence": [
+              "action:coordinate_passenger_rescue",
+              "success:beat:passenger_rescue:cross"
+            ],
+            "summary": "Your assistance brought the child and porter to the upper steps, where the mother received her daughter."
+          },
+          {
+            "evidence": [
+              "clock:passenger_independent_rescue"
+            ],
+            "summary": "The harbor crew rescued the child and porter; mother and daughter were reunited."
+          },
+          {
+            "evidence": [
+              "action:learn_passenger_reunion"
+            ],
+            "summary": "The crew confirmed the family was reunited and the porter reached safety."
+          },
+          {
+            "evidence": [
+              "action:escort_passenger_family"
+            ],
+            "summary": "You helped the waiting family move to the intact upper steps as a precaution."
+          },
+          {
+            "evidence": [
+              "action:assess_passenger_rescue",
+              "clock:passenger_family_separation"
+            ],
+            "summary": "The child and porter were cut off by the broken gangway. Their later whereabouts are not confirmed by this evidence."
+          }
+        ]
+      },
+      {
+        "id": "passenger_injury",
+        "cases": [
+          {
+            "evidence": [
+              "action:learn_passenger_injury",
+              "clock:passenger_child_exposure"
+            ],
+            "summary": "The child's injury was confirmed; her medical prognosis remains unknown."
+          }
+        ]
+      },
+      {
+        "id": "personal_support",
+        "cases": [
+          {
+            "evidence": [
+              "action:accept_elias_encouragement"
+            ],
+            "summary": "Elias offered encouragement and you accepted time to regain composure."
+          }
+        ]
+      }
+    ]
+  },
   "ending_text": {
     "transmit_account": "You have attempted to send your findings beyond Boothbay. The fate of the warning remains unresolved.",
     "leave_copy": "A trusted local has accepted your account. Whether it survives is uncertain.",
