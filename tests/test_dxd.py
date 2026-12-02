@@ -1,5 +1,6 @@
 import unittest
-from age_runtime.core import dxd
+from fractions import Fraction
+from age_runtime.core import dxd, dxd_inspiration
 
 class DXDTests(unittest.TestCase):
     def test_attributes(self):
@@ -35,7 +36,8 @@ class DXDTests(unittest.TestCase):
 
     def test_opposed_tie_and_cancellation(self):
         for seed in range(100):
-            a = dxd.opposed(seed, active_raw=7, target_raw=8, active_dm=1)
+            a = dxd.opposed(seed, active_raw=7, target_raw=8, active_dm=1,
+                            active_is_pc=True, target_is_pc=True)
             if a["margin"] == 0:
                 self.assertFalse(a["passed"])
                 break
@@ -44,6 +46,24 @@ class DXDTests(unittest.TestCase):
         self.assertEqual(dxd.opposed(42, active_raw=7, target_raw=7,
                                      active_bonus=1, target_bonus=1),
                          dxd.opposed(42, active_raw=7, target_raw=7))
+
+    def test_opposed_role_ties_and_probabilities(self):
+        # Equal fixed totals produce identical 2D score distributions.
+        cases = [(True, True, False), (True, False, True),
+                 (False, True, False), (False, False, True)]
+        for active_pc, target_pc, wins in cases:
+            args = dict(active_raw=7, target_raw=8, active_dm=1,
+                        active_is_pc=active_pc, target_is_pc=target_pc)
+            with self.subTest(roles=(active_pc, target_pc)):
+                tied = next(r for seed in range(100)
+                            if (r := dxd.opposed(seed, **args))["margin"] == 0)
+                self.assertEqual(tied["passed"], wins)
+                self.assertEqual(dxd_inspiration.opposed_probability(**args),
+                                 Fraction(721 if wins else 575, 1296))
+        self.assertTrue(dxd.active_wins_tie(active_raw=8, target_raw=7,
+                                            active_is_pc=True, target_is_pc=True))
+        self.assertTrue(dxd.active_wins_tie(active_raw=7, target_raw=7,
+                                            active_is_pc=True, target_is_pc=True))
 
     def test_favor_policy(self):
         self.assertEqual(dxd.automatic_favor(available=1, maximum=2,

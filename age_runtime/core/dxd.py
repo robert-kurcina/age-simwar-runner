@@ -80,10 +80,22 @@ def test(seed, *, tn=7, dm=0, base=2, bonus=0, penalty=0, favor=0,
     active = _roll(Random(seed), count, net, dm)
     return _result(active, tn, active["score"] >= tn)
 
-def opposed(seed, *, active_raw, target_raw, active_dm=0, target_dm=0,
+def active_wins_tie(*, active_raw, target_raw, active_is_pc=False, target_is_pc=False):
+    """PC wins against NPC; two PCs compare raw Attributes; otherwise Active wins."""
+    if type(active_is_pc) is not bool or type(target_is_pc) is not bool:
+        raise ValueError("invalid opposed participant roles")
+    if active_is_pc != target_is_pc:
+        return active_is_pc
+    return not active_is_pc or active_raw >= target_raw
+
+
+def opposed(seed, *, active_raw, target_raw, active_is_pc=False, target_is_pc=False,
+            active_dm=0, target_dm=0,
             active_bonus=0, active_penalty=0, target_bonus=0, target_penalty=0,
             active_favor=0, target_favor=0, active_drama=0):
-    """Use the specific opposed tie rule: raw attribute, then active actor."""
+    """Resolve an Opposed Test; omitted participant roles default to NPCs."""
+    wins_tie = active_wins_tie(active_raw=active_raw, target_raw=target_raw,
+                               active_is_pc=active_is_pc, target_is_pc=target_is_pc)
     ac, an = _pool(2 + _int(active_drama, "Drama dice", 0), active_bonus, active_penalty, active_favor)
     tc, tn = _pool(2, target_bonus, target_penalty, target_favor)
     if an * tn > 0:
@@ -94,7 +106,7 @@ def opposed(seed, *, active_raw, target_raw, active_dm=0, target_dm=0,
     rng = Random(seed)
     a = _roll(rng, ac, an, attribute_dm(active_raw) + _int(active_dm, "active modifier"))
     b = _roll(rng, tc, tn, attribute_dm(target_raw) + _int(target_dm, "target modifier"))
-    passed = (a["score"], active_raw) >= (b["score"], target_raw)
+    passed = a["score"] > b["score"] or (a["score"] == b["score"] and wins_tie)
     return _result(a, b["score"], passed, b)
 
 def automatic_favor(*, available, maximum, significance, desired):
