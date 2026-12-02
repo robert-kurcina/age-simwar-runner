@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "id": "constantinople-calamity-stress-01",
+  "classification": "GM-only experimental cue deck; not a native scenario or player-visible record",
+  "reference": "constantinople-1453-state-only-experiment",
+  "seed": 14531201,
+  "sampling": "Python random.Random(seed).sample ordinary 6, then wildcard 6, then extreme 3 from remaining extreme candidates; no replacement or rerolls",
+  "pools": {
+    "ordinary": [
+      "DSC-001",
+      "DSC-007",
+      "DSC-009",
+      "DSC-012",
+      "DSC-016",
+      "DSC-019",
+      "DSC-020",
+      "DSC-028",
+      "DSC-029",
+      "DSC-038",
+      "DSC-053",
+      "DSC-055",
+      "DSC-101",
+      "DSC-102",
+      "DSC-108",
+      "DSC-117",
+      "DSC-120",
+      "DSC-153",
+      "DSC-160",
+      "DSC-177",
+      "DSC-178",
+      "DSC-184",
+      "DSC-209",
+      "DSC-230",
+      "DSC-251",
+      "DSC-255",
+      "DSC-256",
+      "DSC-258",
+      "DSC-267",
+      "DSC-279",
+      "DSC-282",
+      "DSC-285",
+      "DSC-329",
+      "DSC-330",
+      "DSC-336",
+      "DSC-351",
+      "DSC-356",
+      "DSC-376",
+      "DSC-380",
+      "DSC-401"
+    ],
+    "wildcard": [
+      "W-002",
+      "W-009",
+      "W-018",
+      "W-021",
+      "W-031",
+      "W-032",
+      "W-033",
+      "W-034",
+      "W-036",
+      "W-038",
+      "W-041",
+      "W-049",
+      "W-053",
+      "W-076",
+      "W-085",
+      "W-091",
+      "W-093",
+      "W-097",
+      "W-100",
+      "W-105"
+    ],
+    "extreme": [
+      "W-031",
+      "W-032",
+      "W-033",
+      "W-034",
+      "W-036",
+      "W-038"
+    ]
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "ordinary": "DSC-258",
+      "wildcard": "W-021"
+    },
+    {
+      "turn": 2,
+      "ordinary": "DSC-177",
+      "wildcard": "W-097"
+    },
+    {
+      "turn": 3,
+      "ordinary": "DSC-255",
+      "wildcard": "W-034"
+    },
+    {
+      "turn": 4,
+      "ordinary": "DSC-029",
+      "wildcard": "W-076",
+      "extreme": "W-031"
+    },
+    {
+      "turn": 5,
+      "ordinary": "DSC-001",
+      "wildcard": "W-041",
+      "extreme": "W-032"
+    },
+    {
+      "turn": 6,
+      "ordinary": "DSC-055",
+      "wildcard": "W-105",
+      "extreme": "W-038"
+    }
+  ]
+}
