@@ -113,3 +113,25 @@ class ConcernExchangeTests(unittest.TestCase):
             resolve_matrix_local(session, "scripted", infer=infer)
         self.assertGreater(len(seen), 1)
         self.assertEqual(digest(session), before)
+
+    def test_contextual_direction_delivery_and_revision_binding(self):
+        before = digest(self.session)
+        original = concerns.exchange(self.session, self.prompts)
+        cp = concerns.exchange(self.session, self.prompts, contextual_direction=True)
+        self.assertNotIn("contextual_direction", original)
+        self.assertNotEqual(original["packet_id"], cp["packet_id"])
+        self.assertEqual(cp["contextual_direction"]["revision"], digest(self.session["state"]))
+        answer = {"packet_id": cp["packet_id"], "assessment": "Quiet is appropriate.",
+                  "development": None}
+        with patch("age_runtime.interfaces.local_model.complete_json", return_value=answer) as infer:
+            result = propose_concern(self.session, self.prompts, "scripted",
+                                     contextual_direction=True)
+        self.assertIn("contextual_direction", infer.call_args.args[0])
+        self.assertIn("Use these private evidence-linked reminders", infer.call_args.args[0])
+        self.assertEqual(result["review"]["status"], "quiet")
+        self.assertEqual(digest(self.session), before)
+        altered = json.loads(json.dumps(cp))
+        altered["contextual_direction"]["minute"] += 1
+        with self.assertRaises(ValueError):
+            concerns.review(self.session, altered, answer)
+        self.assertNotIn("contextual_direction", play.model_packet(self.session, "patron_b"))
