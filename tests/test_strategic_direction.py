@@ -91,3 +91,20 @@ class StrategicDirectionTests(unittest.TestCase):
         self.assertIn("inc:joint", visible)
         self.assertNotIn("inc:south", visible)
         self.assertNotIn("inc:board", visible)
+
+    def test_stakes_disclosure_common_to_both_treatments(self):
+        from age_runtime.core.strategic_direction import STAKES_DISCLOSURE
+        before = runner.digest(self.state)
+        for enabled in (False, True):
+            prompt = state_only_staff_prompt(self.spec, self.state, "meridian",
+                initiative="meridian", dilemma_review=enabled)
+            self.assertIn(STAKES_DISCLOSURE, prompt)
+            body = json.loads(prompt.split("\n", 1)[1])
+            self.assertNotIn("inc:haven", body["observation"]["established_context"])
+            self.assertNotIn("STAKES_DISCLOSURE", body)
+            self.assertIn(STAKES_DISCLOSURE,
+                          referee_exchange.prompt({"test": True}, dilemma_review=enabled))
+        self.assertIn("conditional on relevant counterpart responses", STAKES_DISCLOSURE)
+        self.assertIn("not which response", STAKES_DISCLOSURE)
+        self.assertIn("Never name or display", STAKES_DISCLOSURE)
+        self.assertEqual(runner.digest(self.state), before)
