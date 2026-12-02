@@ -147,3 +147,7 @@ Author directs a bounded [Major NPC Crucible experiment](../docs/narrative-major
 ### 2026-12-02 — MC1 Major NPC actor isolation audit
 
 [MC1 audit](../docs/narrative-major-npc-crucible-mc1.md) complete at audit scope: verified archived pilot and reproduced PC proposition visibility and full GM Memory Book basis through participant filtering. Five inspected Narrative blobs match current main; current Strategic isolation/transport source reviewed separately. 18 focused archived regression tests passed. Verified a pre-sale seven-entry diagnostic branch without altering the full pilot. MC2 is NEXT: narrow actor-local projection and revision-bound detached intent; no GM packet reuse or new world authority. Loopback inference ports unavailable in execution container; independent calls remain unqualified. No native change, experiential improvement, vanilla accommodation or Strategic change.
+
+### 2026-12-02 — MC2 actor-local Crucible boundary
+
+[MC2 implementation and evidence](../docs/narrative-major-npc-crucible-mc2.md): verified read-only packets and detached response validation, 22 focused archived tests passed, actual pilot packet visibility checked, no new world authority or persisted agent state. MC3 independent inference is next, pending available endpoint and merged CI; projection is intentionally conservative, expand only proven actor-context gaps. No actual independent deliberation or experiential gain claimed; vanilla and Strategic unchanged.
