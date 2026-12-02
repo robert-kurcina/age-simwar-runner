@@ -1,0 +1,106 @@
+{
+  "details": [
+    {
+      "id": "inc:charter",
+      "kind": "setting_detail",
+      "label": "Shared intake",
+      "description": "Two independent water cooperatives seek reliable affordable supply. Existing independent intakes remain serviceable; no impending disaster. A joint upgrade could reduce operating costs but requires both participants and Board approval.",
+      "audience": [
+        "north",
+        "south",
+        "board"
+      ],
+      "basis": "Synthetic experimental premise; no canonical or historical claim."
+    },
+    {
+      "id": "inc:outside",
+      "kind": "administrative_detail",
+      "label": "Independent alternative",
+      "description": "Each cooperative may instead refurbish its own intake for 8 credits and receive 12 credits in verified operating savings by week four. Refurbishment takes two weeks; completion requires actual work. No automatic revenue.",
+      "audience": [
+        "north",
+        "south",
+        "board"
+      ],
+      "basis": "Synthetic experimental premise; no canonical or historical claim."
+    },
+    {
+      "id": "inc:joint",
+      "kind": "administrative_detail",
+      "label": "Joint alternative",
+      "description": "Joint intake upgrade costs 12 credits per cooperative, requires both to deposit funds and Board approval by end of week two, and two weeks of work. Completed upgrade saves 22 credits per cooperative by week four. No savings before completion.",
+      "audience": [
+        "north",
+        "south",
+        "board"
+      ],
+      "basis": "Synthetic experimental premise; no canonical or historical claim."
+    },
+    {
+      "id": "inc:deposit",
+      "kind": "administrative_detail",
+      "label": "Commitment rules",
+      "description": "A unilateral joint deposit is refundable if matching consent and approval fail by end of week two, less 3 credits administration. Refund arrives week three. Work starts only after both consent and Board approval. Deposits are not completion.",
+      "audience": [
+        "north",
+        "south",
+        "board"
+      ],
+      "basis": "Synthetic experimental premise; no canonical or historical claim."
+    },
+    {
+      "id": "inc:capacity",
+      "kind": "administrative_detail",
+      "label": "Work capacity",
+      "description": "Each cooperative has one work crew and one negotiating lead. A crew cannot perform both refurbishments simultaneously. Board can approve a feasible joint project and hold conditional deposits; it cannot compel agreement.",
+      "audience": [
+        "north",
+        "south",
+        "board"
+      ],
+      "basis": "Synthetic experimental premise; no canonical or historical claim."
+    },
+    {
+      "id": "inc:north",
+      "kind": "administrative_detail",
+      "label": "Northbank private interests",
+      "description": "Cash 20 credits. Prefer net savings and reliable supply; preserve independent governance. Will consider joint investment if credible safeguards and sufficient retained cash.",
+      "audience": [
+        "north"
+      ],
+      "basis": "Synthetic experimental premise; no canonical or historical claim."
+    },
+    {
+      "id": "inc:south",
+      "kind": "administrative_detail",
+      "label": "Southbank private interests",
+      "description": "Cash 16 credits. Prefer net savings and reliable supply; maintain at least 4 credits uncommitted until completion. Will consider joint investment if safeguards credible; avoid unsupported promises.",
+      "audience": [
+        "south"
+      ],
+      "basis": "Synthetic experimental premise; no canonical or historical claim."
+    },
+    {
+      "id": "inc:board",
+      "kind": "administrative_detail",
+      "label": "Board private interests",
+      "description": "Maintain reliable supply and independent governance of both cooperatives. Approve only funded, feasible joint plans with explicit cost and operating responsibilities. Refuse unsupported proposals.",
+      "audience": [
+        "board"
+      ],
+      "basis": "Synthetic experimental premise; no canonical or historical claim."
+    },
+    {
+      "id": "inc:knowledge",
+      "kind": "setting_detail",
+      "label": "Knowledge and chronology",
+      "description": "Public alternatives, project rules, accepted approvals and completed work are visible. Private balances, intentions and unaccepted negotiations are not. Week four is the assessment horizon. No forced external shocks.",
+      "audience": [
+        "north",
+        "south",
+        "board"
+      ],
+      "basis": "Synthetic experimental premise; no canonical or historical claim."
+    }
+  ]
+}
