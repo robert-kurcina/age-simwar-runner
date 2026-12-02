@@ -89,15 +89,24 @@ def projection(state, *, actor=None):
     else:
         visible = [e for e in records if actor in e["known_by"]]
     ids = {e["id"] for e in visible}
-    successors = {e["supersedes"]: e["id"] for e in visible if e.get("supersedes") in ids}
+    # Link the nearest known predecessor without revealing hidden intermediate IDs.
+    all_records = _index(state)
+    predecessors = {}
+    for item in visible:
+        predecessor = item.get("supersedes")
+        while predecessor is not None and predecessor not in ids:
+            predecessor = all_records[predecessor].get("supersedes")
+        if predecessor is not None:
+            predecessors[item["id"]] = predecessor
+    successors = {previous: identity for identity, previous in predecessors.items()}
     result = []
     for item in visible:
         if actor is None:
             entry = copy.deepcopy(item)
         else:
             entry = {k: item[k] for k in ("id", "description", "location", "at", "turn")}
-            if item.get("supersedes") in ids:
-                entry["supersedes"] = item["supersedes"]
+            if item["id"] in predecessors:
+                entry["supersedes"] = predecessors[item["id"]]
         if item["id"] in successors:
             entry["superseded_by"] = successors[item["id"]]
         result.append(entry)
