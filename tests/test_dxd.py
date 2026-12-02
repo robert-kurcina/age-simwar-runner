@@ -65,6 +65,27 @@ class DXDTests(unittest.TestCase):
         self.assertTrue(dxd.active_wins_tie(active_raw=7, target_raw=7,
                                             active_is_pc=True, target_is_pc=True))
 
+    def test_control_overrides_character_identity(self):
+        args = dict(active_raw=7, target_raw=8, active_dm=1)
+        cases = [(True, True, False), (True, False, True),
+                 (False, True, False), (False, False, True)]
+        for active_control, target_control, wins in cases:
+            # Both are nominal NPCs; either may be entrusted to a player.
+            controlled = dict(args, active_is_pc=False, target_is_pc=False,
+                              active_player_controlled=active_control,
+                              target_player_controlled=target_control)
+            with self.subTest(control=(active_control, target_control)):
+                tied = next(r for seed in range(100)
+                            if (r := dxd.opposed(seed, **controlled))["margin"] == 0)
+                self.assertEqual(tied["passed"], wins)
+                self.assertEqual(dxd_inspiration.opposed_probability(**controlled),
+                                 Fraction(721 if wins else 575, 1296))
+        self.assertTrue(dxd.active_wins_tie(active_raw=7, target_raw=7,
+                                            active_player_controlled=True,
+                                            target_player_controlled=True))
+        with self.assertRaises(ValueError):
+            dxd.opposed(42, active_raw=7, target_raw=7, active_player_controlled=1)
+
     def test_favor_policy(self):
         self.assertEqual(dxd.automatic_favor(available=1, maximum=2,
                          significance="critical", desired={"critical": 3}), 1)
