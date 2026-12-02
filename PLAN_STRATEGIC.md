@@ -27,7 +27,7 @@ distinct; no widened setting, cross-scale, service or Enterprise scope.
 
 | Order | Status | Deliverable / exit evidence |
 |---|---|---|
-| III.H1 | Partial — state-only rehearsal executed; NEXT III.H1a–c experiential replay and matched A/B/reset | Run a matched vanilla and external-state trial using the approved Constantinople experimental premise; deliberately introduce previously unspecified people, relationships, facts and commitments. Record exact player intents, GM output, before/after state, context resets, what was retrieved and how the next GM judgment used it. Label execution mode accurately. |
+| III.H1 | Partial — state-only rehearsal executed; NEXT III.H1p then III.H1a–c matched A/B/reset | Run a matched vanilla and external-state trial using the approved Constantinople experimental premise; deliberately introduce previously unspecified people, relationships, facts and commitments. Record exact player intents, GM output, before/after state, context resets, what was retrieved and how the next GM judgment used it. Label execution mode accurately. |
 | III.H2 | Partial — communication integration and experiential constraints identified | Audit the observed retrieval–interpretation–persistence loop against the [hypothesis qualification protocol](docs/strategic-hypothesis-qualification.md). Locate the first actual failure: missing representation, failed retrieval, misinterpretation, unjustified mechanic restriction, failed persistence or poor presentation. Test contradiction, supersession, visibility and fresh-context recall. |
 | III.H3a | Merged (#552); prior reported focused regression passed; independent qualification pending | Integrate existing material communication records into independent matrix decisions, player messaging and scoped briefing; no new state schema. Preserve sequential information visibility, explicit actor routing, atomic rejection, consent and replay. |
 | III.H3b | DEFERRED until matched play demonstrates a retrieval failure | Qualify knowledge propagation and contextual historical retrieval; fix only demonstrated gaps, not a general knowledge subsystem. |
@@ -38,7 +38,7 @@ distinct; no widened setting, cross-scale, service or Enterprise scope.
 | III.H6 | Pending | Repeat a sufficiently long, contrasting campaign with unseen generated circumstances; verify that off-loaded state survives resets, semantic lore retrieval remains relevant, and the LLM produces coherent dramatic play and closure. Qualify generation on actual play, not a larger fixture library. |
 | Gate | Pending | Report comparative observations, failures and cost; make an explicit adopt/refine/reject recommendation for AGE. Independent model play and author UAT are separate requirements; historical approval is not implied. |
 
-**NEXT means compelling-choice doctrine and experiential replay (III.H1a), followed by matched A/B and fresh-context qualification, not another runtime implementation package.** The author-approved [1453: The Last Siege state-only experiment](docs/strategic-constantinople-state-only.md) supersedes Disputed Succession as the primary comparative reference case; retain the latter for regressions. C1–C2 bounded premise and initial state are implemented, C3 manually mediated six-interval native state-only execution passed replay, but controlled A/B, independent inference and fresh LLM context qualification remain open. C4–C7 correspond to III.H4–H6 and transfer: deep lore, selective adjudication, comparison and generalization. No historical outcome is prescribed; no siege-specific runtime expansion. The author-supplied Kashmir and 1453 controls are documented in [Strategic experiential controls](docs/strategic-vanilla-control-review.md). Their fluid diplomacy and counterfactual closure contrast with earlier reported matrix friction, but different scenarios cannot isolate a causal effect. Freeze further speculative implementation. Compare the bounded Constantinople reference premise with ordinary textual state versus durable scoped retrieval/writeback only; hold GM guidance, opening, initial probes and context budget comparable. Keep native computation optional until its separate arm. Preserve a thinking opponent, consequences grounded in plausibility, actual resource limits where material, meaningful defeat and professional staff presentation. If vanilla is superior, isolate and simplify, bypass or defer the offending mechanism; do not preserve a feature merely because it exists. The explicit experimental reference-case exception does not admit a production historical setting or authorize other historical scenarios.
+**NEXT means premise review (III.H1p), then compelling-choice doctrine and matched experiential A/B and fresh-context qualification (III.H1a–c), not another runtime implementation package.** The author-approved [1453: The Last Siege state-only experiment](docs/strategic-constantinople-state-only.md) supersedes Disputed Succession as the primary comparative reference case; retain the latter for regressions. C1–C2 bounded premise and initial state are implemented, C3 manually mediated six-interval native state-only execution passed replay, but controlled A/B, independent inference and fresh LLM context qualification remain open. C4–C7 correspond to III.H4–H6 and transfer: deep lore, selective adjudication, comparison and generalization. No historical outcome is prescribed; no siege-specific runtime expansion. The author-supplied Kashmir and 1453 controls are documented in [Strategic experiential controls](docs/strategic-vanilla-control-review.md). Their fluid diplomacy and counterfactual closure contrast with earlier reported matrix friction, but different scenarios cannot isolate a causal effect. Freeze further speculative implementation. Compare the bounded Constantinople reference premise with ordinary textual state versus durable scoped retrieval/writeback only; hold GM guidance, opening, initial probes and context budget comparable. Keep native computation optional until its separate arm. Preserve a thinking opponent, consequences grounded in plausibility, actual resource limits where material, meaningful defeat and professional staff presentation. If vanilla is superior, isolate and simplify, bypass or defer the offending mechanism; do not preserve a feature merely because it exists. The explicit experimental reference-case exception does not admit a production historical setting or authorize other historical scenarios.
 
 Reuse the existing Chat-first interface, checkpoint,
 trial harness and local CLI as appropriate; a manually supervised ChatGPT
@@ -49,17 +49,91 @@ handoff rather than substitute scripted tests or another launcher for
 gameplay. Do not wait for private Corom access to test source-independent
 state continuity; equally, do not claim deep-lore fidelity without sources.
 
+### Controlling Strategic mission — factional conflict
+
+**Build compelling games of conflict between factions.**
+
+- **Player:** directs a faction to achieve its ambitions.
+- **Opposition:** independent factions pursue their own ambitions.
+- **Game:** competing ambitions, constrained power, strategic leverage and lasting consequences.
+- **GM:** interprets circumstances, directs independent actors and adjudicates plausible outcomes.
+- **AGE:** supplies relevant deep lore, preserves authoritative state and supports consequential adjudication.
+- **Success:** intelligent decisions matter; gains are earned, losses are real, and outcomes emerge from play.
+
+Conflict may be military, political, economic, ideological, religious or diplomatic.
+Catastrophe is optional; consequential opposition is not. Cooperation, negotiation
+and internal cohesion matter through their effects on factional conflict.
+Personal relationships and individual motives matter where they shape factional
+behavior. Strategic is not a general-purpose storytelling engine, romance
+simulator or philosophical exploration. Narrative remains personal Pivoton
+experience; Grand Tactical remains the deferred combination of personal
+experience and factional authority. No change to either track's scope.
+
+### Premise generation and qualification — author direction 2026-12-01
+
+**Generate a situation worth contesting, not a story to be enacted.**
+
+Every Strategic premise must answer five questions:
+
+| Requirement | Qualification question |
+|---|---|
+| Ambition | What does each consequential faction seek? |
+| Conflict | Why are their objectives incompatible or contested? |
+| Constraint | What prevents unilateral imposition of each faction's will? |
+| Leverage | How can intelligent player or opponent choices change the balance? |
+| Consequence | What valuable gains, losses or enduring commitments can result? |
+
+Asymmetry, scarcity, uncertainty, temporal pressure, interdependence, named
+individuals and causal convergence are supporting affordances, not mandatory
+ingredients. Stakes without leverage produce helplessness; leverage without
+consequential opposition produces trivial play. A premise may support
+asymmetric victory, compromise, limited success or defeat without forcing
+any of them. Qualify feasible alternatives, not a predetermined plot.
+A promising premise is a hypothesis about playable conflict, not proof of
+player enjoyment.
+
+Use a concise **Premise Qualification Review** as an LLM authoring practice:
+identify weak or passive opposition, missing ambitions, implausible constraints,
+illusory leverage, trivial or predetermined outcomes and unsupported lore.
+Revise the premise before establishing opening state; do not secretly rewrite
+established facts during play. No numeric premise score, new runtime subsystem,
+generic storytelling requirements or additional mandatory fixture library.
+
+Separate three experimental variables: premise quality, GM doctrine and AGE
+augmentation. Hold premise and doctrine constant in the matched state-only
+comparison; hold the support architecture constant when comparing alternative
+initializations of the same conflict concept. Historical familiarity and
+implicit pretrained lore are confounds, not evidence of AGE retrieval.
+Use actual play to test whether premises sustain decisions and opposing
+initiative. Record counterexamples, including an apparently dramatic premise
+that offers little leverage and a non-catastrophic conflict that offers
+consequential competition. Quiet intervals and successful prevention remain
+valid outcomes.
+
+| Work | Priority |
+|---|---|
+| III.H1p — Premise review | P0: apply the five questions to Constantinople before the matched replay; retain its frozen opening for the current comparison. |
+| III.H1a–c — Play and recovery | P0: qualify the existing choice doctrine and matched state-only comparison; do not confound a better premise with better persistence. |
+| III.H4 — Lore-assisted initialization | P1: test grounded premise generation separately from in-play lore retrieval, with authorized sources and explicit provenance. |
+| III.H6 — Generalization | Test a contrasting non-catastrophic factional conflict (e.g. commercial rivalry or political ascendancy) and alternative initializations of the same concept. Reuse supported settings and existing state authority; no blanket admission of new settings. |
+
+The testbed exists to identify transferable AGE capabilities. Do not pursue
+standalone discovery, reconciliation, routine administration or literary
+themes as Strategic qualification targets unless they directly serve a
+contested factional objective. Do not add mechanisms merely to increase
+dramatic intensity. Prioritize compelling, consequential factional play.
+
 ### Experiential quality qualification — author direction 2026-12-01
 
 The exploratory Constantinople rehearsals established that state-only play
 can preserve diplomatic continuity without requiring a matrix. They did
 not establish compelling entertainment, independent opposition, replayability
-or superiority to vanilla. The next increment is a shared GM-doctrine
-revision and comparative replay, not new runtime machinery.
+or superiority to vanilla. The next increment is premise review and shared GM-doctrine qualification
+through comparative replay, not new runtime machinery.
 
 | Order | Priority / status | Deliverable and evidence |
 |---|---|---|
-| III.H1a | P0 — NEXT | Apply the choice and human-stakes doctrine below to the existing Constantinople premise. Prepare the same GM instructions for both arms; replay a six-decision state-only campaign as a smoke rehearsal, then conduct a matched vanilla/state-only comparison. Preserve opening facts and horizon, player priorities, initial intent probes and context budget. Do not treat an improved prompt as evidence of a state-system benefit. |
+| III.H1a | P0 — after III.H1p | Apply the choice and human-stakes doctrine below to the existing Constantinople premise. Prepare the same GM instructions for both arms; replay a six-decision state-only campaign as a smoke rehearsal, then conduct a matched vanilla/state-only comparison. Preserve opening facts and horizon, player priorities, initial intent probes and context budget. Do not treat an improved prompt as evidence of a state-system benefit. |
 | III.H1b | P0 | Examine actual choices, independently motivated opposition, earned accomplishments, credible setbacks, and consequential closure. Preserve representative player-facing briefings and actual decisions, not merely summaries or numbers. Identify dominated, redundant, unavailable, cosmetic or artificially constrained options. Include proactive and unconventional orders. |
 | III.H1c | P0 | Exercise a fair fresh-LLM-context recovery in both arms, with equivalent recap opportunity and scoped state retrieval in B. Test a named person's stakes, an earlier limitation or promise, a corrected report, an earned accomplishment and their effect on the next decision. A Python reload alone does not satisfy this gate. |
 | III.H2 | P0 — evidence review | Compare quality and friction against the earlier rehearsals and matched controls; isolate doctrine/presentation from representation/retrieval and material adjudication. Record actual failures, trade-offs and counterexamples. If B is worse than A, simplify or bypass the demonstrated cause. |
