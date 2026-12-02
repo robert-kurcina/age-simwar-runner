@@ -1,5 +1,6 @@
 """Referee-only concern orchestration; never pass this packet to a faction."""
 import json
+from age_runtime.core.strategic_direction import GM_DIRECTION
 from copy import deepcopy
 from age_runtime.core import private_play as play
 from age_runtime.core.runner import digest
@@ -51,6 +52,7 @@ def prompt(packet):
             "Do not invent an actor, account, permission or new property. If material "
             "authority is missing, choose null and explain. A proposal is not execution. "
             "Trusted human review is required before admission.\n"
+            + GM_DIRECTION + "\n"
             + json.dumps(packet, ensure_ascii=False))
 
 
