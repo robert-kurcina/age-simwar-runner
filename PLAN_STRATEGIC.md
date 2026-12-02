@@ -2,9 +2,9 @@
 
 Status: author-directed closure after completing the Great War — 2026-11-27. No wider campaign expansion in this development cycle. This ordered roadmap supersedes all historical NEXT/WIP ordering below. Shared constraints and full-stack gate remain in [PLAN.md](PLAN.md). Author UAT and historical approval remain deferred.
 
-## Controlling experience-first queue — 2026-12-01
+## Controlling long-horizon anchoring queue — 2026-12-02
 
-The [Strategic experience-first roadmap](docs/strategic-experience-first.md) controls near-term execution. **S3p (temporal authority audit and Strategic Dramatic Obligations integration) is NEXT.** S0 implemented (#571; author-reported CI success), S1/S2 reported exploratory complete. Then complete frozen S3 causal convergence; S3a is reported exploratory complete. Follow with remaining bounded [payoff-dilemma qualification S3b–d](docs/strategic-payoff-dilemmas.md), then S4 bounded consolidation, S5 matched vanilla/AGE and fresh-context qualification, S6 evidence-gated corrections, S7 lore/native adjudication, S8 generated transfer and S9 independent inference/author UAT follow. AAA-quality is a player-experience target: consequential decisions, changing objectives and leverage, intelligent opposition, coherent consequences and legitimate closure; not event density, numerical balance, runtime coverage or guaranteed reversals. The combined Harbor Compact replay is reported exploratory complete, not fully current-build or independently qualified. Preserve frozen controls, prior evidence and all source/authority gates. The hypothesis-first architecture remains controlling; its earlier NEXT ordering is superseded by S0–S9.
+The [Strategic experience-first roadmap](docs/strategic-experience-first.md#controlling-architecture-correction--long-horizon-anchoring-2026-12-02) is the single active Strategic queue. **S5a (prepare and start extended matched vanilla/AGE state-only play) is NEXT.** The purpose of AGE is to anchor internally consistent LLM decisions and narrative information across dozens or more game turns while preserving a capable GM's creative judgment, fluid agency and consequential factional conflict. S0–S2, S3a and S3p are implemented/reported exploratory history with distinct evidence limits. S3 frozen causal convergence remains outstanding but deferred; the remaining S3b–d experiential principles are integrated into S5/S8 as naturally occurring opportunities, not separate gating trials. S4 consolidation folds into evidence-led S6. S5b long-horizon and genuine fresh-context comparison, S6 repairs, S7a lore/S7b selective adjudication, S8 contrasting transfer and S9 independent play/author UAT follow. Preserve all historical/source/authority/replay gates and Narrative/Grand Tactical scope. Earlier NEXT/WIP instructions and short-trial sequencing below are historical, not competing work queues. No new runtime or acceptance claim follows from this amendment.
 
 ## Controlling hypothesis-first experiential amendment — 2026-12-01
 
@@ -18,8 +18,7 @@ computation and native constraints where materially necessary; they do not
 replace ordinary GM reasoning. A matrix is a supported adjudication tool,
 not an exhaustive representation of everything that can happen.
 
-**Effective immediately:** the following ordered queue supersedes earlier
-NEXT/P0 instructions in this plan. Retain the preceding implementations,
+**Historical hypothesis-first ordering (2026-12-01):** the following table retains provenance; the controlling 2026-12-02 experience-first queue above supersedes its NEXT/P0 sequencing. Retain the preceding implementations,
 CI regressions and native/source/visibility/replay safeguards as assets.
 Freeze speculative feature expansion, additional handcrafted qualification
 fixtures, additional generic trial infrastructure, automatic scoring and
