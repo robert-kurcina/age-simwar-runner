@@ -7,7 +7,7 @@ import age_runtime.mythos.mythos as mythos
 class MythosTrialTests(unittest.TestCase):
     def test_catalog(self):
         c = {x["id"]: x for x in game.catalog()}
-        self.assertEqual(len(c["mythos"]["scenarios"]), 13)
+        self.assertEqual(len(c["mythos"]["scenarios"]), 14)
         self.assertEqual([s["id"] for s in c["sarna-len"]["scenarios"]], ["seal-beneath-city", "seal-beneath-city-s24"])
         entries = {x["id"]: x for x in c["mythos"]["scenarios"]}
         self.assertNotIn("boothbay", entries)
