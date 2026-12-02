@@ -66,3 +66,68 @@ class TimeSkipTests(unittest.TestCase):
         terminal["ending"] = {"reason": "fixture"}
         with self.assertRaises(ValueError):
             mythos.time_skip_step(terminal, self.request())
+
+
+class AbstractElapsedTests(unittest.TestCase):
+    def request(self, minutes=1):
+        return {"kind": "abstract_elapsed", "minutes": minutes,
+                "basis": "Accepted quiet interval", "accepted": True}
+
+    def test_single_transition_and_replay(self):
+        state = mythos.initial("boothbay-integrated", 42)
+        before = copy.deepcopy(state)
+        result = mythos.narrative_step(state, self.request())
+        self.assertEqual(state, before)
+        self.assertEqual(result["location"], state["location"])
+        self.assertEqual(result["turn"], state["turn"] + 1)
+        self.assertEqual(result["last_result"]["elapsed_seconds"], 60)
+        self.assertEqual(result["history"], state["history"] + [
+            {"narrative": self.request()}])
+        self.assertEqual(result["dxd"]["tests"], state["dxd"]["tests"])
+        self.assertEqual(result["resources"], state["resources"])
+        self.assertNotIn("abstract_elapsed_authority", mythos.view(result))
+        mythos.verify(result)
+
+    def test_interrupting_dated_event_at_native_boundary(self):
+        from datetime import datetime, timedelta
+        state = mythos.initial("boothbay-integrated", 42)
+        _, rules = mythos.load("boothbay-integrated")
+        rules = copy.deepcopy(rules)
+        at = (datetime.fromisoformat(state["time"]) +
+              timedelta(minutes=2)).isoformat()
+        rules["events"] = list(rules.get("events", [])) + [{
+            "id": "test_abstract_elapsed_interrupt", "at": at,
+            "interrupt_activity": True, "observation": "A visitor calls."}]
+        mythos._abstract_elapsed(state, rules, self.request(10))
+        self.assertEqual(state["time"], at)
+        self.assertEqual(state["last_result"]["elapsed_seconds"], 120)
+        self.assertEqual(state["last_result"]["interrupted"], "event")
+        self.assertIn("A visitor calls.", state["observations"])
+
+    def test_rejection_and_atomic_checkpoint(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "session.json"
+            public = mythos.start("boothbay-integrated", path, 42)
+            before = path.read_bytes()
+            for request in (self.request(0), self.request(721),
+                            dict(self.request(), accepted=False),
+                            dict(self.request(), basis=""),
+                            dict(self.request(), extra=True)):
+                with self.assertRaises(ValueError):
+                    mythos.narrative(path, request, public["revision"])
+                self.assertEqual(path.read_bytes(), before)
+            with self.assertRaisesRegex(ValueError, "stale"):
+                mythos.narrative(path, self.request(), "invalid")
+            self.assertEqual(path.read_bytes(), before)
+            result = mythos.narrative(path, self.request(), public["revision"])
+            self.assertEqual(result, mythos.inspect(path))
+
+    def test_active_spotlight_and_terminal_rejected(self):
+        state = mythos.initial("boothbay-integrated", 42)
+        active = mythos.narrative_step(state, {
+            "kind": "open", "id": "test", "label": "Pending decision"})
+        with self.assertRaises(ValueError):
+            mythos.narrative_step(active, self.request())
+        terminal = mythos.step(state, "depart")
+        with self.assertRaises(ValueError):
+            mythos.narrative_step(terminal, self.request())
