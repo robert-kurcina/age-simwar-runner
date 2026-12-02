@@ -186,6 +186,11 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
         scene_view["improvised_discoveries"] = improvisation.public_discoveries(state)
     if rules.get("narrative_establishment"):
         scene_view["pc_objectives"] = list(establishment.pc_objectives(state).values())
+    if "gm_facts" in state:
+        from age_runtime.mythos import gm_facts
+        known = gm_facts.projection(state, actor="pc")
+        if known:
+            scene_view["gm_facts"] = known if full_history else known[-12:]
     return copy.deepcopy(scene_view | {k: state[k] for k in ("scenario","time","location","turn","discoveries","observations","ending","last_result")} | {
         "inventory": [item for item in state["inventory"] if not item.startswith(("$", "Flask"))],
         "resources": state["resources"],
@@ -228,6 +233,8 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
         recent.update({k: public[k] for k in ("voluntary_emphasis", "character_emphasis_xp", "latest_emphasis_award")})
     if "fear_behavior" in public:
         recent["fear_behavior"] = public["fear_behavior"]
+    if "gm_facts" in public:
+        recent["gm_facts"] = public["gm_facts"]
     recent["observations"] = state["observations"][-8:]
     recent["discoveries"] = list(state["discoveries"])
     recent["contacts"] = public["contacts"]
