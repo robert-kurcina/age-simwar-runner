@@ -37,7 +37,7 @@ Use the structure only where its assumptions fit. These are not mutually exclusi
 
 ## Bounded qualification sequence
 
-S3 remains the existing Constantinople dependency-aware calamity trial, with its frozen treatment. Finish it without changing the intervention to game-theory guidance retrospectively. Then:
+The [controlling Strategic queue](strategic-experience-first.md#controlling-ordered-queue) now inserts S3p before the outstanding S3 trial. S3 remains the existing Constantinople dependency-aware calamity trial with its frozen treatment. Finish it without retrospective treatment changes. S3a is reported exploratory complete; the following table retains its original experimental contract for provenance. Subsequent S3b–d apply common stakes disclosure, a neutral opening probe and punctuated presentation, and S3d exercises factional investment and causal callbacks within the existing bounded series. No new payoff or time authority follows from this plan.
 
 | Step | Experimental treatment and exit evidence |
 |---|---|
