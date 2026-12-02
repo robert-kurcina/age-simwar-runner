@@ -1,22 +1,14 @@
 {
   "version": 1,
   "base": "ram-island-revised",
-  "opening": "The fog is lifting from the landing. A line of wet, unfamiliar growth has gathered around the old cargo platform. Matteo is concerned about the men working along the shore; Ward and Bell have their own obligations.",
+  "opening": "The fog is lifting from the landing. A line of wet, unfamiliar growth has gathered around the old cargo platform. Workers carry goods across the outer gangway. A mother and her young daughter wait to meet a boat at the landing; neither has any involvement in the mystery. Matteo is concerned about the damaged supports; Ward and Bell have their own obligations.",
   "generation": {
     "events": [
       {
         "id": "gen_platform_strain",
         "at": "1926-08-28T08:01:00",
         "grant": [
-          "gen_strain",
-          "gen_route_hazard"
-        ]
-      },
-      {
-        "id": "gen_search_lead",
-        "at": "1926-08-28T09:30:00",
-        "grant": [
-          "gen_lead"
+          "gen_strain"
         ]
       }
     ],
@@ -53,7 +45,7 @@
       },
       {
         "id": "gen_defer_search",
-        "label": "Ask Ward to hold the search until a safe route is checked",
+        "label": "Ask Ward to hold a shore search until an approach is checked",
         "location": "Station Cottage",
         "npc": "keeper",
         "minutes": 5,
@@ -64,7 +56,7 @@
         "grant": [
           "gen_deferred"
         ],
-        "discovery": "Ward agrees to postpone any search that has not yet departed; he does not recall a party already underway."
+        "discovery": "Ward agrees not to send a shore search party before the approach is checked; he does not recall a party already underway. This is not confirmation that anyone has reached safety."
       },
       {
         "id": "gen_warn_party",
@@ -79,11 +71,11 @@
         "grant": [
           "gen_warned"
         ],
-        "discovery": "Ward confirms that the volunteers have received the warning and will use the dry approach."
+        "discovery": "Ward confirms that the shore volunteers have received the instruction to use the dry approach. This does not establish the safety of anyone already cut off."
       },
       {
         "id": "gen_find_searcher",
-        "label": "Ask Matteo about the shore workers",
+        "label": "Ask Matteo whether the search party found the child",
         "location": "Landing",
         "npc": "matteo",
         "minutes": 5,
@@ -94,10 +86,10 @@
         "grant": [
           "gen_searcher_seen"
         ],
-        "discovery": "Matteo points to a volunteer on the dry ledge below the landing; the earlier separation is confirmed.",
+        "discovery": "Matteo identifies the dry ledge where a volunteer found the child and confirms that fallen timbers blocked their return.",
         "neutral_inquiry": {
           "outcome_flag": "gen_stranded",
-          "negative_observation": "Matteo has no report of a stranded volunteer."
+          "negative_observation": "Matteo has no report confirming that a volunteer and child became cut off."
         }
       },
       {
@@ -125,10 +117,13 @@
           "agreement": "gen_order",
           "effective": "gen_secured",
           "disaster": "gen_collapse",
-          "additional_losses": [],
+          "additional_losses": [
+            "gen_route_hazard",
+            "gen_lead"
+          ],
           "precaution": {
-            "name": "Cargo platform secured",
-            "source": "Matteo's crew braces the support",
+            "name": "Crew braces the remaining supports",
+            "source": "Matteo's crew braces the intact inner span and any still-standing outer supports",
             "seconds": 600
           },
           "failure": {
@@ -136,7 +131,7 @@
             "source": "Rising water and strain on the damaged support",
             "seconds": 5400,
             "location": "Landing",
-            "observation": "The cargo platform drops into the water. A surge carries the unsecured cargo into the channel."
+            "observation": "The outer cargo platform drops into the water. Falling timbers destroy the lower gangway. A mother calls for her daughter across the broken approach; from here you cannot establish where the child is."
           }
         }
       },
@@ -155,27 +150,27 @@
           "recovered": "gen_recovered",
           "report": {
             "name": "Search report received",
-            "source": "A shore worker reports a missing colleague",
+            "source": "The mother reports her daughter missing after the gangway collapse",
             "seconds": 60
           },
           "dispatch": {
             "name": "Volunteers depart",
-            "source": "Ward's volunteers take the shore route",
+            "source": "Ward's volunteers search the remaining shore approaches",
             "seconds": 1200
           },
           "exposure": {
             "name": "Volunteer stranded",
-            "source": "Fallen cargo obstructs the shore route",
+            "source": "A volunteer finds the child on a dry ledge; fallen timbers cut off their return",
             "seconds": 600
           },
           "return": {
             "name": "Volunteers return",
-            "source": "Volunteers complete the search",
+            "source": "Volunteers find the child and guide her back along the available approach",
             "seconds": 1800
           },
           "rescue": {
             "name": "Independent assistance",
-            "source": "Local crew reaches the ledge by boat",
+            "source": "Local crew reaches the child and volunteer by boat",
             "seconds": 5400
           }
         }
@@ -205,23 +200,23 @@
       "location": "Landing",
       "evidence": "gen_strain_seen",
       "label": "Persuade Matteo to brace the cargo platform",
-      "agreement_text": "Matteo agrees to have his crew brace the damaged support.",
+      "agreement_text": "Matteo agrees to brace the supports that remain standing. This does not restore any span already lost.",
       "failure_text": "Matteo declines to commit his crew without further assurance.",
       "minutes": 5
     },
     "rescue": {
       "location": "Landing",
       "evidence": "gen_searcher_seen",
-      "objective": "Coordinate the volunteer's extraction",
-      "stakes": "The volunteer is stranded while the water rises.",
-      "terrain": "A dry ledge and fallen cargo timbers.",
+      "objective": "Help the child and the stranded volunteer reach safety",
+      "stakes": "The child and volunteer are cut off on a ledge while the water rises.",
+      "terrain": "A dry ledge, broken gangway and fallen cargo timbers.",
       "objects": [
         "Existing shore rope",
         "Dry approach"
       ],
-      "description": "Coordinate a rope-assisted extraction from the dry approach.",
-      "success_text": "The volunteer reaches the dry approach with assistance.",
-      "failure_text": "The attempt fails to establish a safe extraction route.",
+      "description": "Coordinate a rope-assisted extraction of the child and volunteer from the dry approach.",
+      "success_text": "The volunteer and child reach the dry approach with assistance; the child calls for her mother.",
+      "failure_text": "The attempt fails to establish a safe extraction route. The child and volunteer remain cut off; independent assistance is still coming.",
       "reviewed_danger": null
     },
     "inquiry": {
