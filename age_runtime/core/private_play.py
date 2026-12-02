@@ -727,6 +727,7 @@ def main(argv=None):
         concern = commands.add_parser(name, help="Referee-only private concern exchange")
         concern.add_argument("session", type=Path)
         concern.add_argument("prompts", type=Path)
+        concern.add_argument("--contextual-direction", action="store_true")
         if name in ("concern-review", "concern-confirm"):
             concern.add_argument("response", type=Path)
         if name == "concern-confirm":
@@ -862,9 +863,9 @@ def main(argv=None):
             prompts = read(a.prompts)
             if a.command == "concern-local":
                 from age_runtime.interfaces.local_model import propose_concern
-                result = propose_concern(session, prompts, a.model, a.base)
+                result = propose_concern(session, prompts, a.model, a.base, contextual_direction=a.contextual_direction)
             else:
-                packet = exchange(session, prompts)
+                packet = exchange(session, prompts, contextual_direction=a.contextual_direction)
                 if a.command == "concern-interpret":
                     result = {"exchange": packet, "prompt": prompt(packet)}
                 elif a.command == "concern-review":
