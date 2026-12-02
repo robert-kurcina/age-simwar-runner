@@ -1362,6 +1362,18 @@ def _apply_establishment(state, rules, request):
         raise ValueError("resolve pending Morale Test first")
     if state["ending"]:
         raise ValueError("session ended; further establishment unavailable")
+    if isinstance(request, dict) and set(request) in ({"gm_fact"}, {"gm_fact_disclosure"}):
+        # GM world establishment is independent of PC action capability.
+        # Replay uses the same operation; no native effects are inferred.
+        if not rules.get("narrative_establishment"):
+            raise ValueError("GM fact establishment unavailable")
+        from age_runtime.mythos import gm_facts
+        if "gm_fact" in request:
+            gm_facts.record(state, rules, request["gm_fact"])
+        else:
+            gm_facts.disclose(state, rules, request["gm_fact_disclosure"])
+        state["history"].append({"establish": copy.deepcopy(request)})
+        return
     if isinstance(request, dict) and set(request) == {"dramatic_timing_lock"}:
         from age_runtime.mythos import events
         events.lock_timing(state, rules, request["dramatic_timing_lock"])
@@ -1604,6 +1616,17 @@ def gm_context(state, *, compact=False):
         participants = [p["id"] for p in packet["referee"]["participants"]]
         packet["referee"]["contextual_memory"] = narrative_memory.contextual_projection(
             state, public, rules, participants)
+    if rules.get("narrative_establishment"):
+        from age_runtime.mythos import gm_facts
+        packet["referee"]["gm_facts"] = gm_facts.context(state, compact=compact)
+        packet["referee"]["gm_fact_authority"] = (
+            "Use establish gm_fact to record new descriptive world truth: id fact:..., location or null, "
+            "description, basis, known_by actor IDs (empty means GM only), optional supersedes current fact ID. "
+            "Use gm_fact_disclosure with id, known_by, basis for newly earned knowledge. "
+            "Facts are persistent GM adjudications, not native state changes or automatic player knowledge. "
+            "Reconcile authored options with established facts; use native operations for material mechanics. "
+            "Retrieve older facts through Memory Book kind=gm_fact, scope=gm or player; actor filter selects knowledgeable actors."
+        )
     from age_runtime.mythos import dramatic_direction
     review = dramatic_direction.projection(state, rules, packet)
     if review is not None:
