@@ -65,6 +65,13 @@ def _build(db, state, public, revision, rules=None):
                 actors=(payload["npc"],) if kind == "agreement" else (),
                 turn=payload.get("turn"), location=payload.get("location"))
 
+    for i, item in enumerate(state.get("punctuated_intervals", [])):
+        visible = {k: v for k, v in item.items() if k != "basis"}
+        add(f"public:punctuated:{i}", "punctuated_interval", visible, encode(visible),
+            ("player",), ("pc",), item["turn"], item["location"])
+        add(f"gm:punctuated:{i}", "punctuated_interval", item, encode(item),
+            ("gm",), ("pc",), item["turn"], item["location"])
+
     # GM Fiat facts are authoritative checkpoint records. Index separate
     # actor-known and private payloads; never leak basis or hidden successors.
     from age_runtime.mythos import gm_facts
