@@ -151,3 +151,7 @@ Author directs a bounded [Major NPC Crucible experiment](../docs/narrative-major
 ### 2026-12-02 — MC2 actor-local Crucible boundary
 
 [MC2 implementation and evidence](../docs/narrative-major-npc-crucible-mc2.md): verified read-only packets and detached response validation, 22 focused archived tests passed, actual pilot packet visibility checked, no new world authority or persisted agent state. MC3 independent inference is next, pending available endpoint and merged CI; projection is intentionally conservative, expand only proven actor-context gaps. No actual independent deliberation or experiential gain claimed; vanilla and Strategic unchanged.
+
+### 2026-12-02 — MC3 local deliberation handoff
+
+[MC3 adapter and diagnostics](../docs/narrative-major-npc-crucible-mc3.md): 27 focused archived tests pass, including two separate loopback fixture requests, detached intent validation and stale rejection. Replayed MC1 pre-sale branch; authored Vane/Hale responses mediated through existing objective authority, new revision verified and old intents rejected. Fixture is not independent inference. Both tested model endpoints unavailable in execution container; MC3 live episode and MC4 comparison remain unqualified. Resume integrated literary play rather than expand orchestration speculatively. No change to native authority, vanilla or Strategic.
