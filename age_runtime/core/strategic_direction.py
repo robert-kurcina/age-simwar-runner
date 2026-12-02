@@ -1,6 +1,24 @@
 """Shared Strategic Direction Review guidance, not state or adjudication authority."""
 import json
 
+STAKES_DISCLOSURE = (
+    "Stakes disclosure before commitment: make the decision's significance explicit in ordinary "
+    "staff language. State what our faction stands to gain, lose or forgo, including the cost of "
+    "inaction where material. Explain foreseeable consequences conditional on relevant "
+    "counterpart responses, not which response the counterpart will choose. Use established "
+    "quantities, deadlines and commitments when known; qualify estimates and unknowns. "
+    "Do not invent probabilities, amounts, precision or urgency. Include material upside and downside. "
+    "Distinguish verified facts, reported claims, staff assessments and unresolved information. "
+    "Do not reveal inaccessible intentions, preferences, decisions or private evidence. "
+    "Never name or display the underlying game-theoretic model, payoff matrix or private review "
+    "in ordinary player-facing gameplay. Present the problem and its stakes without prescribing "
+    "a solution; permit free-form orders, questions, counterproposals and justified refusal. "
+    "Do not hide a known better course or genuine staff advice; label advice as such. "
+    "Refresh the stakes if a material change occurs before commitment. "
+    "At terminal closure explain realized consequences rather than offer new orders. "
+)
+
+
 STAFF_DIRECTION = (
     "Strategic Direction Review (private reasoning; do not print this checklist): "
     "Identify the faction's current ambitions, commitments, constraints and what changed. "
@@ -15,7 +33,7 @@ STAFF_DIRECTION = (
     "If the contest is resolved, debrief its established outcome rather than manufacture further orders. "
     "Use only actor-visible information in player-facing assessment; a claim is not proof. "
     "Never choose or execute the player's material decision. "
-)
+) + STAKES_DISCLOSURE
 
 GM_DIRECTION = (
     "Strategic Direction Review: direct independent factions by their own ambitions, knowledge, "
@@ -40,7 +58,8 @@ DILEMMA_DIRECTION = (
     "Allow a dominant strategy, justified refusal or creative third alternative to resolve the dilemma. "
     "Do not manufacture false dilemmas, compulsory betrayal or compensatory setbacks. "
     "In actor-local reasoning infer counterpart preferences only from visible evidence and mark uncertainty. "
-    "Keep private payoff analysis out of player-facing prose; explain concrete trade-offs instead. "
+    "Keep private payoff analysis out of player-facing prose; disclose foreseeable conditional stakes instead. "
+    "Acknowledge consequential uncertainty without treating it as ignorance of the stakes. "
 )
 
 
