@@ -82,6 +82,22 @@ class PassengerCollateralTests(unittest.TestCase):
             if "passenger_rescue_assisted" in state["flags"]:
                 self.assertFalse(after["narrative_events"]["clocks"]["passenger_independent_rescue"]["resolved"])
             mythos.verify(after)
+            ending = self.act(after, "depart")
+            facts = {x["thread"]: x["summary"] for x in ending["ending"]["aftermath"]["known_consequences"]}
+            self.assertIn("harbor", facts)
+            self.assertIn("passenger_family", facts)
+            if "passenger_child_injured" in after["flags"]:
+                self.assertIn("passenger_injury", facts)
+            if "passenger_rescue_assisted" in after["flags"]:
+                self.assertIn("Your assistance", facts["passenger_family"])
+            if after["dxd"]["injury"]["injury"] == 6:
+                self.assertLess(ending["ending"]["scores"]["Self Preserved"], 10.0)
+                self.assertEqual(ending["ending"]["aftermath"]["physical_injury"]["injury"], 6)
+                self.assertIn("harbor crew rescued", facts["passenger_family"])
+            self.assertFalse(mythos.view(ending)["choices"])
+            for compact in (False, True):
+                self.assertEqual(mythos.gm_context(ending, compact=compact)["player_surface"]["ending"], ending["ending"])
+            mythos.verify(ending)
 
     def test_offscreen_world_advances_without_remote_offer(self):
         state = self.journey(42, "move:Harbor Diner", "wait:240", "wait:60", "wait:10")
