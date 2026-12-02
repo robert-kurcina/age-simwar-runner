@@ -122,6 +122,10 @@ def main():
     skip.add_argument("--minutes", type=int, required=True)
     skip.add_argument("--accepted-wait", action="store_true", help="Player explicitly accepted the waiting interval")
     skip.add_argument("--revision", required=True)
+    routine = sub.add_parser("routine-living", help="GM: compress an accepted routine itinerary")
+    routine.add_argument("session", type=Path)
+    routine.add_argument("request", type=Path)
+    routine.add_argument("--revision", required=True)
     memory = sub.add_parser("memory")
     memory.add_argument("session", type=Path)
     memory.add_argument("event")
@@ -170,6 +174,8 @@ def main():
     elif args.command == "time-skip":
         result = mythos.time_skip(args.session, {"mode": args.mode, "minutes": args.minutes,
                                                 "accepted_wait": args.accepted_wait}, args.revision)
+    elif args.command == "routine-living":
+        result = mythos.routine_living(args.session, json.loads(args.request.read_text(encoding="utf-8")), args.revision)
     elif args.command == "establish":
         result = mythos.establish(args.session, json.loads(args.request.read_text(encoding="utf-8")), args.revision)
     elif args.command == "dialogue":

@@ -131,3 +131,66 @@ class AbstractElapsedTests(unittest.TestCase):
         terminal = mythos.step(state, "depart")
         with self.assertRaises(ValueError):
             mythos.narrative_step(terminal, self.request())
+
+
+class RoutineLivingTests(unittest.TestCase):
+    def request(self, *steps):
+        return {"basis": "Accepted ordinary town routine with food and water available",
+                "accepted": True, "provisioned": True, "steps": list(steps)}
+
+    def test_town_itinerary_native_cost_and_replay(self):
+        state = mythos.initial("boothbay-integrated", 42)
+        before = copy.deepcopy(state)
+        result, report = mythos.routine_living_step(state, self.request(
+            {"kind": "move", "destination": "Harbor Diner"},
+            {"kind": "meal"}, {"kind": "elapsed", "minutes": 60},
+            {"kind": "move", "destination": "Sailor's Rest Boarding House"},
+            {"kind": "rest"}, {"kind": "sleep"}))
+        self.assertEqual(state, before)
+        self.assertEqual(report["executed_steps"], 6)
+        self.assertEqual(result["location"], "Sailor's Rest Boarding House")
+        self.assertEqual(report["resource_changes"], {"cash_cents": -375})
+        self.assertEqual(result["dxd"]["activity"]["status"], "awake")
+        self.assertEqual(result["dxd"]["tests"], state["dxd"]["tests"])
+        self.assertEqual(result["pacing"]["spotlights"], state["pacing"]["spotlights"])
+        mythos.verify(result)
+
+    def test_deprivation_invalid_and_nonlocal_atomic(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "session.json"
+            public = mythos.start("boothbay-integrated", path, 42)
+            before = path.read_bytes()
+            valid = self.request({"kind": "elapsed", "minutes": 1})
+            for request in (dict(valid, provisioned=False), dict(valid, accepted=False),
+                            self.request({"kind": "move", "destination": "Creek Inlet South"}),
+                            self.request({"kind": "meal"}),
+                            self.request({"kind": "elapsed", "minutes": 1}, {"kind": "depart"})):
+                with self.assertRaises(ValueError):
+                    mythos.routine_living(path, request, public["revision"])
+                self.assertEqual(path.read_bytes(), before)
+            with self.assertRaisesRegex(ValueError, "stale"):
+                mythos.routine_living(path, valid, "invalid")
+            self.assertEqual(path.read_bytes(), before)
+            response = mythos.routine_living(path, valid, public["revision"])
+            response.pop("routine_living")
+            self.assertEqual(response, mythos.inspect(path))
+
+    def test_partial_itinerary_does_not_invent_service(self):
+        state = mythos.initial("boothbay-integrated", 42)
+        result, report = mythos.routine_living_step(state, self.request(
+            {"kind": "elapsed", "minutes": 1}, {"kind": "meal"}))
+        self.assertEqual(report["executed_steps"], 1)
+        self.assertEqual(report["stop"], "local_service_required")
+        self.assertEqual(result["resources"], state["resources"])
+        mythos.verify(result)
+
+    def test_active_spotlight_and_pending_decision(self):
+        state = mythos.initial("boothbay-integrated", 42)
+        active = mythos.narrative_step(state, {
+            "kind": "open", "id": "test", "label": "Unresolved decision"})
+        request = self.request({"kind": "elapsed", "minutes": 1})
+        with self.assertRaises(ValueError):
+            mythos.routine_living_step(active, request)
+        state["pending_morale"] = {"fixture": True}
+        with self.assertRaises(ValueError):
+            mythos.routine_living_step(state, request)
