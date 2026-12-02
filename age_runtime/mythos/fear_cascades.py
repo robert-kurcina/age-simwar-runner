@@ -58,6 +58,7 @@ def projection(state, rules):
     """Private full/compact context derived from actual clock ledger and flags."""
     if "fear_cascades" not in rules or state.get("ending"):
         return None
+    from age_runtime.mythos.events import seconds_to_mark
     nodes = rules["fear_cascades"]["nodes"]
     clocks = rules["event_clocks"]
     live = state["narrative_events"]["clocks"]
@@ -73,9 +74,9 @@ def projection(state, rules):
         result.append({"clock": key, **deepcopy(node), "status": status,
                        "depends_on": links[key], "missing": missing, "blockers": blockers,
                        "marks": current["marks"], "segments": cfg["segments"],
-                       "next_mark_seconds": cfg["interval_seconds"] - current["seconds"] if status == "active" else None,
+                       "next_mark_seconds": seconds_to_mark(current, cfg) if status == "active" else None,
                        "effects": list(cfg["grant"]) if current["resolved"] else [],
                        "last_mark": next((e["at"] for e in reversed(state["narrative_events"]["ledger"])
-                                          if e["clock"] == key), None)})
+                                          if e.get("clock") == key), None)})
     return {"nodes": result,
             "authority": "GM only. A flag is an established consequence, not proof of what any actor knows. Review actual disclosure, evidence, jurisdiction, means, competing objectives and access before establishing further action. Pending nodes are not events. Do not narrate hidden developments as observed."}
