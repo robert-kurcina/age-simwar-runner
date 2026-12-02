@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "strait-compact-s5a-experiment",
+  "turn_minutes": 43200,
+  "end_minute": 2073601,
+  "initial": {},
+  "events": [],
+  "constraints": [],
+  "actors": {
+    "maris": {
+      "label": "Maris Assembly"
+    },
+    "ridge": {
+      "label": "Ridge Council"
+    },
+    "league": {
+      "label": "Eastern League"
+    },
+    "guild": {
+      "label": "Pilot Guild"
+    },
+    "towns": {
+      "label": "Estuary Towns"
+    },
+    "bank": {
+      "label": "Mutual Credit House"
+    }
+  },
+  "strategic_establishment": true,
+  "material_communications": true,
+  "runtime_propositions": true
+}
