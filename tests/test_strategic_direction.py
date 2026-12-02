@@ -160,3 +160,23 @@ class StrategicDirectionTests(unittest.TestCase):
         self.assertEqual(runner.digest(runner.advance(s, state)), runner.digest(state))
         final = state_only_staff_prompt(s, state, "meridian", initiative="meridian")
         self.assertFalse(json.loads(final.split("\n", 1)[1])["orders_allowed"])
+
+    def test_qualitative_stakes_common_and_preserves_native_observation(self):
+        from age_runtime.core.strategic_direction import QUALITATIVE_STAKES
+        from age_runtime.core.observations import observe
+        before = runner.digest(self.state)
+        for enabled in (False, True):
+            prompt = state_only_staff_prompt(self.spec, self.state, "meridian",
+                initiative="meridian", dilemma_review=enabled)
+            self.assertIn(QUALITATIVE_STAKES, prompt)
+            self.assertIn(QUALITATIVE_STAKES,
+                          referee_exchange.prompt({"test": True}, dilemma_review=enabled))
+            body = json.loads(prompt.split("\n", 1)[1])
+            self.assertEqual(body["observation"], observe(self.spec, self.state, "meridian"))
+            self.assertTrue(body["orders_allowed"])
+            self.assertNotIn("inc:haven", body["observation"]["established_context"])
+        self.assertIn("not numerical game modifiers", QUALITATIVE_STAKES)
+        self.assertIn("when necessary for informed consent", QUALITATIVE_STAKES)
+        self.assertIn("never substitute qualitative prose for accounting", QUALITATIVE_STAKES)
+        self.assertIn("Do not hide unaffordability", QUALITATIVE_STAKES)
+        self.assertEqual(runner.digest(self.state), before)
