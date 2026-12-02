@@ -1630,6 +1630,9 @@ def gm_context(state, *, compact=False):
             "Reconcile authored options with established facts; use native operations for material mechanics. "
             "Retrieve older facts through Memory Book kind=gm_fact, scope=gm or player; actor filter selects knowledgeable actors."
         )
+    if "punctuated_intervals" in state:
+        intervals = state["punctuated_intervals"]
+        packet["referee"]["punctuated_intervals"] = copy.deepcopy(intervals[-8:] if compact else intervals)
     if rules.get("narrative_establishment") and rules.get("activity") and not state["ending"]:
         packet["referee"]["punctuated_time"] = {
             "request": {"kind": "punctuate", "minutes": "positive integer, maximum 1440",
