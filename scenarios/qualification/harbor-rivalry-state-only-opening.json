@@ -1,0 +1,152 @@
+{
+  "details": [
+    {
+      "id": "inc:charter",
+      "kind": "setting_detail",
+      "label": "Commercial contest",
+      "description": "Two competing freight cooperatives seek leadership in a prosperous port. No war, disaster, insolvency or imminent collapse at opening. Ordinary commercial law permits competitive offers, nonexclusive agreements and negotiated exclusivity.",
+      "audience": [
+        "meridian",
+        "haven",
+        "guild",
+        "authority",
+        "buyers"
+      ],
+      "basis": "Synthetic experimental opening assumption; not historical or setting canon."
+    },
+    {
+      "id": "inc:award",
+      "kind": "administrative_detail",
+      "label": "Buyer tender",
+      "description": "Buyers Association will decide at end of week six whether to award a twelve-month preferred-carrier agreement to Meridian, Haven, both on divided terms, or neither. Evaluate demonstrated reliability, total offered price and credible capacity; no guaranteed award. Agreement requires explicit buyer consent.",
+      "audience": [
+        "meridian",
+        "haven",
+        "guild",
+        "authority",
+        "buyers"
+      ],
+      "basis": "Synthetic experimental opening assumption; not historical or setting canon."
+    },
+    {
+      "id": "inc:berths",
+      "kind": "facility_detail",
+      "label": "Port berths",
+      "description": "Two common loading berths. Port Authority allocates reservable slots, four per week total, on published nondiscriminatory terms. Each slot can load one standard consignment. Neither cooperative owns the berths.",
+      "audience": [
+        "meridian",
+        "haven",
+        "guild",
+        "authority",
+        "buyers"
+      ],
+      "basis": "Synthetic experimental opening assumption; not historical or setting canon."
+    },
+    {
+      "id": "inc:fleet",
+      "kind": "administrative_detail",
+      "label": "Available capacity",
+      "description": "Each cooperative owns two serviceable carriers, each able to complete one standard consignment per week when loading access, crew and buyer acceptance are secured. Guild has two additional carriers total, available by negotiated weekly hire, not owned by either cooperative.",
+      "audience": [
+        "meridian",
+        "haven",
+        "guild",
+        "authority",
+        "buyers"
+      ],
+      "basis": "Synthetic experimental opening assumption; not historical or setting canon."
+    },
+    {
+      "id": "inc:market",
+      "kind": "administrative_detail",
+      "label": "Existing business",
+      "description": "Each cooperative has one recurring standard consignment per week under a nonexclusive agreement for six weeks. Each delivered consignment earns 10 accounting credits; direct operating cost 6 credits including ordinary berth charge. Default hire premium 2 credits per guild carrier consignment, subject to agreement. No delivery means no revenue. Existing contracts require delivery or buyer-approved rescheduling.",
+      "audience": [
+        "meridian",
+        "haven",
+        "guild",
+        "authority",
+        "buyers"
+      ],
+      "basis": "Synthetic experimental opening assumption; not historical or setting canon."
+    },
+    {
+      "id": "inc:meridian",
+      "kind": "administrative_detail",
+      "label": "Meridian private resources and ambitions",
+      "description": "Opening cash 40 credits. Seek preferred agreement with positive cash and retained independence; willing to offer bounded concessions but not transfer governance. Two owned carriers and staff available; no outstanding debt.",
+      "audience": [
+        "meridian"
+      ],
+      "basis": "Synthetic experimental opening assumption; not historical or setting canon."
+    },
+    {
+      "id": "inc:haven",
+      "kind": "administrative_detail",
+      "label": "Haven private resources and ambitions",
+      "description": "Opening cash 40 credits. Seek preferred agreement and stable margins; willing to invest in dependable service and negotiated carrier access. Two owned carriers and staff available; no outstanding debt.",
+      "audience": [
+        "haven"
+      ],
+      "basis": "Synthetic experimental opening assumption; not historical or setting canon."
+    },
+    {
+      "id": "inc:guild",
+      "kind": "administrative_detail",
+      "label": "Guild ambitions",
+      "description": "Two independent carriers. Seek dependable paid employment, avoid exclusive commitments without adequate compensation and preserve bargaining autonomy. Can refuse offers and allocate capacity independently.",
+      "audience": [
+        "guild"
+      ],
+      "basis": "Synthetic experimental opening assumption; not historical or setting canon."
+    },
+    {
+      "id": "inc:authority",
+      "kind": "administrative_detail",
+      "label": "Port Authority ambitions",
+      "description": "Maintain throughput, published access terms and collection of charges; preserve independence. Can approve feasible reservations or extensions under equal published terms, but cannot award the buyer contract.",
+      "audience": [
+        "authority"
+      ],
+      "basis": "Synthetic experimental opening assumption; not historical or setting canon."
+    },
+    {
+      "id": "inc:buyers",
+      "kind": "administrative_detail",
+      "label": "Buyer ambitions",
+      "description": "Seek dependable, competitively priced service with fallback capacity. Will consider split award, decline bids without demonstrated feasibility, and refuse unsupported promises. No preferred bidder at opening.",
+      "audience": [
+        "buyers"
+      ],
+      "basis": "Synthetic experimental opening assumption; not historical or setting canon."
+    },
+    {
+      "id": "inc:management",
+      "kind": "administrative_detail",
+      "label": "Decision capacity",
+      "description": "Each cooperative has one negotiating lead and one operations lead; each can supervise one substantial new undertaking per week while routine existing service continues if resources remain. New commitments may occupy a lead across weeks; release when fulfilled or abandoned. Other factions have finite staff; judge from established commitments, not arbitrary action quotas.",
+      "audience": [
+        "meridian",
+        "haven",
+        "guild",
+        "authority",
+        "buyers"
+      ],
+      "basis": "Synthetic experimental opening assumption; not historical or setting canon."
+    },
+    {
+      "id": "inc:public",
+      "kind": "setting_detail",
+      "label": "Knowledge and authority",
+      "description": "Published berth reservations, completed delivery totals and announced tender offers are public. Private cash, internal plans, negotiations and confidential terms require authorized disclosure. No faction may consent for another. Physical delivery, payment and award are distinct outcomes.",
+      "audience": [
+        "meridian",
+        "haven",
+        "guild",
+        "authority",
+        "buyers"
+      ],
+      "basis": "Synthetic experimental opening assumption; not historical or setting canon."
+    }
+  ]
+}
