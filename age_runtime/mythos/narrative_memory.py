@@ -239,7 +239,7 @@ def _index_environment(db, state, rules, add):
                    "elapsed_segment_seconds": data["seconds"],
                    "interval_seconds": spec.get("interval_seconds"),
                    "grants": spec["grant"],
-                   "history": [e for e in records.get("ledger", []) if e["clock"] == key][-4:],
+                   "history": [e for e in records.get("ledger", []) if e.get("clock") == key or e.get("adjustment") == key or e.get("timing_lock") == key][-4:],
                    "circumstance": association.get("circumstance")}
         identity = "gm:clock:" + key
         row(identity, "environment_clock", payload, locations, association.get("actors", []))
