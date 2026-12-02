@@ -1630,7 +1630,7 @@ def verify(state):
             continue
         if isinstance(operation, dict) and "narrative" in operation:
             _apply_narrative(replay, config, operation["narrative"])
-            if operation["narrative"].get("kind") == "resolve_morale":
+            if operation["narrative"].get("kind") in ("resolve_morale", "abstract_elapsed"):
                 while cursor < len(edits) and edits[cursor]["turn"] == replay["turn"]:
                     e = edits[cursor]
                     apply_memory(replay, e["event"], e["memory"])
