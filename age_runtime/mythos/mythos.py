@@ -69,6 +69,25 @@ def _load_catalog(sid):
         if type(target) is not int or target not in pacing.RECOMMENDED_BUDGETS or "pacing" not in rules:
             raise ValueError("invalid reviewed Spotlight target")
         rules["pacing"]["target_spotlights"] = target
+    if "story_horizon" in entry:
+        # Reviewed catalog-only profile; no live clock or source mutation.
+        horizon = entry["story_horizon"]
+        if (not isinstance(horizon, dict)
+                or set(horizon) != {"advisory_end", "execution_end"}
+                or horizon["advisory_end"] != rules["end"]
+                or not rules.get("pacing") or not rules.get("activity")
+                or not rules.get("bounded_waiting")):
+            raise ValueError("invalid reviewed Story horizon")
+        start = datetime.fromisoformat(rules["start"])
+        advisory = datetime.fromisoformat(horizon["advisory_end"])
+        end = datetime.fromisoformat(horizon["execution_end"])
+        if not start < advisory < end <= start + timedelta(days=30):
+            raise ValueError("invalid reviewed Story horizon bounds")
+        rules["story_horizon"] = copy.deepcopy(horizon)
+        rules["end"] = horizon["execution_end"]
+        rules["ending_text"]["limit"] = (
+            "This experimental Story has reached its execution limit; "
+            "unresolved events remain unresolved.")
     if "native_dxd_activation" in entry:
         # A reviewed catalog profile, not a user-provided overlay. The merged
         # rules are covered by the existing checkpoint source digest.
@@ -1835,6 +1854,15 @@ def gm_context(state, *, compact=False):
             "Existing costs and native recovery apply. Inspect actual executed steps, time and stop; "
             "do not narrate unexecuted steps. No new service, nutrition effect or horizon authority."
         )
+    if "story_horizon" in rules:
+        packet["referee"]["story_horizon"] = {
+            **rules["story_horizon"],
+            "guidance": "Advisory end is an experiment reference, not an in-world deadline. "
+            "Execution end is a hard trial cap, not a dramatic objective. "
+            "Preserve actual dated events, windows, obligations, early closure and death. "
+            "Use existing new_scene for a genuine later occurrence in the same frame; "
+            "do not close the game session or reset resources merely because days passed."
+        }
     from age_runtime.mythos import dramatic_direction
     review = dramatic_direction.projection(state, rules, packet)
     if review is not None:
