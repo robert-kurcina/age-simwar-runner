@@ -1,5 +1,6 @@
 """Actor-local matrix referee exchange. Inference never commits orders."""
 import json
+from age_runtime.core.strategic_direction import STAFF_DIRECTION
 from copy import deepcopy
 from age_runtime.core.runner import digest, submit_reviewed
 from age_runtime.core.private_play import briefing, verify
@@ -42,6 +43,7 @@ def prompt(packet):
         "or ambiguous; explain why, including any older evidence that needs retrieval. "
         "Treat recorded rulings as case-specific evidence, not reusable permission. Recheck current means, authority, timing and opposition; distinguish descriptive supersession from resolved material outcomes. Do not assume omitted history never occurred. Do not convert an unsupported part of an instruction "
         "into silent partial approval. No order is executed without confirmation.\n"
+        + STAFF_DIRECTION + "\n"
         + json.dumps(packet, ensure_ascii=False)
     )
 
