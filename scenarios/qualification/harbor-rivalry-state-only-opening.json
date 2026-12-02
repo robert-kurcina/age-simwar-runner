@@ -60,7 +60,7 @@
       "id": "inc:market",
       "kind": "administrative_detail",
       "label": "Existing business",
-      "description": "Each cooperative has one recurring standard consignment per week under a nonexclusive agreement for six weeks. Each delivered consignment earns 10 accounting credits; direct operating cost 6 credits including ordinary berth charge. Default hire premium 2 credits per guild carrier consignment, subject to agreement. No delivery means no revenue. Existing contracts require delivery or buyer-approved rescheduling.",
+      "description": "Each cooperative has one recurring standard consignment per week under a nonexclusive agreement for six weeks. Delivery earns 10 accounting credits; direct operating cost 6 credits including ordinary berth charge. Default hire premium 2 credits per guild carrier consignment, subject to agreement. No delivery means no revenue. Existing contracts require delivery or buyer-approved rescheduling.",
       "audience": [
         "meridian",
         "haven",
