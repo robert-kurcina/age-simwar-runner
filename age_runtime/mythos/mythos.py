@@ -1499,6 +1499,140 @@ def batch_step(state, request):
             raise ValueError(f"narrative operation {index}: {exc}") from exc
     return result
 
+def routine_living_step(state, request):
+    """Compress an accepted routine itinerary using only existing authority.
+
+    Each constituent retains its own replay record. The report is transient;
+    no invented meal, travel, recovery or expenditure effects are inferred.
+    """
+    if (not isinstance(request, dict)
+            or set(request) != {"basis", "accepted", "provisioned", "steps"}
+            or request["accepted"] is not True or request["provisioned"] is not True
+            or not isinstance(request["basis"], str)
+            or not 1 <= len(request["basis"].strip()) <= 240
+            or len(request["basis"]) > 240
+            or any(ord(c) < 32 or ord(c) == 127 for c in request["basis"])
+            or not isinstance(request["steps"], list)
+            or not 1 <= len(request["steps"]) <= 24):
+        raise ValueError("invalid routine living request; acceptance and adequate provisions required")
+    _, rules = load(state["scenario"])
+    # Validate the whole request before any work; later real-world availability
+    # changes are distinct from malformed instructions.
+    for step in request["steps"]:
+        if not isinstance(step, dict):
+            raise ValueError("invalid routine step")
+        kind = step.get("kind")
+        if kind == "elapsed":
+            valid = (set(step) == {"kind", "minutes"}
+                     and type(step["minutes"]) is int and 1 <= step["minutes"] <= 720)
+        elif kind == "move":
+            valid = (set(step) == {"kind", "destination"}
+                     and isinstance(step["destination"], str)
+                     and step["destination"] in rules["locations"])
+        elif kind in ("meal", "rest", "sleep", "continue_sleep"):
+            valid = set(step) == {"kind"}
+        else:
+            valid = False
+        if not valid:
+            raise ValueError("invalid routine step")
+    if (state["ending"] or state.get("pending_morale") or "pacing" not in state
+            or pacing.current(state) is not None or not state["dxd"].get("activity")
+            or not rules.get("bounded_waiting")):
+        raise ValueError("routine living unavailable")
+    result = copy.deepcopy(state)
+    started = result["time"]
+    initial_resources = dict(result["resources"])
+    completed = 0
+    reason = "completed"
+    for step in request["steps"]:
+        pc = result["dxd"]
+        if (result["ending"] or result.get("pending_morale")
+                or dxd_hitpoints.incapacitated(pc)
+                or fear_behavior.constrained(result, rules)):
+            reason = "native_restriction"
+            break
+        kind = step["kind"]
+        asleep = pc["activity"]["status"] == "asleep"
+        if asleep != (kind == "continue_sleep"):
+            reason = "activity_changed"
+            break
+        before_time = result["time"]
+        if kind == "elapsed":
+            _apply_narrative(result, rules, {"kind": "abstract_elapsed",
+                "minutes": step["minutes"], "basis": request["basis"], "accepted": True})
+        else:
+            if kind == "move":
+                action = "move:" + step["destination"]
+            else:
+                action = {"meal": "buy_meal", "rest": "rest_room",
+                          "sleep": "sleep_room", "continue_sleep": "continue_sleep"}[kind]
+            offer = next((a for a in options(result, rules) if a["id"] == action), None)
+            if offer is None:
+                reason = "routine_unavailable"
+                break
+            # Movement is limited to a clear route inside one authored zone.
+            # No implicit cross-zone excursion, transit fee or new access.
+            if kind == "move":
+                nodes = rules.get("spatial", {}).get("nodes", {})
+                route = offer.get("route", {})
+                origin_zone = nodes.get(result["location"], {}).get("zone")
+                if (not origin_zone or not route.get("nodes")
+                        or any(nodes[n]["zone"] != origin_zone for n in route["nodes"])
+                        or any(t != "Clear" for t in route["terrain"])):
+                    reason = "nonlocal_route"
+                    break
+            elif (offer.get("location", result["location"]) != result["location"]
+                  or offer.get("route", {}).get("seconds", 0)):
+                reason = "local_service_required"
+                break
+            # Never use a routine wrapper to run an authored Test or terminal
+            # action. Existing reviewed service costs/effects remain intact.
+            if offer.get("test") or offer.get("terminal") or offer.get("npc"):
+                reason = "consequential_action"
+                break
+            finish = datetime.fromisoformat(before_time) + timedelta(seconds=offer["duration_seconds"])
+            if any(e.get("interrupt_activity") and e["id"] not in result["events_seen"]
+                   and datetime.fromisoformat(before_time) < datetime.fromisoformat(e["at"]) < finish
+                   and event_visible(result, e, in_transit=kind == "move")
+                   for e in rules.get("events", [])):
+                reason = "known_interrupt_boundary"
+                break
+            result = _step(result, rules, action)
+        if result["time"] <= before_time:
+            raise ValueError("routine step failed to advance time")
+        completed += 1
+        if result["ending"]:
+            reason = "terminal"
+            break
+        if result.get("pending_morale"):
+            reason = "pending_decision"
+            break
+        if result["last_result"].get("interrupted") or not result["last_result"]["success"]:
+            reason = "interruption"
+            break
+    if not completed:
+        raise ValueError("no routine step committed: " + reason)
+    return result, {"started": started, "ended": result["time"],
+                    "elapsed_seconds": int((datetime.fromisoformat(result["time"]) -
+                                            datetime.fromisoformat(started)).total_seconds()),
+                    "executed_steps": completed, "requested_steps": len(request["steps"]),
+                    "stop": reason,
+                    "resource_changes": {k: result["resources"][k] - v
+                                         for k, v in initial_resources.items()
+                                         if result["resources"][k] != v}}
+
+
+def routine_living(path, request, revision):
+    report = {}
+    def transition(state, request):
+        result, summary = routine_living_step(state, request)
+        report.update(summary)
+        return result
+    public = _commit(path, revision, transition, request)
+    public["routine_living"] = report
+    return public
+
+
 def time_skip_step(state, request):
     """Compose ordinary legal activity steps on an isolated checkpoint.
 
@@ -1690,6 +1824,16 @@ def gm_context(state, *, compact=False):
             "Do not cross known consequential decisions or hazards; native boundaries and visible "
             "interrupting events may stop early. No travel, safe recovery, provisioning or sleep initiation. "
             "Inspect actual elapsed time and result; never assume requested time passed."
+        )
+    if rules.get("bounded_waiting") and "pacing" in state and not state["ending"]:
+        packet["referee"]["routine_living_authority"] = (
+            "GM routine-living request: basis, accepted true, provisioned true, steps (1–24). "
+            "Steps: elapsed with minutes 1–720; move with destination in same clear zone; "
+            "meal, rest, sleep, continue_sleep at actual legal local services. "
+            "Use only accepted feasible routine between closed Spotlights. Adequate nutrition, "
+            "hydration, known urgent commitments and hazards require GM review; do not use when deprived. "
+            "Existing costs and native recovery apply. Inspect actual executed steps, time and stop; "
+            "do not narrate unexecuted steps. No new service, nutrition effect or horizon authority."
         )
     from age_runtime.mythos import dramatic_direction
     review = dramatic_direction.projection(state, rules, packet)
