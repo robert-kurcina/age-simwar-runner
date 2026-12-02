@@ -58,3 +58,36 @@ class StrategicDirectionTests(unittest.TestCase):
         self.assertFalse(body["orders_allowed"])
         self.assertIn(STAFF_DIRECTION, referee_exchange.prompt({"test": True}))
         self.assertIn(GM_DIRECTION, concern_exchange.prompt({"test": True}))
+
+    def test_dilemma_review_is_opt_in_and_preserves_actor_packet(self):
+        from age_runtime.core.strategic_direction import DILEMMA_DIRECTION
+        ordinary = state_only_staff_prompt(self.spec, self.state, "meridian", initiative="meridian")
+        treatment = state_only_staff_prompt(self.spec, self.state, "meridian",
+                                           initiative="meridian", dilemma_review=True)
+        self.assertNotIn(DILEMMA_DIRECTION, ordinary)
+        self.assertEqual(treatment.replace(DILEMMA_DIRECTION, ""), ordinary)
+        self.assertEqual(json.loads(ordinary.split("\n", 1)[1]),
+                         json.loads(treatment.split("\n", 1)[1]))
+        for builder in (referee_exchange.prompt, concern_exchange.prompt):
+            control = builder({"test": True})
+            treated = builder({"test": True}, dilemma_review=True)
+            self.assertEqual(treated.replace(DILEMMA_DIRECTION, ""), control)
+            with self.assertRaises(ValueError):
+                builder({}, dilemma_review="yes")
+        with self.assertRaises(ValueError):
+            state_only_staff_prompt(self.spec, self.state, "meridian",
+                                    initiative="meridian", dilemma_review=1)
+
+    def test_estuary_opening_and_private_preferences(self):
+        from age_runtime.core.observations import observe
+        root = Path(__file__).resolve().parents[1] / "scenarios/qualification"
+        spec = json.loads((root / "estuary-assurance-state-only.json").read_text())
+        opening = json.loads((root / "estuary-assurance-state-only-opening.json").read_text())
+        state = runner.initialize(spec)
+        state = runner.establish_context(spec, state, runner.digest(state), opening)
+        runner.verify_checkpoint(spec, state)
+        visible = observe(spec, state, "north")["established_context"]
+        self.assertIn("inc:north", visible)
+        self.assertIn("inc:joint", visible)
+        self.assertNotIn("inc:south", visible)
+        self.assertNotIn("inc:board", visible)
