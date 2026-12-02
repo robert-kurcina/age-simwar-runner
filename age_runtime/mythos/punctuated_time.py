@@ -42,7 +42,7 @@ def execute(state, rules, request, advance, ending):
     if reason == "character_death" or (pc.get("injury") and
             dxd_injury.projection(pc["injury"])["status"] == "dead"):
         reason = "character_death"
-    elif reason is None and state["time"] >= rules["end"]:
+    elif state["time"] >= rules["end"]:
         reason = "horizon"
     elif reason is None:
         reason = "duration_reached"
