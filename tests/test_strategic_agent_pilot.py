@@ -25,7 +25,8 @@ class StrategicAgentPilotTests(unittest.TestCase):
             if prompt.startswith("Act as trusted Strategic GM. Draft"):
                 roles.append("draft")
                 return {"kind": "unilateral", "actions": {}}
-            data = json.loads(prompt.split("\n", 1)[1])
+            # GM guidance is multiline; the canonical packet is the final line.
+            data = json.loads(prompt.rsplit("\n", 1)[1])
             roles.append("gm")
             self.assertIn("contextual_direction", data)
             return {"exchange_id": data["exchange_id"], "interactions": [],
@@ -61,3 +62,43 @@ class StrategicAgentPilotTests(unittest.TestCase):
             self.assertEqual(result["status"], "failed")
             self.assertFalse((output / "month-01.json").exists())
             self.assertIn("inference_failure", (output / "private-trace.jsonl").read_text())
+
+    def test_chatgpt_relay_exports_only_current_role_and_requires_attestation(self):
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "private"
+            seen = []
+            def answer(label):
+                self.assertIn("Attest fresh isolated chat", label)
+                prompts = sorted((output / "relay").glob("*-prompt.txt"))
+                current = prompts[-1]
+                if not seen:
+                    self.assertIn("001-faction-bank", current.name)
+                    packet = json.loads(current.read_text().rsplit("\n", 1)[1])
+                    self.assertEqual(packet["actor"], "bank")
+                    self.assertNotIn("inc:league", json.dumps(packet))
+                    self.assertNotIn("contextual_direction", packet)
+                    response = {"packet_id": packet["packet_id"], "intent": None,
+                                "limits": [], "messages": []}
+                    current.with_name(current.name.replace("-prompt.txt", "-response.json")).write_text(
+                        json.dumps(response))
+                    seen.append(current.name)
+                    return "yes"
+                return "stop"
+
+            with patch.object(pilot, "complete_json") as local, patch.object(pilot, "endpoint") as endpoint:
+                result = pilot.run("ChatGPT test label", output, months=1,
+                                   source_revision="test", backend="chatgpt-relay",
+                                   input_fn=answer, display=lambda _: None)
+            local.assert_not_called()
+            endpoint.assert_not_called()
+            self.assertEqual(result["status"], "stopped")
+            self.assertEqual(result["completed_months"], 0)
+            self.assertEqual(result["backend"], "chatgpt-relay")
+            self.assertEqual(result["requested_calls"], 2)
+            trace = [json.loads(line) for line in (output / "private-trace.jsonl").read_text().splitlines()]
+            config = trace[0]
+            self.assertIsNone(config["temperature"])
+            self.assertIsNone(config["timeout_seconds"])
+            self.assertTrue(config["elapsed_time_includes_operator_relay"])
+            self.assertEqual(len([row for row in trace if row["kind"] == "inference_output"]), 1)
+            self.assertFalse((output / "month-01.json").exists())
