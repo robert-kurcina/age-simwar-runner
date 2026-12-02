@@ -23,6 +23,19 @@ python -m age_runtime.interfaces.strategic_agent_pilot \
 
 Use `--months 1` for a smoke run (distinct output directory) or `--months 3` for a short run. The pilot creates private trace and verified monthly checkpoints; intermediate round checkpoints are marked detached and are not committed intervals. Console is referee-only. Do not put artifacts in public git or deliver to a faction. Retain operator notes about factual/semantic concerns, manual edits, exact configured model/context and actual player-facing excerpts. If stopped, upload the private trace and last committed checkpoint for review; do not claim completed months from detached candidate states. No resume or C arm automation is provided here. Prioritize finding the first actual blocker.
 
+## ChatGPT alternative: supervised isolated-conversation relay
+
+No LM Studio or API key is needed for this explicit alternative backend:
+
+```bash
+python -m age_runtime.interfaces.strategic_agent_pilot \
+  --backend chatgpt-relay --model "YOUR_ACTUAL_CHATGPT_MODEL_LABEL" \
+  --source-revision "$(git rev-parse HEAD)" \
+  --months 1 --output pilot-v4d-chatgpt-01
+```
+
+The runner exports only the next role's exact prompt in a private relay directory and pauses. The trusted operator opens a fresh isolated ChatGPT conversation for that single prompt (disable cross-conversation memory, project context, custom instructions that disclose scenario information, and unrelated tools; do not reuse the GM chat for a faction). Copy only the named prompt, obtain a JSON reply, save the unedited JSON to the matching response path without code fences, and explicitly attest the transfer. Never upload the whole relay directory, private trace, or another role's packet. No programmatic ChatGPT invocation, remote API or automatic fallback occurs. The same native validation, consent, referee approval, trace and replay paths apply. Relay model selection and actual isolation are operator-attested, not independently verified; temperature, timeout, output token limits and token usage are not controlled by the runner, and elapsed time includes relay labor. Treat this as a distinct supervised ChatGPT feasibility configuration, not an equal-compute local-model arm or an automated independence guarantee. Stop on invalid responses or inability to isolate contexts; no substitution.
+
 ## Qualification matrix
 
 Hard failures: hidden information leaked, invalid or inferred consent, unsupported resource/authority, contradiction or lost obligation, duplicate spending, invalid time advance, altered/stale accepted proposal, replay mismatch, false result claim. Any material hard failure stops promotion; record exact role/window/evidence, reproduce negative control and minimally repair.
