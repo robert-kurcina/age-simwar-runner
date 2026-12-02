@@ -490,6 +490,7 @@ def options(state, rules):
         return result
     candidates = [a for a in rules["actions"] if (a.get("repeatable") or a["id"] not in state["used"])
                   and action_prerequisites(state, rules, a)
+                  and (not a.get("local_only") or a.get("location") == state["location"])
                   and continuity.reconsideration_allowed(state, a)
                   and ("spatial" in rules or not a.get("available_from") or state["time"] >= a["available_from"])
                   and (not a.get("available_until") or state["time"] < a["available_until"])
