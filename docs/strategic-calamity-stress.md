@@ -108,14 +108,18 @@ Keep the same frozen six-interval premise, opening facts, shared GM guidance, in
 | Order | Treatment | Question |
 |---|---|---|
 | III.H1s.1 | DONE — reported first overload run | Identify useful extremes and initial absurdity failures. |
-| III.H1s.2 | NEXT — independent seed, original pools and density | Does the observed pattern recur with a different draw? |
-| III.H1s.3 | Exceptional/absurd-heavy mix, same density | Is unusualness itself a problem, or does relevance dominate? |
-| III.H1s.4 | Opponent-facing calamities, same density and comparable cue mix | Do disruptions create strategic leverage rather than merely punish the player? |
-| III.H1s.5 | Causally connected developments, same attempted density | Does interdependence produce better decisions than unrelated coincidences? |
-| III.H1s.6 | Evidence review and tuning decision | Decide what to retain, reduce, defer or discard; compare to ordinary play. |
+| III.H1s.2 | Reported complete — independent seed, original pools and density | Does the observed pattern recur with a different draw? |
+| III.H1s.3 | Reported complete — exceptional/absurd-heavy mix, same density | Is unusualness itself a problem, or does relevance dominate? |
+| III.H1s.4 | Reported complete — opponent-facing calamities, same density and comparable cue mix | Do disruptions create strategic leverage rather than merely punish the player? |
+| III.H1s.5 | NEXT — causally connected developments, same attempted density | Does interdependence produce better decisions than unrelated coincidences? |
+| III.H1s.6 | Reciprocal initiative | [Harbor Compact R0/R1](strategic-reciprocal-initiative.md), no forced external draws. |
+| III.H1s.7 | Conditional combined treatment | Harbor Compact R2, precommitted external cues plus reciprocal initiative. |
+| III.H1s.8 | Evidence review and tuning decision | Decide what to retain, reduce, defer or discard; compare to ordinary play. |
 
 For .3 predeclare the altered eligible pools and seed. For .4 predeclare eligible affected-party policy; do not manufacture player benefits or guarantee opponent losses. For .5 predeclare a dependency-aware selection or composition rule; distinguish an independent new shock from a downstream consequence, and count both separately rather than inflate the number of independent calamities. No compulsory connection or retrospective causal invention. These are exploratory treatments, not a factorial experiment; changing cue mix, recipient or dependency policy changes the treatment. If interpretation is ambiguous, repeat a targeted pair with the same cue deck and vary only the relevant policy. Do not expand into an unbounded seed sweep.
 
 Across runs preserve the cue-level evidence contract above, distinguish attempted/admitted/blocked/deferred/unopened events, independent shocks from consequences, offered opportunities from feasible ones, consent from fulfillment, and player-initiated versus GM-attributed actions. Examine decision burden, leverage, cumulative coincidence, durable gains, opponent adaptation, persistent consequences, premature disclosures and agency violations. Capture representative actual briefings and decisions, not merely event summaries. Qualitative classifications are judgments, not automatic scores. A deliberately implausible conjunction is acceptable in this test; impossible setting capabilities and contradictory state are not.
 
 **Tuning gate:** after the bounded series, compare evidence and decide whether to adjust frequency, severity, unusualness, affected factions, release timing or dependency selection. Prefer GM guidance using existing Concern records. Only add runtime enforcement if a demonstrated failure cannot be addressed with existing authority and scoped state. Preserve quiet periods and context-sensitive selection as ordinary defaults. Resume the pending matched vanilla/state-only and fresh-LLM-context qualification after this bounded series; no new production event policy, historical scenario admission or independent-model qualification claim.
+
+Trials 2–4 are reported complete in conversation (not independently rerun here). Reported observations: merchant bargaining and linked institutional changes were useful; some cues were narrowed; strategically irrelevant human coincidences distracted; opponent-facing disruption enabled earned commercial gains but rivals adapted. Trial 4 reused trial 2's deck. These observations motivate the separate reciprocal-initiative experiment, not a causal conclusion or frequency optimum. The fixed 15-cue treatment applies to the Constantinople overload series only, not the Harbor Compact arms. No tuning until the revised consolidation gate.
