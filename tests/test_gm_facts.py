@@ -75,7 +75,8 @@ class GMFactTests(unittest.TestCase):
 
     def test_timing_projection_after_adjustment_and_lock(self):
         state = mythos.initial(SID, 27)
-        state = mythos.step(state, "wait:180")
+        state = mythos.step(state, "wait:120")
+        state = mythos.step(state, "wait:60")
         state = mythos.establish_step(state, {"dramatic_timing": {
             "clock": "lower_landing_failure", "seconds": -600,
             "basis": "Additional working load accelerates failure."}})
