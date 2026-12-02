@@ -12,14 +12,24 @@ from age_runtime.core import dxd_conditions, dxd_morale, dxd_commitment, dxd_inj
 from age_runtime.core import opportunity_latitude as latitude
 from age_runtime.core import participants as participant_profiles
 
+AUTHORIAL_PROSE = (
+    "Do not invent aphorisms, maxims, quotable compressions or polished generalizing conclusions in narration or dialogue. "
+    "Preserve only established authorial, cultural or character-specific sayings; literary strength is not an exception. "
+    "Let concrete lived events and character-bound speech carry meaning. Avoid manufactured scene buttons, interpretive echoes, "
+    "future-loaded portent, propositional beat compression and generic modern idiom. Use sustained varied syntax and appropriate "
+    "paragraph packing rather than default clipping or brevity. Do not invent symbolic actions, suppress authorized direct feeling, "
+    "or force tidy reconciliation. Privately revise local prose before release; no alteration of committed facts or player agency. "
+)
+
+
 def rendering_contract(state, rules=None):
     """Runtime-owned GM instruction; never sourced from scenario or memory."""
     if state["ending"]:
         return {"purpose": "terminal_epilogue", "version": 2,
-                "instruction": "Render only a grounded one-to-three-sentence terminal epilogue. No further gameplay. Distinguish this journey through an earned accomplishment, unresolved concern or witnessed consequence from the player-known history, when available. When ending.aftermath exists, select the most consequential earned outcome and actual remaining condition, not the highest score. Distinguish assistance, independent rescue, prevented harm, persistent Injury and incomplete knowledge; do not mistake a reduced Self Preserved score for moral failure. Death or catastrophic failure warrants brief closure, never post-death play. Respect incomplete evidence and voluntary withdrawal; no invented aftermath, new discoveries, promised rewards, assigned PC feelings or choices."}
+                "instruction": AUTHORIAL_PROSE + "Render only a grounded one-to-three-sentence terminal epilogue. No further gameplay. Distinguish this journey through an earned accomplishment, unresolved concern or witnessed consequence from the player-known history, when available. When ending.aftermath exists, select the most consequential earned outcome and actual remaining condition, not the highest score. Distinguish assistance, independent rescue, prevented harm, persistent Injury and incomplete knowledge; do not mistake a reduced Self Preserved score for moral failure. Death or catastrophic failure warrants brief closure, never post-death play. Respect incomplete evidence and voluntary withdrawal; no invented aftermath, new discoveries, promised rewards, assigned PC feelings or choices."}
     return {
         "purpose": "narrative_rendering", "version": 2,
-        "instruction": (
+        "instruction": AUTHORIAL_PROSE + (
             "When rendering for the player, write immersive literary prose, not a screenplay, dialogue transcript, "
             "sequence of stage directions or mechanical report. Braid action, setting, perception, dialogue, delivery "
             "and immediate response into cohesive paragraphs. Apply Paragraph Packing: keep sentences in the same lived "
