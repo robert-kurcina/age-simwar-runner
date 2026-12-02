@@ -1,4 +1,4 @@
-"""Private, interactive V4-D pilot; actual separate loopback model calls.
+"""Private, interactive V4-D pilot; loopback calls or supervised ChatGPT relay.
 
 The operator is a trusted referee, NOT the player. No unattended approval,
 fallback choices, synthetic results, or automatic economic adjudication.
@@ -33,19 +33,26 @@ def read_json(path):
 
 
 def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
-        source_revision, input_fn=input, display=print):
+        source_revision, backend="local", input_fn=input, display=print):
     """Start a new pilot from the frozen opening; no resume of old S5b."""
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model identifier required")
     if type(months) is not int or not 1 <= months <= MAX_MONTHS:
         raise ValueError("pilot horizon must be one to six months")
     source_revision = text_field(source_revision, 120)
-    endpoint(base)
+    if backend not in ("local", "chatgpt-relay"):
+        raise ValueError("unknown pilot inference backend")
+    if backend == "local":
+        endpoint(base)
     root = ROOT / "scenarios" / "qualification"
     scenario, initial = read_json(root / SCENARIO), read_json(root / OPENING)
     output = Path(output)
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
     trace_path = output / "private-trace.jsonl"
+    relay = output / "relay"
+    if backend == "chatgpt-relay":
+        relay.mkdir(mode=0o700)
+    call_number = 0
 
     def log(kind, **fields):
         with trace_path.open("a", encoding="utf-8") as stream:
@@ -55,15 +62,40 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
             os.fsync(stream.fileno())
 
     def call(role, prompt, limit):
+        nonlocal call_number
+        call_number += 1
         start = monotonic()
-        log("inference_input", role=role, prompt=prompt, max_tokens=limit)
+        log("inference_input", call_number=call_number, role=role, prompt=prompt,
+            backend=backend, max_tokens=limit if backend == "local" else None)
         try:
-            result = complete_json(prompt, model, base, 120, max_tokens=limit)
+            if backend == "local":
+                result = complete_json(prompt, model, base, 120, max_tokens=limit)
+            else:
+                stem = "%03d-%s" % (call_number, role.replace(":", "-"))
+                prompt_path = relay / (stem + "-prompt.txt")
+                response_path = relay / (stem + "-response.json")
+                prompt_path.write_text(prompt, encoding="utf-8")
+                display("PRIVATE RELAY: send ONLY " + str(prompt_path) +
+                        " to a fresh isolated ChatGPT conversation using " + model +
+                        ". No other prompts, history, memory, project files or tools. "
+                        "Save the exact JSON reply (without Markdown fences) to " +
+                        str(response_path) + ".")
+                answer = input_fn(
+                    "Attest fresh isolated chat and exact response saved [yes/stop]: ").strip()
+                log("relay_attestation", call_number=call_number, role=role,
+                    operator_response=answer, prompt_path=prompt_path.name,
+                    response_path=response_path.name,
+                    independence="operator-attested; not machine verified")
+                if answer != "yes":
+                    raise PilotStop("ChatGPT relay not attested")
+                if response_path.stat().st_size > 1048576:
+                    raise ValueError("relay response too large")
+                result = read_json(response_path)
         except Exception as exc:
-            log("inference_failure", role=role, error=str(exc),
+            log("inference_failure", call_number=call_number, role=role, error=str(exc),
                 elapsed_seconds=round(monotonic() - start, 3))
             raise
-        log("inference_output", role=role, response=result,
+        log("inference_output", call_number=call_number, role=role, response=result,
             elapsed_seconds=round(monotonic() - start, 3))
         return result
 
@@ -87,12 +119,17 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     runner.verify_checkpoint(scenario, state)
     all_actors = sorted(scenario["actors"])
     log("configuration", arm="V4-D", source_revision=source_revision,
-        model=model, base=base, temperature=0, timeout_seconds=120,
+        model=model, backend=backend, base=base if backend == "local" else None,
+        temperature=0 if backend == "local" else None,
+        timeout_seconds=120 if backend == "local" else None,
+        inference_independence=("separate stateless loopback requests" if backend == "local"
+                                else "operator-attested separate ChatGPT conversations"),
+        elapsed_time_includes_operator_relay=backend == "chatgpt-relay",
         months=months, actor_ids=all_actors, player=PLAYER,
         scenario_digest=runner.digest(scenario), opening_digest=runner.digest(initial),
         opening_revision=runner.digest(state), max_rounds=cycle.MAX_ROUNDS,
         operator_role="trusted referee; isolated model is proxy player",
-        token_telemetry="not provided by existing adapter")
+        token_telemetry="not available from pilot adapter")
     runner.save(output / "month-00.json", state)
     completed = 0
     status = "pilot_horizon"
@@ -256,6 +293,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         raise
     finally:
         result = {"status": status, "completed_months": completed,
+                  "backend": backend, "requested_calls": call_number,
                   "last_committed_revision": runner.digest(state),
                   "campaign_terminal": state["minute"] >= scenario["end_minute"],
                   "classification": "experimental V4-D feasibility, not causal or AAA qualification"}
@@ -266,14 +304,16 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True)
+    parser.add_argument("--model", required=True,
+                        help="Exact local model ID or operator-attested ChatGPT model label")
+    parser.add_argument("--backend", choices=("local", "chatgpt-relay"), default="local")
     parser.add_argument("--base", default="http://127.0.0.1:1234/v1")
     parser.add_argument("--months", type=int, default=6, choices=range(1, MAX_MONTHS + 1))
     parser.add_argument("--source-revision", required=True, help="Record the actual checked-out revision")
     parser.add_argument("--output", required=True, type=Path, help="New PRIVATE output directory")
     args = parser.parse_args(argv)
     result = run(args.model, args.output, base=args.base, months=args.months,
-                 source_revision=args.source_revision)
+                 source_revision=args.source_revision, backend=args.backend)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "pilot_horizon" else 1
 
