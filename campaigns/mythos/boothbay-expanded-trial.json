@@ -2253,7 +2253,7 @@
       "grant": [
         "passenger_family_known"
       ],
-      "discovery": "Miriam Porter and her young daughter Nell are waiting to collect a parcel from an arriving boat. Miriam has no connection to the fishermen's unusual catch; Nell is more interested in the gulls than the water."
+      "discovery": "Miriam Porter and her young daughter Nell have come to collect a parcel from a delayed boat. They plan to wait near the passenger gangway. Miriam has no connection to the fishermen's unusual catch; Nell is more interested in the gulls than the water."
     },
     {
       "id": "escort_passenger_family",
@@ -2292,7 +2292,7 @@
       "grant": [
         "passenger_child_seen"
       ],
-      "discovery": "A porter has reached Nell on the ledge beside the fallen gangway. Miriam calls to her from the upper steps. A crew is arranging a boat rescue. From the intact steps, a line could be prepared with help; the broken span offers a much quicker but dangerous way to reach them."
+      "discovery": "A porter has reached the child on the ledge beside the fallen gangway. Her mother introduces herself as Miriam Porter and calls to her daughter Nell from the upper steps. A crew is arranging a boat rescue. From the intact steps, a line could be prepared with help; the broken span offers a much quicker but dangerous way to reach them."
     },
     {
       "id": "coordinate_passenger_rescue",
@@ -2327,7 +2327,7 @@
     },
     {
       "id": "learn_passenger_reunion",
-      "label": "Ask the crew how Miriam and Nell fared",
+      "label": "Ask the crew how the separated family fared",
       "location": "Harbor Docks",
       "local_only": true,
       "minutes": 3,
@@ -2339,7 +2339,7 @@
       "grant": [
         "passenger_reunion_known"
       ],
-      "discovery": "The crew confirms that Miriam and Nell were reunited and the porter reached safety. They have left the damaged landing for shelter. No medical prognosis has been established."
+      "discovery": "The crew confirms that Miriam Porter and her daughter Nell were reunited and the porter reached safety. They have left the damaged landing for shelter. No medical prognosis has been established."
     },
     {
       "id": "learn_passenger_injury",
@@ -5091,7 +5091,7 @@
       "grant": [
         "passenger_child_injured"
       ],
-      "observation": "The porter calls for medical help after a surge reaches the ledge. Nell has been hurt. From the upper steps her injuries cannot be assessed.",
+      "observation": "The porter calls for medical help after a surge reaches the ledge. The child has been hurt. From the upper steps her injuries cannot be assessed.",
       "visibility": {
         "locations": [
           "Harbor Docks"
@@ -5112,7 +5112,7 @@
       "grant": [
         "passenger_child_safe"
       ],
-      "observation": "The boat crew brings the child and porter onto the upper steps. Miriam takes Nell into her arms. An attendant helps them toward shelter.",
+      "observation": "The boat crew brings the child and porter onto the upper steps. The mother takes her daughter into her arms. An attendant helps them toward shelter.",
       "visibility": {
         "locations": [
           "Harbor Docks"
@@ -6150,7 +6150,7 @@
           "description": "Risk the broken span to reach the stranded child and porter immediately",
           "test": {
             "attribute": "REF",
-            "tn": 13,
+            "tn": 10,
             "significance": "important",
             "decision": true,
             "narrative": true
