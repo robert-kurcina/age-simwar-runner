@@ -1,0 +1,87 @@
+{
+  "story_config": {
+    "title": "The Water at Edith's Door",
+    "version": "p1b-family-emergency-v1",
+    "setting": {
+      "time_period": "1927",
+      "date_range": "October 24, 1927",
+      "location": "Fictional coastal settlement, Maine region",
+      "atmosphere": "Family emergency, precarious livelihood, strained local trust and unfamiliar coastal biology."
+    },
+    "protagonist": {
+      "role": "Relief worker",
+      "background": "Ruth Bennett, a relief worker visiting from outside the settlement, is Edith Shaw's younger sister and Alice's aunt. She has come to help her family and has first aid supplies; she has no station assignment. Her feelings, promises and priorities remain player-owned.",
+      "starting_inventory": [
+        "First aid supplies"
+      ],
+      "default_attributes": {},
+      "default_traits": {}
+    },
+    "antagonists": {
+      "primary_threat": "Drainage obstruction and rising water; independent animal foraging.",
+      "key_npcs": [
+        {
+          "name": "Thomas Mercer",
+          "role": "Station foreperson",
+          "motivation": "Protect the station crew and evacuate his son; distrust outside volunteers interfering with machinery or making promises he must fulfill.",
+          "secret": "No additional secret established.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Deep-set brown eyes, graying hair at the temples, a lined forehead and square jaw.",
+            "behavior": "Often checks the position of tools before answering; economical gestures when explaining work. Tends to face the person he is addressing.",
+            "speech": "Practical station-work vocabulary, measured phrasing, restrained local English influence; no phonetic caricature. May become concise when time is short.",
+            "presentation": "Workmanlike grooming and clothing preferences; actual clothing and equipment must come from established scene state."
+          }
+        },
+        {
+          "name": "Arthur Pike",
+          "role": "Maintenance assistant",
+          "motivation": "Keep employment and avoid deep water; curious about Ruth but unwilling to jeopardize his standing with Mercer.",
+          "secret": "No additional secret established.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Long narrow face, dark straight hair, a small gap between the upper front teeth.",
+            "behavior": "Sometimes glances toward the person responsible for a task before volunteering an opinion; quick, precise hand movements.",
+            "speech": "Informal conversational English, shorter questions and occasional self-correction. More exact when discussing familiar work.",
+            "presentation": "Practical work clothes where established; does not automatically carry tools or equipment."
+          }
+        },
+        {
+          "name": "Edith Shaw",
+          "role": "Resident",
+          "motivation": "Protect Alice and preserve the sewing orders and materials on which household income depends; loves Ruth but resents being treated as helpless.",
+          "secret": "No additional secret established.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Brown hair, hazel eyes, oval face, fine lines beside the eyes.",
+            "behavior": "Often smooths the edge of a sleeve or folds her hands while considering a decision; direct attention to personal practical concerns.",
+            "speech": "Clear conversational English, deliberate when discussing household responsibilities; occasional understated humor. No prescribed emotion or compliance.",
+            "presentation": "Prefers neat practical clothing; current garments, possessions and condition remain scene-dependent."
+          }
+        },
+        {
+          "name": "Alice Shaw",
+          "role": "Resident helping at refuge",
+          "motivation": "Help the refuge and protect mother and aunt; wants Edith to leave before the workroom floods but fears loss of her mother's livelihood.",
+          "secret": "Already at refuge at opening; no knowledge of Edith's later movement until communicated or witnessed.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Dark brown hair, gray-green eyes, softly angular face and a small chin.",
+            "behavior": "Tends to turn toward a speaker, with expressive hands when explaining something; sometimes pauses to look at familiar surroundings.",
+            "speech": "Conversational local English influence, direct questions and comparatively quick phrasing; may become more thoughtful on personally meaningful subjects.",
+            "presentation": "Ordinary practical clothing preferences appropriate to the setting; no automatic blanket, bag or other possession."
+          }
+        }
+      ]
+    },
+    "dramatic_guidance": {
+      "pivoton": "Ruth has family at risk and is new to the station personnel. Alice and Edith can initiate conversations, disagree, ask favors or decline help. Mercer and Pike act for their own reasons. Ruth chooses her commitments. Earn trust through actual consequential conduct, not automatic cooperation.",
+      "scope": "Prospective authored family-emergency contrast, adapted from Last Dry Road relief; qualification pending.",
+      "spectacle": "A fixed morning exposure of existing extensive wet colonies is perceptible from the refuge overlook; not caused by the pump and not a new growth event. Establish scale through familiar landmarks, ordinary human reactions and practical decisions. Local repair remains meaningful. Alice is an independent adult with a separate location and objective; do not assume knowledge or reunion. Let relationships develop through actual encounters, assistance and voluntary choices. No forced emotion or regional catastrophe. A partially detached pre-existing mat is caught at the outer landing; incoming water eventually frees it into the landing approach. A station worker may secure the already installed retaining gear from dry footing, or intentionally release the mat early using the same authorized equipment. Relief workers can warn residents and prepare an alternate delivery point, not operate the gear. Distinguish averted release, earlier release, natural release and mitigated landing loss. No injury or regional spread inferred. Edith's sewing materials are at risk in the low workroom independently of the outer landing obstruction. The family predicament can continue even if a particular loss is prevented."
+    }
+  }
+}

@@ -2449,6 +2449,31 @@
         }
       },
       "pivoton_experience": "unrestrained_v1"
+    },
+    {
+      "id": "water-at-ediths-door",
+      "title": "The Water at Edith's Door",
+      "file": "water-at-ediths-door.json",
+      "rules": "water-at-ediths-door-trial.json",
+      "status": "trial",
+      "designation": "Prospective family emergency and guarded outsider contrast; qualification pending",
+      "spotlight_target": 12,
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "clock_response_windows": [
+        "mat_release",
+        "landing_loss",
+        "workroom_flood"
+      ],
+      "compulsory_fear": {
+        "safety": {
+          "High Road Refuge": {}
+        },
+        "nervous_all_tests": true
+      },
+      "pivoton_experience": "unrestrained_v1"
     }
   ],
   "setting": "Fear!"

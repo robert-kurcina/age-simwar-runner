@@ -46,6 +46,7 @@ class MythosTrialTests(unittest.TestCase):
                 "boothbay-integrated-s36-dxd-pivoton-extreme",
                 "boothbay-integrated-s36-dxd-pivoton-pulp",
                 "boothbay-integrated-s36-dxd-pivoton-unrestrained",
+                "water-at-ediths-door",
             ],
         )
         self.assertEqual([s["id"] for s in c["sarna-len"]["scenarios"]], ["seal-beneath-city", "seal-beneath-city-s24", "seal-beneath-city-s24-dxd-cumulative"])
