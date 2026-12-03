@@ -88,6 +88,22 @@ def _load_catalog(sid):
         rules["ending_text"]["limit"] = (
             "This experimental Story has reached its execution limit; "
             "unresolved events remain unresolved.")
+    if "native_physical_activation" in entry:
+        # Reviewed prospective PC-only profile. Do not rebind legacy checkpoints
+        # or silently supply missing Bodypoint adjustments for other actors.
+        activation = entry["native_physical_activation"]
+        body = rules.get("dxd", {}).get("body_profiles", {}).get("pc")
+        if (not isinstance(activation, dict)
+                or set(activation) != {"pc_bodypoint_adjustment"}
+                or type(activation["pc_bodypoint_adjustment"]) is not int
+                or rules.get("resolution") != "dxd"
+                or not rules.get("activity") or not rules.get("narrative_establishment")
+                or not isinstance(body, dict) or "bodypoint_adjustment" in body
+                or any(key in rules for key in ("native_injury", "native_injury_lifecycle", "native_hitpoints"))
+                or entry.get("injury_accounting") != "cumulative_v1"):
+            raise ValueError("invalid reviewed native physical activation")
+        body["bodypoint_adjustment"] = activation["pc_bodypoint_adjustment"]
+        rules.update(native_injury=True, native_injury_lifecycle=True, native_hitpoints=True)
     if "injury_accounting" in entry:
         if (entry["injury_accounting"] != "cumulative_v1"
                 or not rules.get("native_injury") or not rules.get("native_injury_lifecycle")):
