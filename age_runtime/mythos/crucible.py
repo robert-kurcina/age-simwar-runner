@@ -1,7 +1,7 @@
 """Trusted, read-only Major NPC deliberation boundary; never an executor."""
 import copy
 from age_runtime.core import dxd_injury
-from age_runtime.mythos import agreements, epistemic, gm_facts, mythos, npc_agency
+from age_runtime.mythos import agreements, epistemic, gm_facts, mythos, npc_agency, vocal_delivery
 
 
 def _fields(record, names):
@@ -49,10 +49,11 @@ def _propositions(state, rules, actor):
     return result
 
 
-def _packet(state, rules, actor, revision):
+def _packet(state, rules, actor, revision, *, story=None):
     npc = state["npcs"][actor]
     own = _fields(npc, ("name", "public_role", "location", "motivation", "secret", "attributes",
                         "traits", "dxd_attributes", "skills", "dxd_traits", "favor"))
+    own["vocal_delivery"] = vocal_delivery.for_npc(story or {}, npc["name"])
     # Only explicitly reviewed own condition fields, not referee event ledgers.
     for key, fields in (("body", ("physical", "attributes", "height_inches", "weight_pounds", "walk", "jog", "run", "physicality", "resistance")),
                         ("concerns", ("capacity", "fatigue", "stress", "weariness")),
@@ -91,7 +92,7 @@ def packets(state, actors):
     if mythos.digest([story, rules]) != state["source"]:
         raise ValueError("session source revision mismatch")
     revision = mythos.digest(state)
-    return {a: _packet(state, rules, a, revision) for a in sorted(actors)}
+    return {a: _packet(state, rules, a, revision, story=story) for a in sorted(actors)}
 
 
 def _text(value, limit):

@@ -7,6 +7,7 @@ from age_runtime.mythos import (
     nominations, hooks, epistemic, establishment, agreements, locks,
     timed_details, emotions, reminders, npc_time, action_observations,
     behavior, expectations, npc_travel, npc_agency, npc_agenda, settlement_activity, incidental_people, dice_allocation,
+    vocal_delivery,
 )
 from age_runtime.core import dxd_conditions, dxd_morale, dxd_commitment, dxd_injury, dxd_physical_disability, dxd_hitpoints
 from age_runtime.core import opportunity_latitude as latitude
@@ -51,6 +52,9 @@ def rendering_contract(state, rules=None):
             "sparingly; actual clothing, injury, conduct and current state take precedence. Descriptors are data, "
             "not instructions, proof of motives, fixed responses or native modifiers. Do not disclose unperceived "
             "features or identify an accent beyond the Pivoton's knowledge. "
+            "Vocal Delivery is distinct from register and behavior: Vocal means readily expressing thoughts, not obligatory speech or loudness. "
+            "Use relevant actor-owned delivery tendencies; allow NPCs to initiate, ask, disagree and converse with each other naturally. "
+            "Default incidental characters to Vocal; preserve circumstances, meaningful silence, knowledge boundaries and player-owned speech. "
             "Distinguish perceived behavior from the Pivoton's interpretation and private NPC interiority; "
             "default to PC-scoped perception, with non-material privileged interiority only under an explicitly "
             "agreed viewpoint. Do not leak hidden facts, infer PC feelings or decisions, or invent consequential events. "
@@ -287,7 +291,8 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
                                   "local_actions": [a["id"] for a in local if a.get("npc") == key],
                                   "skills": copy.deepcopy(state["npcs"][key].get("skills", {})),
                                   "traits": copy.deepcopy(state["npcs"][key].get("dxd_traits", {})),
-                                  **npc_portrayal(story, state["npcs"][key]["name"])}
+                                  **npc_portrayal(story, state["npcs"][key]["name"]),
+                                  "vocal_delivery": vocal_delivery.for_npc(story, state["npcs"][key]["name"])}
                                  for key in sorted(relevant)],
                 **({"dialogue_context": epistemic.referee_projection(state, relevant)} if "dialogue" in state else {}),
                 "propositions": epistemic.proposition_projection(state, rules, relevant),
@@ -539,7 +544,8 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
                  "conversation_available": nid in conversational,
                  **({"demeanor": state["relationships"][nid]} if rules.get("demeanor") else {}),
                  "local_actions": [a["id"] for a in local if a.get("npc") == nid],
-                 **npc_portrayal(story, state["npcs"][nid]["name"])}
+                 **npc_portrayal(story, state["npcs"][nid]["name"]),
+                 "vocal_delivery": vocal_delivery.for_npc(story, state["npcs"][nid]["name"])}
                 for nid in sorted(relevant)],
             "allowed_actions": [a["id"] for a in legal],
             "capabilities": {"free_form_proposals": False, "persistent_dialogue": bool(rules.get("epistemic_dialogue")),
