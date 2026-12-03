@@ -374,6 +374,45 @@
         "pc_bodypoint_adjustment": 0
       },
       "injury_accounting": "cumulative_v1"
+    },
+    {
+      "id": "ram-island-revised-s24-dxd-cumulative",
+      "title": "The Keeper at Ram Island — native physical consequences",
+      "file": "ram-island-revised.json",
+      "rules": "ram-island-revised-trial.json",
+      "status": "trial",
+      "designation": "Reviewed provisional PC-only physical activation; explicit zero Bodypoint adjustment",
+      "spotlight_target": 24,
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1"
+    },
+    {
+      "id": "castine-revised-s24-dxd-cumulative",
+      "title": "The Salt-Stained Silence — native physical consequences",
+      "file": "castine-revised.json",
+      "rules": "castine-revised-trial.json",
+      "status": "trial",
+      "designation": "Reviewed provisional PC-only physical activation; explicit zero Bodypoint adjustment",
+      "spotlight_target": 24,
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1"
+    },
+    {
+      "id": "last-dry-road-relief-s24-dxd-cumulative",
+      "title": "The Last Dry Road — Ruth — native physical consequences",
+      "file": "last-dry-road-relief.json",
+      "rules": "last-dry-road-relief-trial.json",
+      "status": "trial",
+      "designation": "Reviewed provisional PC-only physical activation; explicit zero Bodypoint adjustment",
+      "spotlight_target": 24,
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1"
     }
   ],
   "setting": "Fear!"
