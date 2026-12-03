@@ -38,6 +38,19 @@ def _pool(base, bonus, penalty, favor):
         raise ValueError("dice pool exceeds runner limit")
     return base + favor, net
 
+def _flatten_opposed(ac, an, tc, tn):
+    """Cancel opposing like-type dice after within-pool Modifier cancellation."""
+    cancel_base = min(ac - 2, tc - 2)
+    ac -= cancel_base
+    tc -= cancel_base
+    if an * tn > 0:
+        cancel = min(abs(an), abs(tn))
+        sign = 1 if an > 0 else -1
+        an -= sign * cancel
+        tn -= sign * cancel
+    return ac, an, tc, tn
+
+
 def _roll(rng, base, net, dm):
     # Stable ties preserve base dice for bonuses, modifier dice for penalties.
     dice = [rng.randint(1, 6) for _ in range(base + abs(net))]
@@ -110,11 +123,7 @@ def opposed(seed, *, active_raw, target_raw, active_is_pc=False, target_is_pc=Fa
                                target_player_controlled=target_player_controlled)
     ac, an = _pool(2 + _int(active_drama, "Drama dice", 0), active_bonus, active_penalty, active_favor)
     tc, tn = _pool(2, target_bonus, target_penalty, target_favor)
-    if an * tn > 0:
-        cancel = min(abs(an), abs(tn))
-        sign = 1 if an > 0 else -1
-        an -= sign * cancel
-        tn -= sign * cancel
+    ac, an, tc, tn = _flatten_opposed(ac, an, tc, tn)
     rng = Random(seed)
     a = _roll(rng, ac, an, attribute_dm(active_raw) + _int(active_dm, "active modifier"))
     b = _roll(rng, tc, tn, attribute_dm(target_raw) + _int(target_dm, "target modifier"))
