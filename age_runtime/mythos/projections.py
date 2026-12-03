@@ -353,7 +353,13 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     if "medical_supplies" in state:
         packet["referee"]["medical_supplies"] = copy.deepcopy(state["medical_supplies"])
     if not state["ending"] and "dramatic_guidance" in story:
-        packet["referee"]["dramatic_guidance"] = copy.deepcopy(story["dramatic_guidance"])
+        guidance = copy.deepcopy(story["dramatic_guidance"])
+        from age_runtime.mythos import pivoton_experience
+        if pivoton_experience.unrestrained(rules):
+            # These two scenario fields are creative advice, not setting truth.
+            guidance["pivoton"] = "Make independent ambitions and extraordinary events personally consequential to the Pivoton."
+            guidance["literary"] = "Realize the unrestrained creative mandate in vivid, emotionally expressive pulp fiction."
+        packet["referee"]["dramatic_guidance"] = guidance
     if not state["ending"] and "zoological_context" in story:
         ecology = story["regional_ecology"]
         relevant_species = [key for key in ecology["active_species"]

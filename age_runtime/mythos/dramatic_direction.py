@@ -191,4 +191,6 @@ def projection(state, rules, packet):
             "Expose the Pivoton to actual varied personal risk, including unforeseen external Events. "
             "Explain perceivable stakes before voluntary risk, apply native resolution and carry actual consequences forward."
         ]
+    if pivoton_experience.unrestrained(rules):
+        result["consequential_risk"]["guidance"] = [pivoton_experience.UNRESTRAINED_RISK]
     return copy.deepcopy(result)

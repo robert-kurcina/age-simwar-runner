@@ -67,3 +67,45 @@ class PivotonExperienceTests(unittest.TestCase):
         self.assertEqual(pivoton_experience.direction(old_rules), pivoton_experience.GM_DIRECTION)
         mythos.verify(old)
         mythos.verify(state)
+
+    def test_unrestrained_replaces_advisory_prompts_and_keeps_authority(self):
+        sid = "boothbay-integrated-s36-dxd-pivoton-unrestrained"
+        previous = "boothbay-integrated-s36-dxd-pivoton-pulp"
+        story, rules = mythos.load(sid)
+        old_story, old_rules = mythos.load(previous)
+        self.assertEqual(story, old_story)
+        self.assertEqual({k:v for k,v in rules.items() if k != "pivoton_experience"},
+                         {k:v for k,v in old_rules.items() if k != "pivoton_experience"})
+        state, old = mythos.initial(sid, 42), mythos.initial(previous, 42)
+        self.assertEqual(state["dxd"], old["dxd"])
+        self.assertNotEqual(state["source"], old["source"])
+        before = copy.deepcopy(state)
+        for compact in (False, True):
+            gm = mythos.gm_context(state, compact=compact)
+            review = gm["referee"]["dramatic_direction_review"]
+            self.assertEqual(review["procedure"], [pivoton_experience.UNRESTRAINED_DIRECTION])
+            self.assertEqual(review["questions"], [])
+            self.assertEqual(review["consequential_risk"]["guidance"], [pivoton_experience.UNRESTRAINED_RISK])
+            self.assertIn("Make victories exhilarating", gm["rendering_contract"]["instruction"])
+            self.assertIn("Do not invent aphorisms", gm["rendering_contract"]["instruction"])
+            guidance = gm["referee"]["dramatic_guidance"]
+            self.assertNotEqual(guidance["literary"], story["dramatic_guidance"]["literary"])
+            for key in story["dramatic_guidance"]:
+                if key not in ("pivoton", "literary"):
+                    self.assertEqual(guidance[key], story["dramatic_guidance"][key])
+            self.assertEqual(gm["referee"]["native_adjudication_authority"],
+                             mythos.gm_context(old, compact=compact)["referee"]["native_adjudication_authority"])
+            self.assertNotIn("wildly entertaining", json.dumps(gm["player_surface"]))
+        packet = crucible.packets(state, ["vane"])["vane"]
+        prompt = crucible_local.actor_prompt(packet)
+        self.assertEqual(prompt, pivoton_experience.UNRESTRAINED_ACTOR + json.dumps(packet, ensure_ascii=False, sort_keys=True))
+        self.assertNotIn("hale-patient", prompt)
+        response = {"packet_id":packet["packet_id"], "intent":"Demand a commitment from the reporter."}
+        report = crucible_local.review(state, ["vane"], {"vane":response})
+        self.assertEqual(report["guidance"], pivoton_experience.UNRESTRAINED_DIRECTION)
+        self.assertEqual(crucible.reassessment(state)["guidance"], report["guidance"])
+        self.assertEqual(state, before)
+        self.assertIn("weirdness belongs", pivoton_experience.direction(old_rules))
+        self.assertIn("Waiting, withdrawal", crucible_local.actor_prompt(crucible.packets(old, ["vane"])["vane"]))
+        mythos.verify(state)
+        mythos.verify(old)
