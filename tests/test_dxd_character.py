@@ -247,3 +247,68 @@ class DXDCharacterTests(unittest.TestCase):
             recovery_rate=base["recovery_rate"]+1))
         self.assertIn("drama", pc)
         self.assertEqual(pc["favor"], rules["dxd"]["favor"]["initial"])
+
+    def test_current_ordered_gaits_and_sprint(self):
+        self.assertEqual(c.movement_gaits(60, 1), (8, 11, 14))
+        self.assertEqual(c.movement_gaits(30, 2), (6, 9, 13))
+        self.assertEqual(c.movement_gaits(50, 0, sprint=3), (7, 10, 16))
+        self.assertEqual(c.movement_gaits(50, -3, mov_adjustment=-2), (7, 8, 9))
+        self.assertEqual(c.movement_gaits(50, 0, somaform_move=2), (9, 12, 15))
+        self.assertEqual(c.movement_gaits(50, -8, mov_adjustment=-5), (4, 5, 6))
+        raw = dict.fromkeys(c.ROLLED, 7)
+        body = {"stature": 50, "build": 50, "trade": "Service",
+                "affinity": "INT", "attribute_rolls": raw}
+        legacy = c.derive(raw, body)
+        prof = {"skills": {"Sprint": 3}, "traits": {"Sprint X > Bipedal": 3}}
+        derived = c.derive(raw, body, property_rules=c.CURRENT_HUMAN_RULES,
+                           proficiencies=prof)
+        self.assertEqual((derived["walk"], derived["jog"], derived["run"]), (7, 10, 14))
+        self.assertEqual(derived["attributes"]["MOV"], 14)
+        self.assertEqual(c.derive(raw, body, proficiencies=prof), legacy)
+        with self.assertRaises(ValueError):
+            c.derive(raw, body, property_rules=c.CURRENT_HUMAN_RULES,
+                     proficiencies={"traits": {"Sprint": 10}})
+
+    def test_current_human_limits_and_activity_clock(self):
+        from age_runtime.core import dxd_conditions
+        for fort, turns in ((1, 1), (4, 1), (7, 3), (10, 6),
+                            (13, 12), (16, 25), (19, 50)):
+            self.assertEqual(c.current_human_gasp_limit_turns(fort), turns)
+        self.assertEqual(c.human_gasp_limit_turns(7), 38)
+        raw = dict.fromkeys(c.ROLLED, 7)
+        body = {"stature": 50, "build": 50, "trade": "Wizard",
+                "affinity": "INT", "attribute_rolls": raw}
+        current = c.derive(raw, body, property_rules=c.CURRENT_HUMAN_RULES,
+                           proficiencies={"traits": {"v-Infatigible": 3}})
+        self.assertEqual(current["physical"]["gasp_limit_turns"], 3)
+        self.assertEqual(current["physical"]["sleep_limit_hours"], 26)
+        attrs = current["attributes"]
+        concerns = dxd_conditions.initial(attrs)
+        clock = dxd_conditions.activity_initial(attrs, property_rules=c.CURRENT_HUMAN_RULES,
+                                                infatigible=3)
+        self.assertEqual(clock["limit_seconds"], 26 * 3600)
+        concerns["stress"] = concerns["capacity"]["resilience"]
+        concerns["weariness"] = concerns["capacity"]["endurance"]
+        dxd_conditions.refresh_sleep_limit(concerns, clock, attrs)
+        self.assertEqual(clock["limit_seconds"], 24 * 3600)
+        with self.assertRaises(ValueError):
+            c.current_human_sleep_limit_hours(7, infatigible=10)
+
+    def test_current_profile_initialization_preserves_historical_selection(self):
+        story, rules = mythos.load("boothbay")
+        baseline = mythos.initial("boothbay", 42)
+        revised = copy.deepcopy(rules)
+        revised["dxd"]["body_profiles"]["pc"]["property_rules"] = c.CURRENT_HUMAN_RULES
+        state = mythos._initial("boothbay", 42, story, revised)
+        self.assertNotEqual(baseline["source"], state["source"])
+        pc = state["dxd"]
+        self.assertEqual(pc["attributes"]["MOV"], pc["body"]["run"])
+        self.assertLess(pc["body"]["walk"], pc["body"]["jog"])
+        self.assertLess(pc["body"]["jog"], pc["body"]["run"])
+        self.assertEqual(pc["body"]["physical"]["gasp_limit_turns"],
+                         c.current_human_gasp_limit_turns(pc["attributes"]["FOR"]))
+        self.assertEqual(pc["activity"]["property_rules"], c.CURRENT_HUMAN_RULES)
+        self.assertEqual(pc["activity"]["limit_seconds"],
+                         pc["body"]["physical"]["sleep_limit_hours"] * 3600)
+        self.assertEqual(mythos.initial("boothbay", 42), baseline)
+        mythos.verify(baseline)
