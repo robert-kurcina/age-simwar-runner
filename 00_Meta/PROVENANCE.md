@@ -167,3 +167,7 @@ Author reiterates removal of invented aphorisms and habitual LLM prose signature
 ### 2026-12-02 — DXD severity D1 source-parity correction
 
 Author directs heightened Fear! play with canonical DXD consequences, not merely more dramatic description. [D1 qualification](../docs/narrative-dxd-severity-qualification.md) introduces source-pinned cumulative Bodypoint accounting, retaining legacy replay and existing lifecycle authority. 29 focused archived tests passed; five retained checkpoints verified unchanged; current-main CI pending. Paused severity run at iteration 15 remains frozen. D2 environmental Damage is NEXT, with D3 exposure/exertion and conditional D4 lasting Disability; R1 remains P0 before extended experiential certification. No raw Damage or localized severity claimed, no forced injury, no Strategic or vanilla change.
+
+### 2026-12-02 — D2a hard-ground fall Damage
+
+[Severity qualification](../docs/narrative-dxd-severity-qualification.md) D2a adds reviewed unarmored hard-ground fall Damage as an experimental branch of existing fact-linked native adjudication on cumulative_v1 only. 32 focused local tests pass, exact tested code/test blobs verified, all five prior Boothbay checkpoints replay unchanged. Explicit partial scope: reduced-effective-HP Stun Alert and Delay/temporary hindrance handling unresolved; D2b is NEXT before full environmental qualification. No claim of full collision/armor rules, independent gameplay or literary improvement. Preserve R1, D3, conditional D4 and D5; no vanilla/Strategic change.
