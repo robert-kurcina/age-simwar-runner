@@ -1,0 +1,33 @@
+# XP Extreme — seven-Spotlight qualification and original-speech contest repair
+
+2026-12-03. #635 merged at 7b9ca1212cdeb926ead7d7869dcfa964a492e399. CI unavailable. Offline runtime reconstructed from verified #632 archive plus exact #633–635 overlays. This is one assistant manually role-playing actors and the Pivoton, mediating the actual engine, not separate model inference or human play. Seed 42 fixed; no seed search or roll changes. First attempt's driver skipped a rescue when successive event response windows interrupted waits. Retained that first attempt privately; corrected the driver to recheck and respond at each actual interruption and reran from identical seed/source. No claim of blind or independent comparative evaluation.
+
+## Actual seven completed Spotlights
+
+| Spotlight | Interval | Committed developments | Stress points at close | Injury at close |
+|---|---|---|---:|---:|
+| 1 | 08:00–08:25 | Meet Miriam and Nell; Eleanor and Gilman travel independently to docks; personal appeal; catch access | 0 | 0 |
+| 2 | 08:25–08:45 | Vane and Gilman dispute livelihood; actual anomalous catch observation and passed Shock; reporter refuses silence | 0 | 0 |
+| 3 | 08:45–09:25 | GM establishes medical-office summons; reporter chooses medical anomaly; Hale account protects patient's identity | 0 | 0 |
+| 4 | 09:25–09:42 | Return to docks; object examination interrupted by collapse at 09:40; Vane demands aid; worker rescue fails margin −1 | 1 | 0 |
+| 5 | 09:42–10:00 | Gangway fails, child cut off; fast crossing fails margin −7, Injury 6, failed Fear Test; coordinated rescue succeeds before child injury | 7 | 6 |
+| 6 | 10:00–10:25 | Worker death confirmed, Shock passes; Vane confronts Gilman and requests household relief; Gilman returns to Town Hall | 7 | 6 |
+| 7 | 10:25–12:25 | Croft seeks endorsement; confidential catch shared, referral and breach established, reporter confronts Croft; relief referral received, catch/object removed | 9 | 6 |
+
+Final 25 native Turns, 61 committed history entries, 9 manual reassessment cycles, 62 consulted actor slots, 41 non-null intentions (not necessarily implemented), 3 completed NPC journeys, 13 recorded dialogue entries (7 NPC–NPC). Nine native Tests, six passed. Replay of every operation confirms peak Stress **9 points** (not Degrees), peak Fear tokens zero despite failed injury Fear Test, end Injury 6/12, HP 14/14; one confirmed worker fatality, another recovered independently, child rescued without injury. PC and NPC resolution XP zero; no award for a pending referral, an attempted recruitment or mere exposure. No actual native progression. One assistant retained referee knowledge, so actor privacy is tested mechanically but independent inference is unqualified. Not all proposed intentions were executed or grounded in actual disclosed actor knowledge; scope remains manual role-playing. Authored catastrophe and Croft betrayal account for most dramatic consequences; emergence and XP effect unqualified. No full prose transcript or human quality rating.
+
+Private artifacts retained in workspace: age636-episode.json 130193 bytes SHA256 01eefba3c1c01d8d45dc5c7a1c1b75db448990d738113106612479b4b93f6b19; age636-trace.json 76154 bytes SHA256 9e4c995b21b0170215c59466de30274b9d6b5a6a7932c8be57a3f71985336a8c; final verified revision b8077bc0f782053fbb21ee10defbd32dcd1d9f06af8c2185184b4777072771a7. First attempt retained separately. Neither checkpoint committed to repository.
+
+## Actual blocker and bounded repair
+
+At 09:40 Vane urged Gilman to assist the stranded worker. Existing npc_social_test rejected original NPC speech: "social Test requires current NPC testimony." The reviewed pair list also did not cover Vane/Gilman. For the opt-in XP Extreme profile only, allow trusted GM to explicitly select a native opposed contest for the most recent same-turn/time original NPC exchange. Extend existing npc_social_test request with contest {active:{attribute:"PRE",skill?:owned Skill},opposition:{attribute:"INT"|"KNO"|"PRE"|"POW",skill?:owned Skill}}. No arbitrary modifier, fabricated Skill, new actor authorization, new ledger or automatic consent. Use existing native modifiers, condition penalties, Favor and opposed resolution; one Test per exact utterance; GM reviews actual significance, does not fish for rolls by rephrasing. Prior authored testimony path unchanged. New assessment uses only participant-visible outcome, no hidden modifiers or GM basis, in own actor packet; reassessment includes social_outcomes. Existing revision/checkpoint source remains intact; prior actor packet IDs need regeneration. This does NOT authorize NPC rescue, flag changes, XP or native progression. GM still commits intended follow-through; avoid treating a passing impression as completed work. Selection of relevant owned Skills and opposing Attribute is a trusted GM semantic review.
+
+Replayed actual 09:40 prefix under repair: Vane PRE/Leadership vs Gilman POW, native success margin +5, DoS 1. Same flags, only Vane/Gilman due on immediate reassessment. Diagnostic revision ba7a459166a006fca6123be37d76533808a1afdb97d814fedb9ff678c5b73174; not incorporated into completed seven-Spotlight episode. Original episode still verifies byte-for-byte state. No retrospective outcome change.
+
+## Offline verification
+
+223 focused tests passed in 16.041s (log SHA256 d8597a8f6e098827867528940eb3c6148350a580368673ea7e99e80f39a6a88a). Same #635 suite plus test_crucible_social_drive. Exact tested blobs npc_agency.py c832be6c1608a277bb7670906c26f5e7068aba96, crucible.py 5cb9ff2140864b44510fd78a8d76f2a22baae4b9, test_crucible_social_drive.py d75e4d237306f538988baef887e50a296bfe5dee. Regression covers native original contest, private assessment, due actors, same-clock no flag/PC change, owned Skill/Attribute validation, duplicates and stale utterance, replay. Existing mobile rejection and testimony tests retained.
+
+## Next
+
+Prioritize actual NPC accomplishment and progression, not further dramatic prompt additions. Existing NPC work authority is largely object examination/maintenance; social results still do not let actors materially intervene in native danger, rescue, opportunity and clock paths. Review a direct reviewed NPC response using existing native Tests/event flags and elapsed work, so a meaningful actor decision changes an event's outcome without PC mediation. Qualify actual XP-award feedback for consequential character accomplishment rather than merely prompting categories the pilot cannot award. Reciprocal Kompromat and dynamic assignments remain outstanding. Continue exact paused checkpoint when appropriate; maintain source pin and independent/human qualification. CI unavailable.

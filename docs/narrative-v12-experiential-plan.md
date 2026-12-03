@@ -38,3 +38,7 @@ Core #202 supersedes #201's initial first-use bonus; normal Cue DM +1, resolutio
 ## XP-driven Crucible Extreme
 
 After #634, author identified persistent low drama despite permission, characterization and mobility. Prioritize production rather than more safeguards. [XP-driven extreme experiment](narrative-crucible-xp-drive.md): opt-in positive role-player XP objective, recorded own assignment resolution rewards, all-due-actor cycle from verified checkpoints, proactive GM direction and compressed independent opening pressures. Run seven meaningful Spotlights with actual actions and adjudication, not a count of calls or native Turns; compare with #634. Full native NPC progression, reciprocal Kompromat, dynamic assignments and genuine inference/experience remain outstanding. No mandatory catastrophe or altered DXD resolution.
+
+## Seven-Spotlight XP Extreme evidence
+
+[Actual episode and original-speech Social Test repair](narrative-crucible-seven-spotlights.md). #635 merged. Seed 42 reached 12:25 with seven completed Spotlights, 25 Turns, nine manual cycles, 6/9 Tests passed, peak Stress 9 points, Injury 6/12, Fear tokens 0, worker fatality, successful child rescue and Croft breach. Actual XP remains zero; authored clocks/plot provided main consequences, not independently generated drama. 223 offline tests pass. Next prioritize NPC material intervention and actual accomplishment feedback; no new independent inference claim.

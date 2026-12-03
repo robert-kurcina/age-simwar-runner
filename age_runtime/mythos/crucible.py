@@ -92,6 +92,8 @@ def _packet(state, rules, actor, revision, *, story=None):
     from age_runtime.mythos import crucible_drive
     incentive = crucible_drive.project(state, rules, actor)
     if incentive is not None:
+        packet["social_outcomes"] = [_fields(e, ("id", "claim", "npc", "target", "at", "assessment"))
+                                     for e in state.get("npc_social_tests", []) if actor in (e["npc"], e["target"])]
         packet["roleplayer_incentive"] = incentive
         if opening:
             opening["assignments"] = [a for a in opening["assignments"] if a["id"] not in incentive["resolved_assignments"]]
@@ -169,7 +171,7 @@ def reassessment(state, previous=None):
             continue
         current = _packet(state, rules, actor, revision, story=story)
         prior = _packet(previous, rules, actor, "previous", story=story) if previous is not None else None
-        keys = ("self", "objectives", "claims", "propositions", "facts", "agreements", "relationship", "journeys", "work", "local_contact_candidates", "roleplayer_incentive")
+        keys = ("self", "objectives", "claims", "propositions", "facts", "agreements", "relationship", "journeys", "work", "local_contact_candidates", "roleplayer_incentive", "social_outcomes")
         changed = [k for k in keys if prior is not None and current.get(k) != prior.get(k)]
         reasons = ["opening"] if prior is None else changed
         if previous is not None and (previous["npcs"][actor]["location"] is None or not mythos.npc_available(previous, rules, {"npc": actor, "location": previous["npcs"][actor]["location"]})):
