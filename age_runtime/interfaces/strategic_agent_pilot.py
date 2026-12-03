@@ -154,7 +154,14 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                             "Return exactly one JSON object with key briefing, "
                             "a concise text string.\n" +
                             state_only_staff_prompt(scenario, candidate, PLAYER,
-                                                    initiative=PLAYER))
+                                                    initiative=PLAYER) +
+                            "\nWrite briefing as one short paragraph of plain text. "
+                            "Return the entire JSON object on one line, with no Markdown, "
+                            "literal line breaks, or other unescaped control characters in "
+                            "the string. Distinguish expiry dates from deadlines to reach "
+                            "an agreement. Treat post-expiry access and the costs and "
+                            "concessions of unsigned agreements as uncertain unless "
+                            "the observation establishes them.")
                         brief = call("player_scoped_staff", brief_input, 2048)
                         if not isinstance(brief, dict) or set(brief) != {"briefing"}:
                             raise ValueError("invalid scoped staff briefing")
