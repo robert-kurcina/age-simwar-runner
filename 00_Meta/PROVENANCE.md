@@ -171,3 +171,7 @@ Author directs heightened Fear! play with canonical DXD consequences, not merely
 ### 2026-12-02 — D2a hard-ground fall Damage
 
 [Severity qualification](../docs/narrative-dxd-severity-qualification.md) D2a adds reviewed unarmored hard-ground fall Damage as an experimental branch of existing fact-linked native adjudication on cumulative_v1 only. 32 focused local tests pass, exact tested code/test blobs verified, all five prior Boothbay checkpoints replay unchanged. Explicit partial scope: reduced-effective-HP Stun Alert and Delay/temporary hindrance handling unresolved; D2b is NEXT before full environmental qualification. No claim of full collision/armor rules, independent gameplay or literary improvement. Preserve R1, D3, conditional D4 and D5; no vanilla/Strategic change.
+
+### 2026-12-02 — D3a elapsed strain and heightened Fear! direction
+
+[Severity qualification](../docs/narrative-dxd-severity-qualification.md): source-backed sustained hostile exposure and intense exertion integrated into actual chronological boundaries of existing fact-linked native adjudication. 35 focused tests passed and five retained checkpoints replay unchanged. D3a prioritized ahead of D2b because elapsed strain is an established source rule and tactical Delay/narrative-time semantics remain unresolved. No new completed play, Stun/Disability qualification or independent inference claim. Author reiterates cinematic ambition, calamities, wildcards, personal stakes and independent NPC conflict. D2b remains NEXT; no harm quotas, no forced outcomes, no vanilla change.

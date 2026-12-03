@@ -49,7 +49,7 @@ See [Major NPC Crucible contract and MC1–MC5 gates](narrative-major-npc-crucib
 
 ### Active qualification queue (supersedes historical sequencing)
 
-Author-directed [DXD severity qualification](narrative-dxd-severity-qualification.md) now controls the immediate repair sequence within X4a: D1 cumulative Bodypoint accounting merged; D2a bounded hard-ground fall Damage implemented (32 focused tests, CI pending); **D2b reduced-effective-HP Stun, temporary hindrances and Morale handoff is sole NEXT**, then D3 sustained exposure/exertion and conditional D4 lasting Disability. Preserve the paused iteration-15 severity run; no live source mutation. R1 response-window repair remains P0 before extended experiential certification. D5 heightened Fear! gameplay resumes with the reviewed rules, no harm quota.
+Author-directed [DXD severity qualification](narrative-dxd-severity-qualification.md) now controls the immediate repair sequence within X4a: D1 cumulative Bodypoint accounting merged; D2a merged; D3a source-backed elapsed exposure/exertion implemented ahead of D2b (35 focused tests, CI pending). **D2b reduced-effective-HP Stun, temporary hindrances and Morale handoff is sole NEXT**, then remaining D3 Morale audit and conditional D4 lasting Disability. Author directs greater cinematic Fear! ambition, independent conflict, tragedies and calamities, using existing event and creative stimuli without mandatory casualties or harm targets. Preserve the paused iteration-15 severity run; no live source mutation. R1 response-window repair remains P0 before extended experiential certification. D5 heightened Fear! gameplay resumes with the reviewed rules, no harm quota.
 
 | ID | Priority/status | Work and exit evidence |
 |---|---|---|
