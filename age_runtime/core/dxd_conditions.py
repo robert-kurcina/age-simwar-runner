@@ -78,17 +78,22 @@ def describe(state):
 # Opt-in second-resolution activity accounting. Legacy callers retain recover().
 from random import Random
 from age_runtime.core import dxd
-from age_runtime.core.dxd_character import sleep_limit_hours, human_sleep_limit_hours
+from age_runtime.core.dxd_character import (sleep_limit_hours, human_sleep_limit_hours,
+    current_human_sleep_limit_hours, CURRENT_HUMAN_RULES, HUMAN_RULES)
 
 ACTIVITIES = ("active", "quiet", "rest", "low_energy", "restorative", "travel", "sleep")
 
-def activity_initial(attributes, awake_seconds=0, *, property_rules="legacy"):
+def activity_initial(attributes, awake_seconds=0, *, property_rules="legacy", infatigible=0):
     if type(awake_seconds) is not int or awake_seconds < 0:
         raise ValueError("invalid sleep timing")
-    if property_rules not in ("legacy", "human-2026-11-30"):
+    if property_rules not in ("legacy", *HUMAN_RULES):
         raise ValueError("unsupported physical property rules")
-    limit = (human_sleep_limit_hours if property_rules == "human-2026-11-30" else sleep_limit_hours)(attributes["FOR"])
+    if property_rules == CURRENT_HUMAN_RULES:
+        limit = current_human_sleep_limit_hours(attributes["FOR"], infatigible=infatigible)
+    else:
+        limit = (human_sleep_limit_hours if property_rules in HUMAN_RULES else sleep_limit_hours)(attributes["FOR"])
     return {**({"property_rules": property_rules} if property_rules != "legacy" else {}),
+            **({"infatigible": infatigible} if property_rules == CURRENT_HUMAN_RULES else {}),
             "awake_seconds": awake_seconds, "limit_seconds": limit * 3600,
             "overdue_seconds": 0,
             "sleep_seconds": 0, "required_sleep_seconds": 0, "status": "awake",
@@ -97,8 +102,13 @@ def activity_initial(attributes, awake_seconds=0, *, property_rules="legacy"):
 
 def refresh_sleep_limit(state, clock, attributes):
     d = degrees(state)
-    limit = human_sleep_limit_hours if clock.get("property_rules") == "human-2026-11-30" else sleep_limit_hours
-    clock["limit_seconds"] = limit(attributes["FOR"], d["weariness"], d["stress"]) * 3600
+    if clock.get("property_rules") == CURRENT_HUMAN_RULES:
+        hours = current_human_sleep_limit_hours(attributes["FOR"], d["weariness"], d["stress"],
+                                                infatigible=clock["infatigible"])
+    else:
+        limit = human_sleep_limit_hours if clock.get("property_rules") in HUMAN_RULES else sleep_limit_hours
+        hours = limit(attributes["FOR"], d["weariness"], d["stress"])
+    clock["limit_seconds"] = hours * 3600
     if clock["status"] != "awake" or clock["awake_seconds"] <= clock["limit_seconds"]:
         clock["overdue_seconds"] = 0
 
