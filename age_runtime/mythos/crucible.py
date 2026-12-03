@@ -89,6 +89,10 @@ def _packet(state, rules, actor, revision, *, story=None):
                            for j in state.get("npc_travel", []) if j["npc"] == actor],
               "work": [_fields(e, ("id", "object", "status", "at", "due", "assessment", "objective"))
                        for e in state.get("timed_detail_events", []) if e["npc"] == actor]}
+    if rules.get("demeanor"):
+        from age_runtime.core import dxd_commitment
+        packet["relationship"]["demeanor"] = dxd_commitment.effective_demeanor(state, actor)
+        packet["relationship"]["demeanor_label"] = mythos.DEMEANORS[packet["relationship"]["demeanor"] + 6]
     from age_runtime.mythos import crucible_drive
     incentive = crucible_drive.project(state, rules, actor)
     if incentive is not None:

@@ -1582,7 +1582,10 @@ def _apply_establishment(state, rules, request):
         raise ValueError("physical incapacity prevents ordinary establishment")
     if fear_behavior.constrained(state, rules):
         raise ValueError("compulsory Fear prevents ordinary establishment until Safety")
-    if isinstance(request, dict) and set(request) == {"consequential_demeanor"}:
+    if isinstance(request, dict) and set(request) == {"demeanor_review"}:
+        from age_runtime.mythos import demeanor_review
+        demeanor_review.record(state, rules, request["demeanor_review"], npc_available, change_demeanor)
+    elif isinstance(request, dict) and set(request) == {"consequential_demeanor"}:
         consequential_demeanor(state, rules, request["consequential_demeanor"])
     elif isinstance(request, dict) and set(request) == {"social_demeanor"}:
         social_demeanor(state, rules, request["social_demeanor"])
@@ -1957,7 +1960,12 @@ def gm_context(state, *, compact=False):
             "Reconcile authored options with established facts; use native operations for material mechanics. "
             "Retrieve older facts through Memory Book kind=gm_fact, scope=gm or player; actor filter selects knowledgeable actors."
         )
-    from age_runtime.mythos import adventure_xp, continuing_pressure
+    from age_runtime.mythos import adventure_xp, continuing_pressure, demeanor_review
+    if demeanor_review.enabled(rules) and not state["ending"]:
+        packet["referee"]["demeanor_review_authority"] = demeanor_review.GUIDANCE
+        packet["referee"]["first_impressions"] = copy.deepcopy(state.get("first_impressions", {}))
+        packet["referee"]["earned_demeanor"] = copy.deepcopy([e for e in state["relationship_changes"]
+                                                           if e.get("source") == "earned_conduct"])
     if continuing_pressure.enabled(rules) and not state["ending"]:
         packet["referee"]["continuing_pressure_authority"] = continuing_pressure.GUIDANCE
         packet["referee"]["continuing_pressure"] = continuing_pressure.projection(state)
