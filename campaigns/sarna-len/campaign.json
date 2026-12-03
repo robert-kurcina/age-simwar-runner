@@ -20,6 +20,16 @@
       "status": "trial",
       "designation": "The Seal Beneath the City — 24 Spotlight trial",
       "spotlight_target": 24
+    },
+    {
+      "id": "seal-beneath-city-s24-dxd-cumulative",
+      "title": "The Seal Beneath the City — native physical consequences",
+      "file": "seal-beneath-city.json",
+      "rules": "seal-beneath-city-trial.json",
+      "status": "trial",
+      "designation": "Prospective cumulative Bodypoint accounting; existing character and setting rules retained",
+      "spotlight_target": 24,
+      "injury_accounting": "cumulative_v1"
     }
   ]
 }
