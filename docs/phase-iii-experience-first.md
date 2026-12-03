@@ -61,7 +61,7 @@ See [Major NPC Crucible contract and MC1–MC5 gates](narrative-major-npc-crucib
 | X6 | P1 | Sarna Len contrast using reviewed Seal or suitable admitted premise; qualify wonder, magic, competence and interpersonal stakes without horror-specific requirements. |
 | X7 | Required | Actual independent GM/player or human play, fresh-context handoff, integrity/replay/privacy and separate author-led UAT. Record adopt/refine/reject/investigate recommendations for full AGE, not automatic production adoption. Preserve shared gates. |
 
-X0a–X0d are implemented assets, not proof of experiential benefit. X0e's high-ambition and contrasting journeys, eight-profile mechanical regression where outstanding, native recovery and actual literary evidence remain outstanding where unproven; fold into appropriate matched/contrasting play. Native general recuperation requires suitable authorized 30/90-day intervals; two weeks cannot establish complete Injury healing. No injury or catastrophe quota, mandatory crisis or padding. X1a is the only NEXT. No runtime implementation before a reproduced material defect or explicit author direction.
+X0a–X0d are implemented assets, not proof of experiential benefit. X0e's high-ambition and contrasting journeys, eight-profile mechanical regression where outstanding, native recovery and actual literary evidence remain outstanding where unproven; fold into appropriate matched/contrasting play. Native general recuperation requires suitable authorized 30/90-day intervals; two weeks cannot establish complete Injury healing. No injury or catastrophe quota, mandatory crisis or padding. The active queue above controls NEXT. No runtime implementation before a reproduced material defect or explicit author direction.
 
 ### Evidence-driven implementation path
 
@@ -103,7 +103,7 @@ Native DXD, GM Oath, Pivoton agency, GM Fiat within existing authority, selectiv
 | X6 | P1 | Sarna Len contrast using existing admitted Seal; exercise heroic competence, magic, wonder, interpersonal stakes and flexible intent, not horror-specific pressure. Repair only actual blockers. |
 | X7 | P0 acceptance | Independent GM/player or human trial, fresh-context handoff, integrity/replay/privacy tests and separate author UAT. Preserve prior gate; unavailable evidence is UNQUALIFIED. |
 
-Historical ordering at the prior plan revision (superseded; X1a is now the only NEXT). The author-directed Punctuated Narrative sequence below supersedes the previous X0 run-first ordering. X1 can use an existing authored premise; X2 can prepare alternatives without expanding runtime. Do not keep extending Boothbay while novel transfer remains unqualified. Keep Boothbay frozen as regression reference except confirmed material defect or author request.
+Historical ordering at the prior plan revision (superseded by the active queue above). The author-directed Punctuated Narrative sequence below supersedes the previous X0 run-first ordering. X1 can use an existing authored premise; X2 can prepare alternatives without expanding runtime. Do not keep extending Boothbay while novel transfer remains unqualified. Keep Boothbay frozen as regression reference except confirmed material defect or author request.
 
 ## X0 — Punctuated Narrative (author-approved 2026-12-01)
 
