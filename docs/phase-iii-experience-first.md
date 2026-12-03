@@ -49,6 +49,8 @@ See [Major NPC Crucible contract and MC1–MC5 gates](narrative-major-npc-crucib
 
 ### Active qualification queue (supersedes historical sequencing)
 
+**Native material NPC response and earned XP:** [controlled matched execution and offline evidence](narrative-crucible-native-response.md). #636 merged; 228 tests pass. New prospective profile demonstrates actual native Vane Leadership Test, earlier offscreen rescue and 10 XP; unrelated Lure remains active. No independent inference. Next qualify consequential NPC conflict and real assignment resolution, reciprocal Kompromat and sustained generated play; prior paused checkpoint verifies unchanged.
+
 **XP Extreme seven-Spotlight evidence:** [episode and Social Test repair](narrative-crucible-seven-spotlights.md). #635 merged; 223 offline tests pass. Actual seed42 manual episode reached 12:25, peak Stress 9 points and Injury 6; one worker lost, child rescued, betrayal, no earned resolution XP. Repair original speech native opposed Test and participant feedback. Next actual NPC material intervention in existing crisis authority, earned XP, then generated/independent experience; do not mistake authored catastrophe or consultations for emergence.
 
 **Crucible Extreme / XP drive:** [experiment and offline evidence](narrative-crucible-xp-drive.md). #634 merged; author-directed XP maximization and proactive high-drama pacing. 222 focused offline tests pass; prospective compressed opening and actual resolution feedback qualify mechanically only. Next execute seven meaningful Spotlights using all-due-actor cycles and actual GM commitments, then reassess experiential impact. CI unavailable; independent inference remains unqualified. Keep prior profiles and paused #634 checkpoint intact.

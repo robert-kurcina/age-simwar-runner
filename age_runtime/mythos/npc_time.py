@@ -170,7 +170,7 @@ def committed_event(state, nid):
 
 def pending_work(state, nid):
     return next((e for e in state.get("timed_detail_events", [])
-                 if e["npc"] == nid and e.get("authority") == "npc_native_test"
+                 if e["npc"] == nid and e.get("authority") in ("npc_native_test", "npc_crisis_response")
                  and e["status"] == "scheduled" and "work_seconds" in e), None)
 
 def interrupt_work(state, nid, at, reason):

@@ -42,3 +42,7 @@ After #634, author identified persistent low drama despite permission, character
 ## Seven-Spotlight XP Extreme evidence
 
 [Actual episode and original-speech Social Test repair](narrative-crucible-seven-spotlights.md). #635 merged. Seed 42 reached 12:25 with seven completed Spotlights, 25 Turns, nine manual cycles, 6/9 Tests passed, peak Stress 9 points, Injury 6/12, Fear tokens 0, worker fatality, successful child rescue and Croft breach. Actual XP remains zero; authored clocks/plot provided main consequences, not independently generated drama. 223 offline tests pass. Next prioritize NPC material intervention and actual accomplishment feedback; no new independent inference claim.
+
+## Native NPC material response
+
+[Native timed intervention and accomplishment XP](narrative-crucible-native-response.md): #636 merged, 228 offline tests pass. Prospective XP response profile; native Vane Leadership Test accelerates independent rescue, preventing Nell's injury in matched offscreen seed42 branch without Pivoton Test. Actual 10 XP recorded and actor-local feedback observed, unrelated Lure remains active. Controlled manual diagnostic, not independent inference or complete play. Next qualify consequential NPC conflict, real Secret/Lure resolution and reciprocal Kompromat; generalize reviewed response bindings.

@@ -127,6 +127,10 @@ def _load_catalog(sid):
     if "crucible_drive_policy" in entry:
         from age_runtime.mythos import crucible_drive
         crucible_drive.activate(rules, entry["crucible_drive_policy"])
+    if "npc_crisis_responses" in entry:
+        if "npc_crisis_responses" in rules:
+            raise ValueError("duplicate NPC crisis response profile")
+        rules["npc_crisis_responses"] = copy.deepcopy(entry["npc_crisis_responses"])
     if "native_dxd_activation" in entry:
         # A reviewed catalog profile, not a user-provided overlay. The merged
         # rules are covered by the existing checkpoint source digest.
@@ -218,6 +222,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
     vocal_delivery.validate_story(story)
     from age_runtime.mythos import crucible_drives
     crucible_drives.validate(rules)
+    from age_runtime.mythos import npc_response
+    npc_response.validate(rules)
     if "injury_accounting" in rules and (rules["injury_accounting"] != "cumulative_v1"
             or rules.get("resolution") != "dxd" or not rules.get("native_injury")
             or not rules.get("native_injury_lifecycle")):
@@ -817,7 +823,8 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
         narrative_events.advance_exposure(state, rules, actual, mode)
         npc_travel.resolve(state, rules, cursor)
         medical.interrupt_unavailable(state, rules, npc_available, engaged=engaged, moving=mode == "travel")
-        timed_details.resolve(state, rules, cursor, npc_available, establishment.local_entities)
+        response = timed_details.resolve(state, rules, cursor, npc_available, establishment.local_entities)
+        clock_response = clock_response or response
         npc_agenda.observe_boundary(state, rules, engaged=engaged)
         if mode != "travel":
             fear_behavior.calm_at_safety(state, rules)
@@ -1508,6 +1515,11 @@ def _apply_establishment(state, rules, request):
         raise ValueError("resolve pending Morale Test first")
     if state["ending"]:
         raise ValueError("session ended; further establishment unavailable")
+    if isinstance(request, dict) and set(request) == {"npc_crisis_response"}:
+        from age_runtime.mythos import npc_response
+        npc_response.schedule(state, rules, request["npc_crisis_response"], npc_available, establishment.text)
+        state["history"].append({"establish": copy.deepcopy(request)})
+        return
     if isinstance(request, dict) and set(request) == {"crucible_xp"}:
         from age_runtime.mythos import crucible_drive
         crucible_drive.record(state, rules, request["crucible_xp"])
@@ -1994,6 +2006,9 @@ def gm_context(state, *, compact=False):
             "actors": {a: crucible_drive.project(state, rules, a) for a in rules["crucible_drives"]},
             "award_authority": "Establish crucible_xp with npc, assignments (own IDs), significance minor/significant/exceptional, fact (committed actor-known GM fact ID), accomplishment. GM reviews actual meaningful resolution; one award for overlapping assignments/accomplishment. No native NPC advancement or Milestone awards in this pilot."
         }
+    if rules.get("npc_crisis_responses") and not state["ending"]:
+        packet["referee"]["crucible_drive"]["reviewed_responses"] = copy.deepcopy(rules["npc_crisis_responses"])
+        packet["referee"]["crucible_drive"]["response_authority"] = "Establish npc_crisis_response with id, response, fact, basis, optional own active objective. Confirm actor-known local evidence and actual decision; scheduled work uses shared time. Award crucible_xp with npc, event, award only after a successful completed response. No automatic Lure resolution or advancement."
     from age_runtime.mythos import dramatic_direction
     review = dramatic_direction.projection(state, rules, packet)
     if review is not None:
