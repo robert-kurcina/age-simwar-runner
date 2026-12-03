@@ -11,8 +11,7 @@ GUIDANCE = (
     "leadership, creative participation and meaningful challenges. Risk failure, costly sacrifice and conflict "
     "rather than optimizing for safety or compliance. Pursue consequential accomplishments, not repeated Tests, "
     "point farming or self-awards. XP is a role-player incentive, not something the character knows about. "
-    "The GM alone determines actual awards. Only award types authorized by the current profile are recorded; "
-    "other categories are prospective Core-informed incentives, not automatic awards or current NPC progression. "
+    "The GM adjudicates earned awards from actual accomplishments. Expect feedback on Discovery, Combat contributions, Insight and resolved assignments. "
     "Make a concrete immediate move with a target, method and intended result; speak actual words if useful. "
     "Do not defer an urgent goal merely because the Pivoton is doing something else."
 )

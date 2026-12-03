@@ -3,7 +3,7 @@ import json
 import unittest
 
 from age_runtime.interfaces import crucible_local
-from age_runtime.mythos import crucible, mythos, pivoton_experience, projections
+from age_runtime.mythos import crucible, mythos, pivoton_experience, projections, fictional_scope
 
 BASE = "boothbay-integrated-s36-dxd-crucible-xp-response"
 SID = "boothbay-integrated-s36-dxd-pivoton-extreme"
@@ -98,7 +98,7 @@ class PivotonExperienceTests(unittest.TestCase):
             self.assertNotIn("wildly entertaining", json.dumps(gm["player_surface"]))
         packet = crucible.packets(state, ["vane"])["vane"]
         prompt = crucible_local.actor_prompt(packet)
-        self.assertEqual(prompt, pivoton_experience.UNRESTRAINED_ACTOR + json.dumps(packet, ensure_ascii=False, sort_keys=True))
+        self.assertEqual(prompt, fictional_scope.GUIDANCE + pivoton_experience.UNRESTRAINED_ACTOR + json.dumps(packet, ensure_ascii=False, sort_keys=True))
         self.assertNotIn("hale-patient", prompt)
         response = {"packet_id":packet["packet_id"], "intent":"Demand a commitment from the reporter."}
         report = crucible_local.review(state, ["vane"], {"vane":response})
@@ -109,3 +109,18 @@ class PivotonExperienceTests(unittest.TestCase):
         self.assertIn("Waiting, withdrawal", crucible_local.actor_prompt(crucible.packets(old, ["vane"])["vane"]))
         mythos.verify(state)
         mythos.verify(old)
+
+    def test_fictional_scope_shared_and_nonmutating(self):
+        for sid in (BASE, SID, "boothbay-integrated-s36-dxd-pivoton-pulp",
+                    "boothbay-integrated-s36-dxd-pivoton-unrestrained"):
+            state = mythos.initial(sid, 42)
+            before = copy.deepcopy(state)
+            for compact in (False, True):
+                gm = mythos.gm_context(state, compact=compact)
+                self.assertEqual(gm["referee"]["fictional_scope"], fictional_scope.GUIDANCE)
+                self.assertTrue(gm["rendering_contract"]["instruction"].startswith(fictional_scope.GUIDANCE))
+                self.assertNotIn(fictional_scope.GUIDANCE, json.dumps(gm["player_surface"]))
+            packet = crucible.packets(state, ["vane"])["vane"]
+            self.assertTrue(crucible_local.actor_prompt(packet).startswith(fictional_scope.GUIDANCE))
+            self.assertEqual(state, before)
+            mythos.verify(state)

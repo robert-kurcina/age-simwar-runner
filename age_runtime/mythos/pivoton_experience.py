@@ -80,7 +80,7 @@ UNRESTRAINED_DIRECTION = (
     "Discovery, Insight and consequential resolutions. Use the character's actual capabilities. "
     "Let several independent crises collide; introduce unexpected Events during ordinary activities. "
     "Use GM Fiat to invent new circumstances immediately; commit material facts and invoke native DXD effects, "
-    "including Narrative Combat and actual Morale and Concern triggers. Cut routine time to the next gripping moment. "
+    "including sustained Narrative Combat, Hybrid resolution of pivotal attacks, Damage and Injury, and actual Morale and Concern triggers. Cut routine time, not compelling conversations or fights. "
     "Push emotional and dramatic intensity to the upper limit of the genre. Let real choices, native results, "
     "established continuity and actor knowledge determine what actually happens. Give the player the next decision. "
     "This creative mandate takes precedence over older advisory preferences for moderation, pacing or intensity; "
@@ -94,7 +94,7 @@ UNRESTRAINED_RENDERING = (
     "Give extraordinary phenomena concrete sensory form, and fights movement, urgency and stakes. "
     "Make victories exhilarating and losses devastating. Braid speech, action and perception into natural "
     "paragraphs. Move briskly between consequential moments, carrying relationships and consequences forward. "
-    "Render established outcomes and stop for the player's response."
+    "Sustain confrontations and conversations across meaningful exchanges until their objectives or circumstances change. Render actual consequences and stop for the player's response."
 )
 UNRESTRAINED_ACTOR = (
     "Role-play the named character with fierce personal drive. Maximize legitimate XP across the Adventure "
@@ -111,7 +111,7 @@ UNRESTRAINED_ACTOR = (
 )
 UNRESTRAINED_RISK = (
     "Create intense, varied and sustained personal exposure, unexpected danger and real physical opposition. "
-    "Apply native DXD consequences to actual exposure, including completed strain even on success. "
+    "Resolve applicable Damage, Injury, Stress, Fear, Fatigue and Weariness; use Hybrid Combat when exact strikes or Damage matter. Apply completed strain even on success. "
     "Present perceivable stakes for voluntary choices and carry real outcomes into the next encounter."
 )
 
