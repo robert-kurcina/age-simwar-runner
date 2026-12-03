@@ -15,4 +15,12 @@ class AuthorialProseContractTests(unittest.TestCase):
                 self.assertIn("narration or dialogue", contract["instruction"])
                 self.assertIn("literary strength is not an exception", contract["instruction"])
                 self.assertEqual(contract["purpose"], "terminal_epilogue" if current["ending"] else "narrative_rendering")
+                for phrase in ("reflexive contrastive negation", "polished triads", "interchangeable witty voices"):
+                    self.assertIn(phrase, contract["instruction"])
+                if not current["ending"]:
+                    for phrase in ("develop the situation creatively before selecting operations",
+                                   "consistent nonconsequential sensory details",
+                                   "require existing authority before narration",
+                                   "Keep mechanical verification private"):
+                        self.assertIn(phrase, contract["instruction"])
             mythos.verify(current)
