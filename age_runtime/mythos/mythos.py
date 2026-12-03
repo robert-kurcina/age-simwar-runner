@@ -204,6 +204,8 @@ def initial(sid, seed, opportunity_latitude=None):
 
 
 def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
+    from age_runtime.mythos import vocal_delivery
+    vocal_delivery.validate_story(story)
     if "injury_accounting" in rules and (rules["injury_accounting"] != "cumulative_v1"
             or rules.get("resolution") != "dxd" or not rules.get("native_injury")
             or not rules.get("native_injury_lifecycle")):

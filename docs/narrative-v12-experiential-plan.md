@@ -1,0 +1,26 @@
+# Narrative v12 — experience-first architecture increment
+
+Author approved continuation of the troubleshooting review, following merged #629. Preserve the existing E1–E6 experiment identifiers and controlling queue, not a competing numbered roadmap. L3c (Walter) remains the next gameplay task. G4 remains the next portable capability engineering task after G3; E1a is a bounded author-directed literary increment that can run in parallel.
+
+| Work | Scope and exit evidence |
+|---|---|
+| E1a | Source-authored Vocal Delivery; default Vocal for old and incidental characters, one to three distinct labels, creation-time 30/50/20 helper. Full/compact referee and actor-local delivery, no state or mechanical changes. Verify regressions before claiming implementation qualification. |
+| E1b | Matched baseline versus Vocal Delivery and conversational initiative; blind speaker recognition with same factual material (avoid topic-only identification), natural reciprocal dialogue and full intent coverage. Distinguish independent inference from manually mediated play. |
+| E2/E3 | Exercise existing Hooks & Cues, relationships, expectations, commitments and NPC goals. Give significant NPCs concrete attachments, vulnerability, incompatible wants and directional NPC-to-NPC relationships. Look for voluntary player concern, costs, choices and later consequences rather than asserted emotion. |
+| E4 | Continue L3c and exercise sustained, converging credible exposure in Fear!: actual physical hazards, existing Concern/Fear/Injury rules, independent pressures, recovery and aftermath. Separate exposure, prevention, native resolution, unsupported authority and literary portrayal. No imposed harm, rerolls or compulsory failure. |
+| E5 | Pay off mysteries through corroboration, recontextualization, material answers and actionable discovery. Preserve actual actor knowledge, legitimate early resolution and partial closure. |
+| E6 | Vary pacing, ordinary life, spectacle, independent calamities and incompatible obligations. Preserve response windows, meaningful choices, earned relief, mortality and early ending. |
+| G4/G5 | Review existing genre/literary configuration and local clock/Safety bindings, then play a genuinely new admitted scenario. Prefer qualitative authoring settings, not a numeric drama meter, compulsory event counts or arbitrary overlays. |
+| X1b/MC3–MC4/X7 | Exercise long-horizon callbacks, independent actor decisions, and human/independent comparative qualification. Preserve all existing gates and frozen comparators. |
+
+## E1a implementation boundary
+
+The existing authored portrayal object remains the authority for explicit `vocal_delivery`. Legacy four-field profiles are unchanged. The effective list is projected as a separate private participant field even where no authored portrayal exists; explicit profiles also retain their original authored field. Crucible receives only the selected actor's own effective list, not GM-only behavior/tension text. Previously exported deliberation packets must be regenerated because the packet digest now includes this field; mechanical state/source identities are not migrated. Default incidental/Pivoton characterization is GM guidance, not authority to invent player speech or a new state entry.
+
+The authoring helper takes a caller-supplied RNG; no per-turn calls, no new global random stream, no automatic catalog migration. The bounded pattern compiler currently generates clocks, not arbitrary character sheets, so automatic integration into future general character creation remains outstanding. Author-defined combinations are allowed to reconcile apparently opposing traits contextually; generated choices exclude direct opposing elaboration/discretion extremes. The expanded vocabulary includes provisional expressive additions Animated, Emphatic, Excitable, Candid, Curt, Concise, Earnest, Plaintive, Sardonic and Indignant. Noisome retains the proposed portrayal sense (grating/offensive), not a DXD glossary ruling.
+
+No new narrative engine, ledger, Trait modifier, mechanical effect, word quota, mandatory monologue, or new independent-inference claim. The anti-aphorism contract remains. Treat tests as implementation evidence only. The next actual live task remains L3c; this change does not itself constitute a gameplay trial.
+
+## Verification
+
+Source audit: main at eae11ecb8f1003d3e845bef8eadf47d7f71a47c8; inspected projection, initialization, Crucible and existing portrayal tests. Focused regression authored for generation boundaries, validation, detached defaults, legacy/full/compact/private projection and actor-local explicit source scope. Local executable qualification and CI remain pending; no claim of executed tests, checkpoint replay or improvement in literary quality.
