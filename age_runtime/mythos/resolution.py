@@ -36,7 +36,7 @@ def resolve(state, rules, action, digest):
     condition = dxd_conditions.penalty_dice(pc["concerns"], decision=spec.get("decision", False))
     # Narrative application is limited to actual consequential safety/risk decisions.
     fear_penalty = (1 if rules.get("compulsory_fear") and pc["morale"]["fear"] == 1
-                    and spec.get("decision", False) else 0)
+                    and (spec.get("decision", False) or rules["compulsory_fear"].get("nervous_all_tests")) else 0)
     condition += fear_penalty
     if "injury" in pc:
         condition += dxd_injury.penalty_dice(pc["injury"])

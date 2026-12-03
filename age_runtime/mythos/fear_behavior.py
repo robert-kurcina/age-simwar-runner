@@ -7,7 +7,8 @@ def validate(rules):
     cfg = rules.get("compulsory_fear")
     if cfg is None:
         return
-    if (not isinstance(cfg, dict) or set(cfg) != {"safety"}
+    if (not isinstance(cfg, dict) or not {"safety"} <= set(cfg) or set(cfg) - {"safety", "nervous_all_tests"}
+            or ("nervous_all_tests" in cfg and cfg["nervous_all_tests"] is not True)
             or not rules.get("spatial") or not rules.get("activity")
             or not isinstance(cfg["safety"], dict) or not cfg["safety"]):
         raise ValueError("compulsory Fear requires reviewed spatial Safety and activity")
