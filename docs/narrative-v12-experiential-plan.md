@@ -28,3 +28,5 @@ Source audit: main at eae11ecb8f1003d3e845bef8eadf47d7f71a47c8; inspected projec
 ## Subsequent bounded transfer
 
 #630 merged and Tests/bundle passed. [G4a](narrative-portable-capability-baseline.md#g4a--reviewed-local-response-window-transfer) transfers existing response windows to four prospective Fear! profiles; CI pending. Walter's exact private continuation checkpoint was not accessible in this session, so no new gameplay is claimed. L3c remains the next experiential task, G4b local Safety/genre remains outstanding.
+
+G4b adds selective native Safety to Walter and Ruth only, based on authored safe recovery and reachable refuge. Existing genre guidance suffices for current trials; qualitative authoring treatments remain experimental. G5 novel admitted adaptive play follows bounded G4 configuration after CI. L3c checkpoint access remains outstanding; no new experience claim.

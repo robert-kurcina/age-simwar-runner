@@ -481,6 +481,52 @@
         "named_dispatch",
         "anonymous_dispatch"
       ]
+    },
+    {
+      "id": "last-dry-road-s24-dxd-fear",
+      "title": "The Last Dry Road — Walter — native Fear and Safety",
+      "file": "last-dry-road.json",
+      "rules": "last-dry-road-trial.json",
+      "status": "trial",
+      "designation": "Prospective native physical and response-window baseline with reviewed dry high-ground Safety",
+      "spotlight_target": 24,
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "clock_response_windows": [
+        "mat_release",
+        "landing_loss"
+      ],
+      "compulsory_fear": {
+        "safety": {
+          "High Road Refuge": {}
+        },
+        "nervous_all_tests": true
+      }
+    },
+    {
+      "id": "last-dry-road-relief-s24-dxd-fear",
+      "title": "The Last Dry Road — Ruth — native Fear and Safety",
+      "file": "last-dry-road-relief.json",
+      "rules": "last-dry-road-relief-trial.json",
+      "status": "trial",
+      "designation": "Prospective native physical and response-window baseline with reviewed dry high-ground Safety",
+      "spotlight_target": 24,
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "clock_response_windows": [
+        "mat_release",
+        "landing_loss"
+      ],
+      "compulsory_fear": {
+        "safety": {
+          "High Road Refuge": {}
+        },
+        "nervous_all_tests": true
+      }
     }
   ],
   "setting": "Fear!"

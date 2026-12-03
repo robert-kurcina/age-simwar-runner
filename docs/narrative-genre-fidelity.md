@@ -13,3 +13,7 @@ Sarna Len: retain reviewed heroic adventure conventions; no imported Fear! manda
 ## Implementation boundary
 
 Universal protocol and runtime-owned rendering instructions, with Fear!-specific additions selected by existing reviewed setting identity. Scenario and memory content remain data. No new genre registry, adversity ledger, state mutation, automatic Tests, new native rules or separate model calls. Phase II configures and mechanically verifies supported causes and contrasting trajectories. Phase III assesses actual experienced genre fidelity and fairness, not instruction presence alone. No required death or numerical horror score.
+
+## Portable qualitative direction (G4b)
+
+Use existing setting-specific guidance and Dramatic Direction Review before consequential proposals. Authoring and exploratory comparisons may select sustained high adversity, interpersonal conflict, uncanny spectacle or quieter investigation as qualitative treatments. Realize these in causal premises, actor interests, available opportunities and reviewed exposure, not automatic modifiers, forced failures, event quotas or numerical drama meters. Native Safety is separately reviewed for actual local conditions and reachability; genre identity does not establish a safe location. See [selective G4b transfer](narrative-portable-capability-baseline.md#g4b--selective-local-safety-and-existing-genre-direction). No new genre configuration schema or independently qualified literary result.
