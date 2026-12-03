@@ -1,5 +1,8 @@
 # Narrative v12 — experience-first architecture increment
 
+**Latest author-approved sequencing (2026-12-03):** [Pivoton-centered experiential architecture](narrative-pivoton-experience-plan.md) now controls the active experiment. Retain E1–E6 identifiers and implementation evidence; P1/P2/P3 are the immediate combined treatment, with P5 extreme exposure active from the start and P6 literary review repeated after each segment. The original L3c/Crucible-first ordering below is historical. #637 merged; NPC simulation expansion deferred except for observed experiential blockers.
+
+
 Author approved continuation of the troubleshooting review, following merged #629. Preserve the existing E1–E6 experiment identifiers and controlling queue, not a competing numbered roadmap. L3c (Walter) remains the next gameplay task. G4 remains the next portable capability engineering task after G3; E1a is a bounded author-directed literary increment that can run in parallel.
 
 | Work | Scope and exit evidence |
