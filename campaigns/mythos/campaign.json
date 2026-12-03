@@ -361,6 +361,19 @@
         },
         "nervous_all_tests": true
       }
+    },
+    {
+      "id": "last-dry-road-s24-dxd-cumulative",
+      "title": "The Last Dry Road — Walter — native physical consequences",
+      "file": "last-dry-road.json",
+      "rules": "last-dry-road-trial.json",
+      "status": "trial",
+      "designation": "Reviewed prospective PC-only Hitpoints and cumulative Bodypoints; existing setting and clocks unchanged",
+      "spotlight_target": 24,
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1"
     }
   ],
   "setting": "Fear!"
