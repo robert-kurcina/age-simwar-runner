@@ -179,3 +179,7 @@ Author directs heightened Fear! play with canonical DXD consequences, not merely
 ### 2026-12-02 — D2b effective-Hitpoint Stun Alert
 
 [Severity qualification](../docs/narrative-dxd-severity-qualification.md): reviewed fall Alert and minute rechecks with effective-zero HP even when ordinary HP remains. 38 focused tests passed; five historical checkpoints replay unchanged; committed blobs match tested bytes. Explicit request opt-in preserves older fall receipts. Recovery termination is a bounded AGE convention; tactical Delay, temporary hindrances and Morale authority remain incomplete. R1 response-window correction is NEXT to restore actual player participation. No new adventure or independent inference claim.
+
+### 2026-12-02 — R1 consequential response windows
+
+[Matched diagnostic](../docs/narrative-consequential-response-windows.md): prospective source-pinned responsive profile restores the actual harbor decision at 13:00 rather than 13:50. Successful player rescue at 13:18 prevents child Injury; waiting branch retains independent progression and rescue. 41 focused tests pass, five historical checkpoints replay unchanged. No hidden/ordinary clock interruptions, unfinished Test or duplicate completion effects. Broader travel and perception gaps remain; full CI and literary qualification pending. D3b bounded Morale audit NEXT; no new general scheduler or vanilla changes.
