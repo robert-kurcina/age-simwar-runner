@@ -1,9 +1,15 @@
 """DXD Book VII whole-body injury and dedicated Alive/Dying/Dead rules.
 
-Resolved Injury only. No raw Damage, automatic healing or tactical combat.
+Resolved Bodypoint loss only for cumulative_v1; older source profiles retain
+the legacy threshold convention for historical replay. No raw Damage,
+automatic healing, localized severity or tactical combat.
 The dedicated lifecycle thresholds take precedence over the general overview.
 """
-def initial(bodypoints, size=None, recovery_rate=None):
+def initial(bodypoints, size=None, recovery_rate=None, *, accounting="legacy"):
+    if accounting not in ("legacy", "cumulative_v1"):
+        raise ValueError("unsupported Bodypoint accounting")
+    if accounting == "cumulative_v1" and size is None:
+        raise ValueError("cumulative Bodypoint accounting requires lifecycle")
     if type(bodypoints) is not int or bodypoints < 1:
         raise ValueError("explicit positive Bodypoints required")
     if size is None:
@@ -11,7 +17,8 @@ def initial(bodypoints, size=None, recovery_rate=None):
     if type(size) is not int or size < 1 or type(recovery_rate) is not int or recovery_rate < 1:
         raise ValueError("explicit positive SIZ and Recovery Rate required")
     return {"capacity": bodypoints, "injury": 0, "size": size,
-            "recovery_rate": recovery_rate, "dying_seconds": 0}
+            "recovery_rate": recovery_rate, "dying_seconds": 0,
+            **({"accounting": accounting} if accounting != "legacy" else {})}
 
 
 def apply(state, injury):
@@ -19,7 +26,13 @@ def apply(state, injury):
         raise ValueError("positive resolved Injury required")
     if projection(state)["status"] == "dead":
         raise ValueError("character already dead")
-    state["injury"] = max(injury, state["injury"] + 1)
+    accounting = state.get("accounting", "legacy")
+    if accounting == "cumulative_v1":
+        state["injury"] += injury
+    elif accounting == "legacy":
+        state["injury"] = max(injury, state["injury"] + 1)
+    else:
+        raise ValueError("unsupported Bodypoint accounting")
     state.pop("recuperation", None)
     if "size" in state and state["capacity"] - state["injury"] <= -state["size"]:
         state["dying_latched"] = True

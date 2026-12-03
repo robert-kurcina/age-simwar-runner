@@ -17,7 +17,8 @@ def initialize(state, rules):
             raise ValueError("NPC Injury requires explicit Bodypoint adjustment")
         npc["injury"] = dxd_injury.initial(
             npc["body"]["physical"]["bodypoints"], npc["dxd_attributes"]["SIZ"],
-            npc["concerns"]["capacity"]["recovery_rate"])
+            npc["concerns"]["capacity"]["recovery_rate"],
+            accounting=rules.get("injury_accounting", "legacy"))
 
 
 def validate_beat(state, cfg, spec):

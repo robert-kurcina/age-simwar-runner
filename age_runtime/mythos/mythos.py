@@ -88,6 +88,11 @@ def _load_catalog(sid):
         rules["ending_text"]["limit"] = (
             "This experimental Story has reached its execution limit; "
             "unresolved events remain unresolved.")
+    if "injury_accounting" in entry:
+        if (entry["injury_accounting"] != "cumulative_v1"
+                or not rules.get("native_injury") or not rules.get("native_injury_lifecycle")):
+            raise ValueError("invalid reviewed Bodypoint accounting")
+        rules["injury_accounting"] = entry["injury_accounting"]
     if "native_dxd_activation" in entry:
         # A reviewed catalog profile, not a user-provided overlay. The merged
         # rules are covered by the existing checkpoint source digest.
@@ -175,6 +180,10 @@ def initial(sid, seed, opportunity_latitude=None):
 
 
 def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
+    if "injury_accounting" in rules and (rules["injury_accounting"] != "cumulative_v1"
+            or rules.get("resolution") != "dxd" or not rules.get("native_injury")
+            or not rules.get("native_injury_lifecycle")):
+        raise ValueError("invalid reviewed Bodypoint accounting")
     latitude.validate(rules.get("opportunity_latitude", latitude.DEFAULT))
     if "environmental_context" in rules:
         from age_runtime.mythos import narrative_memory
@@ -360,7 +369,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
         if rules.get("native_injury"):
             state["dxd"]["injury"] = dxd_injury.initial(derived["pc"]["physical"]["bodypoints"],
                                                     *([derived["pc"]["attributes"]["SIZ"], state["dxd"]["concerns"]["capacity"]["recovery_rate"]]
-                                                      if rules.get("native_injury_lifecycle") else []))
+                                                      if rules.get("native_injury_lifecycle") else []),
+                                                    accounting=rules.get("injury_accounting", "legacy"))
         if rules.get("emotional_commitment"):
             state["dxd"]["commitments"] = []
         if "character_profiles" in state:
