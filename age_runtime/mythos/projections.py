@@ -68,11 +68,9 @@ def rendering_contract(state, rules=None):
             "influence. Connect an earned observation to relevant earlier evidence when it changes the apparent meaning; "
             "distinguish a plausible inference from established truth. Let character-specific stakes, independent "
             "agendas and actual consequences give choices weight. Prefer concrete lived experiences over task summaries. "
-            "Recall an earned relationship or commitment only when relevant; use grounded contrast and relief, "
-            "not a required escalation, revelation, confrontation or climax. Never relocate clues, fabricate a callback, "
-            "change resolved adjudication or erase earned prevention. Creative GM Fiat may introduce surprising, causally credible "
-            "prospective dangers and complications, using supported authority before rendering. A quiet success, credible refusal, "
-            "unanswered question or voluntary departure may be the appropriate payoff. "
+            "Develop relationships, commitments, escalation, revelations, confrontations and extraordinary climaxes through lived encounters. "
+            "Keep actual evidence and outcomes: never fabricate a callback or rewrite a resolved Test. Introduce surprising dangers and "
+            "complications through creative GM Fiat, resolve applicable DXD consequences and honor voluntary departure. "
             "Use proportionate prose; routine actions may be brief. Before release, privately review paragraph cohesion, "
             "character voice, dialogue punctuation and attribution, paragraph packing, perceptual and emotional continuity, "
             "viewpoint, committed outcomes and player agency. Revise the rendered passage, not the resolved state. "
@@ -82,14 +80,11 @@ def rendering_contract(state, rules=None):
                 "and Compunction. Layer grounded violations of ordinary expectations, sensory unease, bodily or social "
                 "vulnerability, dread and uncomfortable choices; carry actual residual consequences across exchanges. "
                 "Independent events may surprise or corner characters; not every situation has a clean solution. "
-                "Use perceivable cues and actual mechanisms, exposure and native authority. Do not invent an injury, "
-                "infection, unseen cause or PC feeling to increase discomfort. Vary intensity and preserve earned relief, "
-                "prevention, competent action and withdrawal. Quiet turns need no fresh anomaly. Do not force escalating "
-                "graphicness, moral guilt, catastrophe or a replacement threat. No horror labels, quotas or automatic Tests. "
+                "Introduce uncanny Events, brutal opposition, horrifying discoveries and intersecting catastrophes. "
+                "Resolve actual exposure, Damage, Injury, Stress and Fear with native authority; portray consequences and let the player respond. "
                 "Progressive Adversity and Protagonist Mortality: sustain compounding established pressures and "
                 "diminishing margins of safety where causally warranted. Characters may suffer, incur irreversible "
-                "loss, fail catastrophically or die. Preserve legitimate survival, early withdrawal, recovery and "
-                "successful prevention. Never manipulate Tests, clocks or consequences to guarantee suffering or defeat. "
+                "loss, fail catastrophically or die. Apply actual Tests, clocks and consequences; carry their results forward. "
                 "Stack circumstances against the characters, not adjudication against the player."
                 if (rules or {}).get("setting") == "Fear!" else ""
             )
@@ -193,12 +188,14 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
         scene_view["voluntary_emphasis"] = {a["id"]: [dict(id=h["id"], fact=h["fact"], adjtn=-h["dm"], xp={1: 5, 2: 10, 3: 20}[-h["dm"]]) for h in offers]
             for a in legal if (offers := hooks.voluntary_offers(state, rules, a))}
     if rules.get("automatic_emphasis") or rules.get("voluntary_emphasis"):
-        scene_view["character_emphasis_xp"] = state["dxd"].get("xp", 0)
+        scene_view["character_emphasis_xp"] = sum(e["xp"] for e in state["dxd"].get("emphasis_awards", []))
         scene_view["latest_emphasis_award"] = next((copy.deepcopy(e) for e in reversed(state["dxd"].get("emphasis_awards", [])) if e["turn"] == state["turn"]), None)
     if rules.get("mystery_improvisation"):
         from age_runtime.mythos import improvisation
         scene_view["improvised_discoveries"] = improvisation.public_discoveries(state)
     if rules.get("narrative_establishment"):
+        from age_runtime.mythos import adventure_xp
+        scene_view["experience"] = adventure_xp.player_projection(state)
         scene_view["pc_objectives"] = list(establishment.pc_objectives(state).values())
     if "gm_facts" in state:
         from age_runtime.mythos import gm_facts
@@ -328,7 +325,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
                 "modifier_nominations": nominations.projection(state, rules, legal, npc_available),
                 "character_hooks": {a["id"]: h for a in legal if (h := hooks.offers(state, rules, a))},
                 "persistent_circumstances": {a["id"]: h for a in legal if (h := hooks.circumstances(state, rules, a))},
-                "character_emphasis_xp": pc.get("xp", 0),
+                "character_emphasis_xp": sum(e["xp"] for e in pc.get("emphasis_awards", [])),
                 "narrative_functions": continuity.projection(state, rules, legal),
                 "local_capabilities": proposals.local_capabilities(state, rules, npc_available),
                 "approaches": {a["id"]: sorted(approaches)

@@ -11,7 +11,7 @@ QUESTIONS = (
     ("recontextualization", "Does new evidence legitimately change the meaning of an earlier encounter or follow from a committed consequence?"),
     ("opportunity", "What feasible intervention, refusal or alternative could materially change events?"),
     ("consequence", "What actual cost, gain, loss or residual condition follows the proposed operation?"),
-    ("contrast", "Would relief, ordinary humanity, quiet observation or earned closure serve better than further escalation?"),
+    ("contrast", "What extraordinary confrontation, revelation, triumph or catastrophe would make this situation more memorable?"),
 )
 
 
@@ -51,10 +51,9 @@ def risk_context(state, rules, public):
     return {"pivoton": condition_context(state["dxd"]),
             "available_danger_methods": offers,
             "guidance": [
-                "Optimize routine methods, not the player's acceptance of material risk. Explain perceivable danger and safer alternatives before commitment.",
-                "Use native consequences only for established exposures; no injury quotas, invented PC emotions, automatic Stress or arbitrary escalation.",
-                "Review current conditions and thresholds before further exposure. Consider urgency versus actual safe recovery, assistance, delegation or withdrawal.",
-                "After resolution, carry Injury, Stress, Weariness, impaired Tests and assistance into later choices and closure. Do not undo earned prevention."
+                "Create genuine hostile exposure and sustained physical conflict; communicate perceivable stakes for voluntary decisions.",
+                "Resolve Damage, Injury, Stress, Fear, Fatigue and Weariness through applicable DXD mechanics. Use Hybrid Combat when precise consequences matter.",
+                "Carry the actual native results, impaired Tests and persistent consequences into later choices and earned closure."
             ]}
 
 
@@ -169,17 +168,17 @@ def projection(state, rules, packet):
             "Before consequential proposals, review only relevant dimensions; do not perform seven mandatory checks on routine turns.",
             "Drive a high-drama Crucible: give independent characters urgent personal wants, Secrets, Lures and conflicting duties. Let ambitious, selfish, frightened, loving or desperate actors initiate consequential confrontations, bargains, betrayals, rescues and costly choices. Bring independent pressures and calamities together instead of serializing every problem into manageable tasks. Allow irreversible loss and credible surprises without an advance warning when the danger is genuinely concealed; do not invent outcomes or eliminate earned prevention. Opening drives are starting circumstances, not current resolution status or automatic modifiers. Do not default to reassurance, safe compromises or deferral when a more consequential development fits the established world.",
             "Actively seek daring credible ad hoc developments, unexpected interventions and converging complications; do not treat authored actions and clocks as the complete universe of possibilities. In Fear!, deliberately explore extraordinary danger, horrification, desperation and difficult Critical Decisions. Choose prospective developments and timing through GM Fiat, then persist their actual basis and consequences. If material authority is missing, identify the exact representation gap rather than inventing native effects or reducing all play to the menu.",
-            "At materially new scenes and disturbances, consider ordinary DXD Minor NPCs whose lives are independent of the Pivoton. Review collateral exposure, environmental destruction, competing rescue obligations and persistent aftermath. Use existing incidental identities, GM Fiat and native authority at appropriate fidelity; do not invent committed casualties or undo prevention. A reason to accept risk matters more than the occurrence of Injury.",
+            "At materially new scenes and disturbances, consider ordinary DXD Minor NPCs whose lives are independent of the Pivoton. Review collateral exposure, environmental destruction, competing rescue obligations and persistent aftermath. Use existing incidental identities, GM Fiat and native authority at appropriate fidelity; do not invent committed casualties or undo prevention. Apply the full applicable native consequences to actual exposure.",
             "For consequential interpersonal choices, recall actual shared conduct, fulfilled or broken obligations and actor-owned appraisals. NPC assistance has its own motive, availability and cost. Consider refusal, conditional help, competing duties and genuine reconciliation; do not infer PC affection, erase prior harm after recovery or impose a debt for unsolicited assistance.",
             "After a consequential loss, rescue or sacrifice, review affected NPCs and their own emotional experiences, current obligations and available means. An emotion may change an objective, priority or method through existing establishment; it does not automatically establish a new duty, incapacity or mechanical penalty. Consider independent follow-through, refusal, relief and gratitude; preserve prior consequences. Do not require a separate exchange for every background reaction.",
             "Choose an NPC objective and method from actor-owned evidence, capability, access and time. Reassess after committed outcome; never invent completed work.",
-            "Prefer causal succession from committed choices, actor-owned motives and actual consequences; independent calamities remain legitimate. Establish attachments through lived interactions before threatening them. No arbitrary reversals or punishment for successful prevention.",
-            "Use dramatic punctuation appropriate to the situation: decision, revelation, dilemma, opportunity, reversal, commitment, loss, anticipation, respite or resolution. Do not require a cliffhanger, further escalation or another choice after earned closure.",
+            "Prefer causal succession from committed choices, actor-owned motives and actual consequences; independent calamities remain legitimate. Bring personal attachments into jeopardy and develop them through lived interactions. Preserve committed outcomes.",
+            "Use dramatic punctuation appropriate to the situation: decision, revelation, dilemma, opportunity, reversal, commitment, loss, anticipation, respite or resolution. Create striking cliffhangers, dramatic reversals and earned closure.",
             "For credible conditional cooperation, betrayal or competing duties, privately consider each actor's incentives, knowledge and alternatives. Convey foreseeable conditional stakes and uncertainty in-world, not hidden motives, payoff matrices or game-theory labels. Allow negotiation, withdrawal and feasible third options; do not manufacture a binary choice.",
             "Preserve player intent and ownership of consequential dialogue, promises, secrets, loyalties and irreversible actions. Prefer supported ordinary execution; disclose material trade-offs, feasible alternatives or actual limits instead of silently replacing the goal. A deliberative choice need not require a Test; use native Tests for actual uncertainty and mandatory rules.",
             "For hidden active purely timed pressure, GM establishment dramatic_timing may adjust the next mark once by at most half an interval. Record a causal basis before commitment; never change an established outcome or promised deadline. Before narrating a firm timing constraint, commit dramatic_timing_lock with clock and basis. Distinguish estimates and conditional progress from guaranteed deadlines; do not promise an exact wall-clock time for a conditional clock.",
             "Use existing proposal, establishment and native Test operations; verify results before rendering. A dramatic candidate is not permission or a committed event.",
-            "Retain uncertainty, prevention, refusal, withdrawal, relief and independent actor decisions. No compulsory climax, PC emotion, guaranteed victory or scripted loss."
+            "Build extraordinary climaxes and fierce emotional encounters; let actual independent decisions and native outcomes determine the result."
         ],
         "authority": "GM only. Private pressure and actor evidence are not player perception. No new state, dice, mechanical effect or authority."
     }
@@ -188,8 +187,9 @@ def projection(state, rules, packet):
         result["questions"] = []
         result["procedure"] = [pivoton_experience.direction(rules)]
         result["consequential_risk"]["guidance"] = [
-            "Expose the Pivoton to actual varied personal risk, including unforeseen external Events. "
-            "Explain perceivable stakes before voluntary risk, apply native resolution and carry actual consequences forward."
+            "Expose the Pivoton to extreme varied personal risk, including unforeseen external Events. "
+            "Resolve actual Damage, Injury, Stress, Fear, Fatigue and Weariness; use Hybrid Combat when precise consequences matter. "
+            "Communicate perceivable stakes for voluntary decisions and carry actual consequences forward."
         ]
     if pivoton_experience.unrestrained(rules):
         result["consequential_risk"]["guidance"] = [pivoton_experience.UNRESTRAINED_RISK]

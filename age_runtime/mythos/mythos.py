@@ -1523,6 +1523,11 @@ def _apply_establishment(state, rules, request):
         raise ValueError("resolve pending Morale Test first")
     if state["ending"]:
         raise ValueError("session ended; further establishment unavailable")
+    if isinstance(request, dict) and set(request) == {"adventure_xp"}:
+        from age_runtime.mythos import adventure_xp
+        adventure_xp.record(state, rules, request["adventure_xp"])
+        state["history"].append({"establish": copy.deepcopy(request)})
+        return
     if isinstance(request, dict) and set(request) == {"npc_crisis_response"}:
         from age_runtime.mythos import npc_response
         npc_response.schedule(state, rules, request["npc_crisis_response"], npc_available, establishment.text)
@@ -1940,6 +1945,10 @@ def gm_context(state, *, compact=False):
             "Reconcile authored options with established facts; use native operations for material mechanics. "
             "Retrieve older facts through Memory Book kind=gm_fact, scope=gm or player; actor filter selects knowledgeable actors."
         )
+    from age_runtime.mythos import adventure_xp
+    if adventure_xp.enabled(rules) and not state["ending"]:
+        packet["referee"]["adventure_xp_authority"] = adventure_xp.GUIDANCE
+        packet["referee"]["adventure_xp_awards"] = copy.deepcopy(state["dxd"].get("adventure_awards", []))
     if rules.get("bounded_waiting") and "pacing" in state and not state["ending"]:
         packet["referee"]["abstract_elapsed_authority"] = (
             "Trusted GM narrative-request: kind abstract_elapsed, minutes 1–720, "
@@ -1973,11 +1982,11 @@ def gm_context(state, *, compact=False):
             "Trusted GM narrative-request native_adjudication: current local PC-known fact, "
             "basis, stakes, seconds 1–3600, resolution test/morale/certain. "
             "Test: owned attribute/skill/traits, tn, significance, decision, optional narrative; "
-            "on_success/on_failure may specify resolved Injury and nonnegative Concern exposure. "
+            "Resolve applicable Damage and Injury through DXD; commit resolved Injury and Concern exposure in the actual outcome branch. "
             "Morale: native kind/trigger; certain: exposure only. "
             "Declare perceivable stakes and obtain actual player intent/allocation before execution; "
             "explicit dice including zero when eligible. One adjudication per fact. "
-            "No arbitrary effects, healing, unsupported raw Damage, NPC effects or reroll. "
+            "Use Hybrid Combat for pivotal strikes or Damage. Commit supported resolved consequences; identify any missing native effect explicitly. "
             "Inspect actual result and interruptions; see GM protocol."
         )
     if (rules.get("injury_accounting") == "cumulative_v1" and
@@ -2002,7 +2011,7 @@ def gm_context(state, *, compact=False):
             "Do not use this field merely because an ordinary action is hurried. "
             "Actual elapsed strain applies even on interrupted or successful work before the completion Test. "
             "Use short consequential response windows, no duplicate raw points for the same Concern, and review actual receipt. "
-            "Select rates from actual conditions, not a target degree. Separate Bravery, Fear and Shock triggers; allow safety and recovery."
+            "Select rates from actual conditions. Apply separate Bravery, Fear and Shock triggers and every applicable consequence."
         )
     if rules.get("compulsory_fear", {}).get("nervous_all_tests") and "native_adjudication_authority" in packet["referee"]:
         packet["referee"]["native_adjudication_authority"] += (
