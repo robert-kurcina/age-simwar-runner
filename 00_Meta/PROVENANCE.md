@@ -175,3 +175,7 @@ Author directs heightened Fear! play with canonical DXD consequences, not merely
 ### 2026-12-02 — D3a elapsed strain and heightened Fear! direction
 
 [Severity qualification](../docs/narrative-dxd-severity-qualification.md): source-backed sustained hostile exposure and intense exertion integrated into actual chronological boundaries of existing fact-linked native adjudication. 35 focused tests passed and five retained checkpoints replay unchanged. D3a prioritized ahead of D2b because elapsed strain is an established source rule and tactical Delay/narrative-time semantics remain unresolved. No new completed play, Stun/Disability qualification or independent inference claim. Author reiterates cinematic ambition, calamities, wildcards, personal stakes and independent NPC conflict. D2b remains NEXT; no harm quotas, no forced outcomes, no vanilla change.
+
+### 2026-12-02 — D2b effective-Hitpoint Stun Alert
+
+[Severity qualification](../docs/narrative-dxd-severity-qualification.md): reviewed fall Alert and minute rechecks with effective-zero HP even when ordinary HP remains. 38 focused tests passed; five historical checkpoints replay unchanged; committed blobs match tested bytes. Explicit request opt-in preserves older fall receipts. Recovery termination is a bounded AGE convention; tactical Delay, temporary hindrances and Morale authority remain incomplete. R1 response-window correction is NEXT to restore actual player participation. No new adventure or independent inference claim.
