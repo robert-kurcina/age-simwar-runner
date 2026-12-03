@@ -8,7 +8,7 @@ import copy
 import re
 from datetime import datetime, timedelta
 
-from age_runtime.core import dxd_conditions, dxd_hitpoints, dxd_injury, dxd_morale, dxd_modifiers
+from age_runtime.core import dxd_conditions, dxd_fall, dxd_hitpoints, dxd_injury, dxd_morale, dxd_modifiers
 from age_runtime.mythos import dice_allocation, fear_behavior, pacing, gm_facts
 
 
@@ -18,7 +18,7 @@ def _text(value):
 
 
 def _effects(state, rules, value):
-    if not isinstance(value, dict) or set(value) - {"injury", "concerns"}:
+    if not isinstance(value, dict) or set(value) - {"injury", "concerns", "fall"}:
         raise ValueError("invalid native consequence")
     injury = value.get("injury", 0)
     pool = state["dxd"].get("injury")
@@ -26,17 +26,23 @@ def _effects(state, rules, value):
             or injury and (not rules.get("native_injury_lifecycle") or not pool
                            or injury > pool["capacity"] + 2 * pool["size"])):
         raise ValueError("invalid resolved Injury")
+    if "fall" in value:
+        if "injury" in value or rules.get("injury_accounting") != "cumulative_v1":
+            raise ValueError("fall must not duplicate resolved Injury and requires reviewed accounting")
+        dxd_fall.validate(state["dxd"], value["fall"])
     concerns = value.get("concerns", {})
     if (not isinstance(concerns, dict) or set(concerns) - {"fatigue", "stress", "weariness"}
             or any(type(n) is not int or not 0 <= n <= 100 for n in concerns.values())):
         raise ValueError("invalid Concern exposure")
 
 
-def _apply_effects(state, value):
+def _apply_effects(state, value, action_id):
     pc = state["dxd"]
     if value.get("injury"):
         dxd_injury.apply(pc["injury"], value["injury"])
+    fall = dxd_fall.apply(pc, value["fall"], f"{state['seed']}:{state['turn']}:{action_id}:fall") if "fall" in value else None
     dxd_conditions.add(pc["concerns"], **value.get("concerns", {}))
+    return fall
 
 
 def validate(state, rules, request):
@@ -128,10 +134,11 @@ def execute(state, rules, request, activity_segment, resolve, ending_projection)
     elapsed = int((datetime.fromisoformat(state["time"]) - started).total_seconds())
     action_id = "native:" + request["fact"]
     passed = False
+    fall = None
     if not reason:
         mode = request["resolution"]
         if mode == "certain":
-            _apply_effects(state, request["exposure"])
+            fall = _apply_effects(state, request["exposure"], action_id)
             passed = True
         else:
             action = {"id": action_id, "test": copy.deepcopy(spec)}
@@ -148,12 +155,13 @@ def execute(state, rules, request, activity_segment, resolve, ending_projection)
                                  **request["morale"], result=result, event=action_id,
                                  turn=state["turn"], grit=pc["skills"].get("Grit", 0))
             else:
-                _apply_effects(state, request.get("on_success" if passed else "on_failure", {}))
+                fall = _apply_effects(state, request.get("on_success" if passed else "on_failure", {}), action_id)
     dxd_conditions.refresh_sleep_limit(pc["concerns"], pc["activity"], pc["attributes"])
     state["last_result"] = {"action": action_id, "success": passed, "elapsed_seconds": elapsed,
                             **({"adjudication": {k: result[k] for k in ("passed", "dos", "dof", "margin")}}
                                if not reason and request["resolution"] != "certain" else {}),
-                            **({"interrupted": reason} if reason else {})}
+                            **({"interrupted": reason} if reason else {}),
+                            **({"fall": fall} if fall is not None else {})}
     if pc.get("injury") and dxd_injury.projection(pc["injury"])["status"] == "dead":
         state["ending"] = ending_projection(state, rules, "character_death", action_id)
     elif state["time"] >= rules["end"]:
