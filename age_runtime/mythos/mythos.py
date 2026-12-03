@@ -336,9 +336,17 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
                **cfg.get("inactive_major_attributes", {})}
         if len(raw) != 1 + len(cfg["npc_attributes"]) + len(cfg.get("inactive_major_attributes", {})) or set(raw) != set(bodies):
             raise ValueError("DXD body profile coverage mismatch")
+        def proficiencies_for(key):
+            profile = cfg.get("character_profiles", {}).get(key)
+            if profile is not None:
+                return profile["proficiencies"]
+            if key == "pc":
+                return {"skills": cfg["skills"], "traits": cfg.get("traits", {})}
+            return {}
         derived = {key: dxd_character.derive(
             value, bodies[key], affinity_optional=rules.get("setting") == "Fear!",
-            property_rules=bodies[key].get("property_rules", "legacy"))
+            property_rules=bodies[key].get("property_rules", "legacy"),
+            proficiencies=proficiencies_for(key))
             for key, value in raw.items()}
         active_names = {p["name"] for p in state["npcs"].values()}
         authored_names = {p["name"] for p in story["antagonists"]["key_npcs"]}
@@ -387,7 +395,9 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
             dxd_psychology.initialize_intrinsic(state["dxd"]["concerns"], state["dxd"]["traits"])
         if "activity" in rules:
             state["dxd"]["activity"] = dxd_conditions.activity_initial(derived["pc"]["attributes"], rules["activity"]["initial_awake_seconds"],
-                property_rules=bodies["pc"].get("property_rules", "legacy"))
+                property_rules=bodies["pc"].get("property_rules", "legacy"),
+                infatigible=(dxd_character.current_trait_level(proficiencies_for("pc"), "v-Infatigible")
+                    if bodies["pc"].get("property_rules") == dxd_character.CURRENT_HUMAN_RULES else 0))
         for nid, profile in state["npcs"].items():
             profile["dxd_attributes"] = derived[nid]["attributes"]
             profile["body"] = derived[nid]
