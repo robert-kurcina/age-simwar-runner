@@ -97,6 +97,10 @@ def _load_catalog(sid):
         if not rules.get("activity") or not rules.get("event_clocks"):
             raise ValueError("reviewed response windows require chronological activity and clocks")
         rules["clock_response_windows"] = copy.deepcopy(entry["clock_response_windows"])
+    if "compulsory_fear" in entry:
+        if not rules.get("activity") or not rules.get("spatial") or rules.get("resolution") != "dxd":
+            raise ValueError("reviewed Fear behavior requires chronological DXD and spatial Safety")
+        rules["compulsory_fear"] = copy.deepcopy(entry["compulsory_fear"])
     if "native_dxd_activation" in entry:
         # A reviewed catalog profile, not a user-provided overlay. The merged
         # rules are covered by the existing checkpoint source digest.
@@ -1927,6 +1931,16 @@ def gm_context(state, *, compact=False):
             "Actual elapsed strain applies even on interrupted or successful work before the completion Test. "
             "Use short consequential response windows, no duplicate raw points for the same Concern, and review actual receipt. "
             "Select rates from actual conditions, not a target degree. Separate Bravery, Fear and Shock triggers; allow safety and recovery."
+        )
+    if rules.get("compulsory_fear", {}).get("nervous_all_tests") and "native_adjudication_authority" in packet["referee"]:
+        packet["referee"]["native_adjudication_authority"] += (
+            " Immediate Fear is distinct from Stress. Use Bravery before genuine Harm/Risk/Rectitude, "
+            "Fear for actual Injury/Mortified/Brutality/Steadfast, Shock for Horrifying/Surprise/Amazement. "
+            "Observe the ten-second Morale limit for each type; do not repeat an unchanged stimulus. "
+            "Nervous penalizes ordinary Tests; Disordered or worse requires withdrawal toward actual Safety. "
+            "Reviewed Safety nodes assume no immediate peril there; do not use this profile for an improvised hazard "
+            "invalidating those assumptions without further source review. Tactical hesitation remains unqualified. "
+            "Grit already contributes to Resilience and Morale Tests; honor applicable combat exemption, not a blanket immunity."
         )
     from age_runtime.mythos import dramatic_direction
     review = dramatic_direction.projection(state, rules, packet)
