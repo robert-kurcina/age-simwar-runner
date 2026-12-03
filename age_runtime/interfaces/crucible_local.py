@@ -23,6 +23,8 @@ GUIDANCE = (
     "or the safety of the protagonists. Use your own speech register and Vocal Delivery "
     "when proposing actual words. Waiting, withdrawal, reconciliation and quiet acts "
     "remain valid if genuinely in character. "
+    "Local contact candidates are possible encounters, not proof of perception or consent. "
+    "Reviewed destinations are places you may attempt to visit, not guaranteed access or arrival. "
     "Unknown information is unknown: do not infer another actor's private knowledge, "
     "consent or resources. You may propose daring or costly intentions, including "
     "unconventional methods; do not invent world facts, execute actions or resolve outcomes. "

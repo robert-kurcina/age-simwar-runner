@@ -121,6 +121,9 @@ def _load_catalog(sid):
         if "crucible_drives" in rules:
             raise ValueError("duplicate Crucible opening drives")
         rules["crucible_drives"] = copy.deepcopy(entry["crucible_drives"])
+    if "crucible_mobility" in entry:
+        from age_runtime.mythos import crucible_drives
+        crucible_drives.apply_mobility(rules, entry["crucible_mobility"])
     if "native_dxd_activation" in entry:
         # A reviewed catalog profile, not a user-provided overlay. The merged
         # rules are covered by the existing checkpoint source digest.

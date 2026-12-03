@@ -49,6 +49,8 @@ See [Major NPC Crucible contract and MC1–MC5 gates](narrative-major-npc-crucib
 
 ### Active qualification queue (supersedes historical sequencing)
 
+**Crucible mobility and original speech:** [offline-tested increment and actual manually mediated episode](narrative-crucible-mobility.md). #633 merged; 217 focused tests pass without CI. New prospective mobile profile exercises three journeys and five private conversations; actual native calamity, rescue and worker loss; no Pivoton Injury/Stress/Fear, no independent inference. Next continue paused episode with changed-evidence actor reassessment, then address sustained autonomous follow-through and reciprocal Kompromat. Preserve L3c retained continuation when accessible.
+
 **Author-directed Crucible-first high-drama experiment:** [scope and evidence gate](narrative-crucible-high-drama.md). #632 merged; Core #202/203 supersede first-use DM +3 and illustrate overlapping personal predicaments. Prioritize actor-local drives, strong initiative, concurrent calamities and independent actor mediation before G5; no fabricated play. L3c retained checkpoint continuation remains pending access. CI pending for this increment.
 
 **G4b selective Safety transfer:** [scope and review](narrative-portable-capability-baseline.md#g4b--selective-local-safety-and-existing-genre-direction). #631 Tests/bundle passed. Two prospective Last Dry Road Fear variants reuse High Road Refuge's existing authored Safety and native Nervous consequences; CI pending. Ram Island/Castine lack unconditional reviewed Safety and remain unchanged. Existing setting-scoped genre guidance retained. G5 novel admitted play next portability experiment after CI; L3c retained continuation remains pending artifact access; no new gameplay claim.
