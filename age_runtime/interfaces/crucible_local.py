@@ -50,15 +50,21 @@ GM_GUIDANCE = (
 
 
 def actor_prompt(packet):
-    return GUIDANCE + json.dumps(packet, ensure_ascii=False, sort_keys=True)
+    from age_runtime.mythos import crucible_drive
+    incentive = packet.get("roleplayer_incentive", {})
+    guidance = GUIDANCE.rstrip("\n") + " " + crucible_drive.GUIDANCE + "\n" if incentive.get("policy") == crucible_drive.POLICY else GUIDANCE
+    return guidance + json.dumps(packet, ensure_ascii=False, sort_keys=True)
 
 
 def review(state, actors, responses):
     """Return a private, detached GM handoff, never a changed checkpoint."""
     with admission.bind(state["scenario"]):
         intentions = crucible.collect(state, actors, responses)
+        from age_runtime.mythos import crucible_drive
+        _, rules = mythos.load(state["scenario"])
+        guidance = GM_GUIDANCE + " " + crucible_drive.GM_GUIDANCE if crucible_drive.enabled(rules) else GM_GUIDANCE
         return {"revision": mythos.digest(state), "intentions": intentions,
-                "authority": "uncommitted_intentions", "guidance": GM_GUIDANCE}
+                "authority": "uncommitted_intentions", "guidance": guidance}
 
 
 def deliberate(state, actors, model, base="http://127.0.0.1:1234/v1", timeout=120, *, temperature=0.85):
@@ -79,6 +85,24 @@ def deliberate(state, actors, model, base="http://127.0.0.1:1234/v1", timeout=12
                 "transport": "separate_single_message_requests", "temperature": temperature}
 
 
+def cycle(state, previous, model, base="http://127.0.0.1:1234/v1", timeout=120, *, temperature=0.85):
+    """Deliberate every due actor, in existing batches of at most four; GM still commits."""
+    if not isinstance(model, str) or not model.strip():
+        raise ValueError("explicit model ID required")
+    endpoint(base)
+    if type(temperature) not in (int, float) or not 0 <= temperature <= 2:
+        raise ValueError("invalid Crucible temperature")
+    with admission.bind(state["scenario"]):
+        report = crucible.reassessment(state, previous)
+        actors = [row["actor"] for row in report["actors"]]
+        intentions = {}
+        for i in range(0, len(actors), 4):
+            handoff = deliberate(state, actors[i:i + 4], model, base, timeout, temperature=temperature)
+            intentions.update(handoff["intentions"])
+        return {**report, "intentions": intentions, "authority": "uncommitted_intentions",
+                "model": model, "temperature": temperature, "calls": len(actors)}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -96,9 +120,26 @@ def main(argv=None):
     run.add_argument("--base", default="http://127.0.0.1:1234/v1")
     run.add_argument("--timeout", type=float, default=120)
     run.add_argument("--temperature", type=float, default=0.85)
+    cycle = sub.add_parser("reassess", help="Identify affected actors after committed changes; private GM only")
+    cycle.add_argument("checkpoint", type=Path)
+    cycle.add_argument("--previous", type=Path)
+    run_cycle = sub.add_parser("cycle", help="Deliberate all due actors from one verified checkpoint")
+    run_cycle.add_argument("checkpoint", type=Path)
+    run_cycle.add_argument("--previous", type=Path)
+    run_cycle.add_argument("--model", required=True)
+    run_cycle.add_argument("--base", default="http://127.0.0.1:1234/v1")
+    run_cycle.add_argument("--timeout", type=float, default=120)
+    run_cycle.add_argument("--temperature", type=float, default=0.85)
     args = parser.parse_args(argv)
     state = parse_json(args.checkpoint.read_bytes())
-    if args.command == "prompt":
+    if args.command == "cycle":
+        previous = parse_json(args.previous.read_bytes()) if args.previous else None
+        print(json.dumps(cycle(state, previous, args.model, args.base, args.timeout, temperature=args.temperature), ensure_ascii=False, indent=2))
+    elif args.command == "reassess":
+        previous = parse_json(args.previous.read_bytes()) if args.previous else None
+        with admission.bind(state["scenario"]):
+            print(json.dumps(crucible.reassessment(state, previous), ensure_ascii=False, indent=2))
+    elif args.command == "prompt":
         with admission.bind(state["scenario"]):
             print(actor_prompt(crucible.packets(state, [args.actor])[args.actor]))
     else:
