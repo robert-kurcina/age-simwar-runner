@@ -67,9 +67,16 @@ def resolve(state, rules, action, digest):
     if choice is not None:
         favor = choice.get("favor", favor)
         drama = choice.get("drama", 0)
-    net = mods["bonus"] - mods["penalty"] - condition - psychology["penalty"] - sum(x["penalty"] for x in contextual)
-    bonus = min(policy["maximum"], max(0, net))
-    penalty = max(0, -net)
+    adverse_dice = mods["penalty"] + condition + psychology["penalty"] + sum(x["penalty"] for x in contextual)
+    narrative_test = interaction != "pivotal" and (spec.get("narrative") or "npc_attribute" in spec)
+    if narrative_test:
+        # Narrative retains favorable dice and converts adverse dice to adjTN.
+        bonus = min(policy["maximum"], mods["bonus"])
+        penalty = adverse_dice
+    else:
+        net = mods["bonus"] - adverse_dice
+        bonus = min(policy["maximum"], max(0, net))
+        penalty = max(0, -net)
     args = {"favor": favor, "bonus": bonus}
     npc_gathered = None
     if interaction == "pivotal":
