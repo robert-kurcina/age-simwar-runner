@@ -183,3 +183,7 @@ Author directs heightened Fear! play with canonical DXD consequences, not merely
 ### 2026-12-02 — R1 consequential response windows
 
 [Matched diagnostic](../docs/narrative-consequential-response-windows.md): prospective source-pinned responsive profile restores the actual harbor decision at 13:00 rather than 13:50. Successful player rescue at 13:18 prevents child Injury; waiting branch retains independent progression and rescue. 41 focused tests pass, five historical checkpoints replay unchanged. No hidden/ordinary clock interruptions, unfinished Test or duplicate completion effects. Broader travel and perception gaps remain; full CI and literary qualification pending. D3b bounded Morale audit NEXT; no new general scheduler or vanilla changes.
+
+### 2026-12-02 — D3b immediate Fear qualification
+
+[DXD severity qualification](../docs/narrative-dxd-severity-qualification.md): source-pinned Boothbay Fear profile activates existing compulsory withdrawal and reviewed Safety, with Nervous penalty on ordinary native Tests. Grit already contributes to Resilience 11 and Morale DM; retained without double charge. 94 focused tests passed, five historical checkpoints replay unchanged. Actual failed Bravery, ordinary Test penalty and Safety clearing Fear without Stress loss; synthetic Disordered and Shock/Grit controls explicitly labeled. Dynamic Safety, tactical hesitation and automatic trigger cadence remain unqualified. D4 bounded lasting Disability review NEXT, then D5 heightened play. No completed adventure or independent inference claim.
