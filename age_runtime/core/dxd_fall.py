@@ -9,7 +9,9 @@ from age_runtime.core import dxd, dxd_conditions, dxd_hitpoints, dxd_injury
 
 
 def validate(pc, spec):
-    if (not isinstance(spec, dict) or set(spec) != {"height_index", "attentive", "unarmored_hard_ground"}
+    if (not isinstance(spec, dict) or set(spec) not in ({"height_index", "attentive", "unarmored_hard_ground"},
+                                 {"height_index", "attentive", "unarmored_hard_ground", "stun_alert_v1"})
+            or ("stun_alert_v1" in spec and spec["stun_alert_v1"] is not True)
             or type(spec["height_index"]) is not int or not -9 <= spec["height_index"] <= 13
             or type(spec["attentive"]) is not bool or spec["unarmored_hard_ground"] is not True
             or pc.get("injury", {}).get("accounting") != "cumulative_v1"
@@ -51,6 +53,18 @@ def apply(pc, spec, seed):
             dxd_conditions.add(pc["concerns"], weariness=1)
     # Reuse supported actual-zero-HP Stun authority; reduced effective HP is
     # not equivalent to exhausting the full pool. Explicitly flag that gap.
+    if spec.get("stun_alert_v1"):
+        # Two or more Delay imply zero effective HP after the impact.
+        # Do not retroactively change Damage allocation or spend ordinary HP.
+        result["stun_alert_due"] = bool(result["stun_alert_due"] or
+                                        (result["delay_due"] >= 2 and result["bodypoint_loss"]))
+        if result["stun_alert_due"] and not dxd_hitpoints.incapacitated(pc):
+            pc["hitpoints"]["rest_seconds"] = 0
+            if pc["hitpoints"].get("stun_pending"):
+                result["stun_alert_already_pending"] = True
+            else:
+                result["stun_alert"] = dxd_hitpoints.stun_resistance(pc, f"{seed}:alert", effective_zero=True)
+        return result
     if result["stun_alert_due"] and not dxd_hitpoints.incapacitated(pc):
         if pc["hitpoints"]["current"] == 0 and not pc["hitpoints"].get("stun_pending"):
             result["stun_alert"] = dxd_hitpoints.stun_resistance(pc, f"{seed}:alert")
