@@ -93,6 +93,10 @@ def _load_catalog(sid):
                 or not rules.get("native_injury") or not rules.get("native_injury_lifecycle")):
             raise ValueError("invalid reviewed Bodypoint accounting")
         rules["injury_accounting"] = entry["injury_accounting"]
+    if "clock_response_windows" in entry:
+        if not rules.get("activity") or not rules.get("event_clocks"):
+            raise ValueError("reviewed response windows require chronological activity and clocks")
+        rules["clock_response_windows"] = copy.deepcopy(entry["clock_response_windows"])
     if "native_dxd_activation" in entry:
         # A reviewed catalog profile, not a user-provided overlay. The merged
         # rules are covered by the existing checkpoint source digest.
@@ -764,7 +768,7 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
             strain.advance(pc, actual)
         npc_time.advance(state, rules, actual, engaged=engaged)
         npc_injury.advance(state, actual)
-        narrative_events.advance_time(state, rules, actual)
+        clock_response = narrative_events.advance_time(state, rules, actual)
         visible_events = advance_events(state, rules, cursor, in_transit=mode == "travel")
         narrative_events.advance_exposure(state, rules, actual, mode)
         npc_travel.resolve(state, rules, cursor)
@@ -795,6 +799,13 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
         # not at irrelevant changes to authored choice IDs.
         if abstract and (state.get("pending_morale") or fear_behavior.constrained(state, rules)):
             reason = "compulsory_interruption"
+            break
+        # Only reviewed, actually observed timed resolutions interrupt awake
+        # anchored work; do not expose a hidden clock or invent partial routes.
+        # Complete all same-boundary world/native effects before handing back.
+        if (cursor < finish and clock_response and mode in ("active", "rest", "low_energy", "quiet", "restorative")
+                and (interruptible or mode == "active")):
+            reason = "event"
             break
         # A notice at the exact finish cannot interrupt time already worked.
         # Its world effects still precede completion prerequisite checks.
@@ -1593,6 +1604,7 @@ def routine_living_step(state, request):
             reason = "activity_changed"
             break
         before_time = result["time"]
+        before_observations = len(result["observations"])
         if kind == "elapsed":
             _apply_narrative(result, rules, {"kind": "abstract_elapsed",
                 "minutes": step["minutes"], "basis": request["basis"], "accepted": True})
@@ -1645,6 +1657,13 @@ def routine_living_step(state, request):
             break
         if result["last_result"].get("interrupted") or not result["last_result"]["success"]:
             reason = "interruption"
+            break
+        # At an exact completion tie the work succeeds, but do not chain
+        # another routine step past a newly perceived reviewed consequence.
+        if kind in ("elapsed", "meal", "rest") and any(
+                rules["event_clocks"][key]["observation"] in result["observations"][before_observations:]
+                for key in rules.get("clock_response_windows", ())):
+            reason = "observation"
             break
     if not completed:
         raise ValueError("no routine step committed: " + reason)
