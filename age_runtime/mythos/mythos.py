@@ -753,6 +753,7 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
     events = sorted((e for e in rules.get("events", []) if e["id"] not in state["events_seen"]
                      and start < datetime.fromisoformat(e["at"]) <= finish), key=lambda e: e["at"])
     boundaries = sorted(set([finish] + [datetime.fromisoformat(e["at"]) for e in events]))
+    from age_runtime.mythos import continuing_pressure
     reason = None
     while cursor < finish:
         medical.interrupt_unavailable(state, rules, npc_available, engaged=engaged, moving=mode == "travel")
@@ -788,10 +789,13 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
             strain_boundary = strain.boundary()
             if strain_boundary is not None:
                 boundary = min(boundary, cursor + timedelta(seconds=strain_boundary))
+        pressure_boundary = continuing_pressure.boundary(state, mode)
+        if pressure_boundary is not None:
+            boundary = min(boundary, cursor + timedelta(seconds=pressure_boundary))
         span = int((boundary - cursor).total_seconds())
         before = dxd_conditions.degrees(pc["concerns"])["stress"]
         interval_safe = safe and (not rules.get("compulsory_fear") or fear_behavior.safe(state, rules))
-        actual = span if mode == "incapacitated" else dxd_conditions.advance_activity(pc["concerns"], clock, span, mode, safe=interval_safe,
+        actual = span if mode == "incapacitated" else dxd_conditions.advance_activity(pc["concerns"], clock, span, mode, safe=interval_safe and pressure_boundary is None,
                                                  seed=state["seed"], attributes=pc["attributes"])
         awakened = False
         if "hitpoints" in pc:
@@ -824,6 +828,7 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
         state["time"] = cursor.isoformat()
         if strain is not None:
             strain.advance(pc, actual)
+        continuing_pressure.advance(state, actual, mode)
         npc_time.advance(state, rules, actual, engaged=engaged)
         npc_injury.advance(state, actual)
         clock_response = narrative_events.advance_time(state, rules, actual)
@@ -1523,6 +1528,11 @@ def _apply_establishment(state, rules, request):
         raise ValueError("resolve pending Morale Test first")
     if state["ending"]:
         raise ValueError("session ended; further establishment unavailable")
+    if isinstance(request, dict) and set(request) == {"continuing_pressure"}:
+        from age_runtime.mythos import continuing_pressure
+        continuing_pressure.record(state, rules, request["continuing_pressure"])
+        state["history"].append({"establish": copy.deepcopy(request)})
+        return
     if isinstance(request, dict) and set(request) == {"adventure_xp"}:
         from age_runtime.mythos import adventure_xp
         adventure_xp.record(state, rules, request["adventure_xp"])
@@ -1947,7 +1957,10 @@ def gm_context(state, *, compact=False):
             "Reconcile authored options with established facts; use native operations for material mechanics. "
             "Retrieve older facts through Memory Book kind=gm_fact, scope=gm or player; actor filter selects knowledgeable actors."
         )
-    from age_runtime.mythos import adventure_xp
+    from age_runtime.mythos import adventure_xp, continuing_pressure
+    if continuing_pressure.enabled(rules) and not state["ending"]:
+        packet["referee"]["continuing_pressure_authority"] = continuing_pressure.GUIDANCE
+        packet["referee"]["continuing_pressure"] = continuing_pressure.projection(state)
     if adventure_xp.enabled(rules) and not state["ending"]:
         packet["referee"]["adventure_xp_authority"] = adventure_xp.GUIDANCE
         packet["referee"]["adventure_xp_awards"] = copy.deepcopy(state["dxd"].get("adventure_awards", []))

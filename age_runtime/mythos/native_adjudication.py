@@ -143,6 +143,10 @@ def validate(state, rules, request):
            and h["narrative"]["fact"] == request["fact"] for h in state["history"]):
         raise ValueError("fact already adjudicated; establish materially changed circumstances")
     _validate_strain(rules, request)
+    from age_runtime.mythos import continuing_pressure
+    if (request.get("strain", {}).get("stress_interval_seconds")
+            and continuing_pressure.active(state, "active")):
+        raise ValueError("continuing pressure already accounts for timed Stress")
     mode = request["resolution"]
     extra = set(request) - required - {"strain"}
     if mode == "test":
