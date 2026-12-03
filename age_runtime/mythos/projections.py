@@ -32,7 +32,7 @@ def rendering_contract(state, rules=None):
     from age_runtime.mythos import pivoton_experience
     if pivoton_experience.enabled(rules or {}):
         return {"purpose": "narrative_rendering", "version": 3,
-                "instruction": AUTHORIAL_PROSE + pivoton_experience.RENDERING}
+                "instruction": AUTHORIAL_PROSE + pivoton_experience.rendering(rules)}
     return {
         "purpose": "narrative_rendering", "version": 2,
         "instruction": AUTHORIAL_PROSE + (

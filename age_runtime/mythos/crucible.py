@@ -115,7 +115,7 @@ def _packet(state, rules, actor, revision, *, story=None):
         packet["reviewed_destinations"] = list(rules["npcs"][actor].get("eligible_locations", [loc]))
     from age_runtime.mythos import pivoton_experience
     if pivoton_experience.enabled(rules):
-        packet["experience_focus"] = pivoton_experience.POLICY
+        packet["experience_focus"] = rules["pivoton_experience"]
     return {**packet, "packet_id": mythos.digest(packet)}
 
 
@@ -189,4 +189,4 @@ def reassessment(state, previous=None):
             actors.append({"actor": actor, "reasons": reasons})
     from age_runtime.mythos import pivoton_experience
     return {"revision": revision, "actors": actors,
-            "guidance": pivoton_experience.GM_DIRECTION if pivoton_experience.enabled(rules) else crucible_drive.GM_GUIDANCE}
+            "guidance": pivoton_experience.direction(rules) if pivoton_experience.enabled(rules) else crucible_drive.GM_GUIDANCE}

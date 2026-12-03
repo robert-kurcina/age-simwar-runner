@@ -78,3 +78,7 @@ Plan-only correction. #637 confirmed merged. No source runtime, scenario, native
 ## First treatment and literary rehearsal
 
 [Pivoton Extreme executed evidence](narrative-pivoton-extreme-trial.md): #638 merged, 229 offline tests pass. P1/P2/P3 prospective guidance consolidated; seven actual manually role-played Spotlights, 75 recorded literary messages, 56 PC–NPC utterances, nine emotional episodes, five commitments (one fulfilled, one broken), Stress 5 points, no Injury/Fear, 11/11 Tests pass. Two new GM Fiat circumstances resolve natively. No independent inference, no XP, physical adversity lower than #636; no experiential acceptance. Next P4 agreed personal stakes and bounded native authority as needed, P5 sustained varied exposure active, repeat P6 literary review. Retain private transcript/checkpoint.
+
+## Core-tenet follow-up
+
+[Core tenets treatment and partial rehearsal](narrative-core-tenets-trial.md): #639 merged; 230 offline tests passed. Pulp profile preserves mechanical source other than creative policy. Seed42 first three completed Spotlights, explicit agreed PC predicament, source-protection commitment, actual native Narrative Combat Beat passed +5, no Injury/Fear/XP. Continue this checkpoint for four more meaningful Spotlights or earned ending, then evaluate P4/P5/P6; actual native assignment/XP and reciprocal Kompromat remain outstanding. Manual rehearsal only.

@@ -18,7 +18,7 @@
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
-      "designation": "Boothbay Enhanced — native resource qualification profile",
+      "designation": "Boothbay Enhanced \u2014 native resource qualification profile",
       "native_dxd_activation": {
         "drama_dice": true,
         "player_dice_allocation": true,
@@ -81,25 +81,25 @@
     },
     {
       "id": "last-dry-road",
-      "title": "The Last Dry Road — Walter",
+      "title": "The Last Dry Road \u2014 Walter",
       "file": "last-dry-road.json",
       "rules": "last-dry-road-trial.json",
       "status": "trial"
     },
     {
       "id": "last-dry-road-relief",
-      "title": "The Last Dry Road — Ruth",
+      "title": "The Last Dry Road \u2014 Ruth",
       "file": "last-dry-road-relief.json",
       "rules": "last-dry-road-relief-trial.json",
       "status": "trial"
     },
     {
       "id": "boothbay-integrated-s12",
-      "title": "Boothbay (integrated DXD trial) — 12 Spotlights",
+      "title": "Boothbay (integrated DXD trial) \u2014 12 Spotlights",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
-      "designation": "Boothbay Enhanced — native resource qualification profile — 12 Spotlight trial",
+      "designation": "Boothbay Enhanced \u2014 native resource qualification profile \u2014 12 Spotlight trial",
       "native_dxd_activation": {
         "drama_dice": true,
         "player_dice_allocation": true,
@@ -122,11 +122,11 @@
     },
     {
       "id": "boothbay-integrated-s24",
-      "title": "Boothbay (integrated DXD trial) — 24 Spotlights",
+      "title": "Boothbay (integrated DXD trial) \u2014 24 Spotlights",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
-      "designation": "Boothbay Enhanced — native resource qualification profile — 24 Spotlight trial",
+      "designation": "Boothbay Enhanced \u2014 native resource qualification profile \u2014 24 Spotlight trial",
       "native_dxd_activation": {
         "drama_dice": true,
         "player_dice_allocation": true,
@@ -149,11 +149,11 @@
     },
     {
       "id": "boothbay-integrated-s36",
-      "title": "Boothbay (integrated DXD trial) — 36 Spotlights",
+      "title": "Boothbay (integrated DXD trial) \u2014 36 Spotlights",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
-      "designation": "Boothbay Enhanced — native resource qualification profile — 36 Spotlight trial",
+      "designation": "Boothbay Enhanced \u2014 native resource qualification profile \u2014 36 Spotlight trial",
       "native_dxd_activation": {
         "drama_dice": true,
         "player_dice_allocation": true,
@@ -176,43 +176,43 @@
     },
     {
       "id": "ram-island-revised-s24",
-      "title": "The Keeper at Ram Island — 24 Spotlights",
+      "title": "The Keeper at Ram Island \u2014 24 Spotlights",
       "file": "ram-island-revised.json",
       "rules": "ram-island-revised-trial.json",
       "status": "trial",
-      "designation": "The Keeper at Ram Island — 24 Spotlight trial",
+      "designation": "The Keeper at Ram Island \u2014 24 Spotlight trial",
       "spotlight_target": 24
     },
     {
       "id": "castine-revised-s24",
-      "title": "The Salt-Stained Silence — 24 Spotlights",
+      "title": "The Salt-Stained Silence \u2014 24 Spotlights",
       "file": "castine-revised.json",
       "rules": "castine-revised-trial.json",
       "status": "trial",
-      "designation": "The Salt-Stained Silence — 24 Spotlight trial",
+      "designation": "The Salt-Stained Silence \u2014 24 Spotlight trial",
       "spotlight_target": 24
     },
     {
       "id": "last-dry-road-s24",
-      "title": "The Last Dry Road — Walter — 24 Spotlights",
+      "title": "The Last Dry Road \u2014 Walter \u2014 24 Spotlights",
       "file": "last-dry-road.json",
       "rules": "last-dry-road-trial.json",
       "status": "trial",
-      "designation": "The Last Dry Road — Walter — 24 Spotlight trial",
+      "designation": "The Last Dry Road \u2014 Walter \u2014 24 Spotlight trial",
       "spotlight_target": 24
     },
     {
       "id": "last-dry-road-relief-s24",
-      "title": "The Last Dry Road — Ruth — 24 Spotlights",
+      "title": "The Last Dry Road \u2014 Ruth \u2014 24 Spotlights",
       "file": "last-dry-road-relief.json",
       "rules": "last-dry-road-relief-trial.json",
       "status": "trial",
-      "designation": "The Last Dry Road — Ruth — 24 Spotlight trial",
+      "designation": "The Last Dry Road \u2014 Ruth \u2014 24 Spotlight trial",
       "spotlight_target": 24
     },
     {
       "id": "boothbay-integrated-s36-extended",
-      "title": "Boothbay — extended Story (36 Spotlights)",
+      "title": "Boothbay \u2014 extended Story (36 Spotlights)",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -243,7 +243,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-cumulative",
-      "title": "Boothbay — cumulative Bodypoint qualification",
+      "title": "Boothbay \u2014 cumulative Bodypoint qualification",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -275,7 +275,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-responsive",
-      "title": "Boothbay — consequential response windows",
+      "title": "Boothbay \u2014 consequential response windows",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -316,7 +316,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-fear",
-      "title": "Boothbay — immediate Fear qualification",
+      "title": "Boothbay \u2014 immediate Fear qualification",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -364,7 +364,7 @@
     },
     {
       "id": "last-dry-road-s24-dxd-cumulative",
-      "title": "The Last Dry Road — Walter — native physical consequences",
+      "title": "The Last Dry Road \u2014 Walter \u2014 native physical consequences",
       "file": "last-dry-road.json",
       "rules": "last-dry-road-trial.json",
       "status": "trial",
@@ -377,7 +377,7 @@
     },
     {
       "id": "ram-island-revised-s24-dxd-cumulative",
-      "title": "The Keeper at Ram Island — native physical consequences",
+      "title": "The Keeper at Ram Island \u2014 native physical consequences",
       "file": "ram-island-revised.json",
       "rules": "ram-island-revised-trial.json",
       "status": "trial",
@@ -390,7 +390,7 @@
     },
     {
       "id": "castine-revised-s24-dxd-cumulative",
-      "title": "The Salt-Stained Silence — native physical consequences",
+      "title": "The Salt-Stained Silence \u2014 native physical consequences",
       "file": "castine-revised.json",
       "rules": "castine-revised-trial.json",
       "status": "trial",
@@ -403,7 +403,7 @@
     },
     {
       "id": "last-dry-road-relief-s24-dxd-cumulative",
-      "title": "The Last Dry Road — Ruth — native physical consequences",
+      "title": "The Last Dry Road \u2014 Ruth \u2014 native physical consequences",
       "file": "last-dry-road-relief.json",
       "rules": "last-dry-road-relief-trial.json",
       "status": "trial",
@@ -416,7 +416,7 @@
     },
     {
       "id": "last-dry-road-s24-dxd-responsive",
-      "title": "The Last Dry Road — Walter — native consequences and response windows",
+      "title": "The Last Dry Road \u2014 Walter \u2014 native consequences and response windows",
       "file": "last-dry-road.json",
       "rules": "last-dry-road-trial.json",
       "status": "trial",
@@ -433,7 +433,7 @@
     },
     {
       "id": "last-dry-road-relief-s24-dxd-responsive",
-      "title": "The Last Dry Road — Ruth — native consequences and response windows",
+      "title": "The Last Dry Road \u2014 Ruth \u2014 native consequences and response windows",
       "file": "last-dry-road-relief.json",
       "rules": "last-dry-road-relief-trial.json",
       "status": "trial",
@@ -450,7 +450,7 @@
     },
     {
       "id": "ram-island-revised-s24-dxd-responsive",
-      "title": "The Keeper at Ram Island — native consequences and response windows",
+      "title": "The Keeper at Ram Island \u2014 native consequences and response windows",
       "file": "ram-island-revised.json",
       "rules": "ram-island-revised-trial.json",
       "status": "trial",
@@ -467,7 +467,7 @@
     },
     {
       "id": "castine-revised-s24-dxd-responsive",
-      "title": "The Salt-Stained Silence — native consequences and response windows",
+      "title": "The Salt-Stained Silence \u2014 native consequences and response windows",
       "file": "castine-revised.json",
       "rules": "castine-revised-trial.json",
       "status": "trial",
@@ -484,7 +484,7 @@
     },
     {
       "id": "last-dry-road-s24-dxd-fear",
-      "title": "The Last Dry Road — Walter — native Fear and Safety",
+      "title": "The Last Dry Road \u2014 Walter \u2014 native Fear and Safety",
       "file": "last-dry-road.json",
       "rules": "last-dry-road-trial.json",
       "status": "trial",
@@ -507,7 +507,7 @@
     },
     {
       "id": "last-dry-road-relief-s24-dxd-fear",
-      "title": "The Last Dry Road — Ruth — native Fear and Safety",
+      "title": "The Last Dry Road \u2014 Ruth \u2014 native Fear and Safety",
       "file": "last-dry-road-relief.json",
       "rules": "last-dry-road-relief-trial.json",
       "status": "trial",
@@ -530,7 +530,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-crucible",
-      "title": "Boothbay — high-drama Crucible",
+      "title": "Boothbay \u2014 high-drama Crucible",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -772,7 +772,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-crucible-mobile",
-      "title": "Boothbay — mobile high-drama Crucible",
+      "title": "Boothbay \u2014 mobile high-drama Crucible",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -1040,7 +1040,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-crucible-xp",
-      "title": "Boothbay — XP-driven extreme Crucible",
+      "title": "Boothbay \u2014 XP-driven extreme Crucible",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -1309,7 +1309,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-crucible-xp-response",
-      "title": "Boothbay — XP-driven Crucible with native NPC response",
+      "title": "Boothbay \u2014 XP-driven Crucible with native NPC response",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -1594,7 +1594,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-pivoton-extreme",
-      "title": "Boothbay — Pivoton-centered Extreme",
+      "title": "Boothbay \u2014 Pivoton-centered Extreme",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -1877,6 +1877,292 @@
         }
       },
       "pivoton_experience": "extreme_v1"
+    },
+    {
+      "id": "boothbay-integrated-s36-dxd-pivoton-pulp",
+      "title": "Boothbay \u2014 Pivoton Extreme / Core tenets",
+      "file": "boothbay-expanded.json",
+      "rules": "boothbay-expanded-trial.json",
+      "status": "trial",
+      "designation": "Prospective Core weirdness, combat and exceptional competence treatment",
+      "native_dxd_activation": {
+        "drama_dice": true,
+        "player_dice_allocation": true,
+        "pending_morale_choice": true,
+        "voluntary_emphasis": true,
+        "automatic_emphasis": false,
+        "pc_leverage": {
+          "catch": {
+            "proposition": "catch_observation",
+            "target": "vane",
+            "actions": [
+              "persuade_vane_hold"
+            ],
+            "bonus": 1,
+            "spread_seconds": 86400
+          }
+        }
+      },
+      "spotlight_target": 36,
+      "story_horizon": {
+        "advisory_end": "1927-10-14T23:59:00",
+        "execution_end": "1927-10-27T08:00:00"
+      },
+      "injury_accounting": "cumulative_v1",
+      "clock_response_windows": [
+        "lower_landing_failure",
+        "passenger_gangway_failure",
+        "passenger_family_separation",
+        "passenger_child_exposure",
+        "passenger_independent_rescue",
+        "landing_crew_rescue",
+        "landing_body_recovery"
+      ],
+      "compulsory_fear": {
+        "safety": {
+          "Harbor Diner": {},
+          "Sailor's Rest Boarding House": {}
+        },
+        "nervous_all_tests": true
+      },
+      "crucible_drives": {
+        "vane": {
+          "desires": [
+            {
+              "name": "Duty",
+              "object": "Keep the crew employed and paid."
+            },
+            {
+              "name": "Security",
+              "object": "Preserve the season's livelihood."
+            }
+          ],
+          "assignments": [
+            {
+              "id": "vane-catch",
+              "kind": "secret",
+              "description": "The crew landed a catch that moved after unloading; disclosure could threaten the livelihood you are trying to protect."
+            },
+            {
+              "id": "vane-wages",
+              "kind": "lure",
+              "description": "Find a defensible way to protect the crew's income without exposing them to an unknown danger."
+            }
+          ]
+        },
+        "hale": {
+          "desires": [
+            {
+              "name": "Duty",
+              "object": "Protect patient confidence."
+            },
+            {
+              "name": "Compassion",
+              "object": "Find a treatment for the unexplained condition."
+            }
+          ],
+          "assignments": [
+            {
+              "id": "hale-patient",
+              "kind": "secret",
+              "description": "A patient's breathing and pulse do not agree with your observations; the cause is not established."
+            },
+            {
+              "id": "hale-treatment",
+              "kind": "lure",
+              "description": "Obtain credible evidence and a workable treatment before the condition worsens."
+            }
+          ]
+        },
+        "gilman": {
+          "desires": [
+            {
+              "name": "Dominion",
+              "object": "Retain municipal influence over the response."
+            },
+            {
+              "name": "Ambition",
+              "object": "Demonstrate that biological adaptation is beneficial."
+            }
+          ],
+          "assignments": [
+            {
+              "id": "gilman-exposure",
+              "kind": "secret",
+              "description": "You promote voluntary and increasingly coercive exposure to unfamiliar organisms as a means of adaptation."
+            },
+            {
+              "id": "gilman-support",
+              "kind": "lure",
+              "description": "Obtain public or institutional support for the adaptation effort despite the possibility of opposition."
+            }
+          ]
+        },
+        "burroughs": {
+          "desires": [
+            {
+              "name": "Duty",
+              "object": "Prevent Gilman's experiments from endangering the town."
+            },
+            {
+              "name": "Security",
+              "object": "Preserve order and your position."
+            }
+          ],
+          "assignments": [
+            {
+              "id": "burroughs-changes",
+              "kind": "secret",
+              "description": "You have concealed reports of physiological changes among Communion members and observed changes in your own skin; the cause remains unverified."
+            },
+            {
+              "id": "burroughs-control",
+              "kind": "lure",
+              "description": "Contain the public danger without exposing your own unresolved condition or losing the ability to protect the town."
+            }
+          ]
+        },
+        "croft": {
+          "desires": [
+            {
+              "name": "Fellowship",
+              "object": "Preserve the association and recruit participants."
+            },
+            {
+              "name": "Ambition",
+              "object": "Demonstrate the perceived benefits of symbiosis."
+            }
+          ],
+          "assignments": [
+            {
+              "id": "croft-specimens",
+              "kind": "secret",
+              "description": "You keep living specimens in the basement and seek subjects for exposure experiments; you attribute your changes to symbiosis."
+            },
+            {
+              "id": "croft-recruitment",
+              "kind": "lure",
+              "description": "Win another participant or supporter without losing the association's access and standing."
+            }
+          ]
+        },
+        "eleanor": {
+          "desires": [
+            {
+              "name": "Duty",
+              "object": "Find your brother and protect your relatives."
+            },
+            {
+              "name": "Compassion",
+              "object": "Warn neighbors and outsiders who may be in danger."
+            }
+          ],
+          "assignments": [
+            {
+              "id": "eleanor-brother",
+              "kind": "secret",
+              "description": "Your brother developed unusual symptoms before disappearing; you have observed that some wet growth does poorly when dried."
+            },
+            {
+              "id": "eleanor-search",
+              "kind": "lure",
+              "description": "Find your brother or learn his fate while protecting your family from unwarranted scrutiny."
+            }
+          ]
+        },
+        "elias": {
+          "desires": [
+            {
+              "name": "Duty",
+              "object": "Preserve your observations before illness prevents further work."
+            },
+            {
+              "name": "Sacrifice",
+              "object": "Reduce the exposure of others even if isolation costs you assistance."
+            }
+          ],
+          "assignments": [
+            {
+              "id": "elias-symptoms",
+              "kind": "secret",
+              "description": "You have observed progressive physiological symptoms after repeated coastal exposure and isolate yourself to reduce risk to others."
+            },
+            {
+              "id": "elias-record",
+              "kind": "lure",
+              "description": "Get your observations to someone who can use them without unnecessarily exposing another person."
+            }
+          ]
+        },
+        "ruth": {
+          "desires": [
+            {
+              "name": "Duty",
+              "object": "Keep communications reliable and protect callers' confidence."
+            },
+            {
+              "name": "Security",
+              "object": "Protect your household."
+            }
+          ],
+          "assignments": [
+            {
+              "id": "ruth-voice",
+              "kind": "secret",
+              "description": "A disconnected circuit carried a voice claiming to be the missing census taker; its identity is unestablished."
+            },
+            {
+              "id": "ruth-account",
+              "kind": "lure",
+              "description": "Find a credible explanation for the call without exposing confidential communications or your household to harm."
+            }
+          ]
+        }
+      },
+      "crucible_mobility": {
+        "vane": [
+          "Harbor Diner",
+          "Town Hall",
+          "Medical Office"
+        ],
+        "hale": [
+          "Harbor Docks",
+          "Harbor Diner",
+          "Town Hall"
+        ],
+        "gilman": [
+          "Harbor Docks",
+          "Harbor Diner",
+          "Medical Office"
+        ],
+        "croft": [
+          "Harbor Diner",
+          "Town Hall",
+          "Harbor Docks"
+        ],
+        "ruth": [
+          "Harbor Diner",
+          "Town Hall"
+        ]
+      },
+      "crucible_drive_policy": "xp_extreme_v1",
+      "npc_crisis_responses": {
+        "vane_boat_rescue": {
+          "npc": "vane",
+          "clock": "passenger_independent_rescue",
+          "location": "Harbor Docks",
+          "minutes": 10,
+          "test": {
+            "attribute": "PRE",
+            "skill": "Leadership",
+            "tn": 7,
+            "decision": true
+          },
+          "award": "Leadership",
+          "intent": "If passengers are stranded at the harbor, organize the existing boat crew from the intact steps to accelerate their rescue."
+        }
+      },
+      "pivoton_experience": "core_tenets_v1"
     }
   ],
   "setting": "Fear!"
