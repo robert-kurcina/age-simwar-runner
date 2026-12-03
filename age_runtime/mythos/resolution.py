@@ -67,9 +67,16 @@ def resolve(state, rules, action, digest):
     if choice is not None:
         favor = choice.get("favor", favor)
         drama = choice.get("drama", 0)
-    net = mods["bonus"] - mods["penalty"] - condition - psychology["penalty"] - sum(x["penalty"] for x in contextual)
-    bonus = min(policy["maximum"], max(0, net))
-    penalty = max(0, -net)
+    adverse_dice = mods["penalty"] + condition + psychology["penalty"] + sum(x["penalty"] for x in contextual)
+    narrative_test = interaction != "pivotal" and (spec.get("narrative") or "npc_attribute" in spec)
+    if narrative_test:
+        # Narrative retains favorable dice and converts adverse dice to adjTN.
+        bonus = min(policy["maximum"], mods["bonus"])
+        penalty = adverse_dice
+    else:
+        net = mods["bonus"] - adverse_dice
+        bonus = min(policy["maximum"], max(0, net))
+        penalty = max(0, -net)
     args = {"favor": favor, "bonus": bonus}
     npc_gathered = None
     if interaction == "pivotal":
@@ -89,17 +96,24 @@ def resolve(state, rules, action, digest):
                 "active_bonus": bonus, "active_penalty": penalty, "active_favor": favor,
                 "target_dm": target_mods["dm"] - dxd.attribute_dm(npc_attrs["INT"]) + leverage_dm,
                 "target_bonus": target_mods["bonus"], "target_penalty": target_mods["penalty"]}
-    elif spec.get("narrative"):
-        args.update(narrative=True, tn=spec["tn"], dm=sum(max(0, x) for x in components),
-                    adversity=sum(max(0, -x) for x in components) + voluntary_adjtn, adversity_dice=penalty)
     elif "npc_attribute" in spec:
         npc = state["npcs"][action["npc"]]
         args.update(narrative=True, dm=sum(max(0, x) for x in components),
                     adversity=sum(max(0, -x) for x in components) + voluntary_adjtn, adversity_dice=penalty,
                     npc_dm=dxd.attribute_dm(npc["dxd_attributes"][spec["npc_attribute"]])
                            + spec.get("npc_adversity", 0))
+    elif spec.get("narrative"):
+        args.update(narrative=True, tn=spec["tn"], dm=sum(max(0, x) for x in components),
+                    adversity=sum(max(0, -x) for x in components) + voluntary_adjtn, adversity_dice=penalty)
     else:
         args.update(tn=spec["tn"] + voluntary_adjtn, dm=sum(components), penalty=penalty)
+    if interaction == "pivotal" and "flatten" in spec:
+        args["flatten"] = spec["flatten"]
+    if args.get("narrative") and "npc_attribute" in spec:
+        # Only explicitly adjudicated NPC dice; do not infer traits from names.
+        for key in ("npc_extra_base", "npc_bonus", "npc_penalty"):
+            if key in spec:
+                args[key] = spec[key]
     if drama:
         from age_runtime.core import dxd_drama
         if interaction == "pivotal":

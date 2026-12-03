@@ -4,11 +4,13 @@ from math import comb
 from age_runtime.core import dxd
 
 def probability(*, tn=7, dm=0, base=2, bonus=0, penalty=0, favor=0,
-                narrative=False, adversity=0, adversity_dice=0, npc_dm=0):
+                narrative=False, adversity=0, adversity_dice=0, npc_dm=0,
+                npc_extra_base=0, npc_bonus=0, npc_penalty=0):
     """Exact distribution via face-count DP, not exponential roll enumeration."""
     count, net = dxd._pool(base, bonus, penalty, favor)
     if narrative:
-        tn += adversity + 3 * adversity_dice + npc_dm
+        tn += adversity + 3 * adversity_dice + dxd.narrative_npc_dm(
+            fixed=npc_dm, extra_base=npc_extra_base, bonus=npc_bonus, penalty=npc_penalty)
     n = count + abs(net)
     target = tn - dm
     if target <= count:
@@ -43,11 +45,7 @@ def opposed_probability(**args):
     """Exact opposed probability, including native dice cancellation and ties."""
     ac, an = dxd._pool(2 + dxd._int(args.get("active_drama", 0), "Drama dice", 0), args.get("active_bonus", 0), args.get("active_penalty", 0), args.get("active_favor", 0))
     tc, tn = dxd._pool(2, args.get("target_bonus", 0), args.get("target_penalty", 0), args.get("target_favor", 0))
-    if an * tn > 0:
-        cancel = min(abs(an), abs(tn))
-        sign = 1 if an > 0 else -1
-        an -= sign * cancel
-        tn -= sign * cancel
+    ac, an, tc, tn = dxd._flatten_opposed(ac, an, tc, tn, flatten=args.get("flatten", True))
     active_raw, target_raw = args["active_raw"], args["target_raw"]
     active_dm = dxd.attribute_dm(active_raw) + args.get("active_dm", 0)
     target_dm = dxd.attribute_dm(target_raw) + args.get("target_dm", 0)

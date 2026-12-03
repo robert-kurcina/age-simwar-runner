@@ -47,6 +47,39 @@ class DXDTests(unittest.TestCase):
                                      active_bonus=1, target_bonus=1),
                          dxd.opposed(42, active_raw=7, target_raw=7))
 
+    def test_opposed_base_flattening_and_probability(self):
+        args = dict(active_raw=7, target_raw=7, active_is_pc=True)
+        # Extra Base dice cancel in equal numbers; never remove either
+        # participant's two default Base dice.
+        for extra in (0, 1, 2, 3):
+            with self.subTest(extra=extra):
+                equal = dict(args, active_favor=extra, target_favor=extra)
+                self.assertEqual(dxd.opposed(42, **equal), dxd.opposed(42, **args))
+                self.assertEqual(dxd_inspiration.opposed_probability(**equal),
+                                 Fraction(721, 1296))
+        unflattened = dict(args, active_favor=2, active_drama=1,
+                           target_favor=2, active_bonus=3,
+                           active_penalty=1, target_bonus=1)
+        equivalent = dict(args, active_favor=1, active_bonus=1)
+        self.assertEqual(dxd.opposed(42, **unflattened),
+                         dxd.opposed(42, **equivalent))
+        self.assertEqual(dxd_inspiration.opposed_probability(**unflattened),
+                         dxd_inspiration.opposed_probability(**equivalent))
+
+    def test_optional_flattening_and_npc_dice(self):
+        args = dict(active_raw=7, target_raw=7, active_favor=2,
+                    target_favor=2, active_bonus=1, target_bonus=1)
+        kept = dxd.opposed(42, **args, flatten=False)
+        self.assertEqual(len(kept["active"]["kept"]), 4)
+        self.assertEqual(len(kept["opponent"]["kept"]), 4)
+        self.assertEqual(len(kept["active"]["dice"]), 5)
+        self.assertEqual(len(dxd.opposed(42, **args)["active"]["kept"]), 2)
+        narrative = dict(narrative=True, npc_dm=2, npc_extra_base=1,
+                         npc_bonus=2, npc_penalty=1, adversity_dice=1)
+        self.assertEqual(dxd.test(42, **narrative)["tn"], 18)
+        self.assertEqual(dxd_inspiration.probability(**narrative),
+                         dxd_inspiration.probability(tn=18))
+
     def test_opposed_role_ties_and_probabilities(self):
         # Equal fixed totals produce identical 2D score distributions.
         cases = [(True, True, False), (True, False, True),
