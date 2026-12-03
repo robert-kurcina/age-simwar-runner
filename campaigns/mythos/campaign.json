@@ -243,7 +243,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-cumulative",
-      "title": "Boothbay — cumulative Bodypoint qualification",
+      "title": "Boothbay \u2014 cumulative Bodypoint qualification",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
