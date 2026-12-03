@@ -86,3 +86,7 @@ Plan-only correction. #637 confirmed merged. No source runtime, scenario, native
 ## Unrestrained creative treatment
 
 [Author-directed replacement of creative restraints](narrative-unrestrained-treatment.md): #640 merged. New prospective unrestrained profile replaces cumulative prompts, risk and purely creative scenario directions with positive extreme pulp guidance. 231 offline tests pass; prior #639/#640 checkpoints replay unchanged. NEXT fresh seven-Spotlight trial on the new source, retain partial #640 checkpoint separately. No new gameplay or independent inference claim; P4/P5/P6 experiential and native award gaps remain.
+
+## Unrestrained trial — actual result
+
+**Unrestrained seven-Spotlight rehearsal:** [actual trial and critical review](narrative-unrestrained-seven-spotlights.md). #641 merged. Final corrected seed42 manual episode: 7 Spotlights, 26 native Turns, 101 accepted operations, 54 literary messages, 25 PC–NPC utterances, 7 emotional episodes, 3 commitments, 11/13 Tests pass, peak Stress 8 and Fatigue 12 points, no Injury/Fear/XP. Two real Narrative Combat objectives, clinical and telephone weirdness, actual worker fatality, personal Secret exposure and missed employment deadline. Corrections replayed at unchanged seed; not independent inference. NEXT prioritize actual XP and personal-stakes follow-through, then a more volatile sustained encounter with consequential native exposure, not another prompt expansion. Preserve prior #639 dialogue strengths and previous checkpoints.
