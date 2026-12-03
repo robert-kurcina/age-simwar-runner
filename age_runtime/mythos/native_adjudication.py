@@ -14,7 +14,7 @@ from age_runtime.mythos import dice_allocation, fear_behavior, pacing, gm_facts
 
 
 class Strain:
-    """One accepted homogeneous exposure; elapsed time and dice, not GM points."""
+    """One accepted exposure and optional committed additional AP; native dice, not GM points."""
     def __init__(self, spec, seed):
         self.exertion = spec.get("exertion", False)
         self.interval = spec.get("stress_interval_seconds")
@@ -22,10 +22,20 @@ class Strain:
         self.rolls = []
         self.stress = 0
         self.rng = Random(seed)
+        self.additional_ap = spec.get("additional_ap")
+        self.ap_rng = Random(f"{seed}:additional-ap")
+        self.ap_roll = None
+
+    def start(self, pc):
+        """Charge one explicitly committed additional AP at action onset."""
+        if self.additional_ap is not None and self.ap_roll is None:
+            self.ap_roll = self.ap_rng.randint(1, 6)
+            dxd_conditions.add(pc["concerns"], fatigue=self.ap_roll)
+            dxd_conditions.refresh_sleep_limit(pc["concerns"], pc["activity"], pc["attributes"])
 
     def boundary(self):
         units = ([10] if self.exertion else []) + ([self.interval] if self.interval else [])
-        return min(unit - self.elapsed % unit for unit in units)
+        return min((unit - self.elapsed % unit for unit in units), default=None)
 
     def advance(self, pc, seconds):
         before = self.elapsed
@@ -39,8 +49,13 @@ class Strain:
         dxd_conditions.refresh_sleep_limit(pc["concerns"], pc["activity"], pc["attributes"])
 
     def receipt(self):
-        return {"elapsed_seconds": self.elapsed, "fatigue_dice": list(self.rolls),
-                "fatigue": sum(self.rolls), "stress": self.stress}
+        receipt = {"elapsed_seconds": self.elapsed, "fatigue_dice": list(self.rolls),
+                   "fatigue": sum(self.rolls), "stress": self.stress}
+        if self.ap_roll is not None:
+            receipt.update(additional_ap=self.additional_ap,
+                           additional_ap_fatigue_die=self.ap_roll,
+                           fatigue=receipt["fatigue"] + self.ap_roll)
+        return receipt
 
 
 def _validate_strain(rules, request):
@@ -48,18 +63,20 @@ def _validate_strain(rules, request):
         return
     spec = request["strain"]
     if (rules.get("injury_accounting") != "cumulative_v1" or not isinstance(spec, dict)
-            or not spec or set(spec) - {"exertion", "stress_interval_seconds"}
+            or not spec or set(spec) - {"exertion", "stress_interval_seconds", "additional_ap"}
             or ("exertion" in spec and spec["exertion"] is not True)
             or ("stress_interval_seconds" in spec and (type(spec["stress_interval_seconds"]) is not int
                 or spec["stress_interval_seconds"] not in (60, 600, 3600)))
+            or ("additional_ap" in spec and (spec["additional_ap"] not in ("rushing", "hasty")
+                or request["seconds"] > 10))
             or request["resolution"] not in ("test", "certain")):
         raise ValueError("invalid reviewed sustained strain")
     for key in ("exposure", "on_success", "on_failure"):
         value = request.get(key, {})
         concerns = value.get("concerns", {}) if isinstance(value, dict) else {}
-        if isinstance(concerns, dict) and ((spec.get("exertion") and concerns.get("fatigue"))
+        if isinstance(concerns, dict) and (((spec.get("exertion") or "additional_ap" in spec) and concerns.get("fatigue"))
                 or ("stress_interval_seconds" in spec and concerns.get("stress"))):
-            raise ValueError("do not duplicate sustained strain with resolved Concern points")
+            raise ValueError("do not duplicate strain with resolved Concern points")
 
 
 def _text(value):
@@ -181,6 +198,8 @@ def execute(state, rules, request, activity_segment, resolve, ending_projection)
         state["routine_source"] = None
     started = datetime.fromisoformat(state["time"])
     strain = Strain(request["strain"], f"{state['seed']}:{state['turn']}:{request['fact']}:strain") if "strain" in request else None
+    if strain is not None:
+        strain.start(pc)
     reason = activity_segment(state, rules, request["seconds"], "active",
                               interruptible=True, abstract=True, strain=strain)
     elapsed = int((datetime.fromisoformat(state["time"]) - started).total_seconds())

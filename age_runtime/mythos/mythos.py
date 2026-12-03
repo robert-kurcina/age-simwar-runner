@@ -785,7 +785,9 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
         if awakening is not None:
             boundary = min(boundary, cursor + timedelta(seconds=awakening))
         if strain is not None:
-            boundary = min(boundary, cursor + timedelta(seconds=strain.boundary()))
+            strain_boundary = strain.boundary()
+            if strain_boundary is not None:
+                boundary = min(boundary, cursor + timedelta(seconds=strain_boundary))
         span = int((boundary - cursor).total_seconds())
         before = dxd_conditions.degrees(pc["concerns"])["stress"]
         interval_safe = safe and (not rules.get("compulsory_fear") or fear_behavior.safe(state, rules))
@@ -1991,6 +1993,13 @@ def gm_context(state, *, compact=False):
             "Use appropriate Morale triggers and stop for unresolved material consequences. "
             "For a homogeneous accepted active interval use strain: exertion=true for 1D Fatigue per completed 10 seconds, "
             "stress_interval_seconds=60/600/3600 for +1 Stress per completed interval of hostile exposure; either or both. "
+            "For one already authorized additional AP, use strain: additional_ap=rushing or hasty, "
+            "in a single action window of at most 10 seconds. Runtime charges a separate 1D Fatigue at onset, "
+            "even for nonphysical actions and interrupted attempts; no automatic Stress. "
+            "This records the Exertion cost only, not permission to acquire AP or a tactical Initiative. "
+            "GM must establish actual eligibility, Rushing Delay/Distracted, Hasty REF/associated DM reductions, "
+            "and no Hasty Move+; do not claim unsupported tactical state is natively resolved. "
+            "Do not use this field merely because an ordinary action is hurried. "
             "Actual elapsed strain applies even on interrupted or successful work before the completion Test. "
             "Use short consequential response windows, no duplicate raw points for the same Concern, and review actual receipt. "
             "Select rates from actual conditions, not a target degree. Separate Bravery, Fear and Shock triggers; allow safety and recovery."

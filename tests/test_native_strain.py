@@ -106,3 +106,70 @@ class NativeStrainTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mythos.narrative_step(prepare(sid="boothbay-integrated-s36-extended"), request())
         self.assertEqual(state["dxd"]["concerns"]["stress"], 0)
+
+
+    def test_additional_ap_cost_is_native_and_replayable(self):
+        for kind in ("rushing", "hasty"):
+            state = prepare()
+            before = copy.deepcopy(state)
+            req = request(seconds=5, strain={"additional_ap": kind})
+            result = mythos.narrative_step(state, req)
+            receipt = result["last_result"]["strain"]
+            self.assertEqual(receipt["additional_ap"], kind)
+            self.assertEqual(receipt["fatigue_dice"], [])
+            self.assertIn(receipt["additional_ap_fatigue_die"], range(1, 7))
+            self.assertEqual(receipt["fatigue"], receipt["additional_ap_fatigue_die"])
+            self.assertEqual(result["dxd"]["concerns"]["fatigue"], receipt["fatigue"])
+            self.assertEqual(receipt["stress"], 0)
+            self.assertEqual(state, before)
+            mythos.verify(result)
+
+    def test_additional_ap_and_elapsed_exertion_are_independent(self):
+        state = prepare()
+        result = mythos.narrative_step(state, request(seconds=10,
+            strain={"additional_ap": "rushing", "exertion": True}))
+        receipt = result["last_result"]["strain"]
+        self.assertEqual(len(receipt["fatigue_dice"]), 1)
+        self.assertEqual(receipt["fatigue"],
+                         sum(receipt["fatigue_dice"]) + receipt["additional_ap_fatigue_die"])
+        self.assertEqual(result["dxd"]["concerns"]["fatigue"], receipt["fatigue"])
+        mythos.verify(result)
+
+    def test_additional_ap_once_and_interruption(self):
+        state = prepare()
+        strain = native_adjudication.Strain({"additional_ap": "hasty"}, "fixture")
+        strain.start(state["dxd"])
+        fatigue = state["dxd"]["concerns"]["fatigue"]
+        strain.start(state["dxd"])
+        strain.advance(state["dxd"], 2)
+        strain.advance(state["dxd"], 3)
+        self.assertEqual(state["dxd"]["concerns"]["fatigue"], fatigue)
+        self.assertIsNone(strain.boundary())
+        self.assertEqual(strain.receipt()["fatigue"], fatigue)
+
+        state = prepare()
+        _, rules = mythos.load(SID)
+        rules["events"].append({"id": "fixture_stop",
+            "at": (datetime.fromisoformat(state["time"]) + timedelta(seconds=3)).isoformat(),
+            "observation": "The work is interrupted.", "interrupt_activity": True})
+        native_adjudication.execute(state, rules, request(seconds=10,
+            strain={"additional_ap": "rushing", "exertion": True}), mythos.activity_segment,
+            mythos.resolve_dxd, mythos.ending_projection)
+        result = state["last_result"]
+        self.assertEqual(result["interrupted"], "event")
+        self.assertEqual(result["strain"]["elapsed_seconds"], 3)
+        self.assertEqual(result["strain"]["fatigue_dice"], [])
+        self.assertEqual(result["strain"]["fatigue"], result["strain"]["additional_ap_fatigue_die"])
+        self.assertFalse(state["dxd"]["tests"])
+
+    def test_additional_ap_guards(self):
+        state = prepare()
+        for value in (True, 1, None, "", "exert"):
+            with self.assertRaises(ValueError):
+                mythos.narrative_step(state, request(seconds=5, strain={"additional_ap": value}))
+        with self.assertRaises(ValueError):
+            mythos.narrative_step(state, request(seconds=11, strain={"additional_ap": "rushing"}))
+        with self.assertRaises(ValueError):
+            mythos.narrative_step(state, request(seconds=5, strain={"additional_ap": "hasty"},
+                on_failure={"concerns": {"fatigue": 1}}))
+        self.assertEqual(state["dxd"]["concerns"]["fatigue"], 0)
