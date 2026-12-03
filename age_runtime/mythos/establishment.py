@@ -24,9 +24,10 @@ def record(state, rules, request, npc_available=None):
         return record_pc_objective(state, payload)
     if operation == "details":
         return _record_details(state, rules, payload, npc_available)
-    if operation == "npc_testimony":
+    if operation in ("npc_testimony", "npc_exchange"):
         from age_runtime.mythos import epistemic
-        epistemic.record_testimony(state, rules, payload, npc_available)
+        handler = epistemic.record_testimony if operation == "npc_testimony" else epistemic.record_exchange
+        handler(state, rules, payload, npc_available)
         for actor in ("speaker", "listener"):
             npc_time.interrupt(state, payload[actor])
         return

@@ -40,6 +40,7 @@ class MythosTrialTests(unittest.TestCase):
                 "last-dry-road-s24-dxd-fear",
                 "last-dry-road-relief-s24-dxd-fear",
                 "boothbay-integrated-s36-dxd-crucible",
+                "boothbay-integrated-s36-dxd-crucible-mobile",
             ],
         )
         self.assertEqual([s["id"] for s in c["sarna-len"]["scenarios"]], ["seal-beneath-city", "seal-beneath-city-s24", "seal-beneath-city-s24-dxd-cumulative"])

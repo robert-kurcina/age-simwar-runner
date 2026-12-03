@@ -89,6 +89,18 @@ def _packet(state, rules, actor, revision, *, story=None):
                            for j in state.get("npc_travel", []) if j["npc"] == actor],
               "work": [_fields(e, ("id", "object", "status", "at", "due", "assessment", "objective"))
                        for e in state.get("timed_detail_events", []) if e["npc"] == actor]}
+    if rules.get("crucible_mobility"):
+        # Candidate contacts are not proof of perception, consent or knowledge.
+        loc = npc["location"]
+        if loc is not None and mythos.npc_available(state, rules, {"npc": actor, "location": loc}):
+            packet["local_contact_candidates"] = [
+                _fields(other, ("name", "public_role")) | {"actor": nid}
+                for nid, other in sorted(state["npcs"].items())
+                if nid != actor and other["location"] == loc
+                and mythos.npc_available(state, rules, {"npc": nid, "location": loc})]
+        else:
+            packet["local_contact_candidates"] = []
+        packet["reviewed_destinations"] = list(rules["npcs"][actor].get("eligible_locations", [loc]))
     return {**packet, "packet_id": mythos.digest(packet)}
 
 

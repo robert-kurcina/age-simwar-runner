@@ -54,3 +54,22 @@ def roll_desire(rng, tone=0):
     if type(tone) is not int or tone not in (-2, 0, 2):
         raise ValueError("invalid Desire tone")
     return DESIRES[max(0, min(7, rng.randint(1, 6) + tone))]
+
+
+def apply_mobility(rules, additions):
+    """Reviewed prospective public destinations; ordinary travel still controls."""
+    if (not rules.get("crucible_drives") or not rules.get("npc_travel")
+            or not rules.get("npc_testimony") or "crucible_mobility" in rules
+            or not isinstance(additions, dict) or not additions
+            or not set(additions) <= set(rules["crucible_drives"])):
+        raise ValueError("invalid reviewed Crucible mobility")
+    for actor, locations in additions.items():
+        cfg = rules["npcs"][actor]
+        old = cfg.get("eligible_locations", [cfg["location"]])
+        if (not isinstance(locations, list) or not locations
+                or any(not isinstance(loc, str) or loc not in rules["spatial"]["nodes"]
+                       or loc in old for loc in locations)
+                or len(set(locations)) != len(locations)):
+            raise ValueError("invalid Crucible destination")
+        cfg["eligible_locations"] = old + locations
+    rules["crucible_mobility"] = copy.deepcopy(additions)
