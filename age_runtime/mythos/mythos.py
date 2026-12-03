@@ -1888,6 +1888,16 @@ def gm_context(state, *, compact=False):
             "No arbitrary effects, healing, unsupported raw Damage, NPC effects or reroll. "
             "Inspect actual result and interruptions; see GM protocol."
         )
+    if (rules.get("injury_accounting") == "cumulative_v1" and
+            "native_adjudication_authority" in packet["referee"]):
+        packet["referee"]["native_adjudication_authority"] += (
+            " Reviewed D2a unarmored hard-ground falls may use fall instead of injury in an exposure/branch: "
+            "height_index (-9 to 13, net after actual mitigation), attentive (bool), "
+            "unarmored_hard_ground (true). Runtime rolls and applies HP/Bodypoint loss. "
+            "Inspect delay_due and stun_alert_unresolved; tactical Delay, reduced-effective-HP Alert, armor and other collisions "
+            "are not fully modeled. Do not imply complete Stun resolution or add duplicate Injury. "
+            "Use appropriate Morale triggers and stop for unresolved material consequences."
+        )
     from age_runtime.mythos import dramatic_direction
     review = dramatic_direction.projection(state, rules, packet)
     if review is not None:
