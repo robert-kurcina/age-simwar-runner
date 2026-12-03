@@ -131,6 +131,12 @@ def _load_catalog(sid):
         if "npc_crisis_responses" in rules:
             raise ValueError("duplicate NPC crisis response profile")
         rules["npc_crisis_responses"] = copy.deepcopy(entry["npc_crisis_responses"])
+    if "pivoton_experience" in entry:
+        from age_runtime.mythos import pivoton_experience, crucible_drive
+        if (entry["pivoton_experience"] != pivoton_experience.POLICY
+                or "pivoton_experience" in rules or not crucible_drive.enabled(rules)):
+            raise ValueError("invalid reviewed Pivoton experience treatment")
+        rules["pivoton_experience"] = entry["pivoton_experience"]
     if "native_dxd_activation" in entry:
         # A reviewed catalog profile, not a user-provided overlay. The merged
         # rules are covered by the existing checkpoint source digest.
@@ -1999,10 +2005,11 @@ def gm_context(state, *, compact=False):
             "invalidating those assumptions without further source review. Tactical hesitation remains unqualified. "
             "Grit already contributes to Resilience and Morale Tests; honor applicable combat exemption, not a blanket immunity."
         )
-    from age_runtime.mythos import crucible_drive
+    from age_runtime.mythos import crucible_drive, pivoton_experience
     if crucible_drive.enabled(rules) and not state["ending"]:
         packet["referee"]["crucible_drive"] = {
-            "guidance": crucible_drive.GM_GUIDANCE,
+            "guidance": ("Use dramatic_direction_review.procedure as the creative mandate; commit and reassess actual intentions."
+                         if pivoton_experience.enabled(rules) else crucible_drive.GM_GUIDANCE),
             "actors": {a: crucible_drive.project(state, rules, a) for a in rules["crucible_drives"]},
             "award_authority": "Establish crucible_xp with npc, assignments (own IDs), significance minor/significant/exceptional, fact (committed actor-known GM fact ID), accomplishment. GM reviews actual meaningful resolution; one award for overlapping assignments/accomplishment. No native NPC advancement or Milestone awards in this pilot."
         }

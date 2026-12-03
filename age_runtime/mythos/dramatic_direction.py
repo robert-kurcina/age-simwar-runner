@@ -183,4 +183,12 @@ def projection(state, rules, packet):
         ],
         "authority": "GM only. Private pressure and actor evidence are not player perception. No new state, dice, mechanical effect or authority."
     }
+    from age_runtime.mythos import pivoton_experience
+    if pivoton_experience.enabled(rules):
+        result["questions"] = []
+        result["procedure"] = [pivoton_experience.GM_DIRECTION]
+        result["consequential_risk"]["guidance"] = [
+            "Expose the Pivoton to actual varied personal risk, including unforeseen external Events. "
+            "Explain perceivable stakes before voluntary risk, apply native resolution and carry actual consequences forward."
+        ]
     return copy.deepcopy(result)

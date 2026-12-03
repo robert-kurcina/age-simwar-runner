@@ -53,6 +53,9 @@ def actor_prompt(packet):
     from age_runtime.mythos import crucible_drive
     incentive = packet.get("roleplayer_incentive", {})
     guidance = GUIDANCE.rstrip("\n") + " " + crucible_drive.GUIDANCE + "\n" if incentive.get("policy") == crucible_drive.POLICY else GUIDANCE
+    from age_runtime.mythos import pivoton_experience
+    if packet.get("experience_focus") == pivoton_experience.POLICY:
+        guidance = guidance.rstrip("\n") + " " + pivoton_experience.ACTOR_FOCUS + "\n"
     return guidance + json.dumps(packet, ensure_ascii=False, sort_keys=True)
 
 
@@ -63,6 +66,9 @@ def review(state, actors, responses):
         from age_runtime.mythos import crucible_drive
         _, rules = mythos.load(state["scenario"])
         guidance = GM_GUIDANCE + " " + crucible_drive.GM_GUIDANCE if crucible_drive.enabled(rules) else GM_GUIDANCE
+        from age_runtime.mythos import pivoton_experience
+        if pivoton_experience.enabled(rules):
+            guidance = pivoton_experience.GM_DIRECTION
         return {"revision": mythos.digest(state), "intentions": intentions,
                 "authority": "uncommitted_intentions", "guidance": guidance}
 

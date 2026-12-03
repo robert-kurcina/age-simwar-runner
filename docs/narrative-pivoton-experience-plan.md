@@ -74,3 +74,7 @@ Deferred unless a specific experiential blocker demonstrates need: generalized N
 ## Status
 
 Plan-only correction. #637 confirmed merged. No source runtime, scenario, native rules or GM execution guidance changed in this PR. No new tests or experiential runs; GitHub Actions unavailable per author. The first implementation increment is the bounded P1/P2/P3 treatment and actual first seven-Spotlight literary experiment, with P5 extreme exposure active. The detailed experimental settings and starting profile are provisional and must be documented at execution; no claim of improved experience before observation.
+
+## First treatment and literary rehearsal
+
+[Pivoton Extreme executed evidence](narrative-pivoton-extreme-trial.md): #638 merged, 229 offline tests pass. P1/P2/P3 prospective guidance consolidated; seven actual manually role-played Spotlights, 75 recorded literary messages, 56 PC–NPC utterances, nine emotional episodes, five commitments (one fulfilled, one broken), Stress 5 points, no Injury/Fear, 11/11 Tests pass. Two new GM Fiat circumstances resolve natively. No independent inference, no XP, physical adversity lower than #636; no experiential acceptance. Next P4 agreed personal stakes and bounded native authority as needed, P5 sustained varied exposure active, repeat P6 literary review. Retain private transcript/checkpoint.
