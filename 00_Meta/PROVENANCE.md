@@ -159,3 +159,7 @@ Author directs a bounded [Major NPC Crucible experiment](../docs/narrative-major
 ### 2026-12-02 — Completed integrated Boothbay comparison
 
 [Completed comparison](../docs/phase-iii-boothbay-completed-comparison.md): 42 sequential exploratory exchanges, voluntary terminal departure, 39h30 elapsed, verified archived replay. Frozen independent vanilla A1 unchanged. Actual clock cascade and native costs/Tests demonstrated; R1 lost meaningful response window during active investigation, R2 overlapping rest/sleep purchase semantics, R3 sparse GM orchestration/prose. No independent inference, Crucible execution, current-main certification or entertainment superiority claim. X4a/R1 is NEXT; completed evidence preserved, no runtime change in this record.
+
+### 2026-12-02 — R3 creative latitude and authorial prose
+
+Author reiterates removal of invented aphorisms and habitual LLM prose signatures. [R3 qualification](../docs/narrative-literary-realization-qualification.md) preserves the existing hard prohibition in narration and dialogue while making creative interpretation, incidental detail, character-bound speech and private verification explicit in the actual runtime rendering contract. 31 focused tests passed on archived code with matching pre-change source/test blobs; full CI and literary qualification pending. Illustrative rewrites are not independently generated or committed exchanges. No state, native rule, new prose engine, or vanilla change. R1 remains NEXT; L1–L3 qualification follows.
