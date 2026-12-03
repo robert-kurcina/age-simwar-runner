@@ -95,6 +95,10 @@ def _packet(state, rules, actor, revision, *, story=None):
         packet["social_outcomes"] = [_fields(e, ("id", "claim", "npc", "target", "at", "assessment"))
                                      for e in state.get("npc_social_tests", []) if actor in (e["npc"], e["target"])]
         packet["roleplayer_incentive"] = incentive
+        if rules.get("npc_crisis_responses"):
+            packet["reviewed_response_methods"] = [
+                {"id": key, "intent": spec["intent"], "minutes": spec["minutes"], "possible_award": spec["award"]}
+                for key, spec in rules["npc_crisis_responses"].items() if spec["npc"] == actor]
         if opening:
             opening["assignments"] = [a for a in opening["assignments"] if a["id"] not in incentive["resolved_assignments"]]
     if rules.get("crucible_mobility"):

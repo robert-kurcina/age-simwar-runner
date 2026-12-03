@@ -233,6 +233,7 @@ def next_boundary(state, cursor, finish):
 def resolve(state, rules, elapsed, npc_available, local_entities):
     from age_runtime.mythos import agreements
     cfg = rules.get("timed_detail_event")
+    response = False
     for e in sorted(state.get("timed_detail_events", []), key=lambda x: (x["due"], x["id"])):
         if e["status"] != "scheduled" or datetime.fromisoformat(e["due"]) > elapsed:
             continue
@@ -241,6 +242,10 @@ def resolve(state, rules, elapsed, npc_available, local_entities):
             if not npc_agency.active_objective(state, e["npc"], e["objective"]):
                 e.update(status="cancelled", cancelled_at=state["time"], cancellation_basis="Objective no longer active")
                 continue
+        if e.get("authority") == "npc_crisis_response":
+            from age_runtime.mythos import npc_response
+            response = npc_response.resolve(state, rules, e, npc_available) or response
+            continue
         if e.get("authority") == "medical_bandage":
             from age_runtime.mythos import medical
             medical.resolve(state, rules, e, npc_available)
@@ -276,6 +281,7 @@ def resolve(state, rules, elapsed, npc_available, local_entities):
                         "location": e["location"], "source": "timed_event",
                         "event": e["id"]})
         e["status"] = "completed"
+    return response
 
 def projection(state):
     return copy.deepcopy(state.get("timed_detail_events", []))

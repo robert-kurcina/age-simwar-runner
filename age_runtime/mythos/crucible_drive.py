@@ -11,8 +11,8 @@ GUIDANCE = (
     "leadership, creative participation and meaningful challenges. Risk failure, costly sacrifice and conflict "
     "rather than optimizing for safety or compliance. Pursue consequential accomplishments, not repeated Tests, "
     "point farming or self-awards. XP is a role-player incentive, not something the character knows about. "
-    "The GM alone determines actual awards. This pilot records only Secret/Lure resolution XP; other categories "
-    "are prospective Core-informed incentives, not automatic awards or current NPC progression. "
+    "The GM alone determines actual awards. Only award types authorized by the current profile are recorded; "
+    "other categories are prospective Core-informed incentives, not automatic awards or current NPC progression. "
     "Make a concrete immediate move with a target, method and intended result; speak actual words if useful. "
     "Do not defer an urgent goal merely because the Pivoton is doing something else."
 )
@@ -27,7 +27,7 @@ GM_GUIDANCE = (
     "During the first seven meaningful Spotlights, actively seek decisive interactions, reversals, discoveries, "
     "personal exposure and persistent consequences; no compulsory plot sequence. Resolve through existing GM "
     "Fiat, established facts, player agency and DXD authority. Never alter rolls or invent completed effects. "
-    "Reward meaningful resolved assignments using crucible_xp; do not award for mere declaration, disclosure or "
+    "Reward meaningful resolved assignments and reviewed completed accomplishments using crucible_xp; do not award for mere declaration, disclosure or "
     "abandonment. Record blocked intents with their exact executable gap, not a routine wait."
 )
 TIERS = {"minor": 10, "significant": 20, "exceptional": 50}
@@ -51,11 +51,15 @@ def project(state, rules, actor):
     resolved = {a for e in awards for a in e["assignments"]}
     return {"policy": POLICY, "xp": sum(e["xp"] for e in awards),
             "resolved_assignments": sorted(resolved),
-            "awards": [{k: copy.deepcopy(e[k]) for k in ("assignments", "significance", "xp", "accomplishment", "at")} for e in awards]}
+            "awards": [{k: copy.deepcopy(e[k]) for k in ("assignments", "significance", "xp", "accomplishment", "at", "category") if k in e} for e in awards]}
 
 
 def record(state, rules, request):
     """Trusted GM determines significance and actual resolution; fact is evidence, not inference."""
+    if (enabled(rules) and rules.get("npc_crisis_responses") and isinstance(request, dict)
+            and set(request) == {"npc", "event", "award"}):
+        from age_runtime.mythos import npc_response
+        return npc_response.award(state, rules, request)
     if not enabled(rules) or not isinstance(request, dict) or set(request) != {"npc", "assignments", "significance", "fact", "accomplishment"}:
         raise ValueError("invalid Crucible XP award")
     actor, assignments, tier, fact = (request[k] for k in ("npc", "assignments", "significance", "fact"))
@@ -70,7 +74,7 @@ def record(state, rules, request):
     if not set(assignments) <= available or evidence is None or not isinstance(accomplishment, str) or not accomplishment.strip() or len(accomplishment) > 600 or any(ord(c) < 32 for c in accomplishment):
         raise ValueError("resolution requires own assignment and established actor-known outcome")
     ledger = state.get("crucible_xp", [])
-    if any(e["npc"] == actor and (set(e["assignments"]) & set(assignments) or e["fact"] == fact) for e in ledger):
+    if any(e["npc"] == actor and (set(e["assignments"]) & set(assignments) or e.get("fact") == fact) for e in ledger):
         raise ValueError("duplicate assignment or accomplishment award")
     state.setdefault("crucible_xp", []).append({**copy.deepcopy(request), "xp": TIERS[tier], "at": state["time"], "turn": state["turn"]})
 
