@@ -96,15 +96,15 @@ def resolve(state, rules, action, digest):
                 "active_bonus": bonus, "active_penalty": penalty, "active_favor": favor,
                 "target_dm": target_mods["dm"] - dxd.attribute_dm(npc_attrs["INT"]) + leverage_dm,
                 "target_bonus": target_mods["bonus"], "target_penalty": target_mods["penalty"]}
-    elif spec.get("narrative"):
-        args.update(narrative=True, tn=spec["tn"], dm=sum(max(0, x) for x in components),
-                    adversity=sum(max(0, -x) for x in components) + voluntary_adjtn, adversity_dice=penalty)
     elif "npc_attribute" in spec:
         npc = state["npcs"][action["npc"]]
         args.update(narrative=True, dm=sum(max(0, x) for x in components),
                     adversity=sum(max(0, -x) for x in components) + voluntary_adjtn, adversity_dice=penalty,
                     npc_dm=dxd.attribute_dm(npc["dxd_attributes"][spec["npc_attribute"]])
                            + spec.get("npc_adversity", 0))
+    elif spec.get("narrative"):
+        args.update(narrative=True, tn=spec["tn"], dm=sum(max(0, x) for x in components),
+                    adversity=sum(max(0, -x) for x in components) + voluntary_adjtn, adversity_dice=penalty)
     else:
         args.update(tn=spec["tn"] + voluntary_adjtn, dm=sum(components), penalty=penalty)
     if interaction == "pivotal" and "flatten" in spec:
