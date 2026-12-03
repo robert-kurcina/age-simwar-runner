@@ -43,11 +43,7 @@ def opposed_probability(**args):
     """Exact opposed probability, including native dice cancellation and ties."""
     ac, an = dxd._pool(2 + dxd._int(args.get("active_drama", 0), "Drama dice", 0), args.get("active_bonus", 0), args.get("active_penalty", 0), args.get("active_favor", 0))
     tc, tn = dxd._pool(2, args.get("target_bonus", 0), args.get("target_penalty", 0), args.get("target_favor", 0))
-    if an * tn > 0:
-        cancel = min(abs(an), abs(tn))
-        sign = 1 if an > 0 else -1
-        an -= sign * cancel
-        tn -= sign * cancel
+    ac, an, tc, tn = dxd._flatten_opposed(ac, an, tc, tn)
     active_raw, target_raw = args["active_raw"], args["target_raw"]
     active_dm = dxd.attribute_dm(active_raw) + args.get("active_dm", 0)
     target_dm = dxd.attribute_dm(target_raw) + args.get("target_dm", 0)
