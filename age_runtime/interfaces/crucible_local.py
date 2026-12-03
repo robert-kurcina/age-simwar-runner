@@ -50,14 +50,14 @@ GM_GUIDANCE = (
 
 
 def actor_prompt(packet):
-    from age_runtime.mythos import crucible_drive, pivoton_experience
+    from age_runtime.mythos import crucible_drive, pivoton_experience, fictional_scope
     if packet.get("experience_focus") == pivoton_experience.UNRESTRAINED_POLICY:
-        return pivoton_experience.UNRESTRAINED_ACTOR + json.dumps(packet, ensure_ascii=False, sort_keys=True)
+        return fictional_scope.GUIDANCE + pivoton_experience.UNRESTRAINED_ACTOR + json.dumps(packet, ensure_ascii=False, sort_keys=True)
     incentive = packet.get("roleplayer_incentive", {})
     guidance = GUIDANCE.rstrip("\n") + " " + crucible_drive.GUIDANCE + "\n" if incentive.get("policy") == crucible_drive.POLICY else GUIDANCE
     if packet.get("experience_focus") in pivoton_experience.POLICIES:
         guidance = guidance.rstrip("\n") + " " + pivoton_experience.ACTOR_FOCUS + "\n"
-    return guidance + json.dumps(packet, ensure_ascii=False, sort_keys=True)
+    return fictional_scope.GUIDANCE + guidance + json.dumps(packet, ensure_ascii=False, sort_keys=True)
 
 
 def review(state, actors, responses):

@@ -1927,6 +1927,8 @@ def gm_context(state, *, compact=False):
     packet = projections.referee_view(state, story, rules, legal,
                                       npc_available, digest, DEMEANORS,
                                       compact=compact)
+    from age_runtime.mythos import fictional_scope
+    packet["referee"]["fictional_scope"] = fictional_scope.GUIDANCE
     if compact and not state["ending"]:
         from age_runtime.mythos import narrative_memory
         public = projections.player_view(state, rules, legal, npc_available,
