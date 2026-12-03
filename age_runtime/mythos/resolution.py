@@ -107,6 +107,13 @@ def resolve(state, rules, action, digest):
                            + spec.get("npc_adversity", 0))
     else:
         args.update(tn=spec["tn"] + voluntary_adjtn, dm=sum(components), penalty=penalty)
+    if interaction == "pivotal" and "flatten" in spec:
+        args["flatten"] = spec["flatten"]
+    if args.get("narrative") and "npc_attribute" in spec:
+        # Only explicitly adjudicated NPC dice; do not infer traits from names.
+        for key in ("npc_extra_base", "npc_bonus", "npc_penalty"):
+            if key in spec:
+                args[key] = spec[key]
     if drama:
         from age_runtime.core import dxd_drama
         if interaction == "pivotal":
