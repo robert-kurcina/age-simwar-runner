@@ -243,7 +243,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-cumulative",
-      "title": "Boothbay \u2014 cumulative Bodypoint qualification",
+      "title": "Boothbay — cumulative Bodypoint qualification",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -275,7 +275,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-responsive",
-      "title": "Boothbay \u2014 consequential response windows",
+      "title": "Boothbay — consequential response windows",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -316,7 +316,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-fear",
-      "title": "Boothbay \u2014 immediate Fear qualification",
+      "title": "Boothbay — immediate Fear qualification",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -413,6 +413,74 @@
         "pc_bodypoint_adjustment": 0
       },
       "injury_accounting": "cumulative_v1"
+    },
+    {
+      "id": "last-dry-road-s24-dxd-responsive",
+      "title": "The Last Dry Road — Walter — native consequences and response windows",
+      "file": "last-dry-road.json",
+      "rules": "last-dry-road-trial.json",
+      "status": "trial",
+      "designation": "Prospective cumulative physical baseline with reviewed locally perceived consequential clock responses",
+      "spotlight_target": 24,
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "clock_response_windows": [
+        "mat_release",
+        "landing_loss"
+      ]
+    },
+    {
+      "id": "last-dry-road-relief-s24-dxd-responsive",
+      "title": "The Last Dry Road — Ruth — native consequences and response windows",
+      "file": "last-dry-road-relief.json",
+      "rules": "last-dry-road-relief-trial.json",
+      "status": "trial",
+      "designation": "Prospective cumulative physical baseline with reviewed locally perceived consequential clock responses",
+      "spotlight_target": 24,
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "clock_response_windows": [
+        "mat_release",
+        "landing_loss"
+      ]
+    },
+    {
+      "id": "ram-island-revised-s24-dxd-responsive",
+      "title": "The Keeper at Ram Island — native consequences and response windows",
+      "file": "ram-island-revised.json",
+      "rules": "ram-island-revised-trial.json",
+      "status": "trial",
+      "designation": "Prospective cumulative physical baseline with reviewed locally perceived consequential clock responses",
+      "spotlight_target": 24,
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "clock_response_windows": [
+        "tender_grounding",
+        "tender_response"
+      ]
+    },
+    {
+      "id": "castine-revised-s24-dxd-responsive",
+      "title": "The Salt-Stained Silence — native consequences and response windows",
+      "file": "castine-revised.json",
+      "rules": "castine-revised-trial.json",
+      "status": "trial",
+      "designation": "Prospective cumulative physical baseline with reviewed locally perceived consequential clock responses",
+      "spotlight_target": 24,
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "clock_response_windows": [
+        "named_dispatch",
+        "anonymous_dispatch"
+      ]
     }
   ],
   "setting": "Fear!"

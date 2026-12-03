@@ -24,3 +24,7 @@ No new narrative engine, ledger, Trait modifier, mechanical effect, word quota, 
 ## Verification
 
 Source audit: main at eae11ecb8f1003d3e845bef8eadf47d7f71a47c8; inspected projection, initialization, Crucible and existing portrayal tests. Focused regression authored for generation boundaries, validation, detached defaults, legacy/full/compact/private projection and actor-local explicit source scope. Local executable qualification and CI remain pending; no claim of executed tests, checkpoint replay or improvement in literary quality.
+
+## Subsequent bounded transfer
+
+#630 merged and Tests/bundle passed. [G4a](narrative-portable-capability-baseline.md#g4a--reviewed-local-response-window-transfer) transfers existing response windows to four prospective Fear! profiles; CI pending. Walter's exact private continuation checkpoint was not accessible in this session, so no new gameplay is claimed. L3c remains the next experiential task, G4b local Safety/genre remains outstanding.
