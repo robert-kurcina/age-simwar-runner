@@ -49,6 +49,8 @@ See [Major NPC Crucible contract and MC1–MC5 gates](narrative-major-npc-crucib
 
 ### Active qualification queue (supersedes historical sequencing)
 
+**G4b selective Safety transfer:** [scope and review](narrative-portable-capability-baseline.md#g4b--selective-local-safety-and-existing-genre-direction). #631 Tests/bundle passed. Two prospective Last Dry Road Fear variants reuse High Road Refuge's existing authored Safety and native Nervous consequences; CI pending. Ram Island/Castine lack unconditional reviewed Safety and remain unchanged. Existing setting-scoped genre guidance retained. G5 novel admitted play next portability experiment after CI; L3c retained continuation remains pending artifact access; no new gameplay claim.
+
 **G4a prospective local response-window transfer:** [review and scope](narrative-portable-capability-baseline.md#g4a--reviewed-local-response-window-transfer). #630 Tests/bundle passed; four new reviewed responsive profiles reuse existing timed clocks. CI pending. L3c retained private checkpoint unavailable in current session, remains next experiential task once supplied; G4b Safety/genre review remains outstanding. No new live gameplay or independent inference claim.
 
 [**Narrative v12 experiential amendment**](narrative-v12-experiential-plan.md): preserve E1–E6 identifiers and L3c gameplay NEXT; bounded E1a Vocal Delivery implementation alongside G4, then matched conversational initiative, attachments, NPC-to-NPC dynamics, sustained native exposure, mystery payoff and portable G5 play. No new drama meter or compulsory adversity. E1a tests and literary qualification pending; independent and human gates unchanged.
