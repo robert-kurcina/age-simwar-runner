@@ -683,7 +683,7 @@ def advance_opposition(state, rules, action, success):
         state["flags"].append(cfg["grant"])
         state["observations"].append(cfg["observation"])
 
-def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=False, engaged=None, travel_exclusions=(), abstract=False):
+def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=False, engaged=None, travel_exclusions=(), abstract=False, strain=None):
     """Apply recovery and events in chronological order, stopping at explicit interruptions."""
     pc = state["dxd"]
     clock = pc["activity"]
@@ -724,6 +724,8 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
         awakening = dxd_hitpoints.awakening_boundary(pc)
         if awakening is not None:
             boundary = min(boundary, cursor + timedelta(seconds=awakening))
+        if strain is not None:
+            boundary = min(boundary, cursor + timedelta(seconds=strain.boundary()))
         span = int((boundary - cursor).total_seconds())
         before = dxd_conditions.degrees(pc["concerns"])["stress"]
         interval_safe = safe and (not rules.get("compulsory_fear") or fear_behavior.safe(state, rules))
@@ -758,6 +760,8 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
             magic.update(transition)
         cursor += timedelta(seconds=actual)
         state["time"] = cursor.isoformat()
+        if strain is not None:
+            strain.advance(pc, actual)
         npc_time.advance(state, rules, actual, engaged=engaged)
         npc_injury.advance(state, actual)
         narrative_events.advance_time(state, rules, actual)
@@ -1896,7 +1900,12 @@ def gm_context(state, *, compact=False):
             "unarmored_hard_ground (true). Runtime rolls and applies HP/Bodypoint loss. "
             "Inspect delay_due and stun_alert_unresolved; tactical Delay, reduced-effective-HP Alert, armor and other collisions "
             "are not fully modeled. Do not imply complete Stun resolution or add duplicate Injury. "
-            "Use appropriate Morale triggers and stop for unresolved material consequences."
+            "Use appropriate Morale triggers and stop for unresolved material consequences. "
+            "For a homogeneous accepted active interval use strain: exertion=true for 1D Fatigue per completed 10 seconds, "
+            "stress_interval_seconds=60/600/3600 for +1 Stress per completed interval of hostile exposure; either or both. "
+            "Actual elapsed strain applies even on interrupted or successful work before the completion Test. "
+            "Use short consequential response windows, no duplicate raw points for the same Concern, and review actual receipt. "
+            "Select rates from actual conditions, not a target degree. Separate Bravery, Fear and Shock triggers; allow safety and recovery."
         )
     from age_runtime.mythos import dramatic_direction
     review = dramatic_direction.projection(state, rules, packet)
