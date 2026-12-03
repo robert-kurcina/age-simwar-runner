@@ -85,6 +85,18 @@ def validate(rules):
                 raise ValueError("invalid Event Clock trigger")
         if not cfg.get("grant"):
             raise ValueError("Event Clock needs consequence")
+    if "clock_response_windows" in rules:
+        keys = rules["clock_response_windows"]
+        clocks = rules.get("event_clocks", {})
+        if (not isinstance(keys, list) or not keys
+                or any(not isinstance(key, str) or key not in clocks for key in keys)
+                or len(set(keys)) != len(keys)):
+            raise ValueError("invalid reviewed clock response windows")
+        for key in keys:
+            cfg = clocks[key]
+            if (not cfg.get("interval_seconds") or not isinstance(cfg.get("observation"), str)
+                    or not cfg["observation"].strip() or not cfg.get("visibility", {}).get("locations")):
+                raise ValueError("response window requires timed, locally observable consequence")
     ids = set()
     for entry in rules.get("encounter_table", []):
         validate_scope(entry, locations)
@@ -117,6 +129,8 @@ def mark(state, key, cfg, amount):
                 state["flags"].append(f)
         if cfg.get("observation") and eligible(state, cfg.get("visibility", {})):
             state["observations"].append(cfg["observation"])
+            return True
+    return False
 
 def timing_adjustment(state, rules, request):
     """GM-only adjustment of uncommitted, hidden, purely timed pressure.
@@ -181,13 +195,14 @@ def seconds_to_mark(clock, cfg):
 
 
 def advance_time(state, rules, seconds):
-    """Only time elapsed while eligible counts; no retroactive marks."""
+    """Advance all same-boundary clocks; report reviewed visible resolutions."""
     if "narrative_events" not in state:
         return
     # Snapshot eligibility before applying any same-boundary consequence.
     due = [(key, cfg) for key, cfg in rules.get("event_clocks", {}).items()
            if not state["narrative_events"]["clocks"][key]["resolved"]
            and cfg.get("interval_seconds") and clock_eligible(state, cfg)]
+    response = False
     for key, cfg in due:
         clock = state["narrative_events"]["clocks"][key]
         remaining = seconds_to_mark(clock, cfg)
@@ -197,7 +212,10 @@ def advance_time(state, rules, seconds):
         excess = seconds - remaining
         clock.pop("timing_offset", None)
         marks, clock["seconds"] = divmod(excess, cfg["interval_seconds"])
-        mark(state, key, cfg, marks + 1)
+        observed = mark(state, key, cfg, marks + 1)
+        if observed and key in rules.get("clock_response_windows", ()):
+            response = True
+    return response
 
 def next_boundary(state, rules):
     """Seconds to next eligible timed mark, or None."""
