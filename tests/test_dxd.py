@@ -66,6 +66,20 @@ class DXDTests(unittest.TestCase):
         self.assertEqual(dxd_inspiration.opposed_probability(**unflattened),
                          dxd_inspiration.opposed_probability(**equivalent))
 
+    def test_optional_flattening_and_npc_dice(self):
+        args = dict(active_raw=7, target_raw=7, active_favor=2,
+                    target_favor=2, active_bonus=1, target_bonus=1)
+        kept = dxd.opposed(42, **args, flatten=False)
+        self.assertEqual(len(kept["active"]["kept"]), 4)
+        self.assertEqual(len(kept["opponent"]["kept"]), 4)
+        self.assertEqual(len(kept["active"]["dice"]), 5)
+        self.assertEqual(len(dxd.opposed(42, **args)["active"]["kept"]), 2)
+        narrative = dict(narrative=True, npc_dm=2, npc_extra_base=1,
+                         npc_bonus=2, npc_penalty=1, adversity_dice=1)
+        self.assertEqual(dxd.test(42, **narrative)["tn"], 18)
+        self.assertEqual(dxd_inspiration.probability(**narrative),
+                         dxd_inspiration.probability(tn=18))
+
     def test_opposed_role_ties_and_probabilities(self):
         # Equal fixed totals produce identical 2D score distributions.
         cases = [(True, True, False), (True, False, True),
