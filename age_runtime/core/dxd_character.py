@@ -127,7 +127,37 @@ CRITICAL = {
     "Default": ("REF", "STR", "FOR"),
 }
 
-def derive(attributes, body, *, affinity_optional=False, property_rules="legacy"):
+CURRENT_HUMAN_RULES = "human-2026-12-02"
+HUMAN_RULES = ("human-2026-11-30", CURRENT_HUMAN_RULES)
+
+def current_trait_level(proficiencies, name):
+    """Read an already resolved Trait once, even when listed as both Skill and Trait."""
+    levels = []
+    for kind in ("skills", "traits"):
+        for key, value in (proficiencies or {}).get(kind, {}).items():
+            if key.split(" > ", 1)[0].removesuffix(" X").casefold() == name.casefold():
+                level = dxd_progression.level(value)
+                if level > 9:
+                    raise ValueError("Trait Level exceeds 9")
+                levels.append(level)
+    return max(levels, default=0)
+
+def movement_gaits(stature, adj, *, mov_adjustment=0, somaform_move=0, sprint=0):
+    """Current Book III ordered gait Indexes; offsets are explicit authored inputs."""
+    for v in (stature, adj, mov_adjustment, somaform_move, sprint):
+        dxd._int(v, "movement input")
+    if not 0 <= sprint <= 9:
+        raise ValueError("invalid Sprint Level")
+    walk = (stature + 100) // 20
+    jog = walk + 3
+    numerator = 2 * (jog + 3) + adj
+    run = max(jog + 1, (1 if numerator >= 0 else -1) * (abs(numerator) // 2))
+    run += mov_adjustment + somaform_move + sprint
+    jog = min(jog + somaform_move, run - 1)
+    walk = min(walk + somaform_move, jog - 1)
+    return walk, jog, run
+
+def derive(attributes, body, *, affinity_optional=False, property_rules="legacy", proficiencies=None):
     """Freeze a curated nine-Attribute array and explicit creation inputs.
 
     Stature and Build are final authored indices, not rolled here. The
@@ -167,12 +197,22 @@ def derive(attributes, body, *, affinity_optional=False, property_rules="legacy"
     adj = dxd.attribute_dm(attributes["STR"]) + dxd.attribute_dm(attributes["REF"]) - dxd.attribute_dm(siz)
     def trunc_div(n, d):
         return (1 if n >= 0 else -1) * (abs(n) // d)
-    walk = trunc_div(stature + 100 + 5 * adj, 20)
-    jog = walk + 3
-    run = trunc_div(2 * (jog + 3) + adj, 2)
+    if property_rules == CURRENT_HUMAN_RULES:
+        for kind in ("skills", "traits"):
+            for value in (proficiencies or {}).get(kind, {}).values():
+                if dxd_progression.level(value) > 9:
+                    raise ValueError("Trait Level exceeds 9")
+        walk, jog, run = movement_gaits(
+            stature, adj, mov_adjustment=body.get("mov_adjustment", 0),
+            somaform_move=body.get("somaform_move", 0),
+            sprint=current_trait_level(proficiencies, "Sprint"))
+    else:
+        walk = trunc_div(stature + 100 + 5 * adj, 20)
+        jog = walk + 3
+        run = trunc_div(2 * (jog + 3) + adj, 2)
     result = dict(attributes, MOV=run, SIZ=siz, ZED=zed)
     dxd.validate_attributes(result)
-    physical = physical_properties(result, stature, body, property_rules=property_rules)
+    physical = physical_properties(result, stature, body, property_rules=property_rules, proficiencies=proficiencies)
     return {"physical": physical, "attributes": result, "stature": stature, "build": build,
             "height_inches": height, "weight_pounds": weight,
             "profile": (stature + build) // 2, "walk": walk, "jog": jog,
@@ -201,12 +241,26 @@ def human_sleep_limit_hours(fortitude, weariness_degrees=0, stress_degrees=0):
 
 
 def human_gasp_limit_turns(fortitude):
-    """Current Human baseline, prior to contextual respiratory adjustments."""
+    """Historical 2026-11-30 calculation, retained solely for replay."""
     dxd._int(fortitude, "FOR", 1)
     if fortitude > len(SCALARS):
         raise ValueError("FOR outside supported scalar range")
     return max(1, SCALARS[fortitude - 1] - 12)
 
+
+def current_human_gasp_limit_turns(fortitude):
+    """Scalar of FOR - 12, in whole Combat Turns; no inferred training."""
+    dxd._int(fortitude, "FOR", 1)
+    decade, digit = divmod(fortitude - 12, 10)
+    scalar = (10, 12, 15, 20, 25, 30, 40, 50, 60, 80)[digit]
+    return max(1, scalar * 10 ** decade if decade >= 0 else scalar // 10 ** (-decade))
+
+def current_human_sleep_limit_hours(fortitude, weariness_degrees=0, stress_degrees=0, *, infatigible=0):
+    dxd._int(infatigible, "v-Infatigible Level", 0)
+    if infatigible > 9:
+        raise ValueError("Trait Level exceeds 9")
+    scalar = (10, 12, 15, 20, 25, 30, 40, 50, 60, 80)[infatigible]
+    return human_sleep_limit_hours(fortitude, weariness_degrees, stress_degrees) + scalar - 10
 
 def manapool_index(zed, siz):
     """Native Sarna Len initial living mana; SIZ before Overweight adjustment."""
@@ -214,16 +268,21 @@ def manapool_index(zed, siz):
     return zed + dxd.attribute_dm(siz)
 
 
-def physical_properties(a, stature, body, *, property_rules="legacy"):
+def physical_properties(a, stature, body, *, property_rules="legacy", proficiencies=None):
 
     """Ordinary human baseline; no implicit PML, ancestry or injury modifiers."""
     dxd.validate_attributes(a)
     for_dm = dxd.attribute_dm(a["FOR"])
-    if property_rules not in ("legacy", "human-2026-11-30"):
+    if property_rules not in ("legacy", *HUMAN_RULES):
         raise ValueError("unsupported physical property rules")
-    current_human = property_rules == "human-2026-11-30"
-    baseline_sleep_limit = (human_sleep_limit_hours if current_human else sleep_limit_hours)(a["FOR"])
-    scalar = SCALARS[a["FOR"] - 1]
+    current_human = property_rules in HUMAN_RULES
+    if property_rules == CURRENT_HUMAN_RULES:
+        baseline_sleep_limit = current_human_sleep_limit_hours(
+            a["FOR"], infatigible=current_trait_level(proficiencies, "v-Infatigible"))
+        gasp_limit = current_human_gasp_limit_turns(a["FOR"])
+    else:
+        baseline_sleep_limit = (human_sleep_limit_hours if current_human else sleep_limit_hours)(a["FOR"])
+        gasp_limit = human_gasp_limit_turns(a["FOR"]) if current_human else SCALARS[a["FOR"] - 1] - 10
     lift = a["SIZ"] + a["STR"] // 2 - 9
     shoulder = max(a["STR"], a["SIZ"]) - 9
     carry = min(a["STR"], shoulder) - 3
@@ -243,7 +302,7 @@ def physical_properties(a, stature, body, *, property_rules="legacy"):
             "maximum_burden": {k: v + 5 + for_dm for k, v in basic.items()},
             "jump": {"upward": upward, "broad": upward + stature // 10,
                      "downward": max(a["MOV"] - 12, upward + 3)},
-            "gasp_limit_turns": human_gasp_limit_turns(a["FOR"]) if current_human else scalar - 10, "sleep_limit_hours": baseline_sleep_limit}
+            "gasp_limit_turns": gasp_limit, "sleep_limit_hours": baseline_sleep_limit}
 
 
 def validate_profile_bindings(cfg):

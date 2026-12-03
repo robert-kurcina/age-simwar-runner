@@ -1,7 +1,7 @@
 """Major NPC activity on the existing fictional clock; no independent scheduler."""
 from datetime import datetime, timedelta
 import copy
-from age_runtime.core import dxd_conditions, dxd_morale
+from age_runtime.core import dxd_character, dxd_conditions, dxd_morale
 
 def initialize(state, rules):
     cfg = rules.get("npc_temporal")
@@ -17,8 +17,12 @@ def initialize(state, rules):
     if not rules.get("activity") or set(cfg["initial_awake_seconds"]) != set(state["npcs"]):
         raise ValueError("NPC temporal coverage mismatch")
     for nid, npc in state["npcs"].items():
+        property_rules = rules["dxd"]["body_profiles"][nid].get("property_rules", "legacy")
         npc["activity"] = dxd_conditions.activity_initial(npc["dxd_attributes"], cfg["initial_awake_seconds"][nid],
-            property_rules=rules["dxd"]["body_profiles"][nid].get("property_rules", "legacy"))
+            property_rules=property_rules,
+            infatigible=(dxd_character.current_trait_level(
+                {"skills": npc.get("skills", {}), "traits": npc.get("dxd_traits", {})}, "v-Infatigible")
+                if property_rules == dxd_character.CURRENT_HUMAN_RULES else 0))
         npc["morale"] = dxd_morale.initial()
         npc["activity_plan"] = None
         if rules.get("npc_lifecycle"):
@@ -166,7 +170,7 @@ def committed_event(state, nid):
 
 def pending_work(state, nid):
     return next((e for e in state.get("timed_detail_events", [])
-                 if e["npc"] == nid and e.get("authority") == "npc_native_test"
+                 if e["npc"] == nid and e.get("authority") in ("npc_native_test", "npc_crisis_response")
                  and e["status"] == "scheduled" and "work_seconds" in e), None)
 
 def interrupt_work(state, nid, at, reason):

@@ -167,6 +167,37 @@ def record_testimony(state, rules, request, npc_available):
         raise ValueError("duplicate testimony or record limit")
     ledger.append(entry)
 
+def record_exchange(state, rules, request, npc_available):
+    """Original NPC speech, not testimony, consent or proof of a proposition."""
+    required = {"speaker", "listener", "claim", "stance", "intent"}
+    if (not rules.get("crucible_mobility") or not isinstance(request, dict)
+            or set(request) != required):
+        raise ValueError("invalid Crucible exchange")
+    speaker, listener = request["speaker"], request["listener"]
+    if (any(not isinstance(a, str) or a not in state["npcs"]
+            for a in (speaker, listener)) or speaker == listener):
+        raise ValueError("invalid exchange participants")
+    loc = state["npcs"][speaker]["location"]
+    if (loc is None or state["npcs"][listener]["location"] != loc
+            or any(not npc_available(state, rules, {"npc": a, "location": loc})
+                   for a in (speaker, listener))):
+        raise ValueError("exchange requires available co-located NPCs")
+    stance, intent = request["stance"], request["intent"]
+    if (stance not in ("unstated", "believes", "doubts", "disbelieves", "unknown")
+            or intent not in ("unstated", "sincere", "deceive", "fabricate")
+            or (stance == "disbelieves" and intent == "sincere")):
+        raise ValueError("invalid exchange metadata")
+    ledger = state["dialogue"]
+    entry = {"id": len(ledger) + 1, "turn": state["turn"], "at": state["time"],
+             "location": loc, "speaker": speaker, "listener": listener,
+             "claim": _text(request["claim"], 400), "speaker_stance": stance,
+             "speaker_intent": intent}
+    if len(ledger) >= 256 or any({k: v for k, v in e.items() if k != "id"} ==
+                                 {k: v for k, v in entry.items() if k != "id"} for e in ledger):
+        raise ValueError("duplicate exchange or record limit")
+    ledger.append(entry)
+
+
 def public_projection(state):
     """Only what was actually communicated; no truth or intent annotation."""
     return [{k: v for k, v in e.items() if k not in ("speaker_stance", "speaker_intent", "proposition", "asserts", "listener_stance", "npc_reaction", "relay_source")}

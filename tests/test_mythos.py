@@ -7,10 +7,51 @@ import age_runtime.mythos.mythos as mythos
 class MythosTrialTests(unittest.TestCase):
     def test_catalog(self):
         c = {x["id"]: x for x in game.catalog()}
-        self.assertEqual(len(c["mythos"]["scenarios"]), 14)
-        self.assertEqual([s["id"] for s in c["sarna-len"]["scenarios"]], ["seal-beneath-city", "seal-beneath-city-s24"])
+        # Explicit reviewed membership also catches duplicate entries or
+        # accidental exposure of retired scenarios, unlike a count alone.
+        self.assertCountEqual(
+            [s["id"] for s in c["mythos"]["scenarios"]],
+            [
+                "boothbay-expanded",
+                "boothbay-integrated",
+                "ram-island-revised",
+                "castine-revised",
+                "last-dry-road",
+                "last-dry-road-relief",
+                "boothbay-integrated-s12",
+                "boothbay-integrated-s24",
+                "boothbay-integrated-s36",
+                "ram-island-revised-s24",
+                "castine-revised-s24",
+                "last-dry-road-s24",
+                "last-dry-road-relief-s24",
+                "boothbay-integrated-s36-extended",
+                "boothbay-integrated-s36-dxd-cumulative",
+                "boothbay-integrated-s36-dxd-responsive",
+                "boothbay-integrated-s36-dxd-fear",
+                "last-dry-road-s24-dxd-cumulative",
+                "ram-island-revised-s24-dxd-cumulative",
+                "castine-revised-s24-dxd-cumulative",
+                "last-dry-road-relief-s24-dxd-cumulative",
+                "last-dry-road-s24-dxd-responsive",
+                "last-dry-road-relief-s24-dxd-responsive",
+                "ram-island-revised-s24-dxd-responsive",
+                "castine-revised-s24-dxd-responsive",
+                "last-dry-road-s24-dxd-fear",
+                "last-dry-road-relief-s24-dxd-fear",
+                "boothbay-integrated-s36-dxd-crucible",
+                "boothbay-integrated-s36-dxd-crucible-mobile",
+                "boothbay-integrated-s36-dxd-crucible-xp",
+                "boothbay-integrated-s36-dxd-crucible-xp-response",
+                "boothbay-integrated-s36-dxd-pivoton-extreme",
+                "boothbay-integrated-s36-dxd-pivoton-pulp",
+                "boothbay-integrated-s36-dxd-pivoton-unrestrained",
+            ],
+        )
+        self.assertEqual([s["id"] for s in c["sarna-len"]["scenarios"]], ["seal-beneath-city", "seal-beneath-city-s24", "seal-beneath-city-s24-dxd-cumulative"])
         entries = {x["id"]: x for x in c["mythos"]["scenarios"]}
-        self.assertNotIn("boothbay", entries)
+        for retired in ("boothbay", "castine", "ram-island"):
+            self.assertNotIn(retired, entries)
         self.assertEqual(entries["boothbay-expanded"]["title"], "Boothbay")
         self.assertIn("boothbay-integrated", entries)
         self.assertEqual(mythos.load("boothbay")[1]["version"], 113)

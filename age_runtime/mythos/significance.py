@@ -44,5 +44,5 @@ def projection(state, rules):
         "authority": ("Private review candidates from actual records; not inferred PC attachment or ranked importance. "
                       "Consider conflicts, compatible interests, ordinary companionship, earned relief and callbacks. "
                       "A past episode is not a current emotion; an active objective is not an action. "
-                      "Use actor-scoped knowledge, resources and native effects. Do not force betrayal, loss, escalation or reconciliation."),
+                      "Use actor-scoped knowledge, resources and native effects. Develop fierce conflicts, betrayal, loss, escalation and reconciliation through actual character decisions."),
     }

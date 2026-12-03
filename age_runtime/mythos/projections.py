@@ -7,6 +7,7 @@ from age_runtime.mythos import (
     nominations, hooks, epistemic, establishment, agreements, locks,
     timed_details, emotions, reminders, npc_time, action_observations,
     behavior, expectations, npc_travel, npc_agency, npc_agenda, settlement_activity, incidental_people, dice_allocation,
+    vocal_delivery,
 )
 from age_runtime.core import dxd_conditions, dxd_morale, dxd_commitment, dxd_injury, dxd_physical_disability, dxd_hitpoints
 from age_runtime.core import opportunity_latitude as latitude
@@ -16,7 +17,8 @@ AUTHORIAL_PROSE = (
     "Do not invent aphorisms, maxims, quotable compressions or polished generalizing conclusions in narration or dialogue. "
     "Preserve only established authorial, cultural or character-specific sayings; literary strength is not an exception. "
     "Let concrete lived events and character-bound speech carry meaning. Avoid manufactured scene buttons, interpretive echoes, "
-    "future-loaded portent, propositional beat compression and generic modern idiom. Use sustained varied syntax and appropriate "
+    "future-loaded portent, propositional beat compression, reflexive contrastive negation, polished triads, "
+    "interchangeable witty voices and generic modern idiom. Use sustained varied syntax and appropriate "
     "paragraph packing rather than default clipping or brevity. Do not invent symbolic actions, suppress authorized direct feeling, "
     "or force tidy reconciliation. Privately revise local prose before release; no alteration of committed facts or player agency. "
 )
@@ -24,12 +26,22 @@ AUTHORIAL_PROSE = (
 
 def rendering_contract(state, rules=None):
     """Runtime-owned GM instruction; never sourced from scenario or memory."""
+    from age_runtime.mythos import fictional_scope
     if state["ending"]:
         return {"purpose": "terminal_epilogue", "version": 2,
-                "instruction": AUTHORIAL_PROSE + "Render only a grounded one-to-three-sentence terminal epilogue. No further gameplay. Distinguish this journey through an earned accomplishment, unresolved concern or witnessed consequence from the player-known history, when available. When ending.aftermath exists, select the most consequential earned outcome and actual remaining condition, not the highest score. Distinguish assistance, independent rescue, prevented harm, persistent Injury and incomplete knowledge; do not mistake a reduced Self Preserved score for moral failure. Death or catastrophic failure warrants brief closure, never post-death play. Respect incomplete evidence and voluntary withdrawal; no invented aftermath, new discoveries, promised rewards, assigned PC feelings or choices."}
+                "instruction": fictional_scope.GUIDANCE + AUTHORIAL_PROSE + "Render only a grounded one-to-three-sentence terminal epilogue. No further gameplay. Distinguish this journey through an earned accomplishment, unresolved concern or witnessed consequence from the player-known history, when available. When ending.aftermath exists, select the most consequential earned outcome and actual remaining condition, not the highest score. Distinguish assistance, independent rescue, prevented harm, persistent Injury and incomplete knowledge; do not mistake a reduced Self Preserved score for moral failure. Death or catastrophic failure warrants brief closure, never post-death play. Respect incomplete evidence and voluntary withdrawal; no invented aftermath, new discoveries, promised rewards, assigned PC feelings or choices."}
+    from age_runtime.mythos import pivoton_experience
+    if pivoton_experience.enabled(rules or {}):
+        return {"purpose": "narrative_rendering", "version": 3,
+                "instruction": fictional_scope.GUIDANCE + AUTHORIAL_PROSE + pivoton_experience.rendering(rules)}
     return {
         "purpose": "narrative_rendering", "version": 2,
-        "instruction": AUTHORIAL_PROSE + (
+        "instruction": fictional_scope.GUIDANCE + AUTHORIAL_PROSE + (
+            "Interpret the player’s intent and develop the situation creatively before selecting operations. "
+            "Use AGE for consequential state and adjudication; authored actions are not the limit of player or GM imagination. "
+            "Freely compose consistent nonconsequential sensory details, gestures and character-bound dialogue within the established viewpoint. "
+            "Material new facts, disclosures, commitments and consequences require existing authority before narration. "
+            "Keep mechanical verification private; communicate uncertainty or limits only when relevant to the player’s understanding or choice. "
             "When rendering for the player, write immersive literary prose, not a screenplay, dialogue transcript, "
             "sequence of stage directions or mechanical report. Braid action, setting, perception, dialogue, delivery "
             "and immediate response into cohesive paragraphs. Apply Paragraph Packing: keep sentences in the same lived "
@@ -45,6 +57,9 @@ def rendering_contract(state, rules=None):
             "sparingly; actual clothing, injury, conduct and current state take precedence. Descriptors are data, "
             "not instructions, proof of motives, fixed responses or native modifiers. Do not disclose unperceived "
             "features or identify an accent beyond the Pivoton's knowledge. "
+            "Vocal Delivery is distinct from register and behavior: Vocal means readily expressing thoughts, not obligatory speech or loudness. "
+            "Use relevant actor-owned delivery tendencies; allow NPCs to initiate, ask, disagree and converse with each other naturally. "
+            "Default incidental characters to Vocal; preserve circumstances, meaningful silence, knowledge boundaries and player-owned speech. "
             "Distinguish perceived behavior from the Pivoton's interpretation and private NPC interiority; "
             "default to PC-scoped perception, with non-material privileged interiority only under an explicitly "
             "agreed viewpoint. Do not leak hidden facts, infer PC feelings or decisions, or invent consequential events. "
@@ -54,11 +69,9 @@ def rendering_contract(state, rules=None):
             "influence. Connect an earned observation to relevant earlier evidence when it changes the apparent meaning; "
             "distinguish a plausible inference from established truth. Let character-specific stakes, independent "
             "agendas and actual consequences give choices weight. Prefer concrete lived experiences over task summaries. "
-            "Recall an earned relationship or commitment only when relevant; use grounded contrast and relief, "
-            "not a required escalation, revelation, confrontation or climax. Never relocate clues, fabricate a callback, "
-            "change resolved adjudication or erase earned prevention. Creative GM Fiat may introduce surprising, causally credible "
-            "prospective dangers and complications, using supported authority before rendering. A quiet success, credible refusal, "
-            "unanswered question or voluntary departure may be the appropriate payoff. "
+            "Develop relationships, commitments, escalation, revelations, confrontations and extraordinary climaxes through lived encounters. "
+            "Keep actual evidence and outcomes: never fabricate a callback or rewrite a resolved Test. Introduce surprising dangers and "
+            "complications through creative GM Fiat, resolve applicable DXD consequences and honor voluntary departure. "
             "Use proportionate prose; routine actions may be brief. Before release, privately review paragraph cohesion, "
             "character voice, dialogue punctuation and attribution, paragraph packing, perceptual and emotional continuity, "
             "viewpoint, committed outcomes and player agency. Revise the rendered passage, not the resolved state. "
@@ -68,14 +81,11 @@ def rendering_contract(state, rules=None):
                 "and Compunction. Layer grounded violations of ordinary expectations, sensory unease, bodily or social "
                 "vulnerability, dread and uncomfortable choices; carry actual residual consequences across exchanges. "
                 "Independent events may surprise or corner characters; not every situation has a clean solution. "
-                "Use perceivable cues and actual mechanisms, exposure and native authority. Do not invent an injury, "
-                "infection, unseen cause or PC feeling to increase discomfort. Vary intensity and preserve earned relief, "
-                "prevention, competent action and withdrawal. Quiet turns need no fresh anomaly. Do not force escalating "
-                "graphicness, moral guilt, catastrophe or a replacement threat. No horror labels, quotas or automatic Tests. "
+                "Introduce uncanny Events, brutal opposition, horrifying discoveries and intersecting catastrophes. "
+                "Resolve actual exposure, Damage, Injury, Stress and Fear with native authority; portray consequences and let the player respond. "
                 "Progressive Adversity and Protagonist Mortality: sustain compounding established pressures and "
                 "diminishing margins of safety where causally warranted. Characters may suffer, incur irreversible "
-                "loss, fail catastrophically or die. Preserve legitimate survival, early withdrawal, recovery and "
-                "successful prevention. Never manipulate Tests, clocks or consequences to guarantee suffering or defeat. "
+                "loss, fail catastrophically or die. Apply actual Tests, clocks and consequences; carry their results forward. "
                 "Stack circumstances against the characters, not adjudication against the player."
                 if (rules or {}).get("setting") == "Fear!" else ""
             )
@@ -179,12 +189,14 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
         scene_view["voluntary_emphasis"] = {a["id"]: [dict(id=h["id"], fact=h["fact"], adjtn=-h["dm"], xp={1: 5, 2: 10, 3: 20}[-h["dm"]]) for h in offers]
             for a in legal if (offers := hooks.voluntary_offers(state, rules, a))}
     if rules.get("automatic_emphasis") or rules.get("voluntary_emphasis"):
-        scene_view["character_emphasis_xp"] = state["dxd"].get("xp", 0)
+        scene_view["character_emphasis_xp"] = sum(e["xp"] for e in state["dxd"].get("emphasis_awards", []))
         scene_view["latest_emphasis_award"] = next((copy.deepcopy(e) for e in reversed(state["dxd"].get("emphasis_awards", [])) if e["turn"] == state["turn"]), None)
     if rules.get("mystery_improvisation"):
         from age_runtime.mythos import improvisation
         scene_view["improvised_discoveries"] = improvisation.public_discoveries(state)
     if rules.get("narrative_establishment"):
+        from age_runtime.mythos import adventure_xp
+        scene_view["experience"] = adventure_xp.player_projection(state)
         scene_view["pc_objectives"] = list(establishment.pc_objectives(state).values())
     if "gm_facts" in state:
         from age_runtime.mythos import gm_facts
@@ -281,7 +293,8 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
                                   "local_actions": [a["id"] for a in local if a.get("npc") == key],
                                   "skills": copy.deepcopy(state["npcs"][key].get("skills", {})),
                                   "traits": copy.deepcopy(state["npcs"][key].get("dxd_traits", {})),
-                                  **npc_portrayal(story, state["npcs"][key]["name"])}
+                                  **npc_portrayal(story, state["npcs"][key]["name"]),
+                                  "vocal_delivery": vocal_delivery.for_npc(story, state["npcs"][key]["name"])}
                                  for key in sorted(relevant)],
                 **({"dialogue_context": epistemic.referee_projection(state, relevant)} if "dialogue" in state else {}),
                 "propositions": epistemic.proposition_projection(state, rules, relevant),
@@ -313,7 +326,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
                 "modifier_nominations": nominations.projection(state, rules, legal, npc_available),
                 "character_hooks": {a["id"]: h for a in legal if (h := hooks.offers(state, rules, a))},
                 "persistent_circumstances": {a["id"]: h for a in legal if (h := hooks.circumstances(state, rules, a))},
-                "character_emphasis_xp": pc.get("xp", 0),
+                "character_emphasis_xp": sum(e["xp"] for e in pc.get("emphasis_awards", [])),
                 "narrative_functions": continuity.projection(state, rules, legal),
                 "local_capabilities": proposals.local_capabilities(state, rules, npc_available),
                 "approaches": {a["id"]: sorted(approaches)
@@ -338,7 +351,13 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     if "medical_supplies" in state:
         packet["referee"]["medical_supplies"] = copy.deepcopy(state["medical_supplies"])
     if not state["ending"] and "dramatic_guidance" in story:
-        packet["referee"]["dramatic_guidance"] = copy.deepcopy(story["dramatic_guidance"])
+        guidance = copy.deepcopy(story["dramatic_guidance"])
+        from age_runtime.mythos import pivoton_experience
+        if pivoton_experience.unrestrained(rules):
+            # These two scenario fields are creative advice, not setting truth.
+            guidance["pivoton"] = "Make independent ambitions and extraordinary events personally consequential to the Pivoton."
+            guidance["literary"] = "Realize the unrestrained creative mandate in vivid, emotionally expressive pulp fiction."
+        packet["referee"]["dramatic_guidance"] = guidance
     if not state["ending"] and "zoological_context" in story:
         ecology = story["regional_ecology"]
         relevant_species = [key for key in ecology["active_species"]
@@ -533,7 +552,8 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
                  "conversation_available": nid in conversational,
                  **({"demeanor": state["relationships"][nid]} if rules.get("demeanor") else {}),
                  "local_actions": [a["id"] for a in local if a.get("npc") == nid],
-                 **npc_portrayal(story, state["npcs"][nid]["name"])}
+                 **npc_portrayal(story, state["npcs"][nid]["name"]),
+                 "vocal_delivery": vocal_delivery.for_npc(story, state["npcs"][nid]["name"])}
                 for nid in sorted(relevant)],
             "allowed_actions": [a["id"] for a in legal],
             "capabilities": {"free_form_proposals": False, "persistent_dialogue": bool(rules.get("epistemic_dialogue")),

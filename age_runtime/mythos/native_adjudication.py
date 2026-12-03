@@ -6,10 +6,77 @@ or general effects language.
 """
 import copy
 import re
+from random import Random
 from datetime import datetime, timedelta
 
-from age_runtime.core import dxd_conditions, dxd_hitpoints, dxd_injury, dxd_morale, dxd_modifiers
+from age_runtime.core import dxd_conditions, dxd_fall, dxd_hitpoints, dxd_injury, dxd_morale, dxd_modifiers
 from age_runtime.mythos import dice_allocation, fear_behavior, pacing, gm_facts
+
+
+class Strain:
+    """One accepted exposure and optional committed additional AP; native dice, not GM points."""
+    def __init__(self, spec, seed):
+        self.exertion = spec.get("exertion", False)
+        self.interval = spec.get("stress_interval_seconds")
+        self.elapsed = 0
+        self.rolls = []
+        self.stress = 0
+        self.rng = Random(seed)
+        self.additional_ap = spec.get("additional_ap")
+        self.ap_rng = Random(f"{seed}:additional-ap")
+        self.ap_roll = None
+
+    def start(self, pc):
+        """Charge one explicitly committed additional AP at action onset."""
+        if self.additional_ap is not None and self.ap_roll is None:
+            self.ap_roll = self.ap_rng.randint(1, 6)
+            dxd_conditions.add(pc["concerns"], fatigue=self.ap_roll)
+            dxd_conditions.refresh_sleep_limit(pc["concerns"], pc["activity"], pc["attributes"])
+
+    def boundary(self):
+        units = ([10] if self.exertion else []) + ([self.interval] if self.interval else [])
+        return min((unit - self.elapsed % unit for unit in units), default=None)
+
+    def advance(self, pc, seconds):
+        before = self.elapsed
+        self.elapsed += seconds
+        count = self.elapsed // 10 - before // 10 if self.exertion else 0
+        rolls = [self.rng.randint(1, 6) for _ in range(count)]
+        stress = self.elapsed // self.interval - before // self.interval if self.interval else 0
+        self.rolls.extend(rolls)
+        self.stress += stress
+        dxd_conditions.add(pc["concerns"], fatigue=sum(rolls), stress=stress)
+        dxd_conditions.refresh_sleep_limit(pc["concerns"], pc["activity"], pc["attributes"])
+
+    def receipt(self):
+        receipt = {"elapsed_seconds": self.elapsed, "fatigue_dice": list(self.rolls),
+                   "fatigue": sum(self.rolls), "stress": self.stress}
+        if self.ap_roll is not None:
+            receipt.update(additional_ap=self.additional_ap,
+                           additional_ap_fatigue_die=self.ap_roll,
+                           fatigue=receipt["fatigue"] + self.ap_roll)
+        return receipt
+
+
+def _validate_strain(rules, request):
+    if "strain" not in request:
+        return
+    spec = request["strain"]
+    if (rules.get("injury_accounting") != "cumulative_v1" or not isinstance(spec, dict)
+            or not spec or set(spec) - {"exertion", "stress_interval_seconds", "additional_ap"}
+            or ("exertion" in spec and spec["exertion"] is not True)
+            or ("stress_interval_seconds" in spec and (type(spec["stress_interval_seconds"]) is not int
+                or spec["stress_interval_seconds"] not in (60, 600, 3600)))
+            or ("additional_ap" in spec and (spec["additional_ap"] not in ("rushing", "hasty")
+                or request["seconds"] > 10))
+            or request["resolution"] not in ("test", "certain")):
+        raise ValueError("invalid reviewed sustained strain")
+    for key in ("exposure", "on_success", "on_failure"):
+        value = request.get(key, {})
+        concerns = value.get("concerns", {}) if isinstance(value, dict) else {}
+        if isinstance(concerns, dict) and (((spec.get("exertion") or "additional_ap" in spec) and concerns.get("fatigue"))
+                or ("stress_interval_seconds" in spec and concerns.get("stress"))):
+            raise ValueError("do not duplicate strain with resolved Concern points")
 
 
 def _text(value):
@@ -18,7 +85,7 @@ def _text(value):
 
 
 def _effects(state, rules, value):
-    if not isinstance(value, dict) or set(value) - {"injury", "concerns"}:
+    if not isinstance(value, dict) or set(value) - {"injury", "concerns", "fall"}:
         raise ValueError("invalid native consequence")
     injury = value.get("injury", 0)
     pool = state["dxd"].get("injury")
@@ -26,23 +93,29 @@ def _effects(state, rules, value):
             or injury and (not rules.get("native_injury_lifecycle") or not pool
                            or injury > pool["capacity"] + 2 * pool["size"])):
         raise ValueError("invalid resolved Injury")
+    if "fall" in value:
+        if "injury" in value or rules.get("injury_accounting") != "cumulative_v1":
+            raise ValueError("fall must not duplicate resolved Injury and requires reviewed accounting")
+        dxd_fall.validate(state["dxd"], value["fall"])
     concerns = value.get("concerns", {})
     if (not isinstance(concerns, dict) or set(concerns) - {"fatigue", "stress", "weariness"}
             or any(type(n) is not int or not 0 <= n <= 100 for n in concerns.values())):
         raise ValueError("invalid Concern exposure")
 
 
-def _apply_effects(state, value):
+def _apply_effects(state, value, action_id):
     pc = state["dxd"]
     if value.get("injury"):
         dxd_injury.apply(pc["injury"], value["injury"])
+    fall = dxd_fall.apply(pc, value["fall"], f"{state['seed']}:{state['turn']}:{action_id}:fall") if "fall" in value else None
     dxd_conditions.add(pc["concerns"], **value.get("concerns", {}))
+    return fall
 
 
 def validate(state, rules, request):
     required = {"kind", "fact", "basis", "seconds", "resolution", "stakes"}
     if (not isinstance(request, dict) or not required <= set(request)
-            or set(request) - required - {"test", "morale", "dice", "on_success", "on_failure", "exposure"}
+            or set(request) - required - {"test", "morale", "dice", "on_success", "on_failure", "exposure", "strain"}
             or request["kind"] != "native_adjudication"
             or not _text(request["basis"]) or not _text(request["stakes"])
             or type(request["seconds"]) is not int or not 1 <= request["seconds"] <= 3600
@@ -69,8 +142,13 @@ def validate(state, rules, request):
     if any(isinstance(h, dict) and h.get("narrative", {}).get("kind") == "native_adjudication"
            and h["narrative"]["fact"] == request["fact"] for h in state["history"]):
         raise ValueError("fact already adjudicated; establish materially changed circumstances")
+    _validate_strain(rules, request)
+    from age_runtime.mythos import continuing_pressure
+    if (request.get("strain", {}).get("stress_interval_seconds")
+            and continuing_pressure.active(state, "active")):
+        raise ValueError("continuing pressure already accounts for timed Stress")
     mode = request["resolution"]
-    extra = set(request) - required
+    extra = set(request) - required - {"strain"}
     if mode == "test":
         if "test" not in extra or extra - {"test", "dice", "on_success", "on_failure"}:
             raise ValueError("invalid native Test fields")
@@ -123,15 +201,19 @@ def execute(state, rules, request, activity_segment, resolve, ending_projection)
     if rules.get("routine_observations"):
         state["routine_source"] = None
     started = datetime.fromisoformat(state["time"])
+    strain = Strain(request["strain"], f"{state['seed']}:{state['turn']}:{request['fact']}:strain") if "strain" in request else None
+    if strain is not None:
+        strain.start(pc)
     reason = activity_segment(state, rules, request["seconds"], "active",
-                              interruptible=True, abstract=True)
+                              interruptible=True, abstract=True, strain=strain)
     elapsed = int((datetime.fromisoformat(state["time"]) - started).total_seconds())
     action_id = "native:" + request["fact"]
     passed = False
+    fall = None
     if not reason:
         mode = request["resolution"]
         if mode == "certain":
-            _apply_effects(state, request["exposure"])
+            fall = _apply_effects(state, request["exposure"], action_id)
             passed = True
         else:
             action = {"id": action_id, "test": copy.deepcopy(spec)}
@@ -148,12 +230,14 @@ def execute(state, rules, request, activity_segment, resolve, ending_projection)
                                  **request["morale"], result=result, event=action_id,
                                  turn=state["turn"], grit=pc["skills"].get("Grit", 0))
             else:
-                _apply_effects(state, request.get("on_success" if passed else "on_failure", {}))
+                fall = _apply_effects(state, request.get("on_success" if passed else "on_failure", {}), action_id)
     dxd_conditions.refresh_sleep_limit(pc["concerns"], pc["activity"], pc["attributes"])
     state["last_result"] = {"action": action_id, "success": passed, "elapsed_seconds": elapsed,
                             **({"adjudication": {k: result[k] for k in ("passed", "dos", "dof", "margin")}}
                                if not reason and request["resolution"] != "certain" else {}),
-                            **({"interrupted": reason} if reason else {})}
+                            **({"interrupted": reason} if reason else {}),
+                            **({"fall": fall} if fall is not None else {}),
+                            **({"strain": strain.receipt()} if strain is not None else {})}
     if pc.get("injury") and dxd_injury.projection(pc["injury"])["status"] == "dead":
         state["ending"] = ending_projection(state, rules, "character_death", action_id)
     elif state["time"] >= rules["end"]:

@@ -88,6 +88,55 @@ def _load_catalog(sid):
         rules["ending_text"]["limit"] = (
             "This experimental Story has reached its execution limit; "
             "unresolved events remain unresolved.")
+    if "native_physical_activation" in entry:
+        # Reviewed prospective PC-only profile. Do not rebind legacy checkpoints
+        # or silently supply missing Bodypoint adjustments for other actors.
+        activation = entry["native_physical_activation"]
+        body = rules.get("dxd", {}).get("body_profiles", {}).get("pc")
+        if (not isinstance(activation, dict)
+                or set(activation) != {"pc_bodypoint_adjustment"}
+                or type(activation["pc_bodypoint_adjustment"]) is not int
+                or rules.get("resolution") != "dxd"
+                or not rules.get("activity") or not rules.get("narrative_establishment")
+                or not isinstance(body, dict) or "bodypoint_adjustment" in body
+                or any(key in rules for key in ("native_injury", "native_injury_lifecycle", "native_hitpoints"))
+                or entry.get("injury_accounting") != "cumulative_v1"):
+            raise ValueError("invalid reviewed native physical activation")
+        body["bodypoint_adjustment"] = activation["pc_bodypoint_adjustment"]
+        rules.update(native_injury=True, native_injury_lifecycle=True, native_hitpoints=True)
+    if "injury_accounting" in entry:
+        if (entry["injury_accounting"] != "cumulative_v1"
+                or not rules.get("native_injury") or not rules.get("native_injury_lifecycle")):
+            raise ValueError("invalid reviewed Bodypoint accounting")
+        rules["injury_accounting"] = entry["injury_accounting"]
+    if "clock_response_windows" in entry:
+        if not rules.get("activity") or not rules.get("event_clocks"):
+            raise ValueError("reviewed response windows require chronological activity and clocks")
+        rules["clock_response_windows"] = copy.deepcopy(entry["clock_response_windows"])
+    if "compulsory_fear" in entry:
+        if not rules.get("activity") or not rules.get("spatial") or rules.get("resolution") != "dxd":
+            raise ValueError("reviewed Fear behavior requires chronological DXD and spatial Safety")
+        rules["compulsory_fear"] = copy.deepcopy(entry["compulsory_fear"])
+    if "crucible_drives" in entry:
+        if "crucible_drives" in rules:
+            raise ValueError("duplicate Crucible opening drives")
+        rules["crucible_drives"] = copy.deepcopy(entry["crucible_drives"])
+    if "crucible_mobility" in entry:
+        from age_runtime.mythos import crucible_drives
+        crucible_drives.apply_mobility(rules, entry["crucible_mobility"])
+    if "crucible_drive_policy" in entry:
+        from age_runtime.mythos import crucible_drive
+        crucible_drive.activate(rules, entry["crucible_drive_policy"])
+    if "npc_crisis_responses" in entry:
+        if "npc_crisis_responses" in rules:
+            raise ValueError("duplicate NPC crisis response profile")
+        rules["npc_crisis_responses"] = copy.deepcopy(entry["npc_crisis_responses"])
+    if "pivoton_experience" in entry:
+        from age_runtime.mythos import pivoton_experience, crucible_drive
+        if (entry["pivoton_experience"] not in pivoton_experience.POLICIES
+                or "pivoton_experience" in rules or not crucible_drive.enabled(rules)):
+            raise ValueError("invalid reviewed Pivoton experience treatment")
+        rules["pivoton_experience"] = entry["pivoton_experience"]
     if "native_dxd_activation" in entry:
         # A reviewed catalog profile, not a user-provided overlay. The merged
         # rules are covered by the existing checkpoint source digest.
@@ -175,6 +224,16 @@ def initial(sid, seed, opportunity_latitude=None):
 
 
 def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
+    from age_runtime.mythos import vocal_delivery
+    vocal_delivery.validate_story(story)
+    from age_runtime.mythos import crucible_drives
+    crucible_drives.validate(rules)
+    from age_runtime.mythos import npc_response
+    npc_response.validate(rules)
+    if "injury_accounting" in rules and (rules["injury_accounting"] != "cumulative_v1"
+            or rules.get("resolution") != "dxd" or not rules.get("native_injury")
+            or not rules.get("native_injury_lifecycle")):
+        raise ValueError("invalid reviewed Bodypoint accounting")
     latitude.validate(rules.get("opportunity_latitude", latitude.DEFAULT))
     if "environmental_context" in rules:
         from age_runtime.mythos import narrative_memory
@@ -323,9 +382,17 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
                **cfg.get("inactive_major_attributes", {})}
         if len(raw) != 1 + len(cfg["npc_attributes"]) + len(cfg.get("inactive_major_attributes", {})) or set(raw) != set(bodies):
             raise ValueError("DXD body profile coverage mismatch")
+        def proficiencies_for(key):
+            profile = cfg.get("character_profiles", {}).get(key)
+            if profile is not None:
+                return profile["proficiencies"]
+            if key == "pc":
+                return {"skills": cfg["skills"], "traits": cfg.get("traits", {})}
+            return {}
         derived = {key: dxd_character.derive(
             value, bodies[key], affinity_optional=rules.get("setting") == "Fear!",
-            property_rules=bodies[key].get("property_rules", "legacy"))
+            property_rules=bodies[key].get("property_rules", "legacy"),
+            proficiencies=proficiencies_for(key))
             for key, value in raw.items()}
         active_names = {p["name"] for p in state["npcs"].values()}
         authored_names = {p["name"] for p in story["antagonists"]["key_npcs"]}
@@ -360,7 +427,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
         if rules.get("native_injury"):
             state["dxd"]["injury"] = dxd_injury.initial(derived["pc"]["physical"]["bodypoints"],
                                                     *([derived["pc"]["attributes"]["SIZ"], state["dxd"]["concerns"]["capacity"]["recovery_rate"]]
-                                                      if rules.get("native_injury_lifecycle") else []))
+                                                      if rules.get("native_injury_lifecycle") else []),
+                                                    accounting=rules.get("injury_accounting", "legacy"))
         if rules.get("emotional_commitment"):
             state["dxd"]["commitments"] = []
         if "character_profiles" in state:
@@ -373,7 +441,9 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
             dxd_psychology.initialize_intrinsic(state["dxd"]["concerns"], state["dxd"]["traits"])
         if "activity" in rules:
             state["dxd"]["activity"] = dxd_conditions.activity_initial(derived["pc"]["attributes"], rules["activity"]["initial_awake_seconds"],
-                property_rules=bodies["pc"].get("property_rules", "legacy"))
+                property_rules=bodies["pc"].get("property_rules", "legacy"),
+                infatigible=(dxd_character.current_trait_level(proficiencies_for("pc"), "v-Infatigible")
+                    if bodies["pc"].get("property_rules") == dxd_character.CURRENT_HUMAN_RULES else 0))
         for nid, profile in state["npcs"].items():
             profile["dxd_attributes"] = derived[nid]["attributes"]
             profile["body"] = derived[nid]
@@ -673,7 +743,7 @@ def advance_opposition(state, rules, action, success):
         state["flags"].append(cfg["grant"])
         state["observations"].append(cfg["observation"])
 
-def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=False, engaged=None, travel_exclusions=(), abstract=False):
+def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=False, engaged=None, travel_exclusions=(), abstract=False, strain=None):
     """Apply recovery and events in chronological order, stopping at explicit interruptions."""
     pc = state["dxd"]
     clock = pc["activity"]
@@ -683,6 +753,7 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
     events = sorted((e for e in rules.get("events", []) if e["id"] not in state["events_seen"]
                      and start < datetime.fromisoformat(e["at"]) <= finish), key=lambda e: e["at"])
     boundaries = sorted(set([finish] + [datetime.fromisoformat(e["at"]) for e in events]))
+    from age_runtime.mythos import continuing_pressure
     reason = None
     while cursor < finish:
         medical.interrupt_unavailable(state, rules, npc_available, engaged=engaged, moving=mode == "travel")
@@ -714,10 +785,17 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
         awakening = dxd_hitpoints.awakening_boundary(pc)
         if awakening is not None:
             boundary = min(boundary, cursor + timedelta(seconds=awakening))
+        if strain is not None:
+            strain_boundary = strain.boundary()
+            if strain_boundary is not None:
+                boundary = min(boundary, cursor + timedelta(seconds=strain_boundary))
+        pressure_boundary = continuing_pressure.boundary(state, mode)
+        if pressure_boundary is not None:
+            boundary = min(boundary, cursor + timedelta(seconds=pressure_boundary))
         span = int((boundary - cursor).total_seconds())
         before = dxd_conditions.degrees(pc["concerns"])["stress"]
         interval_safe = safe and (not rules.get("compulsory_fear") or fear_behavior.safe(state, rules))
-        actual = span if mode == "incapacitated" else dxd_conditions.advance_activity(pc["concerns"], clock, span, mode, safe=interval_safe,
+        actual = span if mode == "incapacitated" else dxd_conditions.advance_activity(pc["concerns"], clock, span, mode, safe=interval_safe and pressure_boundary is None,
                                                  seed=state["seed"], attributes=pc["attributes"])
         awakened = False
         if "hitpoints" in pc:
@@ -748,14 +826,18 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
             magic.update(transition)
         cursor += timedelta(seconds=actual)
         state["time"] = cursor.isoformat()
+        if strain is not None:
+            strain.advance(pc, actual)
+        continuing_pressure.advance(state, actual, mode)
         npc_time.advance(state, rules, actual, engaged=engaged)
         npc_injury.advance(state, actual)
-        narrative_events.advance_time(state, rules, actual)
+        clock_response = narrative_events.advance_time(state, rules, actual)
         visible_events = advance_events(state, rules, cursor, in_transit=mode == "travel")
         narrative_events.advance_exposure(state, rules, actual, mode)
         npc_travel.resolve(state, rules, cursor)
         medical.interrupt_unavailable(state, rules, npc_available, engaged=engaged, moving=mode == "travel")
-        timed_details.resolve(state, rules, cursor, npc_available, establishment.local_entities)
+        response = timed_details.resolve(state, rules, cursor, npc_available, establishment.local_entities)
+        clock_response = clock_response or response
         npc_agenda.observe_boundary(state, rules, engaged=engaged)
         if mode != "travel":
             fear_behavior.calm_at_safety(state, rules)
@@ -781,6 +863,13 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
         # not at irrelevant changes to authored choice IDs.
         if abstract and (state.get("pending_morale") or fear_behavior.constrained(state, rules)):
             reason = "compulsory_interruption"
+            break
+        # Only reviewed, actually observed timed resolutions interrupt awake
+        # anchored work; do not expose a hidden clock or invent partial routes.
+        # Complete all same-boundary world/native effects before handing back.
+        if (cursor < finish and clock_response and mode in ("active", "rest", "low_energy", "quiet", "restorative")
+                and (interruptible or mode == "active")):
+            reason = "event"
             break
         # A notice at the exact finish cannot interrupt time already worked.
         # Its world effects still precede completion prerequisite checks.
@@ -1439,6 +1528,26 @@ def _apply_establishment(state, rules, request):
         raise ValueError("resolve pending Morale Test first")
     if state["ending"]:
         raise ValueError("session ended; further establishment unavailable")
+    if isinstance(request, dict) and set(request) == {"continuing_pressure"}:
+        from age_runtime.mythos import continuing_pressure
+        continuing_pressure.record(state, rules, request["continuing_pressure"])
+        state["history"].append({"establish": copy.deepcopy(request)})
+        return
+    if isinstance(request, dict) and set(request) == {"adventure_xp"}:
+        from age_runtime.mythos import adventure_xp
+        adventure_xp.record(state, rules, request["adventure_xp"])
+        state["history"].append({"establish": copy.deepcopy(request)})
+        return
+    if isinstance(request, dict) and set(request) == {"npc_crisis_response"}:
+        from age_runtime.mythos import npc_response
+        npc_response.schedule(state, rules, request["npc_crisis_response"], npc_available, establishment.text)
+        state["history"].append({"establish": copy.deepcopy(request)})
+        return
+    if isinstance(request, dict) and set(request) == {"crucible_xp"}:
+        from age_runtime.mythos import crucible_drive
+        crucible_drive.record(state, rules, request["crucible_xp"])
+        state["history"].append({"establish": copy.deepcopy(request)})
+        return
     if isinstance(request, dict) and set(request) in ({"gm_fact"}, {"gm_fact_disclosure"}):
         # GM world establishment is independent of PC action capability.
         # Replay uses the same operation; no native effects are inferred.
@@ -1579,6 +1688,7 @@ def routine_living_step(state, request):
             reason = "activity_changed"
             break
         before_time = result["time"]
+        before_observations = len(result["observations"])
         if kind == "elapsed":
             _apply_narrative(result, rules, {"kind": "abstract_elapsed",
                 "minutes": step["minutes"], "basis": request["basis"], "accepted": True})
@@ -1631,6 +1741,13 @@ def routine_living_step(state, request):
             break
         if result["last_result"].get("interrupted") or not result["last_result"]["success"]:
             reason = "interruption"
+            break
+        # At an exact completion tie the work succeeds, but do not chain
+        # another routine step past a newly perceived reviewed consequence.
+        if kind in ("elapsed", "meal", "rest") and any(
+                rules["event_clocks"][key]["observation"] in result["observations"][before_observations:]
+                for key in rules.get("clock_response_windows", ())):
+            reason = "observation"
             break
     if not completed:
         raise ValueError("no routine step committed: " + reason)
@@ -1820,6 +1937,8 @@ def gm_context(state, *, compact=False):
     packet = projections.referee_view(state, story, rules, legal,
                                       npc_available, digest, DEMEANORS,
                                       compact=compact)
+    from age_runtime.mythos import fictional_scope
+    packet["referee"]["fictional_scope"] = fictional_scope.GUIDANCE
     if compact and not state["ending"]:
         from age_runtime.mythos import narrative_memory
         public = projections.player_view(state, rules, legal, npc_available,
@@ -1838,6 +1957,13 @@ def gm_context(state, *, compact=False):
             "Reconcile authored options with established facts; use native operations for material mechanics. "
             "Retrieve older facts through Memory Book kind=gm_fact, scope=gm or player; actor filter selects knowledgeable actors."
         )
+    from age_runtime.mythos import adventure_xp, continuing_pressure
+    if continuing_pressure.enabled(rules) and not state["ending"]:
+        packet["referee"]["continuing_pressure_authority"] = continuing_pressure.GUIDANCE
+        packet["referee"]["continuing_pressure"] = continuing_pressure.projection(state)
+    if adventure_xp.enabled(rules) and not state["ending"]:
+        packet["referee"]["adventure_xp_authority"] = adventure_xp.GUIDANCE
+        packet["referee"]["adventure_xp_awards"] = copy.deepcopy(state["dxd"].get("adventure_awards", []))
     if rules.get("bounded_waiting") and "pacing" in state and not state["ending"]:
         packet["referee"]["abstract_elapsed_authority"] = (
             "Trusted GM narrative-request: kind abstract_elapsed, minutes 1–720, "
@@ -1871,13 +1997,58 @@ def gm_context(state, *, compact=False):
             "Trusted GM narrative-request native_adjudication: current local PC-known fact, "
             "basis, stakes, seconds 1–3600, resolution test/morale/certain. "
             "Test: owned attribute/skill/traits, tn, significance, decision, optional narrative; "
-            "on_success/on_failure may specify resolved Injury and nonnegative Concern exposure. "
+            "Resolve applicable Damage and Injury through DXD; commit resolved Injury and Concern exposure in the actual outcome branch. "
             "Morale: native kind/trigger; certain: exposure only. "
             "Declare perceivable stakes and obtain actual player intent/allocation before execution; "
             "explicit dice including zero when eligible. One adjudication per fact. "
-            "No arbitrary effects, healing, unsupported raw Damage, NPC effects or reroll. "
+            "Use Hybrid Combat for pivotal strikes or Damage. Commit supported resolved consequences; identify any missing native effect explicitly. "
             "Inspect actual result and interruptions; see GM protocol."
         )
+    if (rules.get("injury_accounting") == "cumulative_v1" and
+            "native_adjudication_authority" in packet["referee"]):
+        packet["referee"]["native_adjudication_authority"] += (
+            " Reviewed D2a unarmored hard-ground falls may use fall instead of injury in an exposure/branch: "
+            "height_index (-9 to 13, net after actual mitigation), attentive (bool), "
+            "unarmored_hard_ground (true), stun_alert_v1 (true for new reviewed falls). Runtime rolls and applies HP/Bodypoint loss. "
+            "With stun_alert_v1, resolve zero-effective-HP Alert and minute rechecks until HP recovery or incapacity; "
+            "inspect actual Alert and unconsciousness. Legacy falls may report stun_alert_unresolved. "
+            "Tactical Delay duration, temporary Pain/Fazed/Injured modifiers, armor and other collisions remain incomplete. "
+            "Do not imply full Stun resolution or add duplicate Injury. "
+            "Use appropriate Morale triggers and stop for unresolved material consequences. "
+            "For a homogeneous accepted active interval use strain: exertion=true for 1D Fatigue per completed 10 seconds, "
+            "stress_interval_seconds=60/600/3600 for +1 Stress per completed interval of hostile exposure; either or both. "
+            "For one already authorized additional AP, use strain: additional_ap=rushing or hasty, "
+            "in a single action window of at most 10 seconds. Runtime charges a separate 1D Fatigue at onset, "
+            "even for nonphysical actions and interrupted attempts; no automatic Stress. "
+            "This records the Exertion cost only, not permission to acquire AP or a tactical Initiative. "
+            "GM must establish actual eligibility, Rushing Delay/Distracted, Hasty REF/associated DM reductions, "
+            "and no Hasty Move+; do not claim unsupported tactical state is natively resolved. "
+            "Do not use this field merely because an ordinary action is hurried. "
+            "Actual elapsed strain applies even on interrupted or successful work before the completion Test. "
+            "Use short consequential response windows, no duplicate raw points for the same Concern, and review actual receipt. "
+            "Select rates from actual conditions. Apply separate Bravery, Fear and Shock triggers and every applicable consequence."
+        )
+    if rules.get("compulsory_fear", {}).get("nervous_all_tests") and "native_adjudication_authority" in packet["referee"]:
+        packet["referee"]["native_adjudication_authority"] += (
+            " Immediate Fear is distinct from Stress. Use Bravery before genuine Harm/Risk/Rectitude, "
+            "Fear for actual Injury/Mortified/Brutality/Steadfast, Shock for Horrifying/Surprise/Amazement. "
+            "Observe the ten-second Morale limit for each type; do not repeat an unchanged stimulus. "
+            "Nervous penalizes ordinary Tests; Disordered or worse requires withdrawal toward actual Safety. "
+            "Reviewed Safety nodes assume no immediate peril there; do not use this profile for an improvised hazard "
+            "invalidating those assumptions without further source review. Tactical hesitation remains unqualified. "
+            "Grit already contributes to Resilience and Morale Tests; honor applicable combat exemption, not a blanket immunity."
+        )
+    from age_runtime.mythos import crucible_drive, pivoton_experience
+    if crucible_drive.enabled(rules) and not state["ending"]:
+        packet["referee"]["crucible_drive"] = {
+            "guidance": ("Use dramatic_direction_review.procedure as the creative mandate; commit and reassess actual intentions."
+                         if pivoton_experience.enabled(rules) else crucible_drive.GM_GUIDANCE),
+            "actors": {a: crucible_drive.project(state, rules, a) for a in rules["crucible_drives"]},
+            "award_authority": "Establish crucible_xp with npc, assignments (own IDs), significance minor/significant/exceptional, fact (committed actor-known GM fact ID), accomplishment. GM reviews actual meaningful resolution; one award for overlapping assignments/accomplishment. No native NPC advancement or Milestone awards in this pilot."
+        }
+    if rules.get("npc_crisis_responses") and not state["ending"]:
+        packet["referee"]["crucible_drive"]["reviewed_responses"] = copy.deepcopy(rules["npc_crisis_responses"])
+        packet["referee"]["crucible_drive"]["response_authority"] = "Establish npc_crisis_response with id, response, fact, basis, optional own active objective. Confirm actor-known local evidence and actual decision; scheduled work uses shared time. Award crucible_xp with npc, event, award only after a successful completed response. No automatic Lure resolution or advancement."
     from age_runtime.mythos import dramatic_direction
     review = dramatic_direction.projection(state, rules, packet)
     if review is not None:

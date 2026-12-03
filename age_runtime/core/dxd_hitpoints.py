@@ -1,9 +1,10 @@
 """DXD Book III Hitpoints and Book VII recovery/Subdue.
 
 Only resolved superficial loss or reviewed Subdue exchanges. No raw Damage
-rolls, armour, Stun resistance, hit-location adjudication, or AP loop.
+rolls, armour, hit-location adjudication, or AP loop. Reviewed Stun
+Alert and existing unconsciousness lifecycle are supported.
 """
-from age_runtime.core import dxd_injury, dxd
+from age_runtime.core import dxd_injury, dxd, dxd_conditions
 
 
 def initial(capacity):
@@ -48,7 +49,10 @@ def recover(pool, amount):
         raise ValueError("invalid Hitpoint recovery")
     old = pool["current"]
     pool["current"] = min(pool["capacity"], old + amount)
-    return pool["current"] - old
+    restored = pool["current"] - old
+    if restored and pool.get("stun_pending", {}).get("effective_zero"):
+        pool.pop("stun_pending")
+    return restored
 
 
 def advance(pc, seconds, *, restful):
@@ -64,11 +68,21 @@ def advance(pc, seconds, *, restful):
         pool["rest_seconds"] = 0
         return 0
     count, pool["rest_seconds"] = divmod(pool["rest_seconds"] + seconds, 10)
-    return recover(pool, count * pc["concerns"]["capacity"]["recovery_rate"])
+    restored = recover(pool, count * pc["concerns"]["capacity"]["recovery_rate"])
+    # A completed nonstrenuous recovery interval also ends the reviewed
+    # effective-zero episode when the ordinary pool was already full.
+    if count and pool.get("stun_pending", {}).get("effective_zero") and pool["current"] == pool["capacity"]:
+        pool.pop("stun_pending")
+    return restored
 
 
 def projection(pool):
-    return {k: pool[k] for k in ("capacity", "current", "unconscious")}
+    view = {k: pool[k] for k in ("capacity", "current", "unconscious")}
+    pending = pool.get("stun_pending", {})
+    if pending.get("effective_zero"):
+        view["stun_alert_pending"] = {"checks": pending["checks"],
+                                      "next_check_seconds": 60 - pending["seconds"]}
+    return view
 
 
 def minimum_seconds(injury):
@@ -117,22 +131,32 @@ def assisted_awaken(pc, seed):
     return result
 
 
-def stun_resistance(pc, seed):
-    """Resolved Stun with zero HP and actual Injury, not a raw attack."""
+def stun_resistance(pc, seed, *, effective_zero=False):
+    """Resolved Stun with actual or reviewed zero effective HP and Injury.
+
+    Caller must establish effective-zero authority; this is not a raw attack.
+    """
     pool = pc["hitpoints"]
-    if pool["current"] or not pc["injury"]["injury"] or incapacitated(pc):
+    if (pool["current"] and not effective_zero) or not pc["injury"]["injury"] or incapacitated(pc):
         raise ValueError("Stun resistance requires conscious injured patient at zero HP")
     if pool.get("stun_pending"):
         raise ValueError("Stun resistance already pending")
-    pool["stun_pending"] = {"seconds": 0, "checks": 0, "seed": seed}
+    pool["stun_pending"] = {"seconds": 0, "checks": 0, "seed": seed,
+                            **({"effective_zero": True} if effective_zero else {})}
     return check_stun(pc)
 
 
 def check_stun(pc):
     pool = pc["hitpoints"]
     pending = pool["stun_pending"]
+    # Preserve legacy Test arithmetic for historical receipts. The reviewed
+    # safety Alert uses currently modeled Concern and severe Injury penalties.
+    modifiers = {}
+    if pending.get("effective_zero"):
+        modifiers["penalty"] = (dxd_conditions.penalty_dice(pc["concerns"], decision=True)
+                                + dxd_injury.penalty_dice(pc["injury"]))
     result = dxd.test(f"{pending['seed']}:stun:{pending['checks']}", tn=7,
-                      dm=dxd.attribute_dm(pc["attributes"]["POW"]))
+                      dm=dxd.attribute_dm(pc["attributes"]["POW"]), **modifiers)
     pending["checks"] += 1
     pending["seconds"] = 0
     pool["last_stun_check"] = result
@@ -148,7 +172,7 @@ def advance_stun(pc, seconds):
     pending = pool.get("stun_pending")
     if not pending:
         return False
-    if pool["current"] or incapacitated(pc):
+    if (pool["current"] and not pending.get("effective_zero")) or incapacitated(pc):
         pool.pop("stun_pending")
         return False
     pending["seconds"] += seconds

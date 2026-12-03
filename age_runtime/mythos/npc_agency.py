@@ -218,24 +218,46 @@ def modifiers(state, rules, nid, spec, significance):
 
 def social_test(state, rules, request, npc_available, text):
     cfg = rules.get("npc_agency")
-    if not cfg or not isinstance(request, dict) or set(request) != {"id", "claim", "basis"}:
+    from age_runtime.mythos import crucible_drive
+    ordinary = {"id", "claim", "basis"}
+    if (not cfg or not isinstance(request, dict) or
+            (set(request) != ordinary and not (crucible_drive.enabled(rules) and set(request) == ordinary | {"contest"}))):
         raise ValueError("invalid NPC social Test")
     sid, cid = request["id"], request["claim"]
     if not isinstance(sid, str) or not re.fullmatch(r"social:[a-z][a-z0-9_]{0,63}", sid) or type(cid) is not int:
         raise ValueError("invalid social Test identity")
-    claim = next((e for e in state["dialogue"] if e["id"] == cid and "testimony_source" in e), None)
+    original = "contest" in request
+    claim = next((e for e in state["dialogue"] if e["id"] == cid and
+                  (("testimony_source" not in e and "pc" not in (e["speaker"], e["listener"])) if original else "testimony_source" in e)), None)
     if not claim or state["dialogue"][-1]["id"] != cid or claim["turn"] != state["turn"] or claim["at"] != state["time"]:
-        raise ValueError("social Test requires current NPC testimony")
+        raise ValueError("social Test requires current NPC exchange" if original else "social Test requires current NPC testimony")
     nid, target = claim["speaker"], claim["listener"]
-    spec = next((s for s in cfg["social_tests"] if s["npc"] == nid and s["target"] == target), None)
-    if not spec:
-        raise ValueError("unreviewed social Test participants")
+    if original:
+        contest = request["contest"]
+        if not isinstance(contest, dict) or set(contest) != {"active", "opposition"}:
+            raise ValueError("invalid original speech contest")
+        spec = {"significance": "important",
+                "success": "The appeal makes a persuasive impression; the recipient retains its decision.",
+                "failure": "The appeal fails to persuade; the recipient retains its decision."}
+        for side, actor in (("active", nid), ("opposition", target)):
+            method = contest[side]
+            if (not isinstance(method, dict) or set(method) not in ({"attribute"}, {"attribute", "skill"})
+                    or method["attribute"] not in (("PRE",) if side == "active" else ("INT", "KNO", "PRE", "POW"))
+                    or ("skill" in method and (not isinstance(method["skill"], str) or method["skill"] not in state["npcs"][actor]["skills"]))):
+                raise ValueError("contest requires native social Attribute and owned Skill")
+            spec[side] = {**method, "decision": True}
+        source = {"kind": "claim", "id": cid}
+    else:
+        spec = next((s for s in cfg["social_tests"] if s["npc"] == nid and s["target"] == target), None)
+        if not spec:
+            raise ValueError("unreviewed social Test participants")
+        source = claim["testimony_source"]
     location = claim["location"]
     if any(state["npcs"][a]["location"] != location or not npc_available(state, rules, {"npc": a, "location": location}) for a in (nid, target)):
         raise ValueError("social Test requires available co-located actors")
     ledger = state["npc_social_tests"]
     # A repeated relay of the same source cannot be used to fish for a result.
-    if len(ledger) >= 64 or any(e["id"] == sid or (e["npc"], e["target"], e["source"]) == (nid, target, claim["testimony_source"]) for e in ledger):
+    if len(ledger) >= 64 or any(e["id"] == sid or (e["npc"], e["target"], e["source"]) == (nid, target, source) for e in ledger):
         raise ValueError("duplicate social Test or record limit")
     basis = text(request["basis"], 240)
     a, audit_a = modifiers(state, rules, nid, spec["active"], spec["significance"])
@@ -247,11 +269,11 @@ def social_test(state, rules, request, npc_available, text):
             "active_dm": a["dm"]-dxd.attribute_dm(ar), "target_dm": b["dm"]-dxd.attribute_dm(br)}
     for side, values in (("active", a), ("target", b)):
         args.update({side+"_"+key: values[key] for key in ("bonus", "penalty", "favor")})
-    seed = f"{state['seed']}:npc-social:{nid}:{target}:{claim['testimony_source']['kind']}:{claim['testimony_source']['id']}"
+    seed = f"{state['seed']}:npc-social:{nid}:{target}:{source['kind']}:{source['id']}"
     result = dxd.opposed(seed, **args)
     state["npcs"][nid]["favor"] -= a["favor"]
     state["npcs"][target]["favor"] -= b["favor"]
-    ledger.append({"id": sid, "claim": cid, "source": copy.deepcopy(claim["testimony_source"]),
+    ledger.append({"id": sid, "claim": cid, "source": copy.deepcopy(source),
                    "npc": nid, "target": target, "at": state["time"], "turn": state["turn"],
                    "location": location, "basis": basis, "inputs": args,
                    "active_audit": audit_a, "target_audit": audit_b, "result": result,
