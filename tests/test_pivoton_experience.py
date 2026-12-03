@@ -40,3 +40,30 @@ class PivotonExperienceTests(unittest.TestCase):
         self.assertNotIn("experience_focus", crucible.packets(old, ["vane"])["vane"])
         mythos.verify(state)
         mythos.verify(old)
+
+    def test_core_tenets_prospective_and_scoped(self):
+        sid = "boothbay-integrated-s36-dxd-pivoton-pulp"
+        story, rules = mythos.load(sid)
+        baseline, old_rules = mythos.load(SID)
+        self.assertEqual(story, baseline)
+        self.assertEqual({k:v for k,v in rules.items() if k != "pivoton_experience"},
+                         {k:v for k,v in old_rules.items() if k != "pivoton_experience"})
+        state, old = mythos.initial(sid, 42), mythos.initial(SID, 42)
+        self.assertEqual(state["dxd"], old["dxd"])
+        self.assertNotEqual(state["source"], old["source"])
+        for compact in (True, False):
+            gm = mythos.gm_context(state, compact=compact)
+            direction = gm["referee"]["dramatic_direction_review"]["procedure"][0]
+            self.assertIn("weirdness belongs", direction)
+            self.assertIn("Narrative Combat", direction)
+            self.assertIn("not summed tiers", direction)
+            self.assertNotIn("weirdness belongs", json.dumps(gm["player_surface"]))
+        packet = crucible.packets(state, ["vane"])["vane"]
+        self.assertEqual(packet["experience_focus"], pivoton_experience.PULP_POLICY)
+        self.assertIn("initiate the encounter yourself", crucible_local.actor_prompt(packet))
+        result = crucible_local.review(state, ["vane"], {"vane": {"packet_id":packet["packet_id"], "intent":"Seek assistance."}})
+        self.assertEqual(result["guidance"], pivoton_experience.direction(rules))
+        self.assertEqual(crucible.reassessment(state)["guidance"], result["guidance"])
+        self.assertEqual(pivoton_experience.direction(old_rules), pivoton_experience.GM_DIRECTION)
+        mythos.verify(old)
+        mythos.verify(state)

@@ -133,7 +133,7 @@ def _load_catalog(sid):
         rules["npc_crisis_responses"] = copy.deepcopy(entry["npc_crisis_responses"])
     if "pivoton_experience" in entry:
         from age_runtime.mythos import pivoton_experience, crucible_drive
-        if (entry["pivoton_experience"] != pivoton_experience.POLICY
+        if (entry["pivoton_experience"] not in pivoton_experience.POLICIES
                 or "pivoton_experience" in rules or not crucible_drive.enabled(rules)):
             raise ValueError("invalid reviewed Pivoton experience treatment")
         rules["pivoton_experience"] = entry["pivoton_experience"]

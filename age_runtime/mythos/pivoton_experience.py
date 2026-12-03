@@ -1,6 +1,8 @@
 """Prospective creative treatment; no new simulation or mechanical authority."""
 
 POLICY = "extreme_v1"
+PULP_POLICY = "core_tenets_v1"
+POLICIES = (POLICY, PULP_POLICY)
 GM_DIRECTION = (
     "Compose an exceptionally engaging adventure centered on the Pivoton. Create opportunities "
     "for legitimate DXD XP through characterization, ingenuity, sacrifice, risk and accomplishment. "
@@ -44,4 +46,29 @@ ACTOR_FOCUS = (
 
 
 def enabled(rules):
-    return rules.get("pivoton_experience") == POLICY
+    return rules.get("pivoton_experience") in POLICIES
+
+
+TENETS = (
+    "DXD Core Book II Preface: weirdness belongs in every Adventure, including historical settings. "
+    "Make peculiar people, inventions and phenomena affect the Pivoton's life, not just supply clues. "
+    "Provide real occasions to fight arising from NPC interests and circumstances; use Narrative Combat "
+    "when Technical Combat is unnecessary, and allow meaningful avoidance, negotiation and escape. "
+    "Give the Pivoton opportunities for extraordinary accomplishments using actual Skills, Traits and "
+    "Virtuosities; GTL is not a ceiling on character capability. Do not grant unowned capabilities or "
+    "assume Magic or Psychic Powers outside the setting. Seek both triumph and adversity. "
+    "Use agreed personal Desires, Secrets and Lures to make choices urgent and costly. "
+    "Book VIII optional Actualization Tiers (Social, Combat, Distortion) guide contextual encounter design; "
+    "consider actual capabilities, not summed tiers, automatic DMs or guaranteed balance. "
+    "Entertainment takes precedence over unnecessary procedural detail."
+)
+
+
+def direction(rules):
+    return GM_DIRECTION + " " + TENETS if rules.get("pivoton_experience") == PULP_POLICY else GM_DIRECTION
+
+
+def rendering(rules):
+    return RENDERING + (" Portray weirdness, real confrontation, audacious competence and earned triumph "
+                        "as lived experiences; preserve the actual outcome."
+                        if rules.get("pivoton_experience") == PULP_POLICY else "")

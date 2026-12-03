@@ -186,7 +186,7 @@ def projection(state, rules, packet):
     from age_runtime.mythos import pivoton_experience
     if pivoton_experience.enabled(rules):
         result["questions"] = []
-        result["procedure"] = [pivoton_experience.GM_DIRECTION]
+        result["procedure"] = [pivoton_experience.direction(rules)]
         result["consequential_risk"]["guidance"] = [
             "Expose the Pivoton to actual varied personal risk, including unforeseen external Events. "
             "Explain perceivable stakes before voluntary risk, apply native resolution and carry actual consequences forward."
