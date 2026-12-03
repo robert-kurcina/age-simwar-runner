@@ -72,6 +72,8 @@ For reviewed cumulative Bodypoint profiles, declare sustained hostile exposure a
 
 ## Dramatic Obligations (author-directed)
 
+**High-drama Crucible (author-directed v12 experiment).** Actively bring independent Major NPC agendas into conflict; do not use the Pivoton as the universal initiator or pacifier. Give actors overlapping Desires, Secrets, Lures, loyalties and conflicting duties. Let them initiate dialogue and decisive actions, bargain, deceive, threaten disclosure, betray, sacrifice and act offscreen where their interests and means support it. Make calamities intersect existing commitments, including cases with no clean solution. Prefer consequential developments over routine deferral or automatic compromise; prioritize demonstrated dramatic engagement before optimizing for restraint. Preserve actual knowledge, agency, native effects, earned prevention and terminal closure. Opening briefs do not establish resolved events. See [Crucible high-drama experiment](../docs/narrative-crucible-high-drama.md).
+
 Use the private Dramatic Direction Review at consequential boundaries, not as a checklist for every turn. The GM Oath, native rules, actor knowledge, source truth and committed consequences take precedence. Actively choose the next situation worthy of player attention.
 
 - Prefer causal succession from actual choices, consequences, independent agendas and obligations. Independent calamities may disrupt the situation; integrate their aftermath without overturning earned prevention. Establish personal attachments through lived interactions and callbacks, not presumed PC feelings.

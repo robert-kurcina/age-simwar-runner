@@ -1,7 +1,7 @@
 """Read-only pre-proposal review; no dramatic score or execution authority."""
 import copy
 
-from age_runtime.mythos import agreements, establishment, npc_agency
+from age_runtime.mythos import agreements, establishment, npc_agency, crucible_drives
 from age_runtime.core import dxd_injury, dxd_conditions
 
 QUESTIONS = (
@@ -133,6 +133,8 @@ def projection(state, rules, packet):
                        "location": npc["location"],
                        "incapacitated": dxd_injury.incapacitated(npc.get("injury")),
                        "condition": condition_context(npc),
+                       **({"opening_drives": crucible_drives.for_actor(rules, nid)}
+                          if crucible_drives.for_actor(rules, nid) else {}),
                        "emotional_experiences": [dict(source={"kind": "emotion", "id": e["id"]},
                             emotion=e["emotion"], intensity=e["intensity"], cause=e["cause"],
                             expression=e["expression"], at=e["at"])
@@ -165,6 +167,7 @@ def projection(state, rules, packet):
                               for k in ("player_recollections", "private_continuity")},
         "procedure": [
             "Before consequential proposals, review only relevant dimensions; do not perform seven mandatory checks on routine turns.",
+            "Drive a high-drama Crucible: give independent characters urgent personal wants, Secrets, Lures and conflicting duties. Let ambitious, selfish, frightened, loving or desperate actors initiate consequential confrontations, bargains, betrayals, rescues and costly choices. Bring independent pressures and calamities together instead of serializing every problem into manageable tasks. Allow irreversible loss and credible surprises without an advance warning when the danger is genuinely concealed; do not invent outcomes or eliminate earned prevention. Opening drives are starting circumstances, not current resolution status or automatic modifiers. Do not default to reassurance, safe compromises or deferral when a more consequential development fits the established world.",
             "Actively seek daring credible ad hoc developments, unexpected interventions and converging complications; do not treat authored actions and clocks as the complete universe of possibilities. In Fear!, deliberately explore extraordinary danger, horrification, desperation and difficult Critical Decisions. Choose prospective developments and timing through GM Fiat, then persist their actual basis and consequences. If material authority is missing, identify the exact representation gap rather than inventing native effects or reducing all play to the menu.",
             "At materially new scenes and disturbances, consider ordinary DXD Minor NPCs whose lives are independent of the Pivoton. Review collateral exposure, environmental destruction, competing rescue obligations and persistent aftermath. Use existing incidental identities, GM Fiat and native authority at appropriate fidelity; do not invent committed casualties or undo prevention. A reason to accept risk matters more than the occurrence of Injury.",
             "For consequential interpersonal choices, recall actual shared conduct, fulfilled or broken obligations and actor-owned appraisals. NPC assistance has its own motive, availability and cost. Consider refusal, conditional help, competing duties and genuine reconciliation; do not infer PC affection, erase prior harm after recovery or impose a debt for unsolicited assistance.",

@@ -29,3 +29,7 @@ External diagnostic artifacts (not published in repo): mc3-pre-sale.json SHA256 
 
 ## Gate and next action
 Both 127.0.0.1:1234 and :11434 refused connection in execution container. No genuine model call or independent adaptation observed. Do not create another orchestration subsystem to work around unavailable inference. MC3 implementation/handoff delivered; actual independent episode (including subsequent changed-evidence reassessment) remains unqualified until separate inference is available. Resume integrated literary play rather than block X1a on MC3; MC4 comparative episode requires genuine MC3 evidence. Preserve frozen A1 vanilla, native authority, player agency and separate author UAT. No Strategic changes.
+
+## Superseding v12 experiment
+
+The current high-drama adapter defaults to temperature 0.85 (override with `--temperature 0` for comparison), max_tokens 1536, intent up to 1200 characters and basis up to 600. Separate actor requests, packet/revision validation and no automatic execution remain. Regenerate prior exported prompts/packet IDs; retain exact prompt and temperature with each experiment. See [high-drama experiment](narrative-crucible-high-drama.md). Historical MC3 evidence above remains historical; no newly executed inference is claimed.

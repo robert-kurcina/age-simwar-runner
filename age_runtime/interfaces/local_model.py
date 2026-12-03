@@ -20,11 +20,13 @@ def endpoint(base):
     return base.rstrip("/") + "/chat/completions"
 
 
-def complete_json(message, model, base="http://127.0.0.1:1234/v1", timeout=60, max_tokens=256):
+def complete_json(message, model, base="http://127.0.0.1:1234/v1", timeout=60, max_tokens=256, *, temperature=0):
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model ID required")
+    if type(temperature) not in (int, float) or not 0 <= temperature <= 2:
+        raise ValueError("invalid model temperature")
     body = {"model": model, "messages": [{"role": "user", "content": message}],
-            "temperature": 0, "max_tokens": max_tokens, "stream": False}
+            "temperature": temperature, "max_tokens": max_tokens, "stream": False}
     req = Request(endpoint(base), data=json.dumps(body).encode(), method="POST",
                   headers={"Content-Type": "application/json"})
     opener = build_opener(ProxyHandler({}), NoRedirect())
