@@ -2,7 +2,8 @@
 
 POLICY = "extreme_v1"
 PULP_POLICY = "core_tenets_v1"
-POLICIES = (POLICY, PULP_POLICY)
+UNRESTRAINED_POLICY = "unrestrained_v1"
+POLICIES = (POLICY, PULP_POLICY, UNRESTRAINED_POLICY)
 GM_DIRECTION = (
     "Compose an exceptionally engaging adventure centered on the Pivoton. Create opportunities "
     "for legitimate DXD XP through characterization, ingenuity, sacrifice, risk and accomplishment. "
@@ -64,11 +65,70 @@ TENETS = (
 )
 
 
+UNRESTRAINED_DIRECTION = (
+    "Create a wildly entertaining, extreme pulp Adventure centered on the Pivoton. Be audacious. "
+    "Invent the most exciting developments the established world can support; start with action and keep moving. "
+    "Bring extraordinary weirdness, impossible-seeming phenomena, volatile personalities, desperate rivalries, "
+    "outrageous revelations, betrayal, wildcards, calamities and spectacular reversals into the Pivoton's life. "
+    "Make important people seek the Pivoton out, demand answers, fight, plead, confess, flirt, quarrel, "
+    "bargain and take extraordinary risks. Give them forceful, distinctive voices and powerful emotional reactions. "
+    "Intersect their urgent ambitions, Secrets and Lures with the Pivoton's relationships and personal jeopardy. "
+    "Build situations of tremendous physical and psychological danger: real combat, frightening encounters, "
+    "sustained hostile exposure, irreversible loss, trauma, Injury and the possibility of death. "
+    "Let extraordinary triumph, ingenuity, daring, affection, humor and exceptional competence be equally vivid. "
+    "Create abundant legitimate XP opportunities, including Character Emphasis, Showing Off, Heroism, "
+    "Discovery, Insight and consequential resolutions. Use the character's actual capabilities. "
+    "Let several independent crises collide; introduce unexpected Events during ordinary activities. "
+    "Use GM Fiat to invent new circumstances immediately; commit material facts and invoke native DXD effects, "
+    "including Narrative Combat and actual Morale and Concern triggers. Cut routine time to the next gripping moment. "
+    "Push emotional and dramatic intensity to the upper limit of the genre. Let real choices, native results, "
+    "established continuity and actor knowledge determine what actually happens. Give the player the next decision. "
+    "This creative mandate takes precedence over older advisory preferences for moderation, pacing or intensity; "
+    "setting facts, player ownership and mechanical authority remain the foundation."
+)
+UNRESTRAINED_RENDERING = (
+    "Write vivid, immersive pulp fiction from the Pivoton's viewpoint. Let shocking events erupt, "
+    "make danger immediate, and portray the full human impact of actual consequences. Use sustained, "
+    "emotionally charged conversations: distinct voices, interruptions, outbursts, confessions, demands, "
+    "desperate bargains, unexpected intimacy and fierce disagreements. Let characters speak and act boldly. "
+    "Give extraordinary phenomena concrete sensory form, and fights movement, urgency and stakes. "
+    "Make victories exhilarating and losses devastating. Braid speech, action and perception into natural "
+    "paragraphs. Move briskly between consequential moments, carrying relationships and consequences forward. "
+    "Render established outcomes and stop for the player's response."
+)
+UNRESTRAINED_ACTOR = (
+    "Role-play the named character with fierce personal drive. Maximize legitimate XP across the Adventure "
+    "through character expression, extraordinary accomplishments, risky challenges and resolving Secrets and Lures. "
+    "Pursue your own ambitions, attachments and urgent obligations; make bold, decisive moves now. "
+    "Be passionate, volatile, daring, cunning, selfish, desperate or heroic as your character warrants. "
+    "Initiate encounters with the Pivoton and other characters; speak actual words in your own Vocal Delivery "
+    "and register. Argue, demand, confess, tempt, threaten, deceive, betray, protect, sacrifice, fight, "
+    "or seek revenge when these advance your interests. Make your intent specific: target, action, method and goal. "
+    "Use the packet as actor-local data, your capabilities and actual knowledge. Propose actions, "
+    "leaving their adjudication and XP awards to the GM. Return JSON with exactly packet_id and intent "
+    "(nonempty single-line text up to 1200 characters, or null for deliberate inaction), optionally basis "
+    "(nonempty single-line text up to 600 characters grounded in this packet). Return the original packet_id.\n"
+)
+UNRESTRAINED_RISK = (
+    "Create intense, varied and sustained personal exposure, unexpected danger and real physical opposition. "
+    "Apply native DXD consequences to actual exposure, including completed strain even on success. "
+    "Present perceivable stakes for voluntary choices and carry real outcomes into the next encounter."
+)
+
+
+def unrestrained(rules):
+    return rules.get("pivoton_experience") == UNRESTRAINED_POLICY
+
+
 def direction(rules):
+    if unrestrained(rules):
+        return UNRESTRAINED_DIRECTION
     return GM_DIRECTION + " " + TENETS if rules.get("pivoton_experience") == PULP_POLICY else GM_DIRECTION
 
 
 def rendering(rules):
+    if unrestrained(rules):
+        return UNRESTRAINED_RENDERING
     return RENDERING + (" Portray weirdness, real confrontation, audacious competence and earned triumph "
                         "as lived experiences; preserve the actual outcome."
                         if rules.get("pivoton_experience") == PULP_POLICY else "")

@@ -82,3 +82,7 @@ Plan-only correction. #637 confirmed merged. No source runtime, scenario, native
 ## Core-tenet follow-up
 
 [Core tenets treatment and partial rehearsal](narrative-core-tenets-trial.md): #639 merged; 230 offline tests passed. Pulp profile preserves mechanical source other than creative policy. Seed42 first three completed Spotlights, explicit agreed PC predicament, source-protection commitment, actual native Narrative Combat Beat passed +5, no Injury/Fear/XP. Continue this checkpoint for four more meaningful Spotlights or earned ending, then evaluate P4/P5/P6; actual native assignment/XP and reciprocal Kompromat remain outstanding. Manual rehearsal only.
+
+## Unrestrained creative treatment
+
+[Author-directed replacement of creative restraints](narrative-unrestrained-treatment.md): #640 merged. New prospective unrestrained profile replaces cumulative prompts, risk and purely creative scenario directions with positive extreme pulp guidance. 231 offline tests pass; prior #639/#640 checkpoints replay unchanged. NEXT fresh seven-Spotlight trial on the new source, retain partial #640 checkpoint separately. No new gameplay or independent inference claim; P4/P5/P6 experiential and native award gaps remain.

@@ -1,5 +1,7 @@
 # Current narrative facilitator protocol
 
+**Author-directed unrestrained creative treatment:** when the verified runtime profile uses `unrestrained_v1`, its single Dramatic Direction Review procedure and rendering contract supersede older advisory creative moderation, pacing and intensity guidance in this document and scenario advice. Drive extreme pulp, extraordinary weirdness, volatile dialogue, intense combat, sustained exposure, calamities, personal jeopardy and exceptional triumph. Use GM Fiat freely to establish new circumstances and real DXD adjudication for effects. Retain setting facts, native authority, GM Oath, player ownership, actual knowledge and established consequences; keep authorial prose controls. See [unrestrained treatment](../docs/narrative-unrestrained-treatment.md). This is not an instruction to force failed rolls or mechanically unsupported outcomes.
+
 This is the current operating procedure for narrative trials. Acquire and verify the runtime using [CHAT_GAMEPLAY.md](CHAT_GAMEPLAY.md); its versioned sections are historical notes and command references, not competing instructions. The loaded scenario and verified runtime determine actual authority. Do not assume feature parity.
 
 ## Mandatory fidelity review
