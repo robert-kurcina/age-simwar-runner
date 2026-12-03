@@ -38,8 +38,12 @@ def _pool(base, bonus, penalty, favor):
         raise ValueError("dice pool exceeds runner limit")
     return base + favor, net
 
-def _flatten_opposed(ac, an, tc, tn):
+def _flatten_opposed(ac, an, tc, tn, *, flatten=True):
     """Cancel opposing like-type dice after within-pool Modifier cancellation."""
+    if type(flatten) is not bool:
+        raise ValueError("invalid Opposed flattening option")
+    if not flatten:
+        return ac, an, tc, tn
     cancel_base = min(ac - 2, tc - 2)
     ac -= cancel_base
     tc -= cancel_base
@@ -70,8 +74,17 @@ def _result(active, tn, passed, opponent=None):
             "dos": max(0, margin) // 5 if passed else 0,
             "dof": max(0, -margin) // 5 if not passed else 0}
 
+def narrative_npc_dm(*, fixed=0, extra_base=0, bonus=0, penalty=0):
+    """Approved Narrative approximation for explicitly gathered NPC dice."""
+    return (_int(fixed, "npc modifier") + 3 * (
+        _int(extra_base, "npc extra Base dice", 0)
+        + _int(bonus, "npc Bonus dice", 0)
+        - _int(penalty, "npc Penalty dice", 0)))
+
+
 def test(seed, *, tn=7, dm=0, base=2, bonus=0, penalty=0, favor=0,
-         narrative=False, adversity=0, adversity_dice=0, npc_dm=0):
+         narrative=False, adversity=0, adversity_dice=0, npc_dm=0,
+         npc_extra_base=0, npc_bonus=0, npc_penalty=0):
     """Resolve unopposed or narrative Test from explicitly gathered inputs.
 
     Narrative adversity is separated from favorable DM and dice to avoid
@@ -81,14 +94,16 @@ def test(seed, *, tn=7, dm=0, base=2, bonus=0, penalty=0, favor=0,
     _int(dm, "modifier")
     _int(adversity, "adversity", 0)
     _int(adversity_dice, "adversity dice", 0)
-    _int(npc_dm, "npc modifier")
-    if not narrative and (adversity or adversity_dice or npc_dm):
+    npc_adjustment = narrative_npc_dm(fixed=npc_dm, extra_base=npc_extra_base,
+                                      bonus=npc_bonus, penalty=npc_penalty)
+    npc_inputs = npc_dm or npc_extra_base or npc_bonus or npc_penalty
+    if not narrative and (adversity or adversity_dice or npc_inputs):
         raise ValueError("narrative adjustments require narrative Test")
-    if narrative and (dm < 0 or penalty or tn != 7 and npc_dm):
+    if narrative and (dm < 0 or penalty or tn != 7 and npc_inputs):
         raise ValueError("use explicit narrative adversity; NPC base TN is 7")
     # Narrative penalty dice convert to +3 TN rather than being rolled.
     if narrative:
-        tn += adversity + 3 * adversity_dice + npc_dm
+        tn += adversity + 3 * adversity_dice + npc_adjustment
     count, net = _pool(base, bonus, penalty, favor)
     active = _roll(Random(seed), count, net, dm)
     return _result(active, tn, active["score"] >= tn)
@@ -115,7 +130,7 @@ def opposed(seed, *, active_raw, target_raw, active_is_pc=False, target_is_pc=Fa
             active_player_controlled=None, target_player_controlled=None,
             active_dm=0, target_dm=0,
             active_bonus=0, active_penalty=0, target_bonus=0, target_penalty=0,
-            active_favor=0, target_favor=0, active_drama=0):
+            active_favor=0, target_favor=0, active_drama=0, flatten=True):
     """Resolve an Opposed Test using control at Test time, not character identity."""
     wins_tie = active_wins_tie(active_raw=active_raw, target_raw=target_raw,
                                active_is_pc=active_is_pc, target_is_pc=target_is_pc,
@@ -123,7 +138,7 @@ def opposed(seed, *, active_raw, target_raw, active_is_pc=False, target_is_pc=Fa
                                target_player_controlled=target_player_controlled)
     ac, an = _pool(2 + _int(active_drama, "Drama dice", 0), active_bonus, active_penalty, active_favor)
     tc, tn = _pool(2, target_bonus, target_penalty, target_favor)
-    ac, an, tc, tn = _flatten_opposed(ac, an, tc, tn)
+    ac, an, tc, tn = _flatten_opposed(ac, an, tc, tn, flatten=flatten)
     rng = Random(seed)
     a = _roll(rng, ac, an, attribute_dm(active_raw) + _int(active_dm, "active modifier"))
     b = _roll(rng, tc, tn, attribute_dm(target_raw) + _int(target_dm, "target modifier"))
