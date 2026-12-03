@@ -155,3 +155,7 @@ Author directs a bounded [Major NPC Crucible experiment](../docs/narrative-major
 ### 2026-12-02 — MC3 local deliberation handoff
 
 [MC3 adapter and diagnostics](../docs/narrative-major-npc-crucible-mc3.md): 27 focused archived tests pass, including two separate loopback fixture requests, detached intent validation and stale rejection. Replayed MC1 pre-sale branch; authored Vane/Hale responses mediated through existing objective authority, new revision verified and old intents rejected. Fixture is not independent inference. Both tested model endpoints unavailable in execution container; MC3 live episode and MC4 comparison remain unqualified. Resume integrated literary play rather than expand orchestration speculatively. No change to native authority, vanilla or Strategic.
+
+### 2026-12-02 — Completed integrated Boothbay comparison
+
+[Completed comparison](../docs/phase-iii-boothbay-completed-comparison.md): 42 sequential exploratory exchanges, voluntary terminal departure, 39h30 elapsed, verified archived replay. Frozen independent vanilla A1 unchanged. Actual clock cascade and native costs/Tests demonstrated; R1 lost meaningful response window during active investigation, R2 overlapping rest/sleep purchase semantics, R3 sparse GM orchestration/prose. No independent inference, Crucible execution, current-main certification or entertainment superiority claim. X4a/R1 is NEXT; completed evidence preserved, no runtime change in this record.
