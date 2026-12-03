@@ -124,6 +124,9 @@ def _load_catalog(sid):
     if "crucible_mobility" in entry:
         from age_runtime.mythos import crucible_drives
         crucible_drives.apply_mobility(rules, entry["crucible_mobility"])
+    if "crucible_drive_policy" in entry:
+        from age_runtime.mythos import crucible_drive
+        crucible_drive.activate(rules, entry["crucible_drive_policy"])
     if "native_dxd_activation" in entry:
         # A reviewed catalog profile, not a user-provided overlay. The merged
         # rules are covered by the existing checkpoint source digest.
@@ -1505,6 +1508,11 @@ def _apply_establishment(state, rules, request):
         raise ValueError("resolve pending Morale Test first")
     if state["ending"]:
         raise ValueError("session ended; further establishment unavailable")
+    if isinstance(request, dict) and set(request) == {"crucible_xp"}:
+        from age_runtime.mythos import crucible_drive
+        crucible_drive.record(state, rules, request["crucible_xp"])
+        state["history"].append({"establish": copy.deepcopy(request)})
+        return
     if isinstance(request, dict) and set(request) in ({"gm_fact"}, {"gm_fact_disclosure"}):
         # GM world establishment is independent of PC action capability.
         # Replay uses the same operation; no native effects are inferred.
@@ -1979,6 +1987,13 @@ def gm_context(state, *, compact=False):
             "invalidating those assumptions without further source review. Tactical hesitation remains unqualified. "
             "Grit already contributes to Resilience and Morale Tests; honor applicable combat exemption, not a blanket immunity."
         )
+    from age_runtime.mythos import crucible_drive
+    if crucible_drive.enabled(rules) and not state["ending"]:
+        packet["referee"]["crucible_drive"] = {
+            "guidance": crucible_drive.GM_GUIDANCE,
+            "actors": {a: crucible_drive.project(state, rules, a) for a in rules["crucible_drives"]},
+            "award_authority": "Establish crucible_xp with npc, assignments (own IDs), significance minor/significant/exceptional, fact (committed actor-known GM fact ID), accomplishment. GM reviews actual meaningful resolution; one award for overlapping assignments/accomplishment. No native NPC advancement or Milestone awards in this pilot."
+        }
     from age_runtime.mythos import dramatic_direction
     review = dramatic_direction.projection(state, rules, packet)
     if review is not None:

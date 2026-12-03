@@ -89,6 +89,12 @@ def _packet(state, rules, actor, revision, *, story=None):
                            for j in state.get("npc_travel", []) if j["npc"] == actor],
               "work": [_fields(e, ("id", "object", "status", "at", "due", "assessment", "objective"))
                        for e in state.get("timed_detail_events", []) if e["npc"] == actor]}
+    from age_runtime.mythos import crucible_drive
+    incentive = crucible_drive.project(state, rules, actor)
+    if incentive is not None:
+        packet["roleplayer_incentive"] = incentive
+        if opening:
+            opening["assignments"] = [a for a in opening["assignments"] if a["id"] not in incentive["resolved_assignments"]]
     if rules.get("crucible_mobility"):
         # Candidate contacts are not proof of perception, consent or knowledge.
         loc = npc["location"]
@@ -138,3 +144,38 @@ def collect(state, actors, responses):
             raise ValueError("invalid or stale Crucible response")
         result[actor] = {"actor": actor, "revision": packet["revision"], **copy.deepcopy(row)}
     return result
+
+
+def reassessment(state, previous=None):
+    """Private GM routing recommendation; never advances time or executes intentions."""
+    from age_runtime.mythos import crucible_drive
+    mythos.verify(state)
+    story, rules = mythos.load(state["scenario"])
+    if not crucible_drive.enabled(rules) or state["ending"]:
+        raise ValueError("XP-driven Crucible cycle unavailable")
+    if previous is not None:
+        mythos.verify(previous)
+        if (previous["scenario"] != state["scenario"] or previous["source"] != state["source"]
+                or previous["seed"] != state["seed"] or previous.get("opportunity_latitude") != state.get("opportunity_latitude")
+                or state["history"][:len(previous["history"])] != previous["history"]
+                or state["dxd"]["memory_edits"][:len(previous["dxd"]["memory_edits"])] != previous["dxd"]["memory_edits"]
+                or crucible_drive.elapsed(previous, state) < 0):
+            raise ValueError("previous checkpoint is not a matching history prefix")
+    revision = mythos.digest(state)
+    actors = []
+    for actor in sorted(rules["crucible_drives"]):
+        npc = state["npcs"][actor]
+        if npc["location"] is None or not mythos.npc_available(state, rules, {"npc": actor, "location": npc["location"]}):
+            continue
+        current = _packet(state, rules, actor, revision, story=story)
+        prior = _packet(previous, rules, actor, "previous", story=story) if previous is not None else None
+        keys = ("self", "objectives", "claims", "propositions", "facts", "agreements", "relationship", "journeys", "work", "local_contact_candidates", "roleplayer_incentive")
+        changed = [k for k in keys if prior is not None and current.get(k) != prior.get(k)]
+        reasons = ["opening"] if prior is None else changed
+        if previous is not None and (previous["npcs"][actor]["location"] is None or not mythos.npc_available(previous, rules, {"npc": actor, "location": previous["npcs"][actor]["location"]})):
+            reasons = [*reasons, "newly_available"]
+        if previous is not None and crucible_drive.elapsed(previous, state) >= 1800:
+            reasons = [*reasons, "elapsed_half_hour"]
+        if reasons:
+            actors.append({"actor": actor, "reasons": reasons})
+    return {"revision": revision, "actors": actors, "guidance": crucible_drive.GM_GUIDANCE}
