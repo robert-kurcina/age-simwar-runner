@@ -1,7 +1,7 @@
 """Trusted, read-only Major NPC deliberation boundary; never an executor."""
 import copy
 from age_runtime.core import dxd_injury
-from age_runtime.mythos import agreements, epistemic, gm_facts, mythos, npc_agency, vocal_delivery
+from age_runtime.mythos import agreements, epistemic, gm_facts, mythos, npc_agency, vocal_delivery, crucible_drives
 
 
 def _fields(record, names):
@@ -54,6 +54,18 @@ def _packet(state, rules, actor, revision, *, story=None):
     own = _fields(npc, ("name", "public_role", "location", "motivation", "secret", "attributes",
                         "traits", "dxd_attributes", "skills", "dxd_traits", "favor"))
     own["vocal_delivery"] = vocal_delivery.for_npc(story or {}, npc["name"])
+    opening = crucible_drives.for_actor(rules, actor)
+    if opening:
+        own["opening_drives"] = opening
+    # Own speech register only; never export GM-only interpretive tension.
+    for entry in (story or {}).get("antagonists", {}).get("key_npcs", []):
+        if entry["name"] == npc["name"]:
+            speech = entry.get("portrayal", {}).get("speech")
+            if isinstance(speech, str) and speech:
+                own["speech_register"] = speech
+            break
+    own["emotional_experiences"] = [_fields(e, ("emotion", "intensity", "expression", "at"))
+                                    for e in state.get("emotional_episodes", []) if e["npc"] == actor][-3:]
     # Only explicitly reviewed own condition fields, not referee event ledgers.
     for key, fields in (("body", ("physical", "attributes", "height_inches", "weight_pounds", "walk", "jog", "run", "physicality", "resistance")),
                         ("concerns", ("capacity", "fatigue", "stress", "weariness")),
@@ -109,8 +121,8 @@ def collect(state, actors, responses):
         row = responses[actor]
         if (not isinstance(row, dict) or set(row) not in ({"packet_id", "intent"}, {"packet_id", "intent", "basis"})
                 or row["packet_id"] != packet["packet_id"]
-                or (row["intent"] is not None and not _text(row["intent"], 600))
-                or ("basis" in row and not _text(row["basis"], 400))):
+                or (row["intent"] is not None and not _text(row["intent"], 1200))
+                or ("basis" in row and not _text(row["basis"], 600))):
             raise ValueError("invalid or stale Crucible response")
         result[actor] = {"actor": actor, "revision": packet["revision"], **copy.deepcopy(row)}
     return result

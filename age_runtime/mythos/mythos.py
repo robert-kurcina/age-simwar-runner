@@ -117,6 +117,10 @@ def _load_catalog(sid):
         if not rules.get("activity") or not rules.get("spatial") or rules.get("resolution") != "dxd":
             raise ValueError("reviewed Fear behavior requires chronological DXD and spatial Safety")
         rules["compulsory_fear"] = copy.deepcopy(entry["compulsory_fear"])
+    if "crucible_drives" in entry:
+        if "crucible_drives" in rules:
+            raise ValueError("duplicate Crucible opening drives")
+        rules["crucible_drives"] = copy.deepcopy(entry["crucible_drives"])
     if "native_dxd_activation" in entry:
         # A reviewed catalog profile, not a user-provided overlay. The merged
         # rules are covered by the existing checkpoint source digest.
@@ -206,6 +210,8 @@ def initial(sid, seed, opportunity_latitude=None):
 def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
     from age_runtime.mythos import vocal_delivery
     vocal_delivery.validate_story(story)
+    from age_runtime.mythos import crucible_drives
+    crucible_drives.validate(rules)
     if "injury_accounting" in rules and (rules["injury_accounting"] != "cumulative_v1"
             or rules.get("resolution") != "dxd" or not rules.get("native_injury")
             or not rules.get("native_injury_lifecycle")):
