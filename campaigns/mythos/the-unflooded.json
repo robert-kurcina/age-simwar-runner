@@ -1,0 +1,144 @@
+{
+  "story_config": {
+    "title": "The Unflooded",
+    "version": "v15-epic-trial-1",
+    "setting": {
+      "time_period": "1937",
+      "date_range": "August 23–October 18, 1937 (fictional dates)",
+      "location": "Mercy Basin, fictional inland northeastern United States",
+      "atmosphere": "Familiar history made strange; family, accountability, exploration of a neighboring society, resource pressure and extraordinary biological danger."
+    },
+    "protagonist": {
+      "role": "Civil engineer",
+      "background": "Daniel Rook, 40, a civil engineer employed on regional public works, returns to High Mercy to visit his younger sister June, who runs a boardinghouse. He grew up in the former valley community of Low Mercy. Fifteen years ago the reservoir works flooded the valley; his father Arthur died in a documented accident during the relocation and was buried in High Mercy. Daniel was a junior member of a surveying crew, not automatically responsible for the death. Former colleague Gideon Shaw still lives here. June's daughter Beth is preparing to leave for teacher training. Daniel has accepted this family history and ordinary professional competence; the player determines his words, beliefs, commitments and decisions. No debt, criminal act, guilt, prior promise, or emotional response is assigned without agreement.",
+      "starting_inventory": [
+        "Ordinary clothing",
+        "Field notebook"
+      ],
+      "default_attributes": {},
+      "default_traits": {}
+    },
+    "antagonists": {
+      "primary_threat": "GM-private: Origin O drowned Low Mercy in 1922; neighboring U remained inhabited. A dry, approximately 2m x 1.3m physical G-Shifting partition connects corresponding dry galleries, stable for this provisional trial, ordinary equal local clock and pressure, physical two-way passage only. No resurrection, rewritten history, time travel, remote mental effects, arbitrary destination change or known human control. Arthur died in O, survives in U; Elsie is U-born, U Daniel died in 1925, U June left valley in 1928. Their distinct identities persist. Independent U colonial filament organism responds to local vibration and chemical gradients, may foul watercourses or survive wet transport; no known causal connection to aperture, instant infection, mind control, unlimited matter or new attack profile. Independent human agendas, weather and economic pressures may develop. Full design: docs/narrative-the-unflooded.md.",
+      "key_npcs": [
+        {
+          "name": "June Rook",
+          "role": "Boardinghouse proprietor",
+          "motivation": "Preserve her family and the real relationships it has built. Keep the boardinghouse viable and Beth's training within reach.",
+          "secret": "You kept Arthur's relocation papers after the funeral, including a disputed survey correction, without showing Daniel. You know Arthur died and was buried here. You have no knowledge of a second valley.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Ordinary human appearance; establish distinctive details as perceived.",
+            "behavior": "Keep Beth's prospects and the home secure; learn what Elsie's visit actually means without surrendering your own identity.",
+            "speech": "Warm, practical, dry humor; precise recollection of ordinary household details.",
+            "presentation": "Boardinghouse furnishings and records at home, no assumed portable equipment."
+          }
+        },
+        {
+          "name": "Gideon Shaw",
+          "role": "Repairman and former survey colleague",
+          "motivation": "Obtain an honest account of the 1922 works failure. Restore his professional reputation and find worthwhile work.",
+          "secret": "You were blamed for a defective works report in 1922. You kept a copy with signatures and conflicting measurements. Daniel's culpability is not established. You know nothing about a passage or another valley.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Ordinary human appearance; establish distinctive details as perceived.",
+            "behavior": "Public vindication or genuine renewed employment; refuse a settlement if its price is another false account.",
+            "speech": "Concrete technical detail; stubborn pauses and unfinished sentences when angry.",
+            "presentation": "Repair tools at his workshop on Market Street when accessible."
+          }
+        },
+        {
+          "name": "Dr Iris Bell",
+          "role": "County physician",
+          "motivation": "Protect patients and vulnerable visitors from actual harm. Obtain reliable evidence and discharge clinical responsibilities.",
+          "secret": "On August 20 you examined Elsie with consent. Her account of an unfamiliar valley was unverified; she withheld her surname. You have not discussed it publicly because she might be exploited or detained. You do not know the gate mechanism.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Ordinary human appearance; establish distinctive details as perceived.",
+            "behavior": "Independent corroboration and responsible care without subjecting a patient to unsupported claims.",
+            "speech": "Precise and attentive, listens before speaking, becomes firm when someone overstates evidence.",
+            "presentation": "Ordinary medical equipment at the clinic, portable supplies only when established."
+          }
+        },
+        {
+          "name": "Elias Fenwick",
+          "role": "Water Board works supervisor",
+          "motivation": "Keep control of infrastructure, access and institutional decisions. Protect the water supply and his position.",
+          "secret": "Workers reported a dry passage after the rockfall. You obtained a mill plate stamped 1935 from one worker and keep it in the office. You concealed the initial report and see possible commercial benefit. You have no established explanation of the mechanism.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Ordinary human appearance; establish distinctive details as perceived.",
+            "behavior": "Secure infrastructure and authority or negotiate a valuable agreement; genuine relief is also a possible priority.",
+            "speech": "Courteous, exact institutional phrasing, remembers names and obligations.",
+            "presentation": "Board records at office, credentials do not automatically confer authority outside his actual jurisdiction."
+          }
+        },
+        {
+          "name": "Elsie Rook",
+          "role": "Visitor and mill clerk",
+          "motivation": "Keep her relationship with Arthur and decide for herself what a different Daniel means. Obtain competent assistance for her community.",
+          "secret": "Your father Arthur lives in Low Mercy. You crossed the dry gallery twice before today and know its route. The Daniel who lived in your valley died in 1925; you withheld your surname from Dr Bell on August 20. You do not know why the passage exists.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Ordinary human appearance; establish distinctive details as perceived.",
+            "behavior": "Find help for the mill and introduce Daniel to Arthur if both consent; return independently when feasible.",
+            "speech": "Direct and concrete, local expressions unfamiliar to the origin community; asks practical questions.",
+            "presentation": "Arthur's case and letter are in your custody at opening; no automatic transfer to Daniel."
+          }
+        },
+        {
+          "name": "Arthur Rook",
+          "role": "Retired works electrician",
+          "motivation": "Help Elsie and the mill workers without treating another Daniel as property. Maintain a stable life in Low Mercy.",
+          "secret": "Your own son Daniel died in 1925. Elsie described a valley where the reservoir was built, and a living man named Daniel. You sent the letter knowing he may not be your son in the ordinary sense. You kept your own notes from the 1911 review.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Ordinary human appearance; establish distinctive details as perceived.",
+            "behavior": "Learn who the visitor is, help the mill and preserve your own life and obligations.",
+            "speech": "Gently impatient with familiar tools, specific remembered details; speaks of his son in past tense.",
+            "presentation": "Old work tools and records at home, ordinary clothing."
+          }
+        },
+        {
+          "name": "Hester Cale",
+          "role": "Cooperative steward",
+          "motivation": "Maintain food, water and fair treatment for the valley. Preserve legitimate control of cooperative decisions and resources.",
+          "secret": "You authorized emergency reserve distribution outside ordinary procedure; only one ledger records it. Elsie and Niall told you about the dry passage. You have observed downstream flooding but do not know the cause.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Ordinary human appearance; establish distinctive details as perceived.",
+            "behavior": "Negotiate effective aid and viable terms without sacrificing the cooperative's independence.",
+            "speech": "Asks precisely what resources people can actually provide; plain and demanding in disputes.",
+            "presentation": "Cooperative records at hall; no unlimited resources or authority."
+          }
+        },
+        {
+          "name": "Niall Dane",
+          "role": "Mill maintenance worker",
+          "motivation": "Restore the mill and receive credit for useful work. Keep fellow workers safe and preserve their trust.",
+          "secret": "You moved a sample of the unusual wet filament mat to a covered bucket to observe its behavior. You saw a stranger carry away a mill plate. You know the dry passage but not its mechanism or the organism's origin.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Ordinary human appearance; establish distinctive details as perceived.",
+            "behavior": "Obtain qualified assistance and make the mill useful again, even when others demand control of your sample.",
+            "speech": "Concrete descriptions of flow, vibration and labor; excited by good practical ideas.",
+            "presentation": "Tools at mill and a covered sample bucket in actual local custody, no automatic portable inventory."
+          }
+        }
+      ]
+    },
+    "dramatic_guidance": {
+      "pivoton": "100 advisory Spotlights; earned early closure allowed. Family, prior history, ordinary ambitions, accountability, water and livelihood, crossing access, two communities, independent ecological phenomena, institutional response. Distinguish player-perceived testimony from truth. Do not prescribe emotion, crossing, revelation, betrayal, Injury or doom. Shift among personal life, inquiry, exploration, survival, social action and confrontation as circumstances warrant. GM may establish plausible unmodeled history and independent calamities, preserving actual successes, private knowledge and native consequences.",
+      "scope": "Original GM-private manuscript docs/narrative-the-unflooded.md. Two physically distinct communities with a single reviewed route. Eight registered Major NPCs; incidental people, evidence, custody and agreements through existing authority. Do not require all prepared predicaments or scenes. No new species, Sanity, Strategic engine or universal gate mechanics.",
+      "spectacle": "Allow extraordinary and severe consequences, both personal and wider community scale. Explore implications of distinct identities and actual independent life across the partition. Use separate native Stress, Fear, Epistemic Shock and physical consequences. No artificial damage quota or mandatory ending."
+    }
+  }
+}

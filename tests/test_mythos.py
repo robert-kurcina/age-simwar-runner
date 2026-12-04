@@ -49,6 +49,7 @@ class MythosTrialTests(unittest.TestCase):
                 "second-whistle-dxd-trial",
                 "second-whistle-dxd-epistemic",
                 "those-we-trust-dxd-trial",
+                "the-unflooded-dxd-trial",
             ],
         )
         self.assertEqual([s["id"] for s in c["sarna-len"]["scenarios"]], ["seal-beneath-city", "seal-beneath-city-s24", "seal-beneath-city-s24-dxd-cumulative"])
