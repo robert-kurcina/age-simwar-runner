@@ -2449,6 +2449,29 @@
         }
       },
       "pivoton_experience": "unrestrained_v1"
+    },
+    {
+      "id": "second-whistle-dxd-trial",
+      "title": "The Second Whistle — native Fear! trial",
+      "file": "second-whistle.json",
+      "rules": "second-whistle-trial.json",
+      "status": "trial",
+      "designation": "Original v13 sole active experiential target; provisional native bindings",
+      "spotlight_target": 12,
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "clock_response_windows": [
+        "lower_access_failure"
+      ],
+      "compulsory_fear": {
+        "safety": {
+          "Mill Yard": {},
+          "Clinic": {}
+        },
+        "nervous_all_tests": true
+      }
     }
   ],
   "setting": "Fear!"

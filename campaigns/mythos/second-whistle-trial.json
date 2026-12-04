@@ -1,0 +1,986 @@
+{
+  "version": 1,
+  "start": "1927-10-24T06:00:00",
+  "end": "1927-10-24T18:00:00",
+  "opening": "The mill whistle sounds at six o'clock. You are standing beside the maintenance bench, putting on your work gloves, when the floor jolts beneath your feet.\n\nThe windows overlooking the winding room burst. Somewhere below you, metal scrapes against brickwork with a tremendous grinding noise. Women are screaming.\n\nEddie Walsh staggers through the doorway, his left sleeve dark with blood.\n\n“Dan! Jesus Christ, Dan, there's people underneath!”\n\nBefore you can reach him, a section of the winding-room floor collapses. You recognize your sister's green coat among the workers disappearing into the darkness below.\n\nThe machinery continues running.\n\nThen, from somewhere beneath the ruined floor, you hear Eddie's voice again.\n\n“Dan! Jesus Christ, Dan, there's people underneath!”\n\nEddie is standing beside you.",
+  "start_location": "Maintenance Gallery",
+  "locations": [
+    "Maintenance Gallery",
+    "Mill Yard",
+    "Winding Room Ruins",
+    "Lower Platform",
+    "Service Passage",
+    "Mill Office",
+    "Clinic"
+  ],
+  "resources": {
+    "cash_cents": 0
+  },
+  "relationships": {
+    "helen": 3,
+    "merritt": 1,
+    "voss": -2,
+    "vale": 0
+  },
+  "npcs": {
+    "helen": {
+      "source_name": "Helen Rook",
+      "public_role": "Winding-room shift leader",
+      "location": "Lower Platform",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Lower Platform",
+        "Winding Room Ruins",
+        "Mill Yard",
+        "Clinic"
+      ]
+    },
+    "merritt": {
+      "source_name": "Amos Merritt",
+      "public_role": "Mill manager",
+      "location": "Mill Office",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Mill Office",
+        "Mill Yard",
+        "Maintenance Gallery",
+        "Clinic"
+      ]
+    },
+    "voss": {
+      "source_name": "Caleb Voss",
+      "public_role": "Workers' representative",
+      "location": "Mill Yard",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Mill Yard",
+        "Maintenance Gallery",
+        "Winding Room Ruins",
+        "Lower Platform",
+        "Mill Office",
+        "Clinic"
+      ]
+    },
+    "vale": {
+      "source_name": "Dr. Miriam Vale",
+      "public_role": "Town physician",
+      "location": "Clinic",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Clinic",
+        "Mill Yard",
+        "Maintenance Gallery"
+      ]
+    }
+  },
+  "actions": [
+    {
+      "id": "look_from_gallery",
+      "label": "Look for workers and a practicable approach from the gallery",
+      "location": "Maintenance Gallery",
+      "minutes": 1,
+      "interval_seconds": 60,
+      "activity": "active",
+      "grant": [
+        "gallery_observed"
+      ],
+      "discovery": "A broken winding-room floor overlooks a lower platform. The gallery has an outward exit to the yard. Calls from below do not establish a person's exact location."
+    },
+    {
+      "id": "survey_lower_access",
+      "label": "Find a practicable way to the lower platform from the ruined room",
+      "location": "Winding Room Ruins",
+      "minutes": 1,
+      "interval_seconds": 60,
+      "activity": "active",
+      "excludes_flags": [
+        "lower_access_lost"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Engineer",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "grant": [
+        "lower_access_established"
+      ],
+      "discovery": "A local route to the lower platform is identified through surviving access. It is difficult footing, not a promise that the damaged floor is safe.",
+      "failure_observation": "The damaged access cannot yet be judged practicable."
+    },
+    {
+      "id": "inspect_passage_access",
+      "label": "Find the existing outside service entrance",
+      "location": "Mill Yard",
+      "minutes": 2,
+      "interval_seconds": 60,
+      "activity": "active",
+      "grant": [
+        "service_access_established"
+      ],
+      "discovery": "The surviving outside entrance reaches the wet service passage. Its actual hazards require observation."
+    },
+    {
+      "id": "arrange_shutdown",
+      "label": "Use the accessible ordinary mill isolation control",
+      "location": "Maintenance Gallery",
+      "minutes": 2,
+      "interval_seconds": 60,
+      "activity": "active",
+      "excludes_flags": [
+        "machinery_isolated"
+      ],
+      "grant": [
+        "machinery_isolated"
+      ],
+      "discovery": "The accessible control stops the machinery. Remaining loads, structural damage and viable tissue do not vanish."
+    },
+    {
+      "id": "warn_yard",
+      "label": "Warn the gathering responders about the collapsed floor",
+      "location": "Mill Yard",
+      "minutes": 1,
+      "interval_seconds": 60,
+      "activity": "active",
+      "grant": [
+        "yard_warned"
+      ],
+      "discovery": "The people within earshot hear your warning; their response and further knowledge remain individual."
+    },
+    {
+      "id": "observe_lower",
+      "label": "Look for Helen and the workers on the lower platform",
+      "location": "Lower Platform",
+      "minutes": 1,
+      "interval_seconds": 60,
+      "activity": "active",
+      "npc": "helen",
+      "grant": [
+        "helen_seen"
+      ],
+      "discovery": "Helen is present on the platform. Her present condition and the workers' circumstances require actual observation."
+    },
+    {
+      "id": "inspect_report",
+      "label": "Examine the mill maintenance records",
+      "location": "Mill Office",
+      "minutes": 3,
+      "interval_seconds": 60,
+      "activity": "active",
+      "npc": "merritt",
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "grant": [
+        "report_access"
+      ],
+      "discovery": "Merritt permits inspection of the maintenance report; the earlier warning and deferral are documented.",
+      "failure_observation": "Merritt does not grant access at this time."
+    },
+    {
+      "id": "rest_clinic",
+      "label": "Collect yourself in the clinic away from immediate danger",
+      "location": "Clinic",
+      "minutes": 10,
+      "interval_seconds": 60,
+      "activity": "quiet",
+      "safe": true,
+      "repeatable": true,
+      "recovery": {
+        "restful": true,
+        "safe": true
+      }
+    },
+    {
+      "id": "depart",
+      "label": "Conclude your involvement from the yard",
+      "location": "Mill Yard",
+      "minutes": 1,
+      "interval_seconds": 60,
+      "activity": "active",
+      "terminal": true
+    }
+  ],
+  "events": [
+    {
+      "id": "yard_arrivals",
+      "at": "1927-10-24T06:05:00",
+      "grant": [
+        "responders_arriving"
+      ],
+      "locations": [
+        "Mill Yard"
+      ],
+      "observation": "People are gathering in the yard; some call toward the mill, others ask who is missing."
+    }
+  ],
+  "event_clocks": {
+    "lower_access_failure": {
+      "name": "Damaged lower access gives way",
+      "source": "Existing damaged stair section under remaining vibration and load",
+      "segments": 1,
+      "interval_seconds": 600,
+      "excludes_flags": [
+        "machinery_isolated",
+        "lower_access_lost"
+      ],
+      "grant": [
+        "lower_access_lost"
+      ],
+      "visibility": {
+        "locations": [
+          "Maintenance Gallery",
+          "Winding Room Ruins",
+          "Lower Platform"
+        ]
+      },
+      "observation": "The damaged access section shifts and drops out of place. The route between the winding-room ruins and lower platform is lost; anyone actually exposed requires separate native adjudication."
+    }
+  },
+  "ending_text": {
+    "depart": "You conclude your involvement; the remaining people continue according to actual circumstances.",
+    "limit": "The reviewed execution horizon ends; unresolved people and consequences remain unresolved."
+  },
+  "ending_flags": {
+    "machinery_isolated": "machinery_isolated",
+    "lower_access_lost": "lower_access_lost",
+    "helen_seen": "helen_seen",
+    "report_access": "report_access"
+  },
+  "setting": "Fear!",
+  "resolution": "dxd",
+  "dxd": {
+    "provenance": "New provisional curated adult reference sheets; no complete occupational generation or exact Bodypoint source derivation asserted. PC zero net Bodypoint adjustment is a local trial authoring decision, not a default.",
+    "attributes": {
+      "CCA": 8,
+      "RCA": 6,
+      "REF": 10,
+      "INT": 9,
+      "KNO": 10,
+      "PRE": 8,
+      "POW": 10,
+      "STR": 10,
+      "FOR": 9
+    },
+    "skills": {
+      "Craft > Mill maintenance": 3,
+      "Engineer": 2,
+      "Leadership": 2,
+      "Discipline": 2,
+      "Medic > First aid": 1,
+      "Athletics": 1
+    },
+    "traits": {},
+    "favor": {
+      "initial": 3,
+      "maximum": 1,
+      "desired": {
+        "routine": 0,
+        "minor": 0,
+        "important": 1,
+        "critical": 1
+      },
+      "emicted": true
+    },
+    "inspiration": {
+      "enabled": true
+    },
+    "npc_attributes": {
+      "helen": {
+        "CCA": 7,
+        "RCA": 5,
+        "REF": 9,
+        "INT": 8,
+        "KNO": 9,
+        "PRE": 10,
+        "POW": 9,
+        "STR": 7,
+        "FOR": 8
+      },
+      "merritt": {
+        "CCA": 6,
+        "RCA": 6,
+        "REF": 7,
+        "INT": 10,
+        "KNO": 11,
+        "PRE": 10,
+        "POW": 8,
+        "STR": 7,
+        "FOR": 8
+      },
+      "voss": {
+        "CCA": 9,
+        "RCA": 6,
+        "REF": 9,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 9,
+        "POW": 10,
+        "STR": 10,
+        "FOR": 10
+      },
+      "vale": {
+        "CCA": 6,
+        "RCA": 5,
+        "REF": 8,
+        "INT": 11,
+        "KNO": 12,
+        "PRE": 9,
+        "POW": 10,
+        "STR": 7,
+        "FOR": 8
+      }
+    },
+    "body_profiles": {
+      "pc": {
+        "attribute_rolls": {
+          "CCA": 8,
+          "RCA": 6,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 10,
+          "PRE": 8,
+          "POW": 10,
+          "STR": 10,
+          "FOR": 9
+        },
+        "stature": 50,
+        "build": 51,
+        "trade": "Service",
+        "affinity": null,
+        "property_rules": "human-2026-12-02"
+      },
+      "helen": {
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 5,
+          "REF": 9,
+          "INT": 8,
+          "KNO": 9,
+          "PRE": 10,
+          "POW": 9,
+          "STR": 7,
+          "FOR": 8
+        },
+        "stature": 47,
+        "build": 46,
+        "trade": "Service",
+        "affinity": null,
+        "property_rules": "human-2026-12-02"
+      },
+      "merritt": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 7,
+          "INT": 10,
+          "KNO": 11,
+          "PRE": 10,
+          "POW": 8,
+          "STR": 7,
+          "FOR": 8
+        },
+        "stature": 49,
+        "build": 52,
+        "trade": "Service",
+        "affinity": null,
+        "property_rules": "human-2026-12-02"
+      },
+      "voss": {
+        "attribute_rolls": {
+          "CCA": 9,
+          "RCA": 6,
+          "REF": 9,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 10,
+          "FOR": 10
+        },
+        "stature": 51,
+        "build": 53,
+        "trade": "Service",
+        "affinity": null,
+        "property_rules": "human-2026-12-02"
+      },
+      "vale": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 5,
+          "REF": 8,
+          "INT": 11,
+          "KNO": 12,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 7,
+          "FOR": 8
+        },
+        "stature": 48,
+        "build": 47,
+        "trade": "Service",
+        "affinity": null,
+        "property_rules": "human-2026-12-02"
+      }
+    },
+    "character_profiles": {
+      "pc": {
+        "background": {
+          "age_years": 34,
+          "current_region": "New England, United States",
+          "current_settlement": "Bellwether",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Maintenance foreman",
+          "professional_rank": 0,
+          "attribute_profile": "pc",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Craft > Mill maintenance": 3,
+            "Engineer": 2,
+            "Leadership": 2,
+            "Discipline": 2,
+            "Medic > First aid": 1,
+            "Athletics": 1
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Work gloves; access to ordinary mill maintenance tools and authorized work areas.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "pc",
+          "derived_attributes": "runtime"
+        }
+      },
+      "helen": {
+        "background": {
+          "age_years": 29,
+          "current_region": "New England, United States",
+          "current_settlement": "Bellwether",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Winding-room shift leader",
+          "professional_rank": 0,
+          "attribute_profile": "helen",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Labor > Textile work": 3,
+            "Leadership": 2,
+            "Discipline": 2
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Ordinary work clothing; trapped on the lower platform.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "helen",
+          "derived_attributes": "runtime"
+        }
+      },
+      "merritt": {
+        "background": {
+          "age_years": 52,
+          "current_region": "New England, United States",
+          "current_settlement": "Bellwether",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Mill manager",
+          "professional_rank": 0,
+          "attribute_profile": "merritt",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Leadership": 3,
+            "Office": 3,
+            "Persuade": 2,
+            "Discipline": 1
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Company office and ordinary business records; no authority over the physician.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "merritt",
+          "derived_attributes": "runtime"
+        }
+      },
+      "voss": {
+        "background": {
+          "age_years": 37,
+          "current_region": "New England, United States",
+          "current_settlement": "Bellwether",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Workers' representative",
+          "professional_rank": 0,
+          "attribute_profile": "voss",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Leadership": 2,
+            "Persuade": 2,
+            "Labor > Textile work": 3,
+            "Athletics": 1
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Ordinary work clothes and access appropriate to his employment.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "voss",
+          "derived_attributes": "runtime"
+        }
+      },
+      "vale": {
+        "background": {
+          "age_years": 41,
+          "current_region": "New England, United States",
+          "current_settlement": "Bellwether",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Town physician",
+          "professional_rank": 0,
+          "attribute_profile": "vale",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Medic > First aid": 3,
+            "Medic": 3,
+            "Science": 2,
+            "Discipline": 2
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Clinic resources where available; portable aid requires actual possession.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "vale",
+          "derived_attributes": "runtime"
+        }
+      }
+    }
+  },
+  "spatial": {
+    "zones": {
+      "mill": {},
+      "town": {}
+    },
+    "nodes": {
+      "Maintenance Gallery": {
+        "zone": "mill"
+      },
+      "Mill Yard": {
+        "zone": "mill"
+      },
+      "Winding Room Ruins": {
+        "zone": "mill"
+      },
+      "Lower Platform": {
+        "zone": "mill"
+      },
+      "Service Passage": {
+        "zone": "mill"
+      },
+      "Mill Office": {
+        "zone": "mill"
+      },
+      "Clinic": {
+        "zone": "town"
+      }
+    },
+    "edges": [
+      {
+        "from": "Maintenance Gallery",
+        "to": "Mill Yard",
+        "minutes": 1,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Mill Yard",
+        "to": "Maintenance Gallery",
+        "minutes": 1,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Mill Yard",
+        "to": "Mill Office",
+        "minutes": 2,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Mill Office",
+        "to": "Mill Yard",
+        "minutes": 2,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Mill Yard",
+        "to": "Clinic",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Clinic",
+        "to": "Mill Yard",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Maintenance Gallery",
+        "to": "Winding Room Ruins",
+        "minutes": 1,
+        "terrain": "Rough"
+      },
+      {
+        "from": "Winding Room Ruins",
+        "to": "Maintenance Gallery",
+        "minutes": 1,
+        "terrain": "Rough"
+      },
+      {
+        "from": "Mill Yard",
+        "to": "Winding Room Ruins",
+        "minutes": 2,
+        "terrain": "Rough"
+      },
+      {
+        "from": "Winding Room Ruins",
+        "to": "Mill Yard",
+        "minutes": 2,
+        "terrain": "Rough"
+      },
+      {
+        "from": "Winding Room Ruins",
+        "to": "Lower Platform",
+        "minutes": 1,
+        "terrain": "Difficult",
+        "requires_flags": [
+          "lower_access_established"
+        ],
+        "excludes_flags": [
+          "lower_access_lost"
+        ]
+      },
+      {
+        "from": "Lower Platform",
+        "to": "Winding Room Ruins",
+        "minutes": 1,
+        "terrain": "Difficult",
+        "requires_flags": [
+          "lower_access_established"
+        ],
+        "excludes_flags": [
+          "lower_access_lost"
+        ]
+      },
+      {
+        "from": "Lower Platform",
+        "to": "Service Passage",
+        "minutes": 1,
+        "terrain": "Difficult",
+        "requires_flags": [
+          "service_access_established"
+        ]
+      },
+      {
+        "from": "Service Passage",
+        "to": "Lower Platform",
+        "minutes": 1,
+        "terrain": "Difficult",
+        "requires_flags": [
+          "service_access_established"
+        ]
+      },
+      {
+        "from": "Mill Yard",
+        "to": "Service Passage",
+        "minutes": 3,
+        "terrain": "Rough",
+        "requires_flags": [
+          "service_access_established"
+        ]
+      },
+      {
+        "from": "Service Passage",
+        "to": "Mill Yard",
+        "minutes": 3,
+        "terrain": "Rough",
+        "requires_flags": [
+          "service_access_established"
+        ]
+      }
+    ],
+    "provenance": "New authored abstract fictional mill topology, no actual facility or technical procedure.",
+    "sequential_travel": true
+  },
+  "activity": {
+    "initial_awake_seconds": 3600,
+    "sleep_location": "Clinic",
+    "sleep_cost_cents": 0
+  },
+  "bounded_waiting": [
+    10,
+    30,
+    60,
+    120
+  ],
+  "player_dice_allocation": true,
+  "automatic_emphasis": false,
+  "voluntary_emphasis": true,
+  "interpersonal_duress": {
+    "stress_awards": {
+      "minor": 1,
+      "significant": 3,
+      "severe": 6
+    }
+  },
+  "intrinsic_psychology": true,
+  "npc_temporal": {
+    "initial_awake_seconds": {
+      "helen": 3600,
+      "merritt": 3600,
+      "voss": 3600,
+      "vale": 3600
+    }
+  },
+  "npc_travel": true,
+  "npc_testimony": true,
+  "incidental_people": true,
+  "emotional_commitment": true,
+  "narrative_establishment": true,
+  "scene": {
+    "locations": {
+      "Maintenance Gallery": "Maintenance bench at the gallery edge. Eddie injured and nearby at opening; lower floor has collapsed. An intact ordinary isolation control is within Daniel's authorized reach; its use is abstract, not a real-world operating procedure.",
+      "Mill Yard": "Open assembly area beyond the damaged building; relatives and workers may gather.",
+      "Winding Room Ruins": "Damaged winding-room floor and broken edges; lower access uncertain.",
+      "Lower Platform": "Partly fallen platform with Helen and other workers initially alive; actual rescue and injury not predetermined.",
+      "Service Passage": "Wet service passage. Local acoustic connections and viable Resonant Lace; actual observations required.",
+      "Mill Office": "Company office, report and manager's competing obligations.",
+      "Clinic": "Clinic and treatment resources, outside the initial structural hazard."
+    },
+    "pressure": [],
+    "initial_frame": "disaster",
+    "frames": {
+      "disaster": {
+        "locations": [
+          "Maintenance Gallery",
+          "Winding Room Ruins",
+          "Lower Platform",
+          "Service Passage"
+        ],
+        "background": "Immediate calamity, local rescue and unfamiliar sound."
+      },
+      "assembly": {
+        "locations": [
+          "Mill Yard",
+          "Mill Office"
+        ],
+        "background": "Independent responders, management decisions and family obligations."
+      },
+      "clinic": {
+        "locations": [
+          "Clinic"
+        ],
+        "background": "Treatment and personal consequences."
+      }
+    }
+  },
+  "pacing": {
+    "target_spotlights": 12
+  },
+  "environmental_context": {
+    "clocks": {
+      "lower_access_failure": {
+        "locations": [
+          "Maintenance Gallery",
+          "Winding Room Ruins",
+          "Lower Platform"
+        ],
+        "actors": [
+          "helen"
+        ],
+        "circumstance": "Damaged lower access under running machinery and remaining load."
+      }
+    },
+    "events": {
+      "yard_arrivals": {
+        "locations": [
+          "Mill Yard"
+        ],
+        "actors": [
+          "voss"
+        ],
+        "circumstance": "Independent arrival of workers and relatives."
+      }
+    }
+  },
+  "pending_morale_choice": true,
+  "drama_dice": true,
+  "demeanor": true,
+  "epistemic_dialogue": true,
+  "dialogue_requires_encounter": true,
+  "relational_continuity": true,
+  "narrative_agreements": true,
+  "crucible_drives": {
+    "helen": {
+      "desires": [
+        {
+          "name": "Duty",
+          "object": "Protect your crew."
+        },
+        {
+          "name": "Fellowship",
+          "object": "Preserve your relationship with Daniel."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "helen-warning",
+          "kind": "secret",
+          "description": "She noticed the floor vibrating and continued work after reassurance; Alice was nearby."
+        },
+        {
+          "id": "helen-rescue",
+          "kind": "lure",
+          "description": "Get crew members out alive, including Alice, without ignoring your own danger."
+        }
+      ]
+    },
+    "merritt": {
+      "desires": [
+        {
+          "name": "Duty",
+          "object": "Treat the injured."
+        },
+        {
+          "name": "Security",
+          "object": "Preserve the mill and your position."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "merritt-deferral",
+          "kind": "secret",
+          "description": "He postponed the inspection and had Daniel's report filed with routine repairs; retained a note on unusual wet growth."
+        },
+        {
+          "id": "merritt-mill",
+          "kind": "lure",
+          "description": "Protect the livelihood of the workers and your position; choose what to disclose."
+        }
+      ]
+    },
+    "voss": {
+      "desires": [
+        {
+          "name": "Duty",
+          "object": "Rescue coworkers."
+        },
+        {
+          "name": "Fellowship",
+          "object": "Protect workers and establish the truth."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "voss-petition",
+          "kind": "secret",
+          "description": "He has organized a petition and heard complaints about the wall; does not know Daniel's report."
+        },
+        {
+          "id": "voss-proof",
+          "kind": "lure",
+          "description": "Secure credible evidence and save coworkers, even through an unexpected alliance."
+        }
+      ]
+    },
+    "vale": {
+      "desires": [
+        {
+          "name": "Compassion",
+          "object": "Protect patients."
+        },
+        {
+          "name": "Duty",
+          "object": "Establish a sound account of the phenomenon."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "vale-care",
+          "kind": "lure",
+          "description": "Treat the injured and prevent inappropriate transport of an unfamiliar specimen if established."
+        }
+      ]
+    }
+  },
+  "crucible_drive_policy": "xp_extreme_v1",
+  "pivoton_experience": "unrestrained_v1"
+}
