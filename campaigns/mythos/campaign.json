@@ -18,7 +18,7 @@
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
-      "designation": "Boothbay Enhanced \u2014 native resource qualification profile",
+      "designation": "Boothbay Enhanced — native resource qualification profile",
       "native_dxd_activation": {
         "drama_dice": true,
         "player_dice_allocation": true,
@@ -81,25 +81,25 @@
     },
     {
       "id": "last-dry-road",
-      "title": "The Last Dry Road \u2014 Walter",
+      "title": "The Last Dry Road — Walter",
       "file": "last-dry-road.json",
       "rules": "last-dry-road-trial.json",
       "status": "trial"
     },
     {
       "id": "last-dry-road-relief",
-      "title": "The Last Dry Road \u2014 Ruth",
+      "title": "The Last Dry Road — Ruth",
       "file": "last-dry-road-relief.json",
       "rules": "last-dry-road-relief-trial.json",
       "status": "trial"
     },
     {
       "id": "boothbay-integrated-s12",
-      "title": "Boothbay (integrated DXD trial) \u2014 12 Spotlights",
+      "title": "Boothbay (integrated DXD trial) — 12 Spotlights",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
-      "designation": "Boothbay Enhanced \u2014 native resource qualification profile \u2014 12 Spotlight trial",
+      "designation": "Boothbay Enhanced — native resource qualification profile — 12 Spotlight trial",
       "native_dxd_activation": {
         "drama_dice": true,
         "player_dice_allocation": true,
@@ -122,11 +122,11 @@
     },
     {
       "id": "boothbay-integrated-s24",
-      "title": "Boothbay (integrated DXD trial) \u2014 24 Spotlights",
+      "title": "Boothbay (integrated DXD trial) — 24 Spotlights",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
-      "designation": "Boothbay Enhanced \u2014 native resource qualification profile \u2014 24 Spotlight trial",
+      "designation": "Boothbay Enhanced — native resource qualification profile — 24 Spotlight trial",
       "native_dxd_activation": {
         "drama_dice": true,
         "player_dice_allocation": true,
@@ -149,11 +149,11 @@
     },
     {
       "id": "boothbay-integrated-s36",
-      "title": "Boothbay (integrated DXD trial) \u2014 36 Spotlights",
+      "title": "Boothbay (integrated DXD trial) — 36 Spotlights",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
-      "designation": "Boothbay Enhanced \u2014 native resource qualification profile \u2014 36 Spotlight trial",
+      "designation": "Boothbay Enhanced — native resource qualification profile — 36 Spotlight trial",
       "native_dxd_activation": {
         "drama_dice": true,
         "player_dice_allocation": true,
@@ -176,43 +176,43 @@
     },
     {
       "id": "ram-island-revised-s24",
-      "title": "The Keeper at Ram Island \u2014 24 Spotlights",
+      "title": "The Keeper at Ram Island — 24 Spotlights",
       "file": "ram-island-revised.json",
       "rules": "ram-island-revised-trial.json",
       "status": "trial",
-      "designation": "The Keeper at Ram Island \u2014 24 Spotlight trial",
+      "designation": "The Keeper at Ram Island — 24 Spotlight trial",
       "spotlight_target": 24
     },
     {
       "id": "castine-revised-s24",
-      "title": "The Salt-Stained Silence \u2014 24 Spotlights",
+      "title": "The Salt-Stained Silence — 24 Spotlights",
       "file": "castine-revised.json",
       "rules": "castine-revised-trial.json",
       "status": "trial",
-      "designation": "The Salt-Stained Silence \u2014 24 Spotlight trial",
+      "designation": "The Salt-Stained Silence — 24 Spotlight trial",
       "spotlight_target": 24
     },
     {
       "id": "last-dry-road-s24",
-      "title": "The Last Dry Road \u2014 Walter \u2014 24 Spotlights",
+      "title": "The Last Dry Road — Walter — 24 Spotlights",
       "file": "last-dry-road.json",
       "rules": "last-dry-road-trial.json",
       "status": "trial",
-      "designation": "The Last Dry Road \u2014 Walter \u2014 24 Spotlight trial",
+      "designation": "The Last Dry Road — Walter — 24 Spotlight trial",
       "spotlight_target": 24
     },
     {
       "id": "last-dry-road-relief-s24",
-      "title": "The Last Dry Road \u2014 Ruth \u2014 24 Spotlights",
+      "title": "The Last Dry Road — Ruth — 24 Spotlights",
       "file": "last-dry-road-relief.json",
       "rules": "last-dry-road-relief-trial.json",
       "status": "trial",
-      "designation": "The Last Dry Road \u2014 Ruth \u2014 24 Spotlight trial",
+      "designation": "The Last Dry Road — Ruth — 24 Spotlight trial",
       "spotlight_target": 24
     },
     {
       "id": "boothbay-integrated-s36-extended",
-      "title": "Boothbay \u2014 extended Story (36 Spotlights)",
+      "title": "Boothbay — extended Story (36 Spotlights)",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -243,7 +243,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-cumulative",
-      "title": "Boothbay \u2014 cumulative Bodypoint qualification",
+      "title": "Boothbay — cumulative Bodypoint qualification",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -275,7 +275,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-responsive",
-      "title": "Boothbay \u2014 consequential response windows",
+      "title": "Boothbay — consequential response windows",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -316,7 +316,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-fear",
-      "title": "Boothbay \u2014 immediate Fear qualification",
+      "title": "Boothbay — immediate Fear qualification",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -364,7 +364,7 @@
     },
     {
       "id": "last-dry-road-s24-dxd-cumulative",
-      "title": "The Last Dry Road \u2014 Walter \u2014 native physical consequences",
+      "title": "The Last Dry Road — Walter — native physical consequences",
       "file": "last-dry-road.json",
       "rules": "last-dry-road-trial.json",
       "status": "trial",
@@ -377,7 +377,7 @@
     },
     {
       "id": "ram-island-revised-s24-dxd-cumulative",
-      "title": "The Keeper at Ram Island \u2014 native physical consequences",
+      "title": "The Keeper at Ram Island — native physical consequences",
       "file": "ram-island-revised.json",
       "rules": "ram-island-revised-trial.json",
       "status": "trial",
@@ -390,7 +390,7 @@
     },
     {
       "id": "castine-revised-s24-dxd-cumulative",
-      "title": "The Salt-Stained Silence \u2014 native physical consequences",
+      "title": "The Salt-Stained Silence — native physical consequences",
       "file": "castine-revised.json",
       "rules": "castine-revised-trial.json",
       "status": "trial",
@@ -403,7 +403,7 @@
     },
     {
       "id": "last-dry-road-relief-s24-dxd-cumulative",
-      "title": "The Last Dry Road \u2014 Ruth \u2014 native physical consequences",
+      "title": "The Last Dry Road — Ruth — native physical consequences",
       "file": "last-dry-road-relief.json",
       "rules": "last-dry-road-relief-trial.json",
       "status": "trial",
@@ -416,7 +416,7 @@
     },
     {
       "id": "last-dry-road-s24-dxd-responsive",
-      "title": "The Last Dry Road \u2014 Walter \u2014 native consequences and response windows",
+      "title": "The Last Dry Road — Walter — native consequences and response windows",
       "file": "last-dry-road.json",
       "rules": "last-dry-road-trial.json",
       "status": "trial",
@@ -433,7 +433,7 @@
     },
     {
       "id": "last-dry-road-relief-s24-dxd-responsive",
-      "title": "The Last Dry Road \u2014 Ruth \u2014 native consequences and response windows",
+      "title": "The Last Dry Road — Ruth — native consequences and response windows",
       "file": "last-dry-road-relief.json",
       "rules": "last-dry-road-relief-trial.json",
       "status": "trial",
@@ -450,7 +450,7 @@
     },
     {
       "id": "ram-island-revised-s24-dxd-responsive",
-      "title": "The Keeper at Ram Island \u2014 native consequences and response windows",
+      "title": "The Keeper at Ram Island — native consequences and response windows",
       "file": "ram-island-revised.json",
       "rules": "ram-island-revised-trial.json",
       "status": "trial",
@@ -467,7 +467,7 @@
     },
     {
       "id": "castine-revised-s24-dxd-responsive",
-      "title": "The Salt-Stained Silence \u2014 native consequences and response windows",
+      "title": "The Salt-Stained Silence — native consequences and response windows",
       "file": "castine-revised.json",
       "rules": "castine-revised-trial.json",
       "status": "trial",
@@ -484,7 +484,7 @@
     },
     {
       "id": "last-dry-road-s24-dxd-fear",
-      "title": "The Last Dry Road \u2014 Walter \u2014 native Fear and Safety",
+      "title": "The Last Dry Road — Walter — native Fear and Safety",
       "file": "last-dry-road.json",
       "rules": "last-dry-road-trial.json",
       "status": "trial",
@@ -507,7 +507,7 @@
     },
     {
       "id": "last-dry-road-relief-s24-dxd-fear",
-      "title": "The Last Dry Road \u2014 Ruth \u2014 native Fear and Safety",
+      "title": "The Last Dry Road — Ruth — native Fear and Safety",
       "file": "last-dry-road-relief.json",
       "rules": "last-dry-road-relief-trial.json",
       "status": "trial",
@@ -530,7 +530,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-crucible",
-      "title": "Boothbay \u2014 high-drama Crucible",
+      "title": "Boothbay — high-drama Crucible",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -772,7 +772,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-crucible-mobile",
-      "title": "Boothbay \u2014 mobile high-drama Crucible",
+      "title": "Boothbay — mobile high-drama Crucible",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -1040,7 +1040,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-crucible-xp",
-      "title": "Boothbay \u2014 XP-driven extreme Crucible",
+      "title": "Boothbay — XP-driven extreme Crucible",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -1309,7 +1309,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-crucible-xp-response",
-      "title": "Boothbay \u2014 XP-driven Crucible with native NPC response",
+      "title": "Boothbay — XP-driven Crucible with native NPC response",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -1594,7 +1594,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-pivoton-extreme",
-      "title": "Boothbay \u2014 Pivoton-centered Extreme",
+      "title": "Boothbay — Pivoton-centered Extreme",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -1880,7 +1880,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-pivoton-pulp",
-      "title": "Boothbay \u2014 Pivoton Extreme / Core tenets",
+      "title": "Boothbay — Pivoton Extreme / Core tenets",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -2166,7 +2166,7 @@
     },
     {
       "id": "boothbay-integrated-s36-dxd-pivoton-unrestrained",
-      "title": "Boothbay \u2014 Unrestrained Pulp Adventure",
+      "title": "Boothbay — Unrestrained Pulp Adventure",
       "file": "boothbay-expanded.json",
       "rules": "boothbay-expanded-trial.json",
       "status": "trial",
@@ -2549,6 +2549,26 @@
           "Hale Home"
         ]
       }
+    },
+    {
+      "id": "the-unflooded-dxd-trial",
+      "title": "The Unflooded — experimental Epic Adventure",
+      "file": "the-unflooded.json",
+      "rules": "the-unflooded-trial.json",
+      "status": "trial",
+      "designation": "Original Fear! v15; 100 advisory Spotlights; two distinct communities, one reviewed physical passage",
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "compulsory_fear": {
+        "safety": {
+          "High Mercy Square": {},
+          "Valley Market": {}
+        },
+        "nervous_all_tests": true
+      },
+      "epistemic_shock": true
     }
   ],
   "setting": "Fear!"
