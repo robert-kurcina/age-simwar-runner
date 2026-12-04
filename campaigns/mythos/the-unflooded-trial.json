@@ -376,7 +376,7 @@
   "setting": "Fear!",
   "resolution": "dxd",
   "dxd": {
-    "provenance": "Eight Major NPCs have source-reviewed Heritage, grant reconciliation, ordinary creation purchase receipts, qualification, language, age Disability and gear in the-unflooded-character-records.json; PC unchanged. Core a7f8ea58798d738dd65af9805a446861331e9138 Books II–IV/VII. Notable Feature bonuses, unsupported specific Disability effects, specialization dice and Wealth remain GM reference rather than claimed native enforcement.",
+    "provenance": "Eight Major NPCs (verified Array C + three +2/three -2 curation; five provisional arrays minimally corrected) have source-reviewed Heritage, grant reconciliation, ordinary creation purchase receipts, qualification, language, age Disability and gear in the-unflooded-character-records.json; PC unchanged. Core a7f8ea58798d738dd65af9805a446861331e9138 Books II–IV/VII. Notable Feature bonuses, unsupported specific Disability effects, specialization dice and Wealth remain GM reference rather than claimed native enforcement.",
     "attributes": {
       "CCA": 6,
       "RCA": 6,
@@ -449,42 +449,42 @@
         "FOR": 9
       },
       "elias": {
-        "CCA": 6,
+        "CCA": 5,
         "RCA": 6,
         "REF": 8,
         "INT": 10,
         "KNO": 11,
         "PRE": 13,
-        "POW": 10,
+        "POW": 11,
         "STR": 7,
         "FOR": 7
       },
       "elsie": {
-        "CCA": 6,
+        "CCA": 5,
         "RCA": 6,
         "REF": 10,
         "INT": 10,
         "KNO": 9,
-        "PRE": 10,
+        "PRE": 11,
         "POW": 10,
         "STR": 7,
         "FOR": 8
       },
       "arthur": {
         "CCA": 7,
-        "RCA": 6,
+        "RCA": 5,
         "REF": 8,
         "INT": 10,
         "KNO": 12,
-        "PRE": 8,
+        "PRE": 9,
         "POW": 10,
         "STR": 8,
         "FOR": 8
       },
       "hester": {
-        "CCA": 6,
+        "CCA": 5,
         "RCA": 6,
-        "REF": 8,
+        "REF": 9,
         "INT": 10,
         "KNO": 11,
         "PRE": 13,
@@ -494,12 +494,12 @@
       },
       "niall": {
         "CCA": 8,
-        "RCA": 7,
+        "RCA": 8,
         "REF": 10,
         "INT": 9,
         "KNO": 9,
         "PRE": 7,
-        "POW": 9,
+        "POW": 8,
         "STR": 9,
         "FOR": 8
       }
@@ -582,13 +582,13 @@
       },
       "elias": {
         "attribute_rolls": {
-          "CCA": 6,
+          "CCA": 5,
           "RCA": 6,
           "REF": 8,
           "INT": 10,
           "KNO": 10,
           "PRE": 12,
-          "POW": 10,
+          "POW": 11,
           "STR": 7,
           "FOR": 7
         },
@@ -601,12 +601,12 @@
       },
       "elsie": {
         "attribute_rolls": {
-          "CCA": 6,
+          "CCA": 5,
           "RCA": 6,
           "REF": 10,
           "INT": 10,
           "KNO": 9,
-          "PRE": 10,
+          "PRE": 11,
           "POW": 10,
           "STR": 7,
           "FOR": 8
@@ -621,11 +621,11 @@
       "arthur": {
         "attribute_rolls": {
           "CCA": 7,
-          "RCA": 6,
+          "RCA": 5,
           "REF": 9,
           "INT": 10,
           "KNO": 10,
-          "PRE": 8,
+          "PRE": 9,
           "POW": 10,
           "STR": 8,
           "FOR": 8
@@ -640,9 +640,9 @@
       },
       "hester": {
         "attribute_rolls": {
-          "CCA": 6,
+          "CCA": 5,
           "RCA": 6,
-          "REF": 8,
+          "REF": 9,
           "INT": 10,
           "KNO": 10,
           "PRE": 12,
@@ -660,12 +660,12 @@
       "niall": {
         "attribute_rolls": {
           "CCA": 8,
-          "RCA": 7,
+          "RCA": 8,
           "REF": 10,
           "INT": 9,
           "KNO": 9,
           "PRE": 7,
-          "POW": 9,
+          "POW": 8,
           "STR": 9,
           "FOR": 8
         },
