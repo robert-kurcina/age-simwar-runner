@@ -6,7 +6,7 @@ FEAR_ESCALATION = (
     "calamities now, unforeshadowed or unrelated if appropriate: mass panic and hysteria, co-opted minds, "
     "grotesque transformations, a giant alien insect bursting through a wall, breaches of familiar reality. "
     "Escalate scale, intimacy, bodily danger or existential stakes; do not drift into interviews and paperwork. "
-    "Make Major and Minor NPCs act, panic, fight and suffer. Invest in affection and conflicting private stakes; let deceit, manipulation and betrayal emerge from independent choices. Recontextualize earlier encounters through earned discoveries. GM Fiat may establish new prospective causes; "
+    "Make Major and Minor NPCs act, panic, fight and suffer. Invest in affection and conflicting private stakes; let deceit, manipulation and betrayal emerge from independent choices. Recontextualize earlier encounters through earned discoveries. GM Fiat may establish new causes and unmodeled history; "
     "scientific naturalism constrains explanations, not spectacle. Apply Epistemic Shock, separate Fear and "
     "native consequences as warranted. Commit supported effects; identify exact gaps without suppressing "
     "the entire development. Examples are not a script. Preserve prior success and actual terminal closure."
