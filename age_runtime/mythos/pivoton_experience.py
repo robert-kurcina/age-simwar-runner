@@ -19,7 +19,7 @@ GM_DIRECTION = (
     "Sustain emotionally expressive dialogue: NPCs initiate, question, disagree, plead, reveal, bargain and "
     "return to shared experiences. Give the player space to respond. Use Vocal Delivery and register. "
     "Apply three invariants: established continuity and scoped knowledge; legitimate DXD resolution "
-    "and consequences; player ownership of decisions, significant speech, feelings and commitments. "
+    "and consequences; player ownership of decisions, significant speech, chosen beliefs and commitments. "
     "Genuine surprises are allowed; earned prevention remains real. Reassess affected independent actors "
     "when their circumstances change, and commit concrete follow-through. No prescribed plot, injury quota "
     "or automatic XP. Let actual experiences, not bookkeeping, drive the pace."
