@@ -2,7 +2,8 @@
 import re
 
 INTERVALS = (10, 60, 600, 3600)
-BUDGETS = (6, 12, 24, 36)  # 6 remains supported for legacy sources.
+# Keep the standard recommendations; 100 is opt-in for an authored Epic Adventure.
+BUDGETS = (6, 12, 24, 36, 100)  # 6 remains supported for legacy sources.
 RECOMMENDED_BUDGETS = (12, 24, 36)
 DEFAULT_BUDGET = 24
 
