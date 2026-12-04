@@ -12,7 +12,7 @@ def _text(value, limit):
         raise ValueError("invalid dialogue text")
     return value.strip()
 
-def conversation_available(state, rules, npc, npc_available):
+def conversation_available(state, rules, npc, npc_available, contact_fact=None):
     """Dialogue requires local presence, and optionally an authored encounter/window."""
     if state["ending"] or state["dxd"].get("activity", {}).get("status") == "asleep":
         return False
@@ -20,7 +20,15 @@ def conversation_available(state, rules, npc, npc_available):
         return False
     if not npc_available(state, rules, {"npc": npc, "location": state["location"]}):
         return False
+    # A GM-reviewed, mutually known local contact is an alternative to a
+    # pre-authored encounter. It conveys no proposition or mechanical benefit.
+    if contact_fact is not None:
+        return _reviewed_contact(state, rules, npc, contact_fact)
     if not rules.get("dialogue_requires_encounter"):
+        return True
+    if any(e.get("contact_fact") and e["turn"] == state["turn"]
+           and e["location"] == state["location"] and {e["speaker"], e["listener"]} == {"pc", npc}
+           and _reviewed_contact(state, rules, npc, e["contact_fact"]) for e in state.get("dialogue", [])):
         return True
     if not state["npcs"][npc]["encounters"]:
         return False
@@ -30,16 +38,26 @@ def conversation_available(state, rules, npc, npc_available):
                for a in rules["actions"])
 
 
+def _reviewed_contact(state, rules, npc, fid):
+    if not rules.get("narrative_establishment") or not isinstance(fid, str):
+        return False
+    from age_runtime.mythos import gm_facts
+    return any(f["id"] == fid and "superseded_by" not in f
+               and f["location"] == state["location"] and f["turn"] == state["turn"]
+               and {"pc", npc} <= set(f["known_by"]) for f in gm_facts.projection(state))
+
+
 def record(state, rules, request, npc_available):
     if not rules.get("epistemic_dialogue") or state["ending"] or state["dxd"].get("activity", {}).get("status") == "asleep":
         raise ValueError("dialogue unavailable")
     required = {"npc", "speaker", "claim", "stance", "intent"}
-    if not isinstance(request, dict) or not required <= set(request) or set(request) - required - {"proposition", "asserts", "listener_stance", "reaction", "relay"}:
+    if not isinstance(request, dict) or not required <= set(request) or set(request) - required - {"proposition", "asserts", "listener_stance", "reaction", "relay", "contact_fact"}:
         raise ValueError("invalid dialogue fields")
     npc, speaker = request["npc"], request["speaker"]
     if not isinstance(npc, str) or npc not in state["npcs"] or speaker not in ("pc", npc):
         raise ValueError("invalid dialogue participants")
-    if not conversation_available(state, rules, npc, npc_available):
+    if ("contact_fact" in request and not isinstance(request["contact_fact"], str)) or not conversation_available(
+            state, rules, npc, npc_available, request.get("contact_fact")):
         raise ValueError("dialogue participant not present or encounter unavailable")
     claim = _text(request["claim"], 400)
     stance, intent = request["stance"], request["intent"]
@@ -58,6 +76,8 @@ def record(state, rules, request, npc_available):
              "location": state["location"], "speaker": speaker,
              "listener": npc if speaker == "pc" else "pc", "claim": claim,
              "speaker_stance": stance, "speaker_intent": intent}
+    if "contact_fact" in request:
+        entry["contact_fact"] = request["contact_fact"]
     linked = "proposition" in request or "asserts" in request or "listener_stance" in request
     if linked:
         pid = request.get("proposition")
