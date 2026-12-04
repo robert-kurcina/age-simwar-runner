@@ -62,6 +62,8 @@ Origin Frame O and neighboring Frame U diverged historically before 1913; no fix
 
 Events after opening are opportunities and anticipated ordinary schedules. NPCs can revise intentions, depart, negotiate or respond to facts. Keep dated native notices separate from claims of completed transactions.
 
+**Character Records:** [Major and Minor DXD roster](narrative-the-unflooded-characters.md); GM-private numeric creation audit and abbreviated Minor NPC profiles in the linked scenario data.
+
 ## Eight Major NPCs
 
 Each has two Desires, an actor-local Secret and Lure, an ordinary occupation, recognizable speech and independent agency. Initial relationships are provisional Demeanor, not guaranteed cooperation. A counterpart is not interchangeable with anyone from the origin. Full native profiles are separate; no actor automatically sees other actors' private knowledge.
