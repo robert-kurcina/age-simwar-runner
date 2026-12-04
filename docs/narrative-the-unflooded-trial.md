@@ -41,6 +41,10 @@ Apply the existing [Selective Simulation Fidelity doctrine](narrative-selective-
 
 No NPC daily routine events or schedule are required merely because a character has a CRS, is Major, or exists in the roster. Absence of simulation is not absence of activity, and does not establish safe rest. Avoid periodic reviews of every dormant actor; request GM clarification only for consequential inconsistencies. The premature passage action label and renewed dialogue contact after elapsed actions remain recorded defects, separate from this repair. Do not hold Epic play for broad semantic validation, generic population simulation or dedicated endurance infrastructure.
 
+### Local qualification and actual resumption point
+
+The selective temporal and bounded reconciliation implementation is locally qualified; see [the measured implementation and replay evidence](narrative-selective-npc-time.md#p03p05--bounded-reconciliation-and-versioned-epic-branch). The separate `the-unflooded-dxd-selective` profile preserves the original source. First Concern divergence at operation 33 overnight. Matched-choice replay of all 240 requests is diagnostic only. Retain the original S31 and pre-overnight S4 branch; after review, resume actual gameplay from the revised S18/op144 checkpoint, before the explicit exhaustion-dependent claim at operation 146. Reconsider Niall's situation and independent rescue behavior; do not force the old outcome. New CI pending. No requirement to reconcile ordinary offscreen life when no meaningful consequence depends on it.
+
 ## P1 — experiential play and comparison
 
 The first AGE trajectory has started and reached Spotlight 31. Resume the qualified branch following the P0 amendment. One primary Epic trajectory first, retaining actual GM/player transcript and AGE receipts as appropriate. Follow actual commitments, relationships, new predicaments, contrasting environments, NPC initiatives, irreversible consequences and earned closure. Do not force a trajectory through prepared content or 100 Spotlights. If actual play concludes early, preserve it and review whether premise afforded enough open developments.
