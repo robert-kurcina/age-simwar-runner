@@ -10,6 +10,10 @@ Scenario source and trial configuration register the nine human profiles (one PC
 
 Character sheets: pinned Core a7f8ea58798d738dd65af9805a446861331e9138 Books III/IV, curated 76-point raw Attributes; age adjustments (Mature KNO/PRE +1; Middle Age REF -1, KNO +2 and derived MOV adjustment); explicit body dimensions; Trade/Profession packages, age Virtuosities, provisional professional rank 2. No full starting Skillpoint, Disability, Wealth, credentials or equipment audit. Actual skill/authority and possession matter. Daniel has not agreed to an optional Secret; no culpability, debt or obligation imposed. His ordinary clothing and notebook are present; field tools and NPC property require actual access. O and U are distinct local Frame histories, not origin rewritten. Pinned Fear! Book I 9ec91f875c10034f115a8dcb2735a2847a7bd662 and SH44SER traversal doctrine d326c7f41646e9ffd3971af8fd41dd3f7955f8e4. The physical aperture is a provisional original local phenomenon, not new universal lore or an assertion of known gate technology.
 
+### Expanded NPC preparation (v15)
+
+See [DXD roster](narrative-the-unflooded-characters.md). Eight Major NPC records now include curated valid Array C traces, Heritage, actual Skillpoint purchase receipts, qualified Trade Ranks, language, Social Rank, Wealth, age Disabilities and gear/access. Twenty-two Minor NPC references use the Core base-seven procedure with individual adjustments. This supersedes the initial provisional NPC-only profile description above; Daniel remains unchanged. Not every recorded Character Record property is natively enforced. CI qualification of this new revision is pending.
+
 ## P0 — admission and focused qualification
 
 - Initialize and verify native baseline, PC and all eight NPC physical pools, body/profile consistency, start, 100 target and ordinary pacing recommendations.
