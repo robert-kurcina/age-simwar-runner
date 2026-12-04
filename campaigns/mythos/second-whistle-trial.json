@@ -167,7 +167,7 @@
     },
     {
       "id": "inspect_report",
-      "label": "Examine the mill maintenance records",
+      "label": "Press the manager for access to the maintenance records",
       "location": "Mill Office",
       "minutes": 3,
       "interval_seconds": 60,
@@ -175,7 +175,6 @@
       "npc": "merritt",
       "test": {
         "attribute": "PRE",
-        "skill": "Persuade",
         "tn": 7,
         "significance": "important",
         "decision": true,

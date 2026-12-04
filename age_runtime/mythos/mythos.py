@@ -2044,6 +2044,17 @@ def gm_context(state, *, compact=False):
             "Use Hybrid Combat for pivotal strikes or Damage. Commit supported resolved consequences; identify any missing native effect explicitly. "
             "Inspect actual result and interruptions; see GM protocol."
         )
+    if rules.get("narrative_establishment") and not state["ending"]:
+        if rules.get("npc_travel"):
+            packet["referee"]["reviewed_npc_route_authority"] = (
+                "npc_travel may additionally supply route_fact and route_nodes together: a current "
+                "actor-known fact at the origin establishing actual access knowledge and exact authored "
+                "ordered path. Actual gates/time and later closure are checked; no automatic PC knowledge.")
+        if rules.get("epistemic_dialogue"):
+            packet["referee"]["reviewed_contact_authority"] = (
+                "For spontaneous co-located available Major NPC contact, establish a current mutual local "
+                "fact and include contact_fact in dialogue; same-turn replies can use it. No automatic "
+                "proposition, relationship effect or XP. Later turns review contact anew if needed.")
     if rules.get("epistemic_shock") and not state["ending"]:
         from age_runtime.mythos import epistemic_shock
         packet["referee"]["epistemic_shock_authority"] = epistemic_shock.GUIDANCE
