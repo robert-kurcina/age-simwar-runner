@@ -38,6 +38,10 @@ def resolve(state, rules, action, digest):
     fear_penalty = (1 if rules.get("compulsory_fear") and pc["morale"]["fear"] == 1
                     and (spec.get("decision", False) or rules["compulsory_fear"].get("nervous_all_tests")) else 0)
     condition += fear_penalty
+    from age_runtime.mythos import epistemic_shock
+    temporary = epistemic_shock.status(state)
+    if temporary.get("status") in ("Fazed", "Stunned"):
+        condition += 1
     if "injury" in pc:
         condition += dxd_injury.penalty_dice(pc["injury"])
     physical = dxd_physical_disability.penalties(pc.get("injury", {}), spec)

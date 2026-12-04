@@ -2472,6 +2472,30 @@
         },
         "nervous_all_tests": true
       }
+    },
+    {
+      "id": "second-whistle-dxd-epistemic",
+      "title": "The Second Whistle — Epistemic Shock trial",
+      "file": "second-whistle.json",
+      "rules": "second-whistle-trial.json",
+      "status": "trial",
+      "designation": "Sole active experiential trial; Core #242 bounded narrative activation",
+      "spotlight_target": 12,
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "clock_response_windows": [
+        "lower_access_failure"
+      ],
+      "compulsory_fear": {
+        "safety": {
+          "Mill Yard": {},
+          "Clinic": {}
+        },
+        "nervous_all_tests": true
+      },
+      "epistemic_shock": true
     }
   ],
   "setting": "Fear!"
