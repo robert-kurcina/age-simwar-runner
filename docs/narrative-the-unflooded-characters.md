@@ -46,7 +46,7 @@ female, Human, 43 (Mature); Urban / Established / Scholarly. Educated in a nearb
 
 ### Elias Fenwick — Bureaucrat / Administrator, Rank 4
 male, Human, 51 (Mature); Urban / Established / Merchant. Raised in a small business household; accounting and public-works administration training, appointed local supervisor.
-**Attributes:** CCA 6, RCA 6, REF 8, INT 10, KNO 11, PRE 13, POW 10, STR 7, FOR 7. Stature 50, Build 52.
+**Attributes:** CCA 5, RCA 6, REF 8, INT 10, KNO 11, PRE 13, POW 11, STR 7, FOR 7. Stature 50, Build 52.
 **Skills:** Navigation 2; Suss 3; Barter 3; Gossip 1; Service 1; Read 3; History 2; Maths 1; Reasoning 2; Politics 3; Wares 3; Domus 2; §Commerce 1; Office 4; Leadership 3; Persuade 3; Investigate 2; Manners 2. Office: Administration; History/Politics: Mercy Basin region; Wares: supplies; Domus: family business; §Commerce elective Wares; no automatic control over records or funds.
 **Virtuosities:** v-Focused 1, v-Steadfast 1. **Disability:** [Doubt] 1. Difficulty trusting unsupervised colleagues outside his familiar group; apply actual listed restrictions and penalties only.
 **Personality:** Charismatic Speaker; Courteous, status-conscious, exact; Deep crease beside his mouth. Tragedy: Fear of another infrastructure failure.
@@ -55,7 +55,7 @@ male, Human, 51 (Mature); Urban / Established / Merchant. Raised in a small busi
 
 ### Elsie Rook — Bureaucrat / Clerk, Rank 3
 female, Human, 24 (Adult); Aquatic / Working / Crafting. Raised beside the unflooded river in Arthur's household; helped repair equipment and learned mill accounts.
-**Attributes:** CCA 6, RCA 6, REF 10, INT 10, KNO 9, PRE 10, POW 10, STR 7, FOR 8. Stature 46, Build 46.
+**Attributes:** CCA 5, RCA 6, REF 10, INT 10, KNO 9, PRE 11, POW 10, STR 7, FOR 8. Stature 46, Build 46.
 **Skills:** Swim 2; Navigation 3; Fishing 2; Steer 2; Barter 3; Read 3; Suss 3; Labor 2; Gossip 1; Craft 3; Domus 2; Office 3; History 1; Reasoning 1; Maths 2; Investigate 2; Persuade 2. Office: Administration; Craft: household repair; Steer: river boats; Navigation: local river; Read/Language: English.
 **Virtuosities:** None. **Disability:** [Poor Shot] 1. Reduced depth perception from childhood eye injury; actual ranged attack penalty, not an explanation of her identity or ability to read.
 **Personality:** Graceful; Direct, curious and independently minded; Small pale mark below left eye. Tragedy: Death of her brother in 1925.
@@ -64,7 +64,7 @@ female, Human, 24 (Adult); Aquatic / Working / Crafting. Raised beside the unflo
 
 ### Arthur Rook — Artisan / Electrician, Rank 4
 male, Human, 58 (Middle Age); Highlands / Working / Crafting. Raised among valley builders; spent decades in electrical and mill maintenance, now retired.
-**Attributes:** CCA 7, RCA 6, REF 8, INT 10, KNO 12, PRE 8, POW 10, STR 8, FOR 8. Stature 50, Build 51.
+**Attributes:** CCA 7, RCA 5, REF 8, INT 10, KNO 12, PRE 9, POW 10, STR 8, FOR 8. Stature 50, Build 51.
 **Skills:** Climb 2; Surefooted 1; Mountaineering 1; Navigation 1; Forage 1; Barter 3; Read 1; Suss 2; Labor 3; Gossip 1; Craft 5; Domus 2; Design 3; Wares 1; Maths 3; Engineer 4; Teach 2; Reasoning 1. Engineer: Electrical; Craft: electrical fittings; Design: workshop plans; Labor: repair work; Read: English.
 **Virtuosities:** v-Focused 1, v-Steadfast 1. **Disability:** [Feeble] 1. Old shoulder injury, reduce Endurance by 1 and conditional −1 on sustained overhead lifting; no native automatic Endurance reduction asserted.
 **Personality:** Very Fit; Affectionate, impatient with unfamiliar tools; Old burn mark on forearm. Tragedy: Death of his son in 1925.
@@ -73,7 +73,7 @@ male, Human, 58 (Middle Age); Highlands / Working / Crafting. Raised among valle
 
 ### Hester Cale — Bureaucrat / Administrator, Rank 4
 female, Human, 43 (Mature); Urban / Established / Merchant. Raised in a valley trading household; learned accounts and supply management, then cooperative administration.
-**Attributes:** CCA 6, RCA 6, REF 8, INT 10, KNO 11, PRE 13, POW 9, STR 7, FOR 8. Stature 47, Build 49.
+**Attributes:** CCA 5, RCA 6, REF 9, INT 10, KNO 11, PRE 13, POW 9, STR 7, FOR 8. Stature 47, Build 49.
 **Skills:** Navigation 2; Suss 3; Barter 3; Gossip 1; Service 1; Read 3; History 2; Maths 2; Reasoning 2; Politics 3; Wares 3; Domus 2; §Commerce 1; Office 4; Leadership 3; Persuade 3; Investigate 2. Office: Administration; History/Politics: Low Mercy; Wares: household provisions; §Commerce elective Wares.
 **Virtuosities:** v-Steadfast 1. **Disability:** [Stubborn] 1. Distracted Group Actions may stall while she insists on her procedure; actual INT escape Test available.
 **Personality:** Centered; Decisive and resource-conscious; Two chipped front teeth. Tragedy: Earlier shortage of essential supplies.
@@ -82,7 +82,7 @@ female, Human, 43 (Mature); Urban / Established / Merchant. Raised in a valley t
 
 ### Niall Dane — Artisan / Mechanic, Rank 4
 male, Human, 34 (Adult); Wetlands / Working / Crafting. Grew up around the valley reedbanks and mill, received supervised mechanical training and practical sluice work.
-**Attributes:** CCA 8, RCA 7, REF 10, INT 9, KNO 9, PRE 7, POW 9, STR 9, FOR 8. Stature 51, Build 51.
+**Attributes:** CCA 8, RCA 8, REF 10, INT 9, KNO 9, PRE 7, POW 8, STR 9, FOR 8. Stature 51, Build 51.
 **Skills:** Survival 2; Surefooted 1; Navigation 1; Fishing 2; Steer 1; Barter 3; Read 2; Suss 2; Labor 3; Gossip 1; Craft 4; Domus 2; Design 3; Wares 1; Maths 1; Engineer 4; Science 2; Swim 1. Engineer: Mechanical; Craft: mill maintenance; Survival: wetland; Steer: local boat; Science: Materials; Read: English.
 **Virtuosities:** v-Infatigible 1. **Disability:** [Lumbering] 1. Old knee injury affects Melee/Maneuver Initiative and Agility; not a generic movement or Engineer penalty.
 **Personality:** Danger Appraisal; Inventive and eager for recognition; A missing corner of a fingernail. Tragedy: Failed maintenance rescue; details open.
@@ -120,4 +120,4 @@ All 22 use the Core Minor NPC method: base seven for nine raw Attributes, modest
 
 ## Review boundaries
 
-Original Major raw scores are retained; they sum to 76 but their exact Array and six adjustments are not recorded. Conditional Notable Features were curated, not rolled four times, and are not silently applied to permanent Attributes; source exact applicability remains GM responsibility. Age-derived Disability Traits are recorded; no compensation was taken. Native intrinsic Psychology floors are supported for recognized traits, not complete Disability enforcement; [Feeble] and [Lumbering] need manual effects where relevant. Arthur's actual Middle Age Body −1 and MOV −1 are now reflected in the native inputs. Broad skill specialization/elective effects and historical assets/financial transactions require actual adjudication. Optional language proficiency and any unused Skillpoints remain recorded, not automatically awarded as runtime XP. This is a substantially completed curated creation pass, not a claim of full dxd-chargen schema export or every Core feature enforced.
+All eight Major raw arrays are now explicitly constructed from Array C with exactly three +2 and three −2 adjustments. Three prior arrays were reproducible; five were corrected by minimal changes to non-INT/KNO scores before gameplay. Original provisional raw values remain in the audit. These are curated reconstruction choices, not recovered historical rolls. Conditional Notable Features were curated, not rolled four times, and are not silently applied to permanent Attributes; source exact applicability remains GM responsibility. Age-derived Disability Traits are recorded; no compensation was taken. Native intrinsic Psychology floors are supported for recognized traits, not complete Disability enforcement; [Feeble] and [Lumbering] need manual effects where relevant. Arthur's actual Middle Age Body −1 and MOV −1 are now reflected in the native inputs. Broad skill specialization/elective effects and historical assets/financial transactions require actual adjudication. Optional language proficiency and any unused Skillpoints remain recorded, not automatically awarded as runtime XP. This is a substantially completed curated creation pass, not a claim of full dxd-chargen schema export or every Core feature enforced.
