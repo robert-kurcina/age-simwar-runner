@@ -78,3 +78,63 @@ Recommended next: a contrasting original Fear! premise with a consequential cont
 ## Author-directed correction — escalate after comprehension
 
 The author rejects the inference that the initial organism's comprehensibility requires a different premise. The GM should foil the new sense of security and escalate horror with fantastic independent events: mass hysteria, co-opted minds, or even a giant alien insect suddenly breaking through a wall. The initial Resonant Lace's established abilities remain intact; a new entity or mechanism is allowed rather than retroactively granting it powers. The new active Fear! unrestrained runtime mandate takes precedence over old moderation advice. Existing creative Fiat, native adjudication, and records suffice to begin; no new escalation algorithm, species canon, required event list or quotas. The next trial is a fresh run or explicit alternate branch from the verified seven-Spotlight prefix, preserving the completed run unchanged. Compare later lived experience, NPC consequences, dramatic surprise, new Revelations, actual fear/injury, choices and earned outcomes; no minimum required damage. The first run's ratings remain retrospective judgments, not evidence that the initial premise is incapable of escalation. The examples are illustrative, not a script; the GM selects new developments in response to actual play. Prompt regressions verify private scope and nonmutation, not improved horror. No new playthrough performed in this change.
+
+## Escalated alternate continuation — matched prefix (2026-12-03 Pacific)
+
+### Provenance and method
+
+PR #658 merged at `e7e54800f4e07f152c47c992d3c98f454b2fbd92`, tree `19dcf99e86d08b55ebd9fb096f4d54e0f58c4236`. Main Tests 47255959417 and Chat runtime bundle 47255959257 completed successfully. At initial execution, use the already verified #657 synthetic-merge bundle with the four exact #658 tested runtime/test blob changes; subsequently retrieve main artifact 15805530158, check inner SHA256 and recorded revision, extract afresh, and verify both checkpoints. Runtime code matches merged tree; restore only the original pre-report-fix Second Whistle configuration from the earlier evidence archive for compatible source identity. No scenario configuration, mechanics or existing checkpoint changed in the repository. The alternate terminal history's first 97 entries exactly equal the preserved seven-Spotlight prefix. Seed 42; same prior circumstances, not a fresh opening or identical dice sequence after divergence. Actual native Python requests were executed and checkpoint replay verified throughout. Same conversation model supplied GM, PC and separate actor-local role perspectives; actor intentions collected through actual Crucible packets. No independent model processes, human UAT or independent literary rating.
+
+### Alternate narrative
+
+| Spotlight | Committed development | Stress at end |
+|---|---|---:|
+| 8 Helen cannot stop speaking | Helen and two clinic attendants simultaneously utter the unfamiliar sentence “The door has opened inside us.” Helen attempts to stop and describes the loss of control. Separate prospective extraordinary interference (not Lace sound reproduction); underlying mechanism unresolved. +20 Stress, Distracted (5 Seconds proxy), +20 XP; Helen and Vale each +6 emotional Stress. | 62 |
+| 9 The crowd loses control | Screams outside clinic; yard crowd flees, abandons possessions and repeats rumors. Voss attempts to clear families. Daniel sees an enormous unfamiliar arthropod force itself through the office's interior wall while Merritt calls for help. +6 ordinary Stress; failed Shock/Horrifying +5 Stress. | 73 |
+| 10 Return to the office | Daniel elects to attempt rescue despite failed Bravery/Risk (+6 Stress, one Fear). In office, Merritt trapped. One Favor spent on REF/Athletics avoidance of failed flooring, TN=10, decision=false (physical reflex). Failure by two leads to actual native fall; 3 Bodypoint loss, 9 HP loss, failed Alert. Merritt calls for Voss; Voss's independently scheduled trip reaches office during 200 Seconds of unconsciousness. | 79 |
+| 11 The same words | Daniel wakes. Voss and another worker free Merritt by shifting the desk (qualitative GM adjudication, not native NPC Test). Merritt involuntarily speaks the same unfamiliar sentence despite having been in the office at the clinic incident. Material new implication of interference reaching another location: +10 Stress, Fazed, +30 XP differential to the 50 tier of the second Revelation root. Independent Fear/Injury Test fails, +5 Stress, Fear rises from 1 to 2 (Disordered). Native options restrict Daniel to withdrawal to Safety. He reaches the yard; Fear clears, Stress remains. | 94 |
+| 12 Leave before it happens again | Daniel returns to clinic, accepts Vale's assessment and 10 Minutes of safe rest (8 Stress recovered, HP restored but no Bodypoint healing), and voluntarily departs with Helen. Alice remains in Vale's care, Voss keeps people outside, Merritt's report remains inaccessible. No confirmed containment, complete casualty census or explanation of the new interference or arthropod. | 86 |
+
+The synchronized utterance and its later recurrence are GM-established local evidence and actor experiences. The private original interference fact commits involuntary speech only; full mind control, infection, technology, provenance and causal relation to the arthropod remain unresolved. The second event expands the demonstrated phenomenon without assigning a Power to the Lace, introducing canonical species, or establishing compulsory PC speech. The giant arthropod is an unnamed provisional encounter, not a stat block or an independently resolved combat opponent. The creature's entry is GM Fiat, the actual failed avoidance/fall and Alert are native results. Clinic and yard remained reviewed Safety for physical peril, so the dangerous breach occurred within the office and was visible from the yard. Panic was qualitative crowd conduct, not a psychiatric diagnosis. This is an honest restriction of the current reviewed Safety profile; a genuinely new hazard inside a fixed Safety node would need an explicit state/authority review. No native dynamic Safety support claimed.
+
+### Native comparison
+
+| Measure | Original | Escalated |
+|---|---:|---:|
+| Spotlights | 12 | 12 |
+| Elapsed fictional time | 1h20m49s | 59m |
+| Mechanical turns | 28 | 32 |
+| Accepted history entries | 168 | 190 |
+| Dialogue claims | 38 | 55 |
+| NPC journeys | 13 | 12 |
+| PC Tests passed / total (excluding Alert) | 5/8 | 3/9 |
+| Peak Stress | 43 | 94 |
+| Final Stress | 33 | 86 |
+| Final Weariness | 4 | 10 |
+| Peak Fear | 1 | 2 |
+| Final Fear | 0 | 0 |
+| Final HP | 18/18 | 18/18 |
+| Final BP | 12/12 | 9/12 |
+| Unconscious duration | 0 | 200 Seconds |
+| Total XP | 70 | 130 |
+| Epistemic Shock XP | 20 | 70 |
+| Ending | depart | depart |
+
+Actual fall receipt: net reviewed Height Index -5, attentive, Momentum 7, 1D=5, Damage 12, effective HP 9, lost HP 9, half-HP Injury +1, net Bodypoint loss 3, Delay due 3, effective-zero Stun Alert failed by two. No precise wound location, armor effect or full Technical Combat resolution claimed. Native unconsciousness state changed and actual await_assistance interval ended after 200 Seconds. No additional Danger/Bodypoint loss charged for this fall. Distinct Shock, Bravery and Fear Tests all failed (margins -5/-6/-5, one Degree of Failure each) and each earned 10 Challenge XP; failed physical avoidance had no Degree of Failure and earned none. No Heroism XP for a failed rescue. New Revelation root has +20 then +10, XP +20 then +30; old root's 20 XP retained. No separate Fear contribution to either Revelation award. Peak 10 Degrees of Stress, final 9, with Resilience 9. Final NPC Stress (original / alternate): Helen 9/15, Merritt 3/15, Voss 0/9, Vale 0/6. Same Demeanor values as at shared prefix; no blanket relationship bonuses or automatic Disability.
+
+### Critical evaluation and priorities
+
+The same initial premise demonstrably allows a much more adverse and fantastic second half. The active instruction is adequate to support this authored contrast without another scenario generator, new Denizen catalogue or new mechanical subsystem. It is not an isolated causal test of prompt efficacy: the author explicitly requested examples of mass hysteria, co-opted minds and a giant alien insect, and the same model chose this branch; no blinded independent model/player comparison. More Stress, injury, XP or failures are not a proxy for enjoyment. The higher stakes and unresolved loss of agency make this a stronger horror trajectory by qualitative assessment, but the absence of native consequences for NPC physical harm and the compressed treatment of time/dialogue remain limitations.
+
+Concrete review items:
+- Native high Stress is counted and decision penalties accrue, but dxd_conditions.describe collapses all three-plus Degrees into “Emotionally distressed”; this does not communicate the Core's Unhinged and Regress role-playing Hooks. Daniel remained relatively purposeful at 8–10 Degrees; qualify player-facing portrayal, not automatic forced actions, arbitrary caps or Disabilities. Core Book VII defines these as role-playing Hooks and per-Degree decision hindrance. 
+- Actual Distracted recovery and Fazed receipts worked. Shock failure recorded two hesitation_combat_turns, fall recorded Delay due 3 and failed Alert. No full narrative initiative/technical combat handling of these temporary effects was qualified; do not claim all tactical consequences were applied. Acute 30+ Epistemic Shock not exercised in play (the second +10 is cumulative XP, not acute Stunned).
+- Native Fear withdrawal worked in the office and cleared at the yard. Fixed Safety assumptions constrained where sudden alien danger could occur. Review how to represent an actual new threat at a previously safe node if an independent trial needs it; do not simply bypass Safety or turn every rest into danger.
+- Major NPC Stress advanced through existing bounded emotional episodes; there was no native NPC Epistemic Shock or physical wound resolution. Voss's travel was native, desk release and other assistance were GM-established circumstances. Keep those distinctions.
+- Trial used original source configuration to match prefix, not current corrected report binding. Original ending is unchanged; Thomas's rescue in the original branch is not established in this alternate branch. The alternative ends because Daniel chose to leave, not because a mechanical quota was fulfilled. No new canon or change to rules.
+
+Next: use this verified matched-prefix comparison as baseline for an independent-role/actual player trial under the concise genre mandate; measure enjoyment and character-driven adversity rather than quotas. Review concrete limitations above in order of demonstrated player-facing need, and make narrow changes only where actual native source or execution warrants. Defer additional species, new adventure and more prompt restructuring until such a trial justifies them.
+
+### Replay evidence
+
+Operator-delivered alternate evidence ZIP includes verified exact merged main runner-source.zip, original scenario overlay, prefix, alternate terminal checkpoint, operation JSONL and verification instructions. Prefix SHA256 `9a6b559c4dec90328c831d8bc8bb772b8d968594a1069cd4a2bd519a40471f2a`; alternate terminal SHA256 `9a6c4c34a945b21fa9645902d7cf30cfe1d07549b4676ecd368ac8a3448eb649`; main inner source SHA256 `12aaa408fcf0a5781b8902ee20a62491c0685f18d6e58fbe954da99a9135fec7`. Fresh-process verification against exact merged main source with original scenario overlay succeeded for both checkpoints; outer archive contents checked. Private evidence is not published in the repository. No new engine implementation or test suite claimed for this documentation increment.
