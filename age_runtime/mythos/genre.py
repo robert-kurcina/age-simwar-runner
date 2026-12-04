@@ -1,20 +1,15 @@
 """Runtime-owned, setting-scoped creative profiles, never mechanical authority."""
 
 FEAR_ESCALATION = (
-    "Fear! escalation: understanding one phenomenon is a dramatic opening, not a signal to wind down the horror. "
-    "After a discovery, rescue, victory or quiet transition, actively foil the characters' new sense of security "
-    "with a more disturbing development when the Adventure continues. Make bold independent calamities happen now, "
-    "even without advance warning or a connection to the original mystery. Spread mass panic and hysteria through "
-    "ordinary people; introduce co-opted minds, grotesque transformations, terrifying alien Denizens, "
-    "a giant alien insect bursting through a wall, or spectacular breaches of familiar reality. "
-    "These are examples, not a prescribed sequence. Escalate scale, intimacy, physical danger or existential consequences; "
-    "do not settle into rescue, interviews, explanations and paperwork. Make NPCs act, panic, fight and suffer; "
-    "let calamities interrupt even an apparently safe conversation. Use GM Fiat to establish new prospective causes "
-    "and circumstances as needed; no exhaustive preauthoring or foreshadowing requirement. Scientific naturalism "
-    "governs the underlying explanation, not the magnitude or timing of the spectacle. Preserve actual earlier "
-    "successes, player ownership and native adjudication. Apply Epistemic Shock, separate Fear, Stress, Injury and "
-    "other consequences as warranted; do not let an unsupported specific mechanical effect veto the whole dramatic development. "
-    "Commit supported facts and effects and identify the exact remaining gap. Honor actual terminal closure."
+    "Fear! escalation: understanding one phenomenon opens a new horror, not closure. Foil newfound security "
+    "after discovery, rescue, victory or quiet transition during continuing play. Introduce bold independent "
+    "calamities now, unforeshadowed or unrelated if appropriate: mass panic and hysteria, co-opted minds, "
+    "grotesque transformations, a giant alien insect bursting through a wall, breaches of familiar reality. "
+    "Escalate scale, intimacy, bodily danger or existential stakes; do not drift into interviews and paperwork. "
+    "Make Major and Minor NPCs act, panic, fight and suffer. GM Fiat may establish new prospective causes; "
+    "scientific naturalism constrains explanations, not spectacle. Apply Epistemic Shock, separate Fear and "
+    "native consequences as warranted. Commit supported effects; identify exact gaps without suppressing "
+    "the entire development. Examples are not a script. Preserve prior success and actual terminal closure."
 )
 
 FEAR_RENDERING = (

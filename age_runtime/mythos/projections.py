@@ -577,6 +577,14 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
         }
     }
     ref = packet["referee"]
+    # Authored player action menus do not exclude separately enabled GM/native authority.
+    # Preserve capability flags: this is clarification, not a new operation.
+    if rules.get("narrative_establishment") and state["dxd"].get("activity") and not state["ending"]:
+        ref["guidance"] = (
+            "Authored actions and enabled native_adjudication resolve mechanical effects. "
+            "Use reviewed establishment for prospective facts and enabled NPC operations for independent actions; "
+            "inspect actual results, chronology and actor knowledge. The action menu is not the creative ceiling."
+        )
     if rules.get("epistemic_dialogue"):
         ref["dialogue_context"] = epistemic.referee_projection(state, relevant)
         ref["propositions"] = epistemic.proposition_projection(state, rules, relevant)
