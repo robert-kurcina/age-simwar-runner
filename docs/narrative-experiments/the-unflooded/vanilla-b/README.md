@@ -25,4 +25,4 @@ c9b9203e721f1654e44e7786cbe61ba3a0a10b66b716247f9a522f53dff01038  the-unflooded-
 e049a8459853ca7132da5bb8cf0715a5515c20efcf821933fbe5cd4afdbb2dcf  the-unflooded-vanilla-b-s100.zip
 ```
 
-Final HP16/16 BP12/12 Injury0 Stress0 (peak22) Fear0 Weariness0 XP20; fictional Aug 23 18:00 to Sep 12 09:10, 19d15h10m. Voluntary departure. Do not mistake narrative divergence from [Arm C](../README.md) for error. Actual inference context/tokens/latency unmeasured. Retrospective assessment follows; keep original evidence frozen, never feed to fresh GM/player.
+Final HP16/16 BP12/12 Injury0 Stress0 (peak22) Fear0 Weariness0 XP20; fictional Aug 23 18:00 to Sep 12 09:10, 19d15h10m. Voluntary departure. Do not mistake narrative divergence from [Arm C](../README.md) for error. Actual inference context/tokens/latency unmeasured. See [retrospective B/C continuity review](../vanilla-b-c-continuity-review.md). Keep original evidence frozen, never feed to fresh GM/player.
