@@ -1,0 +1,87 @@
+{
+  "story_config": {
+    "title": "The Second Whistle",
+    "version": "v13-original-trial-1",
+    "setting": {
+      "time_period": "1927",
+      "date_range": "October 24, 1927 (fictional date)",
+      "location": "Bellwether, fictional New England mill town",
+      "atmosphere": "Industrial calamity, family jeopardy, extraordinary acoustic horror, contested responsibility."
+    },
+    "protagonist": {
+      "role": "Maintenance foreman",
+      "background": "Daniel Rook, 34, has worked at the mill for eleven years. His sister Helen works in the winding room. His maintenance warning was deferred. The player owns Daniel's feelings, commitments and decisions.",
+      "starting_inventory": [
+        "Work gloves"
+      ],
+      "default_attributes": {},
+      "default_traits": {}
+    },
+    "antagonists": {
+      "primary_threat": "Resonant Lace, an unresolved colonial organism in wet return passages, reproduces received sounds through local air passages; local structural collapse and ordinary industrial danger. No telepathy, tissue infection, intentional voice lure or automatic resurrection. Helen and other workers alive on lower platform at opening; injured Eddie beside Daniel. Merritt deferred the examination; no one understands colony's vocal capability at opening.",
+      "key_npcs": [
+        {
+          "name": "Helen Rook",
+          "role": "Winding-room shift leader",
+          "motivation": "Protect her crew and herself; trusts Daniel but will argue against abandoning coworkers.",
+          "secret": "She noticed the floor vibrating and continued work after reassurance; Alice was nearby.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Dark hair pulled back, angular face.",
+            "behavior": "Directs attention to the workers who need help.",
+            "speech": "Blunt practical commands and familiar sibling phrasing.",
+            "presentation": "Green coat at opening; actual damage and condition depend on established events."
+          }
+        },
+        {
+          "name": "Amos Merritt",
+          "role": "Mill manager",
+          "motivation": "Protect workers and the mill; preserve livelihood and conceal his deferred inspection if possible.",
+          "secret": "He postponed the inspection and had Daniel's report filed with routine repairs; retained a note on unusual wet growth.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Thinning hair and deep lines beside the mouth.",
+            "behavior": "Checks who can overhear when discussing company decisions.",
+            "speech": "Formal clipped instructions; may become defensive under accusation.",
+            "presentation": "Office clothing; actual possessions established in play."
+          }
+        },
+        {
+          "name": "Caleb Voss",
+          "role": "Workers' representative",
+          "motivation": "Rescue coworkers and expose neglect; distrusts Daniel's promotion but can recognize actual help.",
+          "secret": "He has organized a petition and heard complaints about the wall; does not know Daniel's report.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Heavy brow, broad hands.",
+            "behavior": "Steps toward people in need; challenges management openly.",
+            "speech": "Direct, sometimes argumentative, specific about workers' grievances.",
+            "presentation": "Work clothing, no automatic rescue equipment."
+          }
+        },
+        {
+          "name": "Dr. Miriam Vale",
+          "role": "Town physician",
+          "motivation": "Triage patients, protect their safety, and investigate conflicting sensory evidence.",
+          "secret": "No opening secret established; has not seen the organism or met Daniel.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Short dark hair, steady gaze.",
+            "behavior": "Attends to injuries before speculation.",
+            "speech": "Concise clinical observations and practical questions.",
+            "presentation": "Professional clothing; equipment depends on actual circumstances."
+          }
+        }
+      ]
+    },
+    "dramatic_guidance": {
+      "pivoton": "Start with the actual disaster and immediate choice. Develop direct rescue, independent NPC initiative, intimate family relationships and competing objectives. Use prepared observations, requests, accusations and testimony organically when known and appropriate. No prescribed route, automatic injury or death, fixed climax or required investigation. No banal procedural errands. GM Fiat may introduce calamities and pressure, but commit consequences and actual awareness; player owns decisions and speech.",
+      "scope": "Provisional Fear! AGE-only Resonant Lace (vault-fear #4 merge 9ec91f875c10034f115a8dcb2735a2847a7bd662). Original Adventure docs/narrative-second-whistle.md (#652). Four Major NPCs, Eddie, Alice, Nell, Tom and Mrs. Crowell as Minor NPCs through existing local fact/incidental authority.",
+      "spectacle": "The duplicate voice is an anomaly, not automatically profound Epistemic Shock. Discoveries about the limits of familiar voices, responsibility for unsafe conditions, and implications of verified evidence may produce Stress. Do not introduce new organism Powers or provenance merely for XP. Independent physical peril may warrant Fear or Bravery. Full Epistemic Shock XP and temporary Fazed/Delay/Stunned effects not implemented in this configuration; record gaps rather than fabricate awards. Existing native Stress assignment and Shock Tests available."
+    }
+  }
+}

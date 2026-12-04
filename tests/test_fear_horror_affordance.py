@@ -14,11 +14,12 @@ class FearHorrorAffordanceTests(unittest.TestCase):
         self.assertIn("Paragraph Packing", contract["instruction"])
         self.assertIn("Ick Factor", contract["instruction"])
         self.assertIn("Compunction", contract["instruction"])
-        self.assertIn("Quiet turns need no fresh anomaly", contract["instruction"])
+        self.assertIn("Introduce uncanny Events, brutal opposition", contract["instruction"])
+        self.assertNotIn("Quiet turns need no fresh anomaly", contract["instruction"])
         self.assertEqual((state, rules), before)
         self.assertIn("Progressive Adversity", contract["instruction"])
         self.assertIn("Protagonist Mortality", contract["instruction"])
-        self.assertIn("Never manipulate Tests", contract["instruction"])
+        self.assertIn("never by manipulating adjudication", contract["instruction"])
         for other in ({}, {"setting": "Sarna Len"}, {"setting": "Riot!"}, None):
             instruction = rendering_contract(state, other)["instruction"]
             self.assertIn("Genre Fidelity without Adjudicative Bias", instruction)
