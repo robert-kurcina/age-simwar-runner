@@ -1447,6 +1447,38 @@ def _abstract_elapsed(state, rules, request):
                             **({"interrupted": reason} if reason else {})}
 
 
+def _sleep_at_refuge(state, rules, request):
+    """One accepted free local lodging opportunity, using existing sleep execution."""
+    if (set(request) != {"kind", "fact", "accepted"}
+            or request["accepted"] is not True
+            or not isinstance(request["fact"], str)
+            or not rules.get("narrative_establishment") or not rules.get("activity")
+            or not state["dxd"].get("activity")
+            or state["dxd"]["activity"]["status"] != "awake"
+            or state["ending"] or state.get("pending_morale")
+            or dxd_hitpoints.incapacitated(state["dxd"])
+            or fear_behavior.constrained(state, rules)
+            or state["location"] == rules["activity"]["sleep_location"]):
+        raise ValueError("local refuge sleep unavailable")
+    from age_runtime.mythos import gm_facts
+    # GM supplies actual permission, suitability and free accommodation;
+    # the engine can check locality, knowledge and current fact identity only.
+    fact = next((f for f in gm_facts.projection(state)
+                 if f["id"] == request["fact"]), None)
+    if (fact is None or "pc" not in fact["known_by"]
+            or fact["location"] != state["location"] or "superseded_by" in fact):
+        raise ValueError("local refuge sleep requires current local PC-known fact")
+    # Narrow one-operation adapter; do not mutate scenario source, persist a
+    # service, waive an authored charge, or declare this location Safety.
+    local = dict(rules, activity=dict(rules["activity"],
+                 sleep_location=state["location"], sleep_cost_cents=0))
+    before = len(state["history"])
+    _step(state, local, "sleep_room")
+    if len(state["history"]) != before + 1 or state["history"][-1] != "sleep_room":
+        raise ValueError("unexpected refuge sleep history")
+    state["history"].pop()  # replay uses the outer fact-bound narrative request
+
+
 def _apply_narrative(state, rules, request):
     if state.get("pending_morale"):
         if not isinstance(request, dict) or set(request) != {"kind", "dice"} or request["kind"] != "resolve_morale":
@@ -1466,10 +1498,12 @@ def _apply_narrative(state, rules, request):
         return
     from age_runtime.mythos import epistemic_shock
     if (epistemic_shock.status(state).get("delay") and isinstance(request, dict)
-            and request.get("kind") in ("abstract_elapsed", "identify_magic", "float_crossing", "dispel_magic", "activate_radiance", "leverage_exposure")):
+            and request.get("kind") in ("abstract_elapsed", "sleep_at_refuge", "identify_magic", "float_crossing", "dispel_magic", "activate_radiance", "leverage_exposure")):
         raise ValueError("ordinary Delay prevents significant action until composure returns")
     if isinstance(request, dict) and request.get("kind") == "abstract_elapsed":
         _abstract_elapsed(state, rules, request)
+    elif isinstance(request, dict) and request.get("kind") == "sleep_at_refuge":
+        _sleep_at_refuge(state, rules, request)
     elif isinstance(request, dict) and request.get("kind") == "native_adjudication":
         from age_runtime.mythos import native_adjudication
         native_adjudication.execute(state, rules, request, activity_segment, resolve_dxd, ending_projection)
@@ -2012,6 +2046,13 @@ def gm_context(state, *, compact=False):
             "Do not cross known consequential decisions or hazards; native boundaries and visible "
             "interrupting events may stop early. No travel, safe recovery, provisioning or sleep initiation. "
             "Inspect actual elapsed time and result; never assume requested time passed."
+        )
+    if rules.get("narrative_establishment") and rules.get("activity") and not state["ending"]:
+        packet["referee"]["local_refuge_sleep_authority"] = (
+            "GM narrative-request: kind sleep_at_refuge, fact (current local PC-known GM fact), accepted true. "
+            "Establish actual available free lodging, permission, suitability and player acceptance; "
+            "use normal sleep_room at the authored sleep location. Native sleep duration, interruptions, "
+            "waking and recovery apply. Does not declare Safety or grant additional recovery."
         )
     if rules.get("bounded_waiting") and "pacing" in state and not state["ending"]:
         packet["referee"]["routine_living_authority"] = (
