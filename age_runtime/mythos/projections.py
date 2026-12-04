@@ -179,6 +179,11 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
             {"kind": "activate_radiance", "object": oid}
             for oid in establishment.local_entities(state)
             if native_items.available(state, rules, oid, establishment.local_entities)]
+    if rules.get("epistemic_shock"):
+        from age_runtime.mythos import epistemic_shock
+        temporary = epistemic_shock.status(state)
+        if temporary:
+            scene_view["epistemic_status"] = temporary
     if "activity" in state["dxd"]:
         clock = state["dxd"]["activity"]
         scene_view["activity"] = {k: clock[k] for k in ("status", "awake_seconds", "limit_seconds", "overdue_seconds", "sleep_seconds", "required_sleep_seconds", "activity", "pending_sleep_seconds")}

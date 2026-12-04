@@ -10,7 +10,7 @@ from random import Random
 from datetime import datetime, timedelta
 
 from age_runtime.core import dxd_conditions, dxd_fall, dxd_hitpoints, dxd_injury, dxd_morale, dxd_modifiers
-from age_runtime.mythos import dice_allocation, fear_behavior, pacing, gm_facts
+from age_runtime.mythos import dice_allocation, fear_behavior, pacing, gm_facts, epistemic_shock
 
 
 class Strain:
@@ -115,18 +115,22 @@ def _apply_effects(state, value, action_id):
 def validate(state, rules, request):
     required = {"kind", "fact", "basis", "seconds", "resolution", "stakes"}
     if (not isinstance(request, dict) or not required <= set(request)
-            or set(request) - required - {"test", "morale", "dice", "on_success", "on_failure", "exposure", "strain"}
+            or set(request) - required - {"test", "morale", "dice", "on_success", "on_failure", "exposure", "strain", "epistemic_shock"}
             or request["kind"] != "native_adjudication"
             or not _text(request["basis"]) or not _text(request["stakes"])
             or type(request["seconds"]) is not int or not 1 <= request["seconds"] <= 3600
             or not isinstance(request["fact"], str)
             or not re.fullmatch(r"fact:[a-z][a-z0-9_-]{0,63}", request["fact"])):
         raise ValueError("invalid native adjudication request")
+    epistemic_shock.validate(state, rules, request)
     pc = state["dxd"]
+    if epistemic_shock.status(state).get("delay") and request["resolution"] == "test":
+        raise ValueError("ordinary Delay prevents significant action until composure returns")
     if (not rules.get("narrative_establishment") or not pc.get("activity")
             or state["ending"] or state.get("pending_morale")
             or pc["activity"]["status"] != "awake" or dxd_hitpoints.incapacitated(pc)
-            or fear_behavior.constrained(state, rules)):
+            or (fear_behavior.constrained(state, rules) and not
+                (epistemic_shock.enabled(rules) and request["resolution"] in ("certain", "morale")))):
         raise ValueError("native adjudication unavailable")
     if datetime.fromisoformat(state["time"]) + timedelta(seconds=request["seconds"]) > datetime.fromisoformat(rules["end"]):
         raise ValueError("native adjudication exceeds horizon")
@@ -148,7 +152,7 @@ def validate(state, rules, request):
             and continuing_pressure.active(state, "active")):
         raise ValueError("continuing pressure already accounts for timed Stress")
     mode = request["resolution"]
-    extra = set(request) - required - {"strain"}
+    extra = set(request) - required - {"strain", "epistemic_shock"}
     if mode == "test":
         if "test" not in extra or extra - {"test", "dice", "on_success", "on_failure"}:
             raise ValueError("invalid native Test fields")
@@ -205,12 +209,15 @@ def execute(state, rules, request, activity_segment, resolve, ending_projection)
     if strain is not None:
         strain.start(pc)
     reason = activity_segment(state, rules, request["seconds"], "active",
-                              interruptible=True, abstract=True, strain=strain)
+                              interruptible=True, abstract=not (epistemic_shock.enabled(rules) and
+                              request["resolution"] in ("certain", "morale")), strain=strain)
     elapsed = int((datetime.fromisoformat(state["time"]) - started).total_seconds())
     action_id = "native:" + request["fact"]
     passed = False
     fall = None
+    revelation = None
     if not reason:
+        stress_before = pc["concerns"]["stress"]
         mode = request["resolution"]
         if mode == "certain":
             fall = _apply_effects(state, request["exposure"], action_id)
@@ -231,13 +238,18 @@ def execute(state, rules, request, activity_segment, resolve, ending_projection)
                                  turn=state["turn"], grit=pc["skills"].get("Grit", 0))
             else:
                 fall = _apply_effects(state, request.get("on_success" if passed else "on_failure", {}), action_id)
+        if "epistemic_shock" in request:
+            revelation = epistemic_shock.record(state, request, pc["concerns"]["stress"] - stress_before,
+                                                 len(pc["tests"]) if mode == "morale" else None)
     dxd_conditions.refresh_sleep_limit(pc["concerns"], pc["activity"], pc["attributes"])
     state["last_result"] = {"action": action_id, "success": passed, "elapsed_seconds": elapsed,
                             **({"adjudication": {k: result[k] for k in ("passed", "dos", "dof", "margin")}}
                                if not reason and request["resolution"] != "certain" else {}),
                             **({"interrupted": reason} if reason else {}),
                             **({"fall": fall} if fall is not None else {}),
-                            **({"strain": strain.receipt()} if strain is not None else {})}
+                            **({"strain": strain.receipt()} if strain is not None else {}),
+                            **({"epistemic_shock": {k: revelation[k] for k in ("stress", "total_stress", "xp", "effect")}}
+                               if revelation is not None else {})}
     if pc.get("injury") and dxd_injury.projection(pc["injury"])["status"] == "dead":
         state["ending"] = ending_projection(state, rules, "character_death", action_id)
     elif state["time"] >= rules["end"]:

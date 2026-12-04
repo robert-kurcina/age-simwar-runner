@@ -49,6 +49,8 @@ def record(state, rules, request):
         tests = state["dxd"]["tests"]
         if actor != "pc" or type(index) is not int or not 1 <= index <= len(tests):
             raise ValueError("Challenge requires committed PC Test")
+        if any(e.get("test") == index for e in state["dxd"].get("epistemic_shock", [])):
+            raise ValueError("Epistemic Shock Test already accounted for")
         result = tests[index - 1]["result"]
         if result["passed"] or result.get("dof", 0) < 1 or any(e.get("test") == index for e in ledger):
             raise ValueError("Challenge requires distinct failed Test with Degree of Failure")

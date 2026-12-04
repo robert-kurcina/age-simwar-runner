@@ -334,3 +334,7 @@ Use the private `fear_cascades` projection when configured. Follow [Fear! causal
 ## Mystery review
 
 Use the private mystery_graph projection and [scientific mystery doctrine](../docs/fear-mystery-doctrine.md). Review encountered questions, earned evidence and candidate callbacks alongside causal cascades. Related threads do not establish connections. Do not infer player belief, force revelations, manufacture losses or erase accomplished solutions. Escalate implications as warranted; allow legitimate closure.
+
+### Reviewed Epistemic Shock trial (Core #242)
+
+Where the referee packet exposes `epistemic_shock_authority`, use that existing native-adjudication extension, not a separate Sanity pool. Comprehension of a compelling Revelation, not mere anomaly or GM-private truth, warrants Stress. Use direct Stress or Shock/Amazement, no double charging. Keep the original Revelation identity for further duress, award XP through the actual receipt, and use ordinary Delay rather than Stun Damage. Fear/Bravery are separate when independently warranted. The trial's chronological temporary Status proxy is not a technical combat loop. Do not report effective HP as actual Damage or make a permanent Disability automatic. If unsupported physical interactions matter, record the exact gap. No new high-GTL provenance solely to meet a Revelation quota.
