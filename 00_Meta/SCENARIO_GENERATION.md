@@ -16,6 +16,8 @@ Fear! may include original analogues (expys) of Cthulhu Mythos monsters, includi
 
 ## Creative GM Fiat
 
+Use the current [genre standard](GENRE.md) for dramatic direction. This authoring reference is not an additional standing gameplay prompt.
+
 For Fear!, treat an Adventure's opening explanation as a starting point, not its creative ceiling. Develop new horrors prospectively during play: collective panic, co-opted minds, alien intrusion, transformations, or impossible-seeming manifestations may arise abruptly, even from independent causes. Do not require the GM to pre-author or foreshadow every such event. Follow the current Fear! escalation mandate in NARRATIVE_GM; preserve actual facts, native effects and prior successes. The initial creature's limitations do not constrain what a different organism, artifact or event can do.
 
 Prepare a distinctive initial situation, causal truths, vulnerable people and independent agendas, with optional complications held in the wings. Do not attempt to pre-author all developments. Apply [dramatic ambition and GM Fiat](../docs/narrative-gm-fiat.md) during play: introduce daring, causally credible monkey wrenches, extraordinary developments and competing obligations; persist consequential decisions. No required catastrophe, manufactured defeat or arbitrary native state changes.

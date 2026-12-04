@@ -3,6 +3,7 @@ import json
 import unittest
 
 from age_runtime.interfaces import crucible_local
+from age_runtime.mythos import genre
 from age_runtime.mythos import crucible, mythos, pivoton_experience, projections, fictional_scope
 
 BASE = "boothbay-integrated-s36-dxd-crucible-xp-response"
@@ -120,9 +121,9 @@ class PivotonExperienceTests(unittest.TestCase):
         for compact in (False, True):
             gm = mythos.gm_context(state, compact=compact)
             direction = gm["referee"]["dramatic_direction_review"]["procedure"][0]
-            self.assertIn(pivoton_experience.FEAR_ESCALATION, direction)
+            self.assertIn(genre.FEAR_ESCALATION, direction)
             self.assertIn("collective panic", gm["rendering_contract"]["instruction"])
-            self.assertNotIn(pivoton_experience.FEAR_ESCALATION, json.dumps(gm["player_surface"]))
+            self.assertNotIn(genre.FEAR_ESCALATION, json.dumps(gm["player_surface"]))
         for setting in ("Sarna Len", "Riot!", None):
             other = dict(rules, setting=setting)
             self.assertEqual(pivoton_experience.direction(other), pivoton_experience.UNRESTRAINED_DIRECTION)
