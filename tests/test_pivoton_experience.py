@@ -123,6 +123,10 @@ class PivotonExperienceTests(unittest.TestCase):
             direction = gm["referee"]["dramatic_direction_review"]["procedure"][0]
             self.assertIn(genre.FEAR_ESCALATION, direction)
             self.assertIn("collective panic", gm["rendering_contract"]["instruction"])
+            self.assertIn("enabled native_adjudication", gm["referee"]["guidance"])
+            self.assertIn("native_adjudication_authority", gm["referee"])
+            self.assertNotIn("simulate independent NPC actions", gm["referee"]["guidance"])
+            self.assertFalse(gm["referee"]["capabilities"]["free_form_proposals"])
             self.assertNotIn(genre.FEAR_ESCALATION, json.dumps(gm["player_surface"]))
         for setting in ("Sarna Len", "Riot!", None):
             other = dict(rules, setting=setting)
