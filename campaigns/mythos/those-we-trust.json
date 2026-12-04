@@ -1,0 +1,87 @@
+{
+  "story_config": {
+    "title": "Those We Trust",
+    "version": "v14-original-trial-1",
+    "setting": {
+      "time_period": "1931",
+      "date_range": "February 9–23, 1931 (fictional dates)",
+      "location": "Alder Crossing, fictional inland New England town",
+      "atmosphere": "Family affection, incompatible loyalties, extraordinary biological intrusion and compromised trust."
+    },
+    "protagonist": {
+      "role": "Railway electrician",
+      "background": "Martin Hale, 39, railway electrician, lives with Clara and their children Eleanor (19) and Peter (14). Eleanor has experienced persistent pain and difficulty walking since an earlier accident; today her mobility has improved. Owen is a longstanding friend. The player owns Martin's speech, commitments, beliefs and decisions. No optional private accident history is established.",
+      "starting_inventory": [
+        "Ordinary clothing"
+      ],
+      "default_attributes": {},
+      "default_traits": {}
+    },
+    "antagonists": {
+      "primary_threat": "GM-private: unfamiliar viable tissue recovered from a damaged freight container forms local contractile strands in compatible exposed tissue; genuine temporary benefit or involuntary pain and growth. Detached viable masses can move locally if material and conditions support it. No universal transmission, remote control, telepathy, arbitrary mass creation, automatic prognosis or approved combat profile. Further independent phenomena may arise by prospective GM Fiat. Full cause and prognosis unknown to all actors. Ruth is conscious and experiencing involuntary hand movement; Eleanor is genuinely improved today. Neither outcome prescribes later injury or recovery.",
+      "key_npcs": [
+        {
+          "name": "Clara Hale",
+          "role": "Homemaker",
+          "motivation": "Protect Eleanor and Peter; maintain her family's security and affection even when she must admit mistakes.",
+          "secret": "You arranged Eleanor's unconventional treatment at Ada's annex, described the appointments to Martin as routine, agreed to return and heard Ada discount earlier complaints. You know Eleanor's improvement, but not the freight origin or Ruth's earlier symptoms. A person you tried to protect suffered after an earlier decision to wait; details remain open.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Brown hair pinned back, work-worn hands.",
+            "behavior": "Actively helps; does not wait for every question.",
+            "speech": "Practical direct speech, dry familiar humor, clipped words when cornered.",
+            "presentation": "Ordinary house clothing."
+          }
+        },
+        {
+          "name": "Owen Bell",
+          "role": "Railway electrician",
+          "motivation": "Make amends for his own concealed conduct and preserve a longstanding friendship. Help Ruth without pretending the danger is ordinary.",
+          "secret": "You handled an irregular freight delivery for Silas without reporting it, saw Ruth's involuntary contractions at the annex and brought her here. Silas paid your family's emergency expenses and expects more freight work. A close colleague suffered after an earlier workplace failure; details remain open. No secret wrongdoing by Martin is established.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Broad shoulders, weathered face.",
+            "behavior": "Steps forward to help; hesitates over his own responsibility.",
+            "speech": "Frank familiar phrasing, unfinished admissions when ashamed.",
+            "presentation": "Railway work clothing; no automatic tools."
+          }
+        },
+        {
+          "name": "Dr. Ada Mercer",
+          "role": "Physician",
+          "motivation": "Achieve meaningful scientific recognition while relieving suffering; protect patients even if that risks losing the research.",
+          "secret": "You observed adverse contractions in two adult recipients including Ruth, minimized the observations to Clara and concealed the notes. Silas controls funding and the freight records. You do not know the full prognosis. A patient once died after a failed intervention or delayed referral; details remain open.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Dark hair, attentive eyes.",
+            "behavior": "Observes patients carefully, checks the limits of claims.",
+            "speech": "Direct clinical vocabulary, warm reassurance with patients, sharp disagreement with Silas.",
+            "presentation": "Professional clothing; medical kit only where established."
+          }
+        },
+        {
+          "name": "Silas Vane",
+          "role": "Commercial patron",
+          "motivation": "Retain control of the unfamiliar material and secure exclusive benefit; generosity, bargaining and self-protection may collide.",
+          "secret": "You finance the annex, hold the freight documentation and a record of adverse reports, and have misrepresented the project as conventional research. You know Owen's unreported freight irregularity and outstanding obligation from family emergency expenses. A visitor is expected in two days. A former partner abandoned you after a commercial collapse. No secret wrongdoing by Martin is established.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Well-kept appearance, carefully parted hair.",
+            "behavior": "Remembers people's interests; tests obligations through apparently generous offers.",
+            "speech": "Polished conversational register, personal and specific rather than aphoristic.",
+            "presentation": "Good suit; no unlimited resources or authority."
+          }
+        }
+      ]
+    },
+    "dramatic_guidance": {
+      "pivoton": "Begin with the household's joy interrupted by Ruth's immediate distress. Establish opening facts with actual local knowers, then solicit meaningful player action. Major NPCs act independently; Eleanor, Peter and Ruth have their own wishes, not merely leverage. Introduce audacious independent calamities and visceral, epistemic, psychological and interpersonal horror. Let genuine aid, disclosure, deceit and changed loyalty recontextualize earlier experiences. Do not predetermine Martin's guilt or anyone's betrayal, diagnosis, injury or death. Use actual native effects, earned relief and terminal closure.",
+      "scope": "Original scenario-local material from docs/narrative-those-we-trust.md. Four Major NPCs; Minor NPCs Eleanor, Peter, Ruth, Samuel, June, Frances and visitor through existing local fact/incidental authority. No imported medical procedure or new species canon.",
+      "spectacle": "Escalate boldly beyond the initial manifestation using actual material circumstances and new independent causes. Separate native Epistemic Shock, Stress, Fear and physical harm; no automatic revelation XP for seeing the opening anomaly. Review actual harm and exposure authority. Existing fixed Safety at Public Square is a provisional refuge; do not adjudicate new danger there as safe without a supported correction. Do not erase earned success."
+    }
+  }
+}

@@ -2496,6 +2496,59 @@
         "nervous_all_tests": true
       },
       "epistemic_shock": true
+    },
+    {
+      "id": "those-we-trust-dxd-trial",
+      "title": "Those We Trust — native Fear! trial",
+      "file": "those-we-trust.json",
+      "rules": "those-we-trust-trial.json",
+      "status": "trial",
+      "designation": "Original v14 24-Spotlight prospective experiential trial",
+      "spotlight_target": 24,
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "compulsory_fear": {
+        "safety": {
+          "Public Square": {}
+        },
+        "nervous_all_tests": true
+      },
+      "epistemic_shock": true,
+      "crucible_mobility": {
+        "clara": [
+          "Residential Street",
+          "Public Square",
+          "Dressmaker Shop",
+          "Clinic",
+          "Clinic Annex"
+        ],
+        "owen": [
+          "Residential Street",
+          "Public Square",
+          "Clinic",
+          "Clinic Annex",
+          "Railway Office",
+          "Freight Yard",
+          "Vane Estate"
+        ],
+        "ada": [
+          "Clinic Annex",
+          "Residential Street",
+          "Hale Home",
+          "Public Square",
+          "Vane Estate"
+        ],
+        "silas": [
+          "Public Square",
+          "Clinic",
+          "Clinic Annex",
+          "Railway Office",
+          "Freight Yard",
+          "Hale Home"
+        ]
+      }
     }
   ],
   "setting": "Fear!"
