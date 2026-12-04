@@ -341,6 +341,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
                 **({"dialogue_context": epistemic.referee_projection(state, relevant)} if "dialogue" in state else {}),
                 "propositions": epistemic.proposition_projection(state, rules, relevant),
                 **({"npc_temporal": npc_time.projection(state, set(conversational) | npc_time.selective_participants(state) if rules['npc_temporal'].get('selective') else state['npcs'] if rules.get('npc_lifecycle') else conversational)} if rules.get("npc_temporal") else {}),
+                **({"npc_reconciliation_authority": {"request": {"npc_lifecycle": {"operation": "reconcile", "npc": "<actor id>", "mode": "active|rest|sleep", "minutes": "<integer 1–1440>", "safe": "<boolean>", "basis": "<actual uninterrupted circumstances ending now>"}}, "guidance": "Only when materially relevant: reconcile an established unaccounted interval before adjudication. No routine review, assumed sleep, past Tests or changed consequences. Full sleep must match required native duration; active is unsafe, sleep requires safe. Rejection means use prospective authority or branch."}} if rules.get("npc_temporal", {}).get("reconcile") else {}),
                 **({"contextual_reminders": reminders.projection(state, conversational)} if rules.get("epistemic_dialogue") else {}),
                 **({"emotional_context": emotions.projection(state, conversational)} if rules.get("interpersonal_duress") else {}),
                 **({"next_dialogue_id": len(state.get("dialogue", [])) + 1} if rules.get("narrative_batch") else {}),
@@ -636,6 +637,8 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
         ref["emotional_context"] = emotions.projection(state, conversational)
     if rules.get("npc_temporal", {}).get("selective"):
         ref["npc_temporal"] = npc_time.projection(state, set(relevant) | npc_time.selective_participants(state))
+    if rules.get("npc_temporal", {}).get("reconcile"):
+        ref["npc_reconciliation_authority"] = {"request": {"npc_lifecycle": {"operation": "reconcile", "npc": "<actor id>", "mode": "active|rest|sleep", "minutes": "<integer 1–1440>", "safe": "<boolean>", "basis": "<actual uninterrupted circumstances ending now>"}}, "guidance": "Only when materially relevant: reconcile an established unaccounted interval before adjudication. No routine review, assumed sleep, past Tests or changed consequences. Full sleep must match required native duration; active is unsafe, sleep requires safe. Rejection means use prospective authority or branch."}
     if rules.get("npc_abstract_recovery"):
         ref["npc_temporal"] = {nid: {"plan": copy.deepcopy(state["npcs"][nid]["activity_plan"])}
                                for nid in sorted(conversational)}
