@@ -1,0 +1,1645 @@
+{
+  "version": 1,
+  "start": "1937-08-23T18:00:00",
+  "end": "1937-10-18T18:00:00",
+  "opening": "Beth has persuaded June to let her practice a lesson on the boarders. A chalk map of the old valley lies across the kitchen table. June keeps correcting the position of the schoolhouse until Beth takes the chalk away from her.\n\n“Uncle Daniel can tell me where it was,” Beth says. “He had to measure everything.”\n\nSomeone knocks. June opens the front door to a young woman with mud on the hem of her skirt and an old leather instrument case under her arm.\n\n“Is this Mr. Daniel Rook's house? I'm Elsie. Father said you'd know how to mend this.”\n\nShe lays the case on the table. The brass plate bears Arthur Rook's initials; the little corner where Daniel's father had repaired a split with copper wire is unmistakable.\n\nJune puts down the cup she is holding.\n\n“Who is your father?”\n\n“Arthur Rook. He's waiting down at the mill.”\n\nElsie takes a folded letter from her pocket. It is addressed to Daniel in his father's familiar hand. The date is today's.",
+  "start_location": "Rook Boardinghouse",
+  "locations": [
+    "Rook Boardinghouse",
+    "High Mercy Square",
+    "Board Office",
+    "Old Cemetery",
+    "County Clinic",
+    "Market Street",
+    "Reservoir Shore",
+    "Service Landing",
+    "Far Landing",
+    "Low Mercy Mill",
+    "Reedbank",
+    "Cooperative Hall",
+    "Arthur's House",
+    "Valley Market",
+    "Upper Farm"
+  ],
+  "resources": {
+    "cash_cents": 0
+  },
+  "relationships": {
+    "june": 4,
+    "gideon": 1,
+    "iris": 0,
+    "elias": 0,
+    "elsie": 0,
+    "arthur": 0,
+    "hester": 0,
+    "niall": 0
+  },
+  "npcs": {
+    "june": {
+      "source_name": "June Rook",
+      "public_role": "Boardinghouse proprietor",
+      "location": "Rook Boardinghouse",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Rook Boardinghouse",
+        "High Mercy Square",
+        "Board Office",
+        "Old Cemetery",
+        "County Clinic",
+        "Market Street",
+        "Reservoir Shore",
+        "Service Landing",
+        "Far Landing",
+        "Low Mercy Mill",
+        "Reedbank",
+        "Cooperative Hall",
+        "Arthur's House",
+        "Valley Market",
+        "Upper Farm"
+      ]
+    },
+    "gideon": {
+      "source_name": "Gideon Shaw",
+      "public_role": "Repairman and former survey colleague",
+      "location": "Market Street",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Rook Boardinghouse",
+        "High Mercy Square",
+        "Board Office",
+        "Old Cemetery",
+        "County Clinic",
+        "Market Street",
+        "Reservoir Shore",
+        "Service Landing",
+        "Far Landing",
+        "Low Mercy Mill",
+        "Reedbank",
+        "Cooperative Hall",
+        "Arthur's House",
+        "Valley Market",
+        "Upper Farm"
+      ]
+    },
+    "iris": {
+      "source_name": "Dr Iris Bell",
+      "public_role": "County physician",
+      "location": "County Clinic",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Rook Boardinghouse",
+        "High Mercy Square",
+        "Board Office",
+        "Old Cemetery",
+        "County Clinic",
+        "Market Street",
+        "Reservoir Shore",
+        "Service Landing",
+        "Far Landing",
+        "Low Mercy Mill",
+        "Reedbank",
+        "Cooperative Hall",
+        "Arthur's House",
+        "Valley Market",
+        "Upper Farm"
+      ]
+    },
+    "elias": {
+      "source_name": "Elias Fenwick",
+      "public_role": "Water Board works supervisor",
+      "location": "Board Office",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Rook Boardinghouse",
+        "High Mercy Square",
+        "Board Office",
+        "Old Cemetery",
+        "County Clinic",
+        "Market Street",
+        "Reservoir Shore",
+        "Service Landing",
+        "Far Landing",
+        "Low Mercy Mill",
+        "Reedbank",
+        "Cooperative Hall",
+        "Arthur's House",
+        "Valley Market",
+        "Upper Farm"
+      ]
+    },
+    "elsie": {
+      "source_name": "Elsie Rook",
+      "public_role": "Visitor and mill clerk",
+      "location": "Rook Boardinghouse",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Rook Boardinghouse",
+        "High Mercy Square",
+        "Board Office",
+        "Old Cemetery",
+        "County Clinic",
+        "Market Street",
+        "Reservoir Shore",
+        "Service Landing",
+        "Far Landing",
+        "Low Mercy Mill",
+        "Reedbank",
+        "Cooperative Hall",
+        "Arthur's House",
+        "Valley Market",
+        "Upper Farm"
+      ]
+    },
+    "arthur": {
+      "source_name": "Arthur Rook",
+      "public_role": "Retired works electrician",
+      "location": "Arthur's House",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Rook Boardinghouse",
+        "High Mercy Square",
+        "Board Office",
+        "Old Cemetery",
+        "County Clinic",
+        "Market Street",
+        "Reservoir Shore",
+        "Service Landing",
+        "Far Landing",
+        "Low Mercy Mill",
+        "Reedbank",
+        "Cooperative Hall",
+        "Arthur's House",
+        "Valley Market",
+        "Upper Farm"
+      ]
+    },
+    "hester": {
+      "source_name": "Hester Cale",
+      "public_role": "Cooperative steward",
+      "location": "Cooperative Hall",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Rook Boardinghouse",
+        "High Mercy Square",
+        "Board Office",
+        "Old Cemetery",
+        "County Clinic",
+        "Market Street",
+        "Reservoir Shore",
+        "Service Landing",
+        "Far Landing",
+        "Low Mercy Mill",
+        "Reedbank",
+        "Cooperative Hall",
+        "Arthur's House",
+        "Valley Market",
+        "Upper Farm"
+      ]
+    },
+    "niall": {
+      "source_name": "Niall Dane",
+      "public_role": "Mill maintenance worker",
+      "location": "Low Mercy Mill",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Rook Boardinghouse",
+        "High Mercy Square",
+        "Board Office",
+        "Old Cemetery",
+        "County Clinic",
+        "Market Street",
+        "Reservoir Shore",
+        "Service Landing",
+        "Far Landing",
+        "Low Mercy Mill",
+        "Reedbank",
+        "Cooperative Hall",
+        "Arthur's House",
+        "Valley Market",
+        "Upper Farm"
+      ]
+    }
+  },
+  "actions": [
+    {
+      "id": "observe_case",
+      "label": "Ask to look at the visitor's instrument case",
+      "location": "Rook Boardinghouse",
+      "minutes": 1,
+      "interval_seconds": 60,
+      "activity": "active",
+      "grant": [
+        "case_observed"
+      ],
+      "discovery": "The repaired corner and initials look familiar. This observation does not establish identity or transfer custody."
+    },
+    {
+      "id": "inspect_landing",
+      "label": "Examine the exposed dry passage",
+      "location": "Service Landing",
+      "minutes": 1,
+      "interval_seconds": 60,
+      "activity": "active",
+      "grant": [
+        "passage_observed"
+      ],
+      "discovery": "The dry gallery has a physically open continuation. Light and sound pass from the far side. The route can now be considered if access is actually available; its mechanism and destination are not established by this observation alone."
+    },
+    {
+      "id": "read_marker",
+      "label": "Look at Arthur's grave marker",
+      "location": "Old Cemetery",
+      "minutes": 1,
+      "interval_seconds": 60,
+      "activity": "active",
+      "grant": [
+        "marker_observed"
+      ],
+      "discovery": "Arthur Rook, 1879–1922, is inscribed on the stone. This is an inscription, not proof of another person's identity."
+    },
+    {
+      "id": "rest_square",
+      "label": "Rest in the open gathering area",
+      "location": "High Mercy Square",
+      "minutes": 10,
+      "interval_seconds": 60,
+      "activity": "quiet",
+      "safe": true,
+      "repeatable": true,
+      "recovery": {
+        "restful": true,
+        "safe": true
+      }
+    },
+    {
+      "id": "rest_market",
+      "label": "Rest in the open gathering area",
+      "location": "Valley Market",
+      "minutes": 10,
+      "interval_seconds": 60,
+      "activity": "quiet",
+      "safe": true,
+      "repeatable": true,
+      "recovery": {
+        "restful": true,
+        "safe": true
+      }
+    },
+    {
+      "id": "depart",
+      "label": "Conclude your involvement",
+      "location": "High Mercy Square",
+      "minutes": 1,
+      "interval_seconds": 60,
+      "activity": "active",
+      "terminal": true
+    },
+    {
+      "id": "depart_valley",
+      "label": "Conclude your involvement here",
+      "location": "Valley Market",
+      "minutes": 1,
+      "interval_seconds": 60,
+      "activity": "active",
+      "terminal": true
+    }
+  ],
+  "events": [
+    {
+      "id": "board_meeting_due",
+      "at": "1937-08-25T10:00:00",
+      "grant": [
+        "board_meeting_due"
+      ],
+      "locations": [
+        "Board Office"
+      ],
+      "observation": "The announced meeting time arrives. Actual attendance, agenda and decisions require establishment."
+    },
+    {
+      "id": "market_day_due",
+      "at": "1937-08-28T09:00:00",
+      "grant": [
+        "market_day_due"
+      ],
+      "locations": [
+        "Valley Market"
+      ],
+      "observation": "It is the ordinary announced market day. Actual vendors, attendance and supplies depend on circumstances."
+    },
+    {
+      "id": "training_deadline",
+      "at": "1937-08-28T12:00:00",
+      "grant": [
+        "training_deadline"
+      ],
+      "locations": [
+        "Rook Boardinghouse"
+      ],
+      "observation": "The announced training deposit deadline arrives. Payment, waiver or loss of the place is not established."
+    },
+    {
+      "id": "inspector_due",
+      "at": "1937-09-06T10:00:00",
+      "grant": [
+        "inspector_due"
+      ],
+      "locations": [
+        "Board Office"
+      ],
+      "observation": "The announced inspector appointment time arrives. Attendance and any response must be established."
+    }
+  ],
+  "event_clocks": {},
+  "ending_text": {
+    "depart": "You conclude your involvement. The people and circumstances you leave behind continue from their actual established conditions.",
+    "depart_valley": "You conclude your involvement here. No further journey or reconciliation is assumed.",
+    "limit": "The experimental execution horizon ends; unresolved circumstances remain unresolved."
+  },
+  "ending_flags": {
+    "case_observed": "case_observed",
+    "passage_observed": "passage_observed",
+    "marker_observed": "marker_observed",
+    "board_meeting_due": "board_meeting_due",
+    "training_deadline": "training_deadline",
+    "market_day_due": "market_day_due",
+    "inspector_due": "inspector_due"
+  },
+  "setting": "Fear!",
+  "resolution": "dxd",
+  "dxd": {
+    "provenance": "Curated provisional human reference sheets, Core a7f8ea58798d738dd65af9805a446861331e9138 Books III/IV; 76-point raw rolls, age group adjustments, age Virtuosities, reviewed Trade/Profession packages, explicitly authored stature/build. No full discretionary spend, age Disability or wealth audit.",
+    "attributes": {
+      "CCA": 6,
+      "RCA": 6,
+      "REF": 9,
+      "INT": 11,
+      "KNO": 13,
+      "PRE": 8,
+      "POW": 9,
+      "STR": 7,
+      "FOR": 9
+    },
+    "skills": {
+      "Read": 1,
+      "Reasoning": 2,
+      "Lore": 1,
+      "Investigate": 1,
+      "Language": 1,
+      "Engineer": 2,
+      "Design": 1
+    },
+    "traits": {
+      "v-Focused": 1
+    },
+    "favor": {
+      "initial": 3,
+      "maximum": 1,
+      "desired": {
+        "routine": 0,
+        "minor": 0,
+        "important": 1,
+        "critical": 1
+      },
+      "emicted": true
+    },
+    "inspiration": {
+      "enabled": true
+    },
+    "npc_attributes": {
+      "june": {
+        "CCA": 6,
+        "RCA": 6,
+        "REF": 8,
+        "INT": 10,
+        "KNO": 9,
+        "PRE": 11,
+        "POW": 9,
+        "STR": 7,
+        "FOR": 10
+      },
+      "gideon": {
+        "CCA": 8,
+        "RCA": 7,
+        "REF": 10,
+        "INT": 9,
+        "KNO": 10,
+        "PRE": 8,
+        "POW": 10,
+        "STR": 8,
+        "FOR": 8
+      },
+      "iris": {
+        "CCA": 5,
+        "RCA": 6,
+        "REF": 8,
+        "INT": 11,
+        "KNO": 13,
+        "PRE": 10,
+        "POW": 10,
+        "STR": 6,
+        "FOR": 9
+      },
+      "elias": {
+        "CCA": 6,
+        "RCA": 6,
+        "REF": 8,
+        "INT": 10,
+        "KNO": 11,
+        "PRE": 13,
+        "POW": 10,
+        "STR": 7,
+        "FOR": 7
+      },
+      "elsie": {
+        "CCA": 6,
+        "RCA": 6,
+        "REF": 10,
+        "INT": 10,
+        "KNO": 9,
+        "PRE": 10,
+        "POW": 10,
+        "STR": 7,
+        "FOR": 8
+      },
+      "arthur": {
+        "CCA": 7,
+        "RCA": 6,
+        "REF": 8,
+        "INT": 10,
+        "KNO": 12,
+        "PRE": 8,
+        "POW": 10,
+        "STR": 8,
+        "FOR": 8
+      },
+      "hester": {
+        "CCA": 6,
+        "RCA": 6,
+        "REF": 8,
+        "INT": 10,
+        "KNO": 11,
+        "PRE": 13,
+        "POW": 9,
+        "STR": 7,
+        "FOR": 8
+      },
+      "niall": {
+        "CCA": 8,
+        "RCA": 7,
+        "REF": 10,
+        "INT": 9,
+        "KNO": 9,
+        "PRE": 7,
+        "POW": 9,
+        "STR": 9,
+        "FOR": 8
+      }
+    },
+    "body_profiles": {
+      "pc": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 9,
+          "INT": 11,
+          "KNO": 12,
+          "PRE": 7,
+          "POW": 9,
+          "STR": 7,
+          "FOR": 9
+        },
+        "stature": 50,
+        "build": 50,
+        "trade": "Academic",
+        "affinity": null,
+        "property_rules": "human-2026-12-02"
+      },
+      "june": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 9,
+          "PRE": 11,
+          "POW": 9,
+          "STR": 7,
+          "FOR": 10
+        },
+        "stature": 46,
+        "build": 48,
+        "trade": "Service",
+        "affinity": null,
+        "property_rules": "human-2026-12-02",
+        "bodypoint_adjustment": 0
+      },
+      "gideon": {
+        "attribute_rolls": {
+          "CCA": 8,
+          "RCA": 7,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 9,
+          "PRE": 7,
+          "POW": 10,
+          "STR": 8,
+          "FOR": 8
+        },
+        "stature": 51,
+        "build": 51,
+        "trade": "Artisan",
+        "affinity": null,
+        "property_rules": "human-2026-12-02",
+        "bodypoint_adjustment": 0
+      },
+      "iris": {
+        "attribute_rolls": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 11,
+          "KNO": 12,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 6,
+          "FOR": 9
+        },
+        "stature": 47,
+        "build": 48,
+        "trade": "Academic",
+        "affinity": null,
+        "property_rules": "human-2026-12-02",
+        "bodypoint_adjustment": 0
+      },
+      "elias": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 12,
+          "POW": 10,
+          "STR": 7,
+          "FOR": 7
+        },
+        "stature": 50,
+        "build": 52,
+        "trade": "Bureaucrat",
+        "affinity": null,
+        "property_rules": "human-2026-12-02",
+        "bodypoint_adjustment": 0
+      },
+      "elsie": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 10,
+          "INT": 10,
+          "KNO": 9,
+          "PRE": 10,
+          "POW": 10,
+          "STR": 7,
+          "FOR": 8
+        },
+        "stature": 46,
+        "build": 46,
+        "trade": "Bureaucrat",
+        "affinity": null,
+        "property_rules": "human-2026-12-02",
+        "bodypoint_adjustment": 0
+      },
+      "arthur": {
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 6,
+          "REF": 9,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 8,
+          "POW": 10,
+          "STR": 8,
+          "FOR": 8
+        },
+        "stature": 50,
+        "build": 51,
+        "trade": "Artisan",
+        "affinity": null,
+        "property_rules": "human-2026-12-02",
+        "bodypoint_adjustment": 0
+      },
+      "hester": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 12,
+          "POW": 9,
+          "STR": 7,
+          "FOR": 8
+        },
+        "stature": 47,
+        "build": 49,
+        "trade": "Bureaucrat",
+        "affinity": null,
+        "property_rules": "human-2026-12-02",
+        "bodypoint_adjustment": 0
+      },
+      "niall": {
+        "attribute_rolls": {
+          "CCA": 8,
+          "RCA": 7,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 9,
+          "PRE": 7,
+          "POW": 9,
+          "STR": 9,
+          "FOR": 8
+        },
+        "stature": 51,
+        "build": 51,
+        "trade": "Artisan",
+        "affinity": null,
+        "property_rules": "human-2026-12-02",
+        "bodypoint_adjustment": 0
+      }
+    },
+    "character_profiles": {
+      "pc": {
+        "background": {
+          "age_years": 40,
+          "current_region": "Mercy Basin, fictional northeastern United States",
+          "current_settlement": "High Mercy",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Academic",
+          "profession": "Engineer",
+          "professional_rank": 2,
+          "attribute_profile": "pc",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Read": 1,
+            "Reasoning": 2,
+            "Lore": 1,
+            "Investigate": 1,
+            "Language": 1,
+            "Engineer": 2,
+            "Design": 1
+          },
+          "traits": {
+            "v-Focused": 1
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Ordinary clothing and field notebook. Measuring instruments and other equipment require established possession or actual workplace access.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "pc",
+          "derived_attributes": "runtime"
+        }
+      },
+      "june": {
+        "background": {
+          "age_years": 38,
+          "current_region": "Mercy Basin, fictional northeastern United States",
+          "current_settlement": "High Mercy",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Hotelkeeper",
+          "professional_rank": 2,
+          "attribute_profile": "june",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Service": 3,
+            "Labor": 2,
+            "Suss": 1,
+            "Banter": 1,
+            "Barter": 1,
+            "Domus": 2
+          },
+          "traits": {
+            "v-Steadfast": 1
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Boardinghouse furnishings and records at home, no assumed portable equipment.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "june",
+          "derived_attributes": "runtime"
+        }
+      },
+      "gideon": {
+        "background": {
+          "age_years": 42,
+          "current_region": "Mercy Basin, fictional northeastern United States",
+          "current_settlement": "High Mercy",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Artisan",
+          "profession": "Mechanic",
+          "professional_rank": 2,
+          "attribute_profile": "gideon",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Craft": 3,
+            "Design": 1,
+            "Labor": 1,
+            "Wares": 1,
+            "Maths": 1,
+            "Engineer": 2
+          },
+          "traits": {
+            "v-Steadfast": 1
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Repair tools at his workshop on Market Street when accessible.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "gideon",
+          "derived_attributes": "runtime"
+        }
+      },
+      "iris": {
+        "background": {
+          "age_years": 43,
+          "current_region": "Mercy Basin, fictional northeastern United States",
+          "current_settlement": "High Mercy",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Academic",
+          "profession": "Physician",
+          "professional_rank": 2,
+          "attribute_profile": "iris",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Read": 1,
+            "Reasoning": 2,
+            "Lore": 1,
+            "Investigate": 1,
+            "Language": 1,
+            "Medic": 2,
+            "Science": 1
+          },
+          "traits": {
+            "v-Focused": 1
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Ordinary medical equipment at the clinic, portable supplies only when established.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "iris",
+          "derived_attributes": "runtime"
+        }
+      },
+      "elias": {
+        "background": {
+          "age_years": 51,
+          "current_region": "Mercy Basin, fictional northeastern United States",
+          "current_settlement": "High Mercy",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Bureaucrat",
+          "profession": "Administrator",
+          "professional_rank": 2,
+          "attribute_profile": "elias",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Office": 4,
+            "Read": 1,
+            "History": 1,
+            "Suss": 1,
+            "Reasoning": 1,
+            "Leadership": 1
+          },
+          "traits": {
+            "v-Focused": 1,
+            "v-Steadfast": 1
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Board records at office, credentials do not automatically confer authority outside his actual jurisdiction.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "elias",
+          "derived_attributes": "runtime"
+        }
+      },
+      "elsie": {
+        "background": {
+          "age_years": 24,
+          "current_region": "Mercy Basin, fictional northeastern United States",
+          "current_settlement": "Low Mercy",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Bureaucrat",
+          "profession": "Clerk",
+          "professional_rank": 2,
+          "attribute_profile": "elsie",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Office": 4,
+            "Read": 2,
+            "History": 1,
+            "Suss": 1,
+            "Reasoning": 1
+          },
+          "traits": {},
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Arthur's case and letter are in your custody at opening; no automatic transfer to Daniel.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "elsie",
+          "derived_attributes": "runtime"
+        }
+      },
+      "arthur": {
+        "background": {
+          "age_years": 58,
+          "current_region": "Mercy Basin, fictional northeastern United States",
+          "current_settlement": "Low Mercy",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Artisan",
+          "profession": "Electrician",
+          "professional_rank": 2,
+          "attribute_profile": "arthur",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Craft": 3,
+            "Design": 1,
+            "Labor": 1,
+            "Wares": 1,
+            "Maths": 1,
+            "Engineer": 2
+          },
+          "traits": {
+            "v-Focused": 1,
+            "v-Steadfast": 1
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Old work tools and records at home, ordinary clothing.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "arthur",
+          "derived_attributes": "runtime"
+        }
+      },
+      "hester": {
+        "background": {
+          "age_years": 43,
+          "current_region": "Mercy Basin, fictional northeastern United States",
+          "current_settlement": "Low Mercy",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Bureaucrat",
+          "profession": "Administrator",
+          "professional_rank": 2,
+          "attribute_profile": "hester",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Office": 4,
+            "Read": 1,
+            "History": 1,
+            "Suss": 1,
+            "Reasoning": 1,
+            "Leadership": 1
+          },
+          "traits": {
+            "v-Steadfast": 1
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Cooperative records at hall; no unlimited resources or authority.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "hester",
+          "derived_attributes": "runtime"
+        }
+      },
+      "niall": {
+        "background": {
+          "age_years": 34,
+          "current_region": "Mercy Basin, fictional northeastern United States",
+          "current_settlement": "Low Mercy",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Artisan",
+          "profession": "Mechanic",
+          "professional_rank": 2,
+          "attribute_profile": "niall",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Craft": 3,
+            "Design": 1,
+            "Labor": 1,
+            "Wares": 1,
+            "Maths": 1,
+            "Engineer": 2
+          },
+          "traits": {
+            "v-Infatigible": 1
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Tools at mill and a covered sample bucket in actual local custody, no automatic portable inventory.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "niall",
+          "derived_attributes": "runtime"
+        }
+      }
+    }
+  },
+  "spatial": {
+    "zones": {
+      "origin": {},
+      "neighbor": {}
+    },
+    "nodes": {
+      "Rook Boardinghouse": {
+        "zone": "origin"
+      },
+      "High Mercy Square": {
+        "zone": "origin"
+      },
+      "Board Office": {
+        "zone": "origin"
+      },
+      "Old Cemetery": {
+        "zone": "origin"
+      },
+      "County Clinic": {
+        "zone": "origin"
+      },
+      "Market Street": {
+        "zone": "origin"
+      },
+      "Reservoir Shore": {
+        "zone": "origin"
+      },
+      "Service Landing": {
+        "zone": "origin"
+      },
+      "Far Landing": {
+        "zone": "neighbor"
+      },
+      "Low Mercy Mill": {
+        "zone": "neighbor"
+      },
+      "Reedbank": {
+        "zone": "neighbor"
+      },
+      "Cooperative Hall": {
+        "zone": "neighbor"
+      },
+      "Arthur's House": {
+        "zone": "neighbor"
+      },
+      "Valley Market": {
+        "zone": "neighbor"
+      },
+      "Upper Farm": {
+        "zone": "neighbor"
+      }
+    },
+    "edges": [
+      {
+        "from": "Rook Boardinghouse",
+        "to": "High Mercy Square",
+        "minutes": 3,
+        "terrain": "Clear"
+      },
+      {
+        "from": "High Mercy Square",
+        "to": "Rook Boardinghouse",
+        "minutes": 3,
+        "terrain": "Clear"
+      },
+      {
+        "from": "High Mercy Square",
+        "to": "Board Office",
+        "minutes": 4,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Board Office",
+        "to": "High Mercy Square",
+        "minutes": 4,
+        "terrain": "Clear"
+      },
+      {
+        "from": "High Mercy Square",
+        "to": "Old Cemetery",
+        "minutes": 12,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Old Cemetery",
+        "to": "High Mercy Square",
+        "minutes": 12,
+        "terrain": "Clear"
+      },
+      {
+        "from": "High Mercy Square",
+        "to": "County Clinic",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "County Clinic",
+        "to": "High Mercy Square",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "High Mercy Square",
+        "to": "Market Street",
+        "minutes": 2,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Market Street",
+        "to": "High Mercy Square",
+        "minutes": 2,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Market Street",
+        "to": "Reservoir Shore",
+        "minutes": 18,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Reservoir Shore",
+        "to": "Market Street",
+        "minutes": 18,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Reservoir Shore",
+        "to": "Service Landing",
+        "minutes": 10,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Service Landing",
+        "to": "Reservoir Shore",
+        "minutes": 10,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Service Landing",
+        "to": "Far Landing",
+        "minutes": 1,
+        "terrain": "Clear",
+        "requires_flags": [
+          "passage_observed"
+        ]
+      },
+      {
+        "from": "Far Landing",
+        "to": "Service Landing",
+        "minutes": 1,
+        "terrain": "Clear",
+        "requires_flags": [
+          "passage_observed"
+        ]
+      },
+      {
+        "from": "Far Landing",
+        "to": "Low Mercy Mill",
+        "minutes": 8,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Low Mercy Mill",
+        "to": "Far Landing",
+        "minutes": 8,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Low Mercy Mill",
+        "to": "Reedbank",
+        "minutes": 12,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Reedbank",
+        "to": "Low Mercy Mill",
+        "minutes": 12,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Low Mercy Mill",
+        "to": "Cooperative Hall",
+        "minutes": 6,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Cooperative Hall",
+        "to": "Low Mercy Mill",
+        "minutes": 6,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Cooperative Hall",
+        "to": "Arthur's House",
+        "minutes": 7,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Arthur's House",
+        "to": "Cooperative Hall",
+        "minutes": 7,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Cooperative Hall",
+        "to": "Valley Market",
+        "minutes": 4,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Valley Market",
+        "to": "Cooperative Hall",
+        "minutes": 4,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Valley Market",
+        "to": "Upper Farm",
+        "minutes": 20,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Upper Farm",
+        "to": "Valley Market",
+        "minutes": 20,
+        "terrain": "Clear"
+      }
+    ],
+    "provenance": "Authored abstract fictional geography; one dry physical crossing, no general Shift or automatic permission. Shared passage-observed flag qualifies route mechanically, not gate creation. NPC crossing requires actual known route and reviewed route evidence.",
+    "sequential_travel": true
+  },
+  "activity": {
+    "initial_awake_seconds": 39600,
+    "sleep_location": "Rook Boardinghouse",
+    "sleep_cost_cents": 0
+  },
+  "bounded_waiting": [
+    10,
+    30,
+    60,
+    120
+  ],
+  "player_dice_allocation": true,
+  "automatic_emphasis": false,
+  "voluntary_emphasis": true,
+  "interpersonal_duress": {
+    "stress_awards": {
+      "minor": 1,
+      "significant": 3,
+      "severe": 6
+    }
+  },
+  "intrinsic_psychology": true,
+  "npc_temporal": {
+    "initial_awake_seconds": {
+      "june": 39600,
+      "gideon": 39600,
+      "iris": 39600,
+      "elias": 39600,
+      "elsie": 39600,
+      "arthur": 39600,
+      "hester": 39600,
+      "niall": 39600
+    }
+  },
+  "npc_travel": true,
+  "npc_testimony": true,
+  "incidental_people": true,
+  "emotional_commitment": true,
+  "narrative_establishment": true,
+  "scene": {
+    "locations": {
+      "Rook Boardinghouse": "Family rooms and public dining room; June, Beth and Elsie present at opening. Actual possession of letter and instrument case remains Elsie's until established otherwise.",
+      "High Mercy Square": "Ordinary public gathering place and initial open refuge outside the starting anomaly. Actual new hazards can invalidate refuge suitability.",
+      "Board Office": "Local approach to Water Board records and offices; no automatic permission to enter private rooms or inspect files.",
+      "Old Cemetery": "Public approach to graves and memorials; inscriptions are available where observed, registers require actual access.",
+      "County Clinic": "Ordinary consultation facilities; no automatic diagnosis, records or care.",
+      "Market Street": "Local shops, workshops and ordinary residents.",
+      "Reservoir Shore": "Public walking approach to the existing reservoir; no implied watercraft or access to restricted works.",
+      "Service Landing": "Dry exterior approach to a gallery exposed by rockfall. Inspect actual physical access; this is not evidence that all routes or rooms are safe.",
+      "Far Landing": "Dry gallery at the far side of the passage. No implied exit to any other Frame or other location.",
+      "Low Mercy Mill": "Working mill and nearby dwellings; actual access, hazards and custody matter.",
+      "Reedbank": "Wet reedbeds and an ordinary sluice approach; any organism exposure requires actual conditions.",
+      "Cooperative Hall": "Local civic meeting place; no automatic hearing, resources or permission.",
+      "Arthur's House": "Ordinary private home in the neighboring valley; visitors require actual admission.",
+      "Valley Market": "Local public gathering and commerce; initial provisional open refuge from the starting extraordinary conditions.",
+      "Upper Farm": "Agricultural outskirts, water and ordinary livelihood; no automatic hospitality."
+    },
+    "pressure": [],
+    "initial_frame": "household",
+    "frames": {
+      "household": {
+        "locations": [
+          "Rook Boardinghouse",
+          "High Mercy Square",
+          "Market Street"
+        ],
+        "background": "Ordinary personal life and relationships."
+      },
+      "records": {
+        "locations": [
+          "Board Office",
+          "Old Cemetery",
+          "County Clinic"
+        ],
+        "background": "Independent institutions, evidence and care."
+      },
+      "shore": {
+        "locations": [
+          "Reservoir Shore",
+          "Service Landing"
+        ],
+        "background": "Water, local terrain and uncertain physical access."
+      },
+      "far_valley": {
+        "locations": [
+          "Far Landing",
+          "Low Mercy Mill",
+          "Reedbank",
+          "Cooperative Hall",
+          "Arthur's House",
+          "Valley Market",
+          "Upper Farm"
+        ],
+        "background": "Local lived circumstances and independent human activity."
+      }
+    }
+  },
+  "pacing": {
+    "target_spotlights": 100
+  },
+  "environmental_context": {
+    "events": {
+      "board_meeting_due": {
+        "locations": [
+          "Board Office"
+        ],
+        "actors": [
+          "elias"
+        ],
+        "circumstance": "The announced meeting time arrives. Actual attendance, agenda and decisions require establishment."
+      },
+      "market_day_due": {
+        "locations": [
+          "Valley Market"
+        ],
+        "actors": [
+          "hester"
+        ],
+        "circumstance": "It is the ordinary announced market day. Actual vendors, attendance and supplies depend on circumstances."
+      },
+      "training_deadline": {
+        "locations": [
+          "Rook Boardinghouse"
+        ],
+        "actors": [
+          "june"
+        ],
+        "circumstance": "The announced training deposit deadline arrives. Payment, waiver or loss of the place is not established."
+      },
+      "inspector_due": {
+        "locations": [
+          "Board Office"
+        ],
+        "actors": [
+          "elias"
+        ],
+        "circumstance": "The announced inspector appointment time arrives. Attendance and any response must be established."
+      }
+    }
+  },
+  "pending_morale_choice": true,
+  "drama_dice": true,
+  "demeanor": true,
+  "epistemic_dialogue": true,
+  "dialogue_requires_encounter": true,
+  "relational_continuity": true,
+  "narrative_agreements": true,
+  "crucible_drives": {
+    "june": {
+      "desires": [
+        {
+          "name": "Fellowship",
+          "object": "Preserve her family and the real relationships it has built."
+        },
+        {
+          "name": "Security",
+          "object": "Keep the boardinghouse viable and Beth's training within reach."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "june-secret",
+          "kind": "secret",
+          "description": "You kept Arthur's relocation papers after the funeral, including a disputed survey correction, without showing Daniel. You know Arthur died and was buried here. You have no knowledge of a second valley."
+        },
+        {
+          "id": "june-lure",
+          "kind": "lure",
+          "description": "Keep Beth's prospects and the home secure; learn what Elsie's visit actually means without surrendering your own identity."
+        }
+      ]
+    },
+    "gideon": {
+      "desires": [
+        {
+          "name": "Duty",
+          "object": "Obtain an honest account of the 1922 works failure."
+        },
+        {
+          "name": "Ambition",
+          "object": "Restore his professional reputation and find worthwhile work."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "gideon-secret",
+          "kind": "secret",
+          "description": "You were blamed for a defective works report in 1922. You kept a copy with signatures and conflicting measurements. Daniel's culpability is not established. You know nothing about a passage or another valley."
+        },
+        {
+          "id": "gideon-lure",
+          "kind": "lure",
+          "description": "Public vindication or genuine renewed employment; refuse a settlement if its price is another false account."
+        }
+      ]
+    },
+    "iris": {
+      "desires": [
+        {
+          "name": "Compassion",
+          "object": "Protect patients and vulnerable visitors from actual harm."
+        },
+        {
+          "name": "Duty",
+          "object": "Obtain reliable evidence and discharge clinical responsibilities."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "iris-secret",
+          "kind": "secret",
+          "description": "On August 20 you examined Elsie with consent. Her account of an unfamiliar valley was unverified; she withheld her surname. You have not discussed it publicly because she might be exploited or detained. You do not know the gate mechanism."
+        },
+        {
+          "id": "iris-lure",
+          "kind": "lure",
+          "description": "Independent corroboration and responsible care without subjecting a patient to unsupported claims."
+        }
+      ]
+    },
+    "elias": {
+      "desires": [
+        {
+          "name": "Dominion",
+          "object": "Keep control of infrastructure, access and institutional decisions."
+        },
+        {
+          "name": "Security",
+          "object": "Protect the water supply and his position."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "elias-secret",
+          "kind": "secret",
+          "description": "Workers reported a dry passage after the rockfall. You obtained a mill plate stamped 1935 from one worker and keep it in the office. You concealed the initial report and see possible commercial benefit. You have no established explanation of the mechanism."
+        },
+        {
+          "id": "elias-lure",
+          "kind": "lure",
+          "description": "Secure infrastructure and authority or negotiate a valuable agreement; genuine relief is also a possible priority."
+        }
+      ]
+    },
+    "elsie": {
+      "desires": [
+        {
+          "name": "Fellowship",
+          "object": "Keep her relationship with Arthur and decide for herself what a different Daniel means."
+        },
+        {
+          "name": "Duty",
+          "object": "Obtain competent assistance for her community."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "elsie-secret",
+          "kind": "secret",
+          "description": "Your father Arthur lives in Low Mercy. You crossed the dry gallery twice before today and know its route. The Daniel who lived in your valley died in 1925; you withheld your surname from Dr Bell on August 20. You do not know why the passage exists."
+        },
+        {
+          "id": "elsie-lure",
+          "kind": "lure",
+          "description": "Find help for the mill and introduce Daniel to Arthur if both consent; return independently when feasible."
+        }
+      ]
+    },
+    "arthur": {
+      "desires": [
+        {
+          "name": "Compassion",
+          "object": "Help Elsie and the mill workers without treating another Daniel as property."
+        },
+        {
+          "name": "Security",
+          "object": "Maintain a stable life in Low Mercy."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "arthur-secret",
+          "kind": "secret",
+          "description": "Your own son Daniel died in 1925. Elsie described a valley where the reservoir was built, and a living man named Daniel. You sent the letter knowing he may not be your son in the ordinary sense. You kept your own notes from the 1911 review."
+        },
+        {
+          "id": "arthur-lure",
+          "kind": "lure",
+          "description": "Learn who the visitor is, help the mill and preserve your own life and obligations."
+        }
+      ]
+    },
+    "hester": {
+      "desires": [
+        {
+          "name": "Duty",
+          "object": "Maintain food, water and fair treatment for the valley."
+        },
+        {
+          "name": "Dominion",
+          "object": "Preserve legitimate control of cooperative decisions and resources."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "hester-secret",
+          "kind": "secret",
+          "description": "You authorized emergency reserve distribution outside ordinary procedure; only one ledger records it. Elsie and Niall told you about the dry passage. You have observed downstream flooding but do not know the cause."
+        },
+        {
+          "id": "hester-lure",
+          "kind": "lure",
+          "description": "Negotiate effective aid and viable terms without sacrificing the cooperative's independence."
+        }
+      ]
+    },
+    "niall": {
+      "desires": [
+        {
+          "name": "Ambition",
+          "object": "Restore the mill and receive credit for useful work."
+        },
+        {
+          "name": "Fellowship",
+          "object": "Keep fellow workers safe and preserve their trust."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "niall-secret",
+          "kind": "secret",
+          "description": "You moved a sample of the unusual wet filament mat to a covered bucket to observe its behavior. You saw a stranger carry away a mill plate. You know the dry passage but not its mechanism or the organism's origin."
+        },
+        {
+          "id": "niall-lure",
+          "kind": "lure",
+          "description": "Obtain qualified assistance and make the mill useful again, even when others demand control of your sample."
+        }
+      ]
+    }
+  },
+  "crucible_drive_policy": "xp_extreme_v1",
+  "pivoton_experience": "unrestrained_v1",
+  "native_npc_injury": [
+    "june",
+    "gideon",
+    "iris",
+    "elias",
+    "elsie",
+    "arthur",
+    "hester",
+    "niall"
+  ]
+}
