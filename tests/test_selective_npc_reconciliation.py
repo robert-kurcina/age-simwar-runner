@@ -59,7 +59,7 @@ class SelectiveReconciliationTests(unittest.TestCase):
         self.assertEqual(n["activity_accounted_until"], old_time)
         self.assertEqual((s["time"], s["turn"]), (old_time, old_turn))
         self.assertEqual(s["npc_activity_history"][-1]["authority"], "current_resolution_of_established_interval")
-        self.assertEqual(s["npc_activity_history"][-1]["concern_before"]["stress"], 12)
+        self.assertEqual(s["npc_activity_history"][-1]["concern_before"]["stress"], initial["stress"])
         before = copy.deepcopy(s)
         with self.assertRaises(ValueError):
             native_reconcile(s, self.rules, "rest", 10)
