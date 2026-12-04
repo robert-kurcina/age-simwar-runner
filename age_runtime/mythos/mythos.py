@@ -62,6 +62,13 @@ def _load_catalog(sid):
                 if hp != profile["calculated"]["hitpoints"]:
                     raise ValueError("invalid native denizen Hitpoints")
     rules = read(root / entry["rules"])
+    if "selective_npc_temporal" in entry:
+        if (entry["selective_npc_temporal"] is not True
+                or not rules.get("npc_temporal") or not rules.get("activity")
+                or not rules.get("narrative_establishment")):
+            raise ValueError("invalid reviewed selective NPC temporal activation")
+        rules["npc_temporal"].update(selective=True, reconcile=True)
+        rules["npc_lifecycle"] = True
     if "spotlight_target" in entry:
         # Reviewed catalog pacing variant; no mutation of the original source.
         # The resolved budget participates in the existing source digest.
