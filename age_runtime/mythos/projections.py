@@ -340,7 +340,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
                                  for key in sorted(relevant)],
                 **({"dialogue_context": epistemic.referee_projection(state, relevant)} if "dialogue" in state else {}),
                 "propositions": epistemic.proposition_projection(state, rules, relevant),
-                **({"npc_temporal": npc_time.projection(state, state['npcs'] if rules.get('npc_lifecycle') else conversational)} if rules.get("npc_temporal") else {}),
+                **({"npc_temporal": npc_time.projection(state, set(conversational) | npc_time.selective_participants(state) if rules['npc_temporal'].get('selective') else state['npcs'] if rules.get('npc_lifecycle') else conversational)} if rules.get("npc_temporal") else {}),
                 **({"contextual_reminders": reminders.projection(state, conversational)} if rules.get("epistemic_dialogue") else {}),
                 **({"emotional_context": emotions.projection(state, conversational)} if rules.get("interpersonal_duress") else {}),
                 **({"next_dialogue_id": len(state.get("dialogue", [])) + 1} if rules.get("narrative_batch") else {}),
@@ -634,6 +634,8 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
         ref["next_dialogue_id"] = len(state.get("dialogue", [])) + 1
     if rules.get("interpersonal_duress"):
         ref["emotional_context"] = emotions.projection(state, conversational)
+    if rules.get("npc_temporal", {}).get("selective"):
+        ref["npc_temporal"] = npc_time.projection(state, set(relevant) | npc_time.selective_participants(state))
     if rules.get("npc_abstract_recovery"):
         ref["npc_temporal"] = {nid: {"plan": copy.deepcopy(state["npcs"][nid]["activity_plan"])}
                                for nid in sorted(conversational)}
