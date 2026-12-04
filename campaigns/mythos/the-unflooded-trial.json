@@ -376,7 +376,7 @@
   "setting": "Fear!",
   "resolution": "dxd",
   "dxd": {
-    "provenance": "Curated provisional human reference sheets, Core a7f8ea58798d738dd65af9805a446861331e9138 Books III/IV; 76-point raw rolls, age group adjustments, age Virtuosities, reviewed Trade/Profession packages, explicitly authored stature/build. No full discretionary spend, age Disability or wealth audit.",
+    "provenance": "Eight Major NPCs (verified Array C + three +2/three -2 curation; five provisional arrays minimally corrected) have source-reviewed Heritage, grant reconciliation, ordinary creation purchase receipts, qualification, language, age Disability and gear in the-unflooded-character-records.json; PC unchanged. Core a7f8ea58798d738dd65af9805a446861331e9138 Books II–IV/VII. Notable Feature bonuses, unsupported specific Disability effects, specialization dice and Wealth remain GM reference rather than claimed native enforcement.",
     "attributes": {
       "CCA": 6,
       "RCA": 6,
@@ -449,42 +449,42 @@
         "FOR": 9
       },
       "elias": {
-        "CCA": 6,
+        "CCA": 5,
         "RCA": 6,
         "REF": 8,
         "INT": 10,
         "KNO": 11,
         "PRE": 13,
-        "POW": 10,
+        "POW": 11,
         "STR": 7,
         "FOR": 7
       },
       "elsie": {
-        "CCA": 6,
+        "CCA": 5,
         "RCA": 6,
         "REF": 10,
         "INT": 10,
         "KNO": 9,
-        "PRE": 10,
+        "PRE": 11,
         "POW": 10,
         "STR": 7,
         "FOR": 8
       },
       "arthur": {
         "CCA": 7,
-        "RCA": 6,
+        "RCA": 5,
         "REF": 8,
         "INT": 10,
         "KNO": 12,
-        "PRE": 8,
+        "PRE": 9,
         "POW": 10,
         "STR": 8,
         "FOR": 8
       },
       "hester": {
-        "CCA": 6,
+        "CCA": 5,
         "RCA": 6,
-        "REF": 8,
+        "REF": 9,
         "INT": 10,
         "KNO": 11,
         "PRE": 13,
@@ -494,12 +494,12 @@
       },
       "niall": {
         "CCA": 8,
-        "RCA": 7,
+        "RCA": 8,
         "REF": 10,
         "INT": 9,
         "KNO": 9,
         "PRE": 7,
-        "POW": 9,
+        "POW": 8,
         "STR": 9,
         "FOR": 8
       }
@@ -582,13 +582,13 @@
       },
       "elias": {
         "attribute_rolls": {
-          "CCA": 6,
+          "CCA": 5,
           "RCA": 6,
           "REF": 8,
           "INT": 10,
           "KNO": 10,
           "PRE": 12,
-          "POW": 10,
+          "POW": 11,
           "STR": 7,
           "FOR": 7
         },
@@ -601,12 +601,12 @@
       },
       "elsie": {
         "attribute_rolls": {
-          "CCA": 6,
+          "CCA": 5,
           "RCA": 6,
           "REF": 10,
           "INT": 10,
           "KNO": 9,
-          "PRE": 10,
+          "PRE": 11,
           "POW": 10,
           "STR": 7,
           "FOR": 8
@@ -621,11 +621,11 @@
       "arthur": {
         "attribute_rolls": {
           "CCA": 7,
-          "RCA": 6,
+          "RCA": 5,
           "REF": 9,
           "INT": 10,
           "KNO": 10,
-          "PRE": 8,
+          "PRE": 9,
           "POW": 10,
           "STR": 8,
           "FOR": 8
@@ -635,13 +635,14 @@
         "trade": "Artisan",
         "affinity": null,
         "property_rules": "human-2026-12-02",
-        "bodypoint_adjustment": 0
+        "bodypoint_adjustment": -1,
+        "mov_adjustment": -1
       },
       "hester": {
         "attribute_rolls": {
-          "CCA": 6,
+          "CCA": 5,
           "RCA": 6,
-          "REF": 8,
+          "REF": 9,
           "INT": 10,
           "KNO": 10,
           "PRE": 12,
@@ -659,12 +660,12 @@
       "niall": {
         "attribute_rolls": {
           "CCA": 8,
-          "RCA": 7,
+          "RCA": 8,
           "REF": 10,
           "INT": 9,
           "KNO": 9,
           "PRE": 7,
-          "POW": 9,
+          "POW": 8,
           "STR": 9,
           "FOR": 8
         },
@@ -725,35 +726,68 @@
           "age_years": 38,
           "current_region": "Mercy Basin, fictional northeastern United States",
           "current_settlement": "High Mercy",
-          "heritage": "Earth Human"
+          "heritage": "Earth Human; Highlands / Working / Crafting",
+          "age_group": "Adult",
+          "age_rank": 4,
+          "sex": "female",
+          "formative_history": "Raised in the Rook family of the old valley, learned household repair and practical work, then ran lodging after relocation."
         },
         "intrinsics": {
           "species": "Human",
           "lineage": "Earth Human",
           "trade": "Service",
           "profession": "Hotelkeeper",
-          "professional_rank": 2,
+          "professional_rank": 5,
           "attribute_profile": "june",
           "pml": null
         },
         "proficiencies": {
           "skills": {
-            "Service": 3,
-            "Labor": 2,
-            "Suss": 1,
-            "Banter": 1,
-            "Barter": 1,
-            "Domus": 2
+            "Climb": 2,
+            "Surefooted": 1,
+            "Mountaineering": 1,
+            "Navigation": 2,
+            "Forage": 1,
+            "Barter": 4,
+            "Read": 3,
+            "Suss": 3,
+            "Labor": 3,
+            "Gossip": 3,
+            "Craft": 3,
+            "Domus": 4,
+            "Service": 4,
+            "Banter": 3,
+            "Medic": 2,
+            "Persuade": 2
           },
           "traits": {
-            "v-Steadfast": 1
+            "v-Steadfast": 1,
+            "[Cautious]": 1
           },
           "languages": {
-            "English": null
+            "English": 5
+          },
+          "skill_sources": {
+            "Climb": "Environ: Highlands",
+            "Surefooted": "Environ: Highlands",
+            "Mountaineering": "Environ: Highlands",
+            "Navigation": "Environ: Highlands; documented formative background",
+            "Forage": "Environ: Highlands",
+            "Barter": "Society: Working; Culture: Crafting; Trade: Service",
+            "Read": "Society: Working; documented professional training",
+            "Suss": "Society: Working; Culture: Crafting; Trade: Service",
+            "Labor": "Society: Working; Trade: Service",
+            "Gossip": "Society: Working; documented formative background",
+            "Craft": "Culture: Crafting",
+            "Domus": "Culture: Crafting; Profession: Hotelkeeper; documented professional training",
+            "Service": "Trade: Service; Profession: Hotelkeeper; documented professional training",
+            "Banter": "Trade: Service; documented professional training",
+            "Medic": "Age Skillpoints",
+            "Persuade": "Age Skillpoints"
           }
         },
         "utilities": {
-          "gear": "Boardinghouse furnishings and records at home, no assumed portable equipment.",
+          "gear": "Three clothing sets; household keys; mending kit. Access: Boardinghouse kitchen, guest register, linens; the building and guest money are not liquid Personal Wealth.",
           "spells": [],
           "magic_items": []
         },
@@ -767,35 +801,70 @@
           "age_years": 42,
           "current_region": "Mercy Basin, fictional northeastern United States",
           "current_settlement": "High Mercy",
-          "heritage": "Earth Human"
+          "heritage": "Earth Human; Highlands / Working / Crafting",
+          "age_group": "Mature",
+          "age_rank": 5,
+          "sex": "male",
+          "formative_history": "Raised by valley repair tradespeople; supervised mechanical and survey work before public disgrace."
         },
         "intrinsics": {
           "species": "Human",
           "lineage": "Earth Human",
           "trade": "Artisan",
           "profession": "Mechanic",
-          "professional_rank": 2,
+          "professional_rank": 3,
           "attribute_profile": "gideon",
           "pml": null
         },
         "proficiencies": {
           "skills": {
-            "Craft": 3,
-            "Design": 1,
-            "Labor": 1,
+            "Climb": 2,
+            "Surefooted": 1,
+            "Mountaineering": 1,
+            "Navigation": 3,
+            "Forage": 1,
+            "Barter": 3,
+            "Read": 2,
+            "Suss": 2,
+            "Labor": 3,
+            "Gossip": 1,
+            "Craft": 5,
+            "Domus": 2,
+            "Design": 3,
             "Wares": 1,
-            "Maths": 1,
-            "Engineer": 2
+            "Maths": 2,
+            "Engineer": 4,
+            "Investigate": 2
           },
           "traits": {
-            "v-Steadfast": 1
+            "v-Steadfast": 1,
+            "[Stubborn]": 1
           },
           "languages": {
-            "English": null
+            "English": 5
+          },
+          "skill_sources": {
+            "Climb": "Environ: Highlands",
+            "Surefooted": "Environ: Highlands",
+            "Mountaineering": "Environ: Highlands",
+            "Navigation": "Environ: Highlands; documented professional training",
+            "Forage": "Environ: Highlands",
+            "Barter": "Society: Working; Culture: Crafting",
+            "Read": "Society: Working; documented formative background",
+            "Suss": "Society: Working; Culture: Crafting",
+            "Labor": "Society: Working; Trade: Artisan",
+            "Gossip": "Society: Working",
+            "Craft": "Culture: Crafting; Trade: Artisan; Profession: Mechanic",
+            "Domus": "Culture: Crafting",
+            "Design": "Trade: Artisan; documented professional training",
+            "Wares": "Trade: Artisan",
+            "Maths": "Trade: Artisan; documented professional training",
+            "Engineer": "Profession: Mechanic; documented professional training",
+            "Investigate": "documented professional training"
           }
         },
         "utilities": {
-          "gear": "Repair tools at his workshop on Market Street when accessible.",
+          "gear": "Three clothing sets; pocket rule, calipers, pencil. Access: Repair workshop and preserved report; larger machines stay at workshop.",
           "spells": [],
           "magic_items": []
         },
@@ -809,36 +878,72 @@
           "age_years": 43,
           "current_region": "Mercy Basin, fictional northeastern United States",
           "current_settlement": "High Mercy",
-          "heritage": "Earth Human"
+          "heritage": "Earth Human; Urban / Established / Scholarly",
+          "age_group": "Mature",
+          "age_rank": 5,
+          "sex": "female",
+          "formative_history": "Educated in a nearby town with a schoolteacher parent; completed medical training and rural clinical practice."
         },
         "intrinsics": {
           "species": "Human",
           "lineage": "Earth Human",
           "trade": "Academic",
           "profession": "Physician",
-          "professional_rank": 2,
+          "professional_rank": 3,
           "attribute_profile": "iris",
           "pml": null
         },
         "proficiencies": {
           "skills": {
-            "Read": 1,
-            "Reasoning": 2,
-            "Lore": 1,
-            "Investigate": 1,
+            "Navigation": 2,
+            "Suss": 2,
+            "Barter": 1,
+            "Gossip": 1,
+            "Service": 1,
+            "Read": 4,
+            "History": 1,
+            "Maths": 1,
+            "Reasoning": 4,
+            "Politics": 1,
+            "Lore": 3,
+            "§Letters": 1,
+            "Teach": 2,
+            "Investigate": 3,
             "Language": 1,
-            "Medic": 2,
-            "Science": 1
+            "Medic": 4,
+            "Science": 3,
+            "Persuade": 2
           },
           "traits": {
-            "v-Focused": 1
+            "v-Focused": 1,
+            "[Poor Shot]": 1
           },
           "languages": {
-            "English": null
+            "English": 6
+          },
+          "skill_sources": {
+            "Navigation": "Environ: Urban",
+            "Suss": "Environ: Urban",
+            "Barter": "Environ: Urban",
+            "Gossip": "Environ: Urban",
+            "Service": "Environ: Urban",
+            "Read": "Society: Established; Culture: Scholarly; Trade: Academic",
+            "History": "Society: Established",
+            "Maths": "Society: Established",
+            "Reasoning": "Society: Established; Culture: Scholarly; Trade: Academic",
+            "Politics": "Society: Established",
+            "Lore": "Culture: Scholarly; Trade: Academic",
+            "§Letters": "Culture: Scholarly",
+            "Teach": "Culture: Scholarly; documented formative background",
+            "Investigate": "Trade: Academic; documented professional training",
+            "Language": "Trade: Academic",
+            "Medic": "Profession: Physician; documented professional training",
+            "Science": "Profession: Physician; documented professional training",
+            "Persuade": "documented professional training"
           }
         },
         "utilities": {
-          "gear": "Ordinary medical equipment at the clinic, portable supplies only when established.",
+          "gear": "Three ordinary clothing sets; three work outfits; spectacles; medical bag and stethoscope. Access: County Clinic instruments and case records; patient consent and authority remain required.",
           "spells": [],
           "magic_items": []
         },
@@ -852,36 +957,73 @@
           "age_years": 51,
           "current_region": "Mercy Basin, fictional northeastern United States",
           "current_settlement": "High Mercy",
-          "heritage": "Earth Human"
+          "heritage": "Earth Human; Urban / Established / Merchant",
+          "age_group": "Mature",
+          "age_rank": 5,
+          "sex": "male",
+          "formative_history": "Raised in a small business household; accounting and public-works administration training, appointed local supervisor."
         },
         "intrinsics": {
           "species": "Human",
           "lineage": "Earth Human",
           "trade": "Bureaucrat",
           "profession": "Administrator",
-          "professional_rank": 2,
+          "professional_rank": 4,
           "attribute_profile": "elias",
           "pml": null
         },
         "proficiencies": {
           "skills": {
+            "Navigation": 2,
+            "Suss": 3,
+            "Barter": 3,
+            "Gossip": 1,
+            "Service": 1,
+            "Read": 3,
+            "History": 2,
+            "Maths": 1,
+            "Reasoning": 2,
+            "Politics": 3,
+            "Wares": 3,
+            "Domus": 2,
+            "§Commerce": 1,
             "Office": 4,
-            "Read": 1,
-            "History": 1,
-            "Suss": 1,
-            "Reasoning": 1,
-            "Leadership": 1
+            "Leadership": 3,
+            "Persuade": 3,
+            "Investigate": 2,
+            "Manners": 2
           },
           "traits": {
             "v-Focused": 1,
-            "v-Steadfast": 1
+            "v-Steadfast": 1,
+            "[Doubt]": 1
           },
           "languages": {
-            "English": null
+            "English": 5
+          },
+          "skill_sources": {
+            "Navigation": "Environ: Urban",
+            "Suss": "Environ: Urban; Trade: Bureaucrat",
+            "Barter": "Environ: Urban; Culture: Merchant",
+            "Gossip": "Environ: Urban",
+            "Service": "Environ: Urban",
+            "Read": "Society: Established; Trade: Bureaucrat",
+            "History": "Society: Established; Trade: Bureaucrat",
+            "Maths": "Society: Established",
+            "Reasoning": "Society: Established; Trade: Bureaucrat",
+            "Politics": "Society: Established; documented professional training",
+            "Wares": "Culture: Merchant",
+            "Domus": "Culture: Merchant",
+            "§Commerce": "Culture: Merchant",
+            "Office": "Trade: Bureaucrat; Profession: Administrator; documented professional training",
+            "Leadership": "Profession: Administrator; documented professional training",
+            "Persuade": "documented professional training",
+            "Investigate": "documented professional training",
+            "Manners": "documented professional training"
           }
         },
         "utilities": {
-          "gear": "Board records at office, credentials do not automatically confer authority outside his actual jurisdiction.",
+          "gear": "Three clothing sets; briefcase, fountain pen, diary. Access: Board files, staff, site office; controlled Board resources and seal are not his personal assets.",
           "spells": [],
           "magic_items": []
         },
@@ -895,32 +1037,69 @@
           "age_years": 24,
           "current_region": "Mercy Basin, fictional northeastern United States",
           "current_settlement": "Low Mercy",
-          "heritage": "Earth Human"
+          "heritage": "Earth Human; Aquatic / Working / Crafting",
+          "age_group": "Adult",
+          "age_rank": 4,
+          "sex": "female",
+          "formative_history": "Raised beside the unflooded river in Arthur's household; helped repair equipment and learned mill accounts."
         },
         "intrinsics": {
           "species": "Human",
           "lineage": "Earth Human",
           "trade": "Bureaucrat",
           "profession": "Clerk",
-          "professional_rank": 2,
+          "professional_rank": 3,
           "attribute_profile": "elsie",
           "pml": null
         },
         "proficiencies": {
           "skills": {
-            "Office": 4,
-            "Read": 2,
+            "Swim": 2,
+            "Navigation": 3,
+            "Fishing": 2,
+            "Steer": 2,
+            "Barter": 3,
+            "Read": 3,
+            "Suss": 3,
+            "Labor": 2,
+            "Gossip": 1,
+            "Craft": 3,
+            "Domus": 2,
+            "Office": 3,
             "History": 1,
-            "Suss": 1,
-            "Reasoning": 1
+            "Reasoning": 1,
+            "Maths": 2,
+            "Investigate": 2,
+            "Persuade": 2
           },
-          "traits": {},
+          "traits": {
+            "[Poor Shot]": 1
+          },
           "languages": {
-            "English": null
+            "English": 5
+          },
+          "skill_sources": {
+            "Swim": "Environ: Aquatic; documented formative background",
+            "Navigation": "Environ: Aquatic; documented formative background",
+            "Fishing": "Environ: Aquatic",
+            "Steer": "Environ: Aquatic; documented formative background",
+            "Barter": "Society: Working; Culture: Crafting",
+            "Read": "Society: Working; Trade: Bureaucrat; Profession: Clerk",
+            "Suss": "Society: Working; Culture: Crafting; Trade: Bureaucrat",
+            "Labor": "Society: Working",
+            "Gossip": "Society: Working",
+            "Craft": "Culture: Crafting",
+            "Domus": "Culture: Crafting",
+            "Office": "Trade: Bureaucrat; Profession: Clerk",
+            "History": "Trade: Bureaucrat",
+            "Reasoning": "Trade: Bureaucrat",
+            "Maths": "documented professional training",
+            "Investigate": "documented professional training",
+            "Persuade": "Age Skillpoints"
           }
         },
         "utilities": {
-          "gear": "Arthur's case and letter are in your custody at opening; no automatic transfer to Daniel.",
+          "gear": "Three clothing sets; pencil and notebook; Arthur's instrument case and letter in actual custody. Access: Mill accounts and cooperative stationery when present; case is not owned by Daniel.",
           "spells": [],
           "magic_items": []
         },
@@ -934,36 +1113,73 @@
           "age_years": 58,
           "current_region": "Mercy Basin, fictional northeastern United States",
           "current_settlement": "Low Mercy",
-          "heritage": "Earth Human"
+          "heritage": "Earth Human; Highlands / Working / Crafting",
+          "age_group": "Middle Age",
+          "age_rank": 6,
+          "sex": "male",
+          "formative_history": "Raised among valley builders; spent decades in electrical and mill maintenance, now retired."
         },
         "intrinsics": {
           "species": "Human",
           "lineage": "Earth Human",
           "trade": "Artisan",
           "profession": "Electrician",
-          "professional_rank": 2,
+          "professional_rank": 4,
           "attribute_profile": "arthur",
           "pml": null
         },
         "proficiencies": {
           "skills": {
-            "Craft": 3,
-            "Design": 1,
-            "Labor": 1,
+            "Climb": 2,
+            "Surefooted": 1,
+            "Mountaineering": 1,
+            "Navigation": 1,
+            "Forage": 1,
+            "Barter": 3,
+            "Read": 1,
+            "Suss": 2,
+            "Labor": 3,
+            "Gossip": 1,
+            "Craft": 5,
+            "Domus": 2,
+            "Design": 3,
             "Wares": 1,
-            "Maths": 1,
-            "Engineer": 2
+            "Maths": 3,
+            "Engineer": 4,
+            "Teach": 2,
+            "Reasoning": 1
           },
           "traits": {
             "v-Focused": 1,
-            "v-Steadfast": 1
+            "v-Steadfast": 1,
+            "[Feeble]": 1
           },
           "languages": {
-            "English": null
+            "English": 6
+          },
+          "skill_sources": {
+            "Climb": "Environ: Highlands",
+            "Surefooted": "Environ: Highlands",
+            "Mountaineering": "Environ: Highlands",
+            "Navigation": "Environ: Highlands",
+            "Forage": "Environ: Highlands",
+            "Barter": "Society: Working; Culture: Crafting",
+            "Read": "Society: Working",
+            "Suss": "Society: Working; Culture: Crafting",
+            "Labor": "Society: Working; Trade: Artisan",
+            "Gossip": "Society: Working",
+            "Craft": "Culture: Crafting; Trade: Artisan; Profession: Electrician",
+            "Domus": "Culture: Crafting",
+            "Design": "Trade: Artisan; documented professional training",
+            "Wares": "Trade: Artisan",
+            "Maths": "Trade: Artisan; documented professional training",
+            "Engineer": "Profession: Electrician; documented professional training",
+            "Teach": "documented professional training",
+            "Reasoning": "documented professional training"
           }
         },
         "utilities": {
-          "gear": "Old work tools and records at home, ordinary clothing.",
+          "gear": "Three clothing sets; old pliers, screwdrivers, notebook. Access: Retired work tools and 1911 notes at home; no automatic access to mill machinery.",
           "spells": [],
           "magic_items": []
         },
@@ -977,35 +1193,70 @@
           "age_years": 43,
           "current_region": "Mercy Basin, fictional northeastern United States",
           "current_settlement": "Low Mercy",
-          "heritage": "Earth Human"
+          "heritage": "Earth Human; Urban / Established / Merchant",
+          "age_group": "Mature",
+          "age_rank": 5,
+          "sex": "female",
+          "formative_history": "Raised in a valley trading household; learned accounts and supply management, then cooperative administration."
         },
         "intrinsics": {
           "species": "Human",
           "lineage": "Earth Human",
           "trade": "Bureaucrat",
           "profession": "Administrator",
-          "professional_rank": 2,
+          "professional_rank": 4,
           "attribute_profile": "hester",
           "pml": null
         },
         "proficiencies": {
           "skills": {
+            "Navigation": 2,
+            "Suss": 3,
+            "Barter": 3,
+            "Gossip": 1,
+            "Service": 1,
+            "Read": 3,
+            "History": 2,
+            "Maths": 2,
+            "Reasoning": 2,
+            "Politics": 3,
+            "Wares": 3,
+            "Domus": 2,
+            "§Commerce": 1,
             "Office": 4,
-            "Read": 1,
-            "History": 1,
-            "Suss": 1,
-            "Reasoning": 1,
-            "Leadership": 1
+            "Leadership": 3,
+            "Persuade": 3,
+            "Investigate": 2
           },
           "traits": {
-            "v-Steadfast": 1
+            "v-Steadfast": 1,
+            "[Stubborn]": 1
           },
           "languages": {
-            "English": null
+            "English": 5
+          },
+          "skill_sources": {
+            "Navigation": "Environ: Urban",
+            "Suss": "Environ: Urban; Trade: Bureaucrat",
+            "Barter": "Environ: Urban; Culture: Merchant",
+            "Gossip": "Environ: Urban",
+            "Service": "Environ: Urban",
+            "Read": "Society: Established; Trade: Bureaucrat",
+            "History": "Society: Established; Trade: Bureaucrat",
+            "Maths": "Society: Established; documented professional training",
+            "Reasoning": "Society: Established; Trade: Bureaucrat",
+            "Politics": "Society: Established; documented professional training",
+            "Wares": "Culture: Merchant",
+            "Domus": "Culture: Merchant",
+            "§Commerce": "Culture: Merchant",
+            "Office": "Trade: Bureaucrat; Profession: Administrator; documented professional training",
+            "Leadership": "Profession: Administrator; documented professional training",
+            "Persuade": "documented professional training",
+            "Investigate": "documented professional training"
           }
         },
         "utilities": {
-          "gear": "Cooperative records at hall; no unlimited resources or authority.",
+          "gear": "Three clothing sets; ledger notebook and keys. Access: Cooperative Hall files and entrusted supplies subject to governance, not her own funds.",
           "spells": [],
           "magic_items": []
         },
@@ -1019,35 +1270,72 @@
           "age_years": 34,
           "current_region": "Mercy Basin, fictional northeastern United States",
           "current_settlement": "Low Mercy",
-          "heritage": "Earth Human"
+          "heritage": "Earth Human; Wetlands / Working / Crafting",
+          "age_group": "Adult",
+          "age_rank": 4,
+          "sex": "male",
+          "formative_history": "Grew up around the valley reedbanks and mill, received supervised mechanical training and practical sluice work."
         },
         "intrinsics": {
           "species": "Human",
           "lineage": "Earth Human",
           "trade": "Artisan",
           "profession": "Mechanic",
-          "professional_rank": 2,
+          "professional_rank": 4,
           "attribute_profile": "niall",
           "pml": null
         },
         "proficiencies": {
           "skills": {
-            "Craft": 3,
-            "Design": 1,
-            "Labor": 1,
+            "Survival": 2,
+            "Surefooted": 1,
+            "Navigation": 1,
+            "Fishing": 2,
+            "Steer": 1,
+            "Barter": 3,
+            "Read": 2,
+            "Suss": 2,
+            "Labor": 3,
+            "Gossip": 1,
+            "Craft": 4,
+            "Domus": 2,
+            "Design": 3,
             "Wares": 1,
             "Maths": 1,
-            "Engineer": 2
+            "Engineer": 4,
+            "Science": 2,
+            "Swim": 1
           },
           "traits": {
-            "v-Infatigible": 1
+            "v-Infatigible": 1,
+            "[Lumbering]": 1
           },
           "languages": {
-            "English": null
+            "English": 4
+          },
+          "skill_sources": {
+            "Survival": "Environ: Wetlands",
+            "Surefooted": "Environ: Wetlands",
+            "Navigation": "Environ: Wetlands",
+            "Fishing": "Environ: Wetlands",
+            "Steer": "Environ: Wetlands",
+            "Barter": "Society: Working; Culture: Crafting",
+            "Read": "Society: Working; documented formative background",
+            "Suss": "Society: Working; Culture: Crafting",
+            "Labor": "Society: Working; Trade: Artisan",
+            "Gossip": "Society: Working",
+            "Craft": "Culture: Crafting; Trade: Artisan; Profession: Mechanic",
+            "Domus": "Culture: Crafting",
+            "Design": "Trade: Artisan; documented professional training",
+            "Wares": "Trade: Artisan",
+            "Maths": "Trade: Artisan",
+            "Engineer": "Profession: Mechanic; documented professional training",
+            "Science": "documented professional training",
+            "Swim": "Age Skillpoints"
           }
         },
         "utilities": {
-          "gear": "Tools at mill and a covered sample bucket in actual local custody, no automatic portable inventory.",
+          "gear": "Three clothing sets; work gloves, wrench, measuring rule. Access: Mill maintenance tools, covered sample bucket under actual local custody.",
           "spells": [],
           "magic_items": []
         },
