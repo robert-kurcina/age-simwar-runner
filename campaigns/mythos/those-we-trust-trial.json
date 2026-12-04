@@ -1,0 +1,913 @@
+{
+  "version": 1,
+  "start": "1931-02-09T18:00:00",
+  "end": "1931-02-23T18:00:00",
+  "opening": "The family has just sat down to eat. Eleanor pushes her chair back and crosses the kitchen without her walking stick. Peter makes an exaggerated bow as she reaches the dresser.\n\n“Will you stop that?” She laughs and throws a folded napkin at him. “I'm going to see Mrs. Alden about the shop tomorrow.”\n\nClara turns to you, smiling. Before she can speak, someone pounds on the back door.\n\nOwen is outside with a woman you recognize as Ruth Dyer, who lives two streets away. She is holding her right hand against her chest. Beneath the skin of her wrist, several ridges rise and contract in succession. She tries to hold her fingers still; they spread again against her other hand.\n\n“Please,” Ruth says. “It won't let go.”\n\nOwen looks at Clara. “Get the doctor. Now.”\n\nEleanor has stopped laughing.",
+  "start_location": "Hale Home",
+  "locations": [
+    "Hale Home",
+    "Residential Street",
+    "Dressmaker Shop",
+    "Clinic",
+    "Clinic Annex",
+    "Railway Office",
+    "Freight Yard",
+    "Vane Estate",
+    "Public Square"
+  ],
+  "resources": {
+    "cash_cents": 0
+  },
+  "relationships": {
+    "clara": 4,
+    "owen": 3,
+    "ada": 0,
+    "silas": 0
+  },
+  "npcs": {
+    "clara": {
+      "source_name": "Clara Hale",
+      "public_role": "Homemaker",
+      "location": "Hale Home",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Hale Home"
+      ]
+    },
+    "owen": {
+      "source_name": "Owen Bell",
+      "public_role": "Railway electrician",
+      "location": "Hale Home",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Hale Home"
+      ]
+    },
+    "ada": {
+      "source_name": "Dr. Ada Mercer",
+      "public_role": "Physician",
+      "location": "Clinic",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Clinic"
+      ]
+    },
+    "silas": {
+      "source_name": "Silas Vane",
+      "public_role": "Commercial patron",
+      "location": "Vane Estate",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Vane Estate"
+      ]
+    }
+  },
+  "actions": [
+    {
+      "id": "look_at_ruth",
+      "label": "Observe Ruth's hand without touching it",
+      "location": "Hale Home",
+      "minutes": 1,
+      "interval_seconds": 60,
+      "activity": "active",
+      "grant": [
+        "ruth_observed"
+      ],
+      "discovery": "The ridges contract in succession beneath Ruth's skin. Her fingers move against her efforts to hold them still. Their cause and the extent of any injury are not yet established."
+    },
+    {
+      "id": "telephone_clinic",
+      "label": "Telephone the clinic for urgent assistance",
+      "location": "Hale Home",
+      "minutes": 1,
+      "interval_seconds": 60,
+      "activity": "active",
+      "grant": [
+        "clinic_call_attempted"
+      ],
+      "discovery": "You place the urgent call. Establish who actually answers, what they hear and what they do separately."
+    },
+    {
+      "id": "look_at_annex",
+      "label": "Look at the exterior entrance to the annex",
+      "location": "Clinic Annex",
+      "minutes": 1,
+      "interval_seconds": 60,
+      "activity": "active",
+      "grant": [
+        "annex_exterior_observed"
+      ],
+      "discovery": "The separate entrance is accessible from the street-side approach. Looking at it does not establish permission to enter or reveal what is inside."
+    },
+    {
+      "id": "rest_square",
+      "label": "Collect yourself in the open square",
+      "location": "Public Square",
+      "minutes": 10,
+      "interval_seconds": 60,
+      "activity": "quiet",
+      "safe": true,
+      "repeatable": true,
+      "recovery": {
+        "restful": true,
+        "safe": true
+      }
+    },
+    {
+      "id": "depart",
+      "label": "Conclude your involvement",
+      "location": "Public Square",
+      "minutes": 1,
+      "interval_seconds": 60,
+      "activity": "active",
+      "terminal": true
+    }
+  ],
+  "events": [
+    {
+      "id": "dressmaker_opens",
+      "at": "1931-02-10T09:00:00",
+      "grant": [
+        "dressmaker_opportunity"
+      ],
+      "locations": [
+        "Dressmaker Shop"
+      ],
+      "observation": "The dressmaker's shop opens for ordinary business; no appointment or employment is guaranteed."
+    },
+    {
+      "id": "visitor_arrival",
+      "at": "1931-02-11T14:00:00",
+      "grant": [
+        "visitor_arrived"
+      ],
+      "locations": [
+        "Vane Estate"
+      ],
+      "observation": "An out-of-town visitor arrives for the proposed business discussion. No demonstration, agreement or exposure is implied."
+    }
+  ],
+  "event_clocks": {},
+  "ending_text": {
+    "depart": "You conclude your involvement. The people and circumstances you leave behind continue from their actual established conditions.",
+    "limit": "The experimental execution horizon ends; unresolved people and circumstances remain unresolved."
+  },
+  "ending_flags": {
+    "ruth_observed": "ruth_observed",
+    "clinic_call_attempted": "clinic_call_attempted",
+    "annex_exterior_observed": "annex_exterior_observed",
+    "visitor_arrived": "visitor_arrived"
+  },
+  "setting": "Fear!",
+  "resolution": "dxd",
+  "dxd": {
+    "provenance": "Curated provisional Human reference sheets; Core a7f8ea58798d738dd65af9805a446861331e9138 Book III/IV: Martin Array C; curated Major NPCs 76-point rolls; Mature +1 KNO/PRE; explicit local body assumptions; reviewed occupational packages; no complete discretionary character-creation spend or wealth audit.",
+    "attributes": {
+      "CCA": 7,
+      "RCA": 6,
+      "REF": 10,
+      "INT": 10,
+      "KNO": 9,
+      "PRE": 7,
+      "POW": 9,
+      "STR": 8,
+      "FOR": 10
+    },
+    "skills": {
+      "Craft": 3,
+      "Design": 1,
+      "Labor": 1,
+      "Wares": 1,
+      "Maths": 1,
+      "Engineer": 2
+    },
+    "traits": {
+      "v-Infatigible": 1
+    },
+    "favor": {
+      "initial": 3,
+      "maximum": 1,
+      "desired": {
+        "routine": 0,
+        "minor": 0,
+        "important": 1,
+        "critical": 1
+      },
+      "emicted": true
+    },
+    "inspiration": {
+      "enabled": true
+    },
+    "npc_attributes": {
+      "clara": {
+        "CCA": 6,
+        "RCA": 7,
+        "REF": 9,
+        "INT": 9,
+        "KNO": 10,
+        "PRE": 10,
+        "POW": 8,
+        "STR": 7,
+        "FOR": 10
+      },
+      "owen": {
+        "CCA": 9,
+        "RCA": 6,
+        "REF": 10,
+        "INT": 9,
+        "KNO": 9,
+        "PRE": 8,
+        "POW": 10,
+        "STR": 10,
+        "FOR": 7
+      },
+      "ada": {
+        "CCA": 6,
+        "RCA": 5,
+        "REF": 8,
+        "INT": 12,
+        "KNO": 13,
+        "PRE": 10,
+        "POW": 9,
+        "STR": 6,
+        "FOR": 9
+      },
+      "silas": {
+        "CCA": 6,
+        "RCA": 5,
+        "REF": 8,
+        "INT": 10,
+        "KNO": 12,
+        "PRE": 13,
+        "POW": 9,
+        "STR": 7,
+        "FOR": 8
+      }
+    },
+    "body_profiles": {
+      "pc": {
+        "attribute_rolls": {
+          "CCA": 7,
+          "RCA": 6,
+          "REF": 10,
+          "INT": 10,
+          "KNO": 9,
+          "PRE": 7,
+          "POW": 9,
+          "STR": 8,
+          "FOR": 10
+        },
+        "stature": 50,
+        "build": 52,
+        "trade": "Artisan",
+        "affinity": null,
+        "property_rules": "human-2026-12-02"
+      },
+      "clara": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 7,
+          "REF": 9,
+          "INT": 9,
+          "KNO": 10,
+          "PRE": 10,
+          "POW": 8,
+          "STR": 7,
+          "FOR": 10
+        },
+        "stature": 46,
+        "build": 47,
+        "trade": "Service",
+        "affinity": null,
+        "property_rules": "human-2026-12-02",
+        "bodypoint_adjustment": 0
+      },
+      "owen": {
+        "attribute_rolls": {
+          "CCA": 9,
+          "RCA": 6,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 8,
+          "PRE": 7,
+          "POW": 10,
+          "STR": 10,
+          "FOR": 7
+        },
+        "stature": 51,
+        "build": 52,
+        "trade": "Artisan",
+        "affinity": null,
+        "property_rules": "human-2026-12-02",
+        "bodypoint_adjustment": 0
+      },
+      "ada": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 5,
+          "REF": 8,
+          "INT": 12,
+          "KNO": 12,
+          "PRE": 9,
+          "POW": 9,
+          "STR": 6,
+          "FOR": 9
+        },
+        "stature": 48,
+        "build": 48,
+        "trade": "Academic",
+        "affinity": null,
+        "property_rules": "human-2026-12-02",
+        "bodypoint_adjustment": 0
+      },
+      "silas": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 5,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 11,
+          "PRE": 12,
+          "POW": 9,
+          "STR": 7,
+          "FOR": 8
+        },
+        "stature": 50,
+        "build": 53,
+        "trade": "Merchant",
+        "affinity": null,
+        "property_rules": "human-2026-12-02",
+        "bodypoint_adjustment": 0
+      }
+    },
+    "character_profiles": {
+      "pc": {
+        "background": {
+          "age_years": 39,
+          "current_region": "New England, United States",
+          "current_settlement": "Alder Crossing",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Artisan",
+          "profession": "Electrician",
+          "professional_rank": 2,
+          "attribute_profile": "pc",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Craft": 3,
+            "Design": 1,
+            "Labor": 1,
+            "Wares": 1,
+            "Maths": 1,
+            "Engineer": 2
+          },
+          "traits": {
+            "v-Infatigible": 1
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Ordinary clothing; access to railway electrical tools only when actually at the workplace and authorized.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "pc",
+          "derived_attributes": "runtime"
+        }
+      },
+      "clara": {
+        "background": {
+          "age_years": 37,
+          "current_region": "New England, United States",
+          "current_settlement": "Alder Crossing",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Service",
+          "profession": "Domestic worker (former); homemaker",
+          "professional_rank": 2,
+          "attribute_profile": "clara",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Service": 3,
+            "Labor": 2,
+            "Suss": 1,
+            "Banter": 1,
+            "Barter": 1,
+            "Domus": 2
+          },
+          "traits": {
+            "v-Steadfast": 1
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Household resources at home; no automatic possession of clinic equipment.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "clara",
+          "derived_attributes": "runtime"
+        }
+      },
+      "owen": {
+        "background": {
+          "age_years": 40,
+          "current_region": "New England, United States",
+          "current_settlement": "Alder Crossing",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Artisan",
+          "profession": "Electrician",
+          "professional_rank": 2,
+          "attribute_profile": "owen",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Craft": 3,
+            "Design": 1,
+            "Labor": 1,
+            "Wares": 1,
+            "Maths": 1,
+            "Engineer": 2
+          },
+          "traits": {
+            "v-Infatigible": 1
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Railway work clothing; work equipment requires actual local access.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "owen",
+          "derived_attributes": "runtime"
+        }
+      },
+      "ada": {
+        "background": {
+          "age_years": 43,
+          "current_region": "New England, United States",
+          "current_settlement": "Alder Crossing",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Academic",
+          "profession": "Physician",
+          "professional_rank": 2,
+          "attribute_profile": "ada",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Read": 1,
+            "Reasoning": 2,
+            "Lore": 1,
+            "Investigate": 1,
+            "Language": 1,
+            "Medic": 2,
+            "Science": 1
+          },
+          "traits": {
+            "v-Focused": 1
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Clinic examination equipment and records at authorized location; portable supplies require established possession.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "ada",
+          "derived_attributes": "runtime"
+        }
+      },
+      "silas": {
+        "background": {
+          "age_years": 51,
+          "current_region": "New England, United States",
+          "current_settlement": "Alder Crossing",
+          "heritage": "Earth Human"
+        },
+        "intrinsics": {
+          "species": "Human",
+          "lineage": "Earth Human",
+          "trade": "Merchant",
+          "profession": "Broker",
+          "professional_rank": 2,
+          "attribute_profile": "silas",
+          "pml": null
+        },
+        "proficiencies": {
+          "skills": {
+            "Barter": 3,
+            "Wares": 2,
+            "Mercantile": 3,
+            "Suss": 1,
+            "Domus": 1
+          },
+          "traits": {
+            "v-Focused": 1,
+            "v-Steadfast": 1
+          },
+          "languages": {
+            "English": null
+          }
+        },
+        "utilities": {
+          "gear": "Estate, commercial records and ordinary office equipment; no unrestricted cash or institutional powers.",
+          "spells": [],
+          "magic_items": []
+        },
+        "properties": {
+          "body_profile": "silas",
+          "derived_attributes": "runtime"
+        }
+      }
+    }
+  },
+  "spatial": {
+    "zones": {
+      "residential": {},
+      "town": {},
+      "medical": {},
+      "railway": {},
+      "estate": {}
+    },
+    "nodes": {
+      "Hale Home": {
+        "zone": "residential"
+      },
+      "Residential Street": {
+        "zone": "residential"
+      },
+      "Dressmaker Shop": {
+        "zone": "town"
+      },
+      "Clinic": {
+        "zone": "medical"
+      },
+      "Clinic Annex": {
+        "zone": "medical"
+      },
+      "Railway Office": {
+        "zone": "railway"
+      },
+      "Freight Yard": {
+        "zone": "railway"
+      },
+      "Vane Estate": {
+        "zone": "estate"
+      },
+      "Public Square": {
+        "zone": "town"
+      }
+    },
+    "edges": [
+      {
+        "from": "Hale Home",
+        "to": "Residential Street",
+        "minutes": 1,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Residential Street",
+        "to": "Hale Home",
+        "minutes": 1,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Residential Street",
+        "to": "Public Square",
+        "minutes": 6,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Public Square",
+        "to": "Residential Street",
+        "minutes": 6,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Residential Street",
+        "to": "Clinic",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Clinic",
+        "to": "Residential Street",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Public Square",
+        "to": "Dressmaker Shop",
+        "minutes": 1,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Dressmaker Shop",
+        "to": "Public Square",
+        "minutes": 1,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Clinic",
+        "to": "Clinic Annex",
+        "minutes": 1,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Clinic Annex",
+        "to": "Clinic",
+        "minutes": 1,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Public Square",
+        "to": "Railway Office",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Railway Office",
+        "to": "Public Square",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Railway Office",
+        "to": "Freight Yard",
+        "minutes": 2,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Freight Yard",
+        "to": "Railway Office",
+        "minutes": 2,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Public Square",
+        "to": "Vane Estate",
+        "minutes": 8,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Vane Estate",
+        "to": "Public Square",
+        "minutes": 8,
+        "terrain": "Clear"
+      }
+    ],
+    "provenance": "Authored abstract fictional town topology. Annex node denotes exterior approach; entry and private rooms require separate actual authority.",
+    "sequential_travel": true
+  },
+  "activity": {
+    "initial_awake_seconds": 39600,
+    "sleep_location": "Hale Home",
+    "sleep_cost_cents": 0
+  },
+  "bounded_waiting": [
+    10,
+    30,
+    60,
+    120
+  ],
+  "player_dice_allocation": true,
+  "automatic_emphasis": false,
+  "voluntary_emphasis": true,
+  "interpersonal_duress": {
+    "stress_awards": {
+      "minor": 1,
+      "significant": 3,
+      "severe": 6
+    }
+  },
+  "intrinsic_psychology": true,
+  "npc_temporal": {
+    "initial_awake_seconds": {
+      "clara": 39600,
+      "owen": 39600,
+      "ada": 39600,
+      "silas": 39600
+    }
+  },
+  "npc_travel": true,
+  "npc_testimony": true,
+  "incidental_people": true,
+  "emotional_commitment": true,
+  "narrative_establishment": true,
+  "scene": {
+    "locations": {
+      "Hale Home": "Kitchen and back doorstep are one local node. Eleanor, Peter, Ruth, Clara and Owen are initially present. Ordinary household furnishings and telephone; no assumed medical resources.",
+      "Residential Street": "Ordinary neighboring houses; Ruth lives two streets away.",
+      "Dressmaker Shop": "Eleanor's desired workplace; employment not yet agreed.",
+      "Clinic": "Public-facing consultation room; Ada initially present. No guarantee of cure.",
+      "Clinic Annex": "Separate treatment room and specimen storage. Access needs actual permission or other lawful/feasible means; no automatic contact with tissue.",
+      "Railway Office": "Workplace records and authorized maintenance equipment.",
+      "Freight Yard": "Working railway freight area; records and access subject to actual custody and authority.",
+      "Vane Estate": "Silas's home and business office; visitors require actual admission for private rooms.",
+      "Public Square": "Open town gathering area and initial refuge, outside the starting biological exposure."
+    },
+    "pressure": [],
+    "initial_frame": "household",
+    "frames": {
+      "household": {
+        "locations": [
+          "Hale Home",
+          "Residential Street"
+        ],
+        "background": "Family relationships and immediate distress."
+      },
+      "medical": {
+        "locations": [
+          "Clinic",
+          "Clinic Annex"
+        ],
+        "background": "Care, uncertain consequences and compromised trust."
+      },
+      "town": {
+        "locations": [
+          "Public Square",
+          "Dressmaker Shop",
+          "Railway Office",
+          "Freight Yard",
+          "Vane Estate"
+        ],
+        "background": "Ordinary opportunities, independent actors, commercial and community pressures."
+      }
+    }
+  },
+  "pacing": {
+    "target_spotlights": 24
+  },
+  "environmental_context": {
+    "events": {
+      "dressmaker_opens": {
+        "locations": [
+          "Dressmaker Shop"
+        ],
+        "actors": [
+          "clara"
+        ],
+        "circumstance": "Ordinary shop hours; Eleanor wants to seek employment."
+      },
+      "visitor_arrival": {
+        "locations": [
+          "Vane Estate"
+        ],
+        "actors": [
+          "silas"
+        ],
+        "circumstance": "Expected commercial discussion independent of Martin's actions."
+      }
+    }
+  },
+  "pending_morale_choice": true,
+  "drama_dice": true,
+  "demeanor": true,
+  "epistemic_dialogue": true,
+  "dialogue_requires_encounter": true,
+  "relational_continuity": true,
+  "narrative_agreements": true,
+  "crucible_drives": {
+    "clara": {
+      "desires": [
+        {
+          "name": "Compassion",
+          "object": "Keep Eleanor and Peter safe."
+        },
+        {
+          "name": "Security",
+          "object": "Preserve the household and genuine affection."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "clara-secret",
+          "kind": "secret",
+          "description": "You concealed the nature and location of Eleanor's treatment from Martin."
+        },
+        {
+          "id": "clara-lure",
+          "kind": "lure",
+          "description": "Preserve Eleanor's improved mobility without ignoring her own wishes and the actual danger."
+        }
+      ]
+    },
+    "owen": {
+      "desires": [
+        {
+          "name": "Duty",
+          "object": "Make amends for your own wrongdoing and help Ruth."
+        },
+        {
+          "name": "Fellowship",
+          "object": "Preserve your friendship with Martin."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "owen-secret",
+          "kind": "secret",
+          "description": "You handled the irregular freight and witnessed Ruth's contractions; Silas financed your family's emergency expenses."
+        },
+        {
+          "id": "owen-lure",
+          "kind": "lure",
+          "description": "Resolve your obligation to Silas and redeem the mistake without treating friendship as automatic complicity."
+        }
+      ]
+    },
+    "ada": {
+      "desires": [
+        {
+          "name": "Ambition",
+          "object": "Gain recognition for a genuinely beneficial treatment."
+        },
+        {
+          "name": "Compassion",
+          "object": "Protect patients, including Ruth and Eleanor."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "ada-secret",
+          "kind": "secret",
+          "description": "You minimized observed adverse effects and concealed notes from Clara."
+        },
+        {
+          "id": "ada-lure",
+          "kind": "lure",
+          "description": "Find corroboration or useful treatment without sacrificing patients to the opportunity."
+        }
+      ]
+    },
+    "silas": {
+      "desires": [
+        {
+          "name": "Dominion",
+          "object": "Retain control of access to the material and records."
+        },
+        {
+          "name": "Acquisition",
+          "object": "Secure exclusive commercial benefit."
+        }
+      ],
+      "assignments": [
+        {
+          "id": "silas-secret",
+          "kind": "secret",
+          "description": "You know the freight origin, adverse reports and Owen's irregular freight work; you misrepresented the research."
+        },
+        {
+          "id": "silas-lure",
+          "kind": "lure",
+          "description": "Obtain a worthwhile agreement or demonstration with the expected visitor, if circumstances permit."
+        }
+      ]
+    }
+  },
+  "crucible_drive_policy": "xp_extreme_v1",
+  "pivoton_experience": "unrestrained_v1",
+  "native_npc_injury": [
+    "clara",
+    "owen",
+    "ada",
+    "silas"
+  ]
+}
