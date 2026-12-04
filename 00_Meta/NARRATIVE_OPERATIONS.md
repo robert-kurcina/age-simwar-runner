@@ -113,9 +113,11 @@ reward, access or permission. Do not automatically close an objective when
 a method succeeds or fails. Do not invent a goal to justify a prepared scene.
 Use current native capabilities, Hooks, prior shared experiences and earned
 information to identify feasible alternatives. Brief suggested internal dialogue
-may reflect those grounded anchors but must not impose PC beliefs, feelings,
-memories, commitments or decisions. Distinguish subjective possibilities from
-facts and never reveal private NPC knowledge. No new objective operations
+may reflect those grounded anchors; portray involuntary psychological reactions
+from actual conditions as described in the active GM playbook and rendering
+contract. Do not invent consequential memories, chosen beliefs, commitments or
+decisions. Distinguish subjective impressions from facts and never reveal
+private NPC knowledge. No new objective operations
 after terminal closure.
 
 ## Improvisational mystery continuity (when enabled)

@@ -72,7 +72,8 @@ def describe(state):
     d = degrees(state)
     return {"fatigue": ("Rested" if not state["fatigue"] else "Physically strained" if not d["fatigue"] else "Exhausted"),
             "stress": ("Composed" if not state["stress"] else "Under pressure" if not d["stress"] else
-                       "Irritable" if d["stress"] == 1 else "Anxious" if d["stress"] == 2 else "Emotionally distressed"),
+                       "Irritable" if d["stress"] == 1 else "Anxious" if d["stress"] == 2 else
+                       "Emotional" if d["stress"] == 3 else "Unhinged" if d["stress"] < 6 else "Regress"),
             "weariness": ("Rested" if not state["weariness"] else "Low energy" if not d["weariness"] else "Worn down")}
 
 # Opt-in second-resolution activity accounting. Legacy callers retain recover().

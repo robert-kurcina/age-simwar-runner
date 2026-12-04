@@ -24,16 +24,53 @@ AUTHORIAL_PROSE = (
 )
 
 
+def stress_presentation(state):
+    """Current native condition as creative guidance, not a new effect or Test."""
+    pc = state.get("dxd", {})
+    concerns = pc.get("concerns")
+    if not concerns:
+        return ""
+    if dxd_hitpoints.incapacitated(pc) or pc.get("activity", {}).get("status") == "asleep":
+        return " Respect actual unconsciousness or sleep; do not narrate waking perceptions or decisions."
+    degree = dxd_conditions.degrees(concerns)["stress"]
+    guidance = (
+        " Narrate the Pivoton's involuntary inner experience in second person, grounded in actual Stress, "
+        "Fear, Injury, awareness and events. Convey shifts in emotion, attention and bodily sensation; "
+        "qualified misperceptions may be subjective impressions, not established facts or new mechanical effects. "
+        "Do not fabricate consequential perceptions, memories, chosen beliefs, speech, goals or commitments. "
+        "Vary expression with character and circumstances; these are role-playing Hooks, not clinical diagnoses. "
+        "Carry distress across Scenes and show actual recovery rather than equating cleared Fear with composure. "
+    )
+    if degree >= 6:
+        stage = ("Regress: sustained withdrawal from reality, fragmented attention, difficulty making sense of "
+                 "speech or surroundings; ordinary deliberation has broken down. Suspend ordinary adventuring. "
+                 "Focus on protection, assistance, simple immediate responses and supported recovery intervals; "
+                 "independent Events continue. Reassess after actual Stress recovery; do not dictate consent or invent Safety. "
+                 "This is GM guidance, not physical unconsciousness or a new automatic action prohibition.")
+    elif degree >= 4:
+        stage = ("Unhinged: raw emotional surges, difficulty regulating expression, narrowed attention or momentary "
+                 "misinterpretation. Make assistance and recovery salient; avoid presenting calm complex planning as effortless.")
+    elif degree == 3:
+        stage = "Emotional: shifting feelings, agitation, difficulty controlling behavior or following a train of thought."
+    elif degree == 2:
+        stage = "Anxious: intrusive worry, heightened vigilance, uncertainty or difficulty concentrating."
+    elif degree == 1:
+        stage = "Irritable: impatience, tension, frustration or an urge to argue; the player chooses what to say or do."
+    else:
+        stage = "No Degree of Stress: portray only actual pressure and other established conditions; do not invent severe impairment."
+    return guidance + stage
+
+
 def rendering_contract(state, rules=None):
     """Runtime-owned GM instruction; never sourced from scenario or memory."""
     from age_runtime.mythos import fictional_scope
     if state["ending"]:
         return {"purpose": "terminal_epilogue", "version": 2,
-                "instruction": fictional_scope.GUIDANCE + AUTHORIAL_PROSE + "Render only a grounded one-to-three-sentence terminal epilogue. No further gameplay. Distinguish this journey through an earned accomplishment, unresolved concern or witnessed consequence from the player-known history, when available. When ending.aftermath exists, select the most consequential earned outcome and actual remaining condition, not the highest score. Distinguish assistance, independent rescue, prevented harm, persistent Injury and incomplete knowledge; do not mistake a reduced Self Preserved score for moral failure. Death or catastrophic failure warrants brief closure, never post-death play. Respect incomplete evidence and voluntary withdrawal; no invented aftermath, new discoveries, promised rewards, assigned PC feelings or choices."}
+                "instruction": fictional_scope.GUIDANCE + AUTHORIAL_PROSE + "Render only a grounded one-to-three-sentence terminal epilogue. No further gameplay. Distinguish this journey through an earned accomplishment, unresolved concern or witnessed consequence from the player-known history, when available. When ending.aftermath exists, select the most consequential earned outcome and actual remaining condition, not the highest score. Distinguish assistance, independent rescue, prevented harm, persistent Injury and incomplete knowledge; do not mistake a reduced Self Preserved score for moral failure. Death or catastrophic failure warrants brief closure, never post-death play. Respect incomplete evidence and voluntary withdrawal; no invented aftermath, new discoveries, promised rewards or assigned PC choices. If relevant, convey the actual remaining distress; do not imply recovery that has not occurred."}
     from age_runtime.mythos import pivoton_experience
     if pivoton_experience.enabled(rules or {}):
         return {"purpose": "narrative_rendering", "version": 3,
-                "instruction": fictional_scope.GUIDANCE + AUTHORIAL_PROSE + pivoton_experience.rendering(rules)}
+                "instruction": fictional_scope.GUIDANCE + AUTHORIAL_PROSE + pivoton_experience.rendering(rules) + stress_presentation(state)}
     return {
         "purpose": "narrative_rendering", "version": 2,
         "instruction": fictional_scope.GUIDANCE + AUTHORIAL_PROSE + (
@@ -62,7 +99,7 @@ def rendering_contract(state, rules=None):
             "Default incidental characters to Vocal; preserve circumstances, meaningful silence, knowledge boundaries and player-owned speech. "
             "Distinguish perceived behavior from the Pivoton's interpretation and private NPC interiority; "
             "default to PC-scoped perception, with non-material privileged interiority only under an explicitly "
-            "agreed viewpoint. Do not leak hidden facts, infer PC feelings or decisions, or invent consequential events. "
+            "agreed viewpoint. Do not leak hidden facts, dictate PC decisions or invent consequential events. "
             "Honor Genre Fidelity without Adjudicative Bias: realize the reviewed genre through grounded circumstances "
             "and prose, never by manipulating adjudication or predetermined outcomes. Pivoton centrality confers no immunity. "
             "Dramatic Direction: privately consider what the Pivoton anticipates, values, has learned and can still "
@@ -89,7 +126,7 @@ def rendering_contract(state, rules=None):
                 "Stack circumstances against the characters, not adjudication against the player."
                 if (rules or {}).get("setting") == "Fear!" else ""
             )
-        ),
+        ) + stress_presentation(state),
     }
 
 
@@ -441,7 +478,7 @@ def fidelity_review(state):
         "configuration_protocol": "00_Meta/SCENARIO_GENERATION.md",
         "scope": "opening and material changes; reuse verified context for routine play",
         "canon": "Search applicable historical, geographic, cultural, technical, institutional, native rules and referee guidance. Inspect primary sections, follow relevant cross-references, verify date and pinned revision; path matches and summaries are not evidence.",
-        "character": "Reconcile actual native character definitions, capabilities, motivations, relationships, obligations, knowledge and voice. Treat trust and loyalty as separate directional subjective appraisals, not Demeanor or mechanical modifiers. Unknown is not neutral; do not infer PC reciprocity. Recall resolved commitments and significant emotional history even after recovery; breakage alone does not prove betrayal. Retrieve omitted material when consequential; never invent Powers, permissions, experience or player decisions. Use only player-confirmed objectives, earned perceptions and recorded character anchors for suggested internal dialogue; never infer a decision, emotion or new capability. A failed method need not end a goal. Offer supported alternatives when appropriate.",
+        "character": "Reconcile actual native character definitions, capabilities, motivations, relationships, obligations, knowledge and voice. Treat trust and loyalty as separate directional subjective appraisals, not Demeanor or mechanical modifiers. Unknown is not neutral; do not infer PC reciprocity. Recall resolved commitments and significant emotional history even after recovery; breakage alone does not prove betrayal. Retrieve omitted material when consequential; never invent Powers, permissions, experience or player decisions. Use player-confirmed objectives and earned perceptions for suggested internal dialogue; portray involuntary distress from actual conditions using the rendering contract, never infer chosen beliefs, commitments, decisions or new capabilities. A failed method need not end a goal. Offer supported alternatives when appropriate.",
         "institution": "Check relevant dated national and faction interests, authority, resources, commitments, relationships and actor-scoped information. Distinguish individual motives from organizational policy; do not invent strategic developments.",
         "mechanics": "Check native rules, prerequisites, time and resource exposure, and actual supported operations before committing effects. If required evidence is unavailable, defer the affected unsupported claim or action; respect offline source restrictions.",
         "literary": "Apply the packet rendering_contract; privately review consequential prose at story, paragraph and sentence levels.",
