@@ -6,6 +6,8 @@ Genre fidelity governs the predicament, not manipulation of its adjudication. Na
 
 ## Current application
 
+The active author-facing standard is [00_Meta/GENRE.md](../00_Meta/GENRE.md). Runtime Fear! guidance is in age_runtime/mythos/genre.py. The earlier applications below document historical design decisions, not competing active prompts.
+
 Fear!: apply [Horror Affordance and Progressive Adversity](fear-mystery-doctrine.md#progressive-adversity-and-protagonist-mortality) to the four existing scenario candidates. Layer sensory and existential unease, compunction, vulnerability and compounding pressures; credible suffering and mortality are genre-consistent. No arbitrary penalty or hidden difficulty adjustment. No mandatory catastrophe or death.
 
 Sarna Len: retain reviewed heroic adventure conventions; no imported Fear! mandate, and no plot immunity. Riot!: author identifies related concerns; source corpus and specific genre conventions remain unreviewed, deferred outside current scope. Do not assume its mechanics or simply copy Fear! obligations.
