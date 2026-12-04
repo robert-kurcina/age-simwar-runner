@@ -2569,6 +2569,27 @@
         "nervous_all_tests": true
       },
       "epistemic_shock": true
+    },
+    {
+      "id": "the-unflooded-dxd-selective",
+      "title": "The Unflooded — selective temporal trial",
+      "file": "the-unflooded.json",
+      "rules": "the-unflooded-trial.json",
+      "status": "trial",
+      "designation": "Original Epic Adventure; selective NPC accounting and consequential reconciliation, existing lifecycle enabled",
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "compulsory_fear": {
+        "safety": {
+          "High Mercy Square": {},
+          "Valley Market": {}
+        },
+        "nervous_all_tests": true
+      },
+      "epistemic_shock": true,
+      "selective_npc_temporal": true
     }
   ],
   "setting": "Fear!"
