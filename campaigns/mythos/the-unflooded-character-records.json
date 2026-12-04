@@ -50,7 +50,41 @@
           "STR": 7,
           "FOR": 10
         },
-        "provenance": "Retained previously reviewed curated raw attributes (sum 76); original individual Array permutation and adjustment trace not recorded."
+        "array": "C",
+        "array_assignment": {
+          "CCA": 8,
+          "RCA": 6,
+          "REF": 10,
+          "INT": 10,
+          "KNO": 7,
+          "PRE": 9,
+          "POW": 7,
+          "STR": 9,
+          "FOR": 10
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": 0,
+          "REF": -2,
+          "INT": 0,
+          "KNO": 2,
+          "PRE": 2,
+          "POW": 2,
+          "STR": -2,
+          "FOR": 0
+        },
+        "previous_provisional_raw": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 9,
+          "PRE": 11,
+          "POW": 9,
+          "STR": 7,
+          "FOR": 10
+        },
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
       },
       "body": {
         "stature": 46,
@@ -570,7 +604,41 @@
           "STR": 8,
           "FOR": 8
         },
-        "provenance": "Retained previously reviewed curated raw attributes (sum 76); original individual Array permutation and adjustment trace not recorded."
+        "array": "C",
+        "array_assignment": {
+          "CCA": 10,
+          "RCA": 9,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 7,
+          "PRE": 7,
+          "POW": 8,
+          "STR": 10,
+          "FOR": 6
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": -2,
+          "REF": 0,
+          "INT": 0,
+          "KNO": 2,
+          "PRE": 0,
+          "POW": 2,
+          "STR": -2,
+          "FOR": 2
+        },
+        "previous_provisional_raw": {
+          "CCA": 8,
+          "RCA": 7,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 9,
+          "PRE": 7,
+          "POW": 10,
+          "STR": 8,
+          "FOR": 8
+        },
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
       },
       "body": {
         "stature": 51,
@@ -1042,7 +1110,7 @@
       },
       "personality": {
         "notable_feature": "Deep Thinker",
-        "notable_feature_rule": "Use Book III Notable Feature rule only after reviewing exact contextual applicability; no native increment",
+        "notable_feature_rule": "Conditional +1 INT, +1 KNO under Book III Notable Feature guidance; not a permanent change.",
         "descriptor": "Patient, evidence-minded",
         "blemish": "Ink stain often on her right middle finger",
         "tragedy_seed": "A past delayed treatment harmed a patient; details only if established"
@@ -1070,7 +1138,41 @@
           "STR": 6,
           "FOR": 9
         },
-        "provenance": "Retained previously reviewed curated raw attributes (sum 76); original individual Array permutation and adjustment trace not recorded."
+        "array": "C",
+        "array_assignment": {
+          "CCA": 7,
+          "RCA": 8,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 10,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 6,
+          "FOR": 7
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": -2,
+          "REF": -2,
+          "INT": 2,
+          "KNO": 2,
+          "PRE": 0,
+          "POW": 0,
+          "STR": 0,
+          "FOR": 2
+        },
+        "previous_provisional_raw": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 11,
+          "KNO": 12,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 6,
+          "FOR": 9
+        },
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
       },
       "body": {
         "stature": 47,
@@ -1551,6 +1653,51 @@
       },
       "attributes": {
         "raw": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 12,
+          "POW": 11,
+          "STR": 7,
+          "FOR": 7
+        },
+        "effective": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 11,
+          "PRE": 13,
+          "POW": 11,
+          "STR": 7,
+          "FOR": 7
+        },
+        "array": "C",
+        "array_assignment": {
+          "CCA": 7,
+          "RCA": 8,
+          "REF": 6,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 10,
+          "POW": 9,
+          "STR": 9,
+          "FOR": 7
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": -2,
+          "REF": 2,
+          "INT": 0,
+          "KNO": 0,
+          "PRE": 2,
+          "POW": 2,
+          "STR": -2,
+          "FOR": 0
+        },
+        "previous_provisional_raw": {
           "CCA": 6,
           "RCA": 6,
           "REF": 8,
@@ -1561,18 +1708,7 @@
           "STR": 7,
           "FOR": 7
         },
-        "effective": {
-          "CCA": 6,
-          "RCA": 6,
-          "REF": 8,
-          "INT": 10,
-          "KNO": 11,
-          "PRE": 13,
-          "POW": 10,
-          "STR": 7,
-          "FOR": 7
-        },
-        "provenance": "Retained previously reviewed curated raw attributes (sum 76); original individual Array permutation and adjustment trace not recorded."
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
       },
       "body": {
         "stature": 50,
@@ -2071,17 +2207,51 @@
       },
       "attributes": {
         "raw": {
-          "CCA": 6,
+          "CCA": 5,
           "RCA": 6,
           "REF": 10,
           "INT": 10,
           "KNO": 9,
-          "PRE": 10,
+          "PRE": 11,
           "POW": 10,
           "STR": 7,
           "FOR": 8
         },
         "effective": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 10,
+          "INT": 10,
+          "KNO": 9,
+          "PRE": 11,
+          "POW": 10,
+          "STR": 7,
+          "FOR": 8
+        },
+        "array": "C",
+        "array_assignment": {
+          "CCA": 7,
+          "RCA": 8,
+          "REF": 10,
+          "INT": 10,
+          "KNO": 7,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 9,
+          "FOR": 6
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": -2,
+          "REF": 0,
+          "INT": 0,
+          "KNO": 2,
+          "PRE": 2,
+          "POW": 0,
+          "STR": -2,
+          "FOR": 2
+        },
+        "previous_provisional_raw": {
           "CCA": 6,
           "RCA": 6,
           "REF": 10,
@@ -2092,7 +2262,7 @@
           "STR": 7,
           "FOR": 8
         },
-        "provenance": "Retained previously reviewed curated raw attributes (sum 76); original individual Array permutation and adjustment trace not recorded."
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
       },
       "body": {
         "stature": 46,
@@ -2539,6 +2709,51 @@
       "attributes": {
         "raw": {
           "CCA": 7,
+          "RCA": 5,
+          "REF": 9,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 8,
+          "FOR": 8
+        },
+        "effective": {
+          "CCA": 7,
+          "RCA": 5,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 12,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 8,
+          "FOR": 8
+        },
+        "array": "C",
+        "array_assignment": {
+          "CCA": 9,
+          "RCA": 7,
+          "REF": 9,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 7,
+          "POW": 8,
+          "STR": 10,
+          "FOR": 6
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": -2,
+          "REF": 0,
+          "INT": 0,
+          "KNO": 0,
+          "PRE": 2,
+          "POW": 2,
+          "STR": -2,
+          "FOR": 2
+        },
+        "previous_provisional_raw": {
+          "CCA": 7,
           "RCA": 6,
           "REF": 9,
           "INT": 10,
@@ -2548,18 +2763,7 @@
           "STR": 8,
           "FOR": 8
         },
-        "effective": {
-          "CCA": 7,
-          "RCA": 6,
-          "REF": 8,
-          "INT": 10,
-          "KNO": 12,
-          "PRE": 8,
-          "POW": 10,
-          "STR": 8,
-          "FOR": 8
-        },
-        "provenance": "Retained previously reviewed curated raw attributes (sum 76); original individual Array permutation and adjustment trace not recorded."
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
       },
       "body": {
         "stature": 50,
@@ -3029,6 +3233,51 @@
       },
       "attributes": {
         "raw": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 9,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 12,
+          "POW": 9,
+          "STR": 7,
+          "FOR": 8
+        },
+        "effective": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 9,
+          "INT": 10,
+          "KNO": 11,
+          "PRE": 13,
+          "POW": 9,
+          "STR": 7,
+          "FOR": 8
+        },
+        "array": "C",
+        "array_assignment": {
+          "CCA": 7,
+          "RCA": 8,
+          "REF": 9,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 10,
+          "POW": 7,
+          "STR": 9,
+          "FOR": 6
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": -2,
+          "REF": 0,
+          "INT": 0,
+          "KNO": 0,
+          "PRE": 2,
+          "POW": 2,
+          "STR": -2,
+          "FOR": 2
+        },
+        "previous_provisional_raw": {
           "CCA": 6,
           "RCA": 6,
           "REF": 8,
@@ -3039,18 +3288,7 @@
           "STR": 7,
           "FOR": 8
         },
-        "effective": {
-          "CCA": 6,
-          "RCA": 6,
-          "REF": 8,
-          "INT": 10,
-          "KNO": 11,
-          "PRE": 13,
-          "POW": 9,
-          "STR": 7,
-          "FOR": 8
-        },
-        "provenance": "Retained previously reviewed curated raw attributes (sum 76); original individual Array permutation and adjustment trace not recorded."
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
       },
       "body": {
         "stature": 47,
@@ -3535,16 +3773,50 @@
       "attributes": {
         "raw": {
           "CCA": 8,
-          "RCA": 7,
+          "RCA": 8,
           "REF": 10,
           "INT": 9,
           "KNO": 9,
           "PRE": 7,
-          "POW": 9,
+          "POW": 8,
           "STR": 9,
           "FOR": 8
         },
         "effective": {
+          "CCA": 8,
+          "RCA": 8,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 9,
+          "PRE": 7,
+          "POW": 8,
+          "STR": 9,
+          "FOR": 8
+        },
+        "array": "C",
+        "array_assignment": {
+          "CCA": 10,
+          "RCA": 10,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 7,
+          "PRE": 9,
+          "POW": 8,
+          "STR": 7,
+          "FOR": 6
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": -2,
+          "REF": 0,
+          "INT": 0,
+          "KNO": 2,
+          "PRE": -2,
+          "POW": 0,
+          "STR": 2,
+          "FOR": 2
+        },
+        "previous_provisional_raw": {
           "CCA": 8,
           "RCA": 7,
           "REF": 10,
@@ -3555,7 +3827,7 @@
           "STR": 9,
           "FOR": 8
         },
-        "provenance": "Retained previously reviewed curated raw attributes (sum 76); original individual Array permutation and adjustment trace not recorded."
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
       },
       "body": {
         "stature": 51,
