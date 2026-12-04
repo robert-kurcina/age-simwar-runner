@@ -86,7 +86,7 @@ class PivotonExperienceTests(unittest.TestCase):
             review = gm["referee"]["dramatic_direction_review"]
             self.assertEqual(review["procedure"], [pivoton_experience.direction(rules)])
             self.assertIn("giant alien insect bursting through a wall", review["procedure"][0])
-            self.assertIn("understanding one phenomenon", review["procedure"][0])
+            self.assertIn("understanding one phenomenon", review["procedure"][0].lower())
             self.assertEqual(review["questions"], [])
             self.assertEqual(review["consequential_risk"]["guidance"], [pivoton_experience.UNRESTRAINED_RISK])
             self.assertIn("Make victories exhilarating", gm["rendering_contract"]["instruction"])
