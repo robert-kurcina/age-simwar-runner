@@ -83,7 +83,9 @@ class PivotonExperienceTests(unittest.TestCase):
         for compact in (False, True):
             gm = mythos.gm_context(state, compact=compact)
             review = gm["referee"]["dramatic_direction_review"]
-            self.assertEqual(review["procedure"], [pivoton_experience.UNRESTRAINED_DIRECTION])
+            self.assertEqual(review["procedure"], [pivoton_experience.direction(rules)])
+            self.assertIn("giant alien insect bursting through a wall", review["procedure"][0])
+            self.assertIn("understanding one phenomenon", review["procedure"][0])
             self.assertEqual(review["questions"], [])
             self.assertEqual(review["consequential_risk"]["guidance"], [pivoton_experience.UNRESTRAINED_RISK])
             self.assertIn("Make victories exhilarating", gm["rendering_contract"]["instruction"])
@@ -102,13 +104,33 @@ class PivotonExperienceTests(unittest.TestCase):
         self.assertNotIn("hale-patient", prompt)
         response = {"packet_id":packet["packet_id"], "intent":"Demand a commitment from the reporter."}
         report = crucible_local.review(state, ["vane"], {"vane":response})
-        self.assertEqual(report["guidance"], pivoton_experience.UNRESTRAINED_DIRECTION)
+        self.assertEqual(report["guidance"], pivoton_experience.direction(rules))
         self.assertEqual(crucible.reassessment(state)["guidance"], report["guidance"])
         self.assertEqual(state, before)
         self.assertIn("weirdness belongs", pivoton_experience.direction(old_rules))
         self.assertIn("Waiting, withdrawal", crucible_local.actor_prompt(crucible.packets(old, ["vane"])["vane"]))
         mythos.verify(state)
         mythos.verify(old)
+
+    def test_fear_escalation_reaches_active_trial_and_is_genre_scoped(self):
+        sid = "second-whistle-dxd-epistemic"
+        _, rules = mythos.load(sid)
+        state = mythos.initial(sid, 42)
+        before = copy.deepcopy(state)
+        for compact in (False, True):
+            gm = mythos.gm_context(state, compact=compact)
+            direction = gm["referee"]["dramatic_direction_review"]["procedure"][0]
+            self.assertIn(pivoton_experience.FEAR_ESCALATION, direction)
+            self.assertIn("collective panic", gm["rendering_contract"]["instruction"])
+            self.assertNotIn(pivoton_experience.FEAR_ESCALATION, json.dumps(gm["player_surface"]))
+        for setting in ("Sarna Len", "Riot!", None):
+            other = dict(rules, setting=setting)
+            self.assertEqual(pivoton_experience.direction(other), pivoton_experience.UNRESTRAINED_DIRECTION)
+            self.assertEqual(pivoton_experience.rendering(other), pivoton_experience.UNRESTRAINED_RENDERING)
+        terminal = projections.rendering_contract({"ending": {"reason": "depart"}}, rules)
+        self.assertNotIn("collective panic", terminal["instruction"])
+        self.assertEqual(state, before)
+        mythos.verify(state)
 
     def test_fictional_scope_shared_and_nonmutating(self):
         for sid in (BASE, SID, "boothbay-integrated-s36-dxd-pivoton-pulp",
