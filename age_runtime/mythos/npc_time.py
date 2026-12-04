@@ -444,6 +444,7 @@ def advance(state, rules, seconds, engaged=None):
             continue
         clock, concerns, attrs = npc["activity"], npc["concerns"], npc["dxd_attributes"]
         seed = f"{state['seed']}:npc:{nid}"
+        prior_accounted = npc.get("activity_accounted_until")
         remaining = seconds
         while remaining:
             cursor = end - timedelta(seconds=remaining)
@@ -523,7 +524,7 @@ def advance(state, rules, seconds, engaged=None):
                 raise ValueError("unexpected NPC activity interruption")
         if npc["activity_plan"] and end >= datetime.fromisoformat(npc["activity_plan"]["until"]):
             npc["activity_plan"] = None
-        if rules["npc_temporal"].get("reconcile"):
+        if rules["npc_temporal"].get("reconcile") and npc["activity_accounted_until"] != prior_accounted:
             seal_accounting(state, nid)
 
 def accounting_context(state, nid):
