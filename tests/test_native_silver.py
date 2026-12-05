@@ -70,6 +70,10 @@ class NativeSilverTests(unittest.TestCase):
         for compact in (True, False):
             packet = mythos.gm_context(result, compact=compact)
             self.assertEqual(packet["referee"]["recent_silver_transactions"][-1]["after"], 11)
+        public = mythos.view(result)
+        self.assertEqual(public["recent_silver_transactions"][-1]["after"], 11)
+        self.assertNotIn("basis", public["recent_silver_transactions"][-1])
+        self.assertEqual(public["resources"]["silver_pieces"], 11)
         mythos.verify(result)
 
     def test_expense_and_atomic_rejections(self):
