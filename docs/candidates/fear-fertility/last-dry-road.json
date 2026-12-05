@@ -1,0 +1,108 @@
+{
+  "story_config": {
+    "title": "The Last Dry Road",
+    "version": "fertility-draft-1",
+    "setting": {
+      "time_period": "1927",
+      "date_range": "October 24, 1927",
+      "location": "Fictional coastal settlement, Maine region",
+      "atmosphere": "An inhabited coast becomes unfamiliar habitat in a single day of rising water; spectacle, bodily jeopardy, improvisation, human attachments and irreversible local choices."
+    },
+    "protagonist": {
+      "role": "Maintenance fitter",
+      "background": "Assigned station maintenance worker; personal commitments are player-directed.",
+      "starting_inventory": [
+        "Hand tools"
+      ],
+      "default_attributes": {},
+      "default_traits": {}
+    },
+    "antagonists": {
+      "primary_threat": "An established wet colony and independent foragers already occupy low ground; changing water exposes habitat and redirects access while families, station workers and relief volunteers make conflicting survival decisions.",
+      "key_npcs": [
+        {
+          "name": "Thomas Mercer",
+          "role": "Station foreperson",
+          "motivation": "Maintain drainage and protect workers while seeking his son's safety; independently decide how to allocate his own effort, without assuming authority over residents.",
+          "secret": "No additional secret established.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Deep-set brown eyes, graying hair at the temples, a lined forehead and square jaw.",
+            "behavior": "Often checks the position of tools before answering; economical gestures when explaining work. Tends to face the person he is addressing.",
+            "speech": "Practical station-work vocabulary, measured phrasing, restrained local English influence; no phonetic caricature. May become concise when time is short.",
+            "presentation": "Workmanlike grooming and clothing preferences; actual clothing and equipment must come from established scene state."
+          }
+        },
+        {
+          "name": "Arthur Pike",
+          "role": "Maintenance assistant",
+          "motivation": "Keep employment and remain on dry footing; help within actual limits.",
+          "secret": "No additional secret established.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Long narrow face, dark straight hair, a small gap between the upper front teeth.",
+            "behavior": "Sometimes glances toward the person responsible for a task before volunteering an opinion; quick, precise hand movements.",
+            "speech": "Informal conversational English, shorter questions and occasional self-correction. More exact when discussing familiar work.",
+            "presentation": "Practical work clothes where established; does not automatically carry tools or equipment."
+          }
+        },
+        {
+          "name": "Edith Shaw",
+          "role": "Resident",
+          "motivation": "Get daughter to safety; retain agency over departure.",
+          "secret": "No additional secret established.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Brown hair, hazel eyes, oval face, fine lines beside the eyes.",
+            "behavior": "Often smooths the edge of a sleeve or folds her hands while considering a decision; direct attention to personal practical concerns.",
+            "speech": "Clear conversational English, deliberate when discussing household responsibilities; occasional understated humor. No prescribed emotion or compliance.",
+            "presentation": "Prefers neat practical clothing; current garments, possessions and condition remain scene-dependent."
+          }
+        },
+        {
+          "name": "Alice Shaw",
+          "role": "Resident helping at refuge",
+          "motivation": "Help prepare the refuge, decide whether to return for Edith after actual information, and choose whom else to assist within her means.",
+          "secret": "Already at refuge at opening; no knowledge of Edith's later movement until communicated or witnessed.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Dark brown hair, gray-green eyes, softly angular face and a small chin.",
+            "behavior": "Tends to turn toward a speaker, with expressive hands when explaining something; sometimes pauses to look at familiar surroundings.",
+            "speech": "Conversational local English influence, direct questions and comparatively quick phrasing; may become more thoughtful on personally meaningful subjects.",
+            "presentation": "Ordinary practical clothing preferences appropriate to the setting; no automatic blanket, bag or other possession."
+          }
+        },
+        {
+          "name": "Samuel Dyer",
+          "role": "Resident with a livelihood on low ground",
+          "motivation": "Keep his household's means of support and reach a neighbor if feasible; seek assistance without assuming everyone must risk the same things.",
+          "secret": "Does not know whether the neighbor has already left; knows only his own local observations.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Weather-beaten, muddy boots when encountered from wet ground.",
+            "behavior": "Checks paths and asks specific questions about access before committing.",
+            "speech": "Direct and practical; speaks from what he has seen.",
+            "presentation": "Ordinary work clothes; no guaranteed supplies or transport."
+          }
+        }
+      ]
+    },
+    "dramatic_guidance": {
+      "pivoton": "Allow repair, assistance, retreat and changed priorities. Do not prescribe guilt or heroism.",
+      "scope": "Unregistered authored candidate; standalone Frame baseline, local occurrence and simplified drainage clock are authored. Recovery interpretation and playable admission remain outstanding.",
+      "spectacle": "A fixed morning exposure of existing extensive wet colonies is perceptible from the refuge overlook; not caused by the pump and not a new growth event. Establish scale through familiar landmarks, ordinary human reactions and practical decisions. Local repair remains meaningful. Alice is an independent adult with a separate location and objective; do not assume knowledge or reunion. Let relationships develop through actual encounters, assistance and voluntary choices. No forced emotion or regional catastrophe. A partially detached pre-existing mat is caught at the outer landing; incoming water eventually frees it into the landing approach. A station worker may secure the already installed retaining gear from dry footing, or intentionally release the mat early using the same authorized equipment. Relief workers can warn residents and prepare an alternate delivery point, not operate the gear. Distinguish averted release, earlier release, natural release and mitigated landing loss. No injury or regional spread inferred.",
+      "fertility_status": "PRIVATE prospective source candidate; not registered, not a playable trial, not a replacement for existing scenario. New opening facts become actual only in a freshly admitted matching versioned trial. This section supersedes older conflicting literary guidance in this candidate only, not native authority. Older canonical mechanism limits remain. Examples are not plot beats, required actions, or a restricted menu.",
+      "fertility_opening": "Walter (station worker): From the dry station approach the low marsh is visibly covered with extensive living sheets. Water drains through branching channels; small unfamiliar foragers are visible at the outer margin, moving between food and cover rather than toward people. A resident arriving at the station asks whether an isolated neighbor can still use the lower path. Mercer needs drainage work completed and is concerned about his son. Walter may work, help, warn, withdraw or seek another way. Ruth (relief worker): At High Road Refuge, with first aid supplies and word of rising water near Workers' Row, Alice and other residents are preparing for arrivals. From the established refuge overlook, show the existing extensive wet colonies when the view is actually accessible; a resident asks about a neighbor on lower ground. Ruth may arrange departure, help prepare the refuge, warn, or seek information; station crew retains machinery authority. Samuel's initial location and which role first encounters him must be established separately in the two trial profiles. Do not present him in two places. Edith is considering her own departure; neither role knows her current decision without observation or communication. Do not establish casualty, blocked route or exposure merely by showing the landscape.",
+      "fertility_truth": "Prospective opening truth: retain the existing extensive pre-existing wet colony, partially detached mat, incoming water and independent animal foraging; no new colony growth or attack required. Add a visible localized group of small independent shoreline foragers already resident at the wet margin, with ordinary dependence on wet habitat, food and cover. Exact species identity/native profile to review before mechanical contact; no new powers, collective intent or automatic migration across dry routes. The changing water can make existing habitat and organisms visible from new viewpoints and expose ordinary terrain. A separate low-path access problem is an authored candidate conditional on water/observation, not an automatic new effect from pump repair. Introduce a resident, Samuel Dyer, who wants to reach a neighbor and preserve his household livelihood; his neighbor's situation is unknown until witnessed or communicated.",
+      "fertility_engines": "Mercer wants both drainage function and his son's safety, and may reallocate his own work or ask for assistance within authority. Arthur wants his employment, personal safety and useful cooperation. Edith chooses her own departure; Alice is already at the refuge, wants to help and can independently decide whether to return after actual information. Samuel wants to preserve access to his livelihood and help a neighbor; he may organize practical assistance rather than await the Pivoton. Water and the existing landing mat evolve independently; animal foraging responds to actual habitat and prey. Station restoration changes real drainage conditions, not every environmental process. Relief supplies and refuge space can be offered or exhausted only on actual commitments and quantities; arrival of new residents or responders requires an established basis and travel.",
+      "fertility_developments": "A changing shoreline can reveal a previously submerged spectacular colony without instant growth; foragers may emerge into a wet yard and force a choice about access; a livestock owner may decline evacuation until practical aid is agreed; an existing landing may be lost, preserved by securing gear, or mitigated by an alternate point; a resident can fall or become injured on a materially dangerous route and need native care; volunteers may disagree over whom to help first; a rescue can succeed and lead to shelter, reunion or ordinary relief. When water recedes the altered habitat can reveal a stranded organism, valuable material or a damaged structure already present. Distinguish an actual living creature from a rumor, and actual confirmed injuries from missing people. Do not make every animal hostile or create a replacement crisis if repair succeeds.",
+      "fertility_after_explanation": "Understanding the colony or successful station repair leaves decisions about evacuation, refuge, livelihoods, rescue, return and altered ecology. An early successful solution is preserved and may legitimately end the Adventure.",
+      "fertility_admission": "Review local topography, water timing and forager compatibility before adding executable movement or exposure; preserve existing retaining-gear authority (Walter/worker only), Ruth's warning/relief affordances and actual Edith/Alice locations and knowledge. Instantiate Samuel only with reviewed native identity, location and role. Use native Injury, Fatigue, Weariness, Stress and recovery where supported, no fabricated casualties or automatic rescue. Keep repairs and mitigation real. Qualify a successful worker trajectory and a distinct relief trajectory; include a deliberately different crisis trajectory through actual consequences, no guaranteed loss. Last Dry Road admission and existing recovery interpretation remain outstanding; not resolved by this source."
+    }
+  }
+}

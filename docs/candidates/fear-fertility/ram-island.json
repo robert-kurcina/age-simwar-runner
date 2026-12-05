@@ -1,0 +1,120 @@
+{
+  "story_config": {
+    "title": "The Keeper at Ram Island — The Unfamiliar Light",
+    "version": "fertility-draft-1",
+    "setting": {
+      "time_period": "1926-08-28",
+      "location": "Fictionalized Ram Island and adjacent harbor, destination Frame",
+      "atmosphere": "Personal estrangement, mistaken identity, intimate rivalry, maritime peril and a real opportunity to construct a second life."
+    },
+    "protagonist": {
+      "role": "Lighthouse keeper",
+      "background": "Great War veteran; appointed in spring 1926. You remember your uncle Alistair arranging your appointment and carry his letter. Personal interpretation and objectives remain player-owned.",
+      "starting_inventory": [
+        "Keeper's logbook",
+        "Uncle's letter",
+        "Brass telescope"
+      ],
+      "default_attributes": {},
+      "default_traits": {}
+    },
+    "antagonists": {
+      "primary_threat": "Independent counterpart lives in the receiving Frame; the displaced keeper and Matteo must live with conflicting claims of identity, relationships and safety while maritime danger develops independently.",
+      "key_npcs": [
+        {
+          "name": "Matteo",
+          "role": "Supply boat operator",
+          "motivation": "Protect his own household, retain control of the boat and seek viable work or passage; may pursue his own future independently of the keeper.",
+          "secret": "Remembers his wife Teresa and daughter Lucia at their home on the origin coast. Does not know their current circumstances or any destination counterparts.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Dark wavy hair, brown eyes, rounded chin.",
+            "behavior": "Often looks toward the boat before committing to plans; practical gestures.",
+            "speech": "Plain conversational English, occasional maritime vocabulary; no assumed nationality from name.",
+            "presentation": "Practical maritime clothing where established."
+          }
+        },
+        {
+          "name": "Alistair Ward",
+          "role": "Destination lighthouse keeper",
+          "motivation": "Keep the station safe, preserve his own family and employees, and decide who can actually help during the maritime emergency without adjudicating a stranger's metaphysical identity.",
+          "secret": "A distinct destination individual resembling the PC's uncle; never the origin uncle.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Silvering hair, deep-set eyes, prominent cheekbones resembling the remembered uncle.",
+            "behavior": "Carefully considers dates and records before answering; measured movements.",
+            "speech": "Deliberate, practical station vocabulary, occasional formal address.",
+            "presentation": "Ordinary keeper's clothing where established."
+          }
+        },
+        {
+          "name": "Nora Bell",
+          "role": "Destination harbor clerk",
+          "motivation": "Maintain accurate records, offer ordinary assistance when feasible and avoid certifying unsupported identities.",
+          "secret": "No hidden allegiance or extraordinary knowledge.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Dark blond hair, gray eyes, oval face.",
+            "behavior": "Attentive listening and careful handling of records when working.",
+            "speech": "Clear procedural English, precise questions, conversational outside official work.",
+            "presentation": "Practical office clothing where established."
+          }
+        },
+        {
+          "name": "Other Keeper",
+          "role": "Destination lighthouse assistant and independent counterpart of the Pivoton",
+          "motivation": "Keep his work, home and existing relationships, help Ward maintain maritime safety, and decide for himself how to respond to the displaced stranger. The stranger may be useful, dangerous, or both.",
+          "secret": "Has an independent receiving-Frame life. Knows no reason for the resemblance and has no access to the Pivoton's memories or origin Frame.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Resembles the selected Pivoton in face and voice; actual age, marks and attire are separate established details.",
+            "behavior": "Busy with familiar station tasks; may examine the stranger before deciding how much to disclose.",
+            "speech": "Shares period and local vocabulary only where supported; does not mirror the player's speech or thoughts.",
+            "presentation": "Working clothing appropriate to his own employment; possessions are independently established."
+          }
+        }
+      ]
+    },
+    "locations": [
+      {
+        "name": "Landing",
+        "features": "Moored supply skiff and dry steps.",
+        "dangers": "Weather and tide; no active Shift."
+      },
+      {
+        "name": "Lighthouse",
+        "features": "Familiar tower with a visibly different lantern arrangement. A designated shore lookout with an existing station warning board can be accessed with Ward's permission.",
+        "dangers": "Ordinary station machinery; no access without permission."
+      },
+      {
+        "name": "Station Cottage",
+        "features": "Occupied station dwelling, records available only with permission.",
+        "dangers": "No extraordinary hazard established."
+      },
+      {
+        "name": "Harbor Office",
+        "features": "Local harbor records and a public counter. The office has an ordinary local message arrangement with harbor boat operators. An ordinary local directory and message arrangement permit a bounded address inquiry; records do not establish origin identity.",
+        "dangers": "No extraordinary hazard established."
+      }
+    ],
+    "dramatic_guidance": {
+      "opening_truth": "Review-only proposed one-time completed technological Q-Shift of the occupied supply skiff, keeper, Matteo and their carried contents before opening. Origin and destination are separate viable Earth Frames. The island, its people and history were not transported. Carrier and exact harmonic selection remain unresolved; no active aperture, tether, return capability or player-operated Shift. Do not expose referee truth until earned.",
+      "personal": "The destination keeper is a distinct person. The origin uncle's fate is unknown. Matteo is an independent displaced traveler with his own household; neither automatic loyalty nor compulsory reunion. Let the player choose what matters. The keeper may voluntarily explain why the resemblance matters and ask Ward about his own spring of 1926. Ward's recollection offers an ordinary, incompatible personal history; let the PC interpret it. Avoid treating his resemblance as an entitlement to intimacy. Acknowledged uncertainty and a modest offer of practical company may be more affecting than another anomaly.",
+      "literary": "Use persistent portrayal and Paragraph Packing. Ground emotions in observed behavior, actual knowledge and relationships; never prescribe PC grief or identity.",
+      "limits": "Authored provisional destination geography and station records, not real historical claims. No supernatural transformation, automatic Discordance, coerced identity, fabricated rescue or compulsory ending.",
+      "maritime_duty": "A destination tender approaches a shoal in worsening visibility independently of the inquiry. Ward knows the local warning arrangement; the visitor has station experience but no destination station authority until Ward agrees. The already-established shore signal can be displayed from the public approach under his permission. It is a fictional local convention understood by this crew, not an actual nautical signaling instruction. The crew independently responds after a delay. Without timely warning, the tender grounds on a shallow shoal; no injury, sinking or death is established. A request for assistance is distinct from actual delivery or rescue. Do not manufacture a replacement disaster when the warning succeeds. The keeper may investigate, intervene, assist Matteo or conclude the inquiry.",
+      "household": "Matteo remembers his wife Teresa and their daughter Lucia at an address on the origin coast. These are his remembered family, not proven destination counterparts. He may independently go to the harbor office or remain with the skiff, depending on his own priorities and the actual exchange. The destination office holds an ordinary directory and receives a dated local reply through an existing message arrangement. A matching street address occupied by a different household is not proof of death, erasure, duplication or a means of return. Do not narrate Matteo receiving the reply merely because the player reads it; local confirmation or actual communication is required. He may reject the implication, seek further evidence, accept assistance or leave; no fixed grief response. The clerk may record their account as an unverified report, not certify their identity or detention. No automatic police escalation or loss of possessions.",
+      "fertility_status": "PRIVATE prospective source candidate; not registered, not a playable trial, not a replacement for existing scenario. New opening facts become actual only in a freshly admitted matching versioned trial. This section supersedes older conflicting literary guidance in this candidate only, not native authority. Older canonical mechanism limits remain. Examples are not plot beats, required actions, or a restricted menu.",
+      "fertility_opening": "Matteo secures the skiff at the landing. A man in working clothes approaches from the station, recognizes Matteo by resemblance but is puzzled by his manner, and has the Pivoton's face and voice. Ward calls down from the station about a tender approaching in poor visibility. The visitor has the letter and log; the other keeper has his own history and actual station responsibilities. Present this as observed resemblance, not as a spoken explanation of Frame Parallels. The player may introduce himself, depart, ask for work, intervene in maritime danger or do something else.",
+      "fertility_truth": "Prospective opening truth: the previous one-time completed Q-Shift remains; the receiving Frame contains a naturally existing counterpart of the Pivoton, a distinct person with separate continuity and memories. He is an assistant at Ward's station, not a replacement for Ward, who remains the distinct counterpart of uncle Alistair. No copy, merger, shared mind, compulsory harmonic effect, or new traversal. The counterpart's exact name is bound to the chosen Pivoton name only when their separate histories support it; use the source label Other Keeper for actor identity, never the PC identifier. At opening he is fit for ordinary work. No unrecorded Injury or relationship. No new access to origin family. Matteo's remembered household and the existing destination address discrepancy remain; a possible local resemblance elsewhere is neither the same household nor required.",
+      "fertility_engines": "The Other Keeper has an independent employment and home, and wants his own position and close relationships protected; he also wants the approaching tender safe. Ward must decide whom to trust with station tasks, not which human has a right to exist. Matteo can seek passage, information, employment or independent accommodation, rather than wait for the PC. Nora can record divergent identities without adjudicating metaphysics. Weather and tender approach remain existing independent pressures. Opportunity: Ward can offer legitimate temporary paid maritime work or introduce local contacts when agreed. Social exposure can make the two keepers responsible for each other's perceived conduct without establishing legal guilt. Introduce a named dependent or trusted colleague only when relevant; model no background household schedule.",
+      "fertility_developments": "The two keepers may cooperate in an actual emergency before identifying themselves; one may be blamed for a witnessed act of the other until evidence corrects it; a household invitation can be accepted or declined; a third party may ask for a favor meant for the counterpart; Matteo can discover a destination person with a familiar face and incompatible history. A credible public accident can produce bodily danger, grief, or solidarity without any active gate. Possible contrasting developments, not a sequence: the counterpart welcomes a double as a useful ally, fears displacement, or exploits confusion according to established motives and evidence. The Pivoton can use a truthful distinct identity, seek a new life, challenge a claim, or leave. Rescue success is durable. No guaranteed reconciliation, humiliation, family reunion or return.",
+      "fertility_after_explanation": "Even after both keepers understand the displacement, the issue of independent lives, duties and opportunities remains productive. If the Pivoton leaves immediately, Matteo and the counterpart still pursue their own priorities; no compulsory return.",
+      "fertility_admission": "Admission requires a separately instantiated counterpart actor with native profile, actor-owned knowledge, actual initial location, independent objective and distinct ledger IDs; bind resemblance/name safely. Opening source and trial opening must agree. Preserve Ward, Matteo, and Nora's existing roles and actual tender warning clock. Review reachable approaches and adjudicate maritime harm using existing native Injury/Stress/Morale authority rather than prose numbers. Verify two identities cannot share receipts or custody, both cooperation and departure can close, and actual departure/observation precedes any claim of rescue. No new Shift mechanics."
+    }
+  }
+}
