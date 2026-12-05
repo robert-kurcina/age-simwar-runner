@@ -31,7 +31,8 @@ def candidates(state):
         if test.get("inspired") and any(i["turn"] == test["turn"] and i["action"] == test["action"]
                                        for i in pc["inspirations"]):
             kinds.append("inspiration")
-        if test.get("character_hook", {}).get("voluntary") is True:
+        hook = test.get("character_hook", {})
+        if hook.get("voluntary") is True or hook.get("player_employed") is True:
             kinds.append("character_hook")
         if test.get("pc_leverage"):
             kinds.append("leverage")
