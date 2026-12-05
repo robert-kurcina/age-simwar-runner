@@ -1,0 +1,557 @@
+{
+  "engine_revision": "407e88b3a91afb2afa63cfb2de7a75d278a4ca30",
+  "seed": 41,
+  "arms": {
+    "original": {
+      "scenario": "ram-island-revised-dxd-private-pacing",
+      "terminal_digest": "b7525bcafb3101689f72b7b2acbbfd7cf451d350ce0f38d79dfccf6afdc6728f",
+      "operations": [
+        [
+          "narrative",
+          {
+            "kind": "open",
+            "id": "landing",
+            "label": "The unfamiliar light"
+          }
+        ],
+        [
+          "action",
+          "talk_matteo"
+        ],
+        [
+          "narrative",
+          {
+            "kind": "complete",
+            "id": "landing"
+          }
+        ],
+        [
+          "narrative",
+          {
+            "kind": "open",
+            "id": "ward",
+            "label": "An unfamiliar uncle"
+          }
+        ],
+        [
+          "action",
+          "meet_keeper"
+        ],
+        [
+          "fact",
+          {
+            "gm_fact": {
+              "id": "fact:ward_witness",
+              "location": "Station Cottage",
+              "description": "Ward has the familiar face of the keeper’s uncle but does not recognize the visitor.",
+              "basis": "Direct meeting with Ward.",
+              "known_by": [
+                "pc",
+                "keeper"
+              ]
+            }
+          }
+        ],
+        [
+          "narrative",
+          {
+            "kind": "native_adjudication",
+            "fact": "fact:ward_witness",
+            "basis": "Uncanny apparent family recognition contradicts Ward’s reaction.",
+            "stakes": "Immediate involuntary shock.",
+            "seconds": 10,
+            "resolution": "morale",
+            "morale": {
+              "kind": "shock",
+              "trigger": "surprise"
+            },
+            "dice": {
+              "favor": 0,
+              "drama": 0
+            }
+          }
+        ],
+        [
+          "action",
+          "compare_letter"
+        ],
+        [
+          "narrative",
+          {
+            "kind": "complete",
+            "id": "ward"
+          }
+        ],
+        [
+          "narrative",
+          {
+            "kind": "open",
+            "id": "shelter",
+            "label": "A place to stay"
+          }
+        ],
+        [
+          "action",
+          "request_local_shelter"
+        ],
+        [
+          "narrative",
+          {
+            "kind": "complete",
+            "id": "shelter"
+          }
+        ],
+        [
+          "narrative",
+          {
+            "kind": "open",
+            "id": "tender",
+            "label": "A ship in the fog"
+          }
+        ],
+        [
+          "action",
+          "observe_tender"
+        ],
+        [
+          "action",
+          "ask_ward_warning"
+        ],
+        [
+          "action",
+          "display_tender_warning"
+        ],
+        [
+          "action",
+          "wait:10"
+        ],
+        [
+          "action",
+          "confirm_tender_diversion"
+        ],
+        [
+          "narrative",
+          {
+            "kind": "complete",
+            "id": "tender"
+          }
+        ],
+        [
+          "narrative",
+          {
+            "kind": "open",
+            "id": "household",
+            "label": "Matteo has a family"
+          }
+        ],
+        [
+          "action",
+          "ask_matteo_household"
+        ],
+        [
+          "action",
+          "arrange_matteo_contact"
+        ],
+        [
+          "action",
+          "submit_household_inquiry"
+        ],
+        [
+          "action",
+          "record_displaced_account"
+        ],
+        [
+          "fact",
+          {
+            "npc_travel": {
+              "npc": "matteo",
+              "destination": "Harbor Office",
+              "basis": "Matteo wants to pursue his household inquiry himself rather than remain waiting at the landing."
+            }
+          }
+        ],
+        [
+          "action",
+          "request_register"
+        ],
+        [
+          "action",
+          "wait:30"
+        ],
+        [
+          "action",
+          "read_household_reply"
+        ],
+        [
+          "action",
+          "share_household_reply_office"
+        ],
+        [
+          "narrative",
+          {
+            "kind": "complete",
+            "id": "household"
+          }
+        ],
+        [
+          "narrative",
+          {
+            "kind": "open",
+            "id": "closing",
+            "label": "No way home yet"
+          }
+        ],
+        [
+          "dialogue",
+          {
+            "npc": "matteo",
+            "speaker": "matteo",
+            "claim": "I will ask at the other addresses. I cannot make that letter decide what happened to Teresa and Lucia.",
+            "stance": "believes",
+            "intent": "sincere"
+          }
+        ],
+        [
+          "dialogue",
+          {
+            "npc": "matteo",
+            "speaker": "pc",
+            "claim": "I cannot promise to find them, but I will leave you a way to reach me at the station. I need to stop the inquiry for today.",
+            "stance": "unstated",
+            "intent": "unstated"
+          }
+        ],
+        [
+          "action",
+          "depart"
+        ]
+      ]
+    },
+    "fertile": {
+      "scenario": "ram-island-fertile-dxd-private-pacing",
+      "terminal_digest": "e2109b20cf6f2bb646aa96acaf80ae29488e52af40cf21bdf2a0799dcf26d6a4",
+      "operations": [
+        [
+          "narrative",
+          {
+            "kind": "open",
+            "id": "landing",
+            "label": "The man with my face"
+          }
+        ],
+        [
+          "action",
+          "meet_counterpart"
+        ],
+        [
+          "fact",
+          {
+            "gm_fact": {
+              "id": "fact:double_witness",
+              "location": "Landing",
+              "description": "The assistant stands close enough for the keeper to see the uncanny facial resemblance and hear his distinct account of his own employment and home.",
+              "basis": "Direct witnessed encounter and independent local testimony.",
+              "known_by": [
+                "pc",
+                "counterpart",
+                "matteo"
+              ]
+            }
+          }
+        ],
+        [
+          "narrative",
+          {
+            "kind": "native_adjudication",
+            "fact": "fact:double_witness",
+            "basis": "Immediate disorienting recognition, no supernatural inference imposed.",
+            "stakes": "Involuntary hesitation and Stress from extraordinary resemblance.",
+            "seconds": 10,
+            "resolution": "morale",
+            "morale": {
+              "kind": "shock",
+              "trigger": "amazement"
+            },
+            "dice": {
+              "favor": 0,
+              "drama": 0
+            }
+          }
+        ],
+        [
+          "dialogue",
+          {
+            "npc": "counterpart",
+            "speaker": "counterpart",
+            "claim": "I have worked here all spring. Please let me explain to Ward before this becomes talk around the station. I cannot afford to lose this job.",
+            "stance": "believes",
+            "intent": "sincere"
+          }
+        ],
+        [
+          "dialogue",
+          {
+            "npc": "counterpart",
+            "speaker": "pc",
+            "claim": "I will not claim your job. I need somewhere to stay, and I need to understand what happened to us. Let us speak to Ward.",
+            "stance": "unstated",
+            "intent": "unstated"
+          }
+        ],
+        [
+          "fact",
+          {
+            "npc_travel": {
+              "npc": "counterpart",
+              "destination": "Station Cottage",
+              "basis": "Assistant independently chooses to speak to his employer before rumors spread."
+            }
+          }
+        ],
+        [
+          "action",
+          "talk_matteo"
+        ],
+        [
+          "narrative",
+          {
+            "kind": "complete",
+            "id": "landing"
+          }
+        ],
+        [
+          "narrative",
+          {
+            "kind": "open",
+            "id": "ward",
+            "label": "Two men need the same keeper"
+          }
+        ],
+        [
+          "action",
+          "meet_keeper"
+        ],
+        [
+          "fact",
+          {
+            "gm_fact": {
+              "id": "fact:cottage_contact",
+              "location": "Station Cottage",
+              "description": "The assistant and visitor are facing each other at Ward’s cottage; Ward is present.",
+              "basis": "Both reached the cottage via verified movement; mutual encounter.",
+              "known_by": [
+                "pc",
+                "counterpart",
+                "keeper"
+              ]
+            }
+          }
+        ],
+        [
+          "dialogue",
+          {
+            "npc": "counterpart",
+            "speaker": "counterpart",
+            "claim": "My daughter is expecting me home. What am I supposed to tell her if she sees you? Please stay away from my house until I have spoken to her.",
+            "stance": "believes",
+            "intent": "sincere",
+            "contact_fact": "fact:cottage_contact"
+          }
+        ],
+        [
+          "dialogue",
+          {
+            "npc": "counterpart",
+            "speaker": "pc",
+            "claim": "I will not go to your house. I want my own place here, not yours.",
+            "stance": "unstated",
+            "intent": "unstated",
+            "contact_fact": "fact:cottage_contact"
+          }
+        ],
+        [
+          "action",
+          "request_local_shelter"
+        ],
+        [
+          "action",
+          "compare_letter"
+        ],
+        [
+          "narrative",
+          {
+            "kind": "complete",
+            "id": "ward"
+          }
+        ],
+        [
+          "narrative",
+          {
+            "kind": "open",
+            "id": "tender",
+            "label": "A ship in the fog"
+          }
+        ],
+        [
+          "action",
+          "observe_tender"
+        ],
+        [
+          "action",
+          "ask_ward_warning"
+        ],
+        [
+          "dialogue",
+          {
+            "npc": "keeper",
+            "speaker": "pc",
+            "claim": "I cannot get the warning out in time. What can we do if she grounds?",
+            "stance": "unstated",
+            "intent": "unstated"
+          }
+        ],
+        [
+          "action",
+          "move:Lighthouse"
+        ],
+        [
+          "action",
+          "wait:10"
+        ],
+        [
+          "action",
+          "wait:10"
+        ],
+        [
+          "action",
+          "inspect_grounded_tender"
+        ],
+        [
+          "action",
+          "request_tender_assistance"
+        ],
+        [
+          "action",
+          "request_register"
+        ],
+        [
+          "action",
+          "record_displaced_account"
+        ],
+        [
+          "action",
+          "confirm_assistance_receipt"
+        ],
+        [
+          "narrative",
+          {
+            "kind": "complete",
+            "id": "tender"
+          }
+        ],
+        [
+          "narrative",
+          {
+            "kind": "open",
+            "id": "household",
+            "label": "Matteo has a family"
+          }
+        ],
+        [
+          "action",
+          "ask_matteo_household"
+        ],
+        [
+          "action",
+          "arrange_matteo_contact"
+        ],
+        [
+          "action",
+          "submit_household_inquiry"
+        ],
+        [
+          "fact",
+          {
+            "npc_travel": {
+              "npc": "matteo",
+              "destination": "Harbor Office",
+              "basis": "Matteo wants to pursue his household inquiry himself rather than remain waiting at the landing."
+            }
+          }
+        ],
+        [
+          "action",
+          "wait:60"
+        ],
+        [
+          "action",
+          "read_household_reply"
+        ],
+        [
+          "action",
+          "share_household_reply_office"
+        ],
+        [
+          "narrative",
+          {
+            "kind": "complete",
+            "id": "household"
+          }
+        ],
+        [
+          "narrative",
+          {
+            "kind": "open",
+            "id": "future",
+            "label": "An independent life"
+          }
+        ],
+        [
+          "action",
+          "move:Station Cottage"
+        ],
+        [
+          "fact",
+          {
+            "gm_fact": {
+              "id": "fact:afternoon_contact",
+              "location": "Station Cottage",
+              "description": "The visitor returns to the cottage and meets the assistant face to face; both are present independently.",
+              "basis": "Actual return route and existing counterpart location.",
+              "known_by": [
+                "pc",
+                "counterpart"
+              ]
+            }
+          }
+        ],
+        [
+          "dialogue",
+          {
+            "npc": "counterpart",
+            "speaker": "counterpart",
+            "claim": "I thought you meant to take my place. You went to the office instead. I still have to explain this to my daughter. Would you speak to me tomorrow before I tell her?",
+            "stance": "believes",
+            "intent": "sincere",
+            "contact_fact": "fact:afternoon_contact"
+          }
+        ],
+        [
+          "dialogue",
+          {
+            "npc": "counterpart",
+            "speaker": "pc",
+            "claim": "Yes, if you wish. I have somewhere to sleep tonight. I will let you decide when your family hears about me. I am done looking for a way back today.",
+            "stance": "unstated",
+            "intent": "unstated",
+            "contact_fact": "fact:afternoon_contact"
+          }
+        ],
+        [
+          "action",
+          "depart"
+        ]
+      ]
+    }
+  }
+}
