@@ -7,7 +7,7 @@ from pathlib import Path
 from age_runtime.core.scenario_profile import profile
 from age_runtime.core import dxd_character
 from age_runtime.mythos import (mythos, dramatic_pools, dramatic_control,
-                                private_pacing, creative_exchange)
+                                private_pacing, creative_exchange, pacing)
 
 FERTILE = "ram-island-fertile-dxd-private-pacing"
 CONTROL = "ram-island-revised-dxd-private-pacing"
@@ -15,6 +15,17 @@ LEGACY = "ram-island-revised-s24-dxd-responsive"
 
 
 class RamIslandFertilityTests(unittest.TestCase):
+    def test_authored_intervals_and_counterpart_duration(self):
+        for sid in (CONTROL, FERTILE):
+            _, rules = mythos.load(sid)
+            for action in rules["actions"]:
+                with self.subTest(scenario=sid, action=action["id"]):
+                    self.assertIn(action.get("interval_seconds", 600), pacing.INTERVALS)
+        _, rules = mythos.load(FERTILE)
+        action = next(a for a in rules["actions"] if a["id"] == "meet_counterpart")
+        self.assertEqual(pacing.duration(action), 300)
+        self.assertEqual(action["interval_seconds"], 600)
+
     def test_counterpart_affinity_matches_original_service_rolls(self):
         _, rules = mythos.load(FERTILE)
         body = rules["dxd"]["body_profiles"]["counterpart"]
@@ -65,6 +76,8 @@ class RamIslandFertilityTests(unittest.TestCase):
             legacy_packet = mythos.gm_context(mythos.initial(LEGACY, 41), compact=compact)
             self.assertNotIn("dramatic_guidance", legacy_packet["referee"])
         met = mythos.step(state, "meet_counterpart")
+        self.assertEqual(met["time"], "1926-08-28T08:05:00")
+        self.assertEqual(met["pacing"]["interval_seconds"], 600)
         self.assertIn("counterpart_met", met["flags"])
         self.assertEqual(met["npcs"]["counterpart"]["encounters"], 1)
         self.assertEqual(met["npcs"]["keeper"]["encounters"], 0)

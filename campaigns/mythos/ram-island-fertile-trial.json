@@ -655,7 +655,7 @@
       "location": "Landing",
       "npc": "counterpart",
       "minutes": 5,
-      "interval_seconds": 300,
+      "interval_seconds": 600,
       "activity": "active",
       "grant": [
         "counterpart_met"

@@ -2,6 +2,7 @@
 import copy
 import tempfile
 import unittest
+from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
 
@@ -16,18 +17,20 @@ class CreativeExchangeTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
+        contexts = ExitStack()
+        self.addCleanup(contexts.close)
         root = Path(self.tmp.name)
         self.path = root / 'session.json'
         self.db = root / 'private.sqlite'
         table = root / 'table.md'
         table.write_text(TABLE, encoding='utf-8')
-        self.enterContext(patch.object(control, 'TABLE', table))
+        contexts.enter_context(patch.object(control, 'TABLE', table))
         self.state = {'scenario': 'the-unflooded-dxd-private-pacing', 'source': 'source', 'seed': 31,
                       'history': [], 'dxd': {'memory_edits': []}, 'ending': None,
                       'pacing': {'private': True, 'spotlights': []}, 'npcs': {'a': {}}}
         self.rules = {'crucible_drives': {'a': {}}}
         self.review = {'pc': POOL, 'a': POOL}
-        self.snapshot_mock = self.enterContext(patch.object(control, '_snapshot', side_effect=self.snapshot))
+        self.snapshot_mock = contexts.enter_context(patch.object(control, '_snapshot', side_effect=self.snapshot))
 
     def snapshot(self, _path):
         state = copy.deepcopy(self.state)
