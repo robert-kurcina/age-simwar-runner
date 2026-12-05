@@ -59,6 +59,8 @@ def schedule(state, rules, request, npc_available, text):
     if not spec or not available(state, rules, spec, npc_available):
         raise ValueError("NPC crisis response not available")
     actor, loc = spec["npc"], spec["location"]
+    from age_runtime.mythos import npc_morale
+    npc_morale.require_new_work(state, rules, actor)
     npc = state["npcs"][actor]
     if spec["test"]["skill"] not in npc["skills"] or spec["test"]["attribute"] not in npc["dxd_attributes"]:
         raise ValueError("response requires owned native Skill and Attribute")
