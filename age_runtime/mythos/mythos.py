@@ -2066,6 +2066,16 @@ def gm_context(state, *, compact=False):
             "Reconcile authored options with established facts; use native operations for material mechanics. "
             "Retrieve older facts through Memory Book kind=gm_fact, scope=gm or player; actor filter selects knowledgeable actors."
         )
+    from age_runtime.mythos import session_resources
+    if session_resources.enabled(rules) and not state["ending"]:
+        packet["referee"]["session_resource_authority"] = (
+            "Only at a confirmed actual next game session after intervening play and a closed Spotlight: "
+            "narrative-request kind next_session, confirmation 'begin next game session'. "
+            "Atomically expire unspent Drama, replace ordinary PC Favor with reviewed starting pool, "
+            "and advance game-session index without fictional time or other recovery. "
+            "Do not invoke on sleep, checkpoint restoration, Scene changes or ordinary Spotlight completion. "
+            "No simulated downtime or Major NPC/Deity exception in this profile."
+        )
     from age_runtime.mythos import adventure_xp, continuing_pressure, demeanor_review
     if demeanor_review.enabled(rules) and not state["ending"]:
         packet["referee"]["demeanor_review_authority"] = demeanor_review.GUIDANCE
