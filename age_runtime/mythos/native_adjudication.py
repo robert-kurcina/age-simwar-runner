@@ -10,7 +10,7 @@ from random import Random
 from datetime import datetime, timedelta
 
 from age_runtime.core import dxd_conditions, dxd_fall, dxd_hitpoints, dxd_injury, dxd_morale, dxd_modifiers
-from age_runtime.mythos import dice_allocation, fear_behavior, pacing, gm_facts, epistemic_shock
+from age_runtime.mythos import dice_allocation, fear_behavior, pacing, gm_facts, epistemic_shock, hooks
 
 
 class Strain:
@@ -115,7 +115,7 @@ def _apply_effects(state, value, action_id):
 def validate(state, rules, request):
     required = {"kind", "fact", "basis", "seconds", "resolution", "stakes"}
     if (not isinstance(request, dict) or not required <= set(request)
-            or set(request) - required - {"test", "morale", "dice", "on_success", "on_failure", "exposure", "strain", "epistemic_shock"}
+            or set(request) - required - {"test", "morale", "dice", "on_success", "on_failure", "exposure", "strain", "epistemic_shock", "ad_hoc_hook"}
             or request["kind"] != "native_adjudication"
             or not _text(request["basis"]) or not _text(request["stakes"])
             or type(request["seconds"]) is not int or not 1 <= request["seconds"] <= 3600
@@ -154,7 +154,7 @@ def validate(state, rules, request):
     mode = request["resolution"]
     extra = set(request) - required - {"strain", "epistemic_shock"}
     if mode == "test":
-        if "test" not in extra or extra - {"test", "dice", "on_success", "on_failure"}:
+        if "test" not in extra or extra - {"test", "dice", "on_success", "on_failure", "ad_hoc_hook"}:
             raise ValueError("invalid native Test fields")
         spec = request["test"]
         if (not isinstance(spec, dict)
@@ -170,6 +170,8 @@ def validate(state, rules, request):
                     or any(not isinstance(t, str) or t not in pc["traits"] for t in spec["traits"])))):
             raise ValueError("invalid native Test specification")
         dxd_modifiers.gather(pc["attributes"], pc["skills"], pc["traits"], spec)
+        if "ad_hoc_hook" in request:
+            hooks.reviewed_ad_hoc(state, rules, spec, request["ad_hoc_hook"])
         for key in ("on_success", "on_failure"):
             _effects(state, rules, request.get(key, {}))
     elif mode == "morale":
@@ -201,6 +203,7 @@ def validate(state, rules, request):
 def execute(state, rules, request, activity_segment, resolve, ending_projection):
     spec, choice = validate(state, rules, request)
     pc = state["dxd"]
+    hook_scene = pacing.scene_instance(state) if "ad_hoc_hook" in request else None
     state["turn"] += 1
     if rules.get("routine_observations"):
         state["routine_source"] = None
@@ -212,6 +215,15 @@ def execute(state, rules, request, activity_segment, resolve, ending_projection)
                               interruptible=True, abstract=not (epistemic_shock.enabled(rules) and
                               request["resolution"] in ("certain", "morale")), strain=strain)
     elapsed = int((datetime.fromisoformat(state["time"]) - started).total_seconds())
+    selected_hook = None
+    if not reason and hook_scene is not None:
+        pacing.reconcile_scene(state, rules)
+        try:
+            if pacing.scene_instance(state) != hook_scene:
+                raise ValueError("Scene changed")
+            selected_hook = hooks.reviewed_ad_hoc(state, rules, spec, request["ad_hoc_hook"])
+        except ValueError:
+            reason = "hook_expired"
     action_id = "native:" + request["fact"]
     passed = False
     fall = None
@@ -226,12 +238,16 @@ def execute(state, rules, request, activity_segment, resolve, ending_projection)
             action = {"id": action_id, "test": copy.deepcopy(spec)}
             if choice is not None:
                 action["dice_choice"] = choice
+            if selected_hook is not None:
+                action["character_hook"] = selected_hook
             if mode == "morale":
                 action["test"]["morale_event"] = action_id
             # Resource eligibility may change during the action. Reject the
             # transition rather than silently reduce an accepted allocation.
             passed = resolve(state, rules, action)
             result = pc["tests"][-1]["result"]
+            if selected_hook is not None:
+                hooks.record_voluntary(state, action, rules)
             if mode == "morale":
                 dxd_morale.apply(pc["morale"], pc["concerns"],
                                  **request["morale"], result=result, event=action_id,
