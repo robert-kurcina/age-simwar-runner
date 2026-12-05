@@ -185,6 +185,14 @@ def _load_catalog(sid):
                 or not isinstance(activation["pc_leverage"], dict)):
             raise ValueError("invalid reviewed native DXD activation")
         rules.update(copy.deepcopy(activation))
+    if "session_resource_policy" in entry:
+        # Prospective PC-only ordinary Sarna Len boundary. Pin the resolved
+        # policy; do not infer Deity exceptions or migrate older checkpoints.
+        from age_runtime.mythos import session_resources
+        if "session_resource_policy" in rules:
+            raise ValueError("duplicate reviewed session resource policy")
+        rules["session_resource_policy"] = entry["session_resource_policy"]
+        session_resources.validate(rules)
     if "metaphysical_sources" in rules:
         from age_runtime.mythos import metaphysical_sources
         library_path = ROOT.parents[1] / "frameworks/mythos/fear-metaphysical-sources.json"
