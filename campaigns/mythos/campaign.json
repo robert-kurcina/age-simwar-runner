@@ -2696,6 +2696,55 @@
       },
       "standalone_pivoton_experience": true,
       "pivoton_experience": "unrestrained_v1"
+    },
+    {
+      "id": "boothbay-integrated-s36-dxd-confirmed-damage",
+      "title": "Boothbay — confirmed incoming Damage qualification",
+      "file": "boothbay-expanded.json",
+      "rules": "boothbay-expanded-trial.json",
+      "status": "trial",
+      "designation": "Prospective controlled ordinary unarmored incoming impact and Fear diagnostic; not canonical equipment or scripted attack",
+      "native_dxd_activation": {
+        "drama_dice": true,
+        "player_dice_allocation": true,
+        "pending_morale_choice": true,
+        "voluntary_emphasis": true,
+        "automatic_emphasis": false,
+        "pc_leverage": {
+          "catch": {
+            "proposition": "catch_observation",
+            "target": "vane",
+            "actions": [
+              "persuade_vane_hold"
+            ],
+            "bonus": 1,
+            "spread_seconds": 86400
+          }
+        }
+      },
+      "spotlight_target": 36,
+      "story_horizon": {
+        "advisory_end": "1927-10-14T23:59:00",
+        "execution_end": "1927-10-27T08:00:00"
+      },
+      "injury_accounting": "cumulative_v1",
+      "clock_response_windows": [
+        "lower_landing_failure",
+        "passenger_gangway_failure",
+        "passenger_family_separation",
+        "passenger_child_exposure",
+        "passenger_independent_rescue",
+        "landing_crew_rescue",
+        "landing_body_recovery"
+      ],
+      "compulsory_fear": {
+        "safety": {
+          "Harbor Diner": {},
+          "Sailor's Rest Boarding House": {}
+        },
+        "nervous_all_tests": true
+      },
+      "confirmed_damage_policy": "ordinary_incoming_damage_v1"
     }
   ],
   "setting": "Fear!"
