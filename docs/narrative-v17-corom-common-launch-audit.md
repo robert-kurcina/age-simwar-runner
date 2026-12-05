@@ -1,0 +1,59 @@
+# v17 — Corom common-launch source and capability audit
+
+2026-12-05. SL.1–4 preliminary source audit following R1 paired suffix. The original SL-A S100 is an exploratory trajectory, not the controlled baseline. The author-directed Heroic Fantasy and Narrative-first corrections and progression/economy review apply prospectively to both arms. Preserve all existing profiles and evidence. This increment establishes specific admission blockers and a bounded verification sequence; it does not admit a scenario or claim gameplay.
+
+## Inspected authority and implementation
+
+Exact Git content blob identities fetched from the repositories' default branches in this session (not a full commit-pinned corpus freeze; resolve immutable commit revisions before launch):
+
+| Repository / path | Blob |
+|---|---|
+| age-simwar-runner campaigns/sarna-len/campaign.json | 0eeb172a0201fb2c556fd78ee98c484ae2ef4c0f |
+| age-simwar-runner campaigns/sarna-len/seal-beneath-city-trial.json | b2cce480888d02e454c569320b738b175ac1e3a2 |
+| meta-dxd core/manuscript/02_DXD_Core_Rules.md | 75f61a90c56b6356979ebb92f0ec0b0de4573086 |
+| meta-dxd core/manuscript/07_Adventuring_Rules.md | 6ee4a3a242048c020d2d1b3f28c14a6d482b063f |
+| vault-sarnalen book-rewrite/02_Master_Manuscript_Entries/06_Magic_and_Psionics.md | 9a7140d1a934819c97308a015a94694ddfde5313 |
+| age-simwar-runner age_runtime/core/dxd_magic.py | f2509a5303a1f8a5999fcd42019e91eead1fa5c1 |
+| age-simwar-runner age_runtime/core/dxd_progression.py | 561484cf530904fcf037db99aa45c5b9527a6a18 |
+| age-simwar-runner age_runtime/mythos/mythos.py | a3139c74eb716bb3f0683bdbb912ef3d138b99d2 |
+| age-simwar-runner age_runtime/mythos/native_adjudication.py | d5b51aafa78c2228a601a126b45abd852565582d |
+| age-simwar-runner age_runtime/mythos/creative_exchange.py | 2f6d91c9ca087c89ea83b98fb7f635a1443226d4 |
+
+Book VII SL_6400/6410: Narrative Combat defaults to meaningful objective Beats, not fixed 10-second rounds; player-facing Unopposed Narrative Tests use TN=7+ plus applicable opposing fixed DMs, whether the NPC or PC initiates. Exact strike/React/Damage/AP/position requires appropriate Hybrid zoom, followed by return to Beats. The Core SL_7105 explicitly adds Damage Rating dice/DMs to the Attacker's ordinary 2 Base dice; defender rolls ordinary 2 Base dice when opposed, or TN=7+ plus fixed adjTN if Unopposed. No Concern penalty DMs in Damage; apply Flattening, Impact and armor only as specified. This is newer explicit qualification, not a reason to retrofit archived rolls. SL_892: Hooks are real opportunities and voluntary Cues, not automatic penalty or XP. SL_DRAMA_DICE and SL_8351ff: use actual eligible award timing, including scene/session distinctions.
+
+Current Book VI: universal 1 living mana ignition and exhalation, Available Mana Index is highest connected usable individual source (including a nitcache when eligible), no index stacking, Flow and VSE/Cellburn, ordinary Fatigue and living-mana Rads; neutral Spellbinder is not automatically favored/adverse. The inspected dxd_magic already correctly handles ordinary living ignition, non-stacking connected dead sources, VSE, ordinary Flow, Fatigue and Rads, and recovery. It explicitly excludes nitcache, Cellburn execution, special Rad modifiers, Held effects and effect resolution from ordinary invocation. Do not rewrite that arithmetic merely because Book VI changed. Inspect actual spell catalog/effect handlers and compare supported paths against the current Grimoire before accepting native current-rule fidelity. The reviewed sensory guidance identifies Manaseeker rather than legacy LOS-linked Magick Missiles; confirm against the authoritative current spell row and test current targeting. No automatic admission of a spell from a legacy name alone.
+
+## SL.1 — record reconciliation
+
+Existing Graen candidate: Human Sondgarat, Wizard / Spellbinder, rank 2, PML4; CCA6 RCA11 REF10 INT16 KNO14 PRE9 POW11 STR5 FOR8; INT Affinity. Recorded bodypoint_adjustment -1, v-Zedsurge4, v-Magic5, no magic items, silver0. Keep these recorded quantities as historical provenance; do not regenerate them from current character creation and silently change the baseline. Prior G1 derived SIZ12, HP30, Bodypoints11 under the then-pinned engine, not a new verification. Review ZED/Manapool, Concern limits and starting condition against current authority.
+
+Concrete mismatches and unresolved inputs:
+- Favor initial4, maximum2; native initial copies initial directly. The inconsistency requires checking the setting-specific Favor rule and a reviewed launch value (not automatic cap/clamp or rule change).
+- Barter5 versus source notes Coastal1+Crafting2+Wizard3=6. Retain recorded 5 as candidate until creation provenance explains the difference; no silent bonus.
+- Trait keys [Doubt]1, [Solitary]2, [Paranoid]1 and heritage strings are legacy identifiers. Confirm current semantics and use as appropriate voluntary/ordinary Cues; do not assume bracket notation grants a specific DM. Obtain player choices for Desires or Secrets/Lures, if used, rather than assigning them silently.
+- Legacy known Spells: Identify L1/AP2, Read Magic L1/AP2, Dispel Magic L1/AP3, Float L1/AP2, Protection L2/AP5, Magick Missiles L2/AP3. These are recorded character entries, not a current price/effect catalog. Reconcile ownership, level, AP, default Duration, targeting, payment and effect from current authoritative rows. No new spell grant because a current row differs.
+- Taren, Mera, Ilar, Sherash and Daren have provisional native attributes and mostly empty Skills/gear. Empty provisional Skills are not proof an experienced NPC lacks them. Sherash Vargsh physique explicitly incompatible with unreviewed Human physical resolution; do not give him a Human body by default or exclude all Vargsh story participation. Review only actual mechanically active actors and meaningful properties. Search for Graen in dxd-chargen returned no indexed result; no conclusion about whether a legacy record exists. Obtain exact character source paths before importing anything.
+
+## SL.2–4 — launch and native coverage
+
+The catalog has three Seal variants; original rules 09:00–17:00, max_turns60, five connected undercity locations, original 10-sp survey and timed buyer/salvage events. Preserve the original profile and its trial limits. The historical cumulative variant changes Injury accounting but still uses the bounded trial. Do not call it an open city Campaign. A new reviewed profile must preserve opening facts, local travel, NPC objectives and legitimate offer expiry while allowing later independent Adventures and travel; derive additional locations/routes from reviewed City of Shadows authority rather than fake topography. Use existing admission/source digests and selective simulation. An explicit native end bound if required by loader is a disclosed administrative limit, not a hidden forced story deadline. Verify it will not truncate real play before extending. No new population scheduler, ledger or rule engine.
+
+| Family | Observed support / gap | Prospective verification before native claim |
+|---|---|---|
+| Narrative/Hybrid | Native adjudication and physical consequences exist; no demonstrated complete objective-Beat/Technical combat adapter in this audit | PC attack, NPC attack/player defense, consequential objective win/loss, variable elapsed Beat, pivotal actual Hit/Damage with relevant AR/Impact/Traits and return to narrative. Use clearly labeled manual fallback for unsupported procedure; never count narrative fiat as native roll. |
+| Magic | Ordinary quote/invocation/recovery inspected; native_magic enabled on legacy Seal | Verify actual initialized pool and current spell ownership, effects/targeting, successful/failed Tests, costs, ongoing state and replay; supported ordinary cases first; exceptional cases manual/unsupported as warranted. |
+| Concern/Morale | Native physical/lifecycle and existing Morale/strain; cumulative variant exists | Relevant NPC/PC opportunity, actual player-facing resistance, lost Actions/conditions and recovery; review body bindings before consequence; no forced tests. |
+| Hooks/Drama/XP | Seal catalog has no explicit native_dxd_activation entry; loader has opt-in reviewed Drama, dice allocation, pending Morale and voluntary Emphasis bundle; existing adventure_xp authority separately projected | Inspect exact prerequisite/configuration and actual XP award APIs, activate only reviewed supported features on new profile; test voluntary choice, declined offer, actual cost, one eligible Drama award, distinct objective XP and duplicate prevention. No blanket automatic emphasis. |
+| Economy | Initial silver_pieces0, original commission; no full city financial authority demonstrated here | Actual receipts, purchase/refusal, ownership, obligations and closing balances; distinguish silver from cash_cents and do not convert using an assumed exchange rate. Current source prices and manual fallback where necessary. |
+| Progression | dxd_progression explicitly Fear! PML-independent/Warrior qualification; XP-to-Skillpoint arithmetic only | Do not apply Fear-only growth/rank rules to Wizard; review Sarna Len progression, PML, known Spells and actual XP/Skillpoint expenditure before claiming advancement. |
+| Masked S-pool | 80 authored events; no ordinary baseline seed required; existing trusted prepare/dispatch boundary | Only separate guided+events arm. Review actor/location eligibility; actual selected-only provider prompt/response and disposition, no full table, no hidden audit exposure. Don't activate all S events indiscriminately. |
+
+For the common primary SL-A/SL-C launch, use identical current source pins and reconciled opening, character/gear, initial condition, guidance (Narrative-first Heroic Fantasy, actual Hooks/Cues and meaningful economic opportunities) and player priorities; allow natural divergence. Keep ordinary notes/source access in A. Use existing private dxd_audit for pre/post plans/results and opportunity coverage, not new runtime. Track genuine Spotlight grouping separately from exchanges and no in-play reward quota. In separately labeled G/H tests apply stronger creative guidance and selected offers. Independent fresh model/player/GM/evaluator contexts remain necessary for causal claims. Retain R1–R7 in parallel.
+
+## Qualification sequence and status
+
+1. Resolve source/record blockers and freeze matched launch (SL.1–3 WIP; this is source inspection, not approval or a completed freeze).
+2. Extend a prospective catalog/profile using existing features and exact resolved source pins; add focused fixtures for initial/verify, bounded opening parity, actual combat and spell/XP/economy capability, scope, immutable historical replay, and honest manual fallback. SL.4 TODO until execution. Prefer these tests over another generalized architecture.
+3. Run clean matched short opening, audit material problems before 100; proceed to independent longitudinal and genuine replacement tests as planned. Actual time and session counts only when measured.
+
+Counter-review: no evidence that extending horizon or enabling more flags alone fixes conservation, and increased mechanical detail may crowd out play. Do not use an unsupported exact technical procedure merely to claim coverage. Native resource arithmetic is not a full casting engine; exact replay is not semantic correctness. New source updates must be equally available in both arms. In this session a fresh git remote request failed DNS, no Codex executable or local archive was available; actual runtime and provider execution are unqualified. No CI or tests run, no runtime code changes, no historical state changed. GitHub source inspection only. Keep independent experiments outstanding; do not substitute self-authored examples for execution.
