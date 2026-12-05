@@ -1,6 +1,7 @@
 """P1b prospective family-emergency configuration; controlled checks, not gameplay."""
 import json
 import unittest
+from unittest.mock import patch
 
 from age_runtime.mythos import admission, events, mythos, pivoton_experience, crucible_drive
 from tests.test_demeanor_review import fact, review
@@ -40,6 +41,26 @@ class FamilyEmergencyTests(unittest.TestCase):
             self.assertNotIn("Create a wildly entertaining",
                              json.dumps(packet["player_surface"]))
         mythos.verify(state)
+
+    def test_standalone_treatment_rejects_invalid_scope(self):
+        read = mythos.read
+        variants = (
+            {"standalone_pivoton_experience": False},
+            {"standalone_pivoton_experience": "true"},
+            {"pivoton_experience": "extreme_v1"},
+            {"pivoton_experience": None},
+        )
+        for change in variants:
+            def modified(path):
+                data = read(path)
+                if path.name == "campaign.json":
+                    for entry in data["scenarios"]:
+                        if entry["id"] == SID:
+                            entry.update(change)
+                return data
+            with self.subTest(change=change), patch.object(mythos, "read", side_effect=modified):
+                with self.assertRaisesRegex(ValueError, "invalid standalone Pivoton"):
+                    mythos.load(SID)
 
     def test_stranger_impression_and_established_family(self):
         state = mythos.initial(SID, 42)
