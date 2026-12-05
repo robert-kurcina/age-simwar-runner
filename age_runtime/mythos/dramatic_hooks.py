@@ -287,13 +287,17 @@ def offer(path, session, revision, trigger='periodic', *, actor=None, _db=None):
         if meta['revision'] is None or meta['ended']:
             return None
         boundary = meta['completed']
-        if trigger == 'periodic' and (boundary == 0 or boundary % 4):
-            return None
         previous = db.execute('SELECT * FROM offers WHERE boundary=?', (boundary,)).fetchone()
-        if previous is not None:
+        if previous is not None and previous['hook'] is not None:
             hid = previous['hook'] if previous['outcome'] is None else None
             token = previous['id']
         else:
+            # A successful offer in the current four-Spotlight interval serves
+            # that interval, regardless of trigger. Missed intervals coalesce.
+            if trigger == 'periodic':
+                last = db.execute('SELECT max(boundary) FROM offers WHERE hook IS NOT NULL').fetchone()[0]
+                if boundary // 4 <= (last or 0) // 4:
+                    return None
             # A pending earlier offer must be settled/deferred, not silently rerolled.
             if db.execute("SELECT 1 FROM hooks WHERE status='offered'").fetchone():
                 return None
@@ -302,12 +306,20 @@ def offer(path, session, revision, trigger='periodic', *, actor=None, _db=None):
                 AND (? IS NULL OR h.actor=?)""", (actor, actor)).fetchall()
             selected = min(candidates, key=lambda h: (h['status'] != 'deferred',
                 _digest(meta['seed'], boundary, h['id']), h['id']), default=None)
-            hid = selected['id'] if selected else None
+            # Empty/focused misses are not deliveries. Repair old null slots
+            # in place without changing any non-null receipt or schema.
+            if selected is None:
+                return None
+            hid = selected['id']
             token = _digest(meta['session'], 'offer', boundary)[:32]
-            db.execute('INSERT INTO offers(boundary,id,hook,trigger) VALUES (?,?,?,?)',
-                       (boundary, token, hid, trigger))
-            if hid:
-                db.execute("UPDATE hooks SET status='offered' WHERE id=?", (hid,))
+            if previous is None:
+                db.execute('INSERT INTO offers(boundary,id,hook,trigger) VALUES (?,?,?,?)',
+                           (boundary, token, hid, trigger))
+            else:
+                token = previous['id']
+                db.execute('UPDATE offers SET hook=?,trigger=? WHERE boundary=?',
+                           (hid, trigger, boundary))
+            db.execute("UPDATE hooks SET status='offered' WHERE id=?", (hid,))
         row = db.execute("""SELECT h.id,h.actor,s.text,s.scope FROM hooks h JOIN seeds s ON s.id=h.seed
             JOIN eligible e ON e.actor=h.actor AND e.seed=h.seed WHERE h.id=? AND h.status='offered'
             AND (? IS NULL OR h.actor=?)""", (hid, actor, actor)).fetchone()
