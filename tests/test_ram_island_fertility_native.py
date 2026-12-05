@@ -58,7 +58,12 @@ class RamIslandFertilityTests(unittest.TestCase):
             packet = mythos.gm_context(state, compact=compact)
             actors = {p["id"]: p for p in packet["referee"]["participants"]}
             self.assertIn("counterpart", actors)
-            self.assertIn("dramatic_guidance", packet["referee"])
+            self.assertEqual(packet["referee"]["dramatic_guidance"], story["dramatic_guidance"])
+            self.assertNotIn("fertility_truth", json.dumps(packet["player_surface"]))
+            control_packet = mythos.gm_context(mythos.initial(CONTROL, 41), compact=compact)
+            self.assertEqual(control_packet["referee"]["dramatic_guidance"], old_story["dramatic_guidance"])
+            legacy_packet = mythos.gm_context(mythos.initial(LEGACY, 41), compact=compact)
+            self.assertNotIn("dramatic_guidance", legacy_packet["referee"])
         met = mythos.step(state, "meet_counterpart")
         self.assertIn("counterpart_met", met["flags"])
         self.assertEqual(met["npcs"]["counterpart"]["encounters"], 1)
@@ -68,6 +73,7 @@ class RamIslandFertilityTests(unittest.TestCase):
         self.assertIsNotNone(left["ending"])
         self.assertTrue(left["ending"]["counterpart_met"])
         mythos.verify(left)
+        self.assertNotIn("dramatic_guidance", mythos.gm_context(left)["referee"])
         # An immediate departure is still legitimate; no mandatory identity quest.
         early = mythos.step(state, "depart")
         self.assertIsNotNone(early["ending"])
@@ -97,7 +103,10 @@ class RamIslandFertilityTests(unittest.TestCase):
                                 {"kind": "complete", "id": f"fixture_{i}"}):
                         mythos.narrative(path, req, mythos.digest(mythos.read(path)))
                 dramatic_control.synchronize(path, hooks_db, review)
-                baseline = [{"role": "user", "content": "Fixture continuation"}]
+                packet = mythos.inspect_gm(path, compact=True)
+                self.assertIn("dramatic_guidance", packet["referee"])
+                baseline = [{"role": "system", "content": json.dumps(packet)},
+                            {"role": "user", "content": "Fixture continuation"}]
                 sent = []
                 before = path.read_bytes()
                 def transport(messages):
@@ -109,11 +118,12 @@ class RamIslandFertilityTests(unittest.TestCase):
                 self.assertIsNotNone(result["offer_id"])
                 selected = dramatic_control.gm_offer(path, hooks_db, "request")
                 self.assertEqual(result["offer_id"], selected["offer_id"])
-                content = sent[0][0]["content"]
+                self.assertEqual(sent[0][0], baseline[0])
+                content = sent[0][1]["content"]
                 self.assertIn(json.dumps(selected["event"], ensure_ascii=False), content)
                 self.assertNotIn(result["offer_id"], content)
                 self.assertNotIn("target_spotlights", content)
-                self.assertEqual(sent[0][-1], baseline[0])
+                self.assertEqual(sent[0][-1], baseline[-1])
                 self.assertEqual(path.read_bytes(), before)
                 mythos.verify(mythos.read(path))
                 self.assertEqual(private_pacing.completion_status(path, pacing_db), private_pacing.NO)
