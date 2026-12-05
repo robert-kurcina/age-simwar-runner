@@ -1,0 +1,182 @@
+{
+  "story_config": {
+    "title": "The Salt-Stained Silence — The Disputed Names",
+    "version": "fertility-draft-1",
+    "setting": {
+      "time_period": "1927-11-02",
+      "location": "Fictionalized Castine, Maine, receiving Frame",
+      "atmosphere": "Human exploitation and solidarity, conflicting claims of personhood, tangible economic opportunity, institutional pressure and technological estrangement."
+    },
+    "protagonist": {
+      "role": "Private investigator",
+      "background": "Former investigator dismissed after a disputed case; carries a client's photograph of Imogen Vane and an institutional ledger excerpt. The wrongful-conviction history is a role hook, not a prescribed emotional response.",
+      "starting_inventory": [
+        "Case file",
+        "Photograph of Imogen Vane",
+        "Institutional ledger excerpt",
+        "Railroad ticket stub"
+      ],
+      "default_attributes": {},
+      "default_traits": {}
+    },
+    "antagonists": {
+      "primary_threat": "A small refuge of displaced people has become the object of competing offers of help, study, work and custody; the client's wish to recover Imogen conflicts with her independent interests.",
+      "key_npcs": [
+        {
+          "name": "Martha Higgins",
+          "role": "General store proprietor",
+          "motivation": "Provide temporary practical help without ruining her business or exposing guests against their wishes.",
+          "secret": "Has offered temporary accommodation to unfamiliar arrivals, but cannot vouch for their histories.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Keeps her apron tidy despite the crowded counter.",
+            "behavior": "Pauses to weigh competing demands before agreeing.",
+            "speech": "Practical, measured statements about supplies and obligations.",
+            "presentation": "Ordinary period-appropriate clothing where established."
+          }
+        },
+        {
+          "name": "Zebediah",
+          "role": "Trapper",
+          "motivation": "Protect vulnerable people and retain their freedom to decide where they go.",
+          "secret": "Claims a family relationship with Imogen; actual genealogy is not established by his testimony.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Weathered face and work-worn hands.",
+            "behavior": "Stands apart when strangers arrive; watches the people he shelters.",
+            "speech": "Sparse, concrete answers; distinguishes personal recollection from hearsay.",
+            "presentation": "Ordinary period-appropriate clothing where established."
+          }
+        },
+        {
+          "name": "Regis 'Ree' Rourke",
+          "role": "Man sought in connection with the case",
+          "motivation": "Avoid another unsupported accusation; establish what actually happened to Imogen without surrendering her confidence.",
+          "secret": "Claims to have assisted Imogen in leaving an institution. His account does not establish innocence in any other matter.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Travel-worn coat, tired eyes.",
+            "behavior": "Frequently checks who can hear him before answering.",
+            "speech": "Guarded, occasionally abrupt; speaks more freely when his words are not treated as confession.",
+            "presentation": "Ordinary period-appropriate clothing where established."
+          }
+        },
+        {
+          "name": "Imogen Vane",
+          "role": "Woman at the temporary shelter",
+          "motivation": "Choose her own residence, work, relationships and disclosure; resist imposed custody, seek a future of her own, and decide whether to help other arrivals.",
+          "secret": "A displaced individual with her own continuous history; her resemblance to the client photograph does not establish that she is the particular woman sought.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Dark hair tucked beneath a worn hat; a resemblance to the photograph.",
+            "behavior": "Keeps her own documents close and looks directly at people who address her.",
+            "speech": "Precise about what she remembers and what she will not authorize.",
+            "presentation": "Ordinary period-appropriate clothing where established."
+          }
+        },
+        {
+          "name": "Sheriff Cobb",
+          "role": "Sheriff",
+          "motivation": "Reconcile disputed records and contain disorder while protecting confidentiality; weigh competing accounts and actual jurisdiction without assuming the newcomers guilty.",
+          "secret": "Intends to restrict access to disputed intake records at noon while inconsistencies are reviewed. No arrest, confiscation or criminal finding authorized by the scenario.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Neat uniform and a lined face.",
+            "behavior": "Sorts papers before answering and distinguishes allegation from official action.",
+            "speech": "Procedural, restrained; no invented legal power.",
+            "presentation": "Ordinary period-appropriate clothing where established."
+          }
+        },
+        {
+          "name": "Reverend Pike",
+          "role": "Minister",
+          "motivation": "Provide material relief while interpreting the arrivals through his own religious beliefs; belief is not a physical explanation.",
+          "secret": "Has offered blankets and a place to talk. His beliefs about the arrivals are unverified.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Plain dark coat and worn cuffs.",
+            "behavior": "Makes room for conversation and practical requests.",
+            "speech": "Measured religious language; does not possess privileged knowledge of the phenomenon.",
+            "presentation": "Ordinary period-appropriate clothing where established."
+          }
+        },
+        {
+          "name": "Helen Sayer",
+          "role": "Employment broker acting for a coastal manufacturing concern",
+          "motivation": "Secure scarce workers and technical knowledge on favorable terms; make a genuine offer while preserving her commission and reputation.",
+          "secret": "Has limited authorized funds for transport and initial placement, not authority over the refugees or medical or police powers.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Middle-aged, dark wool coat, ink-stained fingers.",
+            "behavior": "Checks the wording of offers before committing; tracks who can actually agree.",
+            "speech": "Clear businesslike questions and conditional offers.",
+            "presentation": "A portable document case when established."
+          }
+        },
+        {
+          "name": "Ada Lorne",
+          "role": "Displaced technician",
+          "motivation": "Find dignified paid work and retain control over her notes; avoid dependency on a single patron.",
+          "secret": "Her technical training comes from her independent Frame's industrial history. She has a drawing of a regulator, not a working advanced machine.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Short-cropped hair, square hands and a worn work coat.",
+            "behavior": "Studies mechanisms and asks practical questions about local tools; guarded about her notes.",
+            "speech": "Precise technical vocabulary, sometimes unfamiliar to local listeners.",
+            "presentation": "Ordinary clothing and a notebook only when actually in custody."
+          }
+        }
+      ]
+    },
+    "locations": [
+      {
+        "name": "Castine Wharf",
+        "features": "Arrival point and public harbor approach.",
+        "dangers": "No automatic biological, ritual or supernatural effect."
+      },
+      {
+        "name": "Higgins General Store",
+        "features": "Ordinary supplies, a proprietor with knowledge of temporary lodging.",
+        "dangers": "No automatic biological, ritual or supernatural effect."
+      },
+      {
+        "name": "Backwoods Shantytown",
+        "features": "Temporary shelter occupied by independent residents and newcomers.",
+        "dangers": "No automatic biological, ritual or supernatural effect."
+      },
+      {
+        "name": "Sheriff's Office",
+        "features": "A public counter and disputed intake record; access may be restricted.",
+        "dangers": "No automatic biological, ritual or supernatural effect."
+      },
+      {
+        "name": "Congregational Church",
+        "features": "Ordinary meeting room and charitable assistance.",
+        "dangers": "No automatic biological, ritual or supernatural effect."
+      }
+    ],
+    "dramatic_guidance": {
+      "opening_truth": "Review-only proposed completed crossing of several people through a pre-existing nonhuman GQ partition before the opening. The receiving Frame and origin histories are independent. Partition is no longer accessible; no present traversal, closure injury or return capability. Exact carrier, endpoints, duration and historical relationship require author approval. The PC begins in the receiving Frame and has not personally Shifted.",
+      "institutional": "Cobb independently suspends public inspection of the disputed intake record at noon. A legitimately obtained copy remains in the PC's custody; restricted access does not destroy evidence, certify identity, authorize detention or make a witness guilty. Use ordinary institutional procedures, not invented historical law. A submitted discrepancy is a request for review, not a verdict. Pike intends to share a named relief list with a bounded group of prospective donors to substantiate requests for help. This is a genuine conflict between aid and confidentiality, not evidence of occult complicity. The PC may ask him to send anonymous needs instead. If agreed before the independent dispatch boundary, the anonymous summary replaces the named list; otherwise the named list is sent to the intended donors. Do not establish actual wider circulation, donor response, malicious intent, detention, identity verification or relief delivery. The PC may document or communicate the discrepancy independently of this intervention. A successful intervention is not followed by an invented replacement harm.",
+      "personal": "Imogen is a person with agency, not a reward for solving the case. Her resemblance to the client photograph is not identity proof. Separate her testimony, consent to limited disclosure, actual communication and institutional acknowledgment. Ree's account and Zebediah's family claim are independent testimony. No forced allegiance, confession, rescue or emotional response.",
+      "literary": "Use Paragraph Packing, PC-scoped observations and naturalistic characterization. Escalate concern through real consequences and conflicting human interests, not compulsory cruelty or another catastrophe.",
+      "relief": "The disputed case is not the only concern. A leaking section at the shelter has left a resident needing dry bedding. Zebediah may explain the need and accept delivery on behalf of that resident. Martha may make a spare blanket available through ordinary goodwill; collection and delivery are separate. A borrowed dry room becomes unavailable at 14:00 due to a prior commitment. The PC may arrange help before or after that development; do not infer actual relocation, injury, restored shelter, gratitude, or exposure from a clock or supply delivery. No mandatory Test for these established cooperative acts. Preserve the resident's privacy and choices; use grounded GM fiat for routine details.",
+      "extraordinary": "A printed timetable voluntarily lent to Pike by an unnamed displaced person bears a coastal branch not found in the local wharf timetable. Each document is accessible independently. The investigator can compare both through native Investigate, or retain the observations without synthesis. The discrepancy concerns infrastructure rather than a second assertion about Imogen's identity; neither document is independently authenticated as an origin-Frame artifact. Do not reveal the GQ premise as fact from the documents, invent extra anomalies, or assume a return mechanism.",
+      "fertility_status": "PRIVATE prospective source candidate; not registered, not a playable trial, not a replacement for existing scenario. New opening facts become actual only in a freshly admitted matching versioned trial. This section supersedes older conflicting literary guidance in this candidate only, not native authority. Older canonical mechanism limits remain. Examples are not plot beats, required actions, or a restricted menu.",
+      "fertility_opening": "At the wharf a newly arrived commercial representative is offering paid placements to shelter residents. A resident asks whether accepting work means moving away; the representative has a printed offer for inspection, not authority to compel anyone. A relief volunteer recognizes the photograph of Imogen that the investigator carries only if shown. The investigator sees the argument and may intervene, follow the assignment, ask for help or pursue an opportunity of their own.",
+      "fertility_truth": "Prospective opening truth: retain the earlier completed crossing and inaccessible partition; the Pivoton is a receiving-Frame resident, not displaced. Several independent arrivals have been sheltering locally; no mass new arrival, active gate or automatic criminal authority. New representative Helen Sayer is a commissioned employment broker with finite funds and an actual offer of transport and work conditional on acceptance; her contractual exclusivity is a proposed offer, not existing consent or legal ownership. A displaced adult, Ada Lorne, is a trained technician from an independent industrial history; she has a hand-drawn design for a compact mechanical regulator, not an operational advanced device. Her claimed experience is truthful GM knowledge in this candidate, but its engineering merit, local manufacturability and historical origin remain unverified in-world. Imogen is independent and not the missing woman simply because of resemblance. No origin fate established.",
+      "fertility_engines": "Sayer wants a commercially advantageous agreement before competing employers intervene; she can make a genuine offer and may resort to social or economic pressure, not automatic custody. Ada wants paid work and to keep her technical notebook; she can decide to share, license or withhold it. Martha wants relief to continue without surrendering her business. Cobb wants order and confidentiality, with actual known jurisdiction. Pike wants funding and may prioritize demonstrable relief over privacy. Zebediah wants vulnerable people to choose freely; Ree seeks to protect Imogen's confidence while avoiding renewed accusations. Imogen may accept employment, leave or organize peers. The client may independently pursue their own claimed missing person through actual communication; do not assume travel, money, influence or legal powers not established. Existing noon record restriction and named-list decision remain possible, not the only pressures.",
+      "fertility_developments": "A job offer divides a household; a physician proposes a separate voluntary examination with care terms; a donor wants names as proof of expenditure; an interested engineer offers real compensation for Ada's drawing; the client requests the investigator deliver Imogen despite disputed identity; a local employer sees displaced labor as opportunity while other residents fear lost wages; a rumor of kidnapping may be true, false or mistaken according to established acts and evidence. If an abduction or physical confrontation occurs, establish actor means, actual act, witness visibility and native consequences, not a conspiracy label. A resident's acceptance of help is not consent to research, relocation, custody or disclosure. A successful anonymous funding arrangement or safe placement is not undone by fiat.",
+      "fertility_after_explanation": "Proof of displacement does not determine employment, privacy, residence, ownership, family claims or institutional rights. The investigator may pursue the missing person elsewhere while other actors act.",
+      "fertility_admission": "Instantiate Sayer and Ada with distinct native profiles, location, finite resources or reviewed narrative establishment and objectives before consequential action. Establish offer terms and separate proposal, consent, fulfillment and actual departure; employment is not ownership. Existing disputed records and relief clocks still operate. New third-party actions require actual communication and opportunity, not omniscient institutional response. Verify consent refusal, safe practical help, and negotiated employment or technical collaboration as playable alternate routes. Native physical and psychological consequences where material; no legal conclusion from a photograph or mechanical bonus for promised work. No active GQ partition."
+    }
+  }
+}

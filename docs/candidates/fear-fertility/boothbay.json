@@ -1,0 +1,379 @@
+{
+  "story_config": {
+    "title": "Boothbay",
+    "version": "fertility-draft-1",
+    "setting": {
+      "time_period": "Prohibition Era (1927)",
+      "date_range": "October 13-14, 1927",
+      "location": "Boothbay Harbor, Maine (coastal fishing village near Portland)",
+      "historical_context": "Post-WWI trauma, Prohibition corruption, period-appropriate social attitudes",
+      "atmosphere": "A living ecological frontier intrudes into ordinary homes and livelihoods; wonder, bodily danger, profitable adaptation and escalating conflict over humanity's future."
+    },
+    "protagonist": {
+      "role": "Journalist for Portland Press Herald",
+      "background": "WWI veteran with PTSD (shell shock). The assignment is an opportunity to establish professional credibility; how much personal importance it acquires is the player's decision.",
+      "weakness": "Alcohol dependence (flask mechanic); tremors when sober",
+      "assets": "Press credentials, .38 revolver, tide almanac, observational skills",
+      "starting_inventory": [
+        "Notepad (pristine)",
+        ".38 revolver (6 rounds)",
+        "Flask (½ full rye whiskey)",
+        "$22.00 cash",
+        "Tide almanac (Portland-issued)"
+      ],
+      "default_attributes": {
+        "Prowess": 2,
+        "Physicality": 1,
+        "Tactics": 2,
+        "Willpower": 3,
+        "Persuasion": 2,
+        "Investigation": 3,
+        "Wealth": 2
+      },
+      "default_traits": {
+        "disabilities": [
+          "PTSD",
+          "Alcoholic"
+        ],
+        "talents": [
+          "Tenacious"
+        ],
+        "skills": [
+          "Veteran",
+          "Investigation"
+        ]
+      }
+    },
+    "antagonists": {
+      "primary_threat": "Established competing biomes are changing commercial and domestic life; human factions pursue incompatible responses including beneficial exploitation, medical care, scientific study and voluntary adaptation.",
+      "key_npcs": [
+        {
+          "name": "Chief Burroughs",
+          "role": "Police Chief",
+          "secret": "Conceals reports of physiological changes among members of the Tidal Communion; he has observed changes in his own skin but their cause remains unverified.",
+          "motivation": "Preserve order and prevent Gilman's experiments from endangering the town.",
+          "attributes": {
+            "Prowess": 3,
+            "Physicality": 4,
+            "Tactics": 3,
+            "Willpower": 4,
+            "Persuasion": 3,
+            "Investigation": 2,
+            "Wealth": 3
+          },
+          "traits": {
+            "disabilities": [
+              "Compromised"
+            ],
+            "skills": [
+              "Authority"
+            ]
+          },
+          "portrayal": {
+            "physical": "Heavy brow, close-cropped dark hair graying above the ears, broad face.",
+            "behavior": "Habitually lets a question finish before answering; may study the other speaker's face while weighing an account. Interpretive tension (GM only; not prescribed conduct): Public order and honest accounting may conflict with his wish to contain alarming information. Allow conduct to reflect actual evidence, relationships and circumstances without assuming corruption, remorse or confession.",
+            "speech": "Measured, plain official English; favors specific times, names and distinctions between what was seen and what was heard. Can soften register in personal conversation.",
+            "presentation": "Prefers orderly professional dress; actual uniform, equipment and visible skin condition depend on established circumstances."
+          }
+        },
+        {
+          "name": "Mayor Gilman",
+          "role": "Mayor and Tidal Communion organizer",
+          "secret": "Promotes voluntary and increasingly coercive exposure to unfamiliar organisms as a means of adaptation.",
+          "motivation": "Advance biological adaptation, retain municipal influence and attract genuine material investment; weigh evidence of benefit against the risks and political consequences.",
+          "attributes": {
+            "Prowess": 2,
+            "Physicality": 2,
+            "Tactics": 4,
+            "Willpower": 5,
+            "Persuasion": 4,
+            "Investigation": 3,
+            "Wealth": 5
+          },
+          "traits": {
+            "disabilities": [
+              "Obsessed"
+            ],
+            "skills": [
+              "Politician"
+            ]
+          },
+          "portrayal": {
+            "physical": "Long face, neatly parted silvering hair, narrow chin, dark eyes.",
+            "behavior": "Measured open-handed gestures; tends to redirect discussion toward shared interests. May pause to allow others to answer. Interpretive tension (GM only; not prescribed conduct): His belief in adaptation can conflict with preserving voluntary participation. Let a persuasive civic argument coexist with its actual risks; do not make agreement, coercion or a confession automatic.",
+            "speech": "Polished civic register; balanced clauses and qualifications, occasionally formal address. Can speak plainly in private.",
+            "presentation": "Prefers conventional, well-kept civic attire where appropriate; actual clothing is contextual."
+          }
+        },
+        {
+          "name": "Mrs. Croft",
+          "role": "Boarding house proprietor and Tidal Communion participant",
+          "secret": "Keeps living specimens in the basement and seeks subjects for exposure experiments; she attributes her own changes to symbiosis.",
+          "motivation": "Protect perceived and potential practical benefits of the Communion; offer hospitality and seek participants for research, deciding how far she is willing to press others.",
+          "attributes": {
+            "Prowess": 2,
+            "Physicality": 3,
+            "Tactics": 3,
+            "Willpower": 4,
+            "Persuasion": 3,
+            "Investigation": 2,
+            "Wealth": 2
+          },
+          "traits": {
+            "disabilities": [
+              "Transforming"
+            ],
+            "skills": [
+              "Hospitality"
+            ]
+          },
+          "portrayal": {
+            "physical": "Round face, dark brown hair streaked with gray, fine lines around the mouth.",
+            "behavior": "Often attends to practical details of hospitality while conversing; may hold a speaker's gaze when making an important point. Interpretive tension (GM only; not prescribed conduct): Hospitality and recruitment can coexist without making every kindness deceptive. Show the significance of a genuine refusal or boundary through actual conduct; do not imply concealed activity has been witnessed.",
+            "speech": "Conversational, attentive, sometimes uses terms of address appropriate to familiarity. May shift from practical domestic vocabulary to more carefully chosen abstractions.",
+            "presentation": "Neat, practical grooming and clothing preferences; no automatic props, visible abnormalities or disclosure of private conduct."
+          }
+        },
+        {
+          "name": "Eleanor",
+          "role": "Harbor Diner waitress (potential ally)",
+          "secret": "Her brother developed unusual symptoms before disappearing; she has observed that some wet growth does poorly when dried.",
+          "motivation": "Protect relatives and neighbors, discover her brother's fate and warn outsiders.",
+          "attributes": {
+            "Prowess": 2,
+            "Physicality": 1,
+            "Tactics": 2,
+            "Willpower": 3,
+            "Persuasion": 3,
+            "Investigation": 2,
+            "Wealth": 1
+          },
+          "traits": {
+            "disabilities": [
+              "Grieving"
+            ],
+            "talents": [
+              "Loyal"
+            ],
+            "skills": [
+              "Observant"
+            ]
+          },
+          "portrayal": {
+            "physical": "Chestnut hair, brown eyes, a slightly upturned nose and expressive eyebrows.",
+            "behavior": "Often looks directly at someone while asking a personal question; shifts attention between conversation and actual duties when working. Interpretive tension (GM only; not prescribed conduct): Her wish to warn outsiders can conflict with protecting her relatives from scrutiny. Treat trust as a response to actual listening, discretion and fulfilled commitments, not an automatic reward for investigation. Her brother's fate remains unresolved; she may value a limited practical kindness more than another question.",
+            "speech": "Local New England influence as a provisional literary cue; clear conversational sentences, concrete questions and occasional dry humor. No mandatory hesitation or grief display.",
+            "presentation": "Practical clothing appropriate to diner work when established; actual apron and possessions follow scene facts."
+          }
+        },
+        {
+          "name": "Elias Marsh",
+          "role": "Retired fisherman (resistance)",
+          "secret": "Has observed progressive physiological symptoms after repeated coastal exposure; isolates himself to reduce risk to others.",
+          "motivation": "Document observations before illness prevents him from doing so.",
+          "attributes": {
+            "Prowess": 3,
+            "Physicality": 3,
+            "Tactics": 2,
+            "Willpower": 4,
+            "Persuasion": 1,
+            "Investigation": 3,
+            "Wealth": 1
+          },
+          "traits": {
+            "disabilities": [
+              "Infected"
+            ],
+            "skills": [
+              "Survivalist"
+            ]
+          },
+          "portrayal": {
+            "physical": "Weathered face, gray beard, deep-set eyes and a prominent nose.",
+            "behavior": "Sometimes pauses to consider a sequence of observations; economical gestures when explaining familiar coastal conditions. Interpretive tension (GM only; not prescribed conduct): His wish to preserve observations can conflict with limiting exposure to others. A refusal need not express hostility or concealment; respect it without implying a specific private reason is known. An alternative observation method may preserve investigative momentum without reopening his decision.",
+            "speech": "Plain English with provisional coastal New England influence; precise practical descriptions of tides and weather, sparse qualifications. No exaggerated dialect spelling.",
+            "presentation": "Prefers practical maritime clothing; current health, visible symptoms and possessions are not inferred from baseline."
+          }
+        },
+        {
+          "name": "Captain Arthur Vane",
+          "role": "Fishing captain",
+          "secret": "His crew landed a catch that continued moving after unloading; he fears losing the season and his crew's wages.",
+          "motivation": "Protect crew and livelihood; seek a defensible explanation before agreeing to destroy the catch.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Broad face, receding brown-gray hair, gray eyes, strong-looking hands; no additional native size or strength claim.",
+            "behavior": "Economical gestures; may rub his chin when considering an unfamiliar problem; tends to direct attention toward work at hand. Interpretive tension (GM only; not prescribed conduct): An unusual catch or object is both evidence and livelihood. Distinguish a defensible practical proposal from an accusation or demand; do not assume sacrifice of wages, consent, or a change of allegiance.",
+            "speech": "Provisional coastal Maine English influence; practical maritime vocabulary, direct questions, measured phrasing, occasional understated humor.",
+            "presentation": "Prefers working maritime clothing, potentially a wool cap in appropriate conditions; actual dress and equipment require scene grounding."
+          }
+        },
+        {
+          "name": "Ruth Bell",
+          "role": "Telephone exchange operator",
+          "secret": "A disconnected circuit carried a voice claiming to be the missing census taker. She has not established its identity.",
+          "motivation": "Keep communications reliable; protect callers' confidence and her household.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Dark hair, oval face, straight eyebrows, light brown eyes.",
+            "behavior": "Attentive listening; may pause to distinguish a speaker's exact words from her own interpretation. While actually working, attention can return to switchboard duties. Interpretive tension (GM only; not prescribed conduct): Accuracy and protecting callers can pull in different directions. Distinguish what she heard, what the records establish and what she is prepared to share; ordinary professional pride need not imply cooperation with any faction.",
+            "speech": "Clear, relatively clipped professional diction; often confirms names or repeats a material detail for accuracy. Informal register outside work.",
+            "presentation": "Neat everyday professional grooming; clothing, switchboard access and objects remain contextual."
+          }
+        },
+        {
+          "name": "Dr. Miriam Hale",
+          "role": "Physician",
+          "secret": "A patient's breathing and pulse do not agree with her observations. She suspects an unknown condition, not a proven supernatural cause.",
+          "motivation": "Protect patient confidentiality and determine what can actually be treated.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Angular face, dark gray eyes, brown hair, pronounced cheekbones.",
+            "behavior": "May examine evidence before offering an interpretation; deliberate gestures during explanation; gives speakers time to finish. Interpretive tension (GM only; not prescribed conduct): The wish to protect a patient can conflict with warning others. Her caution can be compassionate as well as professional; do not imply certainty, disclose confidential findings or reopen a refused inquiry merely for emotional payoff.",
+            "speech": "Measured professional English, precise distinctions between observation and inference, accessible explanations when appropriate. No assumed foreign or elite accent.",
+            "presentation": "Practical professional grooming; no automatic white coat, medical instruments or access to confidential records."
+          }
+        },
+        {
+          "name": "Leon Price",
+          "role": "Harbor net mender",
+          "motivation": "Keep work and wages, find a useful new material, avoid a costly repair failure, and decide whether to share his technique.",
+          "secret": "Has observed limited wet adhesion and local contractions of a detached fragment; has no evidence of durability at sea, medical benefit or safe exposure.",
+          "attributes": {},
+          "traits": {},
+          "portrayal": {
+            "physical": "Broad hands, weathered face, worn cuffs.",
+            "behavior": "Demonstrates with his hands, studies the material, and checks the reaction of paying customers.",
+            "speech": "Concrete craft vocabulary; distinguishes what held from what he hopes will hold.",
+            "presentation": "Netting and tools only where actual access is established."
+          }
+        }
+      ],
+      "biological_change": {
+        "observed": "Unusual tissue changes, altered respiration and sensory behavior reported by local witnesses. No confirmed ancestral hybridization.",
+        "hypotheses": "Acquired symbiosis or engineered biological modification; existing changes may predate the adventure.",
+        "limits": "No automatic transformation, supernatural compulsion, guaranteed reversal or unreviewed physiological effect."
+      }
+    },
+    "locations": [
+      {
+        "name": "Harbor Docks",
+        "features": "Fishing boats, census badge near Devil's Throat cave entrance, unusual catch",
+        "dangers": "Wet substrates and unidentified organisms; ordinary occupational hazards"
+      },
+      {
+        "name": "Harbor Diner",
+        "features": "Eleanor works here; local conversation during lunch",
+        "dangers": "Unverified reports of illness and uncertain water quality"
+      },
+      {
+        "name": "Sailor's Rest Boarding House",
+        "features": "Room 5; abandoned luggage; basement specimen storage is private",
+        "dangers": "Croft may conceal exposure experiments; access is not automatic"
+      },
+      {
+        "name": "Devil's Throat Sea Caves",
+        "features": "Exterior observation point at low tide",
+        "dangers": "Tidal inundation, unstable footing and unfamiliar marine growth; interior unsupported"
+      },
+      {
+        "name": "Creek Inlet South",
+        "features": "Glass Kelp colonies, shore-crab aggregation, Elias's shack",
+        "dangers": "Wet terrain, mobile aggregations and unfamiliar tracks"
+      },
+      {
+        "name": "The Hollow Crown",
+        "features": "Weathered stone circle surrounding a rainwater basin",
+        "dangers": "Thin-film optical effects, unknown cause; no automatic physiological consequence"
+      },
+      {
+        "name": "Lighthouse (Western Point)",
+        "features": "Radio and freshwater well",
+        "dangers": "Rough coastal approach and patrols; well safety not guaranteed"
+      },
+      {
+        "name": "Town Hall",
+        "features": "Municipal offices, public notices and a meeting room",
+        "dangers": "Competing demands for secrecy and public reassurance"
+      },
+      {
+        "name": "Telephone Exchange",
+        "features": "Manual switchboard and call records",
+        "dangers": "Unexplained signals; conflicting demands for access"
+      },
+      {
+        "name": "Medical Office",
+        "features": "Examination room and confidential patient records",
+        "dangers": "Uncertain illness and pressure to disclose"
+      }
+    ],
+    "narrative_arc": {
+      "principle": "Independent events and decisions, not fixed turn phases. The Pivoton may pursue, change or abandon objectives; no compulsory climax.",
+      "source_boundary": "Canonical AIMythos Boothbay remains preserved separately; this author-directed naturalistic adaptation supersedes its borrowed mythology without revising the original source."
+    },
+    "victory_conditions": {
+      "principle": "Preserve earned accomplishments and consequences; no optimal route or prescribed ending."
+    },
+    "defeat_conditions": {
+      "principle": "Native death and established terminal outcomes end play. No post-death succession or plot armor."
+    },
+    "dramatic_guidance": {
+      "pivoton": "The journalist's profession, war experience, current objectives, witnessed conduct and actual relationships shape opportunities. Offer meaningful intervention now, not just clues to a later plot. Do not force feelings, motives, involvement, survival or a climax.",
+      "causal_basis": "GM-only author-approved foundation: approximately 40 kya a panspermian meteor carrying nanoganismal technorganic MEMSics impacted Earth in a Source Frame Parallel, rapidly altering biological development. Autonomous processes formed Q-Shift gates with connections rotating across several dozen Frame Parallels, each with its own biosphere. Boothbay's Earth has a Q-Shift gate deep offshore inside a submerged aquatic cave, enabling competing biome introductions. This is regional causal infrastructure, not necessarily a discoverable destination, compulsory revelation or PC objective. The coastal Devil's Throat observation site is not established as a route to the gate. Individual species provenance, specific MEMSic mechanisms, exact connection chronology, aperture and fluid transfer remain unresolved. Existing populations predate the two-day adventure and persist when connections change. No universal MEMSic integration, telepathy, instantaneous complex mutations or coordinated invasion. No new arrival, gate operation or native effect without reviewed authority. Source: vault-fear book-rewrite/02_Master_Manuscript_Entries/01_Setting_and_Cosmology.md, author-approved premise 2026-11-28, PR #1 candidate commit 4c17ea555bb1677aebf7e8495b3f866067395464 (pending merge at binding).",
+      "independent_actors": "Vane protects crew wages; Hale protects patients; Ruth values accurate records; Gilman advocates adaptation through the Tidal Communion, Burroughs prioritizes order, Croft seeks participants for exposure. Animals pursue ecological needs, not human moral agendas. Distinguish colony signaling, aggregations and pack learning. No automatic hostility or coordinated invasion.",
+      "choices": "Protecting the catch creates later observation opportunities at economic cost; neglect leaves the market clock running. Disclosing medical findings opens official inquiry and closes cooperation with Hale; earlier evidence persists. Acknowledging a broken assurance is optional and consequential. A successful relay is accomplishment, not mandatory ending. Do not manufacture automatic rescue, publication, transformation, arrest or persecution.",
+      "literary": "Braid perception, action, dialogue and permitted interiority. Build scientific uncertainty, personal stakes and ordinary human warmth alongside genuine danger. Discoveries may enable adaptation, resistance or cooperation. No nihilistic conclusion, forced feelings, prescribed climax or plot armor.",
+      "scope": "Provisional naturalistic adaptation. Existing DXD Morale and Concerns represent distress from extraordinary perceptions. No full creature combat, infection or transformation resolver. Use only supported actions and committed effects; do not invent mechanical damage or biological capabilities.",
+      "contact": "An unfamiliar shaped object is independently brought ashore by Vane's crew at 09:00. Its regular structure suggests fabrication but does not prove origin, function or civilization. Vane intends to send it away with an ordinary buyer at 12:00 unless persuaded to retain it; the choice is independent of the catch. A retained object remains available for subsequent examination, not automatically owned by the reporter. Distinguish Vane's economic priorities, Hale's caution about interpretation, Eleanor's concern for her brother, and Gilman's interest in municipal control. No guaranteed allegiance, diagnosis, artifact effect, gate operation or link to a disappearance. Forewarn foreseeable costs and uncertainty in ordinary literary prose. Render the actual physical spectacle only where witnessed; no mandatory revelation.",
+      "recontextualization": "When earned, compare similar specimen contractions, visible violet filaments, landward crab movement and adherent fragments as potentially related observations, not proof of shared agency, a single species or a Frame origin. The ribbed object's arrival offers a distinct witnessed spectacle and a decision about retention; do not merge its provenance with the biological evidence without support. Use actual available routes, actors, consent and event timing. Prevention, refusal, incomplete investigation and departure remain valid. Character portrayal behavior notes include private interpretive tensions, not fixed emotional reactions, new facts, mechanical effects or obligations to disclose.",
+      "recruitment": "Croft offers attention, hospitality and a potentially useful conversation before asking for the journalist's public association. Distinguish permission to identify a willing discussant from endorsement, allegiance or consent to exposure. If the journalist chooses the confidential catch disclosure, Croft later violates her explicit assurance by naming the reporter in a note to Gilman. Render this only when learned; it is a limited betrayal grounded in her recruitment objective, not proof of all her beliefs or secrets. Refusal, silence, withdrawal and deliberate limited cooperation are equally valid. No prescribed emotional response, punishment, biological effect or automatic reconciliation.",
+      "personal_search": "Eleanor receives an unverified lead independently in the evening. Her hope motivates a volunteer search, unless delayed. She coordinates from town; the volunteers are incidental people, not duplicate Eleanor instances. Sharing the known feeding-area warning protects the searchers through a safer approach. Without it, if inland feeding territory is contested, one returns seeking help for the other. The journalist may assist from the open approach, deliberately enter danger, or leave the independent rescue to local people. Never equate the reported resemblance with confirmed identity. Eleanor's reaction reflects what she actually learns, not omniscience or prescribed guilt.",
+      "fertility_status": "PRIVATE prospective source candidate; not registered, not a playable trial, not a replacement for existing scenario. New opening facts become actual only in a freshly admitted matching versioned trial. This section supersedes older conflicting literary guidance in this candidate only, not native authority. Older canonical mechanism limits remain. Examples are not plot beats, required actions, or a restricted menu.",
+      "fertility_opening": "At the harbor an ordinary net repair has drawn a crowd: a fisherman has used damp branching growth to hold a torn section against wet timber. A loose part contracts when touched. A worker wants to put the repaired net into service; another fears what is being brought into the dockside workplace. Vane has the existing catch and commercial obligations. A nearby family watches. The journalist may investigate, help, warn, bargain, report or simply continue their assignment. Show material behavior, not a claim of miraculous healing or an established commercial success.",
+      "fertility_truth": "Prospective opening truth: preserve the established offshore Q-Shift ecological exchange and existing regional populations. Introduce a small, already detached damp Glass Kelp fragment held against netting at the dock; its adhesion is consistent with the source, not proven durable under load or benign exposure. Introduce a local net mender, Leon Price, who has discovered that the adherent material can temporarily hold damp fibers in position during repair. This observed limited benefit is not permanent adhesive, proven safe product or new species trait. Price has no right to transport others' property. Croft seeks voluntary experimentation and can show her real knowledge of handling living specimens. Proposed further physiological mechanism for separate review: a compatible acquired localized symbiosis may alter skin barrier or temperature tolerance after sustained exposure, with metabolic and medical costs; no host compatibility, transmission, timescale, or improvement is established by this candidate. A claimed benefit can be sincere yet mistaken; Hale's assessment is independent. No automatic MEMSic integration.",
+      "fertility_engines": "Price wants income and to preserve his livelihood; he can seek customers, protect his process, or take on risks. Vane wants crew wages and safe commerce, and may negotiate with Price or outside buyers if informed. Croft wants participants and practical proof of benefit; Gilman wants municipal control and expansion, while Burroughs fears disorder. Eleanor wants family safety and practical warning. Ruth Bell can carry actual communications, not know every report; Hale prioritizes care and consent, and may refuse risky exposure. Existing fragment dispersal, pack foraging, market, search and object clocks remain independent. Introduce scientific or commercial visitors only after an actual invitation, evidence or other grounded basis and travel; no predetermined government response. Successful containment or commercially useful observation can create opportunity without mandatory replacement harm.",
+      "fertility_developments": "Dockside handling can expose a public spectacle when a connected colony reacts locally; a profitable use can attract competing buyers; a household can acquire a small organism and then face practical husbandry problems; a physician can witness a real anomaly in treatment response without diagnosing its cause; independent predation can intersect with residential activity through established habitat and prey; an offered exposure experiment may divide a family; an outside buyer may take an authorized sample to a new place with actual transport and viability. A public demonstration can succeed, fail or cause real injury according to conditions and native resolution. The GM may author extraordinary independent phenomena consistent with reviewed physiology, habitat and ontology, not claim that all forms share the same intelligence. If a new biological adaptation is chosen for a later candidate, define a specific compatible host, route, timescale, energy cost, discriminating observation and DXD effect first; do not turn this review condition into a requirement that all GM Fiat phenomena be pre-scripted.",
+      "fertility_after_explanation": "Even if the ecological origin becomes known, livelihoods, habitat changes, competing scientific and commercial uses, voluntary adaptation and medical decisions remain open. A player who declines investigation can still protect, exploit, treat, flee or organize.",
+      "fertility_admission": "Instantiate Price with native profile, actual dock location and custody/permission for the limited specimen. Verify local adhesion is narrative or native environmental effect as appropriate; no unsupported gear bonus, income award, healing or infection. Preserve existing ecology pins, native clocks and exact artifact/medical facts. Admission needs witnessed physical effects, legitimate native Morale/Stress/Injury where applicable, actual evidence and reporting receipt, and independent commercial or medical response with authority. No newly executable gate or arbitrary new denizen statistics. Qualify two paths: productive cooperation/containment and escalating exposure or conflict, without mandated catastrophe."
+    },
+    "regional_ecology": {
+      "library": "frameworks/mythos/fear-zoology.json",
+      "active_species": [
+        "glass_kelp",
+        "knuckle_crab",
+        "ravelhound"
+      ],
+      "indirect_species": [
+        "threadmite",
+        "choir_frog",
+        "needlefish",
+        "lantern_medusa",
+        "borrower",
+        "walking_reef",
+        "pale_strider",
+        "bellback",
+        "sounding_mass"
+      ],
+      "basis": "Established local populations and modified habitat predating the investigation. GM-known offshore Q-Shift exchange explains regional competing biomes; specific species Frame provenance and MEMSic integration remain unresolved. Connected colony signaling, crab-mediated fragment dispersal and opportunistic predation remain independent ecological processes, not proof of a coordinated invasion.",
+      "locality": {
+        "glass_kelp": [
+          "Harbor Docks",
+          "Creek Inlet South",
+          "The Hollow Crown"
+        ],
+        "knuckle_crab": [
+          "Harbor Docks",
+          "Creek Inlet South"
+        ],
+        "ravelhound": [
+          "Creek Inlet South",
+          "The Hollow Crown"
+        ]
+      },
+      "limits": "Indirect forms remain unconfirmed observations, not guaranteed regional populations. Only authored actions, flags and clocks create committed effects."
+    }
+  }
+}
