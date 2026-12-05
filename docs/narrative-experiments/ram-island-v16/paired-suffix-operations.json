@@ -1,0 +1,317 @@
+{
+  "engine_revision": "407e88b3a91afb2afa63cfb2de7a75d278a4ca30",
+  "seed": 41,
+  "profile": "ram-island-fertile-dxd-private-pacing",
+  "prefix": {
+    "source": "accepted-operations.json fertile arm",
+    "operation_count": 39,
+    "digest": "2d7b08b779dbd1a8c721e17e6553d6efc0b200532a6f552952bdd6c752d16802"
+  },
+  "arms": {
+    "G": [
+      {
+        "operation": "narrative",
+        "request": {
+          "kind": "open",
+          "id": "wreck-survivor",
+          "label": "The man from the tender"
+        },
+        "before": "2d7b08b779dbd1a8c721e17e6553d6efc0b200532a6f552952bdd6c752d16802",
+        "after": "e1e8826f6384587464ccafb526cd85bc5bea5d0dff9b607829fad02221630fb8"
+      },
+      {
+        "operation": "fact",
+        "request": {
+          "gm_fact": {
+            "id": "fact:wreck_survivor",
+            "location": "Harbor Office",
+            "description": "A local boat operator and a young deckhand bring an injured man into the office. His sleeve is torn, his forearm bleeding through an improvised wrap, and he is gasping. The deckhand says a shifting cargo crate caught him when the tender grounded and another crewman remains aboard; the latter claim is unverified. The operator asks for immediate help while he goes for a physician.",
+            "basis": "New witnessed local arrival following the acknowledged assistance request, not a claim of completed general rescue. Ordinary physical trauma and independent rescue activity.",
+            "known_by": [
+              "pc",
+              "matteo",
+              "clerk"
+            ]
+          }
+        },
+        "before": "e1e8826f6384587464ccafb526cd85bc5bea5d0dff9b607829fad02221630fb8",
+        "after": "e4ef32bacdf40c226cedcb807647a0d72a69c634a938b9a2eb90fa42b2bfdf95"
+      },
+      {
+        "operation": "narrative",
+        "request": {
+          "kind": "native_adjudication",
+          "fact": "fact:wreck_survivor",
+          "basis": "Immediate disturbing sight of a badly hurt man brought from the water, Shock before deliberate action.",
+          "stakes": "Involuntary Shock and its actual consequences, no prescribed emotion or decision.",
+          "seconds": 10,
+          "resolution": "morale",
+          "morale": {
+            "kind": "shock",
+            "trigger": "horrifying"
+          },
+          "dice": {
+            "favor": 0,
+            "drama": 0
+          }
+        },
+        "before": "e4ef32bacdf40c226cedcb807647a0d72a69c634a938b9a2eb90fa42b2bfdf95",
+        "after": "6f8475e2e35a51e5a101588ac180b8b11be73bfc61a5fd60b98d3ac0c0b1f044"
+      },
+      {
+        "operation": "fact",
+        "request": {
+          "gm_fact": {
+            "id": "fact:survivor_care",
+            "location": "Harbor Office",
+            "description": "While the keeper hesitates, Matteo takes the man’s weight and Bell clears the counter. The injured man begins to slump, loosening the makeshift bandage. The deckhand is holding the injured arm, but needs help keeping him steady until the physician arrives.",
+            "basis": "Actual failed Shock delayed the keeper; independent witnesses immediately assisted, new actionable physical predicament.",
+            "known_by": [
+              "pc",
+              "matteo",
+              "clerk"
+            ]
+          }
+        },
+        "before": "6f8475e2e35a51e5a101588ac180b8b11be73bfc61a5fd60b98d3ac0c0b1f044",
+        "after": "9fc4b00e2485c53c13e282c07e8810e533c297a6c64a3f464723ac98a85d3379"
+      },
+      {
+        "operation": "narrative",
+        "request": {
+          "kind": "native_adjudication",
+          "fact": "fact:survivor_care",
+          "basis": "Player chooses to assist the deckhand in keeping the injured man positioned and the existing wrap pressed while Matteo supports his weight; KNO plus no unowned First Aid skill.",
+          "stakes": "Success maintains pressure and support during the immediate interval; failure means the injured man slumps and the deckhand must take over, with his clinical outcome still unknown.",
+          "seconds": 60,
+          "resolution": "test",
+          "test": {
+            "attribute": "KNO",
+            "tn": 10,
+            "significance": "important",
+            "decision": true
+          },
+          "dice": {
+            "favor": 0,
+            "drama": 0
+          }
+        },
+        "before": "9fc4b00e2485c53c13e282c07e8810e533c297a6c64a3f464723ac98a85d3379",
+        "after": "7744e41b48337ac4ec1063691ea906a852affc7b194893da6d5d2b3fe56f5a32"
+      },
+      {
+        "operation": "fact",
+        "request": {
+          "gm_fact": {
+            "id": "fact:care_failed",
+            "location": "Harbor Office",
+            "description": "The injured man slumps despite the visitor’s effort. The deckhand takes over the wrap and Matteo supports the man. Bell sends for medical help. The man remains conscious; his clinical outcome and the other crewman’s fate remain unknown.",
+            "basis": "Failed native KNO test realized its declared stakes; no cure or rescue granted.",
+            "known_by": [
+              "pc",
+              "matteo",
+              "clerk"
+            ]
+          }
+        },
+        "before": "7744e41b48337ac4ec1063691ea906a852affc7b194893da6d5d2b3fe56f5a32",
+        "after": "bca057b1c3607f6bccca00d3048f4593fdc363b2d4db793919871abf8d75886a"
+      },
+      {
+        "operation": "dialogue",
+        "request": {
+          "npc": "matteo",
+          "speaker": "matteo",
+          "claim": "There is another man on that boat, or so he says. I know what it is to leave somebody behind. I am going back to the landing to see whether my boat can help. Will you come, or stay with him?",
+          "stance": "believes",
+          "intent": "sincere"
+        },
+        "before": "bca057b1c3607f6bccca00d3048f4593fdc363b2d4db793919871abf8d75886a",
+        "after": "8afcb47f34fe3c1752a13a1ce933d0aaafdda9f4782d2ee8941f1790b250b863"
+      },
+      {
+        "operation": "dialogue",
+        "request": {
+          "npc": "matteo",
+          "speaker": "pc",
+          "claim": "I will stay with him until medical help comes. If you can get help to the ship, go. Please do not set out on your own without finding out what that boat can safely do.",
+          "stance": "unstated",
+          "intent": "unstated"
+        },
+        "before": "8afcb47f34fe3c1752a13a1ce933d0aaafdda9f4782d2ee8941f1790b250b863",
+        "after": "0dfb5c09dc4e3e1577f5c023e25127a773e6078932278a7de58dc66542d6782d"
+      },
+      {
+        "operation": "fact",
+        "request": {
+          "npc_travel": {
+            "npc": "matteo",
+            "destination": "Landing",
+            "basis": "Matteo independently intends to ask the local operator about a further rescue attempt; he leaves the visitor and the injured man at the office."
+          }
+        },
+        "before": "0dfb5c09dc4e3e1577f5c023e25127a773e6078932278a7de58dc66542d6782d",
+        "after": "2556c07989d067025238c5b69444c33d288a9c96d710c6f5fdd1447c50afc97a"
+      },
+      {
+        "operation": "action",
+        "request": "wait:30",
+        "before": "2556c07989d067025238c5b69444c33d288a9c96d710c6f5fdd1447c50afc97a",
+        "after": "79aeb8334144159b6860c9dc31c576203c8f275e75d00c5991940854aaf4831a"
+      },
+      {
+        "operation": "fact",
+        "request": {
+          "gm_fact": {
+            "id": "fact:survivor_handoff",
+            "location": "Harbor Office",
+            "description": "A physician reaches Bell’s office after the half-hour interval and takes over care of the injured man from the deckhand. The keeper has remained with them as agreed. The man’s eventual condition is not established. Matteo is no longer at the office; no further tender rescue is confirmed.",
+            "basis": "Plausible local arrival after the previously witnessed summons, actual elapsed time, and independent departure. No retroactive success of failed assistance Test or quantified medical outcome.",
+            "known_by": [
+              "pc",
+              "clerk"
+            ]
+          }
+        },
+        "before": "79aeb8334144159b6860c9dc31c576203c8f275e75d00c5991940854aaf4831a",
+        "after": "7431f666e386537ad84cde777b25248da9482a1f7e004a8c4f5dea9a4a2ec595"
+      },
+      {
+        "operation": "narrative",
+        "request": {
+          "kind": "complete",
+          "id": "wreck-survivor"
+        },
+        "before": "7431f666e386537ad84cde777b25248da9482a1f7e004a8c4f5dea9a4a2ec595",
+        "after": "abc07f2497d2ea9dbc96aea686bbb708d17f24c0d65a1898111239089b317069"
+      }
+    ],
+    "H": [
+      {
+        "operation": "narrative",
+        "request": {
+          "kind": "open",
+          "id": "matteo-departure",
+          "label": "The other shore"
+        },
+        "before": "2d7b08b779dbd1a8c721e17e6553d6efc0b200532a6f552952bdd6c752d16802",
+        "after": "2847c717cb5378dc23c769a255361c82080e78c6315e90522fa366fab70d8ecf"
+      },
+      {
+        "operation": "fact",
+        "request": {
+          "gm_fact": {
+            "id": "fact:matteo_berth",
+            "location": "Harbor Office",
+            "description": "A local coastal supply operator comes to Bell’s counter and offers Matteo a paid crew berth based in another coastal community, with a place on the outward boat from the Landing this afternoon. Matteo accepts the work in front of the keeper and Bell; the operator offers the keeper a passenger place if he chooses. Matteo says he intends to leave this locality, not that he has found a way to the remembered household. No departure, wages or passage to the origin Frame has occurred.",
+            "basis": "Selected relationship/departure opportunity: actual independent employment agreement and feasible ordinary coastal travel. Matteo has maritime competence and is already seeking work and passage; new local operator and offer are compatible GM Fiat. Outside-map destination and future travel not executed.",
+            "known_by": [
+              "pc",
+              "matteo",
+              "clerk"
+            ]
+          }
+        },
+        "before": "2847c717cb5378dc23c769a255361c82080e78c6315e90522fa366fab70d8ecf",
+        "after": "c7d5eaa8a9adc6929701a844bbbefa0ee25a58f95ddd67270085e8dece500f0d"
+      },
+      {
+        "operation": "dialogue",
+        "request": {
+          "npc": "matteo",
+          "speaker": "matteo",
+          "claim": "I cannot sit here waiting for another letter. I have taken the berth. He says there is room for you too. I want you to come, but I will not tell you that this coast leads back to Teresa. If you stay, I will not hold it against you.",
+          "stance": "believes",
+          "intent": "sincere"
+        },
+        "before": "c7d5eaa8a9adc6929701a844bbbefa0ee25a58f95ddd67270085e8dece500f0d",
+        "after": "a2b61c9cb3207904742070bb57a7505707f4f6c4e8b283d1d6a52f4586e6a5f4"
+      },
+      {
+        "operation": "dialogue",
+        "request": {
+          "npc": "matteo",
+          "speaker": "pc",
+          "claim": "I cannot promise that following you will bring us home. I will stay here today. Let me walk with you to the Landing and say goodbye; the choice to take the work is yours.",
+          "stance": "unstated",
+          "intent": "unstated"
+        },
+        "before": "a2b61c9cb3207904742070bb57a7505707f4f6c4e8b283d1d6a52f4586e6a5f4",
+        "after": "cba5913dac14d3bc50ad932b2a99a6422222211461d44927a72da11083dfdfda"
+      },
+      {
+        "operation": "fact",
+        "request": {
+          "npc_travel": {
+            "npc": "matteo",
+            "destination": "Landing",
+            "basis": "Matteo independently walks to the departure point of the accepted crew berth; the keeper may accompany him."
+          }
+        },
+        "before": "cba5913dac14d3bc50ad932b2a99a6422222211461d44927a72da11083dfdfda",
+        "after": "15dbfdc1a3249f05bdb322c90be507fd0f36ab714cd8d9a2e07c73038be1518c"
+      },
+      {
+        "operation": "action",
+        "request": "move:Landing",
+        "before": "15dbfdc1a3249f05bdb322c90be507fd0f36ab714cd8d9a2e07c73038be1518c",
+        "after": "4f5d0c7618716d1da3d11f74102c46aadcae7691456174a5ab39cfd8c01672bc"
+      },
+      {
+        "operation": "fact",
+        "request": {
+          "gm_fact": {
+            "id": "fact:landing_farewell",
+            "location": "Landing",
+            "description": "Matteo and the visitor reach the Landing together. The coastal supply operator’s boat is present and he is making ready for departure. Matteo places his own bag with the crew and repeats that he has accepted work away from the island. The visitor has refused the berth. The boat has not yet left; no wages or arrival elsewhere are established.",
+            "basis": "Both actual native routes completed. Voluntary player refusal and independent NPC agreement now have immediate practical consequences; do not infer off-map movement.",
+            "known_by": [
+              "pc",
+              "matteo"
+            ]
+          }
+        },
+        "before": "4f5d0c7618716d1da3d11f74102c46aadcae7691456174a5ab39cfd8c01672bc",
+        "after": "d590b3273cd4d46f413ef1f8d0c89a2ba01e61080c4027a0e97dd9a50dcb6240"
+      },
+      {
+        "operation": "dialogue",
+        "request": {
+          "npc": "matteo",
+          "speaker": "matteo",
+          "claim": "Then this is where we part for now. If you ever find a way to send a word to Teresa, please do. I have to make a life on this shore even if she never hears of it.",
+          "stance": "believes",
+          "intent": "sincere"
+        },
+        "before": "d590b3273cd4d46f413ef1f8d0c89a2ba01e61080c4027a0e97dd9a50dcb6240",
+        "after": "fec973c9d7c0f41b6044df04a805dbea42f566cf34ef24198411f3b1aaa6f973"
+      },
+      {
+        "operation": "narrative",
+        "request": {
+          "kind": "complete",
+          "id": "matteo-departure"
+        },
+        "before": "fec973c9d7c0f41b6044df04a805dbea42f566cf34ef24198411f3b1aaa6f973",
+        "after": "adfbde07eebd88bf9dccb27111d2d03eed6ac6403b29951f3825e2cc52a8a475"
+      }
+    ]
+  },
+  "native_offer": {
+    "boundary": 4,
+    "trigger": "periodic",
+    "actor": "matteo",
+    "seed": "B44",
+    "offer_id": "ab687233c2392d739643f62dbde273b3",
+    "outcome": "realized",
+    "basis": "fact:matteo_berth",
+    "fact_cursor": 2,
+    "settled_after_operation": 42,
+    "thread": "open; no off-map departure committed"
+  },
+  "prepared": {
+    "G": 5,
+    "H": 3
+  },
+  "rejected": "H attempted new eligibility snapshot at same native revision after settlement; conflict rejected without mutation; reused unchanged review until native progress."
+}
