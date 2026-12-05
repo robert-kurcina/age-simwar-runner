@@ -16,6 +16,8 @@ POOLS = {
     "the-unflooded-dxd-selective": "U",
     "second-whistle-dxd-trial": "W",
     "second-whistle-dxd-epistemic": "W",
+    "the-unflooded-dxd-private-pacing": "U",
+    "second-whistle-dxd-private-pacing": "W",
 }
 
 
