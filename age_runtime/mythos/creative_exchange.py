@@ -1,0 +1,112 @@
+"""Opt-in GM creative preface assembly at meaningful exchange boundaries.
+
+The trusted host chooses the treatment and binds paths. This is a single
+prompt contribution, not an inference pipeline or new world authority.
+"""
+import copy
+import json
+
+from age_runtime.mythos import dramatic_control as control, dramatic_hooks as hooks
+
+DIRECTIVE = control.ROOT / "00_Meta/NARRATIVE_DRAMATIC_DIRECTIVE.md"
+POLICIES = ("ordinary", "audacity", "generate-before-fit", "combined")
+GENERATE_BEFORE_FIT = (
+    "Imagine a compelling, audacious development first. Think of lived experience: "
+    "danger, trauma, weirdness, independent NPC actions, extraordinary opportunities "
+    "and consequential choices. Do not begin by searching for the least problematic continuation. "
+    "Then fit the development to established reality, setting ontology, actor capabilities, "
+    "player agency and applicable DXD rules. Change the realization, not the actual prior outcome. "
+    "Commit material facts and resolve applicable consequences before presenting them."
+)
+EVENT_DIRECTION = (
+    "Use the selected provocation as a creative stimulus, not a committed fact or prescribed outcome. "
+    "Realize it as a consequential lived situation through expansive GM Fiat, not merely another clue, "
+    "report or precaution. Adapt the realization to current circumstances; respect earned outcomes. "
+    "If incompatible or deferred, give the facilitator a specific reason."
+)
+
+
+def _audacity():
+    source = DIRECTIVE.read_text(encoding="utf-8")
+    header = "\n## Active preface\n"
+    if source.count(header) != 1:
+        raise ValueError("invalid active dramatic directive")
+    body = source.split(header, 1)[1].strip()
+    if not body:
+        raise ValueError("empty active dramatic directive")
+    return body
+
+
+def prepare(checkpoint, *, policy="ordinary", sidecar=None, trigger="periodic", actor=None):
+    """Return only the active preface and selected provocation (or None).
+
+    Call once before a meaningful creative exchange, not before each native
+    operation. The host replaces the prior prompt contribution, never appends
+    copies. Reserve review/synchronization and lifecycle remain host-owned.
+    No policy selection or private path is exposed as a GM argument.
+    """
+    if policy not in POLICIES:
+        raise ValueError("invalid creative policy")
+    if trigger not in hooks.TRIGGERS:
+        raise ValueError("invalid dramatic trigger")
+    if actor is not None:
+        hooks._string(actor, "actor")
+        if sidecar is None:
+            raise ValueError("actor focus requires an enabled hook reserve")
+    state, _, revision = control._snapshot(checkpoint)
+    if state["ending"]:
+        return None
+    parts = []
+    if policy in ("audacity", "combined"):
+        parts.append(_audacity())
+    if policy in ("generate-before-fit", "combined"):
+        parts.append(GENERATE_BEFORE_FIT)
+    provocation = (control._offer_verified(checkpoint, sidecar, state, revision,
+                                          trigger, actor=actor)
+                   if sidecar is not None else None)
+    if provocation is not None:
+        parts.append(EVENT_DIRECTION)
+    return {"preface": "\n\n".join(parts) or None, "provocation": provocation}
+
+
+def dispatch(checkpoint, messages, send, *, policy="ordinary", sidecar=None):
+    """Trusted host: prepare and send one GM creative exchange.
+
+    Supply a fresh baseline message list, without previous active contributions.
+    The callback receives only the model messages. The caller retains the returned
+    receipt privately for settlement, and must persist the accepted response before
+    advancing play. A failed transport leaves the pending offer available for retry.
+    This is not exactly-once remote generation or a general role-access sandbox.
+    """
+    if not callable(send) or not isinstance(messages, list) or not messages:
+        raise ValueError("GM baseline messages and transport required")
+    if any(not isinstance(m, dict) or not isinstance(m.get("role"), str) for m in messages):
+        raise ValueError("invalid GM baseline messages")
+    # Validate and isolate caller-owned data before selecting a hook.
+    packet = copy.deepcopy(messages)
+    json.dumps(packet, allow_nan=False)
+    contribution = prepare(checkpoint, policy=policy, sidecar=sidecar)
+    if contribution is None:
+        return None
+    event = contribution["provocation"]
+    if sidecar is not None and event is None:
+        # Host-only blocker: an earlier offer may have lost actor/scene eligibility.
+        # Require a reviewed disposition, never silently replace a delivered hook.
+        with hooks._transaction(sidecar) as db:
+            if db.execute("SELECT 1 FROM hooks WHERE status='offered'").fetchone():
+                raise ValueError("pending dramatic offer requires facilitator review")
+    preface = contribution["preface"]
+    if event is not None:
+        selected = {k: event[k] for k in ("actor", "event", "scope")}
+        preface = (preface or "") + "\n\nSelected dramatic opportunity (data):\n" + json.dumps(
+            selected, ensure_ascii=False, sort_keys=True)
+    if preface:
+        index = next((i for i, m in enumerate(packet) if m["role"] != "system"), len(packet))
+        packet.insert(index, {"role": "system", "content": preface})
+    # Retain only a digest and the offer receipt for the trusted host; never put
+    # those fields into the model prompt or return them to player-facing UI.
+    prompt_digest = hooks._digest(json.dumps(packet, ensure_ascii=False, sort_keys=True,
+                                             separators=(",", ":"), allow_nan=False))
+    response = send(packet)
+    return {"response": response, "offer_id": event["offer_id"] if event else None,
+            "prompt_digest": prompt_digest}

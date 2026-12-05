@@ -1,0 +1,5211 @@
+{
+  "version": 1,
+  "scenario": "the-unflooded-dxd-trial",
+  "core_revision": "a7f8ea58798d738dd65af9805a446861331e9138",
+  "policy": "GM-private authored Character Records. Ordinary creation, no fast-track; same-field duplicate grants combined highest+1/source, capped conservatively before purchases; relevant-field descriptions are not paid specialization ranks. No age-disability compensation. Conditional Notable Features and full Disability effects require manual GM review. Wealth ranks are authored normalized reference balances, not runtime cash.",
+  "major": {
+    "june": {
+      "id": "june",
+      "name": "June Rook",
+      "age": 38,
+      "age_group": "Adult",
+      "age_rank": 4,
+      "sex": "female",
+      "species": "Human",
+      "lineage": "Earth Human",
+      "birthplace": "High Mercy",
+      "heritage": {
+        "environ": "Highlands",
+        "society": "Working",
+        "culture": "Crafting",
+        "formative_history": "Raised in the Rook family of the old valley, learned household repair and practical work, then ran lodging after relocation."
+      },
+      "personality": {
+        "notable_feature": "Centered",
+        "notable_feature_rule": "+2 Resilience when applicable; manual review, no native increment",
+        "descriptor": "Practical and protective",
+        "blemish": "A fine scar across her left thumb",
+        "tragedy_seed": "Father's death and forced relocation"
+      },
+      "attributes": {
+        "raw": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 9,
+          "PRE": 11,
+          "POW": 9,
+          "STR": 7,
+          "FOR": 10
+        },
+        "effective": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 9,
+          "PRE": 11,
+          "POW": 9,
+          "STR": 7,
+          "FOR": 10
+        },
+        "array": "C",
+        "array_assignment": {
+          "CCA": 8,
+          "RCA": 6,
+          "REF": 10,
+          "INT": 10,
+          "KNO": 7,
+          "PRE": 9,
+          "POW": 7,
+          "STR": 9,
+          "FOR": 10
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": 0,
+          "REF": -2,
+          "INT": 0,
+          "KNO": 2,
+          "PRE": 2,
+          "POW": 2,
+          "STR": -2,
+          "FOR": 0
+        },
+        "previous_provisional_raw": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 9,
+          "PRE": 11,
+          "POW": 9,
+          "STR": 7,
+          "FOR": 10
+        },
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
+      },
+      "body": {
+        "stature": 46,
+        "build": 48,
+        "age_body_adjustment": 0,
+        "age_mov_adjustment": 0,
+        "derived": "Use native derived baseline; apply unimplemented conditional traits manually as applicable."
+      },
+      "trade": "Service",
+      "profession": "Hotelkeeper",
+      "professional_rank": 5,
+      "social_rank": 2,
+      "wealth": {
+        "rank": 23,
+        "personal_wealth_normalized_usd": 2000,
+        "method": "GM direct assignment reflecting current circumstances, not inferred from office or household property",
+        "assets": "Only actually established property; no additional liquid value assumed."
+      },
+      "skills": {
+        "Climb": 2,
+        "Surefooted": 1,
+        "Mountaineering": 1,
+        "Navigation": 2,
+        "Forage": 1,
+        "Barter": 4,
+        "Read": 3,
+        "Suss": 3,
+        "Labor": 3,
+        "Gossip": 3,
+        "Craft": 3,
+        "Domus": 4,
+        "Service": 4,
+        "Banter": 3,
+        "Medic": 2,
+        "Persuade": 2
+      },
+      "skill_scope": "Domus: lodging; Craft: household repairs; Labor: domestic work; Service: hospitality; Read: English; Navigation: valley paths.",
+      "skill_sources": {
+        "Climb": "Environ: Highlands",
+        "Surefooted": "Environ: Highlands",
+        "Mountaineering": "Environ: Highlands",
+        "Navigation": "Environ: Highlands; documented formative background",
+        "Forage": "Environ: Highlands",
+        "Barter": "Society: Working; Culture: Crafting; Trade: Service",
+        "Read": "Society: Working; documented professional training",
+        "Suss": "Society: Working; Culture: Crafting; Trade: Service",
+        "Labor": "Society: Working; Trade: Service",
+        "Gossip": "Society: Working; documented formative background",
+        "Craft": "Culture: Crafting",
+        "Domus": "Culture: Crafting; Profession: Hotelkeeper; documented professional training",
+        "Service": "Trade: Service; Profession: Hotelkeeper; documented professional training",
+        "Banter": "Trade: Service; documented professional training",
+        "Medic": "Age Skillpoints",
+        "Persuade": "Age Skillpoints"
+      },
+      "grant_audit": {
+        "Climb": {
+          "sources": [
+            {
+              "source": "Environ: Highlands",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 4,
+          "granted": 2
+        },
+        "Surefooted": {
+          "sources": [
+            {
+              "source": "Environ: Highlands",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Mountaineering": {
+          "sources": [
+            {
+              "source": "Environ: Highlands",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Navigation": {
+          "sources": [
+            {
+              "source": "Environ: Highlands",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Forage": {
+          "sources": [
+            {
+              "source": "Environ: Highlands",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Barter": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Culture: Crafting",
+              "level": 2,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Service",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 4,
+          "conservative_limit": 5,
+          "granted": 4
+        },
+        "Read": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Suss": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Culture: Crafting",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Service",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 5,
+          "granted": 3
+        },
+        "Labor": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 2,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Service",
+              "level": 2,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 5,
+          "granted": 3
+        },
+        "Gossip": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Craft": {
+          "sources": [
+            {
+              "source": "Culture: Crafting",
+              "level": 3,
+              "source_base": 2
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 4,
+          "granted": 3
+        },
+        "Domus": {
+          "sources": [
+            {
+              "source": "Culture: Crafting",
+              "level": 2,
+              "source_base": 2
+            },
+            {
+              "source": "Profession: Hotelkeeper",
+              "level": 2,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 5,
+          "granted": 3
+        },
+        "Service": {
+          "sources": [
+            {
+              "source": "Trade: Service",
+              "level": 2,
+              "source_base": 3
+            },
+            {
+              "source": "Profession: Hotelkeeper",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 5,
+          "granted": 3
+        },
+        "Banter": {
+          "sources": [
+            {
+              "source": "Trade: Service",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        }
+      },
+      "creation_budget": {
+        "age_skillpoints": 27,
+        "compensation": 0,
+        "spent": 24,
+        "unspent": 3,
+        "purchases": [
+          {
+            "skill": "Domus",
+            "prior": 3,
+            "level": 4,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 2,
+            "soft_limit": 5,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Service",
+            "prior": 3,
+            "level": 4,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 2,
+            "soft_limit": 5,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Banter",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 2,
+            "soft_limit": 5,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Banter",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 2,
+            "soft_limit": 5,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Medic",
+            "prior": 0,
+            "level": 1,
+            "source": "Age Skillpoints",
+            "source_base": 1,
+            "rank_before": 2,
+            "soft_limit": 3,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Medic",
+            "prior": 1,
+            "level": 2,
+            "source": "Age Skillpoints",
+            "source_base": 1,
+            "rank_before": 2,
+            "soft_limit": 3,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Persuade",
+            "prior": 0,
+            "level": 1,
+            "source": "Age Skillpoints",
+            "source_base": 1,
+            "rank_before": 2,
+            "soft_limit": 3,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Persuade",
+            "prior": 1,
+            "level": 2,
+            "source": "Age Skillpoints",
+            "source_base": 1,
+            "rank_before": 2,
+            "soft_limit": 3,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Read",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 1,
+            "multiplier": 1,
+            "cost": 1
+          },
+          {
+            "skill": "Read",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 4,
+            "soft_limit": 6,
+            "IM": 1,
+            "multiplier": 1,
+            "cost": 1
+          },
+          {
+            "skill": "Gossip",
+            "prior": 1,
+            "level": 2,
+            "source": "documented formative background",
+            "source_base": 2,
+            "rank_before": 4,
+            "soft_limit": 5,
+            "IM": 1,
+            "multiplier": 1,
+            "cost": 1
+          },
+          {
+            "skill": "Gossip",
+            "prior": 2,
+            "level": 3,
+            "source": "documented formative background",
+            "source_base": 2,
+            "rank_before": 5,
+            "soft_limit": 5,
+            "IM": 1,
+            "multiplier": 1,
+            "cost": 1
+          },
+          {
+            "skill": "Navigation",
+            "prior": 1,
+            "level": 2,
+            "source": "documented formative background",
+            "source_base": 2,
+            "rank_before": 5,
+            "soft_limit": 5,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          }
+        ]
+      },
+      "language": {
+        "primary": "English",
+        "accent": "High Mercy",
+        "level": 5,
+        "optional_int_proficiency_unspent": 2,
+        "heritage": "English, coincident primary; no duplicate grant"
+      },
+      "virtuosities": {
+        "v-Steadfast": 1
+      },
+      "age_disability": {
+        "trait": "[Cautious]",
+        "level": 1,
+        "basis": "Avoids initiating violence after seeing relocation injuries; actual combat restriction, not generic reluctance.",
+        "compensation": 0,
+        "implementation": "Native initial Psychology floor where supported; full specific Test/conditional effects GM-adjudicated, no automatic comprehensive implementation."
+      },
+      "gear": {
+        "personal": [
+          "Three clothing sets; household keys; mending kit"
+        ],
+        "professional_access": "Boardinghouse kitchen, guest register, linens; the building and guest money are not liquid Personal Wealth."
+      },
+      "desires": {
+        "desires": [
+          {
+            "name": "Fellowship",
+            "object": "Preserve her family and the real relationships it has built."
+          },
+          {
+            "name": "Security",
+            "object": "Keep the boardinghouse viable and Beth's training within reach."
+          }
+        ],
+        "assignments": [
+          {
+            "id": "june-secret",
+            "kind": "secret",
+            "description": "You kept Arthur's relocation papers after the funeral, including a disputed survey correction, without showing Daniel. You know Arthur died and was buried here. You have no knowledge of a second valley."
+          },
+          {
+            "id": "june-lure",
+            "kind": "lure",
+            "description": "Keep Beth's prospects and the home secure; learn what Elsie's visit actually means without surrendering your own identity."
+          }
+        ]
+      },
+      "opening_location": "Rook Boardinghouse"
+    },
+    "gideon": {
+      "id": "gideon",
+      "name": "Gideon Shaw",
+      "age": 42,
+      "age_group": "Mature",
+      "age_rank": 5,
+      "sex": "male",
+      "species": "Human",
+      "lineage": "Earth Human",
+      "birthplace": "High Mercy",
+      "heritage": {
+        "environ": "Highlands",
+        "society": "Working",
+        "culture": "Crafting",
+        "formative_history": "Raised by valley repair tradespeople; supervised mechanical and survey work before public disgrace."
+      },
+      "personality": {
+        "notable_feature": "Danger Appraisal",
+        "notable_feature_rule": "Conditional +1 INT, +1 REF, +1 Detect; manual relevant Test only",
+        "descriptor": "Exacting and vindictive about falsified records",
+        "blemish": "Uneven left eyebrow after a workshop accident",
+        "tragedy_seed": "Blamed for the 1922 report"
+      },
+      "attributes": {
+        "raw": {
+          "CCA": 8,
+          "RCA": 7,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 9,
+          "PRE": 7,
+          "POW": 10,
+          "STR": 8,
+          "FOR": 8
+        },
+        "effective": {
+          "CCA": 8,
+          "RCA": 7,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 10,
+          "PRE": 8,
+          "POW": 10,
+          "STR": 8,
+          "FOR": 8
+        },
+        "array": "C",
+        "array_assignment": {
+          "CCA": 10,
+          "RCA": 9,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 7,
+          "PRE": 7,
+          "POW": 8,
+          "STR": 10,
+          "FOR": 6
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": -2,
+          "REF": 0,
+          "INT": 0,
+          "KNO": 2,
+          "PRE": 0,
+          "POW": 2,
+          "STR": -2,
+          "FOR": 2
+        },
+        "previous_provisional_raw": {
+          "CCA": 8,
+          "RCA": 7,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 9,
+          "PRE": 7,
+          "POW": 10,
+          "STR": 8,
+          "FOR": 8
+        },
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
+      },
+      "body": {
+        "stature": 51,
+        "build": 51,
+        "age_body_adjustment": 0,
+        "age_mov_adjustment": 0,
+        "derived": "Use native derived baseline; apply unimplemented conditional traits manually as applicable."
+      },
+      "trade": "Artisan",
+      "profession": "Mechanic",
+      "professional_rank": 3,
+      "social_rank": 1,
+      "wealth": {
+        "rank": 20,
+        "personal_wealth_normalized_usd": 1000,
+        "method": "GM direct assignment reflecting current circumstances, not inferred from office or household property",
+        "assets": "Only actually established property; no additional liquid value assumed."
+      },
+      "skills": {
+        "Climb": 2,
+        "Surefooted": 1,
+        "Mountaineering": 1,
+        "Navigation": 3,
+        "Forage": 1,
+        "Barter": 3,
+        "Read": 2,
+        "Suss": 2,
+        "Labor": 3,
+        "Gossip": 1,
+        "Craft": 5,
+        "Domus": 2,
+        "Design": 3,
+        "Wares": 1,
+        "Maths": 2,
+        "Engineer": 4,
+        "Investigate": 2
+      },
+      "skill_scope": "Craft: mechanical repair; Engineer: Mechanical; Design: working drawings; Labor: workshop; Lore if needed: local works history; Read: English.",
+      "skill_sources": {
+        "Climb": "Environ: Highlands",
+        "Surefooted": "Environ: Highlands",
+        "Mountaineering": "Environ: Highlands",
+        "Navigation": "Environ: Highlands; documented professional training",
+        "Forage": "Environ: Highlands",
+        "Barter": "Society: Working; Culture: Crafting",
+        "Read": "Society: Working; documented formative background",
+        "Suss": "Society: Working; Culture: Crafting",
+        "Labor": "Society: Working; Trade: Artisan",
+        "Gossip": "Society: Working",
+        "Craft": "Culture: Crafting; Trade: Artisan; Profession: Mechanic",
+        "Domus": "Culture: Crafting",
+        "Design": "Trade: Artisan; documented professional training",
+        "Wares": "Trade: Artisan",
+        "Maths": "Trade: Artisan; documented professional training",
+        "Engineer": "Profession: Mechanic; documented professional training",
+        "Investigate": "documented professional training"
+      },
+      "grant_audit": {
+        "Climb": {
+          "sources": [
+            {
+              "source": "Environ: Highlands",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 4,
+          "granted": 2
+        },
+        "Surefooted": {
+          "sources": [
+            {
+              "source": "Environ: Highlands",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Mountaineering": {
+          "sources": [
+            {
+              "source": "Environ: Highlands",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Navigation": {
+          "sources": [
+            {
+              "source": "Environ: Highlands",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Forage": {
+          "sources": [
+            {
+              "source": "Environ: Highlands",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Barter": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Culture: Crafting",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 4,
+          "granted": 3
+        },
+        "Read": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Suss": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Culture: Crafting",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 4,
+          "granted": 2
+        },
+        "Labor": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 2,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Artisan",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 5,
+          "granted": 3
+        },
+        "Gossip": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Craft": {
+          "sources": [
+            {
+              "source": "Culture: Crafting",
+              "level": 3,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Artisan",
+              "level": 2,
+              "source_base": 3
+            },
+            {
+              "source": "Profession: Mechanic",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 5,
+          "conservative_limit": 5,
+          "granted": 5
+        },
+        "Domus": {
+          "sources": [
+            {
+              "source": "Culture: Crafting",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 4,
+          "granted": 2
+        },
+        "Design": {
+          "sources": [
+            {
+              "source": "Trade: Artisan",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Wares": {
+          "sources": [
+            {
+              "source": "Trade: Artisan",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Maths": {
+          "sources": [
+            {
+              "source": "Trade: Artisan",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Engineer": {
+          "sources": [
+            {
+              "source": "Profession: Mechanic",
+              "level": 2,
+              "source_base": 3
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 5,
+          "granted": 2
+        }
+      },
+      "creation_budget": {
+        "age_skillpoints": 28,
+        "compensation": 0,
+        "spent": 27,
+        "unspent": 1,
+        "purchases": [
+          {
+            "skill": "Engineer",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Engineer",
+            "prior": 3,
+            "level": 4,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Design",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 4,
+            "multiplier": 1,
+            "cost": 4
+          },
+          {
+            "skill": "Design",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 4,
+            "multiplier": 1,
+            "cost": 4
+          },
+          {
+            "skill": "Maths",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 4,
+            "multiplier": 1,
+            "cost": 4
+          },
+          {
+            "skill": "Investigate",
+            "prior": 0,
+            "level": 1,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 5,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Investigate",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 5,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Read",
+            "prior": 1,
+            "level": 2,
+            "source": "documented formative background",
+            "source_base": 2,
+            "rank_before": 3,
+            "soft_limit": 5,
+            "IM": 1,
+            "multiplier": 1,
+            "cost": 1
+          },
+          {
+            "skill": "Navigation",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Navigation",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          }
+        ]
+      },
+      "language": {
+        "primary": "English",
+        "accent": "High Mercy",
+        "level": 5,
+        "optional_int_proficiency_unspent": 1,
+        "heritage": "English, coincident primary; no duplicate grant"
+      },
+      "virtuosities": {
+        "v-Steadfast": 1
+      },
+      "age_disability": {
+        "trait": "[Stubborn]",
+        "level": 1,
+        "basis": "Disputes instructions when distracted; apply actual Group Action restriction, not blanket hostility.",
+        "compensation": 0,
+        "implementation": "Native initial Psychology floor where supported; full specific Test/conditional effects GM-adjudicated, no automatic comprehensive implementation."
+      },
+      "gear": {
+        "personal": [
+          "Three clothing sets; pocket rule, calipers, pencil"
+        ],
+        "professional_access": "Repair workshop and preserved report; larger machines stay at workshop."
+      },
+      "desires": {
+        "desires": [
+          {
+            "name": "Duty",
+            "object": "Obtain an honest account of the 1922 works failure."
+          },
+          {
+            "name": "Ambition",
+            "object": "Restore his professional reputation and find worthwhile work."
+          }
+        ],
+        "assignments": [
+          {
+            "id": "gideon-secret",
+            "kind": "secret",
+            "description": "You were blamed for a defective works report in 1922. You kept a copy with signatures and conflicting measurements. Daniel's culpability is not established. You know nothing about a passage or another valley."
+          },
+          {
+            "id": "gideon-lure",
+            "kind": "lure",
+            "description": "Public vindication or genuine renewed employment; refuse a settlement if its price is another false account."
+          }
+        ]
+      },
+      "opening_location": "Market Street"
+    },
+    "iris": {
+      "id": "iris",
+      "name": "Dr Iris Bell",
+      "age": 43,
+      "age_group": "Mature",
+      "age_rank": 5,
+      "sex": "female",
+      "species": "Human",
+      "lineage": "Earth Human",
+      "birthplace": "High Mercy",
+      "heritage": {
+        "environ": "Urban",
+        "society": "Established",
+        "culture": "Scholarly",
+        "formative_history": "Educated in a nearby town with a schoolteacher parent; completed medical training and rural clinical practice."
+      },
+      "personality": {
+        "notable_feature": "Deep Thinker",
+        "notable_feature_rule": "Conditional +1 INT, +1 KNO under Book III Notable Feature guidance; not a permanent change.",
+        "descriptor": "Patient, evidence-minded",
+        "blemish": "Ink stain often on her right middle finger",
+        "tragedy_seed": "A past delayed treatment harmed a patient; details only if established"
+      },
+      "attributes": {
+        "raw": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 11,
+          "KNO": 12,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 6,
+          "FOR": 9
+        },
+        "effective": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 11,
+          "KNO": 13,
+          "PRE": 10,
+          "POW": 10,
+          "STR": 6,
+          "FOR": 9
+        },
+        "array": "C",
+        "array_assignment": {
+          "CCA": 7,
+          "RCA": 8,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 10,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 6,
+          "FOR": 7
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": -2,
+          "REF": -2,
+          "INT": 2,
+          "KNO": 2,
+          "PRE": 0,
+          "POW": 0,
+          "STR": 0,
+          "FOR": 2
+        },
+        "previous_provisional_raw": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 11,
+          "KNO": 12,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 6,
+          "FOR": 9
+        },
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
+      },
+      "body": {
+        "stature": 47,
+        "build": 48,
+        "age_body_adjustment": 0,
+        "age_mov_adjustment": 0,
+        "derived": "Use native derived baseline; apply unimplemented conditional traits manually as applicable."
+      },
+      "trade": "Academic",
+      "profession": "Physician",
+      "professional_rank": 3,
+      "social_rank": 3,
+      "wealth": {
+        "rank": 27,
+        "personal_wealth_normalized_usd": 5000,
+        "method": "GM direct assignment reflecting current circumstances, not inferred from office or household property",
+        "assets": "Only actually established property; no additional liquid value assumed."
+      },
+      "skills": {
+        "Navigation": 2,
+        "Suss": 2,
+        "Barter": 1,
+        "Gossip": 1,
+        "Service": 1,
+        "Read": 4,
+        "History": 1,
+        "Maths": 1,
+        "Reasoning": 4,
+        "Politics": 1,
+        "Lore": 3,
+        "§Letters": 1,
+        "Teach": 2,
+        "Investigate": 3,
+        "Language": 1,
+        "Medic": 4,
+        "Science": 3,
+        "Persuade": 2
+      },
+      "skill_scope": "Medic: Generalist; Science: Biology; Read and Language: English; Lore: clinical practice; §Letters elective Read, not a second Read grant or automatic bonus.",
+      "skill_sources": {
+        "Navigation": "Environ: Urban",
+        "Suss": "Environ: Urban",
+        "Barter": "Environ: Urban",
+        "Gossip": "Environ: Urban",
+        "Service": "Environ: Urban",
+        "Read": "Society: Established; Culture: Scholarly; Trade: Academic",
+        "History": "Society: Established",
+        "Maths": "Society: Established",
+        "Reasoning": "Society: Established; Culture: Scholarly; Trade: Academic",
+        "Politics": "Society: Established",
+        "Lore": "Culture: Scholarly; Trade: Academic",
+        "§Letters": "Culture: Scholarly",
+        "Teach": "Culture: Scholarly; documented formative background",
+        "Investigate": "Trade: Academic; documented professional training",
+        "Language": "Trade: Academic",
+        "Medic": "Profession: Physician; documented professional training",
+        "Science": "Profession: Physician; documented professional training",
+        "Persuade": "documented professional training"
+      },
+      "grant_audit": {
+        "Navigation": {
+          "sources": [
+            {
+              "source": "Environ: Urban",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 5,
+          "granted": 2
+        },
+        "Suss": {
+          "sources": [
+            {
+              "source": "Environ: Urban",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 5,
+          "granted": 2
+        },
+        "Barter": {
+          "sources": [
+            {
+              "source": "Environ: Urban",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Gossip": {
+          "sources": [
+            {
+              "source": "Environ: Urban",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Service": {
+          "sources": [
+            {
+              "source": "Environ: Urban",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Read": {
+          "sources": [
+            {
+              "source": "Society: Established",
+              "level": 2,
+              "source_base": 2
+            },
+            {
+              "source": "Culture: Scholarly",
+              "level": 2,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Academic",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 4,
+          "conservative_limit": 6,
+          "granted": 4
+        },
+        "History": {
+          "sources": [
+            {
+              "source": "Society: Established",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Maths": {
+          "sources": [
+            {
+              "source": "Society: Established",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Reasoning": {
+          "sources": [
+            {
+              "source": "Society: Established",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Culture: Scholarly",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Academic",
+              "level": 2,
+              "source_base": 3
+            }
+          ],
+          "combined": 4,
+          "conservative_limit": 6,
+          "granted": 4
+        },
+        "Politics": {
+          "sources": [
+            {
+              "source": "Society: Established",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Lore": {
+          "sources": [
+            {
+              "source": "Culture: Scholarly",
+              "level": 2,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Academic",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 6,
+          "granted": 3
+        },
+        "§Letters": {
+          "sources": [
+            {
+              "source": "Culture: Scholarly",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Teach": {
+          "sources": [
+            {
+              "source": "Culture: Scholarly",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Investigate": {
+          "sources": [
+            {
+              "source": "Trade: Academic",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 6,
+          "granted": 1
+        },
+        "Language": {
+          "sources": [
+            {
+              "source": "Trade: Academic",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 6,
+          "granted": 1
+        },
+        "Medic": {
+          "sources": [
+            {
+              "source": "Profession: Physician",
+              "level": 2,
+              "source_base": 3
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 6,
+          "granted": 2
+        },
+        "Science": {
+          "sources": [
+            {
+              "source": "Profession: Physician",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 6,
+          "granted": 1
+        }
+      },
+      "creation_budget": {
+        "age_skillpoints": 28,
+        "compensation": 0,
+        "spent": 27,
+        "unspent": 1,
+        "purchases": [
+          {
+            "skill": "Medic",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 7,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Medic",
+            "prior": 3,
+            "level": 4,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 7,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Science",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 7,
+            "IM": 5,
+            "multiplier": 1,
+            "cost": 5
+          },
+          {
+            "skill": "Science",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 7,
+            "IM": 5,
+            "multiplier": 1,
+            "cost": 5
+          },
+          {
+            "skill": "Investigate",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 7,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Investigate",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 7,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Teach",
+            "prior": 1,
+            "level": 2,
+            "source": "documented formative background",
+            "source_base": 2,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Persuade",
+            "prior": 0,
+            "level": 1,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Persuade",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          }
+        ]
+      },
+      "language": {
+        "primary": "English",
+        "accent": "High Mercy",
+        "level": 6,
+        "optional_int_proficiency_unspent": 2,
+        "heritage": "English, coincident primary; no duplicate grant"
+      },
+      "virtuosities": {
+        "v-Focused": 1
+      },
+      "age_disability": {
+        "trait": "[Poor Shot]",
+        "level": 1,
+        "basis": "Long-standing reduced visual acuity in one eye limits non-thrown ranged attacks; no penalty to ordinary clinical work.",
+        "compensation": 0,
+        "implementation": "Native initial Psychology floor where supported; full specific Test/conditional effects GM-adjudicated, no automatic comprehensive implementation."
+      },
+      "gear": {
+        "personal": [
+          "Three ordinary clothing sets; three work outfits; spectacles; medical bag and stethoscope"
+        ],
+        "professional_access": "County Clinic instruments and case records; patient consent and authority remain required."
+      },
+      "desires": {
+        "desires": [
+          {
+            "name": "Compassion",
+            "object": "Protect patients and vulnerable visitors from actual harm."
+          },
+          {
+            "name": "Duty",
+            "object": "Obtain reliable evidence and discharge clinical responsibilities."
+          }
+        ],
+        "assignments": [
+          {
+            "id": "iris-secret",
+            "kind": "secret",
+            "description": "On August 20 you examined Elsie with consent. Her account of an unfamiliar valley was unverified; she withheld her surname. You have not discussed it publicly because she might be exploited or detained. You do not know the gate mechanism."
+          },
+          {
+            "id": "iris-lure",
+            "kind": "lure",
+            "description": "Independent corroboration and responsible care without subjecting a patient to unsupported claims."
+          }
+        ]
+      },
+      "opening_location": "County Clinic"
+    },
+    "elias": {
+      "id": "elias",
+      "name": "Elias Fenwick",
+      "age": 51,
+      "age_group": "Mature",
+      "age_rank": 5,
+      "sex": "male",
+      "species": "Human",
+      "lineage": "Earth Human",
+      "birthplace": "High Mercy",
+      "heritage": {
+        "environ": "Urban",
+        "society": "Established",
+        "culture": "Merchant",
+        "formative_history": "Raised in a small business household; accounting and public-works administration training, appointed local supervisor."
+      },
+      "personality": {
+        "notable_feature": "Charismatic Speaker",
+        "notable_feature_rule": "Conditional −1 INT, +2 PRE for relevant portrayal/Test; no permanent attribute change",
+        "descriptor": "Courteous, status-conscious, exact",
+        "blemish": "Deep crease beside his mouth",
+        "tragedy_seed": "Fear of another infrastructure failure"
+      },
+      "attributes": {
+        "raw": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 12,
+          "POW": 11,
+          "STR": 7,
+          "FOR": 7
+        },
+        "effective": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 11,
+          "PRE": 13,
+          "POW": 11,
+          "STR": 7,
+          "FOR": 7
+        },
+        "array": "C",
+        "array_assignment": {
+          "CCA": 7,
+          "RCA": 8,
+          "REF": 6,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 10,
+          "POW": 9,
+          "STR": 9,
+          "FOR": 7
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": -2,
+          "REF": 2,
+          "INT": 0,
+          "KNO": 0,
+          "PRE": 2,
+          "POW": 2,
+          "STR": -2,
+          "FOR": 0
+        },
+        "previous_provisional_raw": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 12,
+          "POW": 10,
+          "STR": 7,
+          "FOR": 7
+        },
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
+      },
+      "body": {
+        "stature": 50,
+        "build": 52,
+        "age_body_adjustment": 0,
+        "age_mov_adjustment": 0,
+        "derived": "Use native derived baseline; apply unimplemented conditional traits manually as applicable."
+      },
+      "trade": "Bureaucrat",
+      "profession": "Administrator",
+      "professional_rank": 4,
+      "social_rank": 3,
+      "wealth": {
+        "rank": 30,
+        "personal_wealth_normalized_usd": 10000,
+        "method": "GM direct assignment reflecting current circumstances, not inferred from office or household property",
+        "assets": "Only actually established property; no additional liquid value assumed."
+      },
+      "skills": {
+        "Navigation": 2,
+        "Suss": 3,
+        "Barter": 3,
+        "Gossip": 1,
+        "Service": 1,
+        "Read": 3,
+        "History": 2,
+        "Maths": 1,
+        "Reasoning": 2,
+        "Politics": 3,
+        "Wares": 3,
+        "Domus": 2,
+        "§Commerce": 1,
+        "Office": 4,
+        "Leadership": 3,
+        "Persuade": 3,
+        "Investigate": 2,
+        "Manners": 2
+      },
+      "skill_scope": "Office: Administration; History/Politics: Mercy Basin region; Wares: supplies; Domus: family business; §Commerce elective Wares; no automatic control over records or funds.",
+      "skill_sources": {
+        "Navigation": "Environ: Urban",
+        "Suss": "Environ: Urban; Trade: Bureaucrat",
+        "Barter": "Environ: Urban; Culture: Merchant",
+        "Gossip": "Environ: Urban",
+        "Service": "Environ: Urban",
+        "Read": "Society: Established; Trade: Bureaucrat",
+        "History": "Society: Established; Trade: Bureaucrat",
+        "Maths": "Society: Established",
+        "Reasoning": "Society: Established; Trade: Bureaucrat",
+        "Politics": "Society: Established; documented professional training",
+        "Wares": "Culture: Merchant",
+        "Domus": "Culture: Merchant",
+        "§Commerce": "Culture: Merchant",
+        "Office": "Trade: Bureaucrat; Profession: Administrator; documented professional training",
+        "Leadership": "Profession: Administrator; documented professional training",
+        "Persuade": "documented professional training",
+        "Investigate": "documented professional training",
+        "Manners": "documented professional training"
+      },
+      "grant_audit": {
+        "Navigation": {
+          "sources": [
+            {
+              "source": "Environ: Urban",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 4,
+          "granted": 2
+        },
+        "Suss": {
+          "sources": [
+            {
+              "source": "Environ: Urban",
+              "level": 2,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Bureaucrat",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 5,
+          "granted": 3
+        },
+        "Barter": {
+          "sources": [
+            {
+              "source": "Environ: Urban",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Culture: Merchant",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 4,
+          "granted": 3
+        },
+        "Gossip": {
+          "sources": [
+            {
+              "source": "Environ: Urban",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Service": {
+          "sources": [
+            {
+              "source": "Environ: Urban",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Read": {
+          "sources": [
+            {
+              "source": "Society: Established",
+              "level": 2,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Bureaucrat",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 5,
+          "granted": 3
+        },
+        "History": {
+          "sources": [
+            {
+              "source": "Society: Established",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Bureaucrat",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 5,
+          "granted": 2
+        },
+        "Maths": {
+          "sources": [
+            {
+              "source": "Society: Established",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Reasoning": {
+          "sources": [
+            {
+              "source": "Society: Established",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Bureaucrat",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 5,
+          "granted": 2
+        },
+        "Politics": {
+          "sources": [
+            {
+              "source": "Society: Established",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Wares": {
+          "sources": [
+            {
+              "source": "Culture: Merchant",
+              "level": 3,
+              "source_base": 2
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 4,
+          "granted": 3
+        },
+        "Domus": {
+          "sources": [
+            {
+              "source": "Culture: Merchant",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 4,
+          "granted": 2
+        },
+        "§Commerce": {
+          "sources": [
+            {
+              "source": "Culture: Merchant",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Office": {
+          "sources": [
+            {
+              "source": "Trade: Bureaucrat",
+              "level": 2,
+              "source_base": 3
+            },
+            {
+              "source": "Profession: Administrator",
+              "level": 2,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 5,
+          "granted": 3
+        },
+        "Leadership": {
+          "sources": [
+            {
+              "source": "Profession: Administrator",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        }
+      },
+      "creation_budget": {
+        "age_skillpoints": 30,
+        "compensation": 0,
+        "spent": 30,
+        "unspent": 0,
+        "purchases": [
+          {
+            "skill": "Office",
+            "prior": 3,
+            "level": 4,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 2,
+            "soft_limit": 5,
+            "IM": 4,
+            "multiplier": 1,
+            "cost": 4
+          },
+          {
+            "skill": "Leadership",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 2,
+            "soft_limit": 5,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Leadership",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Persuade",
+            "prior": 0,
+            "level": 1,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Persuade",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Persuade",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 4,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Politics",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 4,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Politics",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 4,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Investigate",
+            "prior": 0,
+            "level": 1,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 4,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Investigate",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 4,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Manners",
+            "prior": 0,
+            "level": 1,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 4,
+            "soft_limit": 6,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Manners",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 4,
+            "soft_limit": 6,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          }
+        ]
+      },
+      "language": {
+        "primary": "English",
+        "accent": "High Mercy",
+        "level": 5,
+        "optional_int_proficiency_unspent": 2,
+        "heritage": "English, coincident primary; no duplicate grant"
+      },
+      "virtuosities": {
+        "v-Focused": 1,
+        "v-Steadfast": 1
+      },
+      "age_disability": {
+        "trait": "[Doubt]",
+        "level": 1,
+        "basis": "Difficulty trusting unsupervised colleagues outside his familiar group; apply actual listed restrictions and penalties only.",
+        "compensation": 0,
+        "implementation": "Native initial Psychology floor where supported; full specific Test/conditional effects GM-adjudicated, no automatic comprehensive implementation."
+      },
+      "gear": {
+        "personal": [
+          "Three clothing sets; briefcase, fountain pen, diary"
+        ],
+        "professional_access": "Board files, staff, site office; controlled Board resources and seal are not his personal assets."
+      },
+      "desires": {
+        "desires": [
+          {
+            "name": "Dominion",
+            "object": "Keep control of infrastructure, access and institutional decisions."
+          },
+          {
+            "name": "Security",
+            "object": "Protect the water supply and his position."
+          }
+        ],
+        "assignments": [
+          {
+            "id": "elias-secret",
+            "kind": "secret",
+            "description": "Workers reported a dry passage after the rockfall. You obtained a mill plate stamped 1935 from one worker and keep it in the office. You concealed the initial report and see possible commercial benefit. You have no established explanation of the mechanism."
+          },
+          {
+            "id": "elias-lure",
+            "kind": "lure",
+            "description": "Secure infrastructure and authority or negotiate a valuable agreement; genuine relief is also a possible priority."
+          }
+        ]
+      },
+      "opening_location": "Board Office"
+    },
+    "elsie": {
+      "id": "elsie",
+      "name": "Elsie Rook",
+      "age": 24,
+      "age_group": "Adult",
+      "age_rank": 4,
+      "sex": "female",
+      "species": "Human",
+      "lineage": "Earth Human",
+      "birthplace": "Low Mercy",
+      "heritage": {
+        "environ": "Aquatic",
+        "society": "Working",
+        "culture": "Crafting",
+        "formative_history": "Raised beside the unflooded river in Arthur's household; helped repair equipment and learned mill accounts."
+      },
+      "personality": {
+        "notable_feature": "Graceful",
+        "notable_feature_rule": "Conditional +2 REF under Notable Feature guidance; no permanent change",
+        "descriptor": "Direct, curious and independently minded",
+        "blemish": "Small pale mark below left eye",
+        "tragedy_seed": "Death of her brother in 1925"
+      },
+      "attributes": {
+        "raw": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 10,
+          "INT": 10,
+          "KNO": 9,
+          "PRE": 11,
+          "POW": 10,
+          "STR": 7,
+          "FOR": 8
+        },
+        "effective": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 10,
+          "INT": 10,
+          "KNO": 9,
+          "PRE": 11,
+          "POW": 10,
+          "STR": 7,
+          "FOR": 8
+        },
+        "array": "C",
+        "array_assignment": {
+          "CCA": 7,
+          "RCA": 8,
+          "REF": 10,
+          "INT": 10,
+          "KNO": 7,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 9,
+          "FOR": 6
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": -2,
+          "REF": 0,
+          "INT": 0,
+          "KNO": 2,
+          "PRE": 2,
+          "POW": 0,
+          "STR": -2,
+          "FOR": 2
+        },
+        "previous_provisional_raw": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 10,
+          "INT": 10,
+          "KNO": 9,
+          "PRE": 10,
+          "POW": 10,
+          "STR": 7,
+          "FOR": 8
+        },
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
+      },
+      "body": {
+        "stature": 46,
+        "build": 46,
+        "age_body_adjustment": 0,
+        "age_mov_adjustment": 0,
+        "derived": "Use native derived baseline; apply unimplemented conditional traits manually as applicable."
+      },
+      "trade": "Bureaucrat",
+      "profession": "Clerk",
+      "professional_rank": 3,
+      "social_rank": 1,
+      "wealth": {
+        "rank": 21,
+        "personal_wealth_normalized_usd": 1200,
+        "method": "GM direct assignment reflecting current circumstances, not inferred from office or household property",
+        "assets": "Only actually established property; no additional liquid value assumed."
+      },
+      "skills": {
+        "Swim": 2,
+        "Navigation": 3,
+        "Fishing": 2,
+        "Steer": 2,
+        "Barter": 3,
+        "Read": 3,
+        "Suss": 3,
+        "Labor": 2,
+        "Gossip": 1,
+        "Craft": 3,
+        "Domus": 2,
+        "Office": 3,
+        "History": 1,
+        "Reasoning": 1,
+        "Maths": 2,
+        "Investigate": 2,
+        "Persuade": 2
+      },
+      "skill_scope": "Office: Administration; Craft: household repair; Steer: river boats; Navigation: local river; Read/Language: English.",
+      "skill_sources": {
+        "Swim": "Environ: Aquatic; documented formative background",
+        "Navigation": "Environ: Aquatic; documented formative background",
+        "Fishing": "Environ: Aquatic",
+        "Steer": "Environ: Aquatic; documented formative background",
+        "Barter": "Society: Working; Culture: Crafting",
+        "Read": "Society: Working; Trade: Bureaucrat; Profession: Clerk",
+        "Suss": "Society: Working; Culture: Crafting; Trade: Bureaucrat",
+        "Labor": "Society: Working",
+        "Gossip": "Society: Working",
+        "Craft": "Culture: Crafting",
+        "Domus": "Culture: Crafting",
+        "Office": "Trade: Bureaucrat; Profession: Clerk",
+        "History": "Trade: Bureaucrat",
+        "Reasoning": "Trade: Bureaucrat",
+        "Maths": "documented professional training",
+        "Investigate": "documented professional training",
+        "Persuade": "Age Skillpoints"
+      },
+      "grant_audit": {
+        "Swim": {
+          "sources": [
+            {
+              "source": "Environ: Aquatic",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Navigation": {
+          "sources": [
+            {
+              "source": "Environ: Aquatic",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 4,
+          "granted": 2
+        },
+        "Fishing": {
+          "sources": [
+            {
+              "source": "Environ: Aquatic",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 4,
+          "granted": 2
+        },
+        "Steer": {
+          "sources": [
+            {
+              "source": "Environ: Aquatic",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Barter": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Culture: Crafting",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 4,
+          "granted": 3
+        },
+        "Read": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Bureaucrat",
+              "level": 1,
+              "source_base": 3
+            },
+            {
+              "source": "Profession: Clerk",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 5,
+          "granted": 3
+        },
+        "Suss": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Culture: Crafting",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Bureaucrat",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 5,
+          "granted": 3
+        },
+        "Labor": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 4,
+          "granted": 2
+        },
+        "Gossip": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Craft": {
+          "sources": [
+            {
+              "source": "Culture: Crafting",
+              "level": 3,
+              "source_base": 2
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 4,
+          "granted": 3
+        },
+        "Domus": {
+          "sources": [
+            {
+              "source": "Culture: Crafting",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 4,
+          "granted": 2
+        },
+        "Office": {
+          "sources": [
+            {
+              "source": "Trade: Bureaucrat",
+              "level": 2,
+              "source_base": 3
+            },
+            {
+              "source": "Profession: Clerk",
+              "level": 2,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 5,
+          "granted": 3
+        },
+        "History": {
+          "sources": [
+            {
+              "source": "Trade: Bureaucrat",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Reasoning": {
+          "sources": [
+            {
+              "source": "Trade: Bureaucrat",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        }
+      },
+      "creation_budget": {
+        "age_skillpoints": 24,
+        "compensation": 0,
+        "spent": 20,
+        "unspent": 4,
+        "purchases": [
+          {
+            "skill": "Maths",
+            "prior": 0,
+            "level": 1,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 2,
+            "soft_limit": 5,
+            "IM": 4,
+            "multiplier": 1,
+            "cost": 4
+          },
+          {
+            "skill": "Maths",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 2,
+            "soft_limit": 5,
+            "IM": 4,
+            "multiplier": 1,
+            "cost": 4
+          },
+          {
+            "skill": "Investigate",
+            "prior": 0,
+            "level": 1,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 2,
+            "soft_limit": 5,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Investigate",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 2,
+            "soft_limit": 5,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Navigation",
+            "prior": 2,
+            "level": 3,
+            "source": "documented formative background",
+            "source_base": 2,
+            "rank_before": 2,
+            "soft_limit": 4,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Swim",
+            "prior": 1,
+            "level": 2,
+            "source": "documented formative background",
+            "source_base": 2,
+            "rank_before": 2,
+            "soft_limit": 4,
+            "IM": 1,
+            "multiplier": 1,
+            "cost": 1
+          },
+          {
+            "skill": "Steer",
+            "prior": 1,
+            "level": 2,
+            "source": "documented formative background",
+            "source_base": 2,
+            "rank_before": 2,
+            "soft_limit": 4,
+            "IM": 1,
+            "multiplier": 1,
+            "cost": 1
+          },
+          {
+            "skill": "Persuade",
+            "prior": 0,
+            "level": 1,
+            "source": "Age Skillpoints",
+            "source_base": 1,
+            "rank_before": 2,
+            "soft_limit": 3,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Persuade",
+            "prior": 1,
+            "level": 2,
+            "source": "Age Skillpoints",
+            "source_base": 1,
+            "rank_before": 2,
+            "soft_limit": 3,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          }
+        ]
+      },
+      "language": {
+        "primary": "English",
+        "accent": "Low Mercy",
+        "level": 5,
+        "optional_int_proficiency_unspent": 2,
+        "heritage": "English, coincident primary; no duplicate grant"
+      },
+      "virtuosities": {},
+      "age_disability": {
+        "trait": "[Poor Shot]",
+        "level": 1,
+        "basis": "Reduced depth perception from childhood eye injury; actual ranged attack penalty, not an explanation of her identity or ability to read.",
+        "compensation": 0,
+        "implementation": "Native initial Psychology floor where supported; full specific Test/conditional effects GM-adjudicated, no automatic comprehensive implementation."
+      },
+      "gear": {
+        "personal": [
+          "Three clothing sets; pencil and notebook; Arthur's instrument case and letter in actual custody"
+        ],
+        "professional_access": "Mill accounts and cooperative stationery when present; case is not owned by Daniel."
+      },
+      "desires": {
+        "desires": [
+          {
+            "name": "Fellowship",
+            "object": "Keep her relationship with Arthur and decide for herself what a different Daniel means."
+          },
+          {
+            "name": "Duty",
+            "object": "Obtain competent assistance for her community."
+          }
+        ],
+        "assignments": [
+          {
+            "id": "elsie-secret",
+            "kind": "secret",
+            "description": "Your father Arthur lives in Low Mercy. You crossed the dry gallery twice before today and know its route. The Daniel who lived in your valley died in 1925; you withheld your surname from Dr Bell on August 20. You do not know why the passage exists."
+          },
+          {
+            "id": "elsie-lure",
+            "kind": "lure",
+            "description": "Find help for the mill and introduce Daniel to Arthur if both consent; return independently when feasible."
+          }
+        ]
+      },
+      "opening_location": "Rook Boardinghouse"
+    },
+    "arthur": {
+      "id": "arthur",
+      "name": "Arthur Rook",
+      "age": 58,
+      "age_group": "Middle Age",
+      "age_rank": 6,
+      "sex": "male",
+      "species": "Human",
+      "lineage": "Earth Human",
+      "birthplace": "Low Mercy",
+      "heritage": {
+        "environ": "Highlands",
+        "society": "Working",
+        "culture": "Crafting",
+        "formative_history": "Raised among valley builders; spent decades in electrical and mill maintenance, now retired."
+      },
+      "personality": {
+        "notable_feature": "Very Fit",
+        "notable_feature_rule": "Conditional +2 Endurance when applicable under source; not used to erase Feeble or change native pool",
+        "descriptor": "Affectionate, impatient with unfamiliar tools",
+        "blemish": "Old burn mark on forearm",
+        "tragedy_seed": "Death of his son in 1925"
+      },
+      "attributes": {
+        "raw": {
+          "CCA": 7,
+          "RCA": 5,
+          "REF": 9,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 8,
+          "FOR": 8
+        },
+        "effective": {
+          "CCA": 7,
+          "RCA": 5,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 12,
+          "PRE": 9,
+          "POW": 10,
+          "STR": 8,
+          "FOR": 8
+        },
+        "array": "C",
+        "array_assignment": {
+          "CCA": 9,
+          "RCA": 7,
+          "REF": 9,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 7,
+          "POW": 8,
+          "STR": 10,
+          "FOR": 6
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": -2,
+          "REF": 0,
+          "INT": 0,
+          "KNO": 0,
+          "PRE": 2,
+          "POW": 2,
+          "STR": -2,
+          "FOR": 2
+        },
+        "previous_provisional_raw": {
+          "CCA": 7,
+          "RCA": 6,
+          "REF": 9,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 8,
+          "POW": 10,
+          "STR": 8,
+          "FOR": 8
+        },
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
+      },
+      "body": {
+        "stature": 50,
+        "build": 51,
+        "age_body_adjustment": -1,
+        "age_mov_adjustment": -1,
+        "derived": "Use native derived baseline; apply unimplemented conditional traits manually as applicable."
+      },
+      "trade": "Artisan",
+      "profession": "Electrician",
+      "professional_rank": 4,
+      "social_rank": 2,
+      "wealth": {
+        "rank": 23,
+        "personal_wealth_normalized_usd": 2000,
+        "method": "GM direct assignment reflecting current circumstances, not inferred from office or household property",
+        "assets": "Only actually established property; no additional liquid value assumed."
+      },
+      "skills": {
+        "Climb": 2,
+        "Surefooted": 1,
+        "Mountaineering": 1,
+        "Navigation": 1,
+        "Forage": 1,
+        "Barter": 3,
+        "Read": 1,
+        "Suss": 2,
+        "Labor": 3,
+        "Gossip": 1,
+        "Craft": 5,
+        "Domus": 2,
+        "Design": 3,
+        "Wares": 1,
+        "Maths": 3,
+        "Engineer": 4,
+        "Teach": 2,
+        "Reasoning": 1
+      },
+      "skill_scope": "Engineer: Electrical; Craft: electrical fittings; Design: workshop plans; Labor: repair work; Read: English.",
+      "skill_sources": {
+        "Climb": "Environ: Highlands",
+        "Surefooted": "Environ: Highlands",
+        "Mountaineering": "Environ: Highlands",
+        "Navigation": "Environ: Highlands",
+        "Forage": "Environ: Highlands",
+        "Barter": "Society: Working; Culture: Crafting",
+        "Read": "Society: Working",
+        "Suss": "Society: Working; Culture: Crafting",
+        "Labor": "Society: Working; Trade: Artisan",
+        "Gossip": "Society: Working",
+        "Craft": "Culture: Crafting; Trade: Artisan; Profession: Electrician",
+        "Domus": "Culture: Crafting",
+        "Design": "Trade: Artisan; documented professional training",
+        "Wares": "Trade: Artisan",
+        "Maths": "Trade: Artisan; documented professional training",
+        "Engineer": "Profession: Electrician; documented professional training",
+        "Teach": "documented professional training",
+        "Reasoning": "documented professional training"
+      },
+      "grant_audit": {
+        "Climb": {
+          "sources": [
+            {
+              "source": "Environ: Highlands",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 5,
+          "granted": 2
+        },
+        "Surefooted": {
+          "sources": [
+            {
+              "source": "Environ: Highlands",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Mountaineering": {
+          "sources": [
+            {
+              "source": "Environ: Highlands",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Navigation": {
+          "sources": [
+            {
+              "source": "Environ: Highlands",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Forage": {
+          "sources": [
+            {
+              "source": "Environ: Highlands",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Barter": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Culture: Crafting",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 5,
+          "granted": 3
+        },
+        "Read": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Suss": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Culture: Crafting",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 5,
+          "granted": 2
+        },
+        "Labor": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 2,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Artisan",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 6,
+          "granted": 3
+        },
+        "Gossip": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        },
+        "Craft": {
+          "sources": [
+            {
+              "source": "Culture: Crafting",
+              "level": 3,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Artisan",
+              "level": 2,
+              "source_base": 3
+            },
+            {
+              "source": "Profession: Electrician",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 5,
+          "conservative_limit": 6,
+          "granted": 5
+        },
+        "Domus": {
+          "sources": [
+            {
+              "source": "Culture: Crafting",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 5,
+          "granted": 2
+        },
+        "Design": {
+          "sources": [
+            {
+              "source": "Trade: Artisan",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 6,
+          "granted": 1
+        },
+        "Wares": {
+          "sources": [
+            {
+              "source": "Trade: Artisan",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 6,
+          "granted": 1
+        },
+        "Maths": {
+          "sources": [
+            {
+              "source": "Trade: Artisan",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 6,
+          "granted": 1
+        },
+        "Engineer": {
+          "sources": [
+            {
+              "source": "Profession: Electrician",
+              "level": 2,
+              "source_base": 3
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 6,
+          "granted": 2
+        }
+      },
+      "creation_budget": {
+        "age_skillpoints": 32,
+        "compensation": 0,
+        "spent": 32,
+        "unspent": 0,
+        "purchases": [
+          {
+            "skill": "Engineer",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 7,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Engineer",
+            "prior": 3,
+            "level": 4,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 7,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Design",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 7,
+            "IM": 4,
+            "multiplier": 1,
+            "cost": 4
+          },
+          {
+            "skill": "Design",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 7,
+            "IM": 4,
+            "multiplier": 1,
+            "cost": 4
+          },
+          {
+            "skill": "Maths",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 7,
+            "IM": 4,
+            "multiplier": 1,
+            "cost": 4
+          },
+          {
+            "skill": "Maths",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 7,
+            "IM": 4,
+            "multiplier": 1,
+            "cost": 4
+          },
+          {
+            "skill": "Teach",
+            "prior": 0,
+            "level": 1,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 7,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Teach",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 7,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Reasoning",
+            "prior": 0,
+            "level": 1,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 4,
+            "soft_limit": 7,
+            "IM": 4,
+            "multiplier": 1,
+            "cost": 4
+          }
+        ]
+      },
+      "language": {
+        "primary": "English",
+        "accent": "Low Mercy",
+        "level": 6,
+        "optional_int_proficiency_unspent": 2,
+        "heritage": "English, coincident primary; no duplicate grant"
+      },
+      "virtuosities": {
+        "v-Focused": 1,
+        "v-Steadfast": 1
+      },
+      "age_disability": {
+        "trait": "[Feeble]",
+        "level": 1,
+        "basis": "Old shoulder injury, reduce Endurance by 1 and conditional −1 on sustained overhead lifting; no native automatic Endurance reduction asserted.",
+        "compensation": 0,
+        "implementation": "Native initial Psychology floor where supported; full specific Test/conditional effects GM-adjudicated, no automatic comprehensive implementation."
+      },
+      "gear": {
+        "personal": [
+          "Three clothing sets; old pliers, screwdrivers, notebook"
+        ],
+        "professional_access": "Retired work tools and 1911 notes at home; no automatic access to mill machinery."
+      },
+      "desires": {
+        "desires": [
+          {
+            "name": "Compassion",
+            "object": "Help Elsie and the mill workers without treating another Daniel as property."
+          },
+          {
+            "name": "Security",
+            "object": "Maintain a stable life in Low Mercy."
+          }
+        ],
+        "assignments": [
+          {
+            "id": "arthur-secret",
+            "kind": "secret",
+            "description": "Your own son Daniel died in 1925. Elsie described a valley where the reservoir was built, and a living man named Daniel. You sent the letter knowing he may not be your son in the ordinary sense. You kept your own notes from the 1911 review."
+          },
+          {
+            "id": "arthur-lure",
+            "kind": "lure",
+            "description": "Learn who the visitor is, help the mill and preserve your own life and obligations."
+          }
+        ]
+      },
+      "opening_location": "Arthur's House"
+    },
+    "hester": {
+      "id": "hester",
+      "name": "Hester Cale",
+      "age": 43,
+      "age_group": "Mature",
+      "age_rank": 5,
+      "sex": "female",
+      "species": "Human",
+      "lineage": "Earth Human",
+      "birthplace": "Low Mercy",
+      "heritage": {
+        "environ": "Urban",
+        "society": "Established",
+        "culture": "Merchant",
+        "formative_history": "Raised in a valley trading household; learned accounts and supply management, then cooperative administration."
+      },
+      "personality": {
+        "notable_feature": "Centered",
+        "notable_feature_rule": "+2 Resilience where applicable, manual only",
+        "descriptor": "Decisive and resource-conscious",
+        "blemish": "Two chipped front teeth",
+        "tragedy_seed": "Earlier shortage of essential supplies"
+      },
+      "attributes": {
+        "raw": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 9,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 12,
+          "POW": 9,
+          "STR": 7,
+          "FOR": 8
+        },
+        "effective": {
+          "CCA": 5,
+          "RCA": 6,
+          "REF": 9,
+          "INT": 10,
+          "KNO": 11,
+          "PRE": 13,
+          "POW": 9,
+          "STR": 7,
+          "FOR": 8
+        },
+        "array": "C",
+        "array_assignment": {
+          "CCA": 7,
+          "RCA": 8,
+          "REF": 9,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 10,
+          "POW": 7,
+          "STR": 9,
+          "FOR": 6
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": -2,
+          "REF": 0,
+          "INT": 0,
+          "KNO": 0,
+          "PRE": 2,
+          "POW": 2,
+          "STR": -2,
+          "FOR": 2
+        },
+        "previous_provisional_raw": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 8,
+          "INT": 10,
+          "KNO": 10,
+          "PRE": 12,
+          "POW": 9,
+          "STR": 7,
+          "FOR": 8
+        },
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
+      },
+      "body": {
+        "stature": 47,
+        "build": 49,
+        "age_body_adjustment": 0,
+        "age_mov_adjustment": 0,
+        "derived": "Use native derived baseline; apply unimplemented conditional traits manually as applicable."
+      },
+      "trade": "Bureaucrat",
+      "profession": "Administrator",
+      "professional_rank": 4,
+      "social_rank": 3,
+      "wealth": {
+        "rank": 25,
+        "personal_wealth_normalized_usd": 3000,
+        "method": "GM direct assignment reflecting current circumstances, not inferred from office or household property",
+        "assets": "Only actually established property; no additional liquid value assumed."
+      },
+      "skills": {
+        "Navigation": 2,
+        "Suss": 3,
+        "Barter": 3,
+        "Gossip": 1,
+        "Service": 1,
+        "Read": 3,
+        "History": 2,
+        "Maths": 2,
+        "Reasoning": 2,
+        "Politics": 3,
+        "Wares": 3,
+        "Domus": 2,
+        "§Commerce": 1,
+        "Office": 4,
+        "Leadership": 3,
+        "Persuade": 3,
+        "Investigate": 2
+      },
+      "skill_scope": "Office: Administration; History/Politics: Low Mercy; Wares: household provisions; §Commerce elective Wares.",
+      "skill_sources": {
+        "Navigation": "Environ: Urban",
+        "Suss": "Environ: Urban; Trade: Bureaucrat",
+        "Barter": "Environ: Urban; Culture: Merchant",
+        "Gossip": "Environ: Urban",
+        "Service": "Environ: Urban",
+        "Read": "Society: Established; Trade: Bureaucrat",
+        "History": "Society: Established; Trade: Bureaucrat",
+        "Maths": "Society: Established; documented professional training",
+        "Reasoning": "Society: Established; Trade: Bureaucrat",
+        "Politics": "Society: Established; documented professional training",
+        "Wares": "Culture: Merchant",
+        "Domus": "Culture: Merchant",
+        "§Commerce": "Culture: Merchant",
+        "Office": "Trade: Bureaucrat; Profession: Administrator; documented professional training",
+        "Leadership": "Profession: Administrator; documented professional training",
+        "Persuade": "documented professional training",
+        "Investigate": "documented professional training"
+      },
+      "grant_audit": {
+        "Navigation": {
+          "sources": [
+            {
+              "source": "Environ: Urban",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 4,
+          "granted": 2
+        },
+        "Suss": {
+          "sources": [
+            {
+              "source": "Environ: Urban",
+              "level": 2,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Bureaucrat",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 5,
+          "granted": 3
+        },
+        "Barter": {
+          "sources": [
+            {
+              "source": "Environ: Urban",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Culture: Merchant",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 4,
+          "granted": 3
+        },
+        "Gossip": {
+          "sources": [
+            {
+              "source": "Environ: Urban",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Service": {
+          "sources": [
+            {
+              "source": "Environ: Urban",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Read": {
+          "sources": [
+            {
+              "source": "Society: Established",
+              "level": 2,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Bureaucrat",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 5,
+          "granted": 3
+        },
+        "History": {
+          "sources": [
+            {
+              "source": "Society: Established",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Bureaucrat",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 5,
+          "granted": 2
+        },
+        "Maths": {
+          "sources": [
+            {
+              "source": "Society: Established",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Reasoning": {
+          "sources": [
+            {
+              "source": "Society: Established",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Bureaucrat",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 5,
+          "granted": 2
+        },
+        "Politics": {
+          "sources": [
+            {
+              "source": "Society: Established",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Wares": {
+          "sources": [
+            {
+              "source": "Culture: Merchant",
+              "level": 3,
+              "source_base": 2
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 4,
+          "granted": 3
+        },
+        "Domus": {
+          "sources": [
+            {
+              "source": "Culture: Merchant",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 4,
+          "granted": 2
+        },
+        "§Commerce": {
+          "sources": [
+            {
+              "source": "Culture: Merchant",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Office": {
+          "sources": [
+            {
+              "source": "Trade: Bureaucrat",
+              "level": 2,
+              "source_base": 3
+            },
+            {
+              "source": "Profession: Administrator",
+              "level": 2,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 5,
+          "granted": 3
+        },
+        "Leadership": {
+          "sources": [
+            {
+              "source": "Profession: Administrator",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 5,
+          "granted": 1
+        }
+      },
+      "creation_budget": {
+        "age_skillpoints": 28,
+        "compensation": 0,
+        "spent": 28,
+        "unspent": 0,
+        "purchases": [
+          {
+            "skill": "Office",
+            "prior": 3,
+            "level": 4,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 2,
+            "soft_limit": 5,
+            "IM": 4,
+            "multiplier": 1,
+            "cost": 4
+          },
+          {
+            "skill": "Leadership",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 2,
+            "soft_limit": 5,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Leadership",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Persuade",
+            "prior": 0,
+            "level": 1,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Persuade",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Persuade",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 4,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Politics",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 4,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Politics",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 4,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Maths",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 4,
+            "soft_limit": 6,
+            "IM": 4,
+            "multiplier": 1,
+            "cost": 4
+          },
+          {
+            "skill": "Investigate",
+            "prior": 0,
+            "level": 1,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 4,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          },
+          {
+            "skill": "Investigate",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 4,
+            "soft_limit": 6,
+            "IM": 2,
+            "multiplier": 1,
+            "cost": 2
+          }
+        ]
+      },
+      "language": {
+        "primary": "English",
+        "accent": "Low Mercy",
+        "level": 5,
+        "optional_int_proficiency_unspent": 2,
+        "heritage": "English, coincident primary; no duplicate grant"
+      },
+      "virtuosities": {
+        "v-Steadfast": 1
+      },
+      "age_disability": {
+        "trait": "[Stubborn]",
+        "level": 1,
+        "basis": "Distracted Group Actions may stall while she insists on her procedure; actual INT escape Test available.",
+        "compensation": 0,
+        "implementation": "Native initial Psychology floor where supported; full specific Test/conditional effects GM-adjudicated, no automatic comprehensive implementation."
+      },
+      "gear": {
+        "personal": [
+          "Three clothing sets; ledger notebook and keys"
+        ],
+        "professional_access": "Cooperative Hall files and entrusted supplies subject to governance, not her own funds."
+      },
+      "desires": {
+        "desires": [
+          {
+            "name": "Duty",
+            "object": "Maintain food, water and fair treatment for the valley."
+          },
+          {
+            "name": "Dominion",
+            "object": "Preserve legitimate control of cooperative decisions and resources."
+          }
+        ],
+        "assignments": [
+          {
+            "id": "hester-secret",
+            "kind": "secret",
+            "description": "You authorized emergency reserve distribution outside ordinary procedure; only one ledger records it. Elsie and Niall told you about the dry passage. You have observed downstream flooding but do not know the cause."
+          },
+          {
+            "id": "hester-lure",
+            "kind": "lure",
+            "description": "Negotiate effective aid and viable terms without sacrificing the cooperative's independence."
+          }
+        ]
+      },
+      "opening_location": "Cooperative Hall"
+    },
+    "niall": {
+      "id": "niall",
+      "name": "Niall Dane",
+      "age": 34,
+      "age_group": "Adult",
+      "age_rank": 4,
+      "sex": "male",
+      "species": "Human",
+      "lineage": "Earth Human",
+      "birthplace": "Low Mercy",
+      "heritage": {
+        "environ": "Wetlands",
+        "society": "Working",
+        "culture": "Crafting",
+        "formative_history": "Grew up around the valley reedbanks and mill, received supervised mechanical training and practical sluice work."
+      },
+      "personality": {
+        "notable_feature": "Danger Appraisal",
+        "notable_feature_rule": "Conditional +1 INT, +1 REF, +1 Detect; not permanent",
+        "descriptor": "Inventive and eager for recognition",
+        "blemish": "A missing corner of a fingernail",
+        "tragedy_seed": "Failed maintenance rescue; details open"
+      },
+      "attributes": {
+        "raw": {
+          "CCA": 8,
+          "RCA": 8,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 9,
+          "PRE": 7,
+          "POW": 8,
+          "STR": 9,
+          "FOR": 8
+        },
+        "effective": {
+          "CCA": 8,
+          "RCA": 8,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 9,
+          "PRE": 7,
+          "POW": 8,
+          "STR": 9,
+          "FOR": 8
+        },
+        "array": "C",
+        "array_assignment": {
+          "CCA": 10,
+          "RCA": 10,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 7,
+          "PRE": 9,
+          "POW": 8,
+          "STR": 7,
+          "FOR": 6
+        },
+        "major_adjustments": {
+          "CCA": -2,
+          "RCA": -2,
+          "REF": 0,
+          "INT": 0,
+          "KNO": 2,
+          "PRE": -2,
+          "POW": 0,
+          "STR": 2,
+          "FOR": 2
+        },
+        "previous_provisional_raw": {
+          "CCA": 8,
+          "RCA": 7,
+          "REF": 10,
+          "INT": 9,
+          "KNO": 9,
+          "PRE": 7,
+          "POW": 9,
+          "STR": 9,
+          "FOR": 8
+        },
+        "provenance": "Curated Array C reconstruction for this new pre-play revision, exactly three +2 and three -2 adjustments; not a claim of recovering historical rolls. Preserve INT and KNO for cost audit."
+      },
+      "body": {
+        "stature": 51,
+        "build": 51,
+        "age_body_adjustment": 0,
+        "age_mov_adjustment": 0,
+        "derived": "Use native derived baseline; apply unimplemented conditional traits manually as applicable."
+      },
+      "trade": "Artisan",
+      "profession": "Mechanic",
+      "professional_rank": 4,
+      "social_rank": 2,
+      "wealth": {
+        "rank": 21,
+        "personal_wealth_normalized_usd": 1200,
+        "method": "GM direct assignment reflecting current circumstances, not inferred from office or household property",
+        "assets": "Only actually established property; no additional liquid value assumed."
+      },
+      "skills": {
+        "Survival": 2,
+        "Surefooted": 1,
+        "Navigation": 1,
+        "Fishing": 2,
+        "Steer": 1,
+        "Barter": 3,
+        "Read": 2,
+        "Suss": 2,
+        "Labor": 3,
+        "Gossip": 1,
+        "Craft": 4,
+        "Domus": 2,
+        "Design": 3,
+        "Wares": 1,
+        "Maths": 1,
+        "Engineer": 4,
+        "Science": 2,
+        "Swim": 1
+      },
+      "skill_scope": "Engineer: Mechanical; Craft: mill maintenance; Survival: wetland; Steer: local boat; Science: Materials; Read: English.",
+      "skill_sources": {
+        "Survival": "Environ: Wetlands",
+        "Surefooted": "Environ: Wetlands",
+        "Navigation": "Environ: Wetlands",
+        "Fishing": "Environ: Wetlands",
+        "Steer": "Environ: Wetlands",
+        "Barter": "Society: Working; Culture: Crafting",
+        "Read": "Society: Working; documented formative background",
+        "Suss": "Society: Working; Culture: Crafting",
+        "Labor": "Society: Working; Trade: Artisan",
+        "Gossip": "Society: Working",
+        "Craft": "Culture: Crafting; Trade: Artisan; Profession: Mechanic",
+        "Domus": "Culture: Crafting",
+        "Design": "Trade: Artisan; documented professional training",
+        "Wares": "Trade: Artisan",
+        "Maths": "Trade: Artisan",
+        "Engineer": "Profession: Mechanic; documented professional training",
+        "Science": "documented professional training",
+        "Swim": "Age Skillpoints"
+      },
+      "grant_audit": {
+        "Survival": {
+          "sources": [
+            {
+              "source": "Environ: Wetlands",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 3,
+          "granted": 2
+        },
+        "Surefooted": {
+          "sources": [
+            {
+              "source": "Environ: Wetlands",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 3,
+          "granted": 1
+        },
+        "Navigation": {
+          "sources": [
+            {
+              "source": "Environ: Wetlands",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 3,
+          "granted": 1
+        },
+        "Fishing": {
+          "sources": [
+            {
+              "source": "Environ: Wetlands",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 3,
+          "granted": 2
+        },
+        "Steer": {
+          "sources": [
+            {
+              "source": "Environ: Wetlands",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 3,
+          "granted": 1
+        },
+        "Barter": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Culture: Crafting",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 3,
+          "granted": 3
+        },
+        "Read": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 3,
+          "granted": 1
+        },
+        "Suss": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            },
+            {
+              "source": "Culture: Crafting",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 3,
+          "granted": 2
+        },
+        "Labor": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 2,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Artisan",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 3,
+          "conservative_limit": 4,
+          "granted": 3
+        },
+        "Gossip": {
+          "sources": [
+            {
+              "source": "Society: Working",
+              "level": 1,
+              "source_base": 2
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 3,
+          "granted": 1
+        },
+        "Craft": {
+          "sources": [
+            {
+              "source": "Culture: Crafting",
+              "level": 3,
+              "source_base": 2
+            },
+            {
+              "source": "Trade: Artisan",
+              "level": 2,
+              "source_base": 3
+            },
+            {
+              "source": "Profession: Mechanic",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 5,
+          "conservative_limit": 4,
+          "granted": 4
+        },
+        "Domus": {
+          "sources": [
+            {
+              "source": "Culture: Crafting",
+              "level": 2,
+              "source_base": 2
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 3,
+          "granted": 2
+        },
+        "Design": {
+          "sources": [
+            {
+              "source": "Trade: Artisan",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Wares": {
+          "sources": [
+            {
+              "source": "Trade: Artisan",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Maths": {
+          "sources": [
+            {
+              "source": "Trade: Artisan",
+              "level": 1,
+              "source_base": 3
+            }
+          ],
+          "combined": 1,
+          "conservative_limit": 4,
+          "granted": 1
+        },
+        "Engineer": {
+          "sources": [
+            {
+              "source": "Profession: Mechanic",
+              "level": 2,
+              "source_base": 3
+            }
+          ],
+          "combined": 2,
+          "conservative_limit": 4,
+          "granted": 2
+        }
+      },
+      "creation_budget": {
+        "age_skillpoints": 26,
+        "compensation": 0,
+        "spent": 26,
+        "unspent": 0,
+        "purchases": [
+          {
+            "skill": "Engineer",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 5,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Engineer",
+            "prior": 3,
+            "level": 4,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 5,
+            "IM": 3,
+            "multiplier": 1,
+            "cost": 3
+          },
+          {
+            "skill": "Design",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 5,
+            "IM": 4,
+            "multiplier": 1,
+            "cost": 4
+          },
+          {
+            "skill": "Design",
+            "prior": 2,
+            "level": 3,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 5,
+            "IM": 4,
+            "multiplier": 1,
+            "cost": 4
+          },
+          {
+            "skill": "Science",
+            "prior": 0,
+            "level": 1,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 5,
+            "IM": 5,
+            "multiplier": 1,
+            "cost": 5
+          },
+          {
+            "skill": "Science",
+            "prior": 1,
+            "level": 2,
+            "source": "documented professional training",
+            "source_base": 3,
+            "rank_before": 3,
+            "soft_limit": 5,
+            "IM": 5,
+            "multiplier": 1,
+            "cost": 5
+          },
+          {
+            "skill": "Swim",
+            "prior": 0,
+            "level": 1,
+            "source": "Age Skillpoints",
+            "source_base": 1,
+            "rank_before": 4,
+            "soft_limit": 2,
+            "IM": 1,
+            "multiplier": 1,
+            "cost": 1
+          },
+          {
+            "skill": "Read",
+            "prior": 1,
+            "level": 2,
+            "source": "documented formative background",
+            "source_base": 2,
+            "rank_before": 4,
+            "soft_limit": 4,
+            "IM": 1,
+            "multiplier": 1,
+            "cost": 1
+          }
+        ]
+      },
+      "language": {
+        "primary": "English",
+        "accent": "Low Mercy",
+        "level": 4,
+        "optional_int_proficiency_unspent": 1,
+        "heritage": "English, coincident primary; no duplicate grant"
+      },
+      "virtuosities": {
+        "v-Infatigible": 1
+      },
+      "age_disability": {
+        "trait": "[Lumbering]",
+        "level": 1,
+        "basis": "Old knee injury affects Melee/Maneuver Initiative and Agility; not a generic movement or Engineer penalty.",
+        "compensation": 0,
+        "implementation": "Native initial Psychology floor where supported; full specific Test/conditional effects GM-adjudicated, no automatic comprehensive implementation."
+      },
+      "gear": {
+        "personal": [
+          "Three clothing sets; work gloves, wrench, measuring rule"
+        ],
+        "professional_access": "Mill maintenance tools, covered sample bucket under actual local custody."
+      },
+      "desires": {
+        "desires": [
+          {
+            "name": "Ambition",
+            "object": "Restore the mill and receive credit for useful work."
+          },
+          {
+            "name": "Fellowship",
+            "object": "Keep fellow workers safe and preserve their trust."
+          }
+        ],
+        "assignments": [
+          {
+            "id": "niall-secret",
+            "kind": "secret",
+            "description": "You moved a sample of the unusual wet filament mat to a covered bucket to observe its behavior. You saw a stranger carry away a mill plate. You know the dry passage but not its mechanism or the organism's origin."
+          },
+          {
+            "id": "niall-lure",
+            "kind": "lure",
+            "description": "Obtain qualified assistance and make the mill useful again, even when others demand control of your sample."
+          }
+        ]
+      },
+      "opening_location": "Low Mercy Mill"
+    }
+  },
+  "minor": [
+    {
+      "id": "beth",
+      "name": "Beth Rook",
+      "age": 18,
+      "age_group": "Teenager",
+      "frame": "O",
+      "trade": "Student",
+      "occupation": "teacher training candidate",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "effective_attributes": {
+        "CCA": 6,
+        "RCA": 7,
+        "REF": 8,
+        "INT": 8,
+        "KNO": 6,
+        "PRE": 8,
+        "POW": 6,
+        "STR": 6,
+        "FOR": 7
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Read": 2,
+        "Maths": 1,
+        "Teach": 1
+      },
+      "motivation": "June's daughter; training deposit",
+      "gear": "Notebook and schoolbooks",
+      "social_rank": 1,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "mary",
+      "name": "Mary Pell",
+      "age": 35,
+      "age_group": "Adult",
+      "frame": "O",
+      "trade": "Service",
+      "occupation": "Cook",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 8,
+        "FOR": 8
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 8,
+        "FOR": 8
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Labor": 3,
+        "Domus": 2,
+        "Service": 2
+      },
+      "motivation": "Stable employment",
+      "gear": "Kitchen access at boardinghouse",
+      "social_rank": 1,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "henry",
+      "name": "Henry Moss",
+      "age": 39,
+      "age_group": "Adult",
+      "frame": "O",
+      "trade": "Bureaucrat",
+      "occupation": "Clerk",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 9,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 6,
+        "FOR": 7
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 9,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 6,
+        "FOR": 7
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Office": 3,
+        "Read": 2,
+        "History": 1
+      },
+      "motivation": "Reliable filing; job security",
+      "gear": "Board files on duty",
+      "social_rank": 2,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "alva",
+      "name": "Alva Moss",
+      "age": 36,
+      "age_group": "Adult",
+      "frame": "O",
+      "trade": "Service",
+      "occupation": "Household worker",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 8
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 8
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Domus": 2,
+        "Barter": 2,
+        "Service": 1
+      },
+      "motivation": "A dry and secure home",
+      "gear": "Household equipment",
+      "social_rank": 1,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "edwin",
+      "name": "Edwin Searle",
+      "age": 62,
+      "age_group": "Middle Age",
+      "frame": "O",
+      "trade": "Academic",
+      "occupation": "Retired survey assistant",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 6,
+        "INT": 8,
+        "KNO": 9,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 5,
+        "INT": 8,
+        "KNO": 11,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "age_mov_adjustment": -1,
+      "age_body_adjustment": -1,
+      "skills": {
+        "Engineer": 2,
+        "Navigation": 2,
+        "Read": 2
+      },
+      "motivation": "Knows location of old notebooks",
+      "gear": "Old notebook and measuring rule at home",
+      "social_rank": 2,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "nora",
+      "name": "Nora Pike",
+      "age": 46,
+      "age_group": "Mature",
+      "frame": "O",
+      "trade": "Merchant",
+      "occupation": "Shopkeeper",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 9,
+        "PRE": 9,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Wares": 3,
+        "Barter": 3,
+        "Domus": 2
+      },
+      "motivation": "Credit and stock",
+      "gear": "Grocer's stock is business property",
+      "social_rank": 2,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "sam",
+      "name": "Sam Dorr",
+      "age": 44,
+      "age_group": "Mature",
+      "frame": "O",
+      "trade": "Artisan",
+      "occupation": "Works foreman",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 7,
+        "KNO": 8,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 9,
+        "FOR": 8
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 7,
+        "KNO": 9,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 9,
+        "FOR": 8
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Craft": 3,
+        "Engineer": 2,
+        "Leadership": 2
+      },
+      "motivation": "Crew safety; witnessed rockfall",
+      "gear": "Worksite tools on duty",
+      "social_rank": 2,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "felix",
+      "name": "Felix Brant",
+      "age": 28,
+      "age_group": "Adult",
+      "frame": "O",
+      "trade": "Artisan",
+      "occupation": "Crew worker",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 8,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 9,
+        "FOR": 8
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 8,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 9,
+        "FOR": 8
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Labor": 3,
+        "Craft": 2,
+        "Navigation": 1
+      },
+      "motivation": "Reliable wages; brought plate",
+      "gear": "Worksite tools",
+      "social_rank": 1,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "cora",
+      "name": "Cora Finch",
+      "age": 29,
+      "age_group": "Adult",
+      "frame": "O",
+      "trade": "Academic",
+      "occupation": "Journalist",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 9,
+        "KNO": 8,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 9,
+        "KNO": 8,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Investigate": 3,
+        "Gossip": 2,
+        "Read": 2
+      },
+      "motivation": "Corroborated reporting",
+      "gear": "Notebook, pencils; newsroom typewriter",
+      "social_rank": 2,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "louis",
+      "name": "Louis Harrow",
+      "age": 49,
+      "age_group": "Mature",
+      "frame": "O",
+      "trade": "Bureaucrat",
+      "occupation": "Inspector",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 9,
+        "KNO": 9,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 9,
+        "KNO": 10,
+        "PRE": 9,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Investigate": 3,
+        "Office": 3,
+        "Reasoning": 2
+      },
+      "motivation": "Correct jurisdiction and reliable evidence",
+      "gear": "Official papers and inspection notebook",
+      "social_rank": 3,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "nell_dwyer",
+      "name": "Nell Dwyer",
+      "age": 41,
+      "age_group": "Mature",
+      "frame": "O",
+      "trade": "Academic",
+      "occupation": "Teacher",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 9,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 10,
+        "PRE": 9,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Teach": 3,
+        "Read": 3,
+        "Lore": 2
+      },
+      "motivation": "Mentor Beth",
+      "gear": "Books; classroom resources",
+      "social_rank": 2,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "mae",
+      "name": "Mae Winn",
+      "age": 32,
+      "age_group": "Adult",
+      "frame": "O",
+      "trade": "Service",
+      "occupation": "Boat operator",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 9,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 8,
+        "FOR": 8
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 9,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 8,
+        "FOR": 8
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Steer": 3,
+        "Navigation": 2,
+        "Swim": 2
+      },
+      "motivation": "Safe river transport",
+      "gear": "Boat access; ownership not assumed",
+      "social_rank": 2,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "tom",
+      "name": "Tom Wren",
+      "age": 30,
+      "age_group": "Adult",
+      "frame": "U",
+      "trade": "Artisan",
+      "occupation": "Mill hand",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 8,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 9,
+        "FOR": 8
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 8,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 9,
+        "FOR": 8
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Labor": 3,
+        "Craft": 2,
+        "Engineer": 1
+      },
+      "motivation": "Fair wages",
+      "gear": "Mill tools on duty",
+      "social_rank": 1,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "lottie",
+      "name": "Lottie Wren",
+      "age": 31,
+      "age_group": "Adult",
+      "frame": "U",
+      "trade": "Merchant",
+      "occupation": "Market vendor",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 7,
+        "KNO": 8,
+        "PRE": 9,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 7,
+        "KNO": 8,
+        "PRE": 9,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Barter": 3,
+        "Wares": 2,
+        "Domus": 2
+      },
+      "motivation": "Reliable food supply",
+      "gear": "Market goods subject to actual custody",
+      "social_rank": 1,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "simon",
+      "name": "Dr Simon Hales",
+      "age": 45,
+      "age_group": "Mature",
+      "frame": "U",
+      "trade": "Academic",
+      "occupation": "Physician",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 6,
+        "INT": 9,
+        "KNO": 9,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 6,
+        "INT": 9,
+        "KNO": 10,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Medic": 3,
+        "Science": 2,
+        "Investigate": 2
+      },
+      "motivation": "Understand new symptoms",
+      "gear": "Medical bag; clinic access",
+      "social_rank": 3,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "eamon",
+      "name": "Eamon Slate",
+      "age": 37,
+      "age_group": "Adult",
+      "frame": "U",
+      "trade": "Artisan",
+      "occupation": "Sluice attendant",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 8,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 8,
+        "FOR": 9
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 8,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 8,
+        "FOR": 9
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Labor": 3,
+        "Craft": 2,
+        "Engineer": 2
+      },
+      "motivation": "Water flow; observed growth",
+      "gear": "Sluice tools",
+      "social_rank": 2,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "orla",
+      "name": "Orla Nix",
+      "age": 35,
+      "age_group": "Adult",
+      "frame": "U",
+      "trade": "Academic",
+      "occupation": "Teacher",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 9,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 9,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Teach": 3,
+        "Read": 3,
+        "History": 2
+      },
+      "motivation": "Preserve records of both valleys",
+      "gear": "School materials",
+      "social_rank": 2,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "may",
+      "name": "May Cale",
+      "age": 22,
+      "age_group": "Young Adult",
+      "frame": "U",
+      "trade": "Service",
+      "occupation": "Cooperative assistant",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 8,
+        "INT": 8,
+        "KNO": 7,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 8,
+        "INT": 8,
+        "KNO": 7,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 7,
+        "FOR": 7
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Service": 2,
+        "Navigation": 2,
+        "Read": 1
+      },
+      "motivation": "Travel and independent life",
+      "gear": "Clothing and notebook",
+      "social_rank": 1,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "ken",
+      "name": "Ken Dodd",
+      "age": 40,
+      "age_group": "Mature",
+      "frame": "U",
+      "trade": "Bureaucrat",
+      "occupation": "Accountant",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 9,
+        "KNO": 9,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 6,
+        "FOR": 7
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 9,
+        "KNO": 10,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 6,
+        "FOR": 7
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Office": 3,
+        "Maths": 3,
+        "Read": 2
+      },
+      "motivation": "Accurate reserve ledger",
+      "gear": "Ledger access; no personal ownership",
+      "social_rank": 2,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "esther",
+      "name": "Esther Linn",
+      "age": 42,
+      "age_group": "Mature",
+      "frame": "U",
+      "trade": "Service",
+      "occupation": "Farmer",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 7,
+        "KNO": 8,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 8,
+        "FOR": 9
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 7,
+        "KNO": 9,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 8,
+        "FOR": 9
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Greenthumb": 3,
+        "Husbandry": 2,
+        "Labor": 2
+      },
+      "motivation": "Water access and livelihood",
+      "gear": "Farm tools; property title not assumed",
+      "social_rank": 2,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "bram",
+      "name": "Bram Kent",
+      "age": 38,
+      "age_group": "Adult",
+      "frame": "U",
+      "trade": "Artisan",
+      "occupation": "Builder",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 8,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 9,
+        "FOR": 8
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 8,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 7,
+        "POW": 7,
+        "STR": 9,
+        "FOR": 8
+      },
+      "age_mov_adjustment": 0,
+      "age_body_adjustment": 0,
+      "skills": {
+        "Craft": 3,
+        "Design": 2,
+        "Labor": 2
+      },
+      "motivation": "Payment for work",
+      "gear": "Hammer, saw, rule",
+      "social_rank": 2,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    },
+    {
+      "id": "nell_ward",
+      "name": "Nell Ward",
+      "age": 72,
+      "age_group": "Middle Age",
+      "frame": "U",
+      "trade": "Service",
+      "occupation": "Retired household worker",
+      "raw_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 6,
+        "INT": 7,
+        "KNO": 9,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 6,
+        "FOR": 7
+      },
+      "effective_attributes": {
+        "CCA": 7,
+        "RCA": 7,
+        "REF": 5,
+        "INT": 7,
+        "KNO": 11,
+        "PRE": 8,
+        "POW": 7,
+        "STR": 6,
+        "FOR": 7
+      },
+      "age_mov_adjustment": -1,
+      "age_body_adjustment": -1,
+      "skills": {
+        "Domus": 3,
+        "History": 2,
+        "Gossip": 2
+      },
+      "motivation": "Remembers 1911 review",
+      "gear": "Personal household effects",
+      "social_rank": 2,
+      "language": "English",
+      "native_status": "Reference only; not registered; establish actual access, current location and condition before a Test. No full budget or derived sheet assumed."
+    }
+  ]
+}

@@ -62,6 +62,13 @@ def _load_catalog(sid):
                 if hp != profile["calculated"]["hitpoints"]:
                     raise ValueError("invalid native denizen Hitpoints")
     rules = read(root / entry["rules"])
+    if "selective_npc_temporal" in entry:
+        if (entry["selective_npc_temporal"] is not True
+                or not rules.get("npc_temporal") or not rules.get("activity")
+                or not rules.get("narrative_establishment")):
+            raise ValueError("invalid reviewed selective NPC temporal activation")
+        rules["npc_temporal"].update(selective=True, reconcile=True)
+        rules["npc_lifecycle"] = True
     if "spotlight_target" in entry:
         # Reviewed catalog pacing variant; no mutation of the original source.
         # The resolved budget participates in the existing source digest.
@@ -69,6 +76,21 @@ def _load_catalog(sid):
         if type(target) is not int or target not in pacing.RECOMMENDED_BUDGETS or "pacing" not in rules:
             raise ValueError("invalid reviewed Spotlight target")
         rules["pacing"]["target_spotlights"] = target
+    if "private_pacing" in entry:
+        if entry["private_pacing"] is not True or "pacing" not in rules or "spotlight_target" in entry:
+            raise ValueError("invalid private pacing profile")
+        # The advisory allocation belongs exclusively to the private SQLite control plane.
+        # Retain legacy source files; only the new catalog variants resolve without a target.
+        rules["pacing"] = {"private": True}
+        # Legacy authored guidance also contained an explicit allocation.
+        guidance = story.get("dramatic_guidance", {})
+        if isinstance(guidance.get("scope"), str):
+            guidance["scope"] = guidance["scope"].removeprefix(
+                "Original GM-private manuscript docs/narrative-the-unflooded.md. ")
+        if isinstance(guidance.get("pivoton"), str):
+            import re
+            guidance["pivoton"] = re.sub(r"^\d+ advisory Spotlights; earned early closure allowed\. ",
+                "Earned closure allowed. Ask AGE whether the Adventure is done. ", guidance["pivoton"])
     if "story_horizon" in entry:
         # Reviewed catalog-only profile; no live clock or source mutation.
         horizon = entry["story_horizon"]
@@ -88,6 +110,10 @@ def _load_catalog(sid):
         rules["ending_text"]["limit"] = (
             "This experimental Story has reached its execution limit; "
             "unresolved events remain unresolved.")
+    if "epistemic_shock" in entry:
+        if entry["epistemic_shock"] is not True or not rules.get("narrative_establishment") or not rules.get("activity"):
+            raise ValueError("invalid reviewed Epistemic Shock activation")
+        rules["epistemic_shock"] = True
     if "native_physical_activation" in entry:
         # Reviewed prospective PC-only profile. Do not rebind legacy checkpoints
         # or silently supply missing Bodypoint adjustments for other actors.
@@ -587,6 +613,14 @@ def options(state, rules):
             result.append(dict(result[0], id="wake_early", label="Attempt to wake early", duration_seconds=60,
                                local_seconds=60, interval_seconds=60))
         return result
+    from age_runtime.mythos import epistemic_shock
+    delay = epistemic_shock.status(state)
+    if delay.get("delay"):
+        remaining = int((datetime.fromisoformat(rules["end"]) - datetime.fromisoformat(state["time"])).total_seconds())
+        seconds = min(delay["seconds"], remaining)
+        return [{"id": "regain_composure", "label": "Regain composure", "location": state["location"],
+                 "duration_seconds": seconds, "local_seconds": seconds, "interval_seconds": 10,
+                 "repeatable": True, "route": {"nodes": [state["location"]], "seconds": 0, "minutes": 0, "terrain": []}}] if seconds > 0 else []
     candidates = [a for a in rules["actions"] if (a.get("repeatable") or a["id"] not in state["used"])
                   and action_prerequisites(state, rules, a)
                   and continuity.reconsideration_allowed(state, a)
@@ -753,7 +787,7 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
     events = sorted((e for e in rules.get("events", []) if e["id"] not in state["events_seen"]
                      and start < datetime.fromisoformat(e["at"]) <= finish), key=lambda e: e["at"])
     boundaries = sorted(set([finish] + [datetime.fromisoformat(e["at"]) for e in events]))
-    from age_runtime.mythos import continuing_pressure
+    from age_runtime.mythos import continuing_pressure, epistemic_shock
     reason = None
     while cursor < finish:
         medical.interrupt_unavailable(state, rules, npc_available, engaged=engaged, moving=mode == "travel")
@@ -799,7 +833,9 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
                                                  seed=state["seed"], attributes=pc["attributes"])
         awakened = False
         if "hitpoints" in pc:
-            dxd_hitpoints.advance(pc, actual, restful=mode in ("rest", "quiet", "sleep", "low_energy"))
+            restored_hp = dxd_hitpoints.advance(pc, actual, restful=mode in ("rest", "quiet", "sleep", "low_energy"))
+            if restored_hp:
+                epistemic_shock.clear_fazed_on_recovery(state)
             awakened = dxd_hitpoints.advance_unconscious(pc, actual)
         if injury:
             dxd_injury.advance(injury, actual)
@@ -811,6 +847,7 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
                 recovered = dxd_injury.recuperate(injury, actual,
                     regime="post_dying" if injury.get("ever_dying") else regime, eligible=eligible)
                 if recovered:
+                    epistemic_shock.clear_fazed_on_recovery(state)
                     state["observations"].append(f"Extended recuperation restored {recovered} Bodypoints.")
         if rules.get("compulsory_fear"):
             dxd_morale.calm(pc["morale"], safe=safe and fear_behavior.safe(state, rules),
@@ -919,6 +956,16 @@ def _step(state, rules, action, proposal=None, commitment=None):
         raise ValueError("session ended; further gameplay unavailable")
     if dxd_hitpoints.incapacitated(state["dxd"]) and (action != "await_assistance" or proposal is not None or commitment is not None):
         raise ValueError("physical incapacity prevents voluntary action")
+    from age_runtime.mythos import epistemic_shock
+    if epistemic_shock.status(state).get("delay") and not dxd_hitpoints.incapacitated(state["dxd"]) and state["dxd"].get("activity", {}).get("status") != "asleep":
+        if action != "regain_composure" or proposal is not None or commitment is not None:
+            raise ValueError("ordinary Delay prevents significant action until composure returns")
+        a = next((a for a in options(state, rules) if a["id"] == action), None)
+        if a is None:
+            raise ValueError("composure interval unavailable")
+        state["turn"] += 1
+        reason = activity_segment(state, rules, a["duration_seconds"], "active", interruptible=True)
+        return finish_activity(state, rules, action, a, not bool(reason), reason)
     if fear_behavior.constrained(state, rules) and not dxd_hitpoints.incapacitated(state["dxd"]) and state["dxd"].get("activity", {}).get("status") != "asleep":
         if proposal is not None or commitment is not None or action not in {a["id"] for a in options(state, rules)}:
             raise ValueError("compulsory Fear requires withdrawal or awaiting Safety")
@@ -1422,6 +1469,38 @@ def _abstract_elapsed(state, rules, request):
                             **({"interrupted": reason} if reason else {})}
 
 
+def _sleep_at_refuge(state, rules, request):
+    """One accepted free local lodging opportunity, using existing sleep execution."""
+    if (set(request) != {"kind", "fact", "accepted"}
+            or request["accepted"] is not True
+            or not isinstance(request["fact"], str)
+            or not rules.get("narrative_establishment") or not rules.get("activity")
+            or not state["dxd"].get("activity")
+            or state["dxd"]["activity"]["status"] != "awake"
+            or state["ending"] or state.get("pending_morale")
+            or dxd_hitpoints.incapacitated(state["dxd"])
+            or fear_behavior.constrained(state, rules)
+            or state["location"] == rules["activity"]["sleep_location"]):
+        raise ValueError("local refuge sleep unavailable")
+    from age_runtime.mythos import gm_facts
+    # GM supplies actual permission, suitability and free accommodation;
+    # the engine can check locality, knowledge and current fact identity only.
+    fact = next((f for f in gm_facts.projection(state)
+                 if f["id"] == request["fact"]), None)
+    if (fact is None or "pc" not in fact["known_by"]
+            or fact["location"] != state["location"] or "superseded_by" in fact):
+        raise ValueError("local refuge sleep requires current local PC-known fact")
+    # Narrow one-operation adapter; do not mutate scenario source, persist a
+    # service, waive an authored charge, or declare this location Safety.
+    local = dict(rules, activity=dict(rules["activity"],
+                 sleep_location=state["location"], sleep_cost_cents=0))
+    before = len(state["history"])
+    _step(state, local, "sleep_room")
+    if len(state["history"]) != before + 1 or state["history"][-1] != "sleep_room":
+        raise ValueError("unexpected refuge sleep history")
+    state["history"].pop()  # replay uses the outer fact-bound narrative request
+
+
 def _apply_narrative(state, rules, request):
     if state.get("pending_morale"):
         if not isinstance(request, dict) or set(request) != {"kind", "dice"} or request["kind"] != "resolve_morale":
@@ -1439,8 +1518,14 @@ def _apply_narrative(state, rules, request):
                                pending["activity_observers"], record_history=False)
         state["history"].append({"narrative": copy.deepcopy(request)})
         return
+    from age_runtime.mythos import epistemic_shock
+    if (epistemic_shock.status(state).get("delay") and isinstance(request, dict)
+            and request.get("kind") in ("abstract_elapsed", "sleep_at_refuge", "identify_magic", "float_crossing", "dispel_magic", "activate_radiance", "leverage_exposure")):
+        raise ValueError("ordinary Delay prevents significant action until composure returns")
     if isinstance(request, dict) and request.get("kind") == "abstract_elapsed":
         _abstract_elapsed(state, rules, request)
+    elif isinstance(request, dict) and request.get("kind") == "sleep_at_refuge":
+        _sleep_at_refuge(state, rules, request)
     elif isinstance(request, dict) and request.get("kind") == "native_adjudication":
         from age_runtime.mythos import native_adjudication
         native_adjudication.execute(state, rules, request, activity_segment, resolve_dxd, ending_projection)
@@ -1505,6 +1590,9 @@ def _apply_dialogue(state, rules, request):
         raise ValueError("session ended; further dialogue unavailable")
     if dxd_injury.incapacitated(state["dxd"].get("injury")):
         raise ValueError("physical incapacity prevents dialogue")
+    from age_runtime.mythos import epistemic_shock
+    if epistemic_shock.status(state).get("delay"):
+        raise ValueError("ordinary Delay prevents significant dialogue until composure returns")
     if fear_behavior.constrained(state, rules):
         raise ValueError("compulsory Fear prevents ordinary dialogue until Safety")
     epistemic.record(state, rules, request, npc_available)
@@ -1981,6 +2069,13 @@ def gm_context(state, *, compact=False):
             "interrupting events may stop early. No travel, safe recovery, provisioning or sleep initiation. "
             "Inspect actual elapsed time and result; never assume requested time passed."
         )
+    if rules.get("narrative_establishment") and rules.get("activity") and not state["ending"]:
+        packet["referee"]["local_refuge_sleep_authority"] = (
+            "GM narrative-request: kind sleep_at_refuge, fact (current local PC-known GM fact), accepted true. "
+            "Establish actual available free lodging, permission, suitability and player acceptance; "
+            "use normal sleep_room at the authored sleep location. Native sleep duration, interruptions, "
+            "waking and recovery apply. Does not declare Safety or grant additional recovery."
+        )
     if rules.get("bounded_waiting") and "pacing" in state and not state["ending"]:
         packet["referee"]["routine_living_authority"] = (
             "GM routine-living request: basis, accepted true, provisioned true, steps (1–24). "
@@ -2012,6 +2107,21 @@ def gm_context(state, *, compact=False):
             "Use Hybrid Combat for pivotal strikes or Damage. Commit supported resolved consequences; identify any missing native effect explicitly. "
             "Inspect actual result and interruptions; see GM protocol."
         )
+    if rules.get("narrative_establishment") and not state["ending"]:
+        if rules.get("npc_travel"):
+            packet["referee"]["reviewed_npc_route_authority"] = (
+                "npc_travel may additionally supply route_fact and route_nodes together: a current "
+                "actor-known fact at the origin establishing actual access knowledge and exact authored "
+                "ordered path. Actual gates/time and later closure are checked; no automatic PC knowledge.")
+        if rules.get("epistemic_dialogue"):
+            packet["referee"]["reviewed_contact_authority"] = (
+                "For spontaneous co-located available Major NPC contact, establish a current mutual local "
+                "fact and include contact_fact in dialogue; same-turn replies can use it. No automatic "
+                "proposition, relationship effect or XP. Later turns review contact anew if needed.")
+    if rules.get("epistemic_shock") and not state["ending"]:
+        from age_runtime.mythos import epistemic_shock
+        packet["referee"]["epistemic_shock_authority"] = epistemic_shock.GUIDANCE
+        packet["referee"]["epistemic_shock_ledger"] = copy.deepcopy(state["dxd"].get("epistemic_shock", []))
     if (rules.get("injury_accounting") == "cumulative_v1" and
             "native_adjudication_authority" in packet["referee"]):
         packet["referee"]["native_adjudication_authority"] += (

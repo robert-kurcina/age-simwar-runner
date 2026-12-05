@@ -18,3 +18,8 @@ Existing rising-water, coastal exposure and mat/landing clocks remain. New workr
 Use 12-Spotlight advisory profile, approximately seven meaningful Spotlights or earlier earned closure for this segment. Exercise guarded Mercer, new first impression for Pike, actual deed and subsequent behavior, meaningful family disagreement, local NPC dialogue and independent events. Native pressure and applicable Injury/Fear/XP as warranted. Record actual transcript, native receipts, private knowledge and replay.
 
 New tests target initial state, baseline, isolation, first-impression guards and local/offscreen/prevented clock. **Not executed:** no repository checkout or runtime accessible in this session. Catalog exposure proposed in draft PR, not verified admission; run focused tests and readiness, review exact source and character assumptions, then admit with version 2 if appropriate. No independent inference or G5 novel-generation claim. P1b remains WIP until validation and actual play. No runtime or earlier source changes.
+
+
+## Conflict reconciliation against current main
+
+Original #651 authored increment retained. Main at dba88e3b5623db2b19f9cf26c2165ec67c4f20be includes the v16 qualification plan and Corom event table; neither is superseded. Verified the parent Last Dry Road relief trial remains the same blob e4cb242667054efa26aa0bf74c6a1c9a087a728e. Catalog adds the original separate 12-Spotlight trial unchanged; expected membership extends the current list rather than reverting it. Historical P1b cross-reference restored, not reactivated as NEXT. Original story/rules/test blobs retained. Current CI must qualify configuration and tests; no actual play or current-source mechanical qualification claimed.

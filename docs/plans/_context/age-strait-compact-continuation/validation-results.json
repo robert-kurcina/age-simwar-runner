@@ -1,0 +1,32 @@
+[
+  {
+    "command": [
+      "python3",
+      "/Users/kitrok/codex-team-orchestration/codex/skills/plan-branch/scripts/validate_dev_plan.py",
+      "/Users/kitrok/projects/age-simwar-runner/docs/plans/age-strait-compact-continuation-development-plan.md",
+      "--ledger",
+      "/Users/kitrok/projects/age-simwar-runner/docs/plans/age-strait-compact-continuation-plan.md"
+    ],
+    "exit_code": 0,
+    "stdout": "OK\n",
+    "stderr": "",
+    "validated_plan_sha256": "43cf45f4c09a06601bf815f968a038caf5b703326e7a68be7dce4e3e68458297",
+    "amendment": "Corrected kickoff command with existing --no-hooks launch mode; both validators rerun OK"
+  },
+  {
+    "command": [
+      "/Users/kitrok/codex-team-orchestration/bin/codex-team",
+      "validate",
+      "/Users/kitrok/projects/age-simwar-runner/docs/plans/age-strait-compact-continuation-development-plan.md",
+      "--ledger",
+      "/Users/kitrok/projects/age-simwar-runner/docs/plans/age-strait-compact-continuation-plan.md",
+      "--policy",
+      "/Users/kitrok/.agents/codex-team/plans/plan-4od83_29/model-routing.json"
+    ],
+    "exit_code": 0,
+    "stdout": "OK\n",
+    "stderr": "",
+    "validated_plan_sha256": "43cf45f4c09a06601bf815f968a038caf5b703326e7a68be7dce4e3e68458297",
+    "amendment": "Corrected kickoff command with existing --no-hooks launch mode; both validators rerun OK"
+  }
+]

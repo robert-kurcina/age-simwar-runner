@@ -1,0 +1,1030 @@
+{
+  "version": 2,
+  "setting": "Fear!",
+  "resolution": "dxd",
+  "start": "1926-08-28T08:00:00",
+  "end": "1926-08-28T18:00:00",
+  "opening": "Matteo secures the supply skiff at the dry steps. The lighthouse is familiar, but its lantern has an unfamiliar arrangement of windows. A man in work clothes comes down to the landing. His face and voice are remarkably like yours. He addresses Matteo by name, then stops at his puzzled response. Your letter and station log are still with you. The man looks from you to Matteo and asks who you are.",
+  "start_location": "Landing",
+  "locations": [
+    "Landing",
+    "Lighthouse",
+    "Station Cottage",
+    "Harbor Office"
+  ],
+  "resources": {
+    "cash_cents": 1750
+  },
+  "relationships": {
+    "matteo": 0,
+    "keeper": 0,
+    "clerk": 0,
+    "counterpart": 0
+  },
+  "npcs": {
+    "matteo": {
+      "source_name": "Matteo",
+      "public_role": "Supply boat operator",
+      "location": "Landing",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Landing",
+        "Harbor Office"
+      ]
+    },
+    "keeper": {
+      "source_name": "Alistair Ward",
+      "public_role": "Lighthouse keeper",
+      "location": "Station Cottage",
+      "known_topics": [],
+      "reference_rating": 3
+    },
+    "clerk": {
+      "source_name": "Nora Bell",
+      "public_role": "Harbor clerk",
+      "location": "Harbor Office",
+      "known_topics": [],
+      "reference_rating": 3
+    },
+    "counterpart": {
+      "source_name": "Other Keeper",
+      "public_role": "Lighthouse assistant",
+      "location": "Landing",
+      "known_topics": [],
+      "reference_rating": 3,
+      "eligible_locations": [
+        "Landing",
+        "Lighthouse",
+        "Station Cottage",
+        "Harbor Office"
+      ]
+    }
+  },
+  "dxd": {
+    "provenance": "Curated ordinary-human adaptation of legacy Ram Island; executable Skills reviewed against Core DXD Book IV at aae10981c202c608ac2d458b6ec072500071f616. No inherited powers or quantified transformation. Body and Attribute values remain curated existing runtime inputs; no full native chargen qualification asserted. Counterpart: separately curated ordinary-human profile using same stature/build as Pivoton, differing learned and personal Attributes; no inherited skills, powers or copied mutable state. Full chargen and NPC physical lifecycle not qualified.",
+    "attributes": {
+      "CCA": 8,
+      "RCA": 8,
+      "REF": 8,
+      "INT": 9,
+      "KNO": 9,
+      "PRE": 6,
+      "POW": 8,
+      "STR": 8,
+      "FOR": 8
+    },
+    "skills": {
+      "Investigate": 2,
+      "Seafaring": 2,
+      "Persuade": 1,
+      "Reasoning": 1
+    },
+    "traits": {},
+    "favor": {
+      "initial": 3,
+      "maximum": 1,
+      "desired": {
+        "routine": 0,
+        "minor": 0,
+        "important": 1,
+        "critical": 1
+      },
+      "emicted": true
+    },
+    "inspiration": {
+      "enabled": true
+    },
+    "npc_attributes": {
+      "matteo": {
+        "CCA": 8,
+        "RCA": 7,
+        "REF": 7,
+        "INT": 7,
+        "KNO": 7,
+        "PRE": 10,
+        "POW": 8,
+        "STR": 9,
+        "FOR": 9
+      },
+      "keeper": {
+        "CCA": 8,
+        "RCA": 8,
+        "REF": 7,
+        "INT": 9,
+        "KNO": 10,
+        "PRE": 10,
+        "POW": 11,
+        "STR": 8,
+        "FOR": 8
+      },
+      "clerk": {
+        "CCA": 6,
+        "RCA": 6,
+        "REF": 7,
+        "INT": 8,
+        "KNO": 8,
+        "PRE": 8,
+        "POW": 6,
+        "STR": 7,
+        "FOR": 7
+      },
+      "counterpart": {
+        "CCA": 8,
+        "RCA": 8,
+        "REF": 8,
+        "INT": 9,
+        "KNO": 10,
+        "PRE": 7,
+        "POW": 9,
+        "STR": 8,
+        "FOR": 8
+      }
+    },
+    "body_profiles": {
+      "pc": {
+        "attribute_rolls": {
+          "CCA": 8,
+          "RCA": 8,
+          "REF": 8,
+          "INT": 9,
+          "KNO": 9,
+          "PRE": 6,
+          "POW": 8,
+          "STR": 8,
+          "FOR": 8
+        },
+        "stature": 50,
+        "build": 51,
+        "trade": "Service",
+        "affinity": "INT"
+      },
+      "matteo": {
+        "attribute_rolls": {
+          "CCA": 8,
+          "RCA": 7,
+          "REF": 7,
+          "INT": 7,
+          "KNO": 7,
+          "PRE": 10,
+          "POW": 8,
+          "STR": 9,
+          "FOR": 9
+        },
+        "stature": 50,
+        "build": 52,
+        "trade": "Merchant",
+        "affinity": "PRE"
+      },
+      "keeper": {
+        "attribute_rolls": {
+          "CCA": 8,
+          "RCA": 8,
+          "REF": 7,
+          "INT": 9,
+          "KNO": 10,
+          "PRE": 10,
+          "POW": 11,
+          "STR": 8,
+          "FOR": 8
+        },
+        "stature": 49,
+        "build": 50,
+        "trade": "Service",
+        "affinity": "POW"
+      },
+      "clerk": {
+        "attribute_rolls": {
+          "CCA": 6,
+          "RCA": 6,
+          "REF": 7,
+          "INT": 8,
+          "KNO": 8,
+          "PRE": 8,
+          "POW": 6,
+          "STR": 7,
+          "FOR": 7
+        },
+        "stature": 47,
+        "build": 48,
+        "trade": "Service",
+        "affinity": "KNO"
+      },
+      "counterpart": {
+        "attribute_rolls": {
+          "CCA": 8,
+          "RCA": 8,
+          "REF": 8,
+          "INT": 9,
+          "KNO": 10,
+          "PRE": 7,
+          "POW": 9,
+          "STR": 8,
+          "FOR": 8
+        },
+        "stature": 50,
+        "build": 51,
+        "trade": "Service",
+        "affinity": "KNO"
+      }
+    }
+  },
+  "actions": [
+    {
+      "id": "compare_light",
+      "label": "Compare the visible lantern with your station log",
+      "location": "Lighthouse",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "light_discrepancy"
+      ],
+      "discovery": "The window arrangement differs from your dated station notes. The tower's position is familiar; an unrecorded alteration remains possible."
+    },
+    {
+      "id": "talk_matteo",
+      "label": "Ask Matteo what he remembers of the voyage",
+      "location": "Landing",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "matteo_account"
+      ],
+      "discovery": "Matteo recalls the same departure and familiar approach. He cannot explain the changed lantern and wants to contact his household.",
+      "npc": "matteo"
+    },
+    {
+      "id": "meet_keeper",
+      "label": "Speak with the keeper at the cottage",
+      "location": "Station Cottage",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "keeper_met"
+      ],
+      "discovery": "The keeper resembles your uncle and introduces himself as Alistair Ward. He does not recognize you or claim your family history.",
+      "npc": "keeper"
+    },
+    {
+      "id": "compare_letter",
+      "label": "Show Ward your uncle's letter and ask about its dates",
+      "location": "Station Cottage",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "keeper_discrepancy"
+      ],
+      "discovery": "Ward says the signature resembles his own but the appointment named in the letter is not one he arranged. He reports having held this station throughout that period.",
+      "npc": "keeper",
+      "requires_flags": [
+        "keeper_met"
+      ]
+    },
+    {
+      "id": "ask_ward_personal_history",
+      "label": "Ask Ward about his own recollections of the spring appointment",
+      "location": "Station Cottage",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "ward_personal_account"
+      ],
+      "discovery": "Ward recalls spending that spring at the station, repairing storm-damaged shutters with a neighboring keeper. He remembers no appointment for you. He offers to listen if you wish to explain why the letter matters, but cannot speak for the man you remember.",
+      "npc": "keeper",
+      "requires_flags": [
+        "keeper_discrepancy"
+      ]
+    },
+    {
+      "id": "request_register",
+      "label": "Ask the clerk to consult the local station register",
+      "location": "Harbor Office",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "register_discrepancy"
+      ],
+      "discovery": "The clerk shows a station register recording Ward's uninterrupted appointment. It contradicts your letter, but does not alone establish why.",
+      "npc": "clerk"
+    },
+    {
+      "id": "compare_records",
+      "label": "Compare your log, the letter and the local record",
+      "location": "Harbor Office",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "displacement_hypothesis"
+      ],
+      "discovery": "The independent discrepancies resist a simple navigational explanation. A different history is a possible hypothesis; the transport process and means of return remain unknown.",
+      "requires_flags": [
+        "light_discrepancy",
+        "keeper_discrepancy",
+        "register_discrepancy"
+      ],
+      "test": {
+        "attribute": "INT",
+        "skill": "Reasoning",
+        "tn": 7,
+        "significance": "important",
+        "decision": false
+      },
+      "failure_observation": "You cannot yet reconcile the records; the original observations remain."
+    },
+    {
+      "id": "arrange_matteo_contact",
+      "label": "Ask Matteo whether he wants help arranging local inquiries",
+      "location": "Landing",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "contact_arranged"
+      ],
+      "discovery": "Matteo agrees to a joint inquiry about his household. No message to the origin Frame or household reunion is established.",
+      "npc": "matteo",
+      "requires_flags": [
+        "matteo_account"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "failure_observation": "Matteo prefers to pursue his own inquiries."
+    },
+    {
+      "id": "request_local_shelter",
+      "label": "Ask Ward about a place to remain temporarily",
+      "location": "Station Cottage",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "shelter_agreed"
+      ],
+      "discovery": "Ward offers temporary permission to remain in a dry room at the station. He has not accepted your account as proven or promised permanent lodging.",
+      "npc": "keeper",
+      "requires_flags": [
+        "keeper_met"
+      ],
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 7,
+        "significance": "important",
+        "decision": true,
+        "interaction": "ordinary"
+      },
+      "failure_observation": "Ward declines to offer lodging at present."
+    },
+    {
+      "id": "depart",
+      "label": "Conclude the immediate inquiry",
+      "location": "Harbor Office",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [],
+      "discovery": "You conclude your immediate inquiry without claiming a means of return.",
+      "terminal": true
+    },
+    {
+      "id": "observe_tender",
+      "label": "Observe the approaching tender and the shoal from the lighthouse approach",
+      "location": "Lighthouse",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "tender_risk_observed"
+      ],
+      "discovery": "The tender's intermittent appearance in the fog suggests that it is approaching the shoal. Its exact intentions are not known. A local warning may be useful.",
+      "requires_flags": [
+        "tender_approaching"
+      ],
+      "excludes_flags": [
+        "tender_grounded",
+        "tender_diverted"
+      ]
+    },
+    {
+      "id": "ask_ward_warning",
+      "label": "Ask Ward about the local warning arrangement and permission to assist",
+      "location": "Station Cottage",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "warning_authorized"
+      ],
+      "discovery": "Ward explains that the station's existing warning board is understood by this tender's crew. He authorizes you to display it from the designated shore lookout. He retains responsibility for the light.",
+      "npc": "keeper",
+      "requires_flags": [
+        "keeper_met",
+        "tender_risk_observed"
+      ],
+      "excludes_flags": [
+        "tender_grounded",
+        "tender_diverted"
+      ]
+    },
+    {
+      "id": "display_tender_warning",
+      "label": "Judge the tender's approach and display the authorized warning",
+      "location": "Lighthouse",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "tender_warning_displayed"
+      ],
+      "discovery": "You display the agreed local warning. The tender has not yet acknowledged or acted upon it.",
+      "requires_flags": [
+        "warning_authorized"
+      ],
+      "excludes_flags": [
+        "tender_grounded",
+        "tender_diverted",
+        "tender_warning_displayed"
+      ],
+      "test": {
+        "attribute": "KNO",
+        "skill": "Seafaring",
+        "tn": 7,
+        "significance": "important",
+        "decision": true
+      },
+      "failure_observation": "You have not successfully timed and displayed the agreed warning for the approaching tender. It continues its approach.",
+      "available_until": "1926-08-28T09:49:59"
+    },
+    {
+      "id": "confirm_tender_diversion",
+      "label": "Observe the tender after the warning",
+      "location": "Lighthouse",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "diversion_observed"
+      ],
+      "discovery": "The tender is now proceeding away from the shoal approach. Its later destination and safety are not established.",
+      "requires_flags": [
+        "tender_diverted"
+      ]
+    },
+    {
+      "id": "inspect_grounded_tender",
+      "label": "Observe the stopped tender from the shore lookout",
+      "location": "Lighthouse",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "grounding_observed"
+      ],
+      "discovery": "The tender remains aground at the shoal. From this position you cannot determine whether anyone is injured or whether assistance has already been requested.",
+      "requires_flags": [
+        "tender_grounded"
+      ]
+    },
+    {
+      "id": "request_tender_assistance",
+      "label": "Report the grounding and ask Bell to seek local assistance",
+      "location": "Harbor Office",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "assistance_requested"
+      ],
+      "discovery": "Bell accepts the report and agrees to send a local request for assistance. No rescue or dispatch is confirmed.",
+      "npc": "clerk",
+      "requires_flags": [
+        "grounding_observed"
+      ]
+    },
+    {
+      "id": "confirm_assistance_receipt",
+      "label": "Ask Bell whether the assistance request was received",
+      "location": "Harbor Office",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "assistance_receipt_confirmed"
+      ],
+      "discovery": "Bell confirms that a local boat operator acknowledged the request. She has no confirmation of departure or rescue.",
+      "npc": "clerk",
+      "requires_flags": [
+        "assistance_received"
+      ]
+    },
+    {
+      "id": "ask_matteo_household",
+      "label": "Ask Matteo whom he hopes to contact",
+      "location": "Landing",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "household_account"
+      ],
+      "discovery": "Matteo names his wife Teresa and daughter Lucia and gives their remembered address. He wants to know whether a local message can reach them.",
+      "npc": "matteo",
+      "requires_flags": [
+        "matteo_account"
+      ]
+    },
+    {
+      "id": "submit_household_inquiry",
+      "label": "With Matteo's agreement, ask Bell to inquire about his remembered address",
+      "location": "Harbor Office",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "household_inquiry_sent"
+      ],
+      "discovery": "Bell accepts the address and sends a local inquiry. She records the family's names as supplied by Matteo, not as verified identities.",
+      "npc": "clerk",
+      "requires_flags": [
+        "household_account",
+        "contact_arranged"
+      ]
+    },
+    {
+      "id": "read_household_reply",
+      "label": "Ask Bell for the local address reply",
+      "location": "Harbor Office",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "household_reply_read"
+      ],
+      "discovery": "Bell shows the reply: a different household is reported at the remembered address, with no matching names in the consulted record. The reply concerns this locality only and does not establish what happened to Teresa or Lucia.",
+      "npc": "clerk",
+      "requires_flags": [
+        "household_reply_received"
+      ]
+    },
+    {
+      "id": "share_household_reply_landing",
+      "label": "Tell Matteo what the local reply actually says",
+      "location": "Landing",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "matteo_reply_shared"
+      ],
+      "discovery": "You relay the limited local reply to Matteo. He has heard the reported discrepancy; his interpretation, feelings and next decision remain his own.",
+      "npc": "matteo",
+      "requires_flags": [
+        "household_reply_read"
+      ],
+      "excludes_flags": [
+        "matteo_reply_shared"
+      ]
+    },
+    {
+      "id": "share_household_reply_office",
+      "label": "Tell Matteo what the local reply actually says",
+      "location": "Harbor Office",
+      "minutes": 10,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "matteo_reply_shared"
+      ],
+      "discovery": "You relay the limited local reply to Matteo. He has heard the reported discrepancy; his interpretation, feelings and next decision remain his own.",
+      "npc": "matteo",
+      "requires_flags": [
+        "household_reply_read"
+      ],
+      "excludes_flags": [
+        "matteo_reply_shared"
+      ]
+    },
+    {
+      "id": "meet_matteo_office",
+      "label": "Speak with Matteo at the harbor office",
+      "location": "Harbor Office",
+      "minutes": 5,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "matteo_office_met"
+      ],
+      "discovery": "Matteo is present at the harbor office. His arrival does not establish any reply, reunion or agreement.",
+      "npc": "matteo"
+    },
+    {
+      "id": "record_displaced_account",
+      "label": "Ask Bell to preserve your account as an unverified statement",
+      "location": "Harbor Office",
+      "minutes": 15,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "account_recorded"
+      ],
+      "discovery": "Bell records your account and the discrepancy you describe as an unverified statement. It is neither a certified identity nor an official finding of wrongdoing or displacement.",
+      "npc": "clerk",
+      "requires_any_flags": [
+        "light_discrepancy",
+        "keeper_discrepancy",
+        "register_discrepancy",
+        "household_reply_read"
+      ]
+    },
+    {
+      "id": "meet_counterpart",
+      "label": "Introduce yourself to the lighthouse assistant",
+      "location": "Landing",
+      "npc": "counterpart",
+      "minutes": 5,
+      "interval_seconds": 600,
+      "activity": "active",
+      "grant": [
+        "counterpart_met"
+      ],
+      "discovery": "The assistant says he works under Ward and has his own local employment and home. He asks about the resemblance but does not claim your history or possessions."
+    }
+  ],
+  "events": [
+    {
+      "id": "tender_approach",
+      "at": "1926-08-28T09:00:00",
+      "grant": [
+        "tender_approaching"
+      ],
+      "locations": [
+        "Lighthouse",
+        "Landing"
+      ],
+      "observation": "A bank of fog drifts across the channel. A supply tender appears briefly beyond it, moving toward the shoal approach."
+    }
+  ],
+  "ending_text": {
+    "depart": "You conclude your immediate inquiry at the harbor. What you have established remains established; your future and access to home are unresolved.",
+    "limit": "The day ends. Your established observations and arrangements remain; return is unresolved."
+  },
+  "ending_flags": {
+    "light_discrepancy": "light_discrepancy",
+    "matteo_account": "matteo_account",
+    "keeper_discrepancy": "keeper_discrepancy",
+    "register_discrepancy": "register_discrepancy",
+    "displacement_hypothesis": "displacement_hypothesis",
+    "contact_arranged": "contact_arranged",
+    "shelter_agreed": "shelter_agreed",
+    "tender_risk_observed": "tender_risk_observed",
+    "warning_authorized": "warning_authorized",
+    "tender_warning_displayed": "tender_warning_displayed",
+    "diversion_observed": "diversion_observed",
+    "grounding_observed": "grounding_observed",
+    "assistance_requested": "assistance_requested",
+    "assistance_receipt_confirmed": "assistance_receipt_confirmed",
+    "household_account": "household_account",
+    "household_inquiry_sent": "household_inquiry_sent",
+    "household_reply_read": "household_reply_read",
+    "matteo_reply_shared": "matteo_reply_shared",
+    "matteo_office_met": "matteo_office_met",
+    "account_recorded": "account_recorded",
+    "ward_personal_account": "ward_personal_account",
+    "counterpart_met": "counterpart_met"
+  },
+  "spatial": {
+    "zones": {
+      "coast": {}
+    },
+    "nodes": {
+      "Landing": {
+        "zone": "coast"
+      },
+      "Lighthouse": {
+        "zone": "coast"
+      },
+      "Station Cottage": {
+        "zone": "coast"
+      },
+      "Harbor Office": {
+        "zone": "coast"
+      }
+    },
+    "edges": [
+      {
+        "from": "Landing",
+        "to": "Lighthouse",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Lighthouse",
+        "to": "Landing",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Lighthouse",
+        "to": "Station Cottage",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Station Cottage",
+        "to": "Lighthouse",
+        "minutes": 5,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Landing",
+        "to": "Harbor Office",
+        "minutes": 20,
+        "terrain": "Clear"
+      },
+      {
+        "from": "Harbor Office",
+        "to": "Landing",
+        "minutes": 20,
+        "terrain": "Clear"
+      }
+    ],
+    "provenance": "Provisional authored abstract topology; not a survey of Ram Island.",
+    "sequential_travel": true
+  },
+  "activity": {
+    "initial_awake_seconds": 0,
+    "sleep_location": "Landing",
+    "sleep_cost_cents": 0
+  },
+  "bounded_waiting": [
+    10,
+    30,
+    60,
+    120
+  ],
+  "player_dice_allocation": true,
+  "automatic_emphasis": false,
+  "voluntary_emphasis": true,
+  "pending_morale_choice": true,
+  "drama_dice": true,
+  "demeanor": true,
+  "epistemic_dialogue": true,
+  "dialogue_requires_encounter": true,
+  "relational_continuity": true,
+  "interpersonal_duress": {
+    "stress_awards": {
+      "minor": 1,
+      "significant": 3,
+      "severe": 6
+    }
+  },
+  "scene": {
+    "locations": {
+      "Landing": "The skiff is moored at dry steps; the unfamiliar lantern is visible.",
+      "Lighthouse": "The tower can be viewed from its public approach. The station's shore lookout is accessible only with Ward's permission.",
+      "Station Cottage": "The destination keeper occupies this dwelling.",
+      "Harbor Office": "A public counter provides ordinary local record access by request. The clerk can arrange a local request for assistance, not command a rescue. Bell can record an unverified account and seek a local address reply."
+    },
+    "pressure": [],
+    "initial_frame": "arrival",
+    "frames": {
+      "arrival": {
+        "locations": [
+          "Landing",
+          "Lighthouse",
+          "Station Cottage",
+          "Harbor Office"
+        ],
+        "background": "An unfamiliar version of a remembered coast."
+      }
+    }
+  },
+  "pacing": {
+    "target_spotlights": 12
+  },
+  "gm_proposals": {},
+  "mystery_graph": {
+    "version": 1,
+    "threads": {
+      "displacement": {
+        "question": "Why do remembered and local records disagree?",
+        "depth": "technological",
+        "evidence": [
+          "light_discrepancy",
+          "matteo_account",
+          "keeper_discrepancy",
+          "register_discrepancy",
+          "displacement_hypothesis",
+          "ward_personal_account"
+        ],
+        "related": [
+          "household"
+        ],
+        "clocks": [],
+        "review": "Do not identify the Shift mechanism or claim access to home from these observations. Ward is not the origin uncle; appearance is not proof of identity. Ward's optional personal account is testimony, not proof of origin history or a mandatory clue."
+      },
+      "household": {
+        "question": "Can Matteo establish contact with the people he remembers?",
+        "depth": "personal",
+        "evidence": [
+          "household_account",
+          "household_reply_read"
+        ],
+        "related": [
+          "displacement"
+        ],
+        "clocks": [
+          "household_reply"
+        ],
+        "review": "The address discrepancy is local testimony, not proof of family death, origin erasure or counterpart identity. Respect Matteo's independent interpretation and decisions."
+      }
+    }
+  },
+  "propositions": {
+    "light_discrepancy": {
+      "text": "The visible lantern arrangement differs from the keeper's carried log.",
+      "kind": "fact",
+      "flag": "light_discrepancy",
+      "initial_knowers": []
+    },
+    "matteo_account": {
+      "text": "Matteo recalls the same departure and cannot explain the changed lantern.",
+      "kind": "report",
+      "flag": "matteo_account",
+      "initial_knowers": []
+    },
+    "keeper_discrepancy": {
+      "text": "Ward denies arranging the appointment named in the carried letter.",
+      "kind": "report",
+      "flag": "keeper_discrepancy",
+      "initial_knowers": []
+    },
+    "register_discrepancy": {
+      "text": "The local register records Ward's uninterrupted appointment.",
+      "kind": "fact",
+      "flag": "register_discrepancy",
+      "initial_knowers": []
+    },
+    "displacement_hypothesis": {
+      "text": "The compared discrepancies support a provisional different-history hypothesis.",
+      "kind": "report",
+      "flag": "displacement_hypothesis",
+      "initial_knowers": []
+    },
+    "household_account": {
+      "text": "Matteo recalls Teresa and Lucia at an address on his remembered coast.",
+      "kind": "report",
+      "flag": "household_account",
+      "initial_knowers": [
+        "matteo"
+      ]
+    },
+    "household_reply_read": {
+      "text": "The local reply reports different occupants and no matching names in the consulted record.",
+      "kind": "report",
+      "flag": "household_reply_read",
+      "initial_knowers": []
+    },
+    "ward_personal_account": {
+      "text": "Ward reports a different personal recollection of the spring and no appointment for the traveler.",
+      "kind": "report",
+      "flag": "ward_personal_account",
+      "initial_knowers": []
+    }
+  },
+  "event_clocks": {
+    "tender_grounding": {
+      "name": "Tender reaches the shoal",
+      "source": "Destination tender's continued approach in worsening visibility",
+      "segments": 1,
+      "interval_seconds": 3600,
+      "requires_flags": [
+        "tender_approaching"
+      ],
+      "excludes_flags": [
+        "tender_diverted"
+      ],
+      "grant": [
+        "tender_grounded"
+      ],
+      "visibility": {
+        "locations": [
+          "Lighthouse",
+          "Landing"
+        ]
+      },
+      "observation": "The tender stops at the shoal and remains there as the fog moves past. No injury or sinking is evident from here."
+    },
+    "tender_response": {
+      "name": "Tender responds to the warning",
+      "source": "Crew recognizes the established local station warning",
+      "segments": 1,
+      "interval_seconds": 600,
+      "requires_flags": [
+        "tender_warning_displayed"
+      ],
+      "excludes_flags": [
+        "tender_grounded"
+      ],
+      "grant": [
+        "tender_diverted"
+      ],
+      "visibility": {
+        "locations": [
+          "Lighthouse",
+          "Landing"
+        ]
+      },
+      "observation": "The tender turns away from the shoal approach toward the open channel. Its later passage is not yet known."
+    },
+    "assistance_request": {
+      "name": "Local assistance request received",
+      "source": "Harbor clerk sends a bounded request to the local boat operator",
+      "segments": 1,
+      "interval_seconds": 1800,
+      "requires_flags": [
+        "assistance_requested"
+      ],
+      "grant": [
+        "assistance_received"
+      ],
+      "visibility": {
+        "locations": [
+          "Harbor Office"
+        ]
+      },
+      "observation": "The clerk receives acknowledgment that the request reached a local boat operator. No departure or rescue is confirmed."
+    },
+    "household_reply": {
+      "name": "Local address reply reaches office",
+      "source": "Ordinary local inquiry relayed by Bell",
+      "segments": 1,
+      "interval_seconds": 3600,
+      "requires_flags": [
+        "household_inquiry_sent"
+      ],
+      "grant": [
+        "household_reply_received"
+      ],
+      "visibility": {
+        "locations": [
+          "Harbor Office"
+        ]
+      },
+      "observation": "A reply to the address inquiry reaches Bell's office. Its contents have not yet been requested or shared."
+    }
+  },
+  "fear_cascades": {
+    "version": 1,
+    "nodes": {
+      "tender_grounding": {
+        "domain": "institution",
+        "actor": "Destination tender crew",
+        "basis": "Established approach, shoal and declining visibility; one-hour provisional local event",
+        "gm_review": "Grounding only. Do not infer casualties, boat loss, helplessness or a rescue requirement. A timely acknowledged warning blocks this episode."
+      },
+      "tender_response": {
+        "domain": "institution",
+        "actor": "Destination tender crew",
+        "basis": "Actual authorized station warning displayed while the tender approaches",
+        "gm_review": "Response is a bounded change of course, not proof of safe passage or a new route home. Grounding precludes this preventive response."
+      },
+      "assistance_request": {
+        "domain": "disclosure",
+        "actor": "Nora Bell to local boat operator",
+        "basis": "Clerk agrees to relay an actual grounding report and requests assistance",
+        "gm_review": "Receipt only. No boat dispatched, crew consent, rescue, arrival or automatic wider knowledge."
+      },
+      "household_reply": {
+        "domain": "disclosure",
+        "actor": "Local message recipient and Nora Bell",
+        "basis": "Matteo's voluntary joint inquiry and actual address request",
+        "gm_review": "Only the reply's receipt is established by the clock. Read and communicate separately. No origin communication, proof of loss, automatic knowledge or emotional change."
+      }
+    }
+  },
+  "npc_temporal": {
+    "initial_awake_seconds": {
+      "matteo": 0,
+      "keeper": 0,
+      "clerk": 0,
+      "counterpart": 0
+    }
+  },
+  "npc_travel": true,
+  "narrative_establishment": true,
+  "npc_objective_continuity": true
+}

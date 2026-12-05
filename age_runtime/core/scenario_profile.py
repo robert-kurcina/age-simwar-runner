@@ -47,7 +47,9 @@ def profile(campaign_id, scenario_id):
             if status == "trial":
                 rules = read(path.parent / entry["rules"])
                 result["duration"] = {"clock": "action-dependent",
-                                      **({"target_spotlights": rules["pacing"]["target_spotlights"],
+                                      **({"completion_query": "Ask AGE whether the Adventure is done."}
+                                         if entry.get("private_pacing") is True else
+                                         {"target_spotlights": rules["pacing"]["target_spotlights"],
                                           "spotlight_budget_advisory": True} if "pacing" in rules
                                          else {"max_turns": rules["max_turns"]}),
                                       "start": rules["start"], "end": rules["end"]}
