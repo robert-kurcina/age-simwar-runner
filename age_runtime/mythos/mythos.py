@@ -2160,7 +2160,15 @@ def gm_context(state, *, compact=False):
             "Morale: native kind/trigger; certain: exposure only. "
             "Declare perceivable stakes and obtain actual player intent/allocation before execution; "
             "explicit dice including zero when eligible. One adjudication per fact. "
-            "Use Hybrid Combat for pivotal strikes or Damage. Commit supported resolved consequences; identify any missing native effect explicitly. "
+            "Default to Narrative Combat: meaningful objective, actual opposing actors who can reach it, "
+            "one shared approximate Beat duration and the PC's applicable Test. When an NPC initiates an Action, "
+            "the PC remains Active for the Narrative Test as Defender/Target; NPC opposition adjusts TN=7 "
+            "using applicable signed DMs and dice conversion (extra Base/Bonus +3, Penalty -3). "
+            "Use narrative=true and a source-reviewed TN for ad hoc objective Tests; PC penalties are converted natively. "
+            "Do not charge those NPC or PC modifiers twice or roll an additional NPC Test. "
+            "Zoom to Hybrid only for pivotal precise strikes, Damage, Reacts or movement, then resume Beats. "
+            "A failed defense is not automatically an exact Hit or Damage. Commit supported resolved consequences; "
+            "identify missing native authority explicitly; the ordinary Damage arithmetic helper is not a gameplay operation. "
             "Inspect actual result and interruptions; see GM protocol."
         )
     if rules.get("narrative_establishment") and not state["ending"]:
