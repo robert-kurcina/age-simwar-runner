@@ -69,7 +69,6 @@ def prepare(checkpoint, *, policy="ordinary", sidecar=None, trigger="periodic", 
     return {"preface": "\n\n".join(parts) or None, "provocation": provocation}
 
 
-
 def dispatch(checkpoint, messages, send, *, policy="ordinary", sidecar=None):
     """Trusted host: prepare and send one GM creative exchange.
 
