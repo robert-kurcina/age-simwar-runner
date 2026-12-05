@@ -91,6 +91,10 @@ class NPCMoraleTests(unittest.TestCase):
                 self.assertEqual(receipt["lost_actions"], expected if context == "combat" else 0)
                 self.assertEqual(receipt["idle_combat_turns"], expected if context == "safety" else 0)
                 self.assertFalse(receipt["initiative_handoff_due"])
+                if context == "safety":
+                    self.assertEqual(npc_morale.idle_seconds_remaining(result, mythos.load(SID)[1], NPC), expected * 10)
+                    with self.assertRaisesRegex(ValueError, "Shock idle interval"):
+                        mythos.establish_step(result, WORK)
                 mythos.verify(result)
                 break
             else:
