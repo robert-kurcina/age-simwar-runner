@@ -36,12 +36,25 @@ def interrupted_now(state, rules, nid):
                for event in state["npcs"][nid].get("morale", {}).get("events", []))
 
 
+def idle_seconds_remaining(state, rules, nid):
+    if not enabled(rules):
+        return 0
+    now = datetime.fromisoformat(state["time"])
+    return max([0] + [
+        10 * event["idle_combat_turns"] - int((now - datetime.fromisoformat(event["at"])).total_seconds())
+        for event in state["npcs"][nid].get("morale", {}).get("events", [])
+        if event.get("authority") == POLICY and event["idle_combat_turns"]
+    ])
+
+
 def require_new_work(state, rules, nid):
     # No new work at the same committed boundary following a lost Action.
     # This does not block speech, being targeted, or a retreat. Exact
     # Initiative handoff and subsequent lost Actions remain GM authority.
     if interrupted_now(state, rules, nid):
         raise ValueError("NPC lost Action: resolve actual Initiative handoff before new work")
+    if idle_seconds_remaining(state, rules, nid):
+        raise ValueError("NPC Shock idle interval not elapsed")
 
 
 def record(state, rules, request, npc_available, text):
@@ -125,6 +138,7 @@ def projection(state, rules):
     if not enabled(rules):
         return None
     return {nid: {"fear": npc["morale"]["fear"], "stress": npc["concerns"]["stress"],
-                  "latest": event, "new_work_blocked_at_boundary": interrupted_now(state, rules, nid)}
+                  "latest": event, "new_work_blocked_at_boundary": interrupted_now(state, rules, nid),
+                  "shock_idle_seconds_remaining": idle_seconds_remaining(state, rules, nid)}
             for nid, npc in state["npcs"].items()
             if (event := latest(state, nid)) is not None and npc["location"] == state["location"]}
