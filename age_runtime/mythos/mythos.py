@@ -82,6 +82,12 @@ def _load_catalog(sid):
         # The advisory allocation belongs exclusively to the private SQLite control plane.
         # Retain legacy source files; only the new catalog variants resolve without a target.
         rules["pacing"] = {"private": True}
+        # Legacy authored guidance also contained an explicit allocation.
+        guidance = story.get("dramatic_guidance", {})
+        if isinstance(guidance.get("pivoton"), str):
+            import re
+            guidance["pivoton"] = re.sub(r"^\d+ advisory Spotlights; earned early closure allowed\. ",
+                "Earned closure allowed. Ask AGE whether the Adventure is done. ", guidance["pivoton"])
     if "story_horizon" in entry:
         # Reviewed catalog-only profile; no live clock or source mutation.
         horizon = entry["story_horizon"]
