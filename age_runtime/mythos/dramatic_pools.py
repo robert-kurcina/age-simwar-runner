@@ -28,6 +28,8 @@ MANIFESTS = {
 }
 PROFILES = {
     'ram-island-revised-s24-dxd-responsive': 'ram-island',
+    'ram-island-revised-dxd-private-pacing': 'ram-island',
+    'ram-island-fertile-dxd-private-pacing': 'ram-island',
     'castine-revised-s24-dxd-responsive': 'castine',
     'last-dry-road-s24-dxd-responsive': 'last-dry-road',
     'last-dry-road-relief-s24-dxd-responsive': 'last-dry-road',
@@ -45,7 +47,10 @@ MAJOR_ROSTERS = {
 
 
 def major_ids(scenario):
-    return set(MAJOR_ROSTERS.get(PROFILES.get(scenario), ()))
+    roster = set(MAJOR_ROSTERS.get(PROFILES.get(scenario), ()))
+    if scenario == 'ram-island-fertile-dxd-private-pacing':
+        roster.add('counterpart')
+    return roster
 
 
 def manifest_for(scenario):
