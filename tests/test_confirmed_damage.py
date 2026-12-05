@@ -43,6 +43,8 @@ class ConfirmedDamageTests(unittest.TestCase):
                              receipt["allocation"]["remaining_hitpoints"])
             self.assertEqual(result["dxd"]["injury"]["injury"],
                              receipt["allocation"]["bodypoint_loss"])
+            self.assertEqual(result["dxd"]["concerns"]["weariness"],
+                             before["dxd"]["concerns"]["weariness"] + int(receipt["allocation"]["bodypoint_loss"] > 0))
             self.assertEqual(state, before)
             self.assertEqual(result["dxd"]["favor"], state["dxd"]["favor"])
             mythos.verify(result)
