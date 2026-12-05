@@ -5,6 +5,7 @@ and eligible seeds. Only offer() is intended for the GM-facing adapter. Never
 expose the database, provisioning calls or eligibility lists to that adapter.
 """
 import hashlib
+import json
 import re
 import sqlite3
 from contextlib import contextmanager
@@ -83,10 +84,50 @@ def _transaction(path, existing=None):
 
 def initialize(path, session, seed, markdown, pool):
     """Host only: create a session-private database, never overwrite one."""
+    _initialize_rows(path, session, seed, contextual_seeds(markdown, pool), _digest(markdown))
+
+
+def initialize_mixed(path, session, seed, sources, manifest):
+    """Host only: import explicitly approved IDs from reviewed source pools."""
+    if set(manifest) != {'version', 'scenario', 'layers'}:
+        raise ValueError('invalid shared pool manifest')
+    _string(manifest['version'], 'manifest version')
+    _string(manifest['scenario'], 'manifest scenario')
+    layers = manifest['layers']
+    if not isinstance(layers, dict) or not layers or set(layers) - {'universal', 'genre', 'campaign', 'scenario'}:
+        raise ValueError('invalid pool layers')
+    approved = []
+    for ids in layers.values():
+        if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
+            raise ValueError('invalid approved IDs')
+        approved.extend(ids)
+    if not approved or len(set(approved)) != len(approved):
+        raise ValueError('empty or duplicate approved IDs')
+    catalog = {}
+    source_pins = {}
+    for name, markdown in sorted(sources.items()):
+        _string(name, 'source name')
+        source_pins[name] = hashlib.sha256(markdown.encode('utf-8')).hexdigest()
+        prefixes = set(re.findall(r'^\| ([UWTB])\d{2} \|', markdown, re.M))
+        if not prefixes:
+            raise ValueError('source has no contextual rows')
+        for pool in sorted(prefixes):
+            for row in contextual_seeds(markdown, pool):
+                if row[0] in catalog:
+                    raise ValueError('duplicate source seed ID')
+                catalog[row[0]] = row
+    if set(approved) - catalog.keys():
+        raise ValueError('approved ID missing from sources')
+    descriptor = json.dumps({'manifest': manifest, 'sources': source_pins}, sort_keys=True,
+                            separators=(',', ':'), ensure_ascii=False)
+    _initialize_rows(path, session, seed, [catalog[i] for i in sorted(approved)],
+                     _digest(descriptor), descriptor=descriptor)
+
+
+def _initialize_rows(path, session, seed, rows, source, *, descriptor=None):
     _string(session, 'session')
     if type(seed) is not int:
         raise ValueError('seed must be an integer')
-    rows = contextual_seeds(markdown, pool)
     path = Path(path)
     path.touch(mode=0o600, exist_ok=False)
     try:
@@ -96,8 +137,11 @@ def initialize(path, session, seed, markdown, pool):
                 if statement.strip():
                     db.execute(statement)
             db.execute('INSERT INTO meta(session,seed,source) VALUES (?,?,?)',
-                       (session, str(seed), _digest(markdown)))
+                       (session, str(seed), source))
             db.executemany('INSERT INTO seeds VALUES (?,?,?,?)', rows)
+            if descriptor is not None:
+                db.execute('CREATE TABLE import_manifest (descriptor TEXT NOT NULL)')
+                db.execute('INSERT INTO import_manifest VALUES (?)', (descriptor,))
     except BaseException:
         path.unlink(missing_ok=True)
         raise

@@ -92,5 +92,41 @@ class NativeDramaticControlTests(unittest.TestCase):
                 self.assertEqual(checkpoint.read_bytes(), raw)
 
 
+
+    def test_shared_scenario_pool_provisioning(self):
+        from age_runtime.mythos import dramatic_pools as pools
+
+        sources = pools.load_sources(control.ROOT / "docs")
+        for sid in pools.PROFILES:
+            with self.subTest(scenario=sid), tempfile.TemporaryDirectory() as directory:
+                checkpoint = Path(directory) / "session.json"
+                sidecar = Path(directory) / "private.sqlite"
+                mythos.start(sid, checkpoint, 41)
+                state, rules, _ = control._snapshot(checkpoint)
+                manifest = pools.manifest_for(sid)
+                ids = sorted(i for layer in manifest["layers"].values() for i in layer)
+                roster = pools.major_ids(sid)
+                self.assertTrue(roster <= set(state["npcs"]))
+                # All approved candidates for a synthetic import fixture only.
+                review = {actor: ids for actor in roster | {"pc"}}
+                before = checkpoint.read_bytes()
+                self.assertEqual(control.provision(checkpoint, sidecar, review), {})
+                with sqlite3.connect(sidecar) as db:
+                    self.assertEqual(db.execute("SELECT id FROM seeds ORDER BY id").fetchall(),
+                                     [(i,) for i in ids])
+                    expected = {r[0]: r for markdown in sources.values()
+                                for prefix in ("U", "W", "T", "B")
+                                if any(line.startswith("| " + prefix) for line in markdown.splitlines())
+                                for r in dramatic_hooks.contextual_seeds(markdown, prefix)}
+                    self.assertEqual(db.execute("SELECT id,scope,emphasis,text FROM seeds ORDER BY id").fetchall(),
+                                     [expected[i] for i in ids])
+                    self.assertEqual(dict(db.execute("SELECT actor,count(*) FROM hooks GROUP BY actor")),
+                                     {"pc": 3, **{a: 1 for a in roster}})
+                event = control.gm_offer(checkpoint, sidecar, "request", actor="pc")
+                self.assertEqual(set(event), {"offer_id", "actor", "event", "scope"})
+                self.assertEqual(event, control.gm_offer(checkpoint, sidecar, "request"))
+                self.assertEqual(checkpoint.read_bytes(), before)
+
+
 if __name__ == "__main__":
     unittest.main()

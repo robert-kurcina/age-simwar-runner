@@ -7,7 +7,7 @@ checkpoint writes. No new authority over world state or native mechanics.
 from pathlib import Path
 
 from age_runtime.core import dxd_injury
-from age_runtime.mythos import admission, dramatic_hooks as hooks, mythos
+from age_runtime.mythos import admission, dramatic_hooks as hooks, dramatic_pools, mythos
 
 ROOT = Path(__file__).resolve().parents[2]
 TABLE = ROOT / "docs/narrative-v15-fear-contextual-events.md"
@@ -37,8 +37,8 @@ def _snapshot(checkpoint):
     with admission.bind(state["scenario"]):
         mythos.verify(state)
         _, rules = mythos.load(state["scenario"])
-    if state["scenario"] not in POOLS or "pacing" not in state:
-        raise ValueError("unsupported dramatic hook scenario")
+    if "pacing" not in state:
+        raise ValueError("native narrative pacing required")
     return state, rules, mythos.digest(state)
 
 
@@ -63,7 +63,8 @@ def _facts(state):
 def _actor_snapshot(state, rules, reviewed, inactive):
     # A temporarily sleeping, absent or injured actor may still have a hook.
     # Death is native; departure/retirement needs explicit facilitator review.
-    major = set(rules["crucible_drives"]) & set(state["npcs"])
+    major = (set(rules.get("crucible_drives", {})) |
+             dramatic_pools.major_ids(state["scenario"])) & set(state["npcs"])
     alive = {actor for actor in major if not (
         state["npcs"][actor].get("injury") and
         dxd_injury.projection(state["npcs"][actor]["injury"])["status"] == "dead")}
@@ -104,8 +105,13 @@ def provision(checkpoint, sidecar, reviewed, *, inactive=None):
     session = _identity(checkpoint, state)
     if Path(sidecar).resolve() == Path(checkpoint).resolve():
         raise ValueError("checkpoint cannot be the private sidecar")
-    table, pool = table_for(state["scenario"])
-    hooks.initialize(sidecar, session, state["seed"], table.read_text(encoding="utf-8"), pool)
+    if state["scenario"] in dramatic_pools.PROFILES:
+        hooks.initialize_mixed(sidecar, session, state["seed"],
+                               dramatic_pools.load_sources(ROOT / "docs"),
+                               dramatic_pools.manifest_for(state["scenario"]))
+    else:
+        table, pool = table_for(state["scenario"])
+        hooks.initialize(sidecar, session, state["seed"], table.read_text(encoding="utf-8"), pool)
     try:
         with hooks._transaction(sidecar) as db:
             db.execute("""CREATE TABLE native_binding (history_length INTEGER NOT NULL,
