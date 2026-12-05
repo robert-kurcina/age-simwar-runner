@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from age_runtime.core.scenario_profile import profile
+from age_runtime.core import dxd_character
 from age_runtime.mythos import (mythos, dramatic_pools, dramatic_control,
                                 private_pacing, creative_exchange)
 
@@ -14,6 +15,16 @@ LEGACY = "ram-island-revised-s24-dxd-responsive"
 
 
 class RamIslandFertilityTests(unittest.TestCase):
+    def test_counterpart_affinity_matches_original_service_rolls(self):
+        _, rules = mythos.load(FERTILE)
+        body = rules["dxd"]["body_profiles"]["counterpart"]
+        rolls = body["attribute_rolls"]
+        self.assertEqual(body["affinity"], "KNO")
+        self.assertEqual(rolls[body["affinity"]],
+                         max(rolls[k] for k in dxd_character.CRITICAL[body["trade"]]))
+        dxd_character.derive(rules["dxd"]["npc_attributes"]["counterpart"], body,
+                             affinity_optional=True)
+
     def test_matched_native_baselines_and_counterpart(self):
         old_story, old_rules = mythos.load(CONTROL)
         legacy_story, legacy_rules = mythos.load(LEGACY)
