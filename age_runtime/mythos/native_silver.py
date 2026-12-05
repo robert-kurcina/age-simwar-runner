@@ -35,7 +35,7 @@ def settle(state, rules, request, npc_available):
             or request["kind"] not in ("receipt", "expense", "purchase")
             or ("object" in request) != (request["kind"] == "purchase")
             or not isinstance(request["id"], str)
-            or not re.fullmatch(r"txn:[a-z][a-z0-9_]{0,63}", request["id"])
+            or not re.fullmatch(r"txn:[a-z][a-z0-9_-]{0,63}", request["id"])
             or not isinstance(request["fact"], str)
             or type(request["silver"]) is not int or request["silver"] <= 0):
         raise ValueError("invalid reviewed silver settlement")
