@@ -40,6 +40,17 @@
       "designation": "Prospective bounded diagnostic: Favor Emiction, voluntary professional Hook, cumulative Injury; not an extended Corom Campaign",
       "injury_accounting": "cumulative_v1",
       "private_pacing": true
+    },
+    {
+      "id": "seal-beneath-city-dxd-session-qualification",
+      "title": "The Seal Beneath the City — game-session qualification",
+      "file": "seal-beneath-city.json",
+      "rules": "seal-beneath-city-dxd-qualification.json",
+      "status": "trial",
+      "designation": "Prospective ordinary PC session resource diagnostic; bounded original Seal, not extended Corom",
+      "injury_accounting": "cumulative_v1",
+      "private_pacing": true,
+      "session_resource_policy": "ordinary_sarna_len_pc_v1"
     }
   ]
 }
