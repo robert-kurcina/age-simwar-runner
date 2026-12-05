@@ -3,6 +3,7 @@ import copy
 import sqlite3
 import tempfile
 import unittest
+from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
 
@@ -13,12 +14,14 @@ class PrivatePacingTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
+        contexts = ExitStack()
+        self.addCleanup(contexts.close)
         self.checkpoint = Path(self.tmp.name) / "session.json"
         self.db = Path(self.tmp.name) / "duration.sqlite"
         self.state = {"scenario": "the-unflooded-dxd-private-pacing", "source": "source", "seed": 7,
                       "pacing": {"private": True, "spotlights": []}, "ending": None,
                       "history": [], "dxd": {"memory_edits": []}}
-        self.enterContext(patch.object(pacing.native, "_snapshot", side_effect=self.snapshot))
+        contexts.enter_context(patch.object(pacing.native, "_snapshot", side_effect=self.snapshot))
 
     def snapshot(self, _path):
         state = copy.deepcopy(self.state)

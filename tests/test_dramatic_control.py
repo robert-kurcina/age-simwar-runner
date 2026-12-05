@@ -3,6 +3,7 @@ import copy
 import sqlite3
 import tempfile
 import unittest
+from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
 
@@ -17,18 +18,20 @@ class DramaticControlTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
+        contexts = ExitStack()
+        self.addCleanup(contexts.close)
         root = Path(self.tmp.name)
         self.checkpoint = root / 'session.json'
         self.sidecar = root / 'private.sqlite'
         table = root / 'table.md'
         table.write_text(TABLE, encoding='utf-8')
-        self.enterContext(patch.object(control, 'TABLE', table))
+        contexts.enter_context(patch.object(control, 'TABLE', table))
         self.state = {'scenario': 'the-unflooded-dxd-trial', 'source': 'source', 'seed': 19,
                       'history': [], 'dxd': {'memory_edits': []}, 'ending': None,
                       'pacing': {'spotlights': []}, 'npcs': {'a': {}, 'b': {}}}
         self.rules = {'crucible_drives': {'a': {}, 'b': {}}}
         self.reviewed = {a: POOL for a in ('pc', 'a', 'b')}
-        self.enterContext(patch.object(control, '_snapshot', side_effect=self.snapshot))
+        contexts.enter_context(patch.object(control, '_snapshot', side_effect=self.snapshot))
 
     def snapshot(self, _path):
         state = copy.deepcopy(self.state)
