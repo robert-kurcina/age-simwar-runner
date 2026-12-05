@@ -76,6 +76,12 @@ def _load_catalog(sid):
         if type(target) is not int or target not in pacing.RECOMMENDED_BUDGETS or "pacing" not in rules:
             raise ValueError("invalid reviewed Spotlight target")
         rules["pacing"]["target_spotlights"] = target
+    if "private_pacing" in entry:
+        if entry["private_pacing"] is not True or "pacing" not in rules or "spotlight_target" in entry:
+            raise ValueError("invalid private pacing profile")
+        # The advisory allocation belongs exclusively to the private SQLite control plane.
+        # Retain legacy source files; only the new catalog variants resolve without a target.
+        rules["pacing"] = {"private": True}
     if "story_horizon" in entry:
         # Reviewed catalog-only profile; no live clock or source mutation.
         horizon = entry["story_horizon"]
