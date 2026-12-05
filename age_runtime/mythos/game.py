@@ -85,6 +85,9 @@ def main():
     dramatic.add_argument("--trigger", choices=("periodic", "predicament-resolved",
                           "actor-relevant", "transition", "request"), default="periodic")
     dramatic.add_argument("--actor")
+    completion = sub.add_parser("pacing-status", help="Ask whether the Adventure is done")
+    completion.add_argument("session", type=Path)
+    completion.add_argument("database", type=Path)
     propose = sub.add_parser("propose")
     propose.add_argument("session", type=Path)
     propose.add_argument("action")
@@ -160,6 +163,13 @@ def main():
             thread=getattr(args, 'thread', None))
     elif args.command == "gm":
         result = mythos.inspect_gm(args.session, compact=args.compact)
+    elif args.command == "pacing-status":
+        from age_runtime.mythos import private_pacing
+        import sqlite3
+        try:
+            result = private_pacing.completion_status(args.session, args.database)
+        except (ValueError, OSError, sqlite3.Error, KeyError, TypeError):
+            p.error("completion status unavailable; facilitator review required")
     elif args.command == "dramatic-hook":
         from age_runtime.mythos import dramatic_control
         import sqlite3

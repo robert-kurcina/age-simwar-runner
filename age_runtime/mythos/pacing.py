@@ -16,7 +16,10 @@ def duration(record):
     return value if "seconds" in record else value * 60
 
 def initial(config, scene, location):
-    if config["target_spotlights"] not in BUDGETS:
+    private = config.get("private") is True
+    if private and set(config) != {"private"}:
+        raise ValueError("private pacing cannot contain a public target")
+    if not private and config["target_spotlights"] not in BUDGETS:
         raise ValueError("unsupported Spotlight budget")
     definitions = scene["frames"]
     if any(not frame["locations"] or not set(frame["locations"]) <= set(scene["locations"])
@@ -25,7 +28,8 @@ def initial(config, scene, location):
     start = scene["initial_frame"]
     if location not in definitions[start]["locations"]:
         raise ValueError("invalid initial Scene")
-    return {"target": config["target_spotlights"], "spotlights": [], "current": None,
+    return {**({"private": True} if private else {"target": config["target_spotlights"]}),
+            "spotlights": [], "current": None,
             "scene": start, "scene_changes": [], "interval_seconds": 600,
             "narrative_beats": 0}
 
@@ -151,8 +155,11 @@ def projection(state, rules):
     used = sum(x["status"] == "completed" for x in p["spotlights"])
     active = current(state)
     frame = rules["scene"]["frames"][p["scene"]]
-    return {"target_spotlights": p["target"], "completed_spotlights": used,
-            "remaining_spotlights": max(0, p["target"] - used),
+    budget = ({"completion_query": "Ask AGE whether the Adventure is done."}
+              if p.get("private") is True else
+              {"target_spotlights": p["target"], "completed_spotlights": used,
+               "remaining_spotlights": max(0, p["target"] - used)})
+    return {**budget,
             "current_spotlight": active,
             "scene": {"id": p["scene"], "background": frame["background"],
                       **({"instance":scene_instance(state)} if "drama" in state["dxd"] else {}),
