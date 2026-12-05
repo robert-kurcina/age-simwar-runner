@@ -193,6 +193,12 @@ def _load_catalog(sid):
             raise ValueError("duplicate reviewed session resource policy")
         rules["session_resource_policy"] = entry["session_resource_policy"]
         session_resources.validate(rules)
+    if "hook_policy" in entry or "ad_hoc_character_hooks" in entry:
+        if any(k in rules for k in ("hook_policy", "ad_hoc_character_hooks")):
+            raise ValueError("duplicate reviewed Hook policy")
+        rules["hook_policy"] = entry.get("hook_policy")
+        rules["ad_hoc_character_hooks"] = copy.deepcopy(entry.get("ad_hoc_character_hooks"))
+        hooks.validate_policy(rules)
     if "metaphysical_sources" in rules:
         from age_runtime.mythos import metaphysical_sources
         library_path = ROOT.parents[1] / "frameworks/mythos/fear-metaphysical-sources.json"
@@ -1182,7 +1188,7 @@ def _step(state, rules, action, proposal=None, commitment=None):
         continuity.record_refusal(state, a, state["dxd"]["tests"][-1])
     if primary_result is not None:
         if rules.get("voluntary_emphasis"):
-            hooks.record_voluntary(state, a)
+            hooks.record_voluntary(state, a, rules)
         elif rules.get("automatic_emphasis"):
             hooks.record(state, a, state["dxd"]["tests"][-1])
     if commitment is not None:
@@ -2123,6 +2129,25 @@ def gm_context(state, *, compact=False):
             "Use existing new_scene for a genuine later occurrence in the same frame; "
             "do not close the game session or reset resources merely because days passed."
         }
+    if hooks.occurrence_enabled(rules) and not state["ending"]:
+        packet["referee"]["reviewed_ad_hoc_hooks"] = {
+            key: {"fact": rules["character_hooks"][key]["fact"],
+                  "adjtn": -rules["character_hooks"][key]["dm"],
+                  "scope": copy.deepcopy(scope),
+                  "emphasis_available": not hooks.already_awarded(state, rules, key)}
+            for key, scope in rules["ad_hoc_character_hooks"].items()
+        }
+        packet["referee"]["reviewed_ad_hoc_hook_authority"] = (
+            "During an active Spotlight consider relevant recorded character facts, not only authored actions. "
+            "For an uncertain native_adjudication Test with a reviewed scope, explain a favorable Cue +1 DM "
+            "or materially adverse Character Emphasis (listed adjTN, 5/10/20 XP) as appropriate. "
+            "Obtain actual player choice; submit ad_hoc_hook with id, mode cue/emphasis, accepted true, "
+            "basis (actual PC-known relevance and choice). Do not stack both expressions or duplicate a "
+            "controlling modifier. No invented Hook ID, automatic consent or XP without a resolved Test. "
+            "Awards use actual Scene occurrence, not frame label; do not create Scenes to farm XP. "
+            "Review Drama candidates before closing the Spotlight. Other free-form character facts remain "
+            "GM guidance, not executable reviewed Hook scopes."
+        )
     if rules.get("narrative_establishment") and state["dxd"].get("activity") and not state["ending"]:
         packet["referee"]["native_adjudication_authority"] = (
             "Trusted GM narrative-request native_adjudication: current local PC-known fact, "
