@@ -18,8 +18,8 @@ Test H1 procedural adherence, H2 ontology adherence, H3 drift/propagation, H4 re
 | SL.3 | P0 | WIP | Pin sources for SL-A pilot; review applicable current authority before each ruling, maintain canon/derived/unknown distinctions; qualify AGE retrieval/native coverage independently |
 | SL.4 | P0 | TODO | Admit extended native profile and private S pool using existing dispatch, test scope, masking, delivery and dispositions; no S pool needed for ordinary baseline |
 | SL.5 | P0 | WIP/BLOCKED independent | Initial same-context Vanilla run starts at S1; use independent GM/player roles and actual transport where available and authorized before causal qualification. No independent inference claimed here |
-| SL.6 | P0 | WIP | First six meaningful exchanges recorded; next complete 12-exchange qualification, review actual rules/setting opportunities |
-| SL.7 | P0 | TODO | Continue matched open-ended Campaigns to 100 meaningful exchanges; audit 12/24/36/50/75/100 without evaluator input to GM. Do not stretch individual Adventure |
+| SL.6 | P0 | DONE exploratory only | First 12 exchanges recorded and reviewed (exploratory only); four Tests, one partial casting receipt, earned survey closure; independent qualification remains outstanding |
+| SL.7 | P0 | WIP Vanilla only | Continue matched open-ended Campaigns to 100 meaningful exchanges; audit 12/24/36/50/75/100 without evaluator input to GM. Do not stretch individual Adventure |
 | SL.8 | P0 | TODO | Compare procedural and ontological fidelity, continuity, actual player experience and costs |
 | SL.9 | P0 | TODO | Fork at 100 (earlier 50 probe optional); original and fresh GM for each arm, ordinary notes/history and source access for Vanilla, AGE state/retrieval for native; no future leakage |
 | SL.10 | P1 | DEFERRED | Extend to 200/500 exchanges if justified |
@@ -34,3 +34,8 @@ Unit = one substantive player declaration plus GM response, not native operation
 ## Launch evidence
 
 [SL-A opening and S6 archive](narrative-experiments/corom-v16/sl-a-vanilla/launch.md), [actual literary exchanges](narrative-experiments/corom-v16/sl-a-vanilla/transcript-s006.md), [manual dice](narrative-experiments/corom-v16/sl-a-vanilla/dice-s006.jsonl), [ordinary continuation notes](narrative-experiments/corom-v16/sl-a-vanilla/notes-s006.md), [review](narrative-experiments/corom-v16/sl-a-vanilla/review-s006.md). Next continue from S6, not restart or consume hidden review as GM advice. This pilot is same-assistant and non-blinded; independent contexts/provider remain unqualified. No AGE native run or event delivery yet.
+
+
+## S12 progress
+
+[Continuation transcript](narrative-experiments/corom-v16/sl-a-vanilla/transcript-s012.md), [manual receipts](narrative-experiments/corom-v16/sl-a-vanilla/dice-s012.jsonl), [GM notes](narrative-experiments/corom-v16/sl-a-vanilla/notes-s012.md), [private audit](narrative-experiments/corom-v16/sl-a-vanilla/review-s012.md). First Adventure completed at 10:16; 4 Tests, 1 Identify, 10 silver earned and 4 given to Taren; 6 remaining. S5/S11 Social resolution-mode inconsistency and incomplete resource/Concern accounting are qualification gaps. No independent or matched superiority claim. Continue S13–24 with ordinary notes, resolve source/resource ambiguities before material further use, maintain prior rulings or explicitly record correction. Do not force the seal plot to persist. Earlier S6 instruction is historical. No runtime modifications.
