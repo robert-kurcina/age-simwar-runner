@@ -245,6 +245,10 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
         known = gm_facts.projection(state, actor="pc")
         if known:
             scene_view["gm_facts"] = known if full_history else known[-12:]
+    if rules.get("silver_settlement_policy"):
+        from age_runtime.mythos import native_silver
+        if native_silver.enabled(rules):
+            scene_view["recent_silver_transactions"] = native_silver.projection(state)
     return copy.deepcopy(scene_view | {k: state[k] for k in ("scenario","time","location","turn","discoveries","observations","ending","last_result")} | {
         "inventory": [item for item in state["inventory"] if not item.startswith(("$", "Flask"))],
         "resources": state["resources"],

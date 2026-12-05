@@ -31,6 +31,31 @@ class NativeMagicFoundationTests(unittest.TestCase):
         self.assertEqual(dxd_magic.quote_use(self.pool, {}, living_cost=7,
                                              vse=True, zedsurge=4)["cellburn"], 2)
 
+    def test_d11_ordinary_flow_with_connected_dead_source(self):
+        # D11 arithmetic fixture; not an actual connected source or cast.
+        from age_runtime.core import dxd_conditions
+        attrs = dxd_character.derive(self.pc["attributes"], self.pc["body"])["attributes"]
+        concerns = dxd_conditions.initial(attrs)
+        living = {"maximum": 14, "current": 4}
+        dead = {"reviewed_store": {"maximum": 6, "current": 6}}
+        before = copy.deepcopy((living, dead, concerns))
+        result = dxd_magic.invoke_ordinary(living, dead, concerns, 0,
+            base_ap=2, spell_level=1, flow=1, living_cost=1,
+            dead_costs={"reviewed_store": 1})
+        self.assertEqual(result["payment"], {"living": 1, "dead": {"reviewed_store": 1},
+            "total": 2, "fatigue": 2, "rads": 1, "cellburn": 0})
+        self.assertEqual((result["living"]["current"], result["dead"]["reviewed_store"]["current"],
+                          result["concerns"]["fatigue"], result["rads"], result["ap"]),
+                         (3, 5, 2, 1, 1))
+        self.assertFalse(result["delay"])
+        self.assertFalse(result["effect_resolved"])
+        self.assertEqual((living, dead, concerns), before)
+        # The sources contain ten points together, but the available index is six.
+        with self.assertRaisesRegex(ValueError, "Available Mana Index"):
+            dxd_magic.quote_use(living, dead, living_cost=1,
+                                dead_costs={"reviewed_store": 6})
+        self.assertEqual((living, dead, concerns), before)
+
     def test_recovery_boundaries(self):
         pool = {"maximum": 14, "current": 1}
         self.assertEqual(dxd_magic.recovery_quote(pool, 12, 0, 599), 1)

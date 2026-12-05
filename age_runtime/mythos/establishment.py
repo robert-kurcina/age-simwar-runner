@@ -20,6 +20,9 @@ def record(state, rules, request, npc_available=None):
     if operation == "mystery":
         from age_runtime.mythos import improvisation
         return improvisation.validate_request(state, rules, payload)
+    if operation == "silver_transaction":
+        from age_runtime.mythos import native_silver
+        return native_silver.settle(state, rules, payload, npc_available)
     if operation == "pc_objective":
         return record_pc_objective(state, payload)
     if operation == "details":

@@ -60,7 +60,7 @@ class MythosTrialTests(unittest.TestCase):
                 "water-at-ediths-door",
             ],
         )
-        self.assertEqual([s["id"] for s in c["sarna-len"]["scenarios"]], ["seal-beneath-city", "seal-beneath-city-s24", "seal-beneath-city-s24-dxd-cumulative", "seal-beneath-city-dxd-qualification", "seal-beneath-city-dxd-session-qualification", "seal-beneath-city-dxd-hook-qualification"])
+        self.assertEqual([s["id"] for s in c["sarna-len"]["scenarios"]], ["seal-beneath-city", "seal-beneath-city-s24", "seal-beneath-city-s24-dxd-cumulative", "seal-beneath-city-dxd-qualification", "seal-beneath-city-dxd-session-qualification", "seal-beneath-city-dxd-hook-qualification", "seal-beneath-city-dxd-economic-qualification"])
         entries = {x["id"]: x for x in c["mythos"]["scenarios"]}
         for retired in ("boothbay", "castine", "ram-island"):
             self.assertNotIn(retired, entries)

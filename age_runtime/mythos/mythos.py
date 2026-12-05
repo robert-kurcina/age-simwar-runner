@@ -211,6 +211,12 @@ def _load_catalog(sid):
             raise ValueError("duplicate reviewed NPC Morale policy")
         rules["npc_morale_policy"] = entry["npc_morale_policy"]
         npc_morale.validate_policy(rules)
+    if "silver_settlement_policy" in entry:
+        from age_runtime.mythos import native_silver
+        if "silver_settlement_policy" in rules:
+            raise ValueError("duplicate reviewed silver settlement policy")
+        rules["silver_settlement_policy"] = entry["silver_settlement_policy"]
+        native_silver.validate_policy(rules)
     if "metaphysical_sources" in rules:
         from age_runtime.mythos import metaphysical_sources
         library_path = ROOT.parents[1] / "frameworks/mythos/fear-metaphysical-sources.json"
@@ -2096,6 +2102,32 @@ def gm_context(state, *, compact=False):
             "Facts are persistent GM adjudications, not native state changes or automatic player knowledge. "
             "Reconcile authored options with established facts; use native operations for material mechanics. "
             "Retrieve older facts through Memory Book kind=gm_fact, scope=gm or player; actor filter selects knowledgeable actors."
+        )
+    from age_runtime.mythos import native_silver
+    if native_silver.enabled(rules) and not state["ending"]:
+        packet["referee"]["silver_settlement_authority"] = (
+            "Facilitate credible opportunities to earn and spend money; no purse or transaction quota. "
+            "After actual agreed settlement (not promise, proposed price, loan or recap), establish a "
+            "current local fact known to both PC and counterparty. Use establish silver_transaction "
+            "with id txn:..., fact, npc, kind receipt/expense/purchase, positive integer silver, "
+            "pc_authorization, npc_confirmation, basis. Purchase also requires object: an actual "
+            "ordinary seller-owned, seller-held local object delivered to PC with title. "
+            "Check ability and authority to pay, actual consent and negotiated terms; never credit "
+            "an authored reward again or invent receipts for unsupported obligations. "
+            "Native purse and custody are authoritative; no automatic XP or extra time."
+        )
+        packet["referee"]["recent_silver_transactions"] = native_silver.projection(state)
+    if rules.get("native_magic") and not state["ending"]:
+        packet["referee"]["ordinary_mana_review"] = (
+            "Current Sarna Len ordinary magical use: first living mana and exhalation, no extra AP; "
+            "Flow exchanges one additional actual mana per AP reduced, up to Spell Level and AP. "
+            "Available Mana is highest eligible current source, not sum. Further personal living mana "
+            "requires VSE and Zedsurge/Cellburn review; dead mana cannot ignite. Actual spent mana "
+            "adds Fatigue, living adds Rads; spawned specialization output is not spendable reserve or Flow. "
+            "Check ownership, attunement, actual connectivity, effect, specialization and timing before use. "
+            "Only invoke reviewed native operation for its supported costs/effects; do not infer Flow, "
+            "external sources, nitcache, Cellburn or specialization effects from a generic capability quote. "
+            "Report unresolved native authority rather than asserting a cast or manually patching resources."
         )
     from age_runtime.mythos import session_resources
     if session_resources.enabled(rules) and not state["ending"]:
