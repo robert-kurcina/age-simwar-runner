@@ -74,6 +74,9 @@ def _packet(state, rules, actor, revision, *, story=None):
                         ("activity_plan", ("mode", "at", "until", "location", "objective"))):
         if isinstance(npc.get(key), dict):
             own[key] = _fields(npc[key], fields)
+    if "activity_accounted_until" in npc:
+        from age_runtime.mythos import npc_time
+        own["activity_accounting"] = npc_time.accounting_context(state, actor)
     if isinstance(npc.get("injury"), dict):
         own["injury"] = dxd_injury.projection(npc["injury"])
     goals = [_fields(g, ("id", "goal", "intention", "priority", "status", "at", "turn"))
@@ -89,6 +92,10 @@ def _packet(state, rules, actor, revision, *, story=None):
                            for j in state.get("npc_travel", []) if j["npc"] == actor],
               "work": [_fields(e, ("id", "object", "status", "at", "due", "assessment", "objective"))
                        for e in state.get("timed_detail_events", []) if e["npc"] == actor]}
+    if rules.get("demeanor"):
+        from age_runtime.core import dxd_commitment
+        packet["relationship"]["demeanor"] = dxd_commitment.effective_demeanor(state, actor)
+        packet["relationship"]["demeanor_label"] = mythos.DEMEANORS[packet["relationship"]["demeanor"] + 6]
     from age_runtime.mythos import crucible_drive
     incentive = crucible_drive.project(state, rules, actor)
     if incentive is not None:

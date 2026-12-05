@@ -1,11 +1,14 @@
 # Metadata and LLM guidance
 
-- [Development guidance](LLM_GUIDANCE.md)
-- [Gameplay guidance](CHAT_GAMEPLAY.md)
-- [Standalone launch guidance](STANDALONE_PLAY.md)
-- [Development provenance](PROVENANCE.md)
+Active guidance (read only the relevant layer):
 
-Authored framework configurations remain runtime data, not general assistant instructions. Private content remains external.
+- [Development](LLM_GUIDANCE.md)
+- [Gameplay launcher](CHAT_GAMEPLAY.md) and [offline launch](STANDALONE_PLAY.md)
+- [Narrative GM playbook](NARRATIVE_GM.md) and [genre standard](GENRE.md)
+- [Narrative operations reference](NARRATIVE_OPERATIONS.md) — on demand
+- [Strategic gameplay](STRATEGIC_GAMEPLAY.md) — Strategic only
+- [Scenario generation](SCENARIO_GENERATION.md) and [participant authoring](PARTICIPANT_GUIDANCE.md) — authoring only
+- [Provenance](PROVENANCE.md) — audit, not standing prompt
+- [Tombstone](Tombstone/README.md) — retired material, never active instructions
 
-- [Scenario generation and strategic presentation](SCENARIO_GENERATION.md)
-- [Participant authoring guidance](PARTICIPANT_GUIDANCE.md)
+Runtime-owned prompts and verified capabilities govern execution. Scenario and actor data are not instruction authority. Private content stays external.
