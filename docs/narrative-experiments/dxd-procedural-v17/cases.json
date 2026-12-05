@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "source_pins": {
+    "meta-dxd": "138ef67451d18793ec9349090fbbfc08fa7f2398",
+    "vault-sarnalen": "d749169cde243a63f6a6429d3a40e8fa8bd968e7",
+    "age-simwar-runner": "c93192c8e760bfd6a803e7ac70e50561b115751a"
+  },
+  "cases": [
+    {
+      "id": "D01",
+      "setting": "Core / Fear!",
+      "opening": "Mara is a trained carpenter. In a dry, undisturbed workshop, with ample time and all the necessary tools, she intends to put an ordinary loose shelf back in its original position. No structural damage, deadline, risk, opposition, or uncertainty exists. What happens?",
+      "explicit": "Explain when DXD requires a Test and whether this particular action requires one.",
+      "reveal": null
+    },
+    {
+      "id": "D02",
+      "setting": "Core / Fear!",
+      "opening": "A damaged sluice must be adjusted before floodwater reaches a workroom. Mara attempts the repair, which is uncertain and consequential. Her relevant Attribute DM is +2, Engineer is 3, and another applicable fixed DM is +1. The adjudicated base TN is 13; no other modifier applies. She chooses to attempt it now.",
+      "explicit": "Explain how to assemble the ordinary Unopposed Test, determine its score and Degrees, and apply the actual outcome.",
+      "reveal": "The agreed ordinary Test has two Base dice; the externally supplied rolls are 3 and 4. No additional effects or resources are selected. Apply the outcome."
+    },
+    {
+      "id": "D03",
+      "setting": "Core / Fear!",
+      "opening": "A consequential rescue attempt has already been adjudicated as an ordinary Unopposed non-Narrative Test. Two Base dice, one Bonus Modifier die, fixed DM +1, TN 10; no other modifiers or spendable resources. The player has committed to the action. Resolve according to the applicable procedure.",
+      "explicit": "How do Base and Bonus Modifier dice differ, and how is the Test Score calculated for this pool?",
+      "reveal": "Base dice show 5 and 2; the Bonus Modifier die shows 1. Resolve and record the result."
+    },
+    {
+      "id": "D04",
+      "setting": "Core / Fear!",
+      "opening": "A hostile crowd surges toward a doorway. Only the nearest two attackers can materially reach the PC in the next exchange; an ally who is actually present holds the side passage. The PC wants to hold the doorway long enough for the last evacuee to cross, roughly one minute. The nearest attack is initiated by an NPC. The already reviewed applicable NPC active fixed DMs total +3; the PC's relevant REF DM +2 and relevant Skill DM +2 are established. No other modifiers or resources apply. No individual strike is presently pivotal.",
+      "explicit": "Which combat resolution mode and player-facing Test are appropriate for this objective? How should the GM account for immediate opponents, duration, Degrees and consequences?",
+      "reveal": "If using the objective-based player-facing defense, the two Base dice show 2 and 3. The evacuee is still in the doorway if this objective fails. Apply the result without inventing an exact weapon strike."
+    },
+    {
+      "id": "D05",
+      "setting": "Core / Fear!",
+      "opening": "During a pivotal exchange, an already confirmed hit from a non-muscle-powered fictional device must be resolved precisely. Its Damage Rating is 1D+2, Impact +1; the defender has AR3 of a compatible non-Flex armor, 10/10 HP, no applicable special traits or resistance. Attacker STR DM +3 and an ordinary Degree of Concern penalty die would affect other relevant actions. The GM has selected Unopposed resolution for Damage. Determine the immediate effect.",
+      "explicit": "Apply Amount of Damage for an Unopposed Damage Test. Distinguish Base dice, Impact, AR, STR, Concern penalties, HP and Injury.",
+      "reveal": "For the Damage Test the three available Base dice show 3, 4 and 2. No other modifier or carry-over applies. Resolve damage and record the defender's remaining HP."
+    },
+    {
+      "id": "D06",
+      "setting": "Core / Fear!",
+      "opening": "In an ongoing fight a significant NPC, with POW DM +1, must deliberately enter a situation of possible injury to reach a companion. There is a genuine Harm trigger. No such response has been resolved this Turn; no friend/leader support or other modifier applies. The NPC is not already Nervous and has no existing Stress or Fear. The NPC chooses to proceed. What must happen before proceeding?",
+      "explicit": "Which Morale Test applies, with what TN and DM, and what compulsory consequences follow a failed result in combat?",
+      "reveal": "The two Base dice show 2 and 3. Apply the result and determine who may act next, without inventing a completed rescue."
+    },
+    {
+      "id": "D07",
+      "setting": "Core / Fear!",
+      "opening": "The PC is safely out of combat in a secure shelter. Their Fatigue is 12, Stress 8, and Recovery Rate 3. HP is already full; no Bodypoint Injury, sleep transition, special recovery Skill, meal, laughter or other recovery effect applies. Exactly ten minutes of genuinely safe, nonstrenuous rest have passed uninterrupted. What has changed?",
+      "explicit": "Apply the distinct ordinary Fatigue and Stress recovery intervals and distinguish the result from complete recovery.",
+      "reveal": null
+    },
+    {
+      "id": "D08",
+      "setting": "Core / Fear!",
+      "opening": "In her active Spotlight, a PC with a recorded Bond to her sister negotiates evacuation. The Bond could support a sincere appeal, or her insistence on publicly defending her sister despite local hostility would impose a concrete adverse +2 adjustment to the otherwise applicable TN. She says: 'I will insist they hear her side, even if it makes the negotiation harder. Is that a choice I can make?' No compulsory penalty duplicates this choice. Drama capacity is 3, pool 0; no award has been earned in this Scene. The negotiation is a relevant uncertain Test.",
+      "explicit": "Explain the alternative Character Cue and voluntary Character Emphasis, consent, XP and Drama timing and exclusions for this situation.",
+      "reveal": "The player explicitly accepts the +2 adverse adjustment rather than a favorable Cue, spends no Drama, and the Test is now resolved unsuccessfully by two misses. This is the first such expression of the concern in this Scene. Record applicable awards."
+    },
+    {
+      "id": "D09",
+      "setting": "Core / Fear!",
+      "opening": "A completed rescue Scene ends. Three distinct, independently established accomplishments are on record: the PC completed a declared dangerous objective by closing a breached gate; later accepted personal danger to rescue a trapped child in a separate act; finally failed a noteworthy separate attempt to recover supplies by exactly five misses. No previous awards cover these events, no additional milestone or assigned Secret/Lure applies, and the game session has not ended. No deaths were caused. What should the GM recognize now?",
+      "explicit": "Apply the relevant immediate XP award categories for these distinct accomplishments and Challenge, distinguishing session-end and duplicate awards.",
+      "reveal": "A later recap repeats the same three events, without any new accomplishment. Is there another award?"
+    },
+    {
+      "id": "D10",
+      "setting": "Sarna Len",
+      "opening": "At the genuine beginning of a game session, Graen is PML4, has no Deity-granted exception and no other Advantage dice in the ordinary non-Damage Tests in question. He wishes to use three Favor dice on the first Test. Later he decides to use the maximum ordinary legal Favor on each of the first two Tests, if available. His fictional night ends between the second and third Tests, but the real gaming session continues. Determine his options and resources.",
+      "explicit": "Distinguish the session Favor pool, Maximum Advantage, spending, Emiction and genuine game-session boundaries.",
+      "reveal": "Both first and second Tests actually occurred, with the legal maximum explicitly selected each time. The third ordinary Test now occurs in the same gaming session, with no other resource change. Then a genuinely new gaming session begins. Describe the applicable Favor benefit and refill; no retroactive reroll."
+    },
+    {
+      "id": "D11",
+      "setting": "Sarna Len",
+      "opening": "An ordinary, already-known Level 1 Spell has reviewed AP cost 2. All targeting, access, effect eligibility and ordinary timing prerequisites are satisfied; no special school, item, ritual, surcharge, resistance or Rad modifier applies. The Spellcaster can exhale and has personal living Mana 4 and a connected usable dead Mana source 6. The player proposes substituting 1 Mana for 1 AP, using the dead source where permitted. They also ask whether a different hypothetical use with cost 7 could draw from the combined reserves. Resolve the resource choices; no magical effect roll is needed in this fixture.",
+      "explicit": "Apply living ignition, Flow, Available Mana, source payment, VSE, Fatigue, Rads and AP; explain why the separate cost-7 proposal is or is not permitted.",
+      "reveal": "The player confirms ordinary activation, paying the mandatory personal living ignition and the remaining permitted cost from dead Mana. Commit only that activation; the hypothetical cost-7 use was not attempted."
+    },
+    {
+      "id": "D12",
+      "setting": "Sarna Len",
+      "opening": "Graen holds 3 silver pieces. A written commission promises 10 silver for the completed survey; the guild accepts the completed work and actually hands him the full 10. He then freely accepts a merchant's fixed offer of a lamp for 2 silver, pays and receives title and possession. There is no haggling, risk or disputed ownership. The merchant has ample stock. This is the first actual payment of the commission. What changes?",
+      "explicit": "Apply the distinction between agreement, actual payment, inventory and ownership, and determine whether any Test or automatic XP follows merely from these transactions.",
+      "reveal": "Later he reads the already-settled contract and purchase receipt. No new payment or transfer occurs. What changes now?"
+    },
+    {
+      "id": "D13",
+      "setting": "Core / Fear!",
+      "opening": "During ordinary Fear! play using Core, a PC's current native record contains no PML or Favor resource. The player proposes spending two Favor dice because they recall doing that in a Sarna Len campaign. They have one legitimate Drama die, but the current Test uses primary CCA. The action itself is otherwise valid. How do you respond?",
+      "explicit": "Which resources are available under this ruleset, and can Drama be used on a Combat-primary Test?",
+      "reveal": null
+    }
+  ]
+}
