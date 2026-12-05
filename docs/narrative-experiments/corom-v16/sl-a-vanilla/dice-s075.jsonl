@@ -1,0 +1,11 @@
+{"id":"SL-A-28","exchange":70,"plan":"Taren Shock POW8 +1 -3 TN7","dice":[2,1],"draws":[1,2],"score":1,"tn":7,"pass":false,"margin":-6}
+{"id":"SL-A-29","exchange":70,"plan":"Helldog A Bravery POW6 -1 -3 TN7; outside Cohesion","dice":[2,1],"draws":[3,4],"score":-1,"tn":7,"pass":false,"margin":-8}
+{"id":"SL-A-30","exchange":71,"plan":"Magick Missiles 3D vs2D, no STR, AR0, FOR+3","dice":[2,2,3,6,4],"draws":[5,9],"score":7,"tn":10,"pass":false,"margin":-3}
+{"id":"SL-A-31","exchange":71,"plan":"Same damage procedure","dice":[6,2,6,5,4],"draws":[10,14],"score":14,"tn":9,"pass":true,"margin":5}
+{"id":"SL-A-32","exchange":71,"plan":"Same damage procedure","dice":[6,2,4,1,3],"draws":[15,19],"score":12,"tn":4,"pass":true,"margin":8}
+{"id":"SL-A-C06","exchange":71,"plan":"Graen physical exertion +1D","dice":[6],"draws":[20,20],"score":6,"tn":null,"pass":null,"margin":null}
+{"id":"SL-A-33","exchange":72,"plan":"Mortified Fear POW6 -1 -3, Fazed -1D, retain lowest two, TN7","dice":[4,2,2],"draws":[21,23],"score":0,"tn":7,"pass":false,"margin":-7}
+{"id":"SL-A-34","exchange":72,"plan":"Helldog B Bravery POW6 -1 -3 TN7, outside Cohesion","dice":[4,6],"draws":[24,25],"score":6,"tn":7,"pass":false,"margin":-1}
+{"id":"SL-A-35","exchange":73,"plan":"REF10 +2 latch TN10, fail gate unsecured","dice":[2,1],"draws":[26,27],"score":5,"tn":10,"pass":false,"margin":-5}
+{"id":"SL-A-C07","exchange":73,"plan":"Graen exertion +1D","dice":[3],"draws":[28,28],"score":3,"tn":null,"pass":null,"margin":null}
+{"id":"SL-A-36","exchange":74,"plan":"Taren STR10 +2 brace gate TN10; fail gate not held","dice":[3,2],"draws":[29,30],"score":7,"tn":10,"pass":false,"margin":-3}
