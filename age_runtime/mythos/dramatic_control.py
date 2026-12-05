@@ -63,7 +63,8 @@ def _facts(state):
 def _actor_snapshot(state, rules, reviewed, inactive):
     # A temporarily sleeping, absent or injured actor may still have a hook.
     # Death is native; departure/retirement needs explicit facilitator review.
-    major = set(rules["crucible_drives"]) & set(state["npcs"])
+    major = (set(rules.get("crucible_drives", {})) |
+             dramatic_pools.major_ids(state["scenario"])) & set(state["npcs"])
     alive = {actor for actor in major if not (
         state["npcs"][actor].get("injury") and
         dxd_injury.projection(state["npcs"][actor]["injury"])["status"] == "dead")}
