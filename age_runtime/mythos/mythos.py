@@ -157,10 +157,20 @@ def _load_catalog(sid):
         if "npc_crisis_responses" in rules:
             raise ValueError("duplicate NPC crisis response profile")
         rules["npc_crisis_responses"] = copy.deepcopy(entry["npc_crisis_responses"])
+    if "standalone_pivoton_experience" in entry:
+        # Explicit reviewed creative-only opt-in. No implied XP-driven NPC
+        # policy or fabricated assignments; keep integrated profiles distinct.
+        from age_runtime.mythos import pivoton_experience
+        if (entry["standalone_pivoton_experience"] is not True
+                or entry.get("pivoton_experience") != pivoton_experience.UNRESTRAINED_POLICY
+                or any(k in rules for k in ("crucible_drives", "crucible_drive_policy", "npc_crisis_responses"))
+                or not rules.get("narrative_establishment")):
+            raise ValueError("invalid standalone Pivoton experience treatment")
     if "pivoton_experience" in entry:
         from age_runtime.mythos import pivoton_experience, crucible_drive
         if (entry["pivoton_experience"] not in pivoton_experience.POLICIES
-                or "pivoton_experience" in rules or not crucible_drive.enabled(rules)):
+                or "pivoton_experience" in rules
+                or not (crucible_drive.enabled(rules) or entry.get("standalone_pivoton_experience") is True)):
             raise ValueError("invalid reviewed Pivoton experience treatment")
         rules["pivoton_experience"] = entry["pivoton_experience"]
     if "native_dxd_activation" in entry:

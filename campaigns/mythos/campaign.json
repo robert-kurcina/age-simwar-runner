@@ -2694,6 +2694,7 @@
         },
         "nervous_all_tests": true
       },
+      "standalone_pivoton_experience": true,
       "pivoton_experience": "unrestrained_v1"
     }
   ],
