@@ -2636,6 +2636,40 @@
       },
       "epistemic_shock": true,
       "private_pacing": true
+    },
+    {
+      "id": "ram-island-revised-dxd-private-pacing",
+      "title": "The Keeper at Ram Island — original premise, private pacing",
+      "file": "ram-island-revised.json",
+      "rules": "ram-island-revised-trial.json",
+      "status": "trial",
+      "designation": "Original premise control; private advisory pacing and existing native response baseline",
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "clock_response_windows": [
+        "tender_grounding",
+        "tender_response"
+      ],
+      "private_pacing": true
+    },
+    {
+      "id": "ram-island-fertile-dxd-private-pacing",
+      "title": "The Keeper at Ram Island — fertile premise, private pacing",
+      "file": "ram-island-fertile.json",
+      "rules": "ram-island-fertile-trial.json",
+      "status": "trial",
+      "designation": "Counterpart premise pilot; private advisory pacing and existing native response baseline",
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "clock_response_windows": [
+        "tender_grounding",
+        "tender_response"
+      ],
+      "private_pacing": true
     }
   ],
   "setting": "Fear!"
