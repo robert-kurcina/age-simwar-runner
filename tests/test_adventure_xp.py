@@ -70,6 +70,82 @@ class AdventureXPTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             adventure_xp.record(state, rules, request)
 
+
+    def test_distinct_d09_contributions_and_real_challenge(self):
+        # GM-reviewed accomplished facts, plus actual seeded native Test.
+        # This is not a simulated flood/rescue or an independent GM trial.
+        sid = "boothbay-integrated-s36-extended"
+        state = mythos.initial(sid, 42)
+        state = mythos.narrative_step(state, {"kind": "open", "id": "rescue",
+                                             "label": "Rescue and supplies"})
+        for ident, desc in (
+            ("fact:gate-closed", "PC completed the declared dangerous gate closure objective."),
+            ("fact:child-rescued", "In a separate act the PC accepted personal danger to rescue a trapped child."),
+            ("fact:supplies-at-risk", "Supplies remain stranded across an unstable passage.")):
+            state = mythos.establish_step(state, {"gm_fact": {"id": ident,
+                "location": state["location"], "description": desc,
+                "basis": "Controlled GM-reviewed fixture; distinct completed facts where stated.",
+                "known_by": ["pc"]}})
+        state = fact(state, "fact:private-evidence", [])
+        state = mythos.narrative_step(state, {"kind": "native_adjudication",
+            "fact": "fact:supplies-at-risk", "basis": "PC attempts the difficult supply recovery.",
+            "stakes": "Recover the supplies or leave them stranded.", "seconds": 10,
+            "resolution": "test", "test": {"attribute": "REF", "tn": 20,
+                "significance": "important", "decision": True},
+            "dice": {"favor": 0, "drama": 0}})
+        test = state["dxd"]["tests"][-1]
+        index = len(state["dxd"]["tests"])
+        self.assertFalse(test["result"]["passed"])
+        self.assertGreaterEqual(test["result"]["dof"], 1)
+        before = copy.deepcopy(state)
+        for compact in (False, True):
+            packet = mythos.gm_context(state, compact=compact)
+            review = packet["referee"]["adventure_xp_review"]
+            self.assertIn(index, [e["test"] for e in review["unaccounted_dof_tests"]])
+            self.assertEqual(review["spotlight"], "rescue")
+            self.assertNotIn("fact:private-evidence", json.dumps(review))
+            self.assertNotIn("adventure_xp_review", packet["player_surface"])
+        self.assertEqual(state, before)
+        self.assertEqual(state["dxd"].get("xp", 0), 0)
+        state = award(state, "pc", "Goal", fact="fact:gate-closed")
+        state = award(state, "pc", "Heroism", fact="fact:child-rescued")
+        state = award(state, "pc", "Challenge", test=index)
+        self.assertEqual(state["dxd"]["xp"], 30)
+        review = mythos.gm_context(state)["referee"]["adventure_xp_review"]
+        self.assertNotIn(index, [e["test"] for e in review["unaccounted_dof_tests"]])
+        self.assertNotIn("fact:gate-closed", [e["id"] for e in review["recent_pc_known_uncredited_facts"]])
+        self.assertNotIn("fact:child-rescued", [e["id"] for e in review["recent_pc_known_uncredited_facts"]])
+        state = mythos.narrative_step(state, {"kind": "complete", "id": "rescue"})
+        for category, evidence in (("Goal", {"fact": "fact:gate-closed"}),
+                                   ("Duty", {"fact": "fact:child-rescued"}),
+                                   ("Challenge", {"test": index})):
+            before = copy.deepcopy(state)
+            with self.assertRaises(ValueError):
+                award(state, "pc", category, **evidence)
+            self.assertEqual(state, before)
+        self.assertEqual(state["dxd"]["xp"], 30)
+        mythos.verify(state)
+
+    def test_review_is_bounded_and_not_an_award(self):
+        state = mythos.initial(SID, 42)
+        _, rules = mythos.load(SID)
+        # Synthetic ledger only, tests read-only review selection; not replay.
+        state["dxd"]["tests"] = [
+            {"action": "fixture", "turn": i, "result": {"passed": False, "dof": 1, "margin": -5}}
+            for i in range(12)]
+        state["dxd"]["tests"][1]["result"] = {"passed": True, "dof": 0, "margin": 0}
+        state["dxd"]["tests"][2]["result"] = {"passed": False, "dof": 0, "margin": -1}
+        state["dxd"]["adventure_awards"] = [{"test": 4, "category": "Challenge", "xp": 10}]
+        state["dxd"]["epistemic_shock"] = [{"test": 5}]
+        before = copy.deepcopy(state)
+        review = adventure_xp.review(state, rules)
+        self.assertEqual(review["unaccounted_dof_count"], 8)
+        self.assertEqual([e["test"] for e in review["unaccounted_dof_tests"]],
+                         [12, 11, 10, 1, 6, 7])
+        self.assertEqual(state, before)
+        state["pending_morale"] = {"fixture": True}
+        self.assertIsNone(adventure_xp.review(state, rules))
+
     def test_positive_shared_authority(self):
         for sid in ("boothbay-integrated", "ram-island-revised", SID):
             state = mythos.initial(sid, 42)

@@ -2094,6 +2094,9 @@ def gm_context(state, *, compact=False):
     if adventure_xp.enabled(rules) and not state["ending"]:
         packet["referee"]["adventure_xp_authority"] = adventure_xp.GUIDANCE
         packet["referee"]["adventure_xp_awards"] = copy.deepcopy(state["dxd"].get("adventure_awards", []))
+        review = adventure_xp.review(state, rules)
+        if review is not None:
+            packet["referee"]["adventure_xp_review"] = review
     if rules.get("bounded_waiting") and "pacing" in state and not state["ending"]:
         packet["referee"]["abstract_elapsed_authority"] = (
             "Trusted GM narrative-request: kind abstract_elapsed, minutes 1–720, "
