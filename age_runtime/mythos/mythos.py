@@ -185,6 +185,14 @@ def _load_catalog(sid):
                 or not isinstance(activation["pc_leverage"], dict)):
             raise ValueError("invalid reviewed native DXD activation")
         rules.update(copy.deepcopy(activation))
+    if "session_resource_policy" in entry:
+        # Prospective PC-only ordinary Sarna Len boundary. Pin the resolved
+        # policy; do not infer Deity exceptions or migrate older checkpoints.
+        from age_runtime.mythos import session_resources
+        if "session_resource_policy" in rules:
+            raise ValueError("duplicate reviewed session resource policy")
+        rules["session_resource_policy"] = entry["session_resource_policy"]
+        session_resources.validate(rules)
     if "metaphysical_sources" in rules:
         from age_runtime.mythos import metaphysical_sources
         library_path = ROOT.parents[1] / "frameworks/mythos/fear-metaphysical-sources.json"
@@ -2057,6 +2065,16 @@ def gm_context(state, *, compact=False):
             "Facts are persistent GM adjudications, not native state changes or automatic player knowledge. "
             "Reconcile authored options with established facts; use native operations for material mechanics. "
             "Retrieve older facts through Memory Book kind=gm_fact, scope=gm or player; actor filter selects knowledgeable actors."
+        )
+    from age_runtime.mythos import session_resources
+    if session_resources.enabled(rules) and not state["ending"]:
+        packet["referee"]["session_resource_authority"] = (
+            "Only at a confirmed actual next game session after intervening play and a closed Spotlight: "
+            "narrative-request kind next_session, confirmation 'begin next game session'. "
+            "Atomically expire unspent Drama, replace ordinary PC Favor with reviewed starting pool, "
+            "and advance game-session index without fictional time or other recovery. "
+            "Do not invoke on sleep, checkpoint restoration, Scene changes or ordinary Spotlight completion. "
+            "No simulated downtime or Major NPC/Deity exception in this profile."
         )
     from age_runtime.mythos import adventure_xp, continuing_pressure, demeanor_review
     if demeanor_review.enabled(rules) and not state["ending"]:
