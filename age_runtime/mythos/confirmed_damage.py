@@ -77,7 +77,7 @@ def execute(state, rules, request, resolve, ending_projection):
     injury = allocation["bodypoint_loss"]
     if injury:
         dxd_injury.apply(pc["injury"], injury)
-    if injury and 2 * injury >= pc["injury"]["capacity"]:
+        # Book VII Injuring Body Parts: any actual Injury adds one Weariness.
         dxd_conditions.add(pc["concerns"], weariness=1)
     receipt = {"fact": request["fact"], "source": SOURCE, "turn": state["turn"],
                "at": state["time"], "roll": roll, "allocation": allocation}
