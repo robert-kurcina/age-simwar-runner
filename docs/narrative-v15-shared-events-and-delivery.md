@@ -2,6 +2,8 @@
 
 Author direction, 2026-12-04, after merged #689 (af4f649a8b86c63381a671342e49bf0ce5c58236). This amendment controls near-term sequencing: stop bulk content expansion at 260 authored seeds until we have exercised them in gameplay. Preserve the 1,000-entry long-term objective (740 remaining), prior experiment archives, G2 frozen controls and E0 first no-seed arm. No new inference framework or broad storage redesign.
 
+**Implementation update:** [E1s reviewed shared-pool import](narrative-v15-shared-pool-import.md) now provides mixed imports for three scenario families and six explicit profiles. Initial candidate lists below are superseded by the implemented reviewed manifests. Full classification and automatic scene eligibility are not claimed. E1d delivery reliability is next.
+
 ## Verified starting point
 
 - `dramatic_control.py` blob 7324502cce9ac3e3a3eefe97f59b2c0c609e9c18 explicitly routes eight catalog profiles to one of U/W/T/B. Ram Island, Castine and Last Dry Road have no routed dramatic pool. The current `_snapshot` also couples private pacing/creative preparation to supported hook routes; remove that incidental dependency at the smallest seam when adding profiles. Do not misrepresent these scenarios as already supported.
