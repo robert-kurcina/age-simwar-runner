@@ -51,6 +51,28 @@
       "injury_accounting": "cumulative_v1",
       "private_pacing": true,
       "session_resource_policy": "ordinary_sarna_len_pc_v1"
+    },
+    {
+      "id": "seal-beneath-city-dxd-hook-qualification",
+      "title": "The Seal Beneath the City — Character Hook qualification",
+      "file": "seal-beneath-city.json",
+      "rules": "seal-beneath-city-dxd-qualification.json",
+      "status": "trial",
+      "designation": "Prospective reviewed professional Cue and Character Emphasis in improvised Tests; retains bounded session qualification",
+      "injury_accounting": "cumulative_v1",
+      "private_pacing": true,
+      "session_resource_policy": "ordinary_sarna_len_pc_v1",
+      "hook_policy": "reviewed_occurrence_v1",
+      "ad_hoc_character_hooks": {
+        "professional_accountability": {
+          "attributes": [
+            "PRE"
+          ],
+          "skills": [
+            "Persuade"
+          ]
+        }
+      }
     }
   ]
 }

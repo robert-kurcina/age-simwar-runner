@@ -9,6 +9,19 @@ import copy
 def scene_key(state):
     return state.get("pacing", {}).get("scene", state["location"])
 
+
+def occurrence_enabled(rules):
+    return (rules or {}).get("hook_policy") == "reviewed_occurrence_v1"
+
+
+def already_awarded(state, rules, key):
+    from age_runtime.mythos import pacing
+    if occurrence_enabled(rules):
+        return any(e["id"] == key and e.get("scene_instance") == pacing.scene_instance(state)
+                   for e in state["dxd"].get("emphasis_awards", []))
+    return any(e["id"] == key and e["scene"] == scene_key(state)
+               for e in state["dxd"].get("emphasis_awards", []))
+
 def offers(state, rules, action):
     spec = action.get("test")
     if not spec:
@@ -71,8 +84,7 @@ def voluntary_offers(state, rules, action):
     # it identifies a native Trait, do not duplicate a controlling penalty.
     return [h for h in offers(state, rules, action)
             if h["emphasis"] and h["dm"] < 0 and h["id"] not in replaced
-            and not any(e["id"] == h["id"] and e["scene"] == scene_key(state)
-                        for e in state["dxd"].get("emphasis_awards", []))]
+            and not already_awarded(state, rules, h["id"])]
 
 
 def validate_choice(state, rules, action, choice):
@@ -118,23 +130,25 @@ def split(request, rules=None):
     return request, None
 
 
-def record_voluntary(state, action):
+def record_voluntary(state, action, rules=None):
     hook = action.get("character_hook", {})
     if hook.get("voluntary") is True:
-        return award(state, hook["id"], -hook["dm"], source="voluntary_emphasis")
+        return award(state, hook["id"], -hook["dm"], source="voluntary_emphasis", rules=rules)
     return 0
 
-def award(state, key, penalty, *, source):
+def award(state, key, penalty, *, source, rules=None):
     if penalty < 1:
         return 0
     pc = state["dxd"]
     scene = scene_key(state)
     awards = pc.setdefault("emphasis_awards", [])
-    if any(e["id"] == key and e["scene"] == scene for e in awards):
+    if already_awarded(state, rules, key):
         return 0
     xp = 5 if penalty == 1 else 10 if penalty == 2 else 20
+    from age_runtime.mythos import pacing
     awards.append({"id": key, "scene": scene, "turn": state["turn"],
-                   "xp": xp, "source": source, "adjtn": penalty})
+                   "xp": xp, "source": source, "adjtn": penalty,
+                   **({"scene_instance": pacing.scene_instance(state)} if occurrence_enabled(rules) else {})})
     pc["xp"] = pc.get("xp", 0) + xp
     return xp
 
@@ -183,3 +197,57 @@ def circumstances(state, rules, action):
                        "replaces": cfg.get("replaces"),
                        "emphasis": cfg.get("emphasis", False)})
     return result
+
+def reviewed_ad_hoc(state, rules, spec, choice):
+    """Resolve a player-chosen, reviewed character fact in a novel Test.
+
+    Applicability and actual consent are trusted GM semantic judgments, not
+    inferred by a numeric field or by matching prose. No arbitrary DM input.
+    """
+    from age_runtime.mythos import pacing
+    if (not occurrence_enabled(rules) or not isinstance(choice, dict)
+            or set(choice) != {"id", "mode", "accepted", "basis"}
+            or choice["accepted"] is not True
+            or choice["mode"] not in ("cue", "emphasis")
+            or not isinstance(choice["id"], str)
+            or not isinstance(choice["basis"], str) or not choice["basis"].strip()
+            or len(choice["basis"]) > 240 or any(ord(c) < 32 for c in choice["basis"])
+            or not pacing.current(state)):
+        raise ValueError("invalid reviewed ad hoc Character Hook choice")
+    key = choice["id"]
+    scope = rules.get("ad_hoc_character_hooks", {}).get(key)
+    cfg = rules.get("character_hooks", {}).get(key)
+    if (not scope or not cfg or spec["attribute"] not in scope["attributes"]
+            or spec.get("skill") not in scope["skills"]
+            or not all(f in state["flags"] for f in cfg.get("requires_flags", []))
+            or cfg.get("exclusive_trait") in state["dxd"].get("traits", {})
+            or set(cfg.get("exclusive_skills", [])) & {spec.get("skill"), *spec.get("traits", [])}
+            or not set(cfg.get("context_tags", [])) <= set(spec.get("context_tags", []))
+            or cfg.get("exclusive_commitment") or cfg.get("exclusive_inspiration")):
+        raise ValueError("Character Hook outside reviewed ad hoc scope")
+    if choice["mode"] == "emphasis":
+        if already_awarded(state, rules, key):
+            raise ValueError("Character Emphasis already awarded in this Scene occurrence")
+        return {"id": key, "fact": cfg["fact"], "dm": cfg["dm"],
+                "emphasis": True, "voluntary": True, "basis": choice["basis"]}
+    return {"id": key, "fact": cfg["fact"], "dm": 1,
+            "emphasis": False, "player_employed": True, "basis": choice["basis"]}
+
+
+def validate_policy(rules):
+    if (not occurrence_enabled(rules) or not rules.get("voluntary_emphasis")
+            or rules.get("automatic_emphasis") or not rules.get("pacing")
+            or not rules.get("drama_dice") or not rules.get("narrative_establishment")):
+        raise ValueError("invalid reviewed Hook occurrence policy")
+    scopes = rules.get("ad_hoc_character_hooks")
+    if not isinstance(scopes, dict) or not scopes:
+        raise ValueError("reviewed ad hoc Hook scopes required")
+    for key, scope in scopes.items():
+        cfg = rules.get("character_hooks", {}).get(key)
+        if (not cfg or not cfg.get("emphasis") or cfg.get("dm") not in (-1, -2, -3)
+                or not isinstance(scope, dict) or set(scope) != {"attributes", "skills"}
+                or any(not isinstance(scope[k], list) or not scope[k]
+                       or any(not isinstance(v, str) for v in scope[k]) for k in scope)
+                or not set(scope["attributes"]) <= set(rules["dxd"]["attributes"])
+                or not set(scope["skills"]) <= set(rules["dxd"]["skills"])):
+            raise ValueError("invalid reviewed ad hoc Hook scope")
