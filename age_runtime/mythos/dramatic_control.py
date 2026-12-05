@@ -136,6 +136,11 @@ def gm_offer(checkpoint, sidecar, trigger="periodic", *, actor=None):
     never a player or an independent actor's packet.
     """
     state, _, revision = _snapshot(checkpoint)
+    return _offer_verified(checkpoint, sidecar, state, revision, trigger, actor=actor)
+
+
+def _offer_verified(checkpoint, sidecar, state, revision, trigger, *, actor=None):
+    """Trusted caller already verified this snapshot; serial host only."""
     with hooks._transaction(sidecar) as db:
         session = _current(db, checkpoint, state, revision)
         if state["ending"]:

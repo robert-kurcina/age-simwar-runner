@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import dramatic_control as control, dramatic_hooks, mythos
+from age_runtime.mythos import creative_exchange, dramatic_control as control, dramatic_hooks, mythos
 
 
 class NativeDramaticControlTests(unittest.TestCase):
@@ -54,7 +54,13 @@ class NativeDramaticControlTests(unittest.TestCase):
                         _, _, revision = control._snapshot(checkpoint)
                         mythos.narrative(checkpoint, request, revision)
                 control.synchronize(checkpoint, sidecar, review)
-                self.assertIsNotNone(control.gm_offer(checkpoint, sidecar, "periodic"))
+                contribution = creative_exchange.prepare(checkpoint, policy="combined", sidecar=sidecar)
+                self.assertIsNotNone(contribution["provocation"])
+                self.assertIn(creative_exchange.GENERATE_BEFORE_FIT, contribution["preface"])
+                self.assertEqual(contribution["provocation"],
+                                 control.gm_offer(checkpoint, sidecar, "periodic"))
+                self.assertEqual(creative_exchange.prepare(checkpoint),
+                                 {"preface": None, "provocation": None})
                 control._snapshot(checkpoint)
 
 
