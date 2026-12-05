@@ -1,7 +1,8 @@
 """P1b prospective family-emergency configuration; controlled checks, not gameplay."""
+import json
 import unittest
 
-from age_runtime.mythos import admission, events, mythos
+from age_runtime.mythos import admission, events, mythos, pivoton_experience, crucible_drive
 from tests.test_demeanor_review import fact, review
 
 SID = "water-at-ediths-door"
@@ -22,6 +23,22 @@ class FamilyEmergencyTests(unittest.TestCase):
         self.assertEqual(old["relationships"], {k: 0 for k in state["relationships"]})
         self.assertNotEqual(old["source"], state["source"])
         mythos.verify(old)
+        mythos.verify(state)
+
+    def test_creative_treatment_independent_of_xp_driven_crucible(self):
+        _, rules = mythos.load(SID)
+        self.assertTrue(pivoton_experience.unrestrained(rules))
+        self.assertFalse(crucible_drive.enabled(rules))
+        self.assertNotIn("crucible_drives", rules)
+        state = mythos.initial(SID, 42)
+        for compact in (False, True):
+            packet = mythos.gm_context(state, compact=compact)
+            referee = packet["referee"]
+            self.assertNotIn("crucible_drive", referee)
+            self.assertEqual(referee["dramatic_direction_review"]["procedure"],
+                             [pivoton_experience.direction(rules)])
+            self.assertNotIn("Create a wildly entertaining",
+                             json.dumps(packet["player_surface"]))
         mythos.verify(state)
 
     def test_stranger_impression_and_established_family(self):
