@@ -32,3 +32,20 @@ Minimum 39 independent case contexts (13 x PR-Q/S/P), 69 exchanges if all ten fo
 ## Status and next
 
 P2 fixture authored, source-pinned and internally reviewed; independent answer-key review and actual PR-Q/S/P execution remain pending. P3/P4 not started by this commit. No new execution harness or service, no inference run and no comparative result. Case IDs unique and all required fields checked at authoring; all 13 case IDs match the evaluator key in order (structural check, not independent semantic validation). CI finding in evaluator-key.md: the three #712 Seal tests passed on Python3.12 but existing family-emergency load errors block full suite; diagnose that separate profile from provenance before modifying. Continue with real isolated model contexts if available, preferably using the existing local model experiment workflow; don't substitute self-generated answers. 
+
+## Local facilitator launch (v17 follow-up)
+
+A minimal trusted-side prompt exporter is available; it does not call a model, simulate replies, score cases, or create a new runtime. Run from an actual checkout containing the pinned commit and this directory:
+
+```sh
+P=docs/narrative-experiments/dxd-procedural-v17/prepare_prompt.py
+python3 "$P" D04 --arm PR-S
+python3 "$P" D04 --arm PR-Q
+python3 "$P" D04 --arm PR-P
+# Only after preserving the initial response in the same case context:
+python3 "$P" D04 --reveal
+```
+
+Select one opening command per independent context, never send all three outputs to one tested GM. Export only the exact required source manuscripts from the pinned Core/Sarna Len revisions into a clean read-only source workspace. Give the tested GM that workspace and its single staged prompt, not access to the AGE checkout, other case inputs, evaluator key, prior results, or facilitator terminal. The host—not the tested GM—runs the exporter. For PR-P the guide is retrieved with git show at the pinned AGE commit; a missing commit fails instead of substituting current main. Use an identical model configuration and source retrieval environment in all manual arms. If the available client cannot genuinely constrain filesystem/source access, record the limitation and do not claim isolation. Capture initial and follow-up messages, retrievals and actual settings; execute all six priority cases across the three arms or the full 13, then review privately. The exporter is optional convenience, not inference automation. Do not grant the tested model access to the trusted facilitator repository in order to have it orchestrate the experiment itself.
+
+Current execution blocker: this chat's runtime has no local checkout or Codex/LM Studio executable, and git ls-remote failed DNS resolution. The connected GitHub service supports repository edits but not independent model inference. No independent contexts have actually been run. Local execution or an authorized independent host remains necessary.
