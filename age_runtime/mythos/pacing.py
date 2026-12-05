@@ -76,7 +76,13 @@ def control(state, rules, request):
     kind = request.get("kind")
     if state["ending"] and kind not in ("complete", "abandon", "close_session"):
         raise ValueError("only closing an active Spotlight is allowed after ending")
-    if kind == "close_session" and set(request) == {"kind", "confirmation"}:
+    if kind == "next_session":
+        from age_runtime.mythos import session_resources
+        session_resources.next_session(state, rules, request)
+    elif kind == "close_session" and set(request) == {"kind", "confirmation"}:
+        from age_runtime.mythos import session_resources
+        if session_resources.enabled(rules) and not state["ending"]:
+            raise ValueError("use confirmed next_session when resuming actual play")
         if "drama" not in state["dxd"] or request["confirmation"] != "end game session":
             raise ValueError("explicit game-session closure required")
         if p["current"] is not None:
