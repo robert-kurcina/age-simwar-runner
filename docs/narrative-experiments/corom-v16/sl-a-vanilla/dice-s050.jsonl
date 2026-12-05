@@ -1,0 +1,20 @@
+{"id":"SL-A-F01","exchange":37,"n":1,"procedure":"First full hour dreaming forget random half of Identify and Float; 1–3 Identify, 4–6 Float. Remaining spell necessarily forgotten after second hour.","kind":"plan","start_draw":36}
+{"kind":"result","id":"SL-A-F01","dice":[1],"start_draw":36,"end_draw":36}
+{"id":"SL-A-13","exchange":40,"n":2,"procedure":"KNO14 DM+4 Lore > Crafting1, TN10, determine workmanship and plausible use of held inspected instrument; pass supports limited appraisal, failure no confident appraisal; no proof of history/title.","kind":"plan","start_draw":37}
+{"kind":"result","id":"SL-A-13","dice":[2,6],"start_draw":37,"end_draw":38}
+{"id":"SL-A-14","exchange":44,"n":2,"procedure":"NPC armed raider Bravery (Harm) before advancing toward defended courier, POW9 DM+1 minus3 trigger, TN7, failure Stress per miss and Nervous if degree; separate from PC tests. NPC provisional Resilience 9, no other modifiers.","kind":"plan","start_draw":39}
+{"kind":"result","id":"SL-A-14","dice":[4,3],"start_draw":39,"end_draw":40}
+{"id":"SL-A-C02","exchange":44,"n":1,"procedure":"Graen intense 10s combat Beat advancing to intervene and cast: 1D Fatigue before next Beat; +3 separate mana Fatigue, track immediately.","kind":"plan","start_draw":41}
+{"kind":"result","id":"SL-A-C02","dice":[3],"start_draw":41,"end_draw":41}
+{"id":"SL-A-15","exchange":45,"n":5,"procedure":"Magick Missiles first of 3 same acquired unarmored target within OR1, automatic hit, 3D damage (2D base + spell Damage1D interpreted as add), no STR, AR0, defender 2D, standard opposed ties PC; initial NPC HP16 BP12 FOR8 DM1. Damage margins, base6 injury carryovers, half current HP minimum3 additional Injury, apply FOR once. Same approach per missile.","kind":"plan","start_draw":42}
+{"kind":"result","id":"SL-A-15","dice":[2,2,3,1,1],"start_draw":42,"end_draw":46}
+{"id":"SL-A-16","exchange":45,"n":5,"procedure":"Second acquired missile same resolution as SL-A-15; target HP11 BP12 FOR DM+1 AR0; 3D vs2D, Damage positive margin.","kind":"plan","start_draw":47}
+{"kind":"result","id":"SL-A-16","dice":[4,1,3,3,5],"start_draw":47,"end_draw":51}
+{"id":"SL-A-17","exchange":45,"n":5,"procedure":"Third acquired missile same resolution; second tied, PC wins at margin0, target HP11 BP12 unchanged; FOR DM+1 AR0, 3D vs2D; positive margin damage.","kind":"plan","start_draw":52}
+{"kind":"result","id":"SL-A-17","dice":[3,1,6,4,5],"start_draw":52,"end_draw":56}
+{"id":"SL-A-18","exchange":45,"n":2,"procedure":"Armed raider Shock Surprise (unexpected plasma missiles), POW9 +1 minus3 TN7, previous Stress2, one morale test this 10s Turn; assign misses as Stress, check Resilience before fear degree; motive may retreat independent of threshold.","kind":"plan","start_draw":57}
+{"kind":"result","id":"SL-A-18","dice":[1,4],"start_draw":57,"end_draw":58}
+{"id":"SL-A-C03","exchange":45,"n":1,"procedure":"1D combat exertion immediately for second 10s active Beat; cumulative fatigue 3 previous exertion+3 mana, no Degree yet.","kind":"plan","start_draw":59}
+{"kind":"result","id":"SL-A-C03","dice":[1],"start_draw":59,"end_draw":59}
+{"id":"SL-A-19","exchange":46,"n":2,"procedure":"Second assailant Shock Surprise upon seeing effects of magic, POW8 DM+1 minus3, TN7, initial Stress0, provisional Resilience8. Independent NPC decides whether to keep contesting based on objective, threat and actual state; no forced flee without degree.","kind":"plan","start_draw":60}
+{"kind":"result","id":"SL-A-19","dice":[5,3],"start_draw":60,"end_draw":61}
