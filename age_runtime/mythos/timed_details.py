@@ -72,6 +72,8 @@ def initiative(state, rules, request, npc_available, local_entities, text):
         return
     if existing or len(ledger) >= 64:
         raise ValueError("duplicate event or record limit")
+    from age_runtime.mythos import npc_morale
+    npc_morale.require_new_work(state, rules, npc)
     objective = objective_link(state, rules, npc, request)
     oid, delay = request["object"], request["delay_minutes"]
     if not isinstance(oid, str) or type(delay) is not int or delay not in cfg["delays_minutes"]:
@@ -116,6 +118,8 @@ def native_test(state, rules, request, npc_available, local_entities, text):
     cfg = test_config(rules, nid) if isinstance(nid, str) else None
     if not cfg or not isinstance(oid, str):
         raise ValueError("unsupported NPC Test actor or object")
+    from age_runtime.mythos import npc_morale
+    npc_morale.require_new_work(state, rules, nid)
     objective = objective_link(state, rules, nid, request)
     npc = state["npcs"][nid]
     location = npc["location"]
@@ -166,6 +170,8 @@ def task_control(state, rules, request, npc_available, local_entities, text):
     elif op == "resume":
         if e["status"] != "interrupted":
             raise ValueError("only interrupted task can resume")
+        from age_runtime.mythos import npc_morale
+        npc_morale.require_new_work(state, rules, nid)
         if "objective" in e:
             objective_link(state, rules, nid, e)
         npc = state["npcs"][nid]
