@@ -61,7 +61,11 @@ def contextual_seeds(markdown, pool):
 
 
 @contextmanager
-def _transaction(path):
+def _transaction(path, existing=None):
+    # The trusted native adapter owns one transaction across binding and reserve updates.
+    if existing is not None:
+        yield existing
+        return
     # A missing sidecar must never silently create an empty session.
     db = sqlite3.connect(Path(path).resolve().as_uri() + '?mode=rw', uri=True)
     db.row_factory = sqlite3.Row
@@ -172,7 +176,7 @@ def _refill(db, meta):
     return deficits
 
 
-def sync(path, session, revision, completed, actors, *, ended=False):
+def sync(path, session, revision, completed, actors, *, ended=False, _db=None):
     """Host only: sync a verified checkpoint snapshot; return private deficits.
 
     actors maps actor ID to {'role': 'pivoton'|'major', 'eligible': [seed IDs]}.
@@ -193,7 +197,7 @@ def sync(path, session, revision, completed, actors, *, ended=False):
         if not isinstance(ids, list) or any(not isinstance(s, str) for s in ids):
             raise ValueError('invalid eligible seeds')
         normalized[actor] = (spec['role'], sorted(set(ids)))
-    with _transaction(path) as db:
+    with _transaction(path, _db) as db:
         meta = _meta(db, session)
         known = {r[0] for r in db.execute('SELECT id FROM seeds')}
         if any(set(ids) - known for _, ids in normalized.values()):
@@ -222,7 +226,7 @@ def sync(path, session, revision, completed, actors, *, ended=False):
         return _refill(db, _meta(db, session, revision))
 
 
-def offer(path, session, revision, trigger='periodic', *, actor=None):
+def offer(path, session, revision, trigger='periodic', *, actor=None, _db=None):
     """Return at most one selected provocation; no reserve counts or future seeds.
 
     One offer slot per completed-Spotlight boundary, including explicit triggers.
@@ -234,7 +238,7 @@ def offer(path, session, revision, trigger='periodic', *, actor=None):
         _string(actor, 'actor')
     if trigger not in TRIGGERS:
         raise ValueError('invalid dramatic trigger')
-    with _transaction(path) as db:
+    with _transaction(path, _db) as db:
         meta = _meta(db, session, revision)
         if meta['revision'] is None or meta['ended']:
             return None
@@ -266,13 +270,13 @@ def offer(path, session, revision, trigger='periodic', *, actor=None):
         return {'offer_id': token, 'actor': row['actor'], 'event': row['text'], 'scope': row['scope']} if row else None
 
 
-def settle(path, session, revision, offer_id, outcome, basis):
+def settle(path, session, revision, offer_id, outcome, basis, *, _db=None):
     """Host only: acknowledge realization (committed receipt), defer or reject."""
     _string(revision, 'revision')
     if outcome not in ('realized', 'deferred', 'retired'):
         raise ValueError('invalid offer outcome')
     _string(basis, 'evidence or reason')
-    with _transaction(path) as db:
+    with _transaction(path, _db) as db:
         meta = _meta(db, session, revision)
         receipt = db.execute('SELECT * FROM offers WHERE id=?', (offer_id,)).fetchone()
         if receipt is None or receipt['hook'] is None:
@@ -287,11 +291,11 @@ def settle(path, session, revision, offer_id, outcome, basis):
         return _refill(db, meta)
 
 
-def resolve(path, session, revision, offer_id, evidence):
+def resolve(path, session, revision, offer_id, evidence, *, _db=None):
     """Host only: retire a realized thread after an actual committed resolution."""
     _string(revision, 'revision')
     _string(evidence, 'resolution evidence')
-    with _transaction(path) as db:
+    with _transaction(path, _db) as db:
         meta = _meta(db, session, revision)
         row = db.execute("""SELECT h.* FROM hooks h JOIN offers o ON o.hook=h.id
             WHERE o.id=? AND o.outcome='realized'""", (offer_id,)).fetchone()
