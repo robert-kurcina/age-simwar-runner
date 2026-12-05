@@ -84,6 +84,9 @@ def _load_catalog(sid):
         rules["pacing"] = {"private": True}
         # Legacy authored guidance also contained an explicit allocation.
         guidance = story.get("dramatic_guidance", {})
+        if isinstance(guidance.get("scope"), str):
+            guidance["scope"] = guidance["scope"].removeprefix(
+                "Original GM-private manuscript docs/narrative-the-unflooded.md. ")
         if isinstance(guidance.get("pivoton"), str):
             import re
             guidance["pivoton"] = re.sub(r"^\d+ advisory Spotlights; earned early closure allowed\. ",
