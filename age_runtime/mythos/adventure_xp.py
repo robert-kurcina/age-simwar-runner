@@ -137,7 +137,7 @@ def review(state, rules, *, limit=6):
         selected = list(reversed(pending))
     used_facts = {e["fact"] for e in pc.get("adventure_awards", []) if "fact" in e}
     recent_facts = [
-        {"id": f["id"], "turn": f["turn"], "description": f["description"]}
+        {"id": f["id"], "turn": f["turn"], "description": f["description"][:160]}
         for f in state.get("gm_facts", [])
         if "pc" in f["known_by"] and f["id"] not in used_facts
     ][-limit:]
