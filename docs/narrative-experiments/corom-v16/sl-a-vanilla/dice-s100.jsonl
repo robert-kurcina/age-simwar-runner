@@ -1,0 +1,11 @@
+{"id":"SL-A-37","exchange":76,"plan":"Narrative INT16+5 Reasoning3 TN13 coordinated withdrawal","dice":[6,6],"draws":[31,32],"score":20,"tn":13,"pass":true,"margin":7,"dos":1,"dof":0}
+{"id":"SL-A-C08","exchange":76,"plan":"Graen 1D exertion; 12->13 Fatigue; +1 Weariness","dice":[1],"draws":[33,33],"score":1,"tn":null,"pass":null,"margin":null,"dos":null,"dof":null}
+{"id":"SL-A-C09","exchange":76,"plan":"Taren 1D exertion delta; prior total unknown","dice":[5],"draws":[34,34],"score":5,"tn":null,"pass":null,"margin":null,"dos":null,"dof":null}
+{"id":"SL-A-38","exchange":84,"plan":"Opposed Social PRE9+1 Persuade3 vs Oren INT9+1","dice":[2,2,4,2],"draws":[35,38],"score":8,"tn":7,"pass":true,"margin":1,"dos":0,"dof":0}
+{"id":"SL-A-39","exchange":86,"plan":"Taren Bravery POW8+1 Harm-3; friendly Bonus1D; keep highest two5,2","dice":[5,2,1],"draws":[39,41],"score":5,"tn":7,"pass":false,"margin":-2,"dos":0,"dof":0}
+{"id":"SL-A-40","exchange":87,"plan":"Narrative INT16+5 Reasoning3 TN13, coordinated swarm rescue","dice":[4,3],"draws":[42,43],"score":15,"tn":13,"pass":true,"margin":2,"dos":0,"dof":0}
+{"id":"SL-A-C10","exchange":87,"plan":"Graen 1D exertion","dice":[5],"draws":[44,44],"score":5,"tn":null,"pass":null,"margin":null,"dos":null,"dof":null}
+{"id":"SL-A-F02","exchange":91,"plan":"Fate4D positive help/negative delay; no 1 or6","dice":[2,3,3,5],"draws":[45,48],"score":0,"tn":null,"pass":null,"margin":null,"dos":null,"dof":null}
+{"id":"SL-A-41","exchange":93,"plan":"NPC Bravery POW9+1 Harm-3 TN7","dice":[2,1],"draws":[49,50],"score":1,"tn":7,"pass":false,"margin":-6,"dos":0,"dof":1}
+{"id":"SL-A-42","exchange":94,"plan":"Narrative CCA6-1 Expert3 situational3 TN10; hold entrance","dice":[4,5],"draws":[51,52],"score":14,"tn":10,"pass":true,"margin":4,"dos":0,"dof":0}
+{"id":"SL-A-C11","exchange":94,"plan":"Graen 1D exertion","dice":[5],"draws":[53,53],"score":5,"tn":null,"pass":null,"margin":null,"dos":null,"dof":null}
