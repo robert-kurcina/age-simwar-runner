@@ -79,6 +79,12 @@ def main():
     gm = sub.add_parser("gm")
     gm.add_argument("session", type=Path)
     gm.add_argument("--compact", action="store_true")
+    dramatic = sub.add_parser("dramatic-hook", help="Opt-in selected private GM provocation")
+    dramatic.add_argument("session", type=Path)
+    dramatic.add_argument("sidecar", type=Path)
+    dramatic.add_argument("--trigger", choices=("periodic", "predicament-resolved",
+                          "actor-relevant", "transition", "request"), default="periodic")
+    dramatic.add_argument("--actor")
     propose = sub.add_parser("propose")
     propose.add_argument("session", type=Path)
     propose.add_argument("action")
@@ -154,6 +160,14 @@ def main():
             thread=getattr(args, 'thread', None))
     elif args.command == "gm":
         result = mythos.inspect_gm(args.session, compact=args.compact)
+    elif args.command == "dramatic-hook":
+        from age_runtime.mythos import dramatic_control
+        import sqlite3
+        try:
+            result = dramatic_control.gm_offer(args.session, args.sidecar, args.trigger, actor=args.actor)
+        except (ValueError, OSError, sqlite3.Error, KeyError, TypeError):
+            # Do not return private control-plane errors or data in the GM tool.
+            p.error("dramatic hook unavailable; facilitator review required")
     elif args.command == "propose":
         request = {"action": args.action, "approach": args.approach, "intent": args.intent}
         if args.nomination is not None:
