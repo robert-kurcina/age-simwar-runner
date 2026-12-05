@@ -30,10 +30,10 @@ def latest(state, nid):
 def interrupted_now(state, rules, nid):
     if not enabled(rules):
         return False
-    event = latest(state, nid)
-    return bool(event and event["at"] == state["time"]
-                and not event["passed"] and event["context"] == "combat"
-                and event["lost_actions"])
+    return any(event.get("authority") == POLICY and event["at"] == state["time"]
+               and not event["passed"] and event["context"] == "combat"
+               and event["lost_actions"]
+               for event in state["npcs"][nid].get("morale", {}).get("events", []))
 
 
 def require_new_work(state, rules, nid):
