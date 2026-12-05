@@ -30,6 +30,7 @@ class MythosTrialTests(unittest.TestCase):
                 "boothbay-integrated-s36-dxd-responsive",
                 "boothbay-integrated-s36-dxd-fear",
                 "boothbay-integrated-s36-dxd-confirmed-damage",
+                "boothbay-integrated-s36-dxd-npc-morale",
                 "last-dry-road-s24-dxd-cumulative",
                 "ram-island-revised-s24-dxd-cumulative",
                 "castine-revised-s24-dxd-cumulative",

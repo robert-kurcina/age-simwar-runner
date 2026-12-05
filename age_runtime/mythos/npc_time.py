@@ -54,6 +54,9 @@ def record(state, rules, request, npc_available, text):
             or state["npcs"][nid]["location"] != state["location"]
             or not npc_available(state, rules, {"npc": nid, "location": state["location"]})):
         raise ValueError("NPC activity requires available local participant")
+    if mode == "active":
+        from age_runtime.mythos import npc_morale
+        npc_morale.require_new_work(state, rules, nid)
     if mode not in (("active", "quiet", "rest", "low_energy", "restorative") if rules.get("npc_lifecycle") else ("active", "quiet", "rest", "low_energy")) or type(safe) is not bool or (safe and mode == "active"):
         raise ValueError("unsupported NPC activity mode or safety")
     if type(minutes) is not int or not 1 <= minutes <= (480 if rules.get("npc_lifecycle") else 60):

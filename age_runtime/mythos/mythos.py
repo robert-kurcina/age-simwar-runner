@@ -205,6 +205,12 @@ def _load_catalog(sid):
             raise ValueError("duplicate reviewed confirmed Damage policy")
         rules["confirmed_damage_policy"] = entry["confirmed_damage_policy"]
         confirmed_damage.validate_policy(rules)
+    if "npc_morale_policy" in entry:
+        from age_runtime.mythos import npc_morale
+        if "npc_morale_policy" in rules:
+            raise ValueError("duplicate reviewed NPC Morale policy")
+        rules["npc_morale_policy"] = entry["npc_morale_policy"]
+        npc_morale.validate_policy(rules)
     if "metaphysical_sources" in rules:
         from age_runtime.mythos import metaphysical_sources
         library_path = ROOT.parents[1] / "frameworks/mythos/fear-metaphysical-sources.json"
@@ -1664,6 +1670,11 @@ def _apply_establishment(state, rules, request):
         adventure_xp.record(state, rules, request["adventure_xp"])
         state["history"].append({"establish": copy.deepcopy(request)})
         return
+    if isinstance(request, dict) and set(request) == {"npc_morale"}:
+        from age_runtime.mythos import npc_morale
+        npc_morale.record(state, rules, request["npc_morale"], npc_available, establishment.text)
+        state["history"].append({"establish": copy.deepcopy(request)})
+        return
     if isinstance(request, dict) and set(request) == {"npc_crisis_response"}:
         from age_runtime.mythos import npc_response
         npc_response.schedule(state, rules, request["npc_crisis_response"], npc_available, establishment.text)
@@ -2164,6 +2175,23 @@ def gm_context(state, *, compact=False):
             "Awards use actual Scene occurrence, not frame label; do not create Scenes to farm XP. "
             "Review Drama candidates before closing the Spotlight. Other free-form character facts remain "
             "GM guidance, not executable reviewed Hook scopes."
+        )
+    from age_runtime.mythos import npc_morale
+    if npc_morale.enabled(rules) and not state["ending"]:
+        packet["referee"]["npc_morale_review"] = npc_morale.projection(state, rules)
+        packet["referee"]["npc_morale_authority"] = (
+            "For local significant NPCs with native pools, identify actual Bravery, Fear or Shock "
+            "trigger before resolving the intended Action. Establish actor-known local fact, then "
+            "establish npc_morale with npc, fact, kind, trigger, context combat/safety/peril, "
+            "intended_action and basis. NPC rolls own POW with applicable native Hindrances; "
+            "no Favor in this Fear! pilot, no friend/leader support or unsupported modifiers. "
+            "Inspect actual Stress, Fear, lost Actions and interrupted work. On failed Bravery in combat "
+            "forfeit one Action and hand off to the next actual Initiative participant; on failed Shock "
+            "forfeit the reported Actions or idle Combat Turns in Safety. Adjudicate exact order and "
+            "duration externally; do not invent an Initiative queue, arbitrary time advance or safe route. "
+            "Same-boundary new work is blocked after combat lost Actions; this is not full enforcement. "
+            "Observe compulsory Fear behavior and actual safe retreat when applicable. Preserve independent "
+            "NPC goals and actual perception; private receipts do not constitute PC knowledge."
         )
     from age_runtime.mythos import confirmed_damage
     if confirmed_damage.enabled(rules) and not state["ending"]:

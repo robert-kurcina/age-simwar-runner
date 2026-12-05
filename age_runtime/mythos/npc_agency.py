@@ -207,6 +207,9 @@ def modifiers(state, rules, nid, spec, significance):
     from age_runtime.core import dxd_injury
     if "injury" in npc:
         condition += dxd_injury.penalty_dice(npc["injury"])
+    from age_runtime.mythos import npc_morale
+    if npc_morale.enabled(rules) and npc.get("morale", {}).get("fear") == 1:
+        condition += 1
     policy = rules["npc_agency"]["favor"]
     favor = dxd.automatic_favor(available=npc["favor"], maximum=policy["maximum"],
                                significance=significance, desired=policy["desired"])
