@@ -20,7 +20,7 @@ class NativeDramaticControlTests(unittest.TestCase):
                 # Fixture permits all rows to exercise storage and delivery.
                 # It is not a gameplay claim that all contexts are eligible.
                 review = {actor: pool for actor in ("pc", *rules["crucible_drives"])}
-                self.assertEqual(len(pool), 30)
+                self.assertEqual(len(pool), 80)
                 raw = checkpoint.read_bytes()
                 self.assertEqual(control.provision(checkpoint, sidecar, review), {})
                 with sqlite3.connect(sidecar) as db:
