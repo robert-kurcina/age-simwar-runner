@@ -2590,6 +2590,52 @@
       },
       "epistemic_shock": true,
       "selective_npc_temporal": true
+    },
+    {
+      "id": "the-unflooded-dxd-private-pacing",
+      "title": "The Unflooded — private pacing trial",
+      "file": "the-unflooded.json",
+      "rules": "the-unflooded-trial.json",
+      "status": "trial",
+      "designation": "Opt-in private advisory pacing; duration configured outside the checkpoint",
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "compulsory_fear": {
+        "safety": {
+          "High Mercy Square": {},
+          "Valley Market": {}
+        },
+        "nervous_all_tests": true
+      },
+      "epistemic_shock": true,
+      "selective_npc_temporal": true,
+      "private_pacing": true
+    },
+    {
+      "id": "second-whistle-dxd-private-pacing",
+      "title": "The Second Whistle — private pacing trial",
+      "file": "second-whistle.json",
+      "rules": "second-whistle-trial.json",
+      "status": "trial",
+      "designation": "Opt-in private advisory pacing; duration configured outside the checkpoint",
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "clock_response_windows": [
+        "lower_access_failure"
+      ],
+      "compulsory_fear": {
+        "safety": {
+          "Mill Yard": {},
+          "Clinic": {}
+        },
+        "nervous_all_tests": true
+      },
+      "epistemic_shock": true,
+      "private_pacing": true
     }
   ],
   "setting": "Fear!"
