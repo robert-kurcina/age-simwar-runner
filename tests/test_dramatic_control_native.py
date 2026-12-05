@@ -64,5 +64,33 @@ class NativeDramaticControlTests(unittest.TestCase):
                 control._snapshot(checkpoint)
 
 
+    def test_additional_scenario_pool_provisioning(self):
+        for sid, prefix in (
+            ("those-we-trust-dxd-trial", "T"),
+            ("boothbay-integrated-s36-dxd-pivoton-unrestrained", "B"),
+        ):
+            with self.subTest(scenario=sid), tempfile.TemporaryDirectory() as directory:
+                checkpoint = Path(directory) / "session.json"
+                sidecar = Path(directory) / "private.sqlite"
+                mythos.start(sid, checkpoint, 41)
+                _, rules, _ = control._snapshot(checkpoint)
+                source, pool = control.table_for(sid)
+                self.assertEqual(pool, prefix)
+                self.assertEqual(source, control.TRUST_BOOTHBAY_TABLE)
+                rows = dramatic_hooks.contextual_seeds(source.read_text(encoding="utf-8"), pool)
+                ids = [row[0] for row in rows]
+                self.assertEqual(len(ids), 50)
+                review = {actor: ids for actor in ("pc", *rules["crucible_drives"])}
+                raw = checkpoint.read_bytes()
+                self.assertEqual(control.provision(checkpoint, sidecar, review), {})
+                with sqlite3.connect(sidecar) as db:
+                    self.assertEqual(db.execute("SELECT id FROM seeds ORDER BY id").fetchall(),
+                                     [(identity,) for identity in ids])
+                selected = control.gm_offer(checkpoint, sidecar, "request", actor="pc")
+                self.assertIn(selected["event"], [row[3] for row in rows])
+                self.assertEqual(control.gm_offer(checkpoint, sidecar, "request"), selected)
+                self.assertEqual(checkpoint.read_bytes(), raw)
+
+
 if __name__ == "__main__":
     unittest.main()

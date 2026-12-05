@@ -11,6 +11,7 @@ from age_runtime.mythos import admission, dramatic_hooks as hooks, mythos
 
 ROOT = Path(__file__).resolve().parents[2]
 TABLE = ROOT / "docs/narrative-v15-fear-contextual-events.md"
+TRUST_BOOTHBAY_TABLE = ROOT / "docs/narrative-v15-fear-trust-boothbay-events.md"
 POOLS = {
     "the-unflooded-dxd-trial": "U",
     "the-unflooded-dxd-selective": "U",
@@ -18,7 +19,17 @@ POOLS = {
     "second-whistle-dxd-epistemic": "W",
     "the-unflooded-dxd-private-pacing": "U",
     "second-whistle-dxd-private-pacing": "W",
+    "those-we-trust-dxd-trial": "T",
+    "boothbay-integrated-s36-dxd-pivoton-unrestrained": "B",
 }
+
+
+def table_for(scenario):
+    """Resolve the explicit scenario pool and its canonical source, host only."""
+    pool = POOLS.get(scenario)
+    if pool is None:
+        raise ValueError("unsupported dramatic hook scenario")
+    return (TRUST_BOOTHBAY_TABLE if pool in ("T", "B") else TABLE), pool
 
 
 def _snapshot(checkpoint):
@@ -93,8 +104,8 @@ def provision(checkpoint, sidecar, reviewed, *, inactive=None):
     session = _identity(checkpoint, state)
     if Path(sidecar).resolve() == Path(checkpoint).resolve():
         raise ValueError("checkpoint cannot be the private sidecar")
-    hooks.initialize(sidecar, session, state["seed"], TABLE.read_text(encoding="utf-8"),
-                     POOLS[state["scenario"]])
+    table, pool = table_for(state["scenario"])
+    hooks.initialize(sidecar, session, state["seed"], table.read_text(encoding="utf-8"), pool)
     try:
         with hooks._transaction(sidecar) as db:
             db.execute("""CREATE TABLE native_binding (history_length INTEGER NOT NULL,
