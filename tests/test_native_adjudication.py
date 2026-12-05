@@ -112,3 +112,29 @@ class NativeAdjudicationTests(unittest.TestCase):
             self.assertNotIn("native_adjudication_authority", public)
             result = mythos.narrative(path, self.request(), public["revision"])
             self.assertEqual(result, mythos.inspect(path))
+
+    def test_narrative_defense_uses_pc_test_and_objective_duration(self):
+        # Actual native operation; source-reviewed opposition already
+        # expressed as TN 7+3. This is not an NPC attack or Damage receipt.
+        state = mythos.initial(self.SID, 42)
+        state = mythos.establish_step(state, {"gm_fact": {
+            "id": "fact:doorway", "location": state["location"],
+            "description": "Hostile pressure reaches the doorway while an evacuee crosses.",
+            "basis": "Controlled objective Beat; only immediate opposition contributes.",
+            "known_by": ["pc"]}})
+        request = {"kind": "native_adjudication", "fact": "fact:doorway",
+                   "basis": "Player attempts to hold the doorway against immediate opposition.",
+                   "stakes": "Hold the passage for the evacuee, or leave the crossing unresolved.",
+                   "seconds": 60, "resolution": "test",
+                   "test": {"attribute": "REF", "tn": 10, "significance": "important",
+                            "decision": True, "narrative": True},
+                   "dice": {"favor": 0, "drama": 0}}
+        result = mythos.narrative_step(state, request)
+        receipt = result["dxd"]["tests"][-1]
+        self.assertEqual(receipt["inputs"]["tn"], 10)
+        self.assertTrue(receipt["inputs"]["narrative"])
+        self.assertIsNone(receipt["result"]["opponent"])
+        self.assertEqual(result["last_result"]["elapsed_seconds"], 60)
+        self.assertEqual(result["dxd"]["hitpoints"]["current"], state["dxd"]["hitpoints"]["current"])
+        self.assertEqual(result["dxd"]["injury"]["injury"], state["dxd"]["injury"]["injury"])
+        mythos.verify(result)
