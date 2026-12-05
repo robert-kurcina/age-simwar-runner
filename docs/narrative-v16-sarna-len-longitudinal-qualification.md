@@ -39,3 +39,8 @@ Unit = one substantive player declaration plus GM response, not native operation
 ## S12 progress
 
 [Continuation transcript](narrative-experiments/corom-v16/sl-a-vanilla/transcript-s012.md), [manual receipts](narrative-experiments/corom-v16/sl-a-vanilla/dice-s012.jsonl), [GM notes](narrative-experiments/corom-v16/sl-a-vanilla/notes-s012.md), [private audit](narrative-experiments/corom-v16/sl-a-vanilla/review-s012.md). First Adventure completed at 10:16; 4 Tests, 1 Identify, 10 silver earned and 4 given to Taren; 6 remaining. S5/S11 Social resolution-mode inconsistency and incomplete resource/Concern accounting are qualification gaps. No independent or matched superiority claim. Continue S13–24 with ordinary notes, resolve source/resource ambiguities before material further use, maintain prior rulings or explicitly record correction. Do not force the seal plot to persist. Earlier S6 instruction is historical. No runtime modifications.
+
+
+## S24 progress
+
+[Transcript](narrative-experiments/corom-v16/sl-a-vanilla/transcript-s024.md), [manual dice](narrative-experiments/corom-v16/sl-a-vanilla/dice-s024.jsonl), [magic receipt](narrative-experiments/corom-v16/sl-a-vanilla/magic-s024.jsonl), [ordinary notes](narrative-experiments/corom-v16/sl-a-vanilla/notes-s024.md), [private audit](narrative-experiments/corom-v16/sl-a-vanilla/review-s024.md). S24/100, two completed commissions, 7 recorded Tests (6 pass, 1 fail), 2 casts, 9 silver, +10 XP from 1 DoF. Provisional source-based Manapool14, Rads2 persistent; initial full pool/zero Rads assumptions and incomplete concerns/other character properties explicitly logged. NPC Morale and physical effort opportunities remain underqualified. S25–36 NEXT; independent comparison pending. No runtime changes.

@@ -1,0 +1,6 @@
+{"kind":"plan","case_id":"SL-A-05","exchange":15,"mode":"opposed","pc_dm":6,"npc_dm":1,"description":"PRE9 +1 Barter5 vs craftworker INT9 +1; negotiate named separate payment for Graen and Taren, failure original joint offer retained"}
+{"kind":"result","case_id":"SL-A-05","pc_dice":[6,6],"npc_dice":[5,1],"score":18,"tn":7,"margin":11,"pass":true,"dos":2,"dof":0}
+{"kind":"plan","case_id":"SL-A-06","exchange":16,"mode":"unopposed","pc_dm":8,"tn":13,"description":"INT16 +5 Craft Woodworking3; diagnose load-bearing timber misalignment in unfamiliar mechanism, failure no confident diagnosis and no unsafe repair"}
+{"kind":"result","case_id":"SL-A-06","pc_dice":[5,4],"npc_dice":[],"score":17,"tn":13,"margin":4,"pass":true,"dos":0,"dof":0}
+{"kind":"plan","case_id":"SL-A-07","exchange":19,"mode":"unopposed","pc_dm":2,"tn":10,"description":"REF10 +2; secure guide line from levitating position at reachable platform edge under time pressure, no directly relevant Skill; failure lose access during Float duration, tether avoids fall, retreat by established safe landing"}
+{"kind":"result","case_id":"SL-A-07","pc_dice":[1,1],"npc_dice":[],"score":4,"tn":10,"margin":-6,"pass":false,"dos":0,"dof":1}
