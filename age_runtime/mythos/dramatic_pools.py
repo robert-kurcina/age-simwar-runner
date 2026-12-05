@@ -35,6 +35,18 @@ PROFILES = {
     'last-dry-road-relief-s24-dxd-fear': 'last-dry-road',
 }
 
+# The earlier Adventures have authored key NPCs but no Crucible drives.
+# These are the existing native IDs, not new actors or changed motivations.
+MAJOR_ROSTERS = {
+    'ram-island': ('matteo', 'keeper', 'clerk'),
+    'castine': ('martha', 'zebediah', 'ree', 'imogen', 'sheriff', 'minister'),
+    'last-dry-road': ('foreperson', 'assistant', 'resident', 'daughter'),
+}
+
+
+def major_ids(scenario):
+    return set(MAJOR_ROSTERS.get(PROFILES.get(scenario), ()))
+
 
 def manifest_for(scenario):
     family = PROFILES.get(scenario)
