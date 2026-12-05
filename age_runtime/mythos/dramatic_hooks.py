@@ -43,11 +43,11 @@ def _string(value, label):
 
 def contextual_seeds(markdown, pool):
     """Import one reviewed scenario pool from the existing Markdown source."""
-    if pool not in ('U', 'W'):
+    if pool not in ('U', 'W', 'T', 'B'):
         raise ValueError('unknown contextual pool')
     rows = []
     for line in markdown.splitlines():
-        if not re.match(r'^\| [UW]\d{2} \|', line):
+        if not re.match(r'^\| [UWTB]\d{2} \|', line):
             continue
         cells = [part.strip() for part in line.strip('|').split('|')]
         if len(cells) != 5 or not all(cells):
