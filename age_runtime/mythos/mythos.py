@@ -199,6 +199,12 @@ def _load_catalog(sid):
         rules["hook_policy"] = entry.get("hook_policy")
         rules["ad_hoc_character_hooks"] = copy.deepcopy(entry.get("ad_hoc_character_hooks"))
         hooks.validate_policy(rules)
+    if "confirmed_damage_policy" in entry:
+        from age_runtime.mythos import confirmed_damage
+        if "confirmed_damage_policy" in rules:
+            raise ValueError("duplicate reviewed confirmed Damage policy")
+        rules["confirmed_damage_policy"] = entry["confirmed_damage_policy"]
+        confirmed_damage.validate_policy(rules)
     if "metaphysical_sources" in rules:
         from age_runtime.mythos import metaphysical_sources
         library_path = ROOT.parents[1] / "frameworks/mythos/fear-metaphysical-sources.json"
@@ -1529,6 +1535,11 @@ def _apply_narrative(state, rules, request):
     if state.get("pending_morale"):
         if not isinstance(request, dict) or set(request) != {"kind", "dice"} or request["kind"] != "resolve_morale":
             raise ValueError("resolve pending Morale Test first")
+        if state["pending_morale"].get("confirmed_damage") is True:
+            from age_runtime.mythos import confirmed_damage
+            confirmed_damage.resolve_pending(state, rules, request, resolve_dxd)
+            state["history"].append({"narrative": copy.deepcopy(request)})
+            return
         from age_runtime.mythos import dice_allocation
         pending = state["pending_morale"]
         _, choice = dice_allocation.split({"action":pending["action"], "dice":request["dice"]}, rules)
@@ -1550,6 +1561,9 @@ def _apply_narrative(state, rules, request):
         _abstract_elapsed(state, rules, request)
     elif isinstance(request, dict) and request.get("kind") == "sleep_at_refuge":
         _sleep_at_refuge(state, rules, request)
+    elif isinstance(request, dict) and request.get("kind") == "confirmed_damage":
+        from age_runtime.mythos import confirmed_damage
+        confirmed_damage.execute(state, rules, request, resolve_dxd, ending_projection)
     elif isinstance(request, dict) and request.get("kind") == "native_adjudication":
         from age_runtime.mythos import native_adjudication
         native_adjudication.execute(state, rules, request, activity_segment, resolve_dxd, ending_projection)
@@ -2150,6 +2164,19 @@ def gm_context(state, *, compact=False):
             "Awards use actual Scene occurrence, not frame label; do not create Scenes to farm XP. "
             "Review Drama candidates before closing the Spotlight. Other free-form character facts remain "
             "GM guidance, not executable reviewed Hook scopes."
+        )
+    from age_runtime.mythos import confirmed_damage
+    if confirmed_damage.enabled(rules) and not state["ending"]:
+        packet["referee"]["confirmed_damage_authority"] = (
+            "Reviewed diagnostic source only: ordinary unarmored incoming impact 1D+2, "
+            "not a general weapon or attack. After an actual separately resolved Hit and elapsed exchange, "
+            "establish a current local PC-known Hit fact and use confirmed_damage with fact, "
+            "source reviewed_impact, confirmation 'confirmed hit; ordinary unarmored impact'. "
+            "Do not convert failed Narrative defense into a Hit. No arbitrary ratings, time advance, "
+            "or secondary Damage declaration. Inspect actual loss and resolve pending Fear with "
+            "the existing explicit dice choice before further play. Injury takes precedence over "
+            "Mortified when both apply. Other sources, protection, tactical modifiers, actor damage "
+            "and actual ten-second Turn accounting are not qualified."
         )
     if rules.get("narrative_establishment") and state["dxd"].get("activity") and not state["ending"]:
         packet["referee"]["native_adjudication_authority"] = (
