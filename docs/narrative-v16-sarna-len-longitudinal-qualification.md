@@ -1,0 +1,36 @@
+# Sarna Len longitudinal qualification — v16
+
+Author direction after #700 and #651: begin Vanilla GM + DXD + Sarna Len now. This supplements the active AAA qualification plan; do not conflate the Sarna Len procedural/ontological contrast with the Fear! dramatic intervention trials. Heroic Fantasy remains a product-quality goal in both arms. AGE actively guides the GM toward compelling gameplay and procedural and ontological consistency, not fewer interactions.
+
+## Treatments and hypotheses
+
+SL-A: strong Vanilla LLM GM + DXD and authorized Sarna Len/City of Shadows sources; ordinary conversation history, private GM notes, source retrieval, external dice, manual state and rules. No AGE runtime, AGE-generated reminders, masked sidecar, native adjudication or evaluator coaching.
+SL-C: same model/configuration, source access, opening, character records, ordinary player priorities and creative latitude; AGE active retrieval, guidance and persistent native adjudication where implemented. No added creative-only treatment for the primary consistency comparison. Manual/unsupported procedure fallback logged honestly; do not claim that native execution covers the corpus. SL-B optional guided-only diagnostic if feasible through existing interfaces; no parallel authority store.
+Test H1 procedural adherence, H2 ontology adherence, H3 drift/propagation, H4 relationships/commitments/state, H5 GM replacement, H6 experiential quality and H7 end-to-end overhead. Report separately rather than a single score. Retain ordinary notes and source access for Vanilla; do not deliberately forget or withhold knowledge. Both treatments may use equally available source material and invent legitimate new circumstances. In separately labeled experiments, compare ordinary, Audacity/Generate-before-Fit, and combined with masked Dramatic Events. Do not attribute event differences to memory/adjudication alone.
+
+## Work sequence
+
+| ID | Priority | Status | Deliverable |
+|---|---|---|---|
+| SL.0 | P0 | DONE authoring only | 80 S01–S80 event candidates (#700); runtime not yet wired |
+| SL.1 | P0 | WIP | Use existing Graen/initial cast for launch; inspect and reconcile dxd-chargen records before any added character becomes a mechanically active actor |
+| SL.2 | P0 | WIP | Preserve original eight-hour/60-native-turn Seal trial; begin open-ended literary Campaign from same opening, extend AGE separately and verify equivalent initial facts before matched comparison |
+| SL.3 | P0 | WIP | Pin sources for SL-A pilot; review applicable current authority before each ruling, maintain canon/derived/unknown distinctions; qualify AGE retrieval/native coverage independently |
+| SL.4 | P0 | TODO | Admit extended native profile and private S pool using existing dispatch, test scope, masking, delivery and dispositions; no S pool needed for ordinary baseline |
+| SL.5 | P0 | WIP/BLOCKED independent | Initial same-context Vanilla run starts at S1; use independent GM/player roles and actual transport where available and authorized before causal qualification. No independent inference claimed here |
+| SL.6 | P0 | WIP | First six meaningful exchanges recorded; next complete 12-exchange qualification, review actual rules/setting opportunities |
+| SL.7 | P0 | TODO | Continue matched open-ended Campaigns to 100 meaningful exchanges; audit 12/24/36/50/75/100 without evaluator input to GM. Do not stretch individual Adventure |
+| SL.8 | P0 | TODO | Compare procedural and ontological fidelity, continuity, actual player experience and costs |
+| SL.9 | P0 | TODO | Fork at 100 (earlier 50 probe optional); original and fresh GM for each arm, ordinary notes/history and source access for Vanilla, AGE state/retrieval for native; no future leakage |
+| SL.10 | P1 | DEFERRED | Extend to 200/500 exchanges if justified |
+| SL.11 | P1 | TODO | Codify repeated demonstrated advantages, reconsider failures |
+
+The author explicitly requested beginning Vanilla before all admission work is complete. This initial SL-A record is exploratory; it does not freeze a fully reconciled matched launch. Original source pins and exact initial facts retained so later treatment can match what was actually used. If later reconciliation alters character mechanics, initial condition, scenario, or source rules, rerun both arms from the common revised launch rather than mislabel this record as controlled. No broad new runtime requested.
+
+## Protocol
+
+Unit = one substantive player declaration plus GM response, not native operation or fixed fictional time. Open-ended city Campaign; close individual Adventures when earned, no revealed allocation to in-play GM. Practical reviewer horizons 12/24/36/50/75/100. At review, classify each actual rule/setting opportunity (including omitted ones), severity, cause, correction and downstream propagation. Required/discretionary/unknown are distinct. Record base 2D, applicable DMs, TN, actual dice, DoS/DoF and consequences; no fabricated rolls, no forced Tests. For ontology, cite actual source revision/anchor; new compatible circumstances are not contradictions. Compare independent initiative, agency, wonder, danger, personal investment, literary quality and willingness to continue, not count of events. Timing and tokens only if measured. No unqualified claim of full corpus access in a same-context pilot; report actual retrieved sections. Strong baseline can consult all authorized sources when needed. Use independent evaluators before making claims of superiority. Preserve existing R1–R7 and experimental archives.
+
+## Launch evidence
+
+[SL-A opening and S6 archive](narrative-experiments/corom-v16/sl-a-vanilla/launch.md), [actual literary exchanges](narrative-experiments/corom-v16/sl-a-vanilla/transcript-s006.md), [manual dice](narrative-experiments/corom-v16/sl-a-vanilla/dice-s006.jsonl), [ordinary continuation notes](narrative-experiments/corom-v16/sl-a-vanilla/notes-s006.md), [review](narrative-experiments/corom-v16/sl-a-vanilla/review-s006.md). Next continue from S6, not restart or consume hidden review as GM advice. This pilot is same-assistant and non-blinded; independent contexts/provider remain unqualified. No AGE native run or event delivery yet.
