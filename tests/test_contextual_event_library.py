@@ -63,5 +63,36 @@ class ContextualEventLibraryTests(unittest.TestCase):
                 self.assertEqual(set(offer), {"offer_id", "actor", "event", "scope"})
 
 
+    def test_trust_and_boothbay_actual_source_and_isolation(self):
+        new_table = TABLE.with_name("narrative-v15-fear-trust-boothbay-events.md")
+        markdown = new_table.read_text(encoding="utf-8")
+        old_texts = {row[3].casefold() for pool in ("U", "W")
+                     for row in hooks.contextual_seeds(TABLE.read_text(encoding="utf-8"), pool)}
+        for pool, other in (("T", "B"), ("B", "T")):
+            rows = hooks.contextual_seeds(markdown, pool)
+            ids = [row[0] for row in rows]
+            self.assertEqual(ids, [f"{pool}{i:02d}" for i in range(1, 51)])
+            for row in rows:
+                self.assertNotIn(row[3].casefold(), old_texts)
+                old_texts.add(row[3].casefold())
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "private.sqlite"
+                hooks.initialize(path, "new", 41, markdown, pool)
+                with sqlite3.connect(path) as db:
+                    self.assertEqual(db.execute(
+                        "SELECT id,scope,emphasis,text FROM seeds ORDER BY id").fetchall(), rows)
+                with self.assertRaises(ValueError):
+                    hooks.sync(path, "new", "r1", 4, {
+                        "pc": {"role": "pivoton", "eligible": [other + "01"]}})
+                self.assertEqual(hooks.sync(path, "new", "r1", 4, {
+                    "pc": {"role": "pivoton", "eligible": ids},
+                    "npc": {"role": "major", "eligible": ids},
+                }), {})
+                offer = hooks.offer(path, "new", "r1", actor="pc")
+                self.assertIn(offer["event"], [row[3] for row in rows])
+                self.assertEqual(offer, hooks.offer(path, "new", "r1", actor="pc"))
+                self.assertEqual(set(offer), {"offer_id", "actor", "event", "scope"})
+
+
 if __name__ == "__main__":
     unittest.main()
