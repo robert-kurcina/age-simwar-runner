@@ -98,7 +98,9 @@ class NativeSilverTests(unittest.TestCase):
             mythos.establish_step(hidden, request("payment", "receipt", 10))
         state = fact(state, "payment", "Actual mutually acknowledged payment.")
         for changes in ({"npc": "custodian"}, {"kind": "promise"}, {"npc_confirmation": ""},
-                        {"silver": -10}, {"delta": 100}):
+                        {"silver": -10}, {"delta": 100},
+                        {"id": "txn:bad/id"}, {"id": "txn:Bad"}, {"id": "txn:-first"},
+                        {"id": "txn:a" + "b" * 64}):
             req = request("payment", "receipt", 10)
             req["silver_transaction"].update(changes)
             with self.subTest(changes=changes), self.assertRaises(ValueError):
