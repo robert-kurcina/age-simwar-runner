@@ -1,0 +1,12 @@
+{"kind":"plan","case_id":"SL-A-08","exchange":27,"mode":"narrative_defender","base_dice":2,"dms":[-1,0],"tn":10,"stakes":"Block unarmed raider CCA9 +1/Brawl2; lose position on fail"}
+{"kind":"result","case_id":"SL-A-08","dice":[1,2],"score":2,"tn":10,"margin":-8,"pass":false,"dos":0,"dof":1,"draws":[19,20]}
+{"kind":"plan","case_id":"SL-A-09","exchange":28,"mode":"narrative_defender","base_dice":2,"dms":[-1,3],"tn":10,"stakes":"Hold doorway; narrative DM+3; fail loses passage"}
+{"kind":"result","case_id":"SL-A-09","dice":[2,5],"score":9,"tn":10,"margin":-1,"pass":false,"dos":0,"dof":0,"draws":[21,22]}
+{"kind":"plan","case_id":"SL-A-10","exchange":29,"mode":"narrative_attacker","base_dice":2,"dms":[-1,3,0],"tn":10,"stakes":"Small Knife Acc0, Expert3; force raider back; fail no hit or regained passage"}
+{"kind":"result","case_id":"SL-A-10","dice":[5,1],"score":8,"tn":10,"margin":-2,"pass":false,"dos":0,"dof":0,"draws":[23,24]}
+{"kind":"plan","case_id":"SL-A-11","exchange":30,"mode":"narrative_defender","base_dice":2,"dms":[-1,3,0],"tn":10,"stakes":"Defend against club attack CCA9 +1/Expert2/Acc0; fail actual hit"}
+{"kind":"result","case_id":"SL-A-11","dice":[5,2],"score":9,"tn":10,"margin":-1,"pass":false,"dos":0,"dof":0,"draws":[25,26]}
+{"kind":"plan","case_id":"SL-A-12","exchange":30,"mode":"hybrid_opposed_damage","attacker":{"base_dice":3,"dmg":"1D+1","str":9,"str_dm":1,"fixed_dm":2},"defender":{"base_dice":2,"ar":9,"impact":-2,"effective_ar":11,"flex":false},"stakes":"Actual Damage, PC tie wins, ordinary Injury and Stun if applicable"}
+{"kind":"result","case_id":"SL-A-12","npc_dice":[6,6,6],"pc_dice":[5,4],"npc_score":20,"pc_score":20,"tie":"PC wins","damage":0,"injury":0,"draws":[27,31],"stun":"not applied; trigger requires audit"}
+{"kind":"plan","case_id":"SL-A-C01","exchange":31,"mode":"combat_exertion_late","base_dice":4,"stakes":"1D per 10-second intense combat Beat; late ledger reconciliation not reroll"}
+{"kind":"result","case_id":"SL-A-C01","dice":[2,4,5,3],"gross_fatigue":14,"draws":[32,35],"allocated_prefix":[0,2,6,11,14],"provisional_endurance":13}
