@@ -121,10 +121,10 @@
       "resolution": "test",
       "test": {
         "attribute": "KNO",
-        "skill": "Lore > Crafting",
         "tn": 12,
         "significance": "important",
-        "decision": true
+        "decision": true,
+        "skill": "Lore > Crafting"
       },
       "dice": {
         "favor": 0,
