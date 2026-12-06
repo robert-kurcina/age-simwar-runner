@@ -74,7 +74,8 @@ def _prepare_verified(checkpoint, state, revision, policy, sidecar, trigger, act
 
 
 def dispatch(checkpoint, messages, send, *, policy="ordinary", sidecar=None, semantic_prime=None,
-             character_prime=None, hook_review=False):
+             character_prime=None, hook_review=False, prime_session=None,
+             exchange=None, participants=(), treatment="combined", trigger="periodic"):
     """Trusted host: prepare and send one GM creative exchange.
 
     Supply a fresh baseline message list, without previous active contributions.
@@ -87,6 +88,15 @@ def dispatch(checkpoint, messages, send, *, policy="ordinary", sidecar=None, sem
         raise ValueError("GM baseline messages and transport required")
     if any(not isinstance(m, dict) or not isinstance(m.get("role"), str) for m in messages):
         raise ValueError("invalid GM baseline messages")
+    if prime_session is not None:
+        if any(v is not None for v in (sidecar, semantic_prime, character_prime)) or hook_review:
+            raise ValueError("do not combine legacy and composed Prime treatments")
+        from age_runtime.mythos import prime_exchange
+        return prime_exchange.dispatch(checkpoint, prime_session, messages, send,
+                                       exchange=exchange, participants=participants,
+                                       treatment=treatment, trigger=trigger, policy=policy)
+    if exchange is not None or participants or treatment != "combined" or trigger != "periodic":
+        raise ValueError("composed Prime exchange arguments require private session")
     # Validate and isolate caller-owned data before selecting a hook.
     packet = copy.deepcopy(messages)
     json.dumps(packet, allow_nan=False)
