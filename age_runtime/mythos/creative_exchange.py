@@ -54,6 +54,10 @@ def prepare(checkpoint, *, policy="ordinary", sidecar=None, trigger="periodic", 
         if sidecar is None:
             raise ValueError("actor focus requires an enabled hook reserve")
     state, _, revision = control._snapshot(checkpoint)
+    return _prepare_verified(checkpoint, state, revision, policy, sidecar, trigger, actor)
+
+
+def _prepare_verified(checkpoint, state, revision, policy, sidecar, trigger, actor):
     if state["ending"]:
         return None
     parts = []
@@ -69,7 +73,8 @@ def prepare(checkpoint, *, policy="ordinary", sidecar=None, trigger="periodic", 
     return {"preface": "\n\n".join(parts) or None, "provocation": provocation}
 
 
-def dispatch(checkpoint, messages, send, *, policy="ordinary", sidecar=None, semantic_prime=None):
+def dispatch(checkpoint, messages, send, *, policy="ordinary", sidecar=None, semantic_prime=None,
+             character_prime=None, hook_review=False):
     """Trusted host: prepare and send one GM creative exchange.
 
     Supply a fresh baseline message list, without previous active contributions.
@@ -91,7 +96,23 @@ def dispatch(checkpoint, messages, send, *, policy="ordinary", sidecar=None, sem
         if not isinstance(semantic_prime, dict) or set(semantic_prime) != {"seed", "family", "ordinal"}:
             raise ValueError("invalid host semantic prime address")
         prime = semantic_primes.select(**semantic_prime)
-    contribution = prepare(checkpoint, policy=policy, sidecar=sidecar)
+    if type(hook_review) is not bool or (hook_review and character_prime is None):
+        raise ValueError("Hook review requires a character prime")
+    if character_prime is not None:
+        from age_runtime.mythos import character_primes
+        if (semantic_prime is not None or policy not in POLICIES
+                or not isinstance(character_prime, dict)
+                or not {"seed", "axis", "actor", "ordinal"} <= set(character_prime)
+                or set(character_prime) - {"seed", "axis", "actor", "ordinal", "target", "value", "source_ref"}):
+            raise ValueError("invalid host character prime address")
+        state, rules, revision = control._snapshot(checkpoint)
+        if state["ending"]:
+            return None
+        character = character_primes.select(state, rules, **character_prime)
+        contribution = _prepare_verified(checkpoint, state, revision, policy, sidecar, "periodic", None)
+    else:
+        character = None
+        contribution = prepare(checkpoint, policy=policy, sidecar=sidecar)
     if contribution is None:
         return None
     event = contribution["provocation"]
@@ -108,6 +129,8 @@ def dispatch(checkpoint, messages, send, *, policy="ordinary", sidecar=None, sem
             selected, ensure_ascii=False, sort_keys=True)
     if prime is not None:
         preface = "\n\n".join(filter(None, (preface, semantic_primes.contribution(prime))))
+    if character is not None:
+        preface = "\n\n".join(filter(None, (preface, character_primes.contribution(character, hook_review=hook_review))))
     if preface:
         index = next((i for i, m in enumerate(packet) if m["role"] != "system"), len(packet))
         packet.insert(index, {"role": "system", "content": preface})
@@ -120,4 +143,6 @@ def dispatch(checkpoint, messages, send, *, policy="ordinary", sidecar=None, sem
                "prompt_digest": prompt_digest}
     if prime is not None:
         receipt["semantic_prime"] = prime  # trusted host only
+    if character is not None:
+        receipt["character_prime"] = dict(character, hook_review=hook_review)  # host only
     return receipt
