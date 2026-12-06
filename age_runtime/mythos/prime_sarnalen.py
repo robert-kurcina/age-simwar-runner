@@ -92,3 +92,94 @@ def records():
 def compose_graen(checkpoint, *, seed):
     manifest=opening(checkpoint)
     return comp.semantic(records(),manifest["actors"]["pc"]["instances"],seed=seed,owner="pc")
+
+# Explicitly separate authored narrative sources from structured DXD records.
+ROSTER_SOURCE = SOURCE.with_name("prime_semantic_seal_roster.json")
+DRAMATIC_SOURCE = SOURCE.with_name("prime_dramatic_seal.json")
+
+
+def roster_instances(state, rules):
+    """Actual structured + authored sources; no new Traits or formal drives.
+
+    Uses the same source data at opening and during future reconciliation.
+    The opening-only descriptive secret is not a native live drive ledger.
+    """
+    if state["scenario"] != PROFILE:
+        raise ValueError("reviewed Seal profile required")
+    story, loaded_rules = native.mythos.load(PROFILE)
+    if native.mythos.digest([story,loaded_rules]) != state["source"] or loaded_rules != rules:
+        raise ValueError("Seal source revision mismatch")
+    by_name = {row["name"]:row for row in story["antagonists"]["key_npcs"]}
+    result = {}
+    for actor in ACTORS[1:]:
+        rows = prime_bindings.instances(state,rules,actor,catalog="sarnalen-traits")
+        name = rules["npcs"][actor]["source_name"]
+        source = by_name[name]
+        if source["role"] != rules["npcs"][actor]["public_role"]:
+            raise ValueError("Seal narrative role mismatch")
+        for field in ("role","motivation","secret"):
+            value=source[field]
+            if not lib.nonblank(value):
+                raise ValueError("missing reviewed Seal story source")
+            rows.append({"id":"story_"+field+":"+actor,"family":"story_"+field,
+                         "value":value,"locator":"story.antagonists.key_npcs:"+name+"."+field,
+                         "visibility":"host-reviewed" if field=="role" else "owner-private",
+                         "catalog_candidates":[],"target":None})
+        result[actor]=rows
+    return result
+
+
+def roster_records():
+    data=json.loads(ROSTER_SOURCE.read_text(encoding="utf-8"))
+    if data["version"]!=1:
+        raise ValueError("unsupported Seal roster library")
+    result=records()
+    seen={decks._normalized(c["text"]) for c in result}
+    ids={c["id"] for c in result}
+    for group in data["groups"]:
+        selector=group["selector"]
+        if set(selector)!={"family","value"}:
+            raise ValueError("invalid Seal roster selector")
+        for i,text in enumerate(group["expressions"],1):
+            norm=decks._normalized(text)
+            identity="semantic:seal:roster:"+lib.digest(selector)+":"+str(i)
+            if not lib.nonblank(text) or not norm or norm in seen or identity in ids:
+                raise ValueError("duplicate Seal roster expression")
+            seen.add(norm)
+            ids.add(identity)
+            result.append({"id":identity,"kind":"semantic","text":text,
+                           "metadata":{"sources":[selector],"role":"owner",
+                                       "provenance":data["provenance"]}})
+    return result
+
+
+def dramatic_records():
+    data=json.loads(DRAMATIC_SOURCE.read_text(encoding="utf-8"))
+    if data["version"]!=1:
+        raise ValueError("unsupported Seal Dramatic library")
+    result,ids,seen=[],set(),set()
+    for card in data["cards"]:
+        identity,text=card["id"],card["text"]
+        norm=decks._normalized(text)
+        if not norm or norm in seen or identity in ids or not prime_affordances.eligible(SCENARIO,card):
+            raise ValueError("duplicate or incompatible Seal Dramatic Prime")
+        seen.add(norm)
+        ids.add(identity)
+        result.append({"id":identity,"kind":"dramatic","text":text,
+                       "metadata":{"tags":card["tags"],"requires":card["requires"],
+                                   "provenance":data["provenance"]}})
+    return result
+
+
+def compose_roster(checkpoint):
+    manifest=opening(checkpoint)
+    state,rules,revision=native._snapshot(checkpoint)
+    if revision!=manifest["revision"]:
+        raise ValueError("Seal opening changed")
+    actual=roster_instances(state,rules)
+    actual["pc"]=manifest["actors"]["pc"]["instances"]
+    library=roster_records()+dramatic_records()
+    cards={actor:comp.semantic(library,rows,seed=state["seed"],owner=actor)
+           for actor,rows in actual.items()}
+    cards["scenario"]=comp.dramatic(library,manifest["scenario"],seed=state["seed"],owner="scenario")
+    return {"revision":revision,"instances":actual,"cards":cards}

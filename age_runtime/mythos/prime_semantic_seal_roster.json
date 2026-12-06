@@ -1,0 +1,623 @@
+{
+  "version": 1,
+  "provenance": "Actual Seal story a735d931a4592f8d7dd18a3ef6819d6afd9c172c; native profile aeeb97c67dbe72aa2cf6f75e2d7f7c4e483262e1; owner associations, not native character assignments.",
+  "groups": [
+    {
+      "selector": {
+        "family": "current_settlement",
+        "value": "Corom"
+      },
+      "expressions": [
+        "Which ward keeps the old records?",
+        "The warehouse keeper may know.",
+        "We should settle this above ground.",
+        "There are other guilds in this city.",
+        "Ask who rents the rooms above us.",
+        "The streets will be crowded by now.",
+        "I know a place where we can speak privately.",
+        "Who else has business here?",
+        "A discovery like this will draw a crowd.",
+        "What will the neighbors think of the noise?",
+        "We ought to inform the people upstairs.",
+        "Someone in this city must know the name.",
+        "Who has the keys to the warehouse?",
+        "We can find a witness in town."
+      ]
+    },
+    {
+      "selector": {
+        "family": "species",
+        "value": "Human"
+      },
+      "expressions": [
+        "I cannot keep my eyes open.",
+        "My hands are trembling.",
+        "That smell makes me uneasy.",
+        "I need a drink of water.",
+        "I can barely hear over that noise.",
+        "I cannot lift it alone.",
+        "My shoulder aches.",
+        "I need some fresh air.",
+        "My heart is racing.",
+        "That light hurts my eyes.",
+        "I am glad to be alive."
+      ]
+    },
+    {
+      "selector": {
+        "family": "species",
+        "value": "Vargsh"
+      },
+      "expressions": [
+        "Ask me, not someone who claims to speak for my people.",
+        "My ancestry does not make me the owner of this seal.",
+        "I will not answer for a stranger's deeds.",
+        "I have a name.",
+        "Do not presume that I can read every ancient mark.",
+        "What do you actually wish to know about me?",
+        "That is a question for the person who made it.",
+        "Please distinguish my household from the ancient builders.",
+        "I am not an artifact to be examined.",
+        "You can ask about the passage without asking about my ancestry.",
+        "Judge my account by its evidence.",
+        "My testimony is my own.",
+        "Do not turn my family's history into a legend.",
+        "I am here in my own right."
+      ]
+    },
+    {
+      "selector": {
+        "family": "trade",
+        "value": "Warrior"
+      },
+      "expressions": [
+        "Who is watching the entrance?",
+        "Stay clear of the falling stones.",
+        "We need room to withdraw.",
+        "I can keep watch while you examine it.",
+        "Where is the safest footing?",
+        "Stand behind the pier.",
+        "Let me see what is making that sound.",
+        "I will not strike without knowing the threat.",
+        "Who is covering the rear?",
+        "We should not divide our strength carelessly.",
+        "I can carry the heavier load.",
+        "Put down your weapon.",
+        "Is that person armed?",
+        "We need a plan if this goes badly.",
+        "Keep your hands where I can see them.",
+        "I want a clear path out.",
+        "Wait until everyone is across.",
+        "What are we actually defending?"
+      ]
+    },
+    {
+      "selector": {
+        "family": "trade",
+        "value": "Merchant"
+      },
+      "expressions": [
+        "A promise is not payment.",
+        "Who is authorized to sign?",
+        "What does that price include?",
+        "Let's distinguish value from ownership.",
+        "I want to know the condition of the goods.",
+        "We can negotiate the terms separately.",
+        "A receipt protects both sides.",
+        "I will not accept an unverifiable claim.",
+        "Is the offer binding?",
+        "What are the costs of delay?",
+        "No agreement until both parties understand it.",
+        "There may be a market for this.",
+        "Who would bear the loss?",
+        "Is there a competing offer?",
+        "We must account for the expense.",
+        "I will put the terms in writing.",
+        "That is not a transferable right.",
+        "How shall we settle the balance?"
+      ]
+    },
+    {
+      "selector": {
+        "family": "trade",
+        "value": "Academic"
+      },
+      "expressions": [
+        "What is your evidence?",
+        "We should preserve the original.",
+        "The observation is worth recording.",
+        "I have not established that conclusion.",
+        "Let us examine the sequence.",
+        "That is a plausible interpretation, not a certainty.",
+        "A second observer might help.",
+        "I would like to compare the accounts.",
+        "We should distinguish the copy from its source.",
+        "I cannot defend that inference yet.",
+        "What would contradict our theory?",
+        "Do not erase the marks.",
+        "The apparent pattern may be incomplete.",
+        "A careful description is already valuable.",
+        "There is no shame in revising a conclusion.",
+        "Let us retain both readings.",
+        "Who made this observation?",
+        "This deserves further study."
+      ]
+    },
+    {
+      "selector": {
+        "family": "trade",
+        "value": "Service"
+      },
+      "expressions": [
+        "The work must be done properly.",
+        "Who is responsible for the repair?",
+        "Let me show you where it needs attention.",
+        "I need the right tools.",
+        "Please leave that access clear.",
+        "We cannot leave this unattended.",
+        "There is more to the work than you see.",
+        "Ask before moving the equipment.",
+        "I will finish the task I accepted.",
+        "Someone will have to clean this up.",
+        "It must be safe for the next person.",
+        "I cannot maintain what has been destroyed.",
+        "What are you asking me to do?",
+        "That is not part of our agreement.",
+        "The next inspection will reveal the damage.",
+        "This needs attention now.",
+        "I would rather repair it than replace it.",
+        "Who is going to look after it afterward?"
+      ]
+    },
+    {
+      "selector": {
+        "family": "story_role",
+        "value": "Expedition companion"
+      },
+      "expressions": [
+        "Who is carrying the spare rope?",
+        "I will go first if you can cover me.",
+        "Keep the lamp where I can see it.",
+        "I can help you reach that landing.",
+        "Tell me what you need me to hold.",
+        "Don't leave the equipment where we'll trip over it.",
+        "Shall I examine the lower passage?",
+        "I'm ready when you are.",
+        "Give me a moment to check the route.",
+        "We need to coordinate our descent.",
+        "Can you reach my hand?",
+        "Tell me before you cast.",
+        "Let me take the watch.",
+        "That passage is narrower than I expected.",
+        "I can bring the others back here.",
+        "We ought to mark our equipment.",
+        "Take the light; I'll follow.",
+        "Let's clear a place to work.",
+        "How do we get you back down?",
+        "Which part of the survey needs me?"
+      ]
+    },
+    {
+      "selector": {
+        "family": "story_motivation",
+        "value": "Earn professional recognition and a fair share of the expedition; prefers everyone to return alive."
+      },
+      "expressions": [
+        "I want my part of the discovery acknowledged.",
+        "We came here together.",
+        "Who will be named in the report?",
+        "Don't make me merely the man who carries your bags.",
+        "This ought to count for something.",
+        "What share are you offering?",
+        "I want a chance to show what I can do.",
+        "I won't take credit for your work.",
+        "If we succeed, let us share the recognition.",
+        "We should all leave here alive.",
+        "There is no prize worth losing a companion.",
+        "I did not sign on to abandon people.",
+        "Will the guild hear what I contributed?",
+        "I want to be asked, not ordered.",
+        "Let us finish something we can be proud of.",
+        "There must be a fair division of the proceeds.",
+        "I can do more than stand guard.",
+        "You can trust me to do my part.",
+        "We owe the others a chance to return.",
+        "I will help, but I want an honest account.",
+        "This could make a name for us both.",
+        "I want to tell the story of a successful expedition.",
+        "Don't call it your discovery alone.",
+        "A fair share matters as much as a fine speech."
+      ]
+    },
+    {
+      "selector": {
+        "family": "story_secret",
+        "value": "Will not agree to an obviously reckless crossing."
+      },
+      "expressions": [
+        "I won't cross that!",
+        "You're asking me to risk a fall for a guess.",
+        "Show me a safer way across.",
+        "I refuse to follow you onto that ledge.",
+        "What happens if your spell ends halfway?",
+        "I need to see a secure foothold.",
+        "You cannot guarantee my safety from there.",
+        "Go if you must, but I won't be dragged along.",
+        "I will wait at the safe end.",
+        "The other passage is still an option.",
+        "Test the support before we put weight on it.",
+        "I am not ashamed to turn back.",
+        "We need a means of retreat before we advance.",
+        "I won't jump just because you're impatient.",
+        "We can examine it from here.",
+        "A rope is not much help if there is nothing to tie it to.",
+        "Don't confuse courage with carelessness.",
+        "Would you ask that of anyone else?",
+        "That is a risk I did not agree to.",
+        "I am willing to help from this side.",
+        "We have not established that the landing is sound.",
+        "If you go ahead, I will not pretend I approved."
+      ]
+    },
+    {
+      "selector": {
+        "family": "story_role",
+        "value": "Guild survey representative"
+      },
+      "expressions": [
+        "I need a list of everything examined.",
+        "Who witnessed the inventory?",
+        "Put the survey date on the record.",
+        "Keep the two parties' claims separate.",
+        "Please identify what remains unexamined.",
+        "Do not sign on behalf of the guild.",
+        "Is that a preliminary observation?",
+        "Give me a copy for the survey file.",
+        "I must report the interruption.",
+        "The survey table is here for a reason.",
+        "We need an agreed description of the site.",
+        "Record the condition of the seal.",
+        "Who has custody of the notes?",
+        "Make a distinction between borrowed and recovered objects.",
+        "Has the inventory been witnessed?",
+        "I can receive the report, not decide every dispute.",
+        "What remains within the commission?",
+        "Let me confirm the scope of the agreement.",
+        "We should establish which documents are originals.",
+        "I want the record in a form the guild can use."
+      ]
+    },
+    {
+      "selector": {
+        "family": "story_motivation",
+        "value": "Secure a reliable inventory and safe survey without prejudicing competing ownership claims."
+      },
+      "expressions": [
+        "An inventory is no use if it cannot be trusted.",
+        "We must not settle title by accident.",
+        "Let the competing parties both be heard.",
+        "No find is worth an unsafe survey.",
+        "I would rather record uncertainty than a false certainty.",
+        "We can pause the work without conceding a claim.",
+        "Do not allow the loudest voice to determine the record.",
+        "Our report should survive scrutiny.",
+        "Keep the original where it belongs until authority is established.",
+        "Can the examination proceed without removal?",
+        "We need agreement on what was actually seen.",
+        "Do not let the survey become a contest for possession.",
+        "I will not certify a description I cannot substantiate.",
+        "Bring the disputed entry to me separately.",
+        "The parties can disagree and still witness the same facts.",
+        "This can be done without needless damage.",
+        "I want the workers to come back safely.",
+        "The guild requires information, not a quarrel.",
+        "We must distinguish an allegation from an observation.",
+        "There is a useful result even if ownership remains unresolved.",
+        "I will not authorize a shortcut that compromises the survey.",
+        "Can we document both interpretations?",
+        "Let the report identify the limits of our knowledge.",
+        "I want the finished work to be defensible."
+      ]
+    },
+    {
+      "selector": {
+        "family": "story_secret",
+        "value": "Will pay only for the agreed completed survey."
+      },
+      "expressions": [
+        "The commission is not complete.",
+        "Payment depends on the agreed survey.",
+        "I cannot release payment on a promise.",
+        "What remains to be delivered?",
+        "That extra work was not agreed.",
+        "I have no authority to pay for an unfinished inventory.",
+        "Complete the record and we can discuss settlement.",
+        "A new discovery does not enlarge the fee automatically.",
+        "Show me which requirement has been met.",
+        "I can acknowledge progress without certifying completion.",
+        "Do not mistake my gratitude for acceptance.",
+        "The agreed deliverable has not changed.",
+        "The report needs its final entry.",
+        "We should check the commission before arguing over the fee.",
+        "I must answer for any payment I approve.",
+        "The money is not mine to distribute at will.",
+        "I cannot certify an incomplete survey as complete.",
+        "This proposal would require a new agreement.",
+        "Can we finish the agreed work before extending it?",
+        "I will pay what was agreed when it is due.",
+        "I will not withhold a properly completed payment.",
+        "We can discuss a separate commission afterward."
+      ]
+    },
+    {
+      "selector": {
+        "family": "story_role",
+        "value": "Marli-associated examiner"
+      },
+      "expressions": [
+        "Let me see the edge of the inscription.",
+        "Hold the lamp at an angle.",
+        "Do not press anything against the seal.",
+        "I would like to trace the outline without touching it.",
+        "Which marks are part of the same pattern?",
+        "There is a difference between the recess and the face.",
+        "Can we examine it from the gallery?",
+        "The shine obscures the smaller details.",
+        "Give me time to compare the sections.",
+        "I need a sketch of the whole surface.",
+        "Where does the pattern begin?",
+        "Take note of the spacing.",
+        "I wish to examine the surrounding masonry.",
+        "That detail may matter later.",
+        "Can we observe it without opening it?",
+        "Let us compare the light from two positions.",
+        "Who has seen this pattern before?",
+        "The drawing omits a small mark.",
+        "Is that an incision or a fracture?",
+        "Please keep the surface undisturbed."
+      ]
+    },
+    {
+      "selector": {
+        "family": "story_motivation",
+        "value": "Understand the pattern without destroying the original seal."
+      },
+      "expressions": [
+        "I want to understand what we are looking at.",
+        "Breaking it would destroy the question as well as the evidence.",
+        "We can learn something without taking it away.",
+        "The original is more valuable than a convenient answer.",
+        "There may be several layers of work here.",
+        "What changes if we read the pattern differently?",
+        "I would like a record that another examiner can check.",
+        "Don't act on an interpretation we have not established.",
+        "I would rather leave a question open.",
+        "We should look for the relation between the marks.",
+        "The intact arrangement may be essential.",
+        "This is not an invitation to dismantle it.",
+        "Can a non-destructive examination answer that?",
+        "I need to know what belongs together.",
+        "Keep the copy beside the observation, not in its place.",
+        "Let us compare the parts before drawing conclusions.",
+        "Our ignorance is not a defect in the seal.",
+        "The uncertainty itself is interesting.",
+        "We may have misunderstood the purpose.",
+        "That is a reason to examine more carefully.",
+        "I want to preserve the opportunity for future inquiry.",
+        "The pattern deserves more than a hurried glance.",
+        "We cannot replace the original once it is gone.",
+        "The discovery is worth patience."
+      ]
+    },
+    {
+      "selector": {
+        "family": "story_secret",
+        "value": "Suspects a repair rather than an original inscription; lacks proof."
+      },
+      "expressions": [
+        "That section looks as though it was worked later.",
+        "Could this be a repair?",
+        "The marks do not all seem to belong to one hand.",
+        "I have a suspicion, not proof.",
+        "Do you see the change in the line?",
+        "The joint may be newer than the surrounding stone.",
+        "I would like to compare the material there.",
+        "What if the apparent inscription is a patch?",
+        "The interruption in the pattern troubles me.",
+        "I cannot yet date the difference.",
+        "Do not announce that theory as fact.",
+        "There may be an older surface underneath.",
+        "That is not enough to identify the maker.",
+        "The repair hypothesis would explain the seam.",
+        "It could also be part of the original work.",
+        "Which marks cross the suspected boundary?",
+        "I need more than a resemblance.",
+        "Perhaps the two sections were made for different purposes.",
+        "A later alteration would change our reading.",
+        "I could be mistaken about the workmanship.",
+        "Can we find an independent indication of its age?",
+        "Keep this tentative until we have evidence."
+      ]
+    },
+    {
+      "selector": {
+        "family": "story_role",
+        "value": "Vargsh custodian of the reused passage"
+      },
+      "expressions": [
+        "That passage must remain usable.",
+        "Leave room for the maintenance work.",
+        "Do not remove the support stones.",
+        "Ask me before blocking the recess.",
+        "I can show you the part we maintain.",
+        "The old passage has other uses.",
+        "Keep the tools away from the walkway.",
+        "Who will restore the opening when you leave?",
+        "You may look, but please do not pry.",
+        "We must be able to return here afterward.",
+        "That fitting needs to stay in place.",
+        "I want the route kept clear.",
+        "Let us agree where the examination can occur.",
+        "Please tell me if you find new damage.",
+        "I need to inspect the passage after your work.",
+        "Do not leave loose stones overhead.",
+        "The doorway is not a storeroom.",
+        "I can speak about the maintenance, not every part of the ruin.",
+        "Let me see where you intend to work.",
+        "Leave the passage in a condition we can use."
+      ]
+    },
+    {
+      "selector": {
+        "family": "story_motivation",
+        "value": "Preserve the passage and inherited maintenance responsibility; distinguish permission to inspect from permission to remove."
+      },
+      "expressions": [
+        "My household has a responsibility here.",
+        "An inspection is not permission to take something.",
+        "Who will maintain this place after you leave?",
+        "I want the terms of access made clear.",
+        "Preservation matters more than an impressive find.",
+        "The people who use this passage deserve consideration.",
+        "Do not mistake cooperation for surrender.",
+        "We need to agree what may be touched.",
+        "I will consider a careful examination.",
+        "A record of our agreement would help.",
+        "If you find something, tell me before moving it.",
+        "I cannot grant a right that I do not possess.",
+        "Let us separate the question of access from ownership.",
+        "The passage does not belong to your expedition simply because you found it.",
+        "I want the work to leave no avoidable damage.",
+        "We can help one another without agreeing on every claim.",
+        "A written description would be useful to us.",
+        "I would like to know who will be responsible for any damage.",
+        "This is a place we have looked after.",
+        "The next generation should be able to use it.",
+        "Let us keep the terms narrow and clear.",
+        "You may learn something here without taking it away.",
+        "Respect the work that keeps the passage open.",
+        "We ought to leave it sound for those who come next."
+      ]
+    },
+    {
+      "selector": {
+        "family": "story_secret",
+        "value": "Knows recent maintenance and family testimony, but cannot establish the origin of the ancient seal or interpret ancestral resonance. Will consider documented non-destructive access."
+      },
+      "expressions": [
+        "I can tell you what my family has said.",
+        "The recent repairs are not the ancient construction.",
+        "I do not know who made the seal.",
+        "Our account cannot establish its origin.",
+        "There is a difference between remembrance and proof.",
+        "I know which part has been maintained recently.",
+        "You ask more than my testimony can establish.",
+        "I cannot interpret that resonance for you.",
+        "Do not make me the authority on something I have never learned.",
+        "I will share what I actually know.",
+        "That is beyond the account handed down to us.",
+        "You may record our testimony with its limits.",
+        "I would consider access if the examination does no damage.",
+        "What evidence will you leave for us to consult?",
+        "I cannot tell you whether the ancient makers intended this.",
+        "Do not claim that my family owns the seal on the strength of my words.",
+        "The permission I am discussing does not extend to removal.",
+        "I can distinguish our work from what I have not seen done.",
+        "I would like the conditions witnessed.",
+        "We can record the account without settling the entire history.",
+        "A family recollection is not a measurement.",
+        "Ask the examiner about the inscription."
+      ]
+    },
+    {
+      "selector": {
+        "family": "story_role",
+        "value": "Prospective antiquities purchaser"
+      },
+      "expressions": [
+        "Let me know if a portable find is identified.",
+        "I would like to inspect the condition before making an offer.",
+        "Who is handling the negotiations?",
+        "I can arrange a conversation with an interested buyer.",
+        "What evidence accompanies the object?",
+        "I need to know whether it can lawfully be transferred.",
+        "The size matters for transport.",
+        "A copy may be worth something to a collector.",
+        "I would prefer to speak to the authorized seller.",
+        "What is the object's provenance?",
+        "Has the find been appraised?",
+        "I can discuss a purchase without demanding possession.",
+        "Let me know when the ownership question is settled.",
+        "Who has custody at present?",
+        "There is no need to move it for my inspection yet.",
+        "I would like an accurate description.",
+        "An intact object is easier to value.",
+        "I may know someone interested in the workmanship.",
+        "We can discuss a future sale separately from the survey.",
+        "A written offer could prevent misunderstandings."
+      ]
+    },
+    {
+      "selector": {
+        "family": "story_motivation",
+        "value": "Obtain first opportunity to negotiate for portable discoveries before competing buyers; avoid buying disputed property."
+      },
+      "expressions": [
+        "I want the first chance to negotiate.",
+        "I would rather not hear of it from a rival buyer.",
+        "Let us discuss terms before the news spreads.",
+        "A disputed object is a poor investment.",
+        "I want a sale neither party will regret.",
+        "Who can establish the right to sell?",
+        "We can agree to speak again without agreeing to a sale.",
+        "Do not promise the find to two buyers.",
+        "I have an interest, not a claim.",
+        "The discovery may be worth more once documented.",
+        "I would pay for a genuine opportunity, not a doubtful title.",
+        "Can we reserve a meeting rather than the object?",
+        "I will not buy a lawsuit disguised as an antiquity.",
+        "A legitimate acquisition is worth waiting for.",
+        "Let me make an offer when the facts are clear.",
+        "I hope to learn of the result before my competitors.",
+        "The object's value depends on what it is, not just its age.",
+        "There may be a fair market for the discovery.",
+        "I want to avoid paying twice for the same right.",
+        "We should not let competition rush the decision.",
+        "A refusal today need not end our dealings.",
+        "What would make a future transaction possible?",
+        "I can wait for the report, provided we can speak afterward.",
+        "I would like a fair opportunity to bid."
+      ]
+    },
+    {
+      "selector": {
+        "family": "story_secret",
+        "value": "Has money and commercial contacts but no title, permission to excavate, or authority to compel a sale."
+      },
+      "expressions": [
+        "I can offer money, not permission to excavate.",
+        "I have no title to this place.",
+        "You cannot sell me what you do not own.",
+        "I cannot compel anyone to accept my terms.",
+        "My contacts do not confer authority.",
+        "A purchase offer is not an order.",
+        "I cannot resolve a disputed claim by paying more.",
+        "I will not pretend to have a right of entry.",
+        "The guild must answer for its own commission.",
+        "I can introduce a buyer but not grant possession.",
+        "Do not mistake my interest for authorization.",
+        "My money is available for a legitimate purchase.",
+        "I must know who can convey title.",
+        "I would not pay an unauthorized intermediary.",
+        "I am willing to leave without a purchase.",
+        "I can offer a price once a sale is lawful.",
+        "There is no agreement merely because we have talked.",
+        "I have not acquired anything yet.",
+        "You are free to decline my offer.",
+        "I would like the permission and the sale kept separate.",
+        "A contact is no substitute for a proper claim.",
+        "Let us establish what you are actually entitled to offer."
+      ]
+    }
+  ]
+}
