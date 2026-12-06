@@ -1,0 +1,225 @@
+[
+  "move:Entrance",
+  {
+    "narrative": {
+      "kind": "new_scene",
+      "id": "survey",
+      "basis": "The immediate underground confrontation is over. Return to the survey table for a public professional dispute with the foreman and Guild representative."
+    }
+  },
+  {
+    "narrative": {
+      "kind": "open",
+      "id": "m09",
+      "label": "What will you put your name to?"
+    }
+  },
+  {
+    "establish": {
+      "gm_fact": {
+        "id": "fact:foreman-accusation",
+        "description": "The warehouse foreman contests Graen’s account and tells Mera the survey should be rejected as unauthorized damage. Graen has the notebook and the actual chronology of the stopped hoist. Mera is willing to hear the evidence.",
+        "basis": "GM-established prospective scene detail",
+        "location": "Entrance",
+        "known_by": [
+          "pc",
+          "guild"
+        ]
+      }
+    }
+  },
+  {
+    "establish": {
+      "gm_fact": {
+        "id": "fact:conditional-signature",
+        "description": "The foreman offers to withdraw his objection if the report omits the watchman’s attempt to seize the notebook. Mera asks Graen whether he will submit the qualified record under his own name. The foreman will not sign it if it contains the allegation.",
+        "basis": "Prospective GM-established scene circumstance, same-context exploratory authorship",
+        "location": "Entrance",
+        "known_by": [
+          "pc",
+          "guild"
+        ]
+      }
+    }
+  },
+  {
+    "narrative": {
+      "kind": "native_adjudication",
+      "fact": "fact:conditional-signature",
+      "basis": "Persuade Mera to receive a truthful report despite the foreman withholding his signature. Professional accountability makes the negotiation harder.",
+      "stakes": "On success Mera receives the disputed report with the foreman’s objection attached; on failure she declines and requires an independent witness before receiving it. Neither result conveys ownership or clears liability.",
+      "seconds": 120,
+      "resolution": "test",
+      "test": {
+        "attribute": "PRE",
+        "skill": "Persuade",
+        "tn": 13,
+        "significance": "important",
+        "decision": true
+      },
+      "dice": {
+        "favor": 1,
+        "drama": 1
+      },
+      "ad_hoc_hook": {
+        "id": "professional_accountability",
+        "mode": "emphasis",
+        "accepted": true,
+        "basis": "Graen voluntarily risks refusal rather than omit a witnessed incident from the signed survey."
+      }
+    }
+  },
+  {
+    "establish": {
+      "gm_fact": {
+        "id": "fact:disputed-record",
+        "description": "Mera agrees to receive Graen’s signed account with the foreman’s objection attached. The foreman refuses to sign and leaves; no finding of legal liability has been made.",
+        "basis": "Prospective GM-established scene circumstance, same-context exploratory authorship",
+        "location": "Entrance",
+        "known_by": [
+          "pc",
+          "guild"
+        ]
+      }
+    }
+  },
+  {
+    "narrative": {
+      "kind": "complete",
+      "id": "m09"
+    }
+  },
+  {
+    "narrative": {
+      "kind": "open",
+      "id": "m10",
+      "label": "Whose work was it?"
+    }
+  },
+  "hear_purchase_offer",
+  {
+    "establish": {
+      "gm_fact": {
+        "id": "fact:appraisal-job",
+        "description": "Daren displays his own small brass fitting with a partly worn workshop inscription; he offers three Silver Pieces for Graen’s independent professional examination and will pay for an honest qualified result, not a favorable verdict.",
+        "basis": "GM-established prospective scene detail",
+        "location": "Entrance",
+        "known_by": [
+          "pc",
+          "purchaser"
+        ]
+      }
+    }
+  },
+  {
+    "narrative": {
+      "kind": "native_adjudication",
+      "fact": "fact:appraisal-job",
+      "basis": "Inspect the worn marks against Graen’s knowledge of crafting; distinguish intentional workshop marks from decorative scoring.",
+      "stakes": "Give Daren a defensible attribution or acknowledge the marks cannot be resolved.",
+      "seconds": 120,
+      "resolution": "test",
+      "test": {
+        "attribute": "KNO",
+        "tn": 12,
+        "significance": "important",
+        "decision": true,
+        "skill": "Lore > Crafting"
+      },
+      "dice": {
+        "favor": 0,
+        "drama": 0
+      }
+    }
+  },
+  {
+    "establish": {
+      "gm_fact": {
+        "id": "fact:appraisal-result",
+        "description": "Graen establishes that the repeated marks on Daren’s independently owned brass fitting are deliberate workshop marks rather than random ornament. He cannot identify a specific maker from this evidence alone.",
+        "basis": "GM-established prospective scene detail",
+        "location": "Entrance",
+        "known_by": [
+          "pc",
+          "purchaser"
+        ]
+      }
+    }
+  },
+  {
+    "establish": {
+      "gm_fact": {
+        "id": "fact:appraisal-fee",
+        "description": "Daren accepts the qualified appraisal and actually pays three Silver Pieces in cash; no claim to the seal or lamp is conveyed.",
+        "basis": "Current mutually acknowledged actual cash settlement; separate from authored reward",
+        "location": "Entrance",
+        "known_by": [
+          "pc",
+          "purchaser"
+        ]
+      }
+    }
+  },
+  {
+    "establish": {
+      "silver_transaction": {
+        "id": "txn:appraisal-fee",
+        "fact": "fact:appraisal-fee",
+        "npc": "purchaser",
+        "kind": "receipt",
+        "silver": 3,
+        "pc_authorization": "Graen accepts the agreed cash settlement.",
+        "npc_confirmation": "Counterparty acknowledges actual payment and any agreed delivery.",
+        "basis": "Daren accepts the qualified appraisal and actually pays three Silver Pieces in cash; no claim to the seal or lamp is conveyed."
+      }
+    }
+  },
+  {
+    "establish": {
+      "gm_fact": {
+        "id": "fact:revised-share",
+        "description": "Taren accepts three actual Silver Pieces as the mutually renegotiated full settlement of his earlier contingent share. Both acknowledge no further share is owed.",
+        "basis": "Prospective GM-established scene circumstance, same-context exploratory authorship",
+        "location": "Entrance",
+        "known_by": [
+          "pc",
+          "companion"
+        ]
+      }
+    }
+  },
+  {
+    "establish": {
+      "silver_transaction": {
+        "id": "txn:revised-share",
+        "fact": "fact:revised-share",
+        "npc": "companion",
+        "kind": "expense",
+        "silver": 3,
+        "pc_authorization": "Graen expressly agrees to the cash transfer.",
+        "npc_confirmation": "Counterparty acknowledges actual payment.",
+        "basis": "Taren accepts three actual Silver Pieces as the mutually renegotiated full settlement of his earlier contingent share. Both acknowledge no further share is owed."
+      }
+    }
+  },
+  {
+    "narrative": {
+      "kind": "complete",
+      "id": "m10"
+    }
+  },
+  {
+    "narrative": {
+      "kind": "open",
+      "id": "m11",
+      "label": "Deliver the disputed survey"
+    }
+  },
+  "complete_survey",
+  {
+    "narrative": {
+      "kind": "complete",
+      "id": "m11"
+    }
+  }
+]

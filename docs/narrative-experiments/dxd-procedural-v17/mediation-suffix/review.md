@@ -1,0 +1,35 @@
+# Exploratory Spotlight mediation suffix — after #727
+
+Author request to revisit earlier poor Scene/Spotlight mediation. #727 merged 6a8ab60f79be14f717d4377f25574193ff4118ed. Actual native replay and operations in recovered sandbox runtime, exact merged prime files previously hash-verified. No CI or author's machine. Same assistant authors both GM and player choices and sees all private inputs. No independent inference, causal attribution, human consent or enjoyment measurement. Existing archive untouched.
+
+## Common checkpoint and treatment
+
+Original P5.1 Seal economic qualification seed42, exact accepted-history.json blob 0467975f813342fddd31a3f80ffbeb1e673c373d. Replay first54 operations, after S8 closure: Chamber, turn18, 09:35:54, XP45, zero sp, one Drama available, prior professional Emphasis award in scene occurrence0. Verified fork digest b9d3f880b9a73ef7d5d47b75f1ede32b3bf1081b626361bb0f7736a21622744f. Control is original 22-operation suffix, replayed and verified, not a newly generated ordinary control. Alternative uses two actual capture-only creative_exchange.dispatch calls followed by same-context GM/player authorship and native operations. First character prime seed42 axis hook actor pc value professional_accountability ordinal0 plus hook_review=True, text "Put it on the record. I won't promise what I cannot authorize.", prompt digest 879dac29c3e185e317a1ec28c6ae0288f4a47918ee30758023be8fd4dc97ec64. Second generic negotiation seed42 ordinal0 text "That's not what we agreed. What's in it for me?", prompt digest 5897ab730af5bf2e655a72a7decc1884c15b082a8569d28e68da354916d30bf2. Both unchanged checkpoints. No new Dramatic Events. This is mixed treatment, not pure SP-DH.
+
+Move to Entrance, record new Scene occurrence at a genuine transition from underground confrontation to public professional dispute; open Spotlight after travel. Foreman conditions signature on omitting watchman's attempted confiscation. Mera offers disputed submission under Graen's own name. Simulated player explicitly accepts adverse professional accountability instead of omitting witnessed incident. Actual Test retains same dice 4,6,3,2 and score19, TN14 instead of13, DoS1 both. Mera accepts report with objection attached, foreman refuses signature and leaves; no legal liability determined. Award +5 Emphasis XP in new Scene occurrence; existing Drama spent on Test, no new Drama awarded. Hook scope PRE/Persuade accepted natively; semantic review is still necessary because original configured accountability description specifically references witnessed competing claims, whereas the hearing concerns a disputed incident record. Do not generalize native scope validation to arbitrary Hooks. No native Demeanor/relationship alteration, only recorded facts.
+
+Combine appraisal and companion payment in next Spotlight: Taren expresses concern over additional danger and asks three instead of agreed contingent two sp, full settlement. Graen agrees to give entire appraisal fee if received. Actual appraisal score17 TN12 DoS1, same as original, honest qualified attribution. Actual receipt3sp and actual expense3sp; revised-share fact preserves mutually agreed settlement. New expectation of explicitly negotiating future expedition dangers/terms appears in illustrative dialogue, not an enforceable native contract or changed Demeanor. Final Spotlight delivers disputed survey with authored10sp receipt; legitimate terminal outcome preserved. No extra conflict, test or reward manufactured to extend play.
+
+## Verified comparison
+
+| Metric | Original S9–12 | Alternative M9–11 |
+|---|---:|---:|
+| Completed suffix Spotlights | 4 | 3 |
+| New Scene occurrences | 0 | 1 |
+| Accepted suffix operations | 22 | 21 |
+| Native Tests passed / attempted | 2/2 | 2/2 |
+| XP delta | 0 | 5 |
+| Final XP | 45 | 50 |
+| Final Silver Pieces | 11 | 10 |
+| Companion payment | 2sp | 3sp |
+| Final turn | 23 | 23 |
+| Final clock | 09:49:54 | 09:49:54 |
+| Ending | complete_survey | complete_survey |
+
+Terminal evidence_count10, survey_completed, worker_located and compensation_earned remain true in both. Replay verified after every alternative Spotlight and terminal. Original terminal digest 24fd29a85b3c02a9444e9ccae8b530c3ea2685f7b154828d6aaac295f80ff0db; alternative 081cf40997420f45e7b10b80baa3ba098150febeac86e3f24ba96346b7d56a1e. Exact [accepted suffix](primed-suffix.json) blob 3bcd8c43d4c504ce22aadac527c2cdeba86f1785, appended to original first54 operations.
+
+## Assessment and counter-review
+
+More forthright conflict and character-driven costs without requiring a greater threat or wealth gain. Successful Test need not mean all NPC interests reconcile. Payment has meaning as the consequence of a negotiated choice rather than a separate bookkeeping Spotlight. However fewer labels do not prove better mediation, nor are brief peaceful Spotlights inherently bad. A Spotlight is player face-time with opportunities to act, not a native transaction or compulsory dramatic arc. A Scene changes when the immediate situation/question changes, characters move, or fiction hands off (current Core VIII Scenes, Running the Scene, Scene). The new Scene boundary and grouping were deliberately chosen by the facilitator, not inferred by the prime implementation. Same-context illustrations cannot establish an independent priming effect, sustained improvement, or increased willingness to take risks; both Tests succeeded. S11 zero-time settlement and native ad hoc pacing reporting gap persist at implementation level: grouped payment did not add elapsed dialogue time, and M9 still has zero recorded pacing activities despite actual Test. No measurement of real face-time. Scene occurrence enables second Emphasis award; do not interpret XP increase as proof of stronger drama, nor create new Scene boundaries just to gain XP. Need compare equivalent Scene authority and same player policy, assess actual voluntary choice against scope and role knowledge. Original S9–12 may have been legitimate concise turns, not intrinsically invalid.
+
+Reopened cross-campaign v16 regression review, Corom S100 review and Second Whistle G1 review. Earlier fragmentation/administrative drift is a candidate experiential problem, not a universal fixed defect. This is one bounded Seal suffix, not a Fear! rerun. Next use matched prospective scene mediation guidance (common source-based scene/spotlight instructions for every arm), compare ordinary, prime-only and conditioned prime+Hook review. Freeze common source/records, private horizon, no outcome quotas; allow genuine closure. Measure meaningful face-time choices, open/closed hooks, material consequences, independent NPC interests, continuity, repeated administrative exchanges, time and native operation evidence separately. Resolve outstanding P5 pacing receipt defect before comparing pacing activity counts. Include a Fear! aftermath case to distinguish appropriate recovery from creative conservation; do not force perpetual horror. Independent inference still blocked. No new runtime implementation or automatic scene boundary authority in this PR.
