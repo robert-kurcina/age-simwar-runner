@@ -1,0 +1,143 @@
+[
+  {
+    "version": "interaction-primes-v1",
+    "seed": 63,
+    "exchange": "yard-1",
+    "revision": "e6422101dae455519906c57e8e66cc268e385c5f943338db9f033d6c0b498197",
+    "candidate_counts": {
+      "helen": 6,
+      "pc": 2,
+      "voss": 6
+    },
+    "selections": [
+      {
+        "actor": "helen",
+        "source": "reviewed:crucible:helen:Fellowship",
+        "target": null,
+        "text": "I want us all to have a place here."
+      },
+      {
+        "actor": "pc",
+        "source": "background:heritage",
+        "target": null,
+        "text": "Earth Human"
+      },
+      {
+        "actor": "voss",
+        "source": "motivation",
+        "target": null,
+        "text": "Rescue coworkers and expose neglect; distrusts Daniel's promotion but can recognize actual help."
+      }
+    ]
+  },
+  {
+    "version": "interaction-primes-v1",
+    "seed": 63,
+    "exchange": "yard-2",
+    "revision": "8898c3e4a829141353778eec89a2d3785f2cd83115157e017ee6f676edbea79e",
+    "candidate_counts": {
+      "helen": 6,
+      "pc": 2,
+      "voss": 6
+    },
+    "selections": [
+      {
+        "actor": "helen",
+        "source": "demeanor:pc",
+        "target": "pc",
+        "text": "I won't abandon our agreement."
+      },
+      {
+        "actor": "pc",
+        "source": "occupation",
+        "target": null,
+        "text": "Maintenance foreman"
+      },
+      {
+        "actor": "voss",
+        "source": "occupation",
+        "target": null,
+        "text": "Workers' representative"
+      }
+    ]
+  },
+  {
+    "version": "interaction-primes-v1",
+    "seed": 63,
+    "exchange": "office-1",
+    "revision": "c080b0db050e3ddf589bb42e9bef28d586ba552c443ffb2d3413d9fccb522d90",
+    "candidate_counts": {
+      "merritt": 6,
+      "pc": 2
+    },
+    "selections": [
+      {
+        "actor": "merritt",
+        "source": "demeanor:pc",
+        "target": "pc",
+        "text": "I'd be glad to help if I can."
+      },
+      {
+        "actor": "pc",
+        "source": "background:heritage",
+        "target": null,
+        "text": "Earth Human"
+      }
+    ]
+  },
+  {
+    "version": "interaction-primes-v1",
+    "seed": 63,
+    "exchange": "office-2",
+    "revision": "1e143fb01f9178c7c07cfe362c87d97cdb0948c358c48c42b9f4ddd1ed083ba4",
+    "candidate_counts": {
+      "merritt": 6,
+      "pc": 2
+    },
+    "selections": [
+      {
+        "actor": "merritt",
+        "source": "occupation",
+        "target": null,
+        "text": "Mill manager"
+      },
+      {
+        "actor": "pc",
+        "source": "background:heritage",
+        "target": null,
+        "text": "Earth Human"
+      }
+    ]
+  },
+  {
+    "version": "interaction-primes-v1",
+    "seed": 63,
+    "exchange": "clinic-1",
+    "revision": "578a829456237c51768a3113a8c14bea884d1161ebe4c969c47bf68d1ba49f18",
+    "candidate_counts": {
+      "helen": 6,
+      "pc": 2,
+      "vale": 6
+    },
+    "selections": [
+      {
+        "actor": "helen",
+        "source": "reviewed:crucible:helen:Fellowship",
+        "target": null,
+        "text": "I want us all to have a place here."
+      },
+      {
+        "actor": "pc",
+        "source": "occupation",
+        "target": null,
+        "text": "Maintenance foreman"
+      },
+      {
+        "actor": "vale",
+        "source": "motivation",
+        "target": null,
+        "text": "Triage patients, protect their safety, and investigate conflicting sensory evidence."
+      }
+    ]
+  }
+]
