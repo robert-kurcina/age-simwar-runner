@@ -142,7 +142,8 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
         scene_view["scene"]["contacts_here"] = [p["name"] for nid, p in state["npcs"].items() if p["encounters"] and p["location"] == state["location"] and npc_available(state, rules, {"npc": nid, "location": state["location"]})]
     if "pacing" in state:
         scene_view["pacing"] = pacing.projection(state, rules)
-    if rules.get("player_dice_allocation"):
+    from age_runtime.core import dxd_zed
+    if rules.get("player_dice_allocation") or dxd_zed.enabled(state["dxd"]):
         scene_view["dice_options"] = dice_allocation.projection(state, rules, legal, npc_available)
     if state.get("pending_morale"):
         hazard = state["pending_morale"]["compiled"]["morale_success"]
@@ -216,6 +217,8 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
             {"kind": "activate_radiance", "object": oid}
             for oid in establishment.local_entities(state)
             if native_items.available(state, rules, oid, establishment.local_entities)]
+    if dxd_zed.enabled(state["dxd"]):
+        scene_view["rads"] = dxd_zed.rads(state["dxd"])
     if rules.get("epistemic_shock"):
         from age_runtime.mythos import epistemic_shock
         temporary = epistemic_shock.status(state)
@@ -286,7 +289,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     # Keep complete authoritative history in the checkpoint, not every prompt.
     recent = {k: public[k] for k in ("scenario", "time", "location", "turn",
               "ending", "last_result", "condition", "resources", "revision", "choices")}
-    recent.update({k: public[k] for k in ("scene", "pacing", "activity", "event_pressure", "local_records", "danger", "emotional_commitments", "established_details", "narrative_agreements", "pc_objectives", "improvised_discoveries", "drama", "dice_options", "pending_test", "leverage", "capability_book", "magic_rads", "magical_identifications") if k in public})
+    recent.update({k: public[k] for k in ("scene", "pacing", "activity", "event_pressure", "local_records", "danger", "emotional_commitments", "established_details", "narrative_agreements", "pc_objectives", "improvised_discoveries", "drama", "dice_options", "pending_test", "leverage", "capability_book", "magic_rads", "rads", "magical_identifications") if k in public})
     if rules.get("voluntary_emphasis"):
         recent.update({k: public[k] for k in ("voluntary_emphasis", "character_emphasis_xp", "latest_emphasis_award")})
     if "fear_behavior" in public:
