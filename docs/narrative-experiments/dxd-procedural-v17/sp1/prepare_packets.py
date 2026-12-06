@@ -79,6 +79,5 @@ def main(case_file, history_file, out):
     for case in cfg['cases']:
         print(case['id'], pairs[case['id']]['P']['prime']['text'])
 
-
 if __name__ == '__main__':
     main(*(Path(a) for a in sys.argv[1:]))
