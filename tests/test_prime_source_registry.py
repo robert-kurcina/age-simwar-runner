@@ -11,12 +11,12 @@ class PrimeSourceInventoryTests(unittest.TestCase):
     def test_pinned_inventory(self):
         data = registry.load()
         self.assertEqual(len(data["sources"]), 4)
-        self.assertEqual(len(data["entries"]), 699)
+        self.assertEqual(len(data["entries"]), 844)
         counts = {}
         for entry in data["entries"]:
             key = entry["source"] + ":" + entry["family"]
             counts[key] = counts.get(key, 0) + 1
-        self.assertEqual(counts, {"core-options:trait":278,"sarnalen-traits:trait":306,"core-creation:environ":8,"core-creation:society":5,"core-creation:culture":8,"sarnalen-creation:environ":16,"sarnalen-creation:society":10,"sarnalen-creation:culture":10,"core-options:trade":8,"core-options:profession":31,"core-creation:desire":8,"core-creation:age_group":11})
+        self.assertEqual(counts, {"core-options:trait":278,"sarnalen-traits:trait":306,"core-creation:environ":8,"core-creation:society":5,"core-creation:culture":8,"sarnalen-creation:environ":16,"sarnalen-creation:society":10,"sarnalen-creation:culture":10,"core-options:trade":8,"core-options:profession":31,"core-creation:desire":8,"core-creation:age_group":11,"core-creation:notable_feature":33,"core-creation:descriptor":36,"core-creation:blemish":36,"core-creation:tragedy_seed":36,"core-creation:belief":4})
         candidates = registry.label_candidates(data, "trait", "[Paranoid X]")
         self.assertEqual(len(candidates), 2)
         self.assertNotEqual(*candidates)
