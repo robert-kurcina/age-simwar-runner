@@ -1,0 +1,21 @@
+# Narrative v19 — expressive Semantic Prime pilot
+
+Author agrees to defer a larger database-backed utterance library until the expressive hypothesis has evidence. After #732 merged at 222a03bd75221f3656e6b94bd11286c239c22d43, compare a small opt-in change, not a new database, schema, coverage taxonomy, weighting or XP system.
+
+## Hypothesis and treatments
+
+Original semantic-v1 supplies short expressive utterances in four situation families. The v1 interaction sampler retained raw fallback properties. Archived Second Whistle returned four curated expressions, two motivation descriptions and seven bare labels in thirteen selections. This is a demonstrated delivery-content difference; behavioral benefit is not demonstrated.
+
+A: existing legacy request. B: expanded request retains the identical selected source and original text, adds its alternate curated utterance or a small source-type cluster. C: B plus one independent original situational utterance. The host sets optional mode legacy (default), expanded or combined in InteractionPrimes or the same host-private CLI request. Existing five-field CLI payload and v1 receipts remain unchanged. Use identical participant scope, seed, exchange and snapshot when comparing first responses. Expanded/combined receipts version v2 and include actual expressions; generic family private, only selected text visible. Separate purpose stream for situation, no change to actor source draw; no filtering or rerolls. An empty participant scope returns no situation. Short illustrative clusters are not facts or mandates; retain recorded selected anchor, actor knowledge, choice and normal GM Fiat. No automatic modifiers or mechanical changes.
+
+## Qualification before scaling
+
+Start with six matched short interactions from previously reviewed Seal and Second Whistle checkpoints, covering negotiations, conflicts of duty, broad identity/commonality, danger and unexpected opportunity. Freeze common state, actor scope and seed/exchange schedule before inference; retain every draw, including repeats. Three fresh contexts per case, randomized private arm order, identical model and resource budget, same GM Oath and tools, no coaching or prior branch outputs. Test A/B for expressive expansion and B/C for additional generic stimulus; if prompt-length attention is a material confound add a neutral length-matched diagnostic before attributing causality. Independent inference and actual model-initiated tool request compliance are needed; callback and same-context authored output are exploratory only.
+
+Evaluate concrete newly created opportunities, independent NPC initiatives, meaningful changes to stakes/choices, use of existing Hook/XP authority, continuity and literal-utterance copying; report arbitrary facts, forced choices, contrived conflict, missed legitimate cues and conservation. Compare specific paired interactions with blinded assessment where possible, not total token count or sheer conflict. Follow with matched 12-Spotlight Adventures only if useful; no large-scale library or 100-Spotlight expansion before benefit is established.
+
+Later, if supported: use the existing database infrastructure to store a large, versioned, categorized and contextual expression catalog, with session-local novelty/repetition tracking, replayable exact selections and independent situation/character pools. Design that separately; no guarantee of non-repetition now. Do not bias Hook selection by utterance count; repetition prevention concerns expressions, not underlying character traits. A fixed library cannot guarantee zero repeat indefinitely.
+
+## Verification status
+
+#732 main Tests 47596914341 Python 3.12 ran 1106 tests with one error: the favorable Cue has no XP key until awarded; its follow-up comparison accessed it directly. Correct both sides to get("xp", 0), preserving the Emphasis +5 assertion and no automatic award. Python 3.10 cancelled; bundle 47596914374 failed. No runtime change to reward authority. New integration tests authored for legacy/expanded/combined source identity, selected-only delivery, retry and state integrity, contrasting raw types, and CLI. Integrated execution pending CI; no new gameplay or causal claim.

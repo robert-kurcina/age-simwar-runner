@@ -186,7 +186,8 @@ def main():
         from age_runtime.mythos import interaction_primes
         try:
             request = json.loads(args.private_request.read_text(encoding="utf-8"))
-            if not isinstance(request, dict) or set(request) != {"revision", "seed", "exchange", "participants", "reviewed"}:
+            required = {"revision", "seed", "exchange", "participants", "reviewed"}
+            if not isinstance(request, dict) or not required <= set(request) or set(request) - required - {"mode"}:
                 raise ValueError("invalid private interaction request")
             revision = request.pop("revision")
             bound = interaction_primes.InteractionPrimes(args.session, **request)
