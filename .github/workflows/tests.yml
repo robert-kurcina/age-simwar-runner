@@ -14,15 +14,6 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest -v
-      - name: Capture expressive-prime Q1 packets (host only)
-        if: matrix.python == '3.12'
-        run: PYTHONPATH=. python docs/narrative-experiments/dxd-procedural-v19/prepare_packets.py "$RUNNER_TEMP/expressive-q1"
-      - uses: actions/upload-artifact@v4
-        if: matrix.python == '3.12'
-        with:
-          name: expressive-q1-host-only
-          path: ${{ runner.temp }}/expressive-q1
-          retention-days: 7
       - run: |
           python runner.py scenarios/demo.json checkpoint.json --turns 1
           python runner.py scenarios/demo.json checkpoint.json --turns 1
