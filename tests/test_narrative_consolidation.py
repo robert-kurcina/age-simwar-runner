@@ -448,8 +448,8 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertEqual(dxd.denizen_attribute_dm(-9), -8)
         self.assertEqual(dxd.denizen_attribute_dm(4, bracketed=True, combat=False), -5)
         self.assertEqual(dxd.denizen_attribute_dm(4, bracketed=True), -2)
-        with self.assertRaises(ValueError):
-            dxd.attribute_dm(-9)
+        # Core signed final Attribute ratings supersede the former ordinary bound (#746).
+        self.assertEqual(dxd.attribute_dm(-9), -8)
         story, rules = mythos.load("boothbay-expanded")
         species = story["zoological_context"]
         self.assertIn("Armor > Chiton", species["knuckle_crab"]["native_denizen"]["traits"])

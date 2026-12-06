@@ -135,7 +135,7 @@ def install(path, session, owner, kind, cards, library_path, *, revision="fixtur
         _record_composition(db, owner, revision, cards)
 
 
-def reconcile(path, session, owner, cards, library_path, *, revision):
+def reconcile(path, session, owner, cards, library_path, *, revision, _db=None):
     """Replace active reviewed membership atomically, retaining receipts and old rows.
 
     Any pending delivery must be settled first. Existing active cards retain
@@ -144,7 +144,7 @@ def reconcile(path, session, owner, cards, library_path, *, revision):
     """
     if not library.nonblank(revision):
         raise ValueError("reviewed composition revision required")
-    with _tx(path) as db:
+    with (_tx(path) if _db is None else nullcontext(_db)) as db:
         meta = _meta(db, session)
         row = db.execute("SELECT kind,cycle FROM decks WHERE owner=?", (owner,)).fetchone()
         if row is None:

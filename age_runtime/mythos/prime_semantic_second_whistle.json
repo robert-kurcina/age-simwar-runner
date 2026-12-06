@@ -871,6 +871,168 @@
         "No, not until we know what we're handling.",
         "Help me keep them alive."
       ]
+    },
+    {
+      "key": "demeanor-minus6",
+      "selector": {
+        "family": "demeanor",
+        "value": -6
+      },
+      "role": "owner",
+      "expressions": [
+        "Get out of my sight!",
+        "I won't be spoken to like that!",
+        "Don't come near me again.",
+        "You've gone too far.",
+        "There is nothing left to discuss.",
+        "I want you out of here.",
+        "I owe you nothing.",
+        "Try that again and see what happens."
+      ]
+    },
+    {
+      "key": "demeanor-minus5",
+      "selector": {
+        "family": "demeanor",
+        "value": -5
+      },
+      "role": "owner",
+      "expressions": [
+        "I'll never forgive you.",
+        "I don't want your help.",
+        "Keep your promises to yourself.",
+        "I wish I'd never met you.",
+        "Nothing you say will change my mind.",
+        "Don't ask me for another favor.",
+        "You disgust me.",
+        "We have nothing in common."
+      ]
+    },
+    {
+      "key": "demeanor-minus4",
+      "selector": {
+        "family": "demeanor",
+        "value": -4
+      },
+      "role": "owner",
+      "expressions": [
+        "I don't believe a word of it.",
+        "You have a lot to answer for.",
+        "Save your excuses.",
+        "I knew you'd be trouble.",
+        "Do you expect me to applaud?",
+        "Don't insult my intelligence.",
+        "I'd be better off without you.",
+        "You've made your position clear."
+      ]
+    },
+    {
+      "key": "demeanor-minus3",
+      "selector": {
+        "family": "demeanor",
+        "value": -3
+      },
+      "role": "owner",
+      "expressions": [
+        "Prove it!",
+        "What are you leaving out?",
+        "I'll need more than your assurances.",
+        "You expect me to risk that?",
+        "Why should I trust you now?",
+        "I haven't forgotten what happened.",
+        "Let's not pretend this is settled.",
+        "I'll see for myself."
+      ]
+    },
+    {
+      "key": "demeanor-minus1",
+      "selector": {
+        "family": "demeanor",
+        "value": -1
+      },
+      "role": "owner",
+      "expressions": [
+        "I'm not convinced.",
+        "We'll see about that.",
+        "I don't care for your tone.",
+        "What do you stand to gain?",
+        "I'm listening, but be careful.",
+        "Don't count on my agreement.",
+        "That's asking rather a lot.",
+        "I would prefer another arrangement."
+      ]
+    },
+    {
+      "key": "demeanor-2",
+      "selector": {
+        "family": "demeanor",
+        "value": 2
+      },
+      "role": "owner",
+      "expressions": [
+        "I respect your judgment.",
+        "You have a good point.",
+        "I was glad you came.",
+        "I'd like your opinion.",
+        "That was well done.",
+        "You can count on my attention.",
+        "I'm willing to try your way.",
+        "I appreciate what you've done."
+      ]
+    },
+    {
+      "key": "demeanor-4",
+      "selector": {
+        "family": "demeanor",
+        "value": 4
+      },
+      "role": "owner",
+      "expressions": [
+        "You have my confidence.",
+        "I'll stand beside you.",
+        "I'm glad you're here.",
+        "I believe what you told me.",
+        "We can face this together.",
+        "I won't forget your kindness.",
+        "You can rely on me.",
+        "Tell me where I can help."
+      ]
+    },
+    {
+      "key": "demeanor-5",
+      "selector": {
+        "family": "demeanor",
+        "value": 5
+      },
+      "role": "owner",
+      "expressions": [
+        "I hoped you'd come!",
+        "Stay a little longer.",
+        "Your company means a great deal.",
+        "I wish we had more time.",
+        "It's a relief to see you.",
+        "I'd like to hear the whole story.",
+        "I'm proud to know you.",
+        "What a pleasure to see you again."
+      ]
+    },
+    {
+      "key": "demeanor-6",
+      "selector": {
+        "family": "demeanor",
+        "value": 6
+      },
+      "role": "owner",
+      "expressions": [
+        "Show me how you do it.",
+        "I want to be there with you.",
+        "Your courage gives me hope.",
+        "Let me learn from you.",
+        "I'm delighted to see you succeed.",
+        "How did you manage that?!",
+        "I wish I could do what you do.",
+        "I'd like to be part of this."
+      ]
     }
   ]
 }
