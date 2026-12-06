@@ -8770,6 +8770,1021 @@
       "family": "age_group",
       "label": "Venerable",
       "locator": "L124"
+    },
+    {
+      "id": "core-creation:notable_feature:Very Strong",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Very Strong",
+      "locator": "##### Notable Feature / D66 11"
+    },
+    {
+      "id": "core-creation:notable_feature:Natural Beauty",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Natural Beauty",
+      "locator": "##### Notable Feature / D66 12"
+    },
+    {
+      "id": "core-creation:notable_feature:Graceful",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Graceful",
+      "locator": "##### Notable Feature / D66 13"
+    },
+    {
+      "id": "core-creation:notable_feature:Wise beyond years",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Wise beyond years",
+      "locator": "##### Notable Feature / D66 14"
+    },
+    {
+      "id": "core-creation:notable_feature:Quick of wit",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Quick of wit",
+      "locator": "##### Notable Feature / D66 15"
+    },
+    {
+      "id": "core-creation:notable_feature:Rugged Build",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Rugged Build",
+      "locator": "##### Notable Feature / D66 16"
+    },
+    {
+      "id": "core-creation:notable_feature:Unerring Aim",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Unerring Aim",
+      "locator": "##### Notable Feature / D66 21"
+    },
+    {
+      "id": "core-creation:notable_feature:Bravest of All",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Bravest of All",
+      "locator": "##### Notable Feature / D66 22"
+    },
+    {
+      "id": "core-creation:notable_feature:Danger Appraisal",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Danger Appraisal",
+      "locator": "##### Notable Feature / D66 26"
+    },
+    {
+      "id": "core-creation:notable_feature:Fast Thinker",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Fast Thinker",
+      "locator": "##### Notable Feature / D66 31"
+    },
+    {
+      "id": "core-creation:notable_feature:Charismatic Speaker",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Charismatic Speaker",
+      "locator": "##### Notable Feature / D66 32"
+    },
+    {
+      "id": "core-creation:notable_feature:Beautiful Voice",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Beautiful Voice",
+      "locator": "##### Notable Feature / D66 33"
+    },
+    {
+      "id": "core-creation:notable_feature:Sturdy Frame",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Sturdy Frame",
+      "locator": "##### Notable Feature / D66 34"
+    },
+    {
+      "id": "core-creation:notable_feature:Natural Fighter",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Natural Fighter",
+      "locator": "##### Notable Feature / D66 35"
+    },
+    {
+      "id": "core-creation:notable_feature:Natural Shooter",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Natural Shooter",
+      "locator": "##### Notable Feature / D66 36"
+    },
+    {
+      "id": "core-creation:notable_feature:Natural Agility",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Natural Agility",
+      "locator": "##### Notable Feature / D66 41"
+    },
+    {
+      "id": "core-creation:notable_feature:Hard to Hit",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Hard to Hit",
+      "locator": "##### Notable Feature / D66 42"
+    },
+    {
+      "id": "core-creation:notable_feature:Centered",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Centered",
+      "locator": "##### Notable Feature / D66 43"
+    },
+    {
+      "id": "core-creation:notable_feature:Very Fit",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Very Fit",
+      "locator": "##### Notable Feature / D66 44"
+    },
+    {
+      "id": "core-creation:notable_feature:Deep Thinker",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Deep Thinker",
+      "locator": "##### Notable Feature / D66 45"
+    },
+    {
+      "id": "core-creation:notable_feature:Seen Things",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Seen Things",
+      "locator": "##### Notable Feature / D66 46"
+    },
+    {
+      "id": "core-creation:notable_feature:Natural Tactician",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Natural Tactician",
+      "locator": "##### Notable Feature / D66 51"
+    },
+    {
+      "id": "core-creation:notable_feature:Natural Leader",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Natural Leader",
+      "locator": "##### Notable Feature / D66 52"
+    },
+    {
+      "id": "core-creation:notable_feature:Natural Climber",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Natural Climber",
+      "locator": "##### Notable Feature / D66 53"
+    },
+    {
+      "id": "core-creation:notable_feature:Natural Swimmer",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Natural Swimmer",
+      "locator": "##### Notable Feature / D66 54"
+    },
+    {
+      "id": "core-creation:notable_feature:Many Friends",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Many Friends",
+      "locator": "##### Notable Feature / D66 55"
+    },
+    {
+      "id": "core-creation:notable_feature:Mentor-minded",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Mentor-minded",
+      "locator": "##### Notable Feature / D66 56"
+    },
+    {
+      "id": "core-creation:notable_feature:Acute Hearing",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Acute Hearing",
+      "locator": "##### Notable Feature / D66 61"
+    },
+    {
+      "id": "core-creation:notable_feature:Acute Sight",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Acute Sight",
+      "locator": "##### Notable Feature / D66 62"
+    },
+    {
+      "id": "core-creation:notable_feature:Acute Smelling",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Acute Smelling",
+      "locator": "##### Notable Feature / D66 63"
+    },
+    {
+      "id": "core-creation:notable_feature:Menacing Visage",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Menacing Visage",
+      "locator": "##### Notable Feature / D66 64"
+    },
+    {
+      "id": "core-creation:notable_feature:Unfettered Life",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Unfettered Life",
+      "locator": "##### Notable Feature / D66 65"
+    },
+    {
+      "id": "core-creation:notable_feature:Manipulative",
+      "source": "core-creation",
+      "family": "notable_feature",
+      "label": "Manipulative",
+      "locator": "##### Notable Feature / D66 66"
+    },
+    {
+      "id": "core-creation:descriptor:Agreeable",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Agreeable",
+      "locator": "##### Descriptors / D66 11"
+    },
+    {
+      "id": "core-creation:descriptor:Aloof",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Aloof",
+      "locator": "##### Descriptors / D66 12"
+    },
+    {
+      "id": "core-creation:descriptor:Amiable",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Amiable",
+      "locator": "##### Descriptors / D66 13"
+    },
+    {
+      "id": "core-creation:descriptor:Angry",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Angry",
+      "locator": "##### Descriptors / D66 14"
+    },
+    {
+      "id": "core-creation:descriptor:Apathetic",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Apathetic",
+      "locator": "##### Descriptors / D66 15"
+    },
+    {
+      "id": "core-creation:descriptor:Arrogant",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Arrogant",
+      "locator": "##### Descriptors / D66 16"
+    },
+    {
+      "id": "core-creation:descriptor:Blunt",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Blunt",
+      "locator": "##### Descriptors / D66 21"
+    },
+    {
+      "id": "core-creation:descriptor:Boisterous",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Boisterous",
+      "locator": "##### Descriptors / D66 22"
+    },
+    {
+      "id": "core-creation:descriptor:Braggart",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Braggart",
+      "locator": "##### Descriptors / D66 23"
+    },
+    {
+      "id": "core-creation:descriptor:Brutal",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Brutal",
+      "locator": "##### Descriptors / D66 24"
+    },
+    {
+      "id": "core-creation:descriptor:Calm",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Calm",
+      "locator": "##### Descriptors / D66 25"
+    },
+    {
+      "id": "core-creation:descriptor:Careless",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Careless",
+      "locator": "##### Descriptors / D66 26"
+    },
+    {
+      "id": "core-creation:descriptor:Cautious",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Cautious",
+      "locator": "##### Descriptors / D66 31"
+    },
+    {
+      "id": "core-creation:descriptor:Charming",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Charming",
+      "locator": "##### Descriptors / D66 32"
+    },
+    {
+      "id": "core-creation:descriptor:Cheerful",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Cheerful",
+      "locator": "##### Descriptors / D66 33"
+    },
+    {
+      "id": "core-creation:descriptor:Childish",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Childish",
+      "locator": "##### Descriptors / D66 34"
+    },
+    {
+      "id": "core-creation:descriptor:Clean",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Clean",
+      "locator": "##### Descriptors / D66 35"
+    },
+    {
+      "id": "core-creation:descriptor:Clumsy",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Clumsy",
+      "locator": "##### Descriptors / D66 36"
+    },
+    {
+      "id": "core-creation:descriptor:Coarse",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Coarse",
+      "locator": "##### Descriptors / D66 41"
+    },
+    {
+      "id": "core-creation:descriptor:Competitive",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Competitive",
+      "locator": "##### Descriptors / D66 42"
+    },
+    {
+      "id": "core-creation:descriptor:Conceited",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Conceited",
+      "locator": "##### Descriptors / D66 43"
+    },
+    {
+      "id": "core-creation:descriptor:Courageous",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Courageous",
+      "locator": "##### Descriptors / D66 44"
+    },
+    {
+      "id": "core-creation:descriptor:Courteous",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Courteous",
+      "locator": "##### Descriptors / D66 45"
+    },
+    {
+      "id": "core-creation:descriptor:Creative",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Creative",
+      "locator": "##### Descriptors / D66 46"
+    },
+    {
+      "id": "core-creation:descriptor:Crude",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Crude",
+      "locator": "##### Descriptors / D66 51"
+    },
+    {
+      "id": "core-creation:descriptor:Cruel",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Cruel",
+      "locator": "##### Descriptors / D66 52"
+    },
+    {
+      "id": "core-creation:descriptor:Curious",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Curious",
+      "locator": "##### Descriptors / D66 53"
+    },
+    {
+      "id": "core-creation:descriptor:Cynical",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Cynical",
+      "locator": "##### Descriptors / D66 54"
+    },
+    {
+      "id": "core-creation:descriptor:Devious",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Devious",
+      "locator": "##### Descriptors / D66 55"
+    },
+    {
+      "id": "core-creation:descriptor:Discreet",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Discreet",
+      "locator": "##### Descriptors / D66 56"
+    },
+    {
+      "id": "core-creation:descriptor:Disruptive",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Disruptive",
+      "locator": "##### Descriptors / D66 61"
+    },
+    {
+      "id": "core-creation:descriptor:Distractible",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Distractible",
+      "locator": "##### Descriptors / D66 62"
+    },
+    {
+      "id": "core-creation:descriptor:Domineering",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Domineering",
+      "locator": "##### Descriptors / D66 63"
+    },
+    {
+      "id": "core-creation:descriptor:Dramatic",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Dramatic",
+      "locator": "##### Descriptors / D66 64"
+    },
+    {
+      "id": "core-creation:descriptor:Dreamer",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Dreamer",
+      "locator": "##### Descriptors / D66 65"
+    },
+    {
+      "id": "core-creation:descriptor:Enthusiastic",
+      "source": "core-creation",
+      "family": "descriptor",
+      "label": "Enthusiastic",
+      "locator": "##### Descriptors / D66 66"
+    },
+    {
+      "id": "core-creation:blemish:Acne",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Acne",
+      "locator": "##### Physical Blemishes / D66 11"
+    },
+    {
+      "id": "core-creation:blemish:Albinism",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Albinism",
+      "locator": "##### Physical Blemishes / D66 12"
+    },
+    {
+      "id": "core-creation:blemish:Asymmetric Ears",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Asymmetric Ears",
+      "locator": "##### Physical Blemishes / D66 13"
+    },
+    {
+      "id": "core-creation:blemish:Baby Voice",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Baby Voice",
+      "locator": "##### Physical Blemishes / D66 14"
+    },
+    {
+      "id": "core-creation:blemish:Barrel Chest",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Barrel Chest",
+      "locator": "##### Physical Blemishes / D66 15"
+    },
+    {
+      "id": "core-creation:blemish:Benign Mole",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Benign Mole",
+      "locator": "##### Physical Blemishes / D66 16"
+    },
+    {
+      "id": "core-creation:blemish:Big Ears",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Big Ears",
+      "locator": "##### Physical Blemishes / D66 21"
+    },
+    {
+      "id": "core-creation:blemish:Big Hands and Feet",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Big Hands and Feet",
+      "locator": "##### Physical Blemishes / D66 22"
+    },
+    {
+      "id": "core-creation:blemish:Blue Birthmark",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Blue Birthmark",
+      "locator": "##### Physical Blemishes / D66 23"
+    },
+    {
+      "id": "core-creation:blemish:Bow-legged",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Bow-legged",
+      "locator": "##### Physical Blemishes / D66 24"
+    },
+    {
+      "id": "core-creation:blemish:Broken Nose",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Broken Nose",
+      "locator": "##### Physical Blemishes / D66 25"
+    },
+    {
+      "id": "core-creation:blemish:Bulbous Nose",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Bulbous Nose",
+      "locator": "##### Physical Blemishes / D66 26"
+    },
+    {
+      "id": "core-creation:blemish:Cleft Upper Lip",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Cleft Upper Lip",
+      "locator": "##### Physical Blemishes / D66 31"
+    },
+    {
+      "id": "core-creation:blemish:Curved Spine",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Curved Spine",
+      "locator": "##### Physical Blemishes / D66 32"
+    },
+    {
+      "id": "core-creation:blemish:Dandruff",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Dandruff",
+      "locator": "##### Physical Blemishes / D66 33"
+    },
+    {
+      "id": "core-creation:blemish:Dark Eyes",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Dark Eyes",
+      "locator": "##### Physical Blemishes / D66 34"
+    },
+    {
+      "id": "core-creation:blemish:Distinct Body Odor",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Distinct Body Odor",
+      "locator": "##### Physical Blemishes / D66 35"
+    },
+    {
+      "id": "core-creation:blemish:Droopy Ears",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Droopy Ears",
+      "locator": "##### Physical Blemishes / D66 36"
+    },
+    {
+      "id": "core-creation:blemish:Ears Stick Out",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Ears Stick Out",
+      "locator": "##### Physical Blemishes / D66 41"
+    },
+    {
+      "id": "core-creation:blemish:Eczema",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Eczema",
+      "locator": "##### Physical Blemishes / D66 42"
+    },
+    {
+      "id": "core-creation:blemish:Extra Fingers and Toes",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Extra Fingers and Toes",
+      "locator": "##### Physical Blemishes / D66 43"
+    },
+    {
+      "id": "core-creation:blemish:Extra Nipple",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Extra Nipple",
+      "locator": "##### Physical Blemishes / D66 44"
+    },
+    {
+      "id": "core-creation:blemish:Fidgets Constantly",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Fidgets Constantly",
+      "locator": "##### Physical Blemishes / D66 45"
+    },
+    {
+      "id": "core-creation:blemish:Gangly",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Gangly",
+      "locator": "##### Physical Blemishes / D66 46"
+    },
+    {
+      "id": "core-creation:blemish:Gruff Voice",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Gruff Voice",
+      "locator": "##### Physical Blemishes / D66 51"
+    },
+    {
+      "id": "core-creation:blemish:Hairy",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Hairy",
+      "locator": "##### Physical Blemishes / D66 52"
+    },
+    {
+      "id": "core-creation:blemish:Hairy Back",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Hairy Back",
+      "locator": "##### Physical Blemishes / D66 53"
+    },
+    {
+      "id": "core-creation:blemish:Hairy Mole",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Hairy Mole",
+      "locator": "##### Physical Blemishes / D66 54"
+    },
+    {
+      "id": "core-creation:blemish:Halitosis",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Halitosis",
+      "locator": "##### Physical Blemishes / D66 55"
+    },
+    {
+      "id": "core-creation:blemish:Harmless Cyst",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Harmless Cyst",
+      "locator": "##### Physical Blemishes / D66 56"
+    },
+    {
+      "id": "core-creation:blemish:Huge Thighs",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Huge Thighs",
+      "locator": "##### Physical Blemishes / D66 61"
+    },
+    {
+      "id": "core-creation:blemish:Hums when bored",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Hums when bored",
+      "locator": "##### Physical Blemishes / D66 62"
+    },
+    {
+      "id": "core-creation:blemish:Large Belly",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Large Belly",
+      "locator": "##### Physical Blemishes / D66 63"
+    },
+    {
+      "id": "core-creation:blemish:Large Freckles",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Large Freckles",
+      "locator": "##### Physical Blemishes / D66 64"
+    },
+    {
+      "id": "core-creation:blemish:Large Hips",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Large Hips",
+      "locator": "##### Physical Blemishes / D66 65"
+    },
+    {
+      "id": "core-creation:blemish:Large Nostrils",
+      "source": "core-creation",
+      "family": "blemish",
+      "label": "Large Nostrils",
+      "locator": "##### Physical Blemishes / D66 66"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) Banished from (Settlement)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) Banished from (Settlement)",
+      "locator": "#### Assign Tragedy Seed / D66 11"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) betrayed friendship of (Self)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) betrayed friendship of (Self)",
+      "locator": "#### Assign Tragedy Seed / D66 12"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) betrayed an influential (Person) of (Settlement)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) betrayed an influential (Person) of (Settlement)",
+      "locator": "#### Assign Tragedy Seed / D66 13"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) betrayed romance of (Self)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) betrayed romance of (Self)",
+      "locator": "#### Assign Tragedy Seed / D66 14"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) betrayed an institution of (Religion)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) betrayed an institution of (Religion)",
+      "locator": "#### Assign Tragedy Seed / D66 15"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) Crippled by (Person) because of (Item)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) Crippled by (Person) because of (Item)",
+      "locator": "#### Assign Tragedy Seed / D66 16"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) Enslaved at (Settlement)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) Enslaved at (Settlement)",
+      "locator": "#### Assign Tragedy Seed / D66 21"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) had Business Failure at (Settlement)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) had Business Failure at (Settlement)",
+      "locator": "#### Assign Tragedy Seed / D66 22"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) Killed by Criminal",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) Killed by Criminal",
+      "locator": "#### Assign Tragedy Seed / D66 23"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) Killed by Public Execution",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) Killed by Public Execution",
+      "locator": "#### Assign Tragedy Seed / D66 24"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) Killed by serious illness",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) Killed by serious illness",
+      "locator": "#### Assign Tragedy Seed / D66 25"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) Killed in Accident at work",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) Killed in Accident at work",
+      "locator": "#### Assign Tragedy Seed / D66 26"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) Killed in Drowning accident",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) Killed in Drowning accident",
+      "locator": "#### Assign Tragedy Seed / D66 31"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) Killed in Duel defending Honor",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) Killed in Duel defending Honor",
+      "locator": "#### Assign Tragedy Seed / D66 32"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) Killed in Fire at Home",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) Killed in Fire at Home",
+      "locator": "#### Assign Tragedy Seed / D66 33"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) Killed in Hunting expedition",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) Killed in Hunting expedition",
+      "locator": "#### Assign Tragedy Seed / D66 34"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) Killed in an attack involving (Person)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) Killed in an attack involving (Person)",
+      "locator": "#### Assign Tragedy Seed / D66 35"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) Killed in War",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) Killed in War",
+      "locator": "#### Assign Tragedy Seed / D66 36"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) stole (Item) from (Self)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) stole (Item) from (Self)",
+      "locator": "#### Assign Tragedy Seed / D66 41"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Person) Wrongly Imprisoned by (Person)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Person) Wrongly Imprisoned by (Person)",
+      "locator": "#### Assign Tragedy Seed / D66 42"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) Wrongly Imprisoned by (Person)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) Wrongly Imprisoned by (Person)",
+      "locator": "#### Assign Tragedy Seed / D66 43"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) Banished from (Settlement)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) Banished from (Settlement)",
+      "locator": "#### Assign Tragedy Seed / D66 44"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) pursued by a former institution of (Religion)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) pursued by a former institution of (Religion)",
+      "locator": "#### Assign Tragedy Seed / D66 45"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) joined a marginalized community of (Religion)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) joined a marginalized community of (Religion)",
+      "locator": "#### Assign Tragedy Seed / D66 46"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) lost (Item) from dead (Person)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) lost (Item) from dead (Person)",
+      "locator": "#### Assign Tragedy Seed / D66 51"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) fled after offending an influential (Person)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) fled after offending an influential (Person)",
+      "locator": "#### Assign Tragedy Seed / D66 52"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) runaway from abusive Family of (Person)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) runaway from abusive Family of (Person)",
+      "locator": "#### Assign Tragedy Seed / D66 53"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) runaway from an arranged Marriage",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) runaway from an arranged Marriage",
+      "locator": "#### Assign Tragedy Seed / D66 54"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) fled creditors who still pursue them",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) fled creditors who still pursue them",
+      "locator": "#### Assign Tragedy Seed / D66 55"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) runaway from Slavers who hunt now",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) runaway from Slavers who hunt now",
+      "locator": "#### Assign Tragedy Seed / D66 56"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) stole (Item) from (Person)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) stole (Item) from (Person)",
+      "locator": "#### Assign Tragedy Seed / D66 61"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) stole (Item) from an influential (Person) of (Settlement)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) stole (Item) from an influential (Person) of (Settlement)",
+      "locator": "#### Assign Tragedy Seed / D66 62"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) stole (Item) from an institution of (Religion)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) stole (Item) from an institution of (Religion)",
+      "locator": "#### Assign Tragedy Seed / D66 63"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) was betrothed but fled (Person)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) was betrothed but fled (Person)",
+      "locator": "#### Assign Tragedy Seed / D66 64"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) was Enslaved but escaped from (Settlement)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) was Enslaved but escaped from (Settlement)",
+      "locator": "#### Assign Tragedy Seed / D66 65"
+    },
+    {
+      "id": "core-creation:tragedy_seed:(Self) became an Orphan at (Settlement)",
+      "source": "core-creation",
+      "family": "tragedy_seed",
+      "label": "(Self) became an Orphan at (Settlement)",
+      "locator": "#### Assign Tragedy Seed / D66 66"
+    },
+    {
+      "id": "core-creation:belief:Theist",
+      "source": "core-creation",
+      "family": "belief",
+      "label": "Theist",
+      "locator": "Assign Belief and Cultural Affinity / Theist"
+    },
+    {
+      "id": "core-creation:belief:Atheist",
+      "source": "core-creation",
+      "family": "belief",
+      "label": "Atheist",
+      "locator": "Assign Belief and Cultural Affinity / Atheist"
+    },
+    {
+      "id": "core-creation:belief:Agnostic",
+      "source": "core-creation",
+      "family": "belief",
+      "label": "Agnostic",
+      "locator": "Assign Belief and Cultural Affinity / Agnostic"
+    },
+    {
+      "id": "core-creation:belief:Deist",
+      "source": "core-creation",
+      "family": "belief",
+      "label": "Deist",
+      "locator": "Assign Belief and Cultural Affinity / Deist"
     }
   ]
 }
