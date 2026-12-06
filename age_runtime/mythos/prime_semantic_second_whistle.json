@@ -1,0 +1,876 @@
+{
+  "version": 1,
+  "provenance": "Second Whistle native opening source instances; campaign source bf86863b127b01cefe89e8ad8cf86a536905793b, Core inventory and pilot bindings. Authored creative associations; not canon facts, required behavior or mechanical effects.",
+  "groups": [
+    {
+      "key": "athletics",
+      "selector": {
+        "family": "skill",
+        "value": "Athletics"
+      },
+      "role": "owner",
+      "expressions": [
+        "Give me a foothold!",
+        "I can make that jump.",
+        "Get your weight off that leg.",
+        "Don't let go!",
+        "That gap is wider than it looks.",
+        "I'll race you to the top!",
+        "My legs are giving out.",
+        "Catch me!",
+        "There's room for one more step.",
+        "Bend your knees!"
+      ]
+    },
+    {
+      "key": "mill-maintenance",
+      "selector": {
+        "family": "skill",
+        "value": "Craft > Mill maintenance"
+      },
+      "role": "owner",
+      "expressions": [
+        "That bearing is hot!",
+        "Who put this together?!",
+        "Kill the power!",
+        "Something's fouling the drive.",
+        "That bolt won't hold.",
+        "It's not the belt that's slipping.",
+        "Hand me the wrench.",
+        "Listen to that knocking!",
+        "Don't touch the shaft.",
+        "I can mend this.",
+        "That isn't ordinary wear.",
+        "The grease is moving."
+      ]
+    },
+    {
+      "key": "discipline",
+      "selector": {
+        "family": "skill",
+        "value": "Discipline"
+      },
+      "role": "owner",
+      "expressions": [
+        "Keep your hands steady.",
+        "One thing at a time.",
+        "Don't lose your head!",
+        "I won't give in to that.",
+        "Count to ten.",
+        "Finish what you started.",
+        "Get a grip!",
+        "Wait for the signal.",
+        "I am NOT running.",
+        "Not until the work is done."
+      ]
+    },
+    {
+      "key": "engineer",
+      "selector": {
+        "family": "skill",
+        "value": "Engineer"
+      },
+      "role": "owner",
+      "expressions": [
+        "Where is the load going?",
+        "That violates every expectation.",
+        "The figures don't add up!",
+        "Show me the original design.",
+        "What is driving it?",
+        "We need a second measurement.",
+        "There must be another force.",
+        "This is going to fail!",
+        "That's a beautiful solution.",
+        "What happens if we reverse it?",
+        "There's a fault in the model.",
+        "I want to see the cross-section."
+      ]
+    },
+    {
+      "key": "leadership",
+      "selector": {
+        "family": "skill",
+        "value": "Leadership"
+      },
+      "role": "owner",
+      "expressions": [
+        "Look at me!",
+        "Who's still with us?",
+        "You take charge here.",
+        "I need volunteers.",
+        "Nobody gets left behind!",
+        "Tell them the truth.",
+        "Give them something to believe in.",
+        "We cannot all go at once.",
+        "I will answer for this.",
+        "Follow my lead!",
+        "That's enough arguing.",
+        "Who can take over?"
+      ]
+    },
+    {
+      "key": "first-aid",
+      "selector": {
+        "family": "skill",
+        "value": "Medic > First aid"
+      },
+      "role": "owner",
+      "expressions": [
+        "Keep pressure on it!",
+        "Can you hear me?",
+        "Someone get a clean cloth.",
+        "Don't move them yet.",
+        "They're still breathing!",
+        "Stay awake.",
+        "Where does it hurt?",
+        "I need another pair of hands.",
+        "There's blood on the other side.",
+        "Hold my hand.",
+        "That's not where the injury is.",
+        "Keep them warm."
+      ]
+    },
+    {
+      "key": "textile-work",
+      "selector": {
+        "family": "skill",
+        "value": "Labor > Textile work"
+      },
+      "role": "owner",
+      "expressions": [
+        "The tension is all wrong.",
+        "That yarn is contaminated.",
+        "Mind the bobbins!",
+        "The whole frame is shuddering.",
+        "I know that sound.",
+        "Get that lint out of the way.",
+        "The threads are pulling themselves through.",
+        "That's not a normal break.",
+        "The spindle's turning backward!",
+        "Feel the cloth.",
+        "How did that get woven in?",
+        "Something's caught in the winding."
+      ]
+    },
+    {
+      "key": "office",
+      "selector": {
+        "family": "skill",
+        "value": "Office"
+      },
+      "role": "owner",
+      "expressions": [
+        "Find the original entry.",
+        "Where is the signature?",
+        "That's the wrong ledger.",
+        "Put it in writing!",
+        "Someone has changed the figures.",
+        "Who received the letter?",
+        "These dates are out of order.",
+        "There should be a second copy.",
+        "That file is missing.",
+        "I want the full account.",
+        "The entry is blank.",
+        "Don't burn the records!"
+      ]
+    },
+    {
+      "key": "persuade",
+      "selector": {
+        "family": "skill",
+        "value": "Persuade"
+      },
+      "role": "owner",
+      "expressions": [
+        "What would it take?",
+        "You know I'm right.",
+        "Hear me out!",
+        "Who are you trying to convince?",
+        "You don't have to like me.",
+        "Name your terms.",
+        "Do you really want that on your conscience?",
+        "We can still make a deal.",
+        "What are you afraid to lose?",
+        "Then prove me wrong.",
+        "I can live with that.",
+        "Think about who benefits."
+      ]
+    },
+    {
+      "key": "medic",
+      "selector": {
+        "family": "skill",
+        "value": "Medic"
+      },
+      "role": "owner",
+      "expressions": [
+        "That pulse is peculiar.",
+        "What did you ingest?",
+        "I don't recognize these symptoms.",
+        "We must distinguish cause from symptom.",
+        "Let me examine the wound.",
+        "This isn't a fever.",
+        "The prognosis has changed.",
+        "Is anyone else affected?",
+        "I can't explain that recovery.",
+        "The onset matters.",
+        "We need an accurate history.",
+        "Don't mistake silence for sleep."
+      ]
+    },
+    {
+      "key": "science",
+      "selector": {
+        "family": "skill",
+        "value": "Science"
+      },
+      "role": "owner",
+      "expressions": [
+        "What would disprove it?",
+        "Take a second sample.",
+        "That's a measurable difference.",
+        "The controls are contaminated!",
+        "Repeat the observation.",
+        "What is the organism consuming?",
+        "The pattern is too regular.",
+        "I have no explanation.",
+        "Don't confuse coincidence with cause.",
+        "It responds to the stimulus.",
+        "That's a remarkable result.",
+        "What are we not measuring?"
+      ]
+    },
+    {
+      "key": "heritage-earth",
+      "selector": {
+        "family": "heritage",
+        "value": "Earth Human"
+      },
+      "role": "owner",
+      "expressions": [
+        "What did your family call it?",
+        "Surely we have something in common.",
+        "Where did you learn that custom?",
+        "That's familiar to me.",
+        "Tell me how you were brought up.",
+        "I didn't grow up with that.",
+        "What would people back home say?",
+        "We have our own ways of doing things.",
+        "I know what that means to you.",
+        "That brings back a memory."
+      ]
+    },
+    {
+      "key": "human",
+      "selector": {
+        "family": "species",
+        "value": "Human"
+      },
+      "role": "owner",
+      "expressions": [
+        "It hurts!",
+        "I can't feel my fingers.",
+        "I need air.",
+        "How can a body do that?",
+        "My heart won't stop pounding.",
+        "I'm freezing.",
+        "I can't stop shaking.",
+        "I need to sit down.",
+        "I can smell something.",
+        "I'm hungry!",
+        "My eyes are playing tricks on me.",
+        "I'm alive!"
+      ]
+    },
+    {
+      "key": "earth-lineage",
+      "selector": {
+        "family": "lineage",
+        "value": "Earth Human"
+      },
+      "role": "owner",
+      "expressions": [
+        "Nothing like that should be alive.",
+        "What kind of creature is that?",
+        "That's not a human voice.",
+        "Is that even human?",
+        "I've never seen an animal like it.",
+        "Something about its face is wrong.",
+        "Those aren't our footprints.",
+        "Can it understand us?",
+        "That's a human hand, isn't it?",
+        "It looks almost like one of us."
+      ]
+    },
+    {
+      "key": "new-england",
+      "selector": {
+        "family": "current_region",
+        "value": "New England, United States"
+      },
+      "role": "owner",
+      "expressions": [
+        "Who's coming in from out of town?",
+        "What will the state authorities say?",
+        "Where's the nearest railway station?",
+        "The next town may have what we need.",
+        "Word will travel across the county.",
+        "It's going to be a long winter.",
+        "Can we get someone from Boston?",
+        "Will the roads be passable?",
+        "This country has seen hard times.",
+        "I wonder what the papers will make of it."
+      ]
+    },
+    {
+      "key": "bellwether",
+      "selector": {
+        "family": "current_settlement",
+        "value": "Bellwether"
+      },
+      "role": "owner",
+      "expressions": [
+        "Everybody in town will hear of this.",
+        "Who else is still here?",
+        "Where will the families go?",
+        "There'll be a crowd before long.",
+        "We ought to warn the neighbors.",
+        "It's our town!",
+        "Someone knows that face.",
+        "Who's minding the children?",
+        "Where can we find a room?",
+        "Don't let this divide the whole town."
+      ]
+    },
+    {
+      "key": "service",
+      "selector": {
+        "family": "trade",
+        "value": "Service"
+      },
+      "role": "owner",
+      "expressions": [
+        "Somebody has to do the work.",
+        "What do they need from us?",
+        "I can't be everywhere at once.",
+        "I expect to be paid.",
+        "Let me carry that.",
+        "That's not part of the job!",
+        "We're keeping people waiting.",
+        "Who is covering my shift?",
+        "There has to be a better way.",
+        "I'm not doing this for nothing."
+      ]
+    },
+    {
+      "key": "rank-zero",
+      "selector": {
+        "family": "professional_rank",
+        "value": 0
+      },
+      "role": "owner",
+      "expressions": [
+        "Who has the final say?",
+        "Don't mistake my title for authority.",
+        "Ask whoever signed the order.",
+        "I can answer for my own work.",
+        "That isn't mine to authorize.",
+        "Who put you in charge?",
+        "I won't hide behind a title.",
+        "You need someone with the authority to act.",
+        "I know my limits.",
+        "Are you asking me or ordering me?"
+      ]
+    },
+    {
+      "key": "english",
+      "selector": {
+        "family": "languages",
+        "value": {
+          "English": null
+        }
+      },
+      "role": "owner",
+      "expressions": [
+        "Say that again.",
+        "What did you mean by that?",
+        "Those were your exact words!",
+        "I can't make out what they're saying.",
+        "Write it down.",
+        "Don't twist my words.",
+        "Spell it for me.",
+        "I know that expression.",
+        "That's not what the word means.",
+        "Can you translate that?"
+      ]
+    },
+    {
+      "key": "age-34",
+      "selector": {
+        "family": "age_years",
+        "value": 34
+      },
+      "role": "owner",
+      "expressions": [
+        "I have a life ahead of me.",
+        "I'm old enough to know better.",
+        "I can't put everything off until tomorrow.",
+        "How much time have I wasted?"
+      ]
+    },
+    {
+      "key": "age-29",
+      "selector": {
+        "family": "age_years",
+        "value": 29
+      },
+      "role": "owner",
+      "expressions": [
+        "Is this how it's going to be?",
+        "I've got years left to live!",
+        "I can make a different life.",
+        "I thought there would be more time."
+      ]
+    },
+    {
+      "key": "age-52",
+      "selector": {
+        "family": "age_years",
+        "value": 52
+      },
+      "role": "owner",
+      "expressions": [
+        "How many years have gone into this?",
+        "I'm not starting all over again.",
+        "Is this what I've worked for?",
+        "I haven't finished yet."
+      ]
+    },
+    {
+      "key": "age-37",
+      "selector": {
+        "family": "age_years",
+        "value": 37
+      },
+      "role": "owner",
+      "expressions": [
+        "I've had time to learn a thing or two.",
+        "I can't keep postponing this.",
+        "There is still time to change things.",
+        "What will I have to show for it?"
+      ]
+    },
+    {
+      "key": "age-41",
+      "selector": {
+        "family": "age_years",
+        "value": 41
+      },
+      "role": "owner",
+      "expressions": [
+        "I'm not ready to give up.",
+        "There is more I want to do.",
+        "How many years does a person get?",
+        "I should have learned by now."
+      ]
+    },
+    {
+      "key": "foreman",
+      "selector": {
+        "family": "profession",
+        "value": "Maintenance foreman"
+      },
+      "role": "owner",
+      "expressions": [
+        "Who authorized that repair?",
+        "Nobody starts that machine without me.",
+        "Show me the work order.",
+        "I need the keys to the service passage.",
+        "The men need proper tools.",
+        "I can hear it from here.",
+        "Get the maintenance crew!",
+        "That's a patch, not a repair.",
+        "The last thing we need is another breakdown.",
+        "Something's wrong underneath the floor.",
+        "I won't sign off on that.",
+        "The mill can wait.",
+        "Where's my toolbox?",
+        "If that gives way, we're in trouble."
+      ]
+    },
+    {
+      "key": "shift-leader",
+      "selector": {
+        "family": "profession",
+        "value": "Winding-room shift leader"
+      },
+      "role": "owner",
+      "expressions": [
+        "Where are the rest of my crew?!",
+        "Get away from those frames!",
+        "We need a head count.",
+        "I'm responsible for this shift.",
+        "Who was on the lower platform?",
+        "Don't send another worker down there!",
+        "I'll tell them myself.",
+        "There should be another woman here.",
+        "The bell hasn't rung.",
+        "Who relieved her?",
+        "I want every worker accounted for.",
+        "These are my people!",
+        "Get word to the other shift.",
+        "I won't leave them to it."
+      ]
+    },
+    {
+      "key": "mill-manager",
+      "selector": {
+        "family": "profession",
+        "value": "Mill manager"
+      },
+      "role": "owner",
+      "expressions": [
+        "Who's going to pay for this?",
+        "Close the mill!",
+        "I need the company's answer.",
+        "What am I supposed to tell the families?",
+        "Don't let that go into the papers.",
+        "We have wages to meet.",
+        "Where is the superintendent?",
+        "Who gave that instruction?",
+        "I need a full report before I can answer.",
+        "We cannot afford to lose the whole plant.",
+        "I'll take responsibility for the decision.",
+        "Open the company stores.",
+        "They'll want someone to blame.",
+        "This is NOT business as usual!"
+      ]
+    },
+    {
+      "key": "workers-representative",
+      "selector": {
+        "family": "profession",
+        "value": "Workers' representative"
+      },
+      "role": "owner",
+      "expressions": [
+        "They're not machines!",
+        "You owe them an answer.",
+        "The workers deserve to know.",
+        "Don't speak for us without asking.",
+        "Who's standing up for the families?",
+        "I'm taking this to the committee.",
+        "Let them speak!",
+        "We're not signing that.",
+        "You want us back at work already?!",
+        "Show us the records.",
+        "This isn't about one man's wages.",
+        "I'll stand beside them.",
+        "What are you offering the injured?",
+        "We don't have to accept that."
+      ]
+    },
+    {
+      "key": "physician",
+      "selector": {
+        "family": "profession",
+        "value": "Town physician"
+      },
+      "role": "owner",
+      "expressions": [
+        "I'm not declaring them dead yet.",
+        "This is a patient, not a specimen.",
+        "Clear the room!",
+        "Who has the patient's consent?",
+        "I need a place to treat them.",
+        "Fetch the medical bag.",
+        "Don't crowd the clinic.",
+        "I'm making that decision, not the mill.",
+        "There's something I can't tell you in front of everyone.",
+        "I need to speak to the family.",
+        "What if this is transmissible?",
+        "No one moves that patient without a reason.",
+        "Let me do my work.",
+        "We're running out of room."
+      ]
+    },
+    {
+      "key": "demeanor-3",
+      "selector": {
+        "family": "demeanor",
+        "value": 3
+      },
+      "role": "owner",
+      "expressions": [
+        "I'm with you.",
+        "Don't go without me.",
+        "I know what you're trying to do.",
+        "I trust you to tell me the truth.",
+        "We've come this far together.",
+        "Tell me what you need.",
+        "You don't have to do this alone.",
+        "I won't turn my back on you."
+      ]
+    },
+    {
+      "key": "demeanor-1",
+      "selector": {
+        "family": "demeanor",
+        "value": 1
+      },
+      "role": "owner",
+      "expressions": [
+        "I can make time for you.",
+        "That's a fair suggestion.",
+        "Come in, please.",
+        "I appreciate the effort.",
+        "I hadn't considered your point.",
+        "I'll hear your side.",
+        "You deserve an answer.",
+        "Let's see what we can do."
+      ]
+    },
+    {
+      "key": "demeanor-minus2",
+      "selector": {
+        "family": "demeanor",
+        "value": -2
+      },
+      "role": "owner",
+      "expressions": [
+        "I'd rather hear it from someone else.",
+        "What do you want now?",
+        "Don't pretend we're friends.",
+        "I'll do it, but not for you.",
+        "Why should I take your word?",
+        "Keep out of my way.",
+        "I'm not asking your permission.",
+        "We can settle our differences later."
+      ]
+    },
+    {
+      "key": "demeanor-0",
+      "selector": {
+        "family": "demeanor",
+        "value": 0
+      },
+      "role": "owner",
+      "expressions": [
+        "What exactly are you asking?",
+        "I don't know you well enough to say.",
+        "State your business.",
+        "Go on.",
+        "What is your evidence?",
+        "That's a possibility.",
+        "Tell me what happened.",
+        "I haven't made up my mind."
+      ]
+    },
+    {
+      "key": "duty",
+      "selector": {
+        "family": "desire",
+        "value": "Duty"
+      },
+      "role": "owner",
+      "expressions": [
+        "I said I would.",
+        "I can't walk away from this.",
+        "It falls to me.",
+        "What have we failed to do?",
+        "There is still work to finish.",
+        "I'll be held to my word.",
+        "I owe them more than that.",
+        "Not while someone is depending on me.",
+        "Some things aren't optional.",
+        "I want to make this right."
+      ]
+    },
+    {
+      "key": "fellowship",
+      "selector": {
+        "family": "desire",
+        "value": "Fellowship"
+      },
+      "role": "owner",
+      "expressions": [
+        "Come with us!",
+        "You belong here.",
+        "Don't shut me out.",
+        "I want you to stay.",
+        "Can we do this together?",
+        "Who's going to stand with me?",
+        "I missed you.",
+        "I don't want to lose you.",
+        "We need each other.",
+        "Let me be part of it."
+      ]
+    },
+    {
+      "key": "security",
+      "selector": {
+        "family": "desire",
+        "value": "Security"
+      },
+      "role": "owner",
+      "expressions": [
+        "How much can we afford to lose?",
+        "I need something definite.",
+        "Where can we be safe?",
+        "What happens to us tomorrow?",
+        "I won't risk everything on a promise.",
+        "Who's going to protect us?",
+        "We need to get out of here.",
+        "I can't let them take that away.",
+        "This could cost me my position.",
+        "I want a guarantee."
+      ]
+    },
+    {
+      "key": "compassion",
+      "selector": {
+        "family": "desire",
+        "value": "Compassion"
+      },
+      "role": "owner",
+      "expressions": [
+        "Please don't hurt them.",
+        "They're suffering.",
+        "What can I do for you?",
+        "You don't deserve this.",
+        "I won't stand by and watch.",
+        "Here, take mine.",
+        "Can we make it easier on them?",
+        "They need someone to care.",
+        "Don't treat them like that!",
+        "I can't leave them in pain."
+      ]
+    },
+    {
+      "key": "helen-warning",
+      "selector": {
+        "family": "secret",
+        "value": "helen-warning"
+      },
+      "role": "owner",
+      "expressions": [
+        "I should have stopped it.",
+        "Why did I believe them?",
+        "I can't bear that question.",
+        "What if I'd spoken up?",
+        "Tell me it wasn't my fault.",
+        "Don't ask me to remember that moment.",
+        "I thought it would be all right.",
+        "I don't know how to tell them."
+      ]
+    },
+    {
+      "key": "helen-rescue",
+      "selector": {
+        "family": "lure",
+        "value": "helen-rescue"
+      },
+      "role": "owner",
+      "expressions": [
+        "Alice!",
+        "I need to know who's still alive.",
+        "I can hear someone calling.",
+        "We have to find them!",
+        "What if there is another way in?",
+        "Don't give up on her.",
+        "I can't help if I die too.",
+        "Get me back to the crew."
+      ]
+    },
+    {
+      "key": "merritt-deferral",
+      "selector": {
+        "family": "secret",
+        "value": "merritt-deferral"
+      },
+      "role": "owner",
+      "expressions": [
+        "It was supposed to be routine.",
+        "What did you find in the file?",
+        "There was no reason to expect this.",
+        "I made a decision.",
+        "Don't make me say it in front of them.",
+        "How much does he know?",
+        "I need to see that note.",
+        "If only I'd acted sooner."
+      ]
+    },
+    {
+      "key": "merritt-mill",
+      "selector": {
+        "family": "lure",
+        "value": "merritt-mill"
+      },
+      "role": "owner",
+      "expressions": [
+        "What becomes of this town if the mill closes?",
+        "Those families need their wages.",
+        "Can we keep the rest of the plant running?",
+        "I won't let the company abandon us.",
+        "I need a way out of this.",
+        "Who else can keep it afloat?",
+        "What can we salvage?",
+        "If I tell them everything, what happens next?"
+      ]
+    },
+    {
+      "key": "voss-petition",
+      "selector": {
+        "family": "secret",
+        "value": "voss-petition"
+      },
+      "role": "owner",
+      "expressions": [
+        "They trusted me with their names.",
+        "I can't tell you who signed it.",
+        "There have been complaints.",
+        "What did you know about the wall?",
+        "I should have pressed harder.",
+        "Someone will want that paper.",
+        "They'll come for the people who spoke up.",
+        "It's not just my neck on the line."
+      ]
+    },
+    {
+      "key": "voss-proof",
+      "selector": {
+        "family": "lure",
+        "value": "voss-proof"
+      },
+      "role": "owner",
+      "expressions": [
+        "I want something they can't deny.",
+        "Get the witnesses together.",
+        "I'll work with him if I have to.",
+        "Nobody gets to bury this.",
+        "Can we get them out AND keep the evidence?",
+        "Let the truth speak for itself.",
+        "Who can corroborate that?",
+        "We need to make this count."
+      ]
+    },
+    {
+      "key": "vale-care",
+      "selector": {
+        "family": "lure",
+        "value": "vale-care"
+      },
+      "role": "owner",
+      "expressions": [
+        "Bring the injured here.",
+        "Keep that unfamiliar thing away from the patients.",
+        "We mustn't move it blindly.",
+        "I need to understand the risk first.",
+        "Don't let curiosity cost a life.",
+        "Can we protect the others?",
+        "No, not until we know what we're handling.",
+        "Help me keep them alive."
+      ]
+    }
+  ]
+}
