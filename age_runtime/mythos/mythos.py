@@ -1631,6 +1631,11 @@ def narrative_step(state, request):
     return result
 
 def narrative(path, request, revision):
+    # Stamp new live operations, never historical replay. Pure narrative_step
+    # applies the exact supplied request; callers may opt in with the same marker.
+    if isinstance(request, dict) and request.get("kind") == "native_adjudication":
+        request = dict(request)
+        request.setdefault("activity_receipt", "v1")
     return _commit(path, revision, narrative_step, request)
 
 def _apply_dialogue(state, rules, request):
