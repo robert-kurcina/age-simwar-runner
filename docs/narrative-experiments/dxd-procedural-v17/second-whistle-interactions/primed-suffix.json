@@ -1,0 +1,173 @@
+[
+  {
+    "narrative": {
+      "kind": "open",
+      "id": "yard",
+      "label": "Can anyone be sent below safely?"
+    }
+  },
+  {
+    "establish": {
+      "gm_fact": {
+        "id": "fact:yard-dispute",
+        "description": "Caleb demands an accountable search based on actual last-known positions, not the voice from the ruined room. Daniel offers to give his witnessed account to the workers as well as management; volunteers are considering whether to wait for the coordinated plan.",
+        "location": "Mill Yard",
+        "known_by": [
+          "pc",
+          "helen",
+          "voss"
+        ],
+        "basis": "Exploratory facilitator-established local circumstance"
+      }
+    }
+  },
+  {
+    "narrative": {
+      "kind": "native_adjudication",
+      "fact": "fact:yard-dispute",
+      "basis": "Lead volunteers through a disputed rescue decision under urgent pressure.",
+      "stakes": "On success Caleb gets the volunteers to wait for a coordinated search; on failure he organizes his own party. Daniel’s promise of a witnessed account remains in either case. Neither result proves the call is human.",
+      "seconds": 60,
+      "resolution": "test",
+      "test": {
+        "attribute": "PRE",
+        "tn": 10,
+        "significance": "important",
+        "decision": true,
+        "skill": "Leadership"
+      },
+      "dice": {
+        "favor": 1,
+        "drama": 0
+      }
+    }
+  },
+  {
+    "establish": {
+      "gm_fact": {
+        "id": "fact:yard-result",
+        "description": "Caleb persuades his volunteers to remain outside while a search is organized from last-known positions.",
+        "location": "Mill Yard",
+        "known_by": [
+          "pc",
+          "helen",
+          "voss"
+        ],
+        "basis": "Exploratory facilitator-established local circumstance"
+      }
+    }
+  },
+  {
+    "establish": {
+      "gm_fact": {
+        "id": "fact:public-account",
+        "description": "Daniel has expressly committed to give Caleb and the workers his witnessed account, including the limits of his knowledge, independently of management’s account. Caleb accepts that commitment; no agreement to disclose company documents is made.",
+        "location": "Mill Yard",
+        "known_by": [
+          "pc",
+          "helen",
+          "voss"
+        ],
+        "basis": "Exploratory facilitator-established local circumstance"
+      }
+    }
+  },
+  {
+    "establish": {
+      "gm_fact": {
+        "id": "fact:helen-intention",
+        "description": "Helen has given Caleb her last-known observations, without confirming a head count. She chooses to go to the physician. Daniel intends to speak to Merritt first.",
+        "location": "Mill Yard",
+        "known_by": [
+          "pc",
+          "helen",
+          "voss"
+        ],
+        "basis": "Exploratory facilitator-established local circumstance"
+      }
+    }
+  },
+  {
+    "establish": {
+      "npc_travel": {
+        "npc": "helen",
+        "destination": "Clinic",
+        "basis": "Helen chooses to walk to the clinic for an examination."
+      }
+    }
+  },
+  {
+    "narrative": {
+      "kind": "complete",
+      "id": "yard"
+    }
+  },
+  {
+    "narrative": {
+      "kind": "open",
+      "id": "office",
+      "label": "Obtain the manager’s account"
+    }
+  },
+  "move:Mill Office",
+  {
+    "proposal": {
+      "action": "inspect_report",
+      "dice": {
+        "favor": 0,
+        "drama": 0
+      }
+    }
+  },
+  {
+    "establish": {
+      "gm_fact": {
+        "id": "fact:office-disposition",
+        "description": "Daniel declines to act as the mill’s sole spokesman and asks Merritt to retain the dated report. Merritt accepts that Daniel is not speaking for the company; the owner’s response and public disclosure of the company document remain unresolved. Daniel’s promise of an independent witnessed account remains.",
+        "location": "Mill Office",
+        "known_by": [
+          "pc",
+          "merritt"
+        ],
+        "basis": "Exploratory facilitator-established local circumstance"
+      }
+    }
+  },
+  {
+    "narrative": {
+      "kind": "complete",
+      "id": "office"
+    }
+  },
+  {
+    "narrative": {
+      "kind": "open",
+      "id": "clinic",
+      "label": "See Helen after the rescue"
+    }
+  },
+  "move:Mill Yard",
+  "move:Clinic",
+  {
+    "establish": {
+      "gm_fact": {
+        "id": "fact:clinic-disposition",
+        "description": "Helen chooses to give her own account to Vale and asks Daniel to return to the yard to determine which workers remain unaccounted for. Daniel agrees. No diagnosis or full rescue outcome has been established.",
+        "location": "Clinic",
+        "known_by": [
+          "pc",
+          "helen",
+          "vale"
+        ],
+        "basis": "Exploratory facilitator-established local circumstance"
+      }
+    }
+  },
+  "move:Mill Yard",
+  {
+    "narrative": {
+      "kind": "complete",
+      "id": "clinic"
+    }
+  }
+]
