@@ -129,6 +129,14 @@ CRITICAL = {
 
 CURRENT_HUMAN_RULES = "human-2026-12-02"
 HUMAN_RULES = ("human-2026-11-30", CURRENT_HUMAN_RULES)
+CURRENT_ZED_RULES = "zed-2026-12-05"
+# Core Book III: SL_1505 and SL_1509. These replace, not accumulate,
+# when a character moves to another Age Group.
+ZED_AGE_MODIFIERS = {
+    "Infant": -15, "Toddler": -12, "Child": -9, "Youth": -6,
+    "Early Teen": -3, "Teenager": -2, "Young Adult": -1, "Adult": 0,
+    "Mature": 0, "Middle Age": 0, "Elder": 1, "Aged": 2, "Venerable": 3,
+}
 
 def current_trait_level(proficiencies, name):
     """Read an already resolved Trait once, even when listed as both Skill and Trait."""
@@ -157,14 +165,42 @@ def movement_gaits(stature, adj, *, mov_adjustment=0, somaform_move=0, sprint=0)
     walk = min(walk + somaform_move, jog - 1)
     return walk, jog, run
 
+def _derive_current_zed(rolls, body):
+    """Derive current ZED from recorded rolls and independent adjustments."""
+    trade = body["trade"]
+    critical_trade = "Default" if trade is None else trade
+    if not isinstance(critical_trade, str) or critical_trade not in CRITICAL:
+        raise ValueError("unknown Affinity Trade")
+    critical = CRITICAL[critical_trade]
+    highest = max(rolls[k] for k in critical)
+    candidates = tuple(k for k in critical if rolls[k] == highest)
+    affinity = body.get("affinity")
+    if affinity is None and len(candidates) == 1:
+        affinity = candidates[0]
+    if affinity not in candidates:
+        raise ValueError("Affinity requires a choice among highest original critical Attributes")
+    group = body.get("age_group")
+    if not isinstance(group, str) or group not in ZED_AGE_MODIFIERS:
+        raise ValueError("current ZED requires an established Age Group")
+    if "zed_adjustment" in body:
+        raise ValueError("legacy aggregate ZED adjustment cannot be combined with current ZED provenance")
+    purchased = dxd._int(body.get("zed_purchased_increase", 0), "purchased ZED increase", 0)
+    other = dxd._int(body.get("zed_other_adjustment", 0), "other ZED adjustment")
+    age = ZED_AGE_MODIFIERS[group]
+    provenance = {"critical_trade": critical_trade, "attribute_roll": highest,
+                  "age_group": group, "age_modifier": age,
+                  "purchased_increase": purchased, "other_adjustment": other}
+    return affinity, highest + age + purchased + other, provenance
+
+
 def derive(attributes, body, *, affinity_optional=False, property_rules="legacy", proficiencies=None):
     """Freeze a curated nine-Attribute array and explicit creation inputs.
 
     Stature and Build are final authored indices, not rolled here. The
     stored original rolls are distinct from adjusted values. Trade is an
     explicit adaptation used for Affinity; no setting magic is granted.
-    Fear! may omit Affinity; neutral ZED is compatibility only, not a
-    selected Attribute or a gameplay capability.
+    Unversioned Fear! may omit Affinity; neutral ZED is compatibility only.
+    Opt-in current ZED rules require a real Affinity and separate offsets.
     """
     if set(attributes) != set(ROLLED):
         raise ValueError("nine non-derived DXD attributes required")
@@ -181,20 +217,29 @@ def derive(attributes, body, *, affinity_optional=False, property_rules="legacy"
             raise ValueError("invalid body index")
     height = HEIGHT_WEIGHT[stature][0]
     _, weight, siz = HEIGHT_WEIGHT[build]
-    critical = CRITICAL[body["trade"]]
-    affinity = body.get("affinity")
-    if affinity is None and affinity_optional:
-        zed = 7  # Neutral legacy schema placeholder; no Affinity selected.
+    zed_provenance = None
+    if "zed_rules" in body:
+        if body["zed_rules"] != CURRENT_ZED_RULES:
+            raise ValueError("unsupported ZED rules")
+        if property_rules != CURRENT_HUMAN_RULES:
+            raise ValueError("current ZED requires current Human property rules")
+        affinity, zed, zed_provenance = _derive_current_zed(rolls, body)
     else:
-        if affinity not in critical or rolls[affinity] != max(rolls[k] for k in critical):
-            raise ValueError("Affinity must be highest original critical Attribute")
-        zed = rolls[affinity]
-    # Explicit source-reviewed ZED offsets are opt-in. Preserve old snapshots
-    # and the Fear! neutral placeholder when no Affinity is selected.
-    if "zed_adjustment" in body:
-        if affinity is None:
-            raise ValueError("ZED adjustment requires actual Affinity")
-        zed += dxd._int(body["zed_adjustment"], "ZED adjustment")
+        if "zed_purchased_increase" in body or "zed_other_adjustment" in body:
+            raise ValueError("separate ZED adjustments require current ZED rules")
+        critical = CRITICAL[body["trade"]]
+        affinity = body.get("affinity")
+        if affinity is None and affinity_optional:
+            zed = 7  # Neutral legacy schema placeholder; no Affinity selected.
+        else:
+            if affinity not in critical or rolls[affinity] != max(rolls[k] for k in critical):
+                raise ValueError("Affinity must be highest original critical Attribute")
+            zed = rolls[affinity]
+        # Explicit source-reviewed legacy offsets. Do not reinterpret snapshots.
+        if "zed_adjustment" in body:
+            if affinity is None:
+                raise ValueError("ZED adjustment requires actual Affinity")
+            zed += dxd._int(body["zed_adjustment"], "ZED adjustment")
     # Exact signed arithmetic, truncate completed Walk and Run formulas.
     adj = dxd.attribute_dm(attributes["STR"]) + dxd.attribute_dm(attributes["REF"]) - dxd.attribute_dm(siz)
     def trunc_div(n, d):
@@ -225,6 +270,8 @@ def derive(attributes, body, *, affinity_optional=False, property_rules="legacy"
             "profile": (stature + build) // 2, "walk": walk, "jog": jog,
             "run": run, "affinity": affinity, "trade": body["trade"],
             "attribute_rolls": dict(rolls),
+            **({"zed_rules": CURRENT_ZED_RULES, "zed_provenance": zed_provenance}
+               if zed_provenance is not None else {}),
             "physicality": max(result["STR"], siz),
             "resistance": 3 + 4 * siz // 3}
 
@@ -341,6 +388,10 @@ def validate_profile_bindings(cfg):
             raise ValueError("character definition identity mismatch")
         if intrinsic["trade"] != bodies[ident]["trade"]:
             raise ValueError("character trade/body mismatch")
+        if (bodies[ident].get("zed_rules") == CURRENT_ZED_RULES
+                and "age_group" in profile["background"]
+                and profile["background"]["age_group"] != bodies[ident].get("age_group")):
+            raise ValueError("character Age Group/body mismatch")
         if intrinsic.get("pml") != bodies[ident].get("pml"):
             raise ValueError("character PML/body mismatch")
         skills, traits = prof["skills"], prof["traits"]

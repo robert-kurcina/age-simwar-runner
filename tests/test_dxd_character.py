@@ -75,6 +75,117 @@ class DXDCharacterTests(unittest.TestCase):
         self.assertEqual(c.current_human_gasp_limit_turns(40), 6000)
         self.assertEqual(c.current_human_sleep_limit_hours(40), 33)
 
+    def test_current_zed_all_age_groups_and_independent_adjustments(self):
+        raw = dict.fromkeys(c.ROLLED, 7)
+        raw.update(INT=10, KNO=9)
+        adjusted = dict(raw, INT=-5, KNO=40)
+        body = {"stature": 50, "build": 50, "trade": "Academic",
+                "attribute_rolls": raw, "zed_rules": c.CURRENT_ZED_RULES,
+                "zed_purchased_increase": 2, "zed_other_adjustment": -1}
+        expected = {"Infant": -15, "Toddler": -12, "Child": -9, "Youth": -6,
+                    "Early Teen": -3, "Teenager": -2, "Young Adult": -1,
+                    "Adult": 0, "Mature": 0, "Middle Age": 0, "Elder": 1,
+                    "Aged": 2, "Venerable": 3}
+        self.assertEqual(c.ZED_AGE_MODIFIERS, expected)
+        for group, modifier in expected.items():
+            with self.subTest(group=group):
+                source = dict(body, age_group=group)
+                before = copy.deepcopy(source)
+                result = c.derive(adjusted, source, affinity_optional=True,
+                                  property_rules=c.CURRENT_HUMAN_RULES)
+                self.assertEqual(result["affinity"], "INT")
+                self.assertEqual(result["attributes"]["ZED"], 11 + modifier)
+                self.assertEqual(result["zed_rules"], c.CURRENT_ZED_RULES)
+                self.assertEqual(result["zed_provenance"], {
+                    "critical_trade": "Academic", "attribute_roll": 10,
+                    "age_group": group, "age_modifier": modifier,
+                    "purchased_increase": 2, "other_adjustment": -1})
+                self.assertEqual(result["attribute_rolls"], raw)
+                self.assertEqual(source, before)
+
+    def test_current_zed_trade_reroll_and_tie_choice(self):
+        raw = dict.fromkeys(c.ROLLED, 7)
+        raw.update(INT=10, KNO=9, REF=12, STR=11)
+        body = {"stature": 50, "build": 50, "trade": "Academic",
+                "attribute_rolls": raw, "age_group": "Elder",
+                "zed_rules": c.CURRENT_ZED_RULES, "zed_purchased_increase": 2,
+                "zed_other_adjustment": -1}
+        def derive(**changes):
+            return c.derive(raw, dict(body, **changes), affinity_optional=True,
+                            property_rules=c.CURRENT_HUMAN_RULES)
+        first = derive(affinity="INT")
+        self.assertEqual(first["attributes"]["ZED"], 12)
+        self.assertEqual(derive(trade=None)["affinity"], "REF")
+        self.assertEqual(derive(trade="Default")["attributes"]["ZED"], 14)
+        self.assertEqual(derive(trade="Warrior")["affinity"], "STR")
+        rerolled = derive(attribute_rolls=dict(raw, KNO=13))
+        self.assertEqual(rerolled["affinity"], "KNO")
+        self.assertEqual(rerolled["attributes"]["ZED"], 15)
+        self.assertEqual(rerolled["zed_provenance"]["purchased_increase"], 2)
+        tied = dict(raw, KNO=10)
+        with self.assertRaises(ValueError):
+            derive(attribute_rolls=tied)
+        for choice in ("INT", "KNO"):
+            selected = derive(attribute_rolls=tied, affinity=choice)
+            self.assertEqual(selected["affinity"], choice)
+            self.assertEqual(selected["attributes"]["ZED"], 12)
+        with self.assertRaises(ValueError):
+            derive(affinity="INT", trade="Warrior")
+        with self.assertRaises(ValueError):
+            derive(affinity="INT", attribute_rolls=dict(raw, KNO=13))
+
+    def test_current_zed_validation_and_legacy_record_shape(self):
+        raw = dict.fromkeys(c.ROLLED, 7)
+        legacy = {"stature": 50, "build": 50, "trade": "Service",
+                  "attribute_rolls": raw}
+        before = c.derive(raw, legacy, affinity_optional=True)
+        self.assertEqual(before["attributes"]["ZED"], 7)
+        self.assertIsNone(before["affinity"])
+        self.assertNotIn("zed_rules", before)
+        self.assertNotIn("zed_provenance", before)
+        current = dict(legacy, zed_rules=c.CURRENT_ZED_RULES,
+                       age_group="Adult", affinity="INT")
+        for changes in (
+                {"zed_rules": None}, {"zed_rules": "unknown"},
+                {"age_group": None}, {"age_group": "unknown"},
+                {"trade": "unknown"}, {"affinity": None},
+                {"zed_purchased_increase": -1}, {"zed_purchased_increase": True},
+                {"zed_other_adjustment": 1.5}, {"zed_adjustment": 0}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                c.derive(raw, dict(current, **changes), affinity_optional=True,
+                         property_rules=c.CURRENT_HUMAN_RULES)
+        with self.assertRaises(ValueError):
+            c.derive(raw, current)
+        with self.assertRaises(ValueError):
+            c.derive(raw, dict(legacy, zed_purchased_increase=1), affinity_optional=True)
+        self.assertEqual(c.derive(raw, legacy, affinity_optional=True), before)
+
+    def test_current_zed_initialization_preserves_legacy_scenario(self):
+        story, rules = mythos.load("boothbay")
+        baseline = mythos._initial("boothbay", 42, story, rules)
+        revised = copy.deepcopy(rules)
+        cfg = revised["dxd"]
+        body = cfg["body_profiles"]["pc"]
+        body.pop("zed_adjustment", None)
+        background = cfg["character_profiles"]["pc"]["background"]
+        group = background.get("age_group", "Adult")
+        critical = c.CRITICAL[body["trade"]]
+        rolls = body["attribute_rolls"]
+        affinity = max(critical, key=rolls.__getitem__)
+        body.update(zed_rules=c.CURRENT_ZED_RULES, age_group=group,
+                    property_rules=c.CURRENT_HUMAN_RULES, affinity=affinity,
+                    zed_purchased_increase=1)
+        state = mythos._initial("boothbay", 42, story, revised)
+        expected = rolls[affinity] + c.ZED_AGE_MODIFIERS[group] + 1
+        self.assertEqual(state["dxd"]["attributes"]["ZED"], expected)
+        self.assertEqual(state["dxd"]["body"]["zed_provenance"]["purchased_increase"], 1)
+        self.assertEqual(state["dxd"]["body"]["affinity"], affinity)
+        self.assertNotEqual(state["source"], baseline["source"])
+        self.assertEqual(mythos._initial("boothbay", 42, story, rules), baseline)
+        background["age_group"] = "Infant" if group != "Infant" else "Adult"
+        with self.assertRaisesRegex(ValueError, "Age Group/body mismatch"):
+            c.validate_profile_bindings(cfg)
+
     def test_physical_properties(self):
         raw = dict.fromkeys(c.ROLLED, 7)
         p = c.derive(raw, {"stature": 50, "build": 50, "trade": "Service",
