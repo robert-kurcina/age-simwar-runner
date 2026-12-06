@@ -171,8 +171,10 @@ def derive(attributes, body, *, affinity_optional=False, property_rules="legacy"
     rolls = body["attribute_rolls"]
     if set(rolls) != set(ROLLED):
         raise ValueError("nine original attribute rolls required")
-    for v in list(attributes.values()) + list(rolls.values()):
-        dxd._int(v, "attribute", 1)
+    for v in rolls.values():
+        dxd._int(v, "original attribute roll", 1)
+    for v in attributes.values():
+        dxd._int(v, "attribute", None if property_rules == CURRENT_HUMAN_RULES else 1)
     stature, build = body["stature"], body["build"]
     for value in (stature, build):
         if type(value) is not int or not 0 <= value < len(HEIGHT_WEIGHT):
@@ -212,6 +214,11 @@ def derive(attributes, body, *, affinity_optional=False, property_rules="legacy"
         run = trunc_div(2 * (jog + 3) + adj, 2)
     result = dict(attributes, MOV=run, SIZ=siz, ZED=zed)
     dxd.validate_attributes(result)
+    # Preserve the historical profile admission domain for replay. Current
+    # Human properties use signed final ratings, not signed creation rolls.
+    if property_rules != CURRENT_HUMAN_RULES:
+        for key, value in result.items():
+            dxd._int(value, key, 1)
     physical = physical_properties(result, stature, body, property_rules=property_rules, proficiencies=proficiencies)
     return {"physical": physical, "attributes": result, "stature": stature, "build": build,
             "height_inches": height, "weight_pounds": weight,
@@ -233,8 +240,8 @@ def sleep_limit_hours(fortitude, weariness_degrees=0, stress_degrees=0):
     return SCALARS[max(1, fortitude - weariness_degrees - stress_degrees) - 1] - 5
 
 def human_sleep_limit_hours(fortitude, weariness_degrees=0, stress_degrees=0):
-    """Current Human Book III rule; legacy snapshots retain their original formula."""
-    dxd._int(fortitude, "FOR", 1)
+    """Human Book III sleep formula; signed FOR uses the ordinary DM."""
+    dxd._int(fortitude, "FOR")
     for value in (weariness_degrees, stress_degrees):
         dxd._int(value, "Concern Degree", 0)
     return 16 + dxd.attribute_dm(fortitude) - weariness_degrees - stress_degrees
@@ -250,7 +257,7 @@ def human_gasp_limit_turns(fortitude):
 
 def current_human_gasp_limit_turns(fortitude):
     """Scalar of FOR - 12, in whole Combat Turns; no inferred training."""
-    dxd._int(fortitude, "FOR", 1)
+    dxd._int(fortitude, "FOR")
     decade, digit = divmod(fortitude - 12, 10)
     scalar = (10, 12, 15, 20, 25, 30, 40, 50, 60, 80)[digit]
     return max(1, scalar * 10 ** decade if decade >= 0 else scalar // 10 ** (-decade))
@@ -272,6 +279,9 @@ def physical_properties(a, stature, body, *, property_rules="legacy", proficienc
 
     """Ordinary human baseline; no implicit PML, ancestry or injury modifiers."""
     dxd.validate_attributes(a)
+    if property_rules != CURRENT_HUMAN_RULES:
+        for key, value in a.items():
+            dxd._int(value, key, 1)
     for_dm = dxd.attribute_dm(a["FOR"])
     if property_rules not in ("legacy", *HUMAN_RULES):
         raise ValueError("unsupported physical property rules")

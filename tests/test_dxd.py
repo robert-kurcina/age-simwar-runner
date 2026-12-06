@@ -7,6 +7,23 @@ class DXDTests(unittest.TestCase):
         self.assertEqual([dxd.attribute_dm(n) for n in range(4, 13)],
                          [-2, -1, -1, 0, 1, 1, 2, 2, 3])
 
+    def test_signed_unbounded_attribute_domain(self):
+        values = (-20, -5, 0, 7, 30, 31, 40, 60)
+        expected = (-14, -6, -4, 0, 12, 12, 17, 27)
+        for raw, dm in zip(values, expected):
+            with self.subTest(raw=raw):
+                self.assertEqual(dxd.attribute_dm(raw), dm)
+                self.assertEqual(dxd.denizen_attribute_dm(raw), dm)
+                self.assertEqual(dxd.denizen_attribute_dm(raw + 6, bracketed=True, combat=False), dm)
+                dxd.validate_attributes(dict.fromkeys(dxd.ATTRIBUTES, raw))
+        for invalid in (True, 1.5, "7", None):
+            with self.assertRaises(ValueError):
+                dxd.attribute_dm(invalid)
+            with self.assertRaises(ValueError):
+                dxd.validate_attributes(dict.fromkeys(dxd.ATTRIBUTES, invalid))
+        self.assertEqual(dxd.opposed(42, active_raw=40, target_raw=-5),
+                         dxd.opposed(42, active_raw=7, target_raw=7, active_dm=17, target_dm=-6))
+
     def test_fixed_seed_and_flattening(self):
         a = dxd.test(42, dm=2, bonus=2, penalty=2)
         self.assertEqual(a, dxd.test(42, dm=2))

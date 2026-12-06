@@ -10,15 +10,15 @@ def _int(value, name, minimum=None):
     return value
 
 def validate_attributes(record):
-    """Full major-character record for the supported ordinary index range."""
+    """Full major-character record with signed, unbounded integer Attributes."""
     if not isinstance(record, dict) or set(record) != set(ATTRIBUTES):
         raise ValueError("complete twelve-Attribute DXD record required")
     for key in ATTRIBUTES:
-        _int(record[key], key, 1)
+        _int(record[key], key)
 
 def attribute_dm(raw):
     """Ordinary attribute indices; neutral 7, symmetric steps away from 7."""
-    delta = _int(raw, "attribute", 1) - 7
+    delta = _int(raw, "attribute") - 7
     return (1 if delta >= 0 else -1) * ((abs(delta) + 1) // 2)
 
 def denizen_attribute_dm(raw, *, bracketed=False, combat=True):
@@ -26,8 +26,7 @@ def denizen_attribute_dm(raw, *, bracketed=False, combat=True):
     _int(raw, "denizen attribute")
     if type(bracketed) is not bool or type(combat) is not bool:
         raise ValueError("invalid denizen context")
-    delta = raw - (6 if bracketed and not combat else 0) - 7
-    return (1 if delta >= 0 else -1) * ((abs(delta) + 1) // 2)
+    return attribute_dm(raw - (6 if bracketed and not combat else 0))
 
 def _pool(base, bonus, penalty, favor):
     for name, value, minimum in (("base", base, 2), ("bonus", bonus, 0),
