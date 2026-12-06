@@ -150,10 +150,17 @@ def record(state, action):
     p["interval_seconds"] = interval
     if action.get("narrative_beat"):
         p["narrative_beats"] += 1
+    record_activity(state, action["id"])
+
+
+def record_activity(state, action_id):
+    """Append a completed native operation without changing interval or beat count."""
+    if "pacing" not in state:
+        return
     item = current(state)
     if item is not None:
-        item["activities"].append({"turn": state["turn"], "action": action["id"],
-                                   "scene": p["scene"], "success": state["last_result"]["success"],
+        item["activities"].append({"turn": state["turn"], "action": action_id,
+                                   "scene": state["pacing"]["scene"], "success": state["last_result"]["success"],
                                    **({"scene_instance":scene_instance(state)} if "drama" in state["dxd"] else {})})
 
 def projection(state, rules):

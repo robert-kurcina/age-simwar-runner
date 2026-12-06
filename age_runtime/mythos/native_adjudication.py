@@ -115,8 +115,9 @@ def _apply_effects(state, value, action_id):
 def validate(state, rules, request):
     required = {"kind", "fact", "basis", "seconds", "resolution", "stakes"}
     if (not isinstance(request, dict) or not required <= set(request)
-            or set(request) - required - {"test", "morale", "dice", "on_success", "on_failure", "exposure", "strain", "epistemic_shock", "ad_hoc_hook"}
+            or set(request) - required - {"test", "morale", "dice", "on_success", "on_failure", "exposure", "strain", "epistemic_shock", "ad_hoc_hook", "activity_receipt"}
             or request["kind"] != "native_adjudication"
+            or ("activity_receipt" in request and request["activity_receipt"] != "v1")
             or not _text(request["basis"]) or not _text(request["stakes"])
             or type(request["seconds"]) is not int or not 1 <= request["seconds"] <= 3600
             or not isinstance(request["fact"], str)
@@ -152,7 +153,7 @@ def validate(state, rules, request):
             and continuing_pressure.active(state, "active")):
         raise ValueError("continuing pressure already accounts for timed Stress")
     mode = request["resolution"]
-    extra = set(request) - required - {"strain", "epistemic_shock"}
+    extra = set(request) - required - {"strain", "epistemic_shock", "activity_receipt"}
     if mode == "test":
         if "test" not in extra or extra - {"test", "dice", "on_success", "on_failure", "ad_hoc_hook"}:
             raise ValueError("invalid native Test fields")
@@ -272,3 +273,5 @@ def execute(state, rules, request, activity_segment, resolve, ending_projection)
         state["ending"] = ending_projection(state, rules, "limit", action_id)
     else:
         pacing.reconcile_scene(state, rules)
+    if request.get("activity_receipt") == "v1":
+        pacing.record_activity(state, action_id)
