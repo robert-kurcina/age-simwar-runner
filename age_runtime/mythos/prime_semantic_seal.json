@@ -1,0 +1,612 @@
+{
+  "version": 1,
+  "provenance": "Reviewed Graen native profile aeeb97c67dbe72aa2cf6f75e2d7f7c4e483262e1; Sarna Len Book IV 62a41ec323fb3daab74dbc27c3ecbbfeecde3c76; prospective associations not established facts or effects.",
+  "groups": [
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Barter"
+      },
+      "expressions": [
+        "That's worth twice what you're offering!",
+        "What will you take in exchange?",
+        "Let us weigh both offers.",
+        "Name the price and the conditions."
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Connections"
+      },
+      "expressions": [
+        "I know whom to ask.",
+        "Who introduced you?",
+        "We need someone who can vouch for us.",
+        "A word in the right ear might suffice."
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Craft > Woodworking"
+      },
+      "expressions": [
+        "The grain runs the wrong way.",
+        "That joint was cut by hand.",
+        "This timber has warped.",
+        "Give me a chisel and a scrap of wood."
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Cryptography"
+      },
+      "expressions": [
+        "Those marks repeat in pairs.",
+        "What if the key is missing?",
+        "Read every third sign.",
+        "The apparent error may be deliberate."
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Discipline"
+      },
+      "expressions": [
+        "Do not let panic decide.",
+        "Finish the examination first.",
+        "I must master my impatience.",
+        "Hold steady!"
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Domus > Shopkeeper"
+      },
+      "expressions": [
+        "Count the stock before promising it.",
+        "Who keeps the accounts?",
+        "There must be a receipt.",
+        "Put the goods somewhere dry."
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Expert > Small Knife"
+      },
+      "expressions": [
+        "Keep your distance!",
+        "I need my hand free.",
+        "That blade is too long for this recess.",
+        "Don't mistake a small knife for helplessness."
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Fishing"
+      },
+      "expressions": [
+        "The current has changed.",
+        "Something has taken the bait.",
+        "That line won't bear the strain.",
+        "Look at the water's surface."
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Gossip"
+      },
+      "expressions": [
+        "What have you heard?",
+        "Who told you THAT?!",
+        "There is another version of the story.",
+        "Everybody will be talking about this."
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "History > Djorkan"
+      },
+      "expressions": [
+        "Which reign was that?",
+        "This predates the account.",
+        "Who governed Corom then?",
+        "The dates contradict one another."
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Implore"
+      },
+      "expressions": [
+        "Please, hear me before you decide.",
+        "I beg you to reconsider.",
+        "Grant us this one chance!",
+        "Will you not have mercy?"
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Investigate"
+      },
+      "expressions": [
+        "What is missing from this account?",
+        "Who was here before us?",
+        "That mark is fresh.",
+        "Let me look at the other side."
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Lore > Crafting"
+      },
+      "expressions": [
+        "That is a repair, not an original fitting.",
+        "The maker understood the material.",
+        "No ordinary artisan would choose that joint.",
+        "Which workshop made this?"
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Lore > Magic"
+      },
+      "expressions": [
+        "The pattern is not the effect.",
+        "I need to distinguish the source of the Magick.",
+        "That resembles a familiar working.",
+        "Do not confuse a luminous mark with proof."
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Medic > First Aid"
+      },
+      "expressions": [
+        "Keep the wound covered.",
+        "Can you breathe?",
+        "Let me bind that.",
+        "Someone bring clean water!"
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Navigation"
+      },
+      "expressions": [
+        "We have lost our bearings.",
+        "Mark the way back.",
+        "Which direction does this passage run?",
+        "This route cannot be right."
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Persuade"
+      },
+      "expressions": [
+        "Consider what you stand to gain.",
+        "There is a bargain we can both accept.",
+        "Tell me your objection.",
+        "Why refuse a reasonable proposal?"
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Politics > Djorkan"
+      },
+      "expressions": [
+        "Whose authority are you invoking?",
+        "A guild's claim is not a title.",
+        "Who benefits from that ruling?",
+        "Take care what you promise in public."
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Read > Blacktongue"
+      },
+      "expressions": [
+        "Let me examine the Blacktongue inscription.",
+        "That character is incomplete.",
+        "I cannot read what has been scraped away.",
+        "Copy the signs exactly."
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Read > Coro"
+      },
+      "expressions": [
+        "The Coro wording is quite precise.",
+        "Read the last clause again.",
+        "That is not the word written here.",
+        "There is a distinction between the two readings."
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Reasoning"
+      },
+      "expressions": [
+        "That conclusion does not follow.",
+        "What would make both accounts true?",
+        "We have mistaken an assumption for a fact.",
+        "There is another possibility!"
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Suss"
+      },
+      "expressions": [
+        "Something about this doesn't fit.",
+        "Watch his hands.",
+        "That answer was too quick.",
+        "Wait. What did she leave unsaid?"
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "Swim"
+      },
+      "expressions": [
+        "I need to reach the surface.",
+        "The water is pulling me sideways!",
+        "Don't weigh yourself down.",
+        "Can you reach the bank?"
+      ]
+    },
+    {
+      "selector": {
+        "family": "skill",
+        "value": "§Letters"
+      },
+      "expressions": [
+        "Let us compare the texts and their context.",
+        "The older account may clarify the newer one.",
+        "A learned interpretation needs evidence.",
+        "There is more here than the literal words."
+      ]
+    },
+    {
+      "selector": {
+        "family": "trait",
+        "value": "Brawn"
+      },
+      "expressions": [
+        "I can hold it a little longer.",
+        "Give me something I can grip.",
+        "Let me take the weight."
+      ]
+    },
+    {
+      "selector": {
+        "family": "trait",
+        "value": "Sturdy"
+      },
+      "expressions": [
+        "That knocked the wind out of me!",
+        "I'm still standing.",
+        "Give me a moment to recover."
+      ]
+    },
+    {
+      "selector": {
+        "family": "trait",
+        "value": "[Doubt]"
+      },
+      "expressions": [
+        "I've ruined everything!",
+        "What if I was wrong from the beginning?",
+        "I should never have trusted my own judgment.",
+        "I can't bear another mistake."
+      ]
+    },
+    {
+      "selector": {
+        "family": "trait",
+        "value": "[Paranoid]"
+      },
+      "expressions": [
+        "You set me up!",
+        "Who else knew we were coming?",
+        "Why are they watching me?",
+        "This is too convenient."
+      ]
+    },
+    {
+      "selector": {
+        "family": "trait",
+        "value": "[Solitary]"
+      },
+      "expressions": [
+        "Leave me alone.",
+        "I need some time away from everyone.",
+        "I would rather do this myself.",
+        "Must you follow me everywhere?"
+      ]
+    },
+    {
+      "selector": {
+        "family": "trait",
+        "value": "v-Magic"
+      },
+      "expressions": [
+        "I can attempt the working.",
+        "Wait until I have gathered my attention.",
+        "The Magick demands precision.",
+        "I must not waste the effort."
+      ]
+    },
+    {
+      "selector": {
+        "family": "trait",
+        "value": "v-Zedsurge"
+      },
+      "expressions": [
+        "How much living mana can I spare?",
+        "I dare not draw beyond my reserves.",
+        "I can release more, but at what cost?",
+        "Cellburn is a risk I cannot ignore."
+      ]
+    },
+    {
+      "selector": {
+        "family": "age_years",
+        "value": 28
+      },
+      "expressions": [
+        "I have years of work ahead of me.",
+        "Is this what I want to spend my life doing?",
+        "I thought I would be further along by now."
+      ]
+    },
+    {
+      "selector": {
+        "family": "age_group",
+        "value": "Adult"
+      },
+      "expressions": [
+        "I can answer for my own decisions.",
+        "I have responsibilities beyond this expedition.",
+        "No one else should bear the cost of my choice."
+      ]
+    },
+    {
+      "selector": {
+        "family": "sex",
+        "value": "Male"
+      },
+      "expressions": [
+        "Do you expect me to prove something?",
+        "Is that all you see when you look at me?",
+        "I refuse to be judged on that alone."
+      ]
+    },
+    {
+      "selector": {
+        "family": "environ",
+        "value": "Coastal"
+      },
+      "expressions": [
+        "The air smells of the coast.",
+        "What I would give for a sea breeze.",
+        "I know what the tides can do."
+      ]
+    },
+    {
+      "selector": {
+        "family": "society",
+        "value": "Cityfolk"
+      },
+      "expressions": [
+        "Ask in the market square.",
+        "A city has more than one authority.",
+        "Word travels from street to street."
+      ]
+    },
+    {
+      "selector": {
+        "family": "culture",
+        "value": "Crafting"
+      },
+      "expressions": [
+        "Show me how it was made.",
+        "There is pride in honest workmanship.",
+        "I want to meet the person who fashioned this."
+      ]
+    },
+    {
+      "selector": {
+        "family": "current_region",
+        "value": "Djorkan Empire"
+      },
+      "expressions": [
+        "Will the Imperial authorities hear of this?",
+        "The customs differ outside Djorkan.",
+        "Which jurisdiction applies here?"
+      ]
+    },
+    {
+      "selector": {
+        "family": "current_settlement",
+        "value": "Corom"
+      },
+      "expressions": [
+        "Who in Corom would recognize this?",
+        "We should ask at the guild in town.",
+        "I wonder what lies beneath the other streets."
+      ]
+    },
+    {
+      "selector": {
+        "family": "species",
+        "value": "Human"
+      },
+      "expressions": [
+        "I need a moment to catch my breath.",
+        "My fingers are going numb.",
+        "I cannot see a thing in this darkness."
+      ]
+    },
+    {
+      "selector": {
+        "family": "lineage",
+        "value": "Sondgarat"
+      },
+      "expressions": [
+        "What would my kin make of this?",
+        "Do you know the customs of my people?",
+        "I will speak for myself, not for an entire lineage."
+      ]
+    },
+    {
+      "selector": {
+        "family": "trade",
+        "value": "Wizard"
+      },
+      "expressions": [
+        "That is a matter for careful study.",
+        "I will not promise a working I cannot perform.",
+        "Let me consult my spellbook."
+      ]
+    },
+    {
+      "selector": {
+        "family": "profession",
+        "value": "Spellbinder"
+      },
+      "expressions": [
+        "This survey deserves a proper record.",
+        "I was contracted to examine the seal.",
+        "Do not disturb the original pattern.",
+        "The academy would want to see this evidence."
+      ]
+    },
+    {
+      "selector": {
+        "family": "professional_rank",
+        "value": 2
+      },
+      "expressions": [
+        "My training does not settle the claim.",
+        "I am accountable for my own report.",
+        "I will not claim a greater authority than I have."
+      ]
+    },
+    {
+      "selector": {
+        "family": "languages",
+        "value": {
+          "Coro": 8,
+          "Common": 6
+        }
+      },
+      "expressions": [
+        "Which language would you prefer?",
+        "I can render that into Common.",
+        "Let us make sure we understand the same terms."
+      ]
+    },
+    {
+      "selector": {
+        "family": "hook",
+        "value": "Graen is an academy-trained Spellbinder undertaking a guild survey. Voluntarily insist that the competing claim be put into a witnessed record without promising access or title, even if that complicates the immediate negotiation."
+      },
+      "expressions": [
+        "Put the claim before witnesses.",
+        "I will record your claim, not concede your title.",
+        "I won't promise access that isn't mine to grant.",
+        "Let the record show exactly what we agreed."
+      ]
+    },
+    {
+      "selector": {
+        "family": "spell",
+        "value": "Identify"
+      },
+      "expressions": [
+        "What can Identify actually tell us?",
+        "I want to establish the nature of this object.",
+        "Let me examine it before we touch it."
+      ]
+    },
+    {
+      "selector": {
+        "family": "spell",
+        "value": "Read Magic"
+      },
+      "expressions": [
+        "I should read the working before disturbing it.",
+        "Is there an inscription to examine?",
+        "There may be more in those signs than their ordinary meaning."
+      ]
+    },
+    {
+      "selector": {
+        "family": "spell",
+        "value": "Dispel Magic"
+      },
+      "expressions": [
+        "Would dispelling it destroy something valuable?",
+        "I need to know which effect we intend to end.",
+        "Do not assume every working can be undone."
+      ]
+    },
+    {
+      "selector": {
+        "family": "spell",
+        "value": "Float"
+      },
+      "expressions": [
+        "The landing might be reachable by Float.",
+        "I need a clear path before I cast.",
+        "What will happen when the effect ends?"
+      ]
+    },
+    {
+      "selector": {
+        "family": "spell",
+        "value": "Protection"
+      },
+      "expressions": [
+        "We may need Protection before proceeding.",
+        "What is the threat we actually face?",
+        "I cannot promise that a ward will answer every danger."
+      ]
+    },
+    {
+      "selector": {
+        "family": "spell",
+        "value": "Magick Missiles"
+      },
+      "expressions": [
+        "I will not cast blindly!",
+        "What exactly is threatening us?",
+        "There is a time for force and a time for restraint."
+      ]
+    }
+  ]
+}
