@@ -28,3 +28,7 @@ Use [STRATEGIC_GAMEPLAY.md](STRATEGIC_GAMEPLAY.md) for the existing Strategic an
 ## Presentation
 
 Show actual player-visible conditions, resources, observations and choices; preserve actor privacy. Keep an icon and its label in the same horizontal row, or omit the icon. Offer a few neutral actionable cues without treating the menu as exhaustive. Apply the relevant runtime rendering contract. On terminal resolution present the grounded outcome, not new play.
+
+### Terse Dramatic Prime pilot (host only)
+
+For an explicitly selected Second Whistle terse treatment, the trusted host provisions with `dramatic_control.provision(checkpoint, sidecar, treatment="terse")` and synchronizes with no reviewed eligibility map. The existing scheduler handles periodic and explicit triggers, pending offers and realization receipts. No actor-focus requests. Host `creative_exchange.prepare` retains the full private receipt; use `dramatic_control.model_event(sidecar, contribution["provocation"])` to project only the sentence for manual delivery. `creative_exchange.dispatch` performs that projection automatically. The GM's `dramatic-hook` result contains only the event sentence; the host retains the full receipt via prepare. Do not feed the entire prepare result into the GM. The public full runtime archive remains accessible to a same-context facilitator; this is selected-only delivery, not genuine inference isolation. A separate constrained model context is required for hard masking.

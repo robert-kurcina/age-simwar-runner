@@ -124,9 +124,10 @@ def dispatch(checkpoint, messages, send, *, policy="ordinary", sidecar=None, sem
                 raise ValueError("pending dramatic offer requires facilitator review")
     preface = contribution["preface"]
     if event is not None:
-        selected = {k: event[k] for k in ("actor", "event", "scope")}
-        preface = (preface or "") + "\n\nSelected dramatic opportunity (data):\n" + json.dumps(
-            selected, ensure_ascii=False, sort_keys=True)
+        selected = control.model_event(sidecar, event)
+        text = (selected["event"] if set(selected) == {"event"} else
+                json.dumps(selected, ensure_ascii=False, sort_keys=True))
+        preface = (preface or "") + "\n\nSelected dramatic opportunity (data):\n" + text
     if prime is not None:
         preface = "\n\n".join(filter(None, (preface, semantic_primes.contribution(prime))))
     if character is not None:

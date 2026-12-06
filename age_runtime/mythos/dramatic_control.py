@@ -7,7 +7,7 @@ checkpoint writes. No new authority over world state or native mechanics.
 from pathlib import Path
 
 from age_runtime.core import dxd_injury
-from age_runtime.mythos import admission, dramatic_hooks as hooks, dramatic_pools, mythos
+from age_runtime.mythos import admission, dramatic_hooks as hooks, dramatic_pools, mythos, terse_primes
 
 ROOT = Path(__file__).resolve().parents[2]
 TABLE = ROOT / "docs/narrative-v15-fear-contextual-events.md"
@@ -60,7 +60,7 @@ def _facts(state):
     return state.get("gm_facts", [])
 
 
-def _actor_snapshot(state, rules, reviewed, inactive):
+def _active_actors(state, rules, inactive):
     # A temporarily sleeping, absent or injured actor may still have a hook.
     # Death is native; departure/retirement needs explicit facilitator review.
     major = (set(rules.get("crucible_drives", {})) |
@@ -75,10 +75,29 @@ def _actor_snapshot(state, rules, reviewed, inactive):
     active = (alive - set(inactive)) | {"pc"}
     if state["ending"]:
         active = set()
+    return active
+
+
+def _actor_snapshot(state, rules, reviewed, inactive):
+    active = _active_actors(state, rules, inactive)
     if not isinstance(reviewed, dict) or set(reviewed) != active:
         raise ValueError("eligibility review must cover every active actor")
     return {actor: {"role": "pivoton" if actor == "pc" else "major",
                     "eligible": ids} for actor, ids in reviewed.items()}
+
+
+def _is_terse(db):
+    return db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='terse_treatment'").fetchone() is not None
+
+
+def model_event(sidecar, event):
+    """Selected-only projection. The trusted host retains the original receipt."""
+    if event is None:
+        return None
+    with hooks._transaction(sidecar) as db:
+        if _is_terse(db):
+            return {"event": event["event"]}
+    return {k: event[k] for k in ("actor", "event", "scope")}
 
 
 def _sync(db, sidecar, session, state, rules, revision, reviewed, inactive):
@@ -90,6 +109,13 @@ def _sync(db, sidecar, session, state, rules, revision, reviewed, inactive):
             mythos.digest(state["history"][:binding["history_length"]]) != binding["history_digest"] or
             mythos.digest(_edits(state)[:binding["edit_length"]]) != binding["edit_digest"]):
         raise ValueError("checkpoint diverged; restore its matching sidecar")
+    if _is_terse(db):
+        if reviewed is not None:
+            raise ValueError("terse treatment uses automatic broad eligibility")
+        # No GM scene-salience veto. Reserve ownership is internal bookkeeping,
+        # not a prescribed victim or participant in the realized event.
+        ids = [row[0] for row in db.execute("SELECT id FROM seeds ORDER BY id")]
+        reviewed = {actor: ids for actor in _active_actors(state, rules, inactive)}
     actors = _actor_snapshot(state, rules, reviewed, inactive)
     completed = sum(s["status"] == "completed" for s in state["pacing"]["spotlights"])
     deficits = hooks.sync(sidecar, session, revision, completed, actors,
@@ -99,13 +125,21 @@ def _sync(db, sidecar, session, state, rules, revision, reviewed, inactive):
     return deficits
 
 
-def provision(checkpoint, sidecar, reviewed, *, inactive=None):
+def provision(checkpoint, sidecar, reviewed=None, *, inactive=None, treatment="detailed"):
     """Host only: pin reviewed scenario seed table and bind a verified session."""
     state, rules, revision = _snapshot(checkpoint)
     session = _identity(checkpoint, state)
     if Path(sidecar).resolve() == Path(checkpoint).resolve():
         raise ValueError("checkpoint cannot be the private sidecar")
-    if state["scenario"] in dramatic_pools.PROFILES:
+    if treatment not in ("detailed", "terse"):
+        raise ValueError("unknown dramatic treatment")
+    if treatment == "terse":
+        if state["scenario"] not in terse_primes.PROFILES or reviewed is not None:
+            raise ValueError("terse treatment requires approved profile and automatic eligibility")
+        rows = terse_primes.rows()
+        hooks._initialize_rows(sidecar, session, state["seed"], rows,
+                               hooks._digest(terse_primes.VERSION, rows))
+    elif state["scenario"] in dramatic_pools.PROFILES:
         hooks.initialize_mixed(sidecar, session, state["seed"],
                                dramatic_pools.load_sources(ROOT / "docs"),
                                dramatic_pools.manifest_for(state["scenario"]))
@@ -114,6 +148,9 @@ def provision(checkpoint, sidecar, reviewed, *, inactive=None):
         hooks.initialize(sidecar, session, state["seed"], table.read_text(encoding="utf-8"), pool)
     try:
         with hooks._transaction(sidecar) as db:
+            if treatment == "terse":
+                db.execute("CREATE TABLE terse_treatment (version TEXT NOT NULL)")
+                db.execute("INSERT INTO terse_treatment VALUES (?)", (terse_primes.VERSION,))
             db.execute("""CREATE TABLE native_binding (history_length INTEGER NOT NULL,
                 history_digest TEXT NOT NULL, edit_length INTEGER NOT NULL, edit_digest TEXT NOT NULL)""")
             db.execute("""CREATE TABLE native_offers (id TEXT PRIMARY KEY REFERENCES offers(id),
@@ -126,7 +163,7 @@ def provision(checkpoint, sidecar, reviewed, *, inactive=None):
         raise
 
 
-def synchronize(checkpoint, sidecar, reviewed, *, inactive=None):
+def synchronize(checkpoint, sidecar, reviewed=None, *, inactive=None):
     """Host only: update after verified native progress; no silent branch switch."""
     state, rules, revision = _snapshot(checkpoint)
     session = _identity(checkpoint, state)
@@ -153,7 +190,14 @@ def gm_offer(checkpoint, sidecar, trigger="periodic", *, actor=None):
     never a player or an independent actor's packet.
     """
     state, _, revision = _snapshot(checkpoint)
-    return _offer_verified(checkpoint, sidecar, state, revision, trigger, actor=actor)
+    event = _offer_verified(checkpoint, sidecar, state, revision, trigger, actor=actor)
+    # Preserve historical detailed API. Terse receipts belong to the host;
+    # use creative_exchange.prepare/dispatch for settlement.
+    if event is not None:
+        with hooks._transaction(sidecar) as db:
+            if _is_terse(db):
+                return {"event": event["event"]}
+    return event
 
 
 def _offer_verified(checkpoint, sidecar, state, revision, trigger, *, actor=None):
@@ -164,6 +208,8 @@ def _offer_verified(checkpoint, sidecar, state, revision, trigger, *, actor=None
             return None
         if trigger not in hooks.TRIGGERS:
             raise ValueError("invalid dramatic trigger")
+        if _is_terse(db) and actor is not None:
+            raise ValueError("terse treatment has no actor focus")
         if actor is not None:
             hooks._string(actor, "actor")
         # A delivered pending offer is recoverable after native advancement;
