@@ -85,6 +85,9 @@ def main():
     dramatic.add_argument("--trigger", choices=("periodic", "predicament-resolved",
                           "actor-relevant", "transition", "request"), default="periodic")
     dramatic.add_argument("--actor")
+    prime = sub.add_parser("semantic-prime", help="Host: selected-only associations for one bound GM interaction")
+    prime.add_argument("session", type=Path)
+    prime.add_argument("private_request", type=Path)
     completion = sub.add_parser("pacing-status", help="Ask whether the Adventure is done")
     completion.add_argument("session", type=Path)
     completion.add_argument("database", type=Path)
@@ -179,6 +182,19 @@ def main():
                 sidecar=args.hook_sidecar, trigger=args.trigger, actor=args.actor)
         except (ValueError, OSError, sqlite3.Error, KeyError, TypeError):
             p.error("creative contribution unavailable; facilitator review required")
+    elif args.command == "semantic-prime":
+        from age_runtime.mythos import interaction_primes
+        try:
+            request = json.loads(args.private_request.read_text(encoding="utf-8"))
+            if not isinstance(request, dict) or set(request) != {"revision", "seed", "exchange", "participants", "reviewed"}:
+                raise ValueError("invalid private interaction request")
+            revision = request.pop("revision")
+            bound = interaction_primes.InteractionPrimes(args.session, **request)
+            if bound.receipt()["revision"] != revision:
+                raise ValueError("stale private interaction request")
+            result = bound.request()
+        except (ValueError, OSError, KeyError, TypeError):
+            p.error("semantic prime unavailable; facilitator review required")
     elif args.command == "pacing-status":
         from age_runtime.mythos import private_pacing
         import sqlite3
