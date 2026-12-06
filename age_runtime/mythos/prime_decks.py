@@ -7,7 +7,7 @@ Small decks are allowed for lifecycle tests, not full gameplay admission.
 import json
 import sqlite3
 import unicodedata
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 from age_runtime.mythos import prime_library as library
@@ -189,11 +189,11 @@ def reconcile(path, session, owner, cards, library_path, *, revision):
         _record_composition(db, owner, revision, cards)
 
 
-def reserve(path, session, owner, request, revision):
+def reserve(path, session, owner, request, revision, *, _db=None):
     """Reserve one private receipt before transport; same address never rerolls."""
     if not all(library.nonblank(v) for v in (owner, request, revision)):
         raise ValueError("invalid host draw address")
-    with _tx(path) as db:
+    with (_tx(path) if _db is None else nullcontext(_db)) as db:
         meta = _meta(db, session)
         prior = db.execute("SELECT * FROM receipts WHERE owner=? AND request=?", (owner, request)).fetchone()
         if prior is not None:
@@ -220,11 +220,11 @@ def reserve(path, session, owner, request, revision):
         return dict(db.execute("SELECT * FROM receipts WHERE owner=? AND request=?", (owner,request)).fetchone())
 
 
-def settle(path, session, owner, request, revision, *, status="delivered"):
+def settle(path, session, owner, request, revision, *, status="delivered", _db=None):
     """Host-only terminal delivery disposition. Abandon consumes, never redraws."""
     if status not in ("delivered", "abandoned"):
         raise ValueError("invalid delivery disposition")
-    with _tx(path) as db:
+    with (_tx(path) if _db is None else nullcontext(_db)) as db:
         _meta(db, session)
         row = db.execute("SELECT * FROM receipts WHERE owner=? AND request=?", (owner,request)).fetchone()
         if row is None or row["revision"] != revision:

@@ -78,12 +78,19 @@ def provision(checkpoint, sidecar, library_path, pin):
                 scenario TEXT NOT NULL, revision TEXT NOT NULL, source_pin TEXT NOT NULL,
                 history_length INTEGER NOT NULL, history_digest TEXT NOT NULL,
                 edit_length INTEGER NOT NULL, edit_digest TEXT NOT NULL)""")
+            from age_runtime.mythos import prime_exchange
+            prime_exchange.initialize(db)
             db.execute("INSERT INTO native_prime_binding VALUES (?,?,?,?,?,?,?)",
                        (state["scenario"],revision,_source_pin(state,rules),*native._prefix(state)))
         if native.mythos.digest(native.mythos.read(checkpoint)) != revision:
             raise ValueError("native checkpoint changed during admission")
         os.link(staged,sidecar)  # exclusive publish; never overwrite an existing session
     return {"revision":revision,"deck_sizes":{k:len(v[1]) for k,v in prepared.items()}}
+
+
+def _pending(db):
+    return (db.execute("SELECT 1 FROM receipts WHERE status='pending'").fetchone()
+            or db.execute("SELECT 1 FROM prime_exchanges WHERE status='pending'").fetchone())
 
 
 def synchronize(checkpoint, sidecar):
@@ -95,7 +102,7 @@ def synchronize(checkpoint, sidecar):
         decks._meta(db,session)
         if _binding(db)["revision"] != row["revision"]:
             raise ValueError("concurrent native binding update")
-        if db.execute("SELECT 1 FROM receipts WHERE status='pending'").fetchone():
+        if _pending(db):
             raise ValueError("settle pending Prime delivery before advancing checkpoint")
         db.execute("""UPDATE native_prime_binding SET revision=?,history_length=?,
                        history_digest=?,edit_length=?,edit_digest=?""",
@@ -144,7 +151,7 @@ def backup(checkpoint, sidecar, directory):
     try:
         with decks._tx(sidecar) as db:
             decks._meta(db,session)
-            if db.execute("SELECT 1 FROM receipts WHERE status='pending'").fetchone():
+            if _pending(db):
                 raise ValueError("pending delivery cannot be branched")
         checkpoint_copy = directory/"checkpoint.json"
         checkpoint_copy.write_bytes(Path(checkpoint).read_bytes())
@@ -191,7 +198,7 @@ def fork(directory, checkpoint, sidecar, library_path):
             meta = decks._meta(db,manifest["session"])
             row = _binding(db)
             if (meta["pin"] != manifest["library_pin"] or row["revision"] != revision
-                    or db.execute("SELECT 1 FROM receipts WHERE status='pending'").fetchone()):
+                    or _pending(db)):
                 raise ValueError("backup sidecar mismatch")
             db.execute("UPDATE meta SET session=?",(native._identity(checkpoint,state),))
         _verified(checkpoint,sidecar)
