@@ -17,3 +17,7 @@ Three expression texts per contextual cluster, aligned expression_roles owner/ob
 ## Qualification
 
 Regression tests compare actual Graen v2/v3 draws, source counts, state integrity, retry stability, and unchanged situational stream. Direct mapping tests compare Strange with identical specialization across species, referents, absent/unknown values, heritage and specialization isolation. Synthetic mocked snapshot tests selected-only lineage delivery; not a native playable character sheet, no invented lineage mechanical stats. Next obtain or design reviewed Klenari and Alef character sheets for actual native interaction fixtures, freeze a small matched v2/v3 episode, evaluate observer reactions, positive acceptance/solidarity, difficult impulses, voluntary resistance, legitimate Cue opportunities and actual resolution, distinguish content from delivery and independent efficacy. Preserve v19 experiment and defer broad database work until meaningful play evidence. Tests authored; CI pending. No new inference or gameplay claim.
+
+## Supersession
+
+The contextual vocabulary and direction at #735 merge c01c11e5c98cd95ac64f9afcd4402dc3cfcee80c are the archived v3 control. Author subsequently requested a more provocative stimulus vocabulary. The same two host mode names now select v4; see [v21 intensity correction](narrative-v21-prime-intensity.md). Reproduce v3 using its pinned runtime, not the current library. Existing v1/v2 modes and Q1 remain unchanged.
