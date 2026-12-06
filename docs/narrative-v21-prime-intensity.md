@@ -1,0 +1,13 @@
+# Narrative v21 — expressive intensity correction
+
+Author direction after #735: the v3 examples are too conservative. Klenari examples include "I'm not child!", "You think that is cute! I'll show you cute!", "Get away from me!", "You freak!", "I can't deal with this right now, midget.", and "You're just a kid!" Contextual rather than blanket insults. The LLM already tends toward smoothing; do not pre-smooth creative input or append a compulsory conciliatory alternative to every Disability.
+
+## Scope
+
+Replace the 37 existing contextual clusters (111 templates) with more emotionally charged stimuli, not a new library, schema, selection weight or category. Use the author-provided Klenari utterances verbatim in the two relevant specialization clusters. Distinguish patronizing/disarming from fear/repulsion/unsettling. Across Psychology, emphasize immediate impulse, panic, demands, resentment, betrayal, obsession, pride, or devotion as appropriate. Positive/Ameliorative Traits can be exuberant or commanding without indiscriminate antagonism. Strange observer responses can be fascinated, hostile, alarmed or dismissive. These are possible fictional in-world expressions, not instructions to treat an ancestry as inferior, compel speech or decide the Pivoton's conduct. Keep actual character ownership, specialization, perception and native mechanical adjudication intact.
+
+Remove conciliatory balancing from contextual request direction and GM treatment paragraph. Preserve the GM Oath, actual established reality, player agency, existing selected-only masking and no redraw. Creative realization precedes fitting. No mandatory escalation or mandatory restraint. No new mechanical reward, stress, penalty or character assignment.
+
+## Reproducibility and qualification
+
+The archived v3 library is pinned at #735 merge c01c11e5c98cd95ac64f9afcd4402dc3cfcee80c (premerge Tests 47601980317 and bundle 47601980318 passed). The same host modes contextual/contextual-combined now produce v4 receipts, with the revised direction and expression texts; no candidate-pool or RNG changes. Old v3 receipts remain evidence; reproduce using the pinned code. Legacy/expanded/combined v1/v2 and frozen Q1 unchanged. Update test expectations and add exact author-approved Klenari examples and representative Distressing Trait checks. CI pending; no independent inference or gameplay result. Next matched native play with actual reviewed Klenari/Alef profiles; compare v3 versus v4 intensity on identical selected sources, not an increase in utterance count. Do not scale the library before demonstrating sustained benefit.

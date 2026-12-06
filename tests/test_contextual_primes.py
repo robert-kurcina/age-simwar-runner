@@ -26,7 +26,7 @@ class ContextualPrimeTests(unittest.TestCase):
         klenari = cp.expand(strange, profile("Klenari", "Jarmaran"))
         generic = cp.expand(strange, profile("Human"))
         self.assertEqual(len({alef, klenari, generic}), 3)
-        self.assertIn("vivid complexion", alef[0][1])
+        self.assertIn("That color!", alef[0][1])
         self.assertEqual(alef[0][0], "observer")
         self.assertEqual(alef[2][0], "owner")
         self.assertEqual(cp.expand(selection("[Strange > Disarming]"), profile("Klenari", "Jarmaran")),
@@ -38,6 +38,20 @@ class ContextualPrimeTests(unittest.TestCase):
         self.assertIsNone(cp.expand(selection("[Unknown]"), profile("Klenari", "Jarmaran")))
         self.assertEqual(cp.expand(selection("[Strange > Odor]"), profile("Alef", "Huaczwyk")),
                          cp.STRANGE["odor"])
+
+    def test_author_approved_klenari_and_distressing_expressions(self):
+        self.assertEqual(cp.VERSION, "interaction-primes-v4")
+        disarming = cp.expand(selection("[Strange > Disarming]"), profile("Klenari", "Jarmaran"))
+        unsettling = cp.expand(selection("[Strange > Unsettling]"), profile("Klenari", "Jarmaran"))
+        self.assertEqual(disarming, (("owner", "I'm not child!"),
+                                     ("owner", "You think that is cute! I'll show you cute!"),
+                                     ("observer", "You're just a kid!")))
+        self.assertEqual(unsettling, (("observer", "Get away from me!"),
+                                     ("observer", "You freak!"),
+                                     ("observer", "I can't deal with this right now, midget.")))
+        self.assertEqual(cp.expand(selection("[Reckless]"), {})[1],
+                         ("owner", "To hell with the consequences!"))
+        self.assertEqual(cp.expand(selection("[Paranoid]"), {})[1], ("owner", "You set me up!"))
 
     def test_referents_and_heritage(self):
         rows = cp.expand(selection("[Hatred 2 > Spellbinders]"), {})
@@ -99,6 +113,6 @@ class ContextualPrimeTests(unittest.TestCase):
                 row = bound.request()["associations"][0]
                 self.assertEqual(row["text"], "[Strange > Unsettling]")
                 self.assertEqual(row["expression_roles"], ["observer", "observer", "owner"])
-                self.assertIn("vivid complexion", row["expressions"][0])
+                self.assertIn("That color!", row["expressions"][0])
                 self.assertNotIn("source", row)
                 self.assertEqual(bound.receipt()["candidate_counts"], {"pc": 1})

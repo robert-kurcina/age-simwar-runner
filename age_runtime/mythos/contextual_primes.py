@@ -6,105 +6,103 @@ ancestry. Do not import the complete catalog before behavioral qualification.
 """
 import re
 
-VERSION = "interaction-primes-v3"
+VERSION = "interaction-primes-v4"
 MODES = ("contextual", "contextual-combined")
 DIRECTION = (
-    "Expression roles are possibilities, not assigned dialogue: owner is the selected "
-    "character, observer is another character who can actually perceive the relevant "
-    "feature, circumstance is a possible situation to introduce. Do not presume hostility, "
-    "belief, Disability, observer knowledge or a mechanical penalty from lineage alone. "
-    "Offer consequential opportunities, including restraint and unexpected acceptance."
+    "Use these as emotionally charged creative associations, not a script. "
+    "Owner denotes the selected character; observer denotes another character's "
+    "possible reaction; circumstance denotes a possible development. "
+    "Imagine the dramatic encounter first, then fit it to established reality and player choice."
 )
 
-# Three expressions per selected source. Direction is explicit; the GM chooses
-# the actual realization, not the stimulus library.
+# Preserve semantic identity and intensity; these are stimuli, not a prescription
+# that the character actually says or does anything. No compensatory moral lesson.
 PSYCHOLOGY = {
-    "coward": ("Why must it be me?", "There must be another way out.", "What if I am the only one who can help?"),
-    "doubt": ("What if everything I have done is wrong?", "How can I be sure this time?", "What if somebody believes in me when I cannot?"),
-    "paranoid": ("Who else have you told?", "Why did they let us leave?", "What would finally convince me I can trust you?"),
-    "solitary": ("I never asked you to accompany me.", "I can do this without the others.", "What if I cannot accomplish it alone?"),
-    "stubborn": ("You can leave. I am staying.", "I will not change my mind merely because you insist.", "What would it take for me to admit I was wrong?"),
-    "reckless": ("We'll worry about that afterward.", "We might never have another chance.", "What if someone I value asks me to stop?"),
-    "treacherous": ("They need not know about our arrangement.", "What would you offer me to change sides?", "What would I lose by honoring my promise?"),
-    "violent": ("I am finished talking.", "Must I settle this by force?", "What if I spare someone who expects no mercy?"),
-    "vitriol": ("Why should I listen to you?", "I have had enough of your excuses.", "What if my own allies are tired of my contempt?"),
-    "braggart": ("Stand aside. Watch how this is done.", "Have I told you what I accomplished?", "What if somebody asks me to prove it?"),
-    "hatred": ("You would have me help {target}?", "I would rather turn down help from {target}.", "What if someone from {target} challenges everything I believed?"),
-    "drama": ("After everything between me and {target}!", "What would {target} think if I did this?", "What if my commitment to {target} costs me something?"),
-    "emotional": ("Do not speak lightly of {target}.", "You have no idea what {target} means to me.", "What would it take to discuss {target} calmly?"),
-    "bond": ("What happens to {target} if I leave?", "I cannot disregard what {target} needs.", "What if loyalty to {target} conflicts with another obligation?"),
-    "phobia": ("Please, not {target}.", "There must be a way around {target}.", "What would make me willingly confront {target}?"),
-    "addict": ("I need {target} before anything else.", "What could I trade for {target}?", "What if I must choose between {target} and something I value?"),
-    "selfless": ("Let me bear the cost for {target}.", "What does {target} need from me?", "What if helping {target} means neglecting another duty?"),
-    "reliance": ("What if I cannot depend on {target}?", "I know how to succeed when I have {target}.", "Could I manage without {target} just this once?"),
-    "cautious": ("What have we overlooked?", "I would rather miss an opportunity than walk into a trap.", "What if waiting costs us the only chance?"),
-    "belligerent": ("Is that supposed to intimidate me?", "I will not be spoken to like that.", "What if refusing to quarrel is the harder choice?"),
-    "talkative": ("Wait, there is something else you should know.", "I cannot keep quiet about this.", "What if somebody is listening who should not be?"),
-    "discipline": ("I can master my reaction.", "This is not the time to lose control.", "What if my example steadies someone else?"),
-    "banter": ("Surely we can find something to laugh about.", "You look as though you need a friend.", "Could a joke restore trust rather than wound it?"),
+    "coward": ("No! I'm not going in there!", "Leave me out of this!", "We're all going to die!"),
+    "doubt": ("I've ruined everything!", "Don't ask me. I don't know!", "What if I've been wrong all along?"),
+    "paranoid": ("Who else have you told?!", "You set me up!", "Why are they all staring at me?"),
+    "solitary": ("Get away from me!", "I don't need any of you!", "I'd rather die alone than owe you anything."),
+    "stubborn": ("I said NO!", "You can leave. I'm staying.", "Over my dead body!"),
+    "reckless": ("NOW! Before it's too late!", "To hell with the consequences!", "What are we waiting for?"),
+    "treacherous": ("They'll never know.", "Make me a better offer.", "Our agreement? That was yesterday."),
+    "violent": ("I'm finished talking.", "Say that again!", "Somebody's going to regret this."),
+    "vitriol": ("Look at you. Pathetic.", "Spare me your whining!", "I'm surrounded by idiots!"),
+    "braggart": ("You call THAT impressive?", "Nobody here can do what I can!", "I'll show you how it's done!"),
+    "hatred": ("You want me to help {target}?!", "Get {target} away from me!", "I'd lose everything before siding with {target}."),
+    "drama": ("After everything between me and {target}!", "I can't bear the thought of losing {target}!", "Don't make me choose between you and {target}!"),
+    "emotional": ("Don't you DARE speak about {target}!", "You know nothing about {target}!", "I can't believe you brought up {target}!"),
+    "bond": ("I'm not leaving {target} behind!", "You'll have to go through me to get to {target}.", "Nothing matters more than {target}!"),
+    "phobia": ("NO! Not {target}!", "Get {target} away from me!", "I can't breathe. I can't face {target}!"),
+    "addict": ("I need {target}. NOW!", "I'll give you anything for {target}!", "Don't you dare take {target} away from me!"),
+    "selfless": ("Take me instead of {target}!", "Everything I have is yours, {target}.", "I won't abandon {target}, whatever it costs!"),
+    "reliance": ("Without {target}, I'm finished!", "Give me back {target}!", "Don't expect me to do this without {target}!"),
+    "cautious": ("STOP! Something's wrong!", "I'm not risking everything on your hunch!", "You go first!"),
+    "belligerent": ("You got a problem with me?!", "Who do you think you're talking to?", "Come on, then!"),
+    "talkative": ("Wait! I know who really did it!", "Oh! I wasn't supposed to tell you that.", "You won't BELIEVE what I heard!"),
+    "discipline": ("ENOUGH! Pull yourselves together!", "Look at me. Breathe. Hold!", "Not one step back!"),
+    "banter": ("That's the worst joke I've ever heard. Tell me another!", "If we survive this, you're buying!", "I haven't laughed like that in years!"),
 }
-# Strange is an observer-facing social complication. Specific variants are
-# selected only for the actual owned specialization, never inferred from lineage.
+# Select only the recorded specialization; neither the utterance nor ancestry
+# assigns a mechanical effect or a new trait.
 STRANGE = {
-    "unsettling": (("observer", "I cannot tell what you intend."),
-                   ("observer", "Something about that behavior makes me uneasy."),
-                   ("owner", "What have I done to make you afraid of me?")),
-    "disarming": (("observer", "I underestimated you."),
-                  ("observer", "You are not what I expected."),
-                  ("owner", "Do not mistake my appearance for weakness.")),
-    "distrust": (("observer", "Why should I believe your intentions?"),
-                 ("observer", "I may have judged you unfairly."),
-                 ("owner", "What would persuade you to trust me?")),
-    "aesthetic": (("observer", "I find your appearance unfamiliar."),
-                  ("observer", "I cannot decide whether I am fascinated or uncomfortable."),
-                  ("owner", "I am more than what you see.")),
-    "odor": (("observer", "What is that scent?"),
-             ("observer", "I recognize that smell."),
-             ("owner", "Is my scent troubling you?")),
+    "unsettling": (("observer", "Get away from me!"),
+                   ("observer", "What the hell is wrong with you?!"),
+                   ("owner", "Why are you looking at me like that?!")),
+    "disarming": (("observer", "Oh, aren't you precious!"),
+                  ("observer", "Wait. YOU did that?!"),
+                  ("owner", "You think I'm harmless?")),
+    "distrust": (("observer", "Don't turn your back on that one."),
+                 ("observer", "I don't believe a word you're saying."),
+                 ("owner", "Call me a liar one more time!")),
+    "aesthetic": (("observer", "I can't stop staring at you."),
+                  ("observer", "Don't touch me!"),
+                  ("owner", "Have you never seen anyone like me before?!")),
+    "odor": (("observer", "What IS that smell?!"),
+             ("observer", "Open a window!"),
+             ("owner", "If you have something to say, SAY IT!")),
 }
 SPECIES = {
     ("klenari", "disarming"): (
-        ("observer", "That is not a child. Look at how they carry themselves."),
-        ("owner", "You address me as though I cannot understand you."),
-        ("observer", "How could I have mistaken such capability for helplessness?")),
+        ("owner", "I'm not child!"),
+        ("owner", "You think that is cute! I'll show you cute!"),
+        ("observer", "You're just a kid!")),
     ("klenari", "unsettling"): (
-        ("observer", "That childlike face makes it impossible to read your intent."),
-        ("observer", "Why does such a small person make me so uneasy?"),
-        ("owner", "Is it my appearance or something I actually did that frightens you?")),
+        ("observer", "Get away from me!"),
+        ("observer", "You freak!"),
+        ("observer", "I can't deal with this right now, midget.")),
     ("alef", "disarming"): (
-        ("observer", "I cannot stop looking at you, but I cannot read you either."),
-        ("observer", "Was that expression an invitation or a warning?"),
-        ("owner", "Do not mistake fascination for understanding.")),
+        ("observer", "You're breathtaking. I can't look away."),
+        ("observer", "Wait! Were you laughing at me?!"),
+        ("owner", "Stop staring!")),
     ("alef", "unsettling"): (
-        ("observer", "Was that a smile or a threat?"),
-        ("observer", "Why are your eyes shining like that?"),
-        ("owner", "Do not mistake my expression for agreement.")),
+        ("observer", "Are you smiling or baring your teeth at me?!"),
+        ("observer", "Those eyes! What ARE you?!"),
+        ("owner", "Wipe that grin off your face!")),
 }
 LINEAGE = {
     ("alef", "huaczwyk", "unsettling"): (
-        ("observer", "Your vivid complexion is unlike anything I have seen."),
-        ("observer", "I cannot tell whether your expression is amusement or anger."),
-        ("owner", "Will you hear me as a person, rather than as an extraordinary rarity?")),
+        ("observer", "That color! Get it away from me!"),
+        ("observer", "Do you have ANY idea what finding one of you means?!"),
+        ("owner", "I'm not your prize!")),
 }
-# Context only conditions an already drawn source. Jarmaran revenge and other
-# lineage traditions are not assigned as Hatred, Vow or other new Traits.
+# Lineage traditions are contextual material, not compulsory beliefs.
 HERITAGE = {
     ("klenari", "jarmaran"): (
-        ("owner", "My grandmother told me a story about a debt like this."),
-        ("owner", "Forgiveness does not mean forgetting."),
-        ("circumstance", "A patterned quilt recalls a family account of revenge.")),
+        ("owner", "My grandmother told me what we do to people like you."),
+        ("owner", "A debt like that doesn't die with the debtor!"),
+        ("circumstance", "A quilt's cheerful colors depict a terrible act of revenge.")),
     ("klenari", "farleen"): (
-        ("owner", "What would those who honor Farl say about this?"),
-        ("circumstance", "A distant gathering's strange moonlit music recalls home."),
-        ("owner", "How much do I really need to know?")),
+        ("owner", "Farl forbid! Don't tell me another word!"),
+        ("circumstance", "Unearthly music erupts from a moonlit gathering."),
+        ("owner", "What have you done? We were NEVER meant to know that!")),
     ("klenari", "stepmir"): (
-        ("observer", "Those tattoos remind me of stories about Stepmir warriors."),
-        ("owner", "My reputation precedes me, but you have not met me before."),
-        ("circumstance", "An unexpected recognition of Stepmir heritage changes the reception.")),
+        ("observer", "Stepmir! Gods help us!"),
+        ("owner", "Look at me when you threaten me!"),
+        ("circumstance", "Someone recognizes the tattoos and abruptly backs away.")),
     ("alef", "huaczwyk"): (
-        ("observer", "I have heard of your lineage, but never met anyone like you."),
-        ("owner", "Will you speak to me without treating me as a prize?"),
-        ("circumstance", "Someone recognizes the rare lineage and offers unexpected protection.")),
+        ("observer", "A Huaczwyk! Here?!"),
+        ("owner", "I won't go back behind those walls!"),
+        ("circumstance", "A stranger offers a fortune for the rare lineage's protection.")),
 }
 
 
