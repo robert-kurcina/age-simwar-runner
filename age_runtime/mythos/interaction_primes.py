@@ -5,7 +5,7 @@ import json
 import random
 from pathlib import Path
 
-from age_runtime.mythos import character_primes, dramatic_control, establishment, mythos
+from age_runtime.mythos import character_primes, dramatic_control, establishment, expressive_primes, mythos
 
 VERSION = "interaction-primes-v1"
 DIRECTION = ("Use these private character associations as creative stimuli. They are not required "
@@ -82,12 +82,12 @@ class InteractionPrimes:
     The host retains receipt privately and persists the exact address/snapshot
     before accepting a response. Repeated calls are not new draws.
     """
-    def __init__(self, checkpoint, *, seed, exchange, participants, reviewed=()):
+    def __init__(self, checkpoint, *, seed, exchange, participants, reviewed=(), mode="legacy"):
         if (type(seed) is not int or not isinstance(exchange, str) or not exchange.strip()
                 or not isinstance(participants, (list, tuple))
                 or any(not isinstance(a, str) or not a for a in participants)
                 or len(set(participants)) != len(participants)
-                or not isinstance(reviewed, (list, tuple))):
+                or not isinstance(reviewed, (list, tuple)) or mode not in expressive_primes.MODES):
             raise ValueError("invalid host interaction prime address")
         self._path = Path(checkpoint)
         state, rules, self._revision = dramatic_control._snapshot(self._path)
@@ -112,18 +112,29 @@ class InteractionPrimes:
             counts[actor] = len(pool)
             selection = _draw(pool, seed, exchange, actor)
             if selection is not None:
+                if mode != "legacy":
+                    selection["expressions"] = expressive_primes.expand(selection, pool[selection["source"]])
                 draws.append(selection)
         self._receipt = {"version": VERSION, "seed": seed, "exchange": exchange,
                          "revision": self._revision, "candidate_counts": counts, "selections": draws}
+        if mode != "legacy":
+            self._receipt.update(version=expressive_primes.VERSION, mode=mode)
+        if mode == "combined" and participants:
+            self._receipt["situational"] = expressive_primes.situational(
+                _rng(seed, exchange, "", "situational-v2"))
 
     def request(self):
         """GM-facing, zero-argument tool. Never expose the private receipt."""
         if mythos.digest(mythos.read(self._path)) != self._revision:
             raise ValueError("interaction changed; facilitator must bind current exchange")
-        return {"direction": DIRECTION,
-                "associations": [{"actor": d["actor"], "text": d["text"],
-                                  **({"toward": d["target"]} if d["target"] else {})}
-                                 for d in self._receipt["selections"]]}
+        result = {"direction": DIRECTION,
+                  "associations": [{"actor": d["actor"], "text": d["text"],
+                                    **({"toward": d["target"]} if d["target"] else {}),
+                                    **({"expressions": list(d["expressions"])} if "expressions" in d else {})}
+                                   for d in self._receipt["selections"]]}
+        if "situational" in self._receipt:
+            result["situational"] = self._receipt["situational"]["text"]
+        return result
 
     def receipt(self):
         """Host only: retain separately from the model's response and prompt."""

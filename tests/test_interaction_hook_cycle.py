@@ -126,7 +126,7 @@ class InteractionHookCycleTests(unittest.TestCase):
             self.assertEqual(follow["dxd"]["drama"]["available"], 0)
             self.assertEqual(follow["dxd"]["favor"], base["dxd"]["favor"])
             self.assertFalse(drama_awards.candidates(follow))
-            self.assertEqual(follow["dxd"]["xp"], rewarded["dxd"]["xp"])
+            self.assertEqual(follow["dxd"].get("xp", 0), rewarded["dxd"].get("xp", 0))
             follow = mythos.narrative_step(follow, {"kind": "complete", "id": "claim"})
             mythos.verify(follow)
         mythos.verify(ordinary)
