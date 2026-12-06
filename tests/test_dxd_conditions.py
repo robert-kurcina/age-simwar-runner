@@ -15,6 +15,15 @@ class DXDConcernTests(unittest.TestCase):
         self.assertEqual(c.penalty_dice(self.s), 2)
         self.assertEqual(c.penalty_dice(self.s, decision=True), 3)
 
+    def test_signed_concern_capacity_floors(self):
+        from age_runtime.core.dxd import ATTRIBUTES
+        attrs = dict(dict.fromkeys(ATTRIBUTES, 7), FOR=-4, POW=-6)
+        state = c.initial(attrs)
+        self.assertEqual(state["capacity"]["endurance"], 1)
+        self.assertEqual(state["capacity"]["resilience"], 1)
+        c.add(state, fatigue=1, stress=1)
+        self.assertEqual(c.degrees(state), {"fatigue": 1, "stress": 1, "weariness": 2})
+
     def test_recovery_and_no_duplicate_degrees(self):
         c.add(self.s, fatigue=10, stress=7)
         c.add(self.s)
