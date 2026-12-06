@@ -1,0 +1,3208 @@
+{
+  "version": 1,
+  "provenance": "Second Whistle prospective pilot: campaign bf86863b127b01cefe89e8ad8cf86a536905793b; Fear! genre 0f5156861d06c841679692d53031a747b8adb649; original terse library 4efe21d8903b21a277f700ec9149ff4a32df9da3. Author-reviewed scope remains subject to GM realization, not an established event or species capability.",
+  "legacy_audit": [
+    {
+      "id": "DP01",
+      "text": "The building blew up.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP01"
+    },
+    {
+      "id": "DP02",
+      "text": "Earthquake!",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP02"
+    },
+    {
+      "id": "DP03",
+      "text": "Wall collapses from something which crashed into it.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP03"
+    },
+    {
+      "id": "DP04",
+      "text": "The floor gives way.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP04"
+    },
+    {
+      "id": "DP05",
+      "text": "A fire erupts.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP05"
+    },
+    {
+      "id": "DP06",
+      "text": "A train derails.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP06"
+    },
+    {
+      "id": "DP07",
+      "text": "The river bursts its banks.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP07"
+    },
+    {
+      "id": "DP08",
+      "text": "A shower of debris falls from above.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP08"
+    },
+    {
+      "id": "DP09",
+      "text": "The road vanishes into a sinkhole.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP09"
+    },
+    {
+      "id": "DP10",
+      "text": "The roof lifts off.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP10"
+    },
+    {
+      "id": "DP11",
+      "text": "The water churns and glows brightly. Then nothing.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP11"
+    },
+    {
+      "id": "DP12",
+      "text": "The sky turns brilliant green.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP12"
+    },
+    {
+      "id": "DP13",
+      "text": "Something enormous moves beneath the river.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP13"
+    },
+    {
+      "id": "DP14",
+      "text": "Everybody hears screaming beneath their feet.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP14"
+    },
+    {
+      "id": "DP15",
+      "text": "Something answers in perfect English.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP15"
+    },
+    {
+      "id": "DP16",
+      "text": "A shadow moves against the light.",
+      "status": "held",
+      "reason": "Direction of shadow ambiguous; reserve for a reviewed optical mechanism."
+    },
+    {
+      "id": "DP17",
+      "text": "Every clock stops.",
+      "status": "held",
+      "reason": "Universal clock stoppage implies unsupported scope or mechanism."
+    },
+    {
+      "id": "DP18",
+      "text": "The ground pulses.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP18"
+    },
+    {
+      "id": "DP19",
+      "text": "The entire crowd falls silent.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP19"
+    },
+    {
+      "id": "DP20",
+      "text": "The stars are gone.",
+      "status": "held",
+      "reason": "Loss of stars ambiguously asserts cosmological alteration."
+    },
+    {
+      "id": "DP21",
+      "text": "Bridge is covered in alien growth.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP21"
+    },
+    {
+      "id": "DP22",
+      "text": "The dead man's mouth moves.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP22"
+    },
+    {
+      "id": "DP23",
+      "text": "The building begins to breathe.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP23"
+    },
+    {
+      "id": "DP24",
+      "text": "Something crawls out of the wreckage.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP24"
+    },
+    {
+      "id": "DP25",
+      "text": "There are two of them.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP25"
+    },
+    {
+      "id": "DP26",
+      "text": "Something moves beneath the skin.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP26"
+    },
+    {
+      "id": "DP27",
+      "text": "The reflection smiles.",
+      "status": "held",
+      "reason": "Independent reflection requires optical or perceptual mechanism not specified."
+    },
+    {
+      "id": "DP28",
+      "text": "A body falls from above.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP28"
+    },
+    {
+      "id": "DP29",
+      "text": "Something knocks from inside the coffin.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP29"
+    },
+    {
+      "id": "DP30",
+      "text": "The footprints end abruptly.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP30"
+    },
+    {
+      "id": "DP31",
+      "text": "Bullet strikes them dead.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP31"
+    },
+    {
+      "id": "DP32",
+      "text": "A gunshot interrupts the conversation.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP32"
+    },
+    {
+      "id": "DP33",
+      "text": "Someone has sold them out.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP33"
+    },
+    {
+      "id": "DP34",
+      "text": "A person vanishes in plain sight.",
+      "status": "held",
+      "reason": "Literal disappearance in plain sight ambiguous with teleportation."
+    },
+    {
+      "id": "DP35",
+      "text": "Someone publicly confesses.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP35"
+    },
+    {
+      "id": "DP36",
+      "text": "A friend turns on them.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP36"
+    },
+    {
+      "id": "DP37",
+      "text": "A crowd breaks into a stampede.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP37"
+    },
+    {
+      "id": "DP38",
+      "text": "A stranger begs for protection.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP38"
+    },
+    {
+      "id": "DP39",
+      "text": "Someone destroys the evidence.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP39"
+    },
+    {
+      "id": "DP40",
+      "text": "A familiar voice cries for help.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP40"
+    },
+    {
+      "id": "DP41",
+      "text": "Someone offers an immense fortune.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP41"
+    },
+    {
+      "id": "DP42",
+      "text": "An impossible rescue becomes possible.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP42"
+    },
+    {
+      "id": "DP43",
+      "text": "A missing person returns.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP43"
+    },
+    {
+      "id": "DP44",
+      "text": "A stranger gives everything away.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP44"
+    },
+    {
+      "id": "DP45",
+      "text": "A long-lost object is found.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP45"
+    },
+    {
+      "id": "DP46",
+      "text": "An unexpected invention works.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP46"
+    },
+    {
+      "id": "DP47",
+      "text": "Someone offers a magnificent gift.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP47"
+    },
+    {
+      "id": "DP48",
+      "text": "The enemy begs for an alliance.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP48"
+    },
+    {
+      "id": "DP49",
+      "text": "The crowd erupts in celebration.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP49"
+    },
+    {
+      "id": "DP50",
+      "text": "Something precious survives the catastrophe.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP50"
+    },
+    {
+      "id": "DP51",
+      "text": "Something enormous emerges from the clouds.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP51"
+    },
+    {
+      "id": "DP52",
+      "text": "The night bursts into color.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP52"
+    },
+    {
+      "id": "DP53",
+      "text": "An unexpected declaration of love.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP53"
+    },
+    {
+      "id": "DP54",
+      "text": "A stranger knows their favorite song.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP54"
+    },
+    {
+      "id": "DP55",
+      "text": "Everyone bursts into laughter.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP55"
+    },
+    {
+      "id": "DP56",
+      "text": "The impossible becomes visible.",
+      "status": "held",
+      "reason": "No concrete event or mechanism; replace with observable claims."
+    },
+    {
+      "id": "DP57",
+      "text": "A beautiful melody rises from the darkness.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP57"
+    },
+    {
+      "id": "DP58",
+      "text": "A miraculous reunion.",
+      "status": "held",
+      "reason": "Miraculous wording ambiguous with literal supernatural agency; use concrete reunions."
+    },
+    {
+      "id": "DP59",
+      "text": "Someone performs an astonishing feat.",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP59"
+    },
+    {
+      "id": "DP60",
+      "text": "An extraordinary chance. Right now!",
+      "status": "admitted",
+      "card": "dramatic:legacy:DP60"
+    }
+  ],
+  "cards": [
+    {
+      "id": "dramatic:legacy:DP01",
+      "text": "The building blew up.",
+      "tags": [
+        "genre:science_horror"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP01"
+    },
+    {
+      "id": "dramatic:legacy:DP02",
+      "text": "Earthquake!",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP02"
+    },
+    {
+      "id": "dramatic:legacy:DP03",
+      "text": "Wall collapses from something which crashed into it.",
+      "tags": [
+        "genre:science_horror",
+        "environment:industrial"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP03"
+    },
+    {
+      "id": "dramatic:legacy:DP04",
+      "text": "The floor gives way.",
+      "tags": [
+        "theme:rescue",
+        "environment:industrial"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP04"
+    },
+    {
+      "id": "dramatic:legacy:DP05",
+      "text": "A fire erupts.",
+      "tags": [
+        "environment:industrial"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP05"
+    },
+    {
+      "id": "dramatic:legacy:DP06",
+      "text": "A train derails.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP06"
+    },
+    {
+      "id": "dramatic:legacy:DP07",
+      "text": "The river bursts its banks.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP07"
+    },
+    {
+      "id": "dramatic:legacy:DP08",
+      "text": "A shower of debris falls from above.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP08"
+    },
+    {
+      "id": "dramatic:legacy:DP09",
+      "text": "The road vanishes into a sinkhole.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP09"
+    },
+    {
+      "id": "dramatic:legacy:DP10",
+      "text": "The roof lifts off.",
+      "tags": [
+        "environment:industrial"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP10"
+    },
+    {
+      "id": "dramatic:legacy:DP11",
+      "text": "The water churns and glows brightly. Then nothing.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP11"
+    },
+    {
+      "id": "dramatic:legacy:DP12",
+      "text": "The sky turns brilliant green.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP12"
+    },
+    {
+      "id": "dramatic:legacy:DP13",
+      "text": "Something enormous moves beneath the river.",
+      "tags": [
+        "genre:science_horror"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "DP13"
+    },
+    {
+      "id": "dramatic:legacy:DP14",
+      "text": "Everybody hears screaming beneath their feet.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "acoustic_mimicry"
+        ]
+      ],
+      "origin": "DP14"
+    },
+    {
+      "id": "dramatic:legacy:DP15",
+      "text": "Something answers in perfect English.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "acoustic_mimicry"
+        ]
+      ],
+      "origin": "DP15"
+    },
+    {
+      "id": "dramatic:legacy:DP18",
+      "text": "The ground pulses.",
+      "tags": [
+        "genre:science_horror"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP18"
+    },
+    {
+      "id": "dramatic:legacy:DP19",
+      "text": "The entire crowd falls silent.",
+      "tags": [
+        "genre:science_horror"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP19"
+    },
+    {
+      "id": "dramatic:legacy:DP21",
+      "text": "Bridge is covered in alien growth.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "DP21"
+    },
+    {
+      "id": "dramatic:legacy:DP22",
+      "text": "The dead man's mouth moves.",
+      "tags": [
+        "genre:science_horror",
+        "institution:medicine"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "DP22"
+    },
+    {
+      "id": "dramatic:legacy:DP23",
+      "text": "The building begins to breathe.",
+      "tags": [
+        "genre:science_horror",
+        "environment:industrial"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "DP23"
+    },
+    {
+      "id": "dramatic:legacy:DP24",
+      "text": "Something crawls out of the wreckage.",
+      "tags": [
+        "genre:science_horror",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP24"
+    },
+    {
+      "id": "dramatic:legacy:DP25",
+      "text": "There are two of them.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP25"
+    },
+    {
+      "id": "dramatic:legacy:DP26",
+      "text": "Something moves beneath the skin.",
+      "tags": [
+        "genre:science_horror",
+        "institution:medicine"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "DP26"
+    },
+    {
+      "id": "dramatic:legacy:DP28",
+      "text": "A body falls from above.",
+      "tags": [
+        "genre:science_horror"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP28"
+    },
+    {
+      "id": "dramatic:legacy:DP29",
+      "text": "Something knocks from inside the coffin.",
+      "tags": [
+        "genre:science_horror"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP29"
+    },
+    {
+      "id": "dramatic:legacy:DP30",
+      "text": "The footprints end abruptly.",
+      "tags": [
+        "genre:science_horror"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP30"
+    },
+    {
+      "id": "dramatic:legacy:DP31",
+      "text": "Bullet strikes them dead.",
+      "tags": [
+        "genre:science_horror"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP31"
+    },
+    {
+      "id": "dramatic:legacy:DP32",
+      "text": "A gunshot interrupts the conversation.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP32"
+    },
+    {
+      "id": "dramatic:legacy:DP33",
+      "text": "Someone has sold them out.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP33"
+    },
+    {
+      "id": "dramatic:legacy:DP35",
+      "text": "Someone publicly confesses.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP35"
+    },
+    {
+      "id": "dramatic:legacy:DP36",
+      "text": "A friend turns on them.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP36"
+    },
+    {
+      "id": "dramatic:legacy:DP37",
+      "text": "A crowd breaks into a stampede.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP37"
+    },
+    {
+      "id": "dramatic:legacy:DP38",
+      "text": "A stranger begs for protection.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP38"
+    },
+    {
+      "id": "dramatic:legacy:DP39",
+      "text": "Someone destroys the evidence.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP39"
+    },
+    {
+      "id": "dramatic:legacy:DP40",
+      "text": "A familiar voice cries for help.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP40"
+    },
+    {
+      "id": "dramatic:legacy:DP41",
+      "text": "Someone offers an immense fortune.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP41"
+    },
+    {
+      "id": "dramatic:legacy:DP42",
+      "text": "An impossible rescue becomes possible.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP42"
+    },
+    {
+      "id": "dramatic:legacy:DP43",
+      "text": "A missing person returns.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP43"
+    },
+    {
+      "id": "dramatic:legacy:DP44",
+      "text": "A stranger gives everything away.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP44"
+    },
+    {
+      "id": "dramatic:legacy:DP45",
+      "text": "A long-lost object is found.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP45"
+    },
+    {
+      "id": "dramatic:legacy:DP46",
+      "text": "An unexpected invention works.",
+      "tags": [
+        "environment:industrial"
+      ],
+      "requires": [
+        [
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "DP46"
+    },
+    {
+      "id": "dramatic:legacy:DP47",
+      "text": "Someone offers a magnificent gift.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP47"
+    },
+    {
+      "id": "dramatic:legacy:DP48",
+      "text": "The enemy begs for an alliance.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP48"
+    },
+    {
+      "id": "dramatic:legacy:DP49",
+      "text": "The crowd erupts in celebration.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP49"
+    },
+    {
+      "id": "dramatic:legacy:DP50",
+      "text": "Something precious survives the catastrophe.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP50"
+    },
+    {
+      "id": "dramatic:legacy:DP51",
+      "text": "Something enormous emerges from the clouds.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP51"
+    },
+    {
+      "id": "dramatic:legacy:DP52",
+      "text": "The night bursts into color.",
+      "tags": [
+        "genre:science_horror"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP52"
+    },
+    {
+      "id": "dramatic:legacy:DP53",
+      "text": "An unexpected declaration of love.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP53"
+    },
+    {
+      "id": "dramatic:legacy:DP54",
+      "text": "A stranger knows their favorite song.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP54"
+    },
+    {
+      "id": "dramatic:legacy:DP55",
+      "text": "Everyone bursts into laughter.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP55"
+    },
+    {
+      "id": "dramatic:legacy:DP57",
+      "text": "A beautiful melody rises from the darkness.",
+      "tags": [
+        "genre:science_horror"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP57"
+    },
+    {
+      "id": "dramatic:legacy:DP59",
+      "text": "Someone performs an astonishing feat.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP59"
+    },
+    {
+      "id": "dramatic:legacy:DP60",
+      "text": "An extraordinary chance. Right now!",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "DP60"
+    },
+    {
+      "id": "dramatic:sw:industrial:01",
+      "text": "The boiler groans.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:02",
+      "text": "The flywheel breaks loose!",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:03",
+      "text": "The entire mill falls dark.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:04",
+      "text": "A chimney crashes into the yard.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:05",
+      "text": "A crane topples.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:06",
+      "text": "The empty conveyor starts moving.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:07",
+      "text": "A pressure gauge bursts.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:08",
+      "text": "The mill whistle will not stop.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:09",
+      "text": "The machinery starts without its operator.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:10",
+      "text": "An iron beam twists.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:11",
+      "text": "A flooded shaft spits out debris.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:12",
+      "text": "Steam engulfs the street.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:13",
+      "text": "A machine runs faster and faster.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:14",
+      "text": "The factory siren sounds at midnight.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:15",
+      "text": "An entire row of windows bursts.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:16",
+      "text": "The locked workshop is full of smoke.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:17",
+      "text": "A freight car rolls into the yard.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:18",
+      "text": "An enormous cog lies in the road.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:19",
+      "text": "The mill's water supply turns black.",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:industrial:20",
+      "text": "A steel cable snaps!",
+      "tags": [
+        "environment:industrial",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "industrial_machinery"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:01",
+      "text": "A flower bites!",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:02",
+      "text": "Something writhes inside the discarded boot.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:03",
+      "text": "The wound sprouts hairlike filaments.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:04",
+      "text": "A huge insect crashes through the wall.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:05",
+      "text": "The skin ripples in waves.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:06",
+      "text": "The specimen splits open.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:07",
+      "text": "A fistful of eggs hatches.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:08",
+      "text": "Something glistening clings to the ceiling.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:09",
+      "text": "The roots twitch.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:10",
+      "text": "A severed growth curls around a tool.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:11",
+      "text": "The animal sheds its entire outer skin.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:12",
+      "text": "The walls crawl with translucent larvae.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:13",
+      "text": "A living membrane stretches across the doorway.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:14",
+      "text": "A creature disgorges a recognizable object.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:15",
+      "text": "The cocoon splits.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:16",
+      "text": "An enormous eye opens.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:17",
+      "text": "A trail of mucus leads into the darkness.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:18",
+      "text": "Something breathes inside the drain.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:19",
+      "text": "A swarm pours out of a broken pipe.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:visceral:20",
+      "text": "The creature recoils from the smallest touch.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:acoustic:01",
+      "text": "A voice comes from the water.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "acoustic_mimicry"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:acoustic:02",
+      "text": "Two mouths speak in perfect unison.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "acoustic_mimicry"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:acoustic:03",
+      "text": "The walls repeat a child's laughter.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "acoustic_mimicry"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:acoustic:04",
+      "text": "A creature imitates the mill whistle.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "acoustic_mimicry"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:acoustic:05",
+      "text": "Someone's voice comes from a sealed container.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "acoustic_mimicry"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:acoustic:06",
+      "text": "The crying suddenly changes to singing.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "acoustic_mimicry"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:acoustic:07",
+      "text": "An animal repeats a name.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "acoustic_mimicry"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:acoustic:08",
+      "text": "A shriek answers from the chimney.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "acoustic_mimicry"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:acoustic:09",
+      "text": "A voice calls from a clump of growth.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "acoustic_mimicry"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:acoustic:10",
+      "text": "The same cough echoes from a hundred throats.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "acoustic_mimicry"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:epistemic:01",
+      "text": "Two witnesses remember entirely different events.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:epistemic:02",
+      "text": "A photograph contradicts the testimony.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:epistemic:03",
+      "text": "The stranger bears an uncanny resemblance.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:epistemic:04",
+      "text": "The instruments disagree.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:epistemic:05",
+      "text": "Someone has an identical scar.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:epistemic:06",
+      "text": "A familiar name appears on an unfamiliar document.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:epistemic:07",
+      "text": "A witness insists the wrong person is present.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:epistemic:08",
+      "text": "The recording contains an unrecognized voice.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:epistemic:09",
+      "text": "A child points at something nobody else notices.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:epistemic:10",
+      "text": "The sample weighs more than expected.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:epistemic:11",
+      "text": "A familiar object has been altered.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:epistemic:12",
+      "text": "The measurements change between readings.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:epistemic:13",
+      "text": "An apparently impossible footprint appears.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:epistemic:14",
+      "text": "A witness recognizes the wrong room.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:epistemic:15",
+      "text": "A man begs someone to believe his account.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:01",
+      "text": "The workers walk out!",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:02",
+      "text": "The payroll disappears.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:03",
+      "text": "A crowd demands the manager's resignation.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:04",
+      "text": "An injured worker refuses company assistance.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:05",
+      "text": "The doors are padlocked.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:06",
+      "text": "A strike fund arrives.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:07",
+      "text": "The foreman is publicly accused.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:08",
+      "text": "A company representative changes sides.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:09",
+      "text": "The workers carry a colleague home.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:10",
+      "text": "Someone publishes the wage ledger.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:11",
+      "text": "The factory gates are forced open.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:12",
+      "text": "The committee splits.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:13",
+      "text": "An anonymous benefactor pays the wages.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:14",
+      "text": "The company announces a closure.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:15",
+      "text": "The workers elect an unexpected spokesman.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:16",
+      "text": "A supervisor refuses an order.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:17",
+      "text": "A delegation arrives from another mill.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:18",
+      "text": "The owner appears in person.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:19",
+      "text": "A union meeting erupts in applause.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:labor:20",
+      "text": "A worker returns the company's money.",
+      "tags": [
+        "theme:labor_conflict",
+        "institution:mill"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:betrayal:01",
+      "text": "Someone names an accomplice.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:betrayal:02",
+      "text": "A trusted witness changes their story.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:betrayal:03",
+      "text": "An ally destroys their own letter.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:betrayal:04",
+      "text": "A stranger produces a signed confession.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:betrayal:05",
+      "text": "An intimate conversation is overheard.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:betrayal:06",
+      "text": "A friend demands a terrible price.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:betrayal:07",
+      "text": "The accuser retracts everything.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:betrayal:08",
+      "text": "An apparent enemy provides shelter.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:betrayal:09",
+      "text": "Someone claims the reward.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:betrayal:10",
+      "text": "The messenger has lied.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:betrayal:11",
+      "text": "A secret agreement becomes public.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:betrayal:12",
+      "text": "A witness recognizes the informant.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:betrayal:13",
+      "text": "A person publicly disowns a relative.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:betrayal:14",
+      "text": "An accomplice asks for forgiveness.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:betrayal:15",
+      "text": "An unexpected witness volunteers to testify.",
+      "tags": [
+        "theme:betrayal"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:01",
+      "text": "A trapped person answers the call!",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:02",
+      "text": "The rescuers find an unexpected passage.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:03",
+      "text": "A rope falls from above.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:04",
+      "text": "Someone returns carrying a child.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:05",
+      "text": "A boat comes into sight.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:06",
+      "text": "A survivor emerges covered in dust.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:07",
+      "text": "A stranger volunteers to go back.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:08",
+      "text": "The missing rescue team sends word.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:09",
+      "text": "The barricade gives way from the other side.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:10",
+      "text": "A bridge remains standing.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:11",
+      "text": "A light flashes from the ruins.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:12",
+      "text": "An exhausted rescuer collapses.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:13",
+      "text": "A family reunites in the street.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:14",
+      "text": "A person offers their only shelter.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:15",
+      "text": "An injured stranger pulls someone to safety.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:16",
+      "text": "A rescue party arrives from out of town.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:17",
+      "text": "The crowd parts to let help through.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:rescue:18",
+      "text": "A missing worker walks into the yard.",
+      "tags": [
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:01",
+      "text": "The ambulance breaks down.",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:02",
+      "text": "The clinic fills with strangers.",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:03",
+      "text": "A patient suddenly sits up.",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:04",
+      "text": "A doctor refuses to certify a death.",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:05",
+      "text": "The medicine chest is empty.",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:06",
+      "text": "A patient's fever breaks.",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:07",
+      "text": "A volunteer arrives with blankets.",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:08",
+      "text": "A patient demands to be released.",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:09",
+      "text": "Someone brings an unfamiliar sample.",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:10",
+      "text": "A second physician arrives.",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:11",
+      "text": "A wounded person refuses treatment.",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:12",
+      "text": "The waiting room erupts in an argument.",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:13",
+      "text": "A family offers its home as a ward.",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:14",
+      "text": "A blood sample changes color.",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:15",
+      "text": "The patient begins to speak.",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:medicine:16",
+      "text": "The medical supplies arrive!",
+      "tags": [
+        "institution:medicine",
+        "theme:rescue"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:wonder:01",
+      "text": "A living colony glows like stained glass.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:wonder:02",
+      "text": "A tiny creature unfurls enormous wings.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:wonder:03",
+      "text": "The organism blooms in brilliant colors.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:wonder:04",
+      "text": "Thousands of luminous spores rise.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:wonder:05",
+      "text": "A vast translucent animal drifts overhead.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:wonder:06",
+      "text": "A growth closes around a broken stem.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:wonder:07",
+      "text": "The creatures arrange themselves in a spiral.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:wonder:08",
+      "text": "A luminous pattern spreads across the water.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:wonder:09",
+      "text": "A strange animal offers an object.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:wonder:10",
+      "text": "A little organism unfolds like a flower.",
+      "tags": [
+        "genre:science_horror",
+        "setting:fear"
+      ],
+      "requires": [
+        [
+          "alien_biology"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:human:01",
+      "text": "A wedding procession arrives.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:human:02",
+      "text": "A stranger asks for a dance.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:human:03",
+      "text": "The lights come back on!",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:human:04",
+      "text": "A child bursts into delighted laughter.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:human:05",
+      "text": "A gift arrives anonymously.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:human:06",
+      "text": "An old enemy offers a sincere apology.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:human:07",
+      "text": "Someone opens a bottle saved for years.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:human:08",
+      "text": "A choir begins singing.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:human:09",
+      "text": "A letter arrives from a distant friend.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:human:10",
+      "text": "A crowd cheers an unlikely hero.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:human:11",
+      "text": "An astonishing bargain is offered.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:human:12",
+      "text": "Someone proposes marriage.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:human:13",
+      "text": "A long-awaited verdict arrives.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:human:14",
+      "text": "A stranger returns a precious possession.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    },
+    {
+      "id": "dramatic:sw:human:15",
+      "text": "A meal is laid out for everyone.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ],
+      "origin": "new"
+    }
+  ]
+}
