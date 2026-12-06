@@ -69,7 +69,7 @@ def prepare(checkpoint, *, policy="ordinary", sidecar=None, trigger="periodic", 
     return {"preface": "\n\n".join(parts) or None, "provocation": provocation}
 
 
-def dispatch(checkpoint, messages, send, *, policy="ordinary", sidecar=None):
+def dispatch(checkpoint, messages, send, *, policy="ordinary", sidecar=None, semantic_prime=None):
     """Trusted host: prepare and send one GM creative exchange.
 
     Supply a fresh baseline message list, without previous active contributions.
@@ -85,6 +85,12 @@ def dispatch(checkpoint, messages, send, *, policy="ordinary", sidecar=None):
     # Validate and isolate caller-owned data before selecting a hook.
     packet = copy.deepcopy(messages)
     json.dumps(packet, allow_nan=False)
+    prime = None
+    if semantic_prime is not None:
+        from age_runtime.mythos import semantic_primes
+        if not isinstance(semantic_prime, dict) or set(semantic_prime) != {"seed", "family", "ordinal"}:
+            raise ValueError("invalid host semantic prime address")
+        prime = semantic_primes.select(**semantic_prime)
     contribution = prepare(checkpoint, policy=policy, sidecar=sidecar)
     if contribution is None:
         return None
@@ -100,6 +106,8 @@ def dispatch(checkpoint, messages, send, *, policy="ordinary", sidecar=None):
         selected = {k: event[k] for k in ("actor", "event", "scope")}
         preface = (preface or "") + "\n\nSelected dramatic opportunity (data):\n" + json.dumps(
             selected, ensure_ascii=False, sort_keys=True)
+    if prime is not None:
+        preface = "\n\n".join(filter(None, (preface, semantic_primes.contribution(prime))))
     if preface:
         index = next((i for i, m in enumerate(packet) if m["role"] != "system"), len(packet))
         packet.insert(index, {"role": "system", "content": preface})
@@ -108,5 +116,8 @@ def dispatch(checkpoint, messages, send, *, policy="ordinary", sidecar=None):
     prompt_digest = hooks._digest(json.dumps(packet, ensure_ascii=False, sort_keys=True,
                                              separators=(",", ":"), allow_nan=False))
     response = send(packet)
-    return {"response": response, "offer_id": event["offer_id"] if event else None,
-            "prompt_digest": prompt_digest}
+    receipt = {"response": response, "offer_id": event["offer_id"] if event else None,
+               "prompt_digest": prompt_digest}
+    if prime is not None:
+        receipt["semantic_prime"] = prime  # trusted host only
+    return receipt
