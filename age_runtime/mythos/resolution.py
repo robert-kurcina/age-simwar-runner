@@ -6,7 +6,7 @@ the established modifier order, Favor policy, Inspiration and Test ledger.
 import copy
 from age_runtime.core import (
     dxd, dxd_conditions, dxd_inspiration, dxd_modifiers,
-    dxd_psychology, dxd_commitment, dxd_context, dxd_injury, dxd_physical_disability,
+    dxd_psychology, dxd_commitment, dxd_context, dxd_injury, dxd_physical_disability, dxd_zed,
 )
 
 def resolve(state, rules, action, digest):
@@ -20,6 +20,12 @@ def resolve(state, rules, action, digest):
             spec["additional_attributes"] = ["INT"]
     cfg = rules["dxd"]
     pc = state["dxd"]
+    dxd_zed.validate_luck(pc, spec)
+    from age_runtime.mythos import dice_allocation
+    choice = action.get("dice_choice")
+    dice_allocation.validate(state, rules, spec, choice)
+    affinity = bool(choice and choice.get("affinity"))
+    radiation_dm = dxd_zed.radiation_dm(pc, spec)
     if "character_profiles" in state and spec.get("morale_event") and "Grit" in pc["skills"]:
         spec["skill"] = "Grit"
     gathered = dxd_modifiers.gather(pc["attributes"], pc["skills"], pc["traits"], spec)
@@ -62,11 +68,9 @@ def resolve(state, rules, action, digest):
     character_hook_dm = 0 if voluntary_adjtn else character_hook.get("dm", 0)
     components = [character_hook_dm, context_dm, emotional_dm, -leverage_dm if interaction != "pivotal" else 0, attr, skill, hook, inspiration_dm, emicted, spec.get("fixed_dm", 0), psychology["dm"], progression_dm] + other
     components += [x["dm"] for x in support]
+    components += [int(affinity), radiation_dm]
     favor = dxd.automatic_favor(available=pc["favor"], maximum=policy["maximum"],
                                 significance=spec["significance"], desired=policy["desired"])
-    from age_runtime.mythos import dice_allocation
-    choice = action.get("dice_choice")
-    dice_allocation.validate(state, rules, spec, choice)
     drama = 0
     if choice is not None:
         favor = choice.get("favor", favor)
@@ -131,6 +135,8 @@ def resolve(state, rules, action, digest):
     seed_parts = [state["seed"], state["turn"]]
     if spec.get("morale_event"):
         seed_parts.append(spec["morale_event"])
+    if spec.get("luck_test"):
+        seed_parts.extend(["luck", action["id"], len(pc["tests"])])
     first = (dxd.opposed if interaction == "pivotal" else dxd.test)(digest(seed_parts), **args)
     result = first
     inspired = None
@@ -146,6 +152,7 @@ def resolve(state, rules, action, digest):
         retry = dict(args, base=args.get("base", 2) + 1)
         result = dxd.test(digest(seed_parts + ["inspiration"]), **retry)
         dxd_conditions.add(pc["concerns"], weariness=1)
+    affinity_cost = dxd_zed.commit_affinity(pc, spec) if affinity else None
     dxd_context.record(state, emotional_triggers, result)
     drama_context = {}
     if "drama" in pc:
@@ -158,7 +165,11 @@ def resolve(state, rules, action, digest):
             "spent": drama,
         }}
     pc["tests"].append({"turn": state["turn"], "action": action["id"], **drama_context,
-                        "inputs": args, **({"dice_allocation": {"favor":favor,"drama":drama}} if choice is not None else {}), "components": {"attribute": attr, "skill": skill,
+                        "inputs": args, **({"dice_allocation": {"favor":favor,"drama":drama, **({"affinity": affinity} if "affinity" in choice else {})}} if choice is not None else {}),
+                        **({"luck_test": True} if spec.get("luck_test") else {}),
+                        **({"affinity": affinity_cost} if affinity_cost else {}),
+                        "components": {"attribute": attr, "skill": skill,
+                        **({"radiation": radiation_dm} if radiation_dm else {}),
                         "condition_penalty_dice": condition, **({"fear_penalty_dice": fear_penalty} if rules.get("compulsory_fear") else {}), **({"physical_location_penalties": physical} if physical else {}), "relationship": hook,
                         **({"emotional_commitment": emotional_dm, "commitment_leverage": leverage_dm} if "commitments" in pc else {}),
                         "inspiration": inspiration_dm, "emicted": emicted, "psychology": psychology, "progression": progression_dm},
