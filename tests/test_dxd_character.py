@@ -52,6 +52,29 @@ class DXDCharacterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.derive(raw, dict(body, affinity="POW"))
 
+    def test_current_human_signed_final_attributes_and_original_rolls(self):
+        raw = dict.fromkeys(c.ROLLED, 7)
+        raw.update(INT=10, KNO=9)
+        adjusted = dict(raw, INT=-5, KNO=40, FOR=-4, POW=-6)
+        body = {"stature": 50, "build": 50, "trade": "Academic",
+                "affinity": "INT", "attribute_rolls": raw, "zed_adjustment": -15}
+        p = c.derive(adjusted, body, property_rules=c.CURRENT_HUMAN_RULES)
+        self.assertEqual(p["attributes"]["ZED"], -5)
+        self.assertEqual(p["attributes"]["KNO"], 40)
+        self.assertEqual(p["affinity"], "INT")
+        self.assertEqual(p["attribute_rolls"], raw)
+        self.assertEqual(p["physical"]["gasp_limit_turns"], 1)
+        self.assertEqual(p["physical"]["sleep_limit_hours"], 10)
+        with self.assertRaises(ValueError):
+            c.derive(adjusted, body)
+        with self.assertRaises(ValueError):
+            c.derive(adjusted, dict(body, attribute_rolls=dict(raw, POW=-1)),
+                     property_rules=c.CURRENT_HUMAN_RULES)
+        with self.assertRaises(ValueError):
+            c.derive(adjusted, dict(body, affinity="KNO"), property_rules=c.CURRENT_HUMAN_RULES)
+        self.assertEqual(c.current_human_gasp_limit_turns(40), 6000)
+        self.assertEqual(c.current_human_sleep_limit_hours(40), 33)
+
     def test_physical_properties(self):
         raw = dict.fromkeys(c.ROLLED, 7)
         p = c.derive(raw, {"stature": 50, "build": 50, "trade": "Service",
