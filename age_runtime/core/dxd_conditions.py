@@ -3,8 +3,8 @@ from age_runtime.core.dxd import attribute_dm, validate_attributes
 
 def capacities(attributes):
     validate_attributes(attributes)
-    return {"endurance": 3 + attributes["FOR"],
-            "resilience": 3 + 2 * attributes["POW"] // 3,
+    return {"endurance": max(1, 3 + attributes["FOR"]),
+            "resilience": max(1, 3 + 2 * attributes["POW"] // 3),
             "recovery_rate": max(1, 3 + attribute_dm(attributes["POW"])
                                  + attribute_dm(attributes["FOR"])) + attributes["SIZ"] // 5}
 
