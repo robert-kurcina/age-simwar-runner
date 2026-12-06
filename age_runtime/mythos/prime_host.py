@@ -80,6 +80,8 @@ def provision(checkpoint, sidecar, library_path, pin):
                 edit_length INTEGER NOT NULL, edit_digest TEXT NOT NULL)""")
             from age_runtime.mythos import prime_exchange
             prime_exchange.initialize(db)
+            from age_runtime.mythos import prime_reconciliation
+            prime_reconciliation.initialize(db, state, rules, revision)
             db.execute("INSERT INTO native_prime_binding VALUES (?,?,?,?,?,?,?)",
                        (state["scenario"],revision,_source_pin(state,rules),*native._prefix(state)))
         if native.mythos.digest(native.mythos.read(checkpoint)) != revision:

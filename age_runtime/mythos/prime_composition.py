@@ -54,7 +54,7 @@ def _finish(chosen, candidates, required, target):
     return _cards(chosen)
 
 
-def semantic(records, instances, *, seed, owner, target=TARGET):
+def semantic(records, instances, *, seed, owner, target=TARGET, retain=()):
     if type(seed) is not int or type(target) is not int or target < MINIMUM or not library.nonblank(owner):
         raise ValueError("invalid full deck address")
     required = {r["id"]: _selector(r) for r in instances}
@@ -75,10 +75,27 @@ def semantic(records, instances, *, seed, owner, target=TARGET):
     # Bipartite matching over normalized text (not library ID) guarantees a
     # distinct coverage card for each instance if any such matching exists.
     matched = {}
+    retained = []
+    covered, fixed = set(), set()
+    for card in retain:
+        bindings = card['bindings']
+        if len(bindings) != 1 or bindings[0] not in options:
+            continue
+        key = bindings[0]
+        record = next((c for c in options[key] if c['id'] == card['prime']), None)
+        if record is None:
+            continue
+        norm = decks._normalized(record['text'])
+        if norm in fixed or _cards([(record,[key])])[0] != card:
+            raise ValueError('invalid retained semantic identity')
+        fixed.add(norm)
+        covered.add(key)
+        retained.append((record,[key]))
+
     def assign(key, seen):
         for c in options[key]:
             norm = decks._normalized(c["text"])
-            if norm in seen:
+            if norm in seen or norm in fixed:
                 continue
             seen.add(norm)
             if norm not in matched or assign(matched[norm][0],seen):
@@ -86,12 +103,12 @@ def semantic(records, instances, *, seed, owner, target=TARGET):
                 return True
         return False
     missing = []
-    for key in sorted(required,key=lambda k:(len(options[k]),k)):
+    for key in sorted(set(required)-covered,key=lambda k:(len(options[k]),k)):
         if not assign(key,set()):
             missing.append(key)
     if missing:
         raise ValueError("distinct coverage shortage: " + ", ".join(missing))
-    chosen = [(c,[key]) for key,c in matched.values()]
+    chosen = retained + [(c,[key]) for key,c in matched.values()]
     candidates = [(c,[key]) for key in sorted(required) for c in options[key]]
     return _finish(chosen,candidates,required,target)
 

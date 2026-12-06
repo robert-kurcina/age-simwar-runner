@@ -8,7 +8,7 @@ from age_runtime.mythos import mythos, prime_pilot, prime_composition, prime_sem
 class AuthoredSemanticPrimeTests(unittest.TestCase):
     def test_all_actual_opening_sources_covered(self):
         records = prime_semantic_library.records()
-        self.assertEqual(len(records), 428)
+        self.assertEqual(len(records), 500)
         with tempfile.TemporaryDirectory() as root:
             root = Path(root)
             db = root / "library.sqlite"

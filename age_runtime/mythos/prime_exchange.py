@@ -22,7 +22,7 @@ def initialize(db):
     db.execute("""CREATE TABLE prime_exchanges (
         exchange TEXT PRIMARY KEY, revision TEXT NOT NULL UNIQUE,
         address TEXT NOT NULL, prompt_digest TEXT NOT NULL, owners TEXT NOT NULL,
-        boundary INTEGER UNIQUE, status TEXT NOT NULL CHECK(status IN ('pending','delivered','abandoned')))""")
+        boundary INTEGER UNIQUE, fact_cursor INTEGER NOT NULL, status TEXT NOT NULL CHECK(status IN ('pending','delivered','abandoned')))""")
 
 
 def _packet(messages, preface, selections):
@@ -108,8 +108,8 @@ def prepare(checkpoint, sidecar, messages, *, exchange, participants=(), treatme
             if previous["prompt_digest"]!=pin:
                 raise ValueError("Prime exchange packet changed")
         else:
-            db.execute("INSERT INTO prime_exchanges VALUES (?,?,?,?,?,?,'pending')",
-                       (exchange,revision,address,pin,lib.canonical(owners),boundary))
+            db.execute("INSERT INTO prime_exchanges VALUES (?,?,?,?,?,?,?,'pending')",
+                       (exchange,revision,address,pin,lib.canonical(owners),boundary,len(native._facts(state))))
         return {"exchange":exchange,"revision":revision,"packet":packet,
                 "prompt_digest":pin,"receipts":receipts}
 
