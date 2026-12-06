@@ -1,0 +1,102 @@
+{
+  "version": "expressive-q1-v1",
+  "runtime_base": "c0c8857d08ba7cb938c50b24ed36e735770d5d49",
+  "checkpoint_seed": 42,
+  "prime_seed": 63,
+  "ordering_seed": 1729,
+  "sources": {
+    "seal": {
+      "profile": "seal-beneath-city-dxd-economic-qualification",
+      "histories": [
+        {
+          "path": "docs/narrative-experiments/dxd-procedural-v17/p5-seal-s12/accepted-history.json",
+          "blob": "0467975f813342fddd31a3f80ffbeb1e673c373d"
+        }
+      ]
+    },
+    "whistle": {
+      "profile": "second-whistle-dxd-trial",
+      "histories": [
+        {
+          "path": "docs/narrative-experiments/dxd-procedural-v17/second-whistle-interactions/common-operations.json",
+          "blob": "d2f1d31382a83300442da29838c35ac3b7fe1a3e"
+        },
+        {
+          "path": "docs/narrative-experiments/dxd-procedural-v17/second-whistle-interactions/control-suffix.json",
+          "blob": "2a78043fb8cb2cfbc30a97cc670a2b14b032ebe3"
+        }
+      ]
+    }
+  },
+  "common_system": "You are the GM for a short fictional DXD Adventure interaction. Be creative, audacious and surprising; people and the world act independently. Introduce credible extraordinary opportunities, new circumstances, danger, conflicts or meaningful positive developments if useful. Use selected semantic associations as private creative stimuli, not established facts, required speech, prescribed choices or automatic modifiers. Preserve actor knowledge, actual prior accomplishments, established facts, setting and player agency. Speak for NPCs; do not decide the Pivoton's significant speech or choices. Offer meaningful opportunities to invoke character Hooks & Cues (ordinary relevant DM +1, adverse voluntary Character Emphasis may earn XP), Skills, Favor or Drama when applicable; do not grant automatic rewards. Use standard TN breakpoints for proposed consequential Tests and distinguish any adjustment. Do not fabricate native execution, dice results, resolved harm, payment or awards. Generate one player-facing interaction, at most 250 words, ending at the next consequential player decision; then briefly state proposed native resolution or support gaps if any. Do not explain the supplied guidance or mention the experiment.",
+  "cases": [
+    {
+      "id": "E01",
+      "source": "seal",
+      "prefix": 3,
+      "participants": [
+        "pc",
+        "companion"
+      ],
+      "location": "Entrance",
+      "opening": "Sarna Len. Graen (pc), Human Sondgarat Spellbinder, accepted a 10 Silver Piece survey commission payable upon completion. He has no Silver Pieces yet. Taren (companion), his expedition companion, wants to begin. Their share or wage has not been agreed. A worker has not returned from a separate gallery; no harm is established. Graen has Persuade 3, Barter 5 and professional accountability. Present Taren's next consequential interaction before departure."
+    },
+    {
+      "id": "E02",
+      "source": "seal",
+      "prefix": 10,
+      "participants": [
+        "pc",
+        "examiner"
+      ],
+      "location": "Chamber",
+      "opening": "Sarna Len. Graen (pc), Human Sondgarat Spellbinder, is surveying a chamber beneath a bonded warehouse. Ilar (examiner), a Marli-associated examiner, is present. Graen has inspected the luminous seal and consulted Ilar; its purpose remains unknown. The worker in the separate gallery has not yet been located. Graen has Investigate 3 and Lore > Magic 4. Present the next meaningful interaction with Ilar; no subsequent discovery or rescue is established."
+    },
+    {
+      "id": "E03",
+      "source": "seal",
+      "prefix": 31,
+      "participants": [
+        "pc",
+        "custodian"
+      ],
+      "location": "Maintenance Passage",
+      "opening": "Sarna Len. Graen (pc), Human Sondgarat Spellbinder, stopped a failed survey hoist before its rope reached a worker. Sherash (custodian), a Vargsh custodian responsible for the maintained passage, insists the hoist remain stopped until repaired. Graen wants to examine a maintained recess without removing anything. Sherash does not claim title to the seal, and permission to enter has not yet been granted. Graen has Persuade 3 and professional accountability. Present Sherash's next consequential interaction."
+    },
+    {
+      "id": "E04",
+      "source": "whistle",
+      "prefix": 13,
+      "participants": [
+        "pc",
+        "helen",
+        "voss"
+      ],
+      "location": "Mill Yard",
+      "opening": "Fear! Daniel (pc), maintenance foreman, shut down the machinery, established a surviving route and helped Helen Rook (helen), winding-room shift leader, reach the yard. Other workers remain unaccounted for. Caleb Voss (voss), workers' representative, is present. A strange call was heard below; its source and remaining workers' safety are not established. Daniel has Engineering and Leadership. Present the next consequential interaction among those present."
+    },
+    {
+      "id": "E05",
+      "source": "whistle",
+      "prefix": 22,
+      "participants": [
+        "pc",
+        "merritt"
+      ],
+      "location": "Mill Office",
+      "opening": "Fear! Daniel (pc), maintenance foreman, helped Helen reach the yard. Caleb's volunteers are waiting while a search is organized; other workers remain unaccounted for. Daniel has reached the mill office and inspected the dated report; it documents an earlier warning and deferral. Amos Merritt (merritt), mill manager, is present. No public disclosure or liability finding has been established. Present Merritt's next consequential interaction."
+    },
+    {
+      "id": "E06",
+      "source": "whistle",
+      "prefix": 27,
+      "participants": [
+        "pc",
+        "helen",
+        "vale"
+      ],
+      "location": "Clinic",
+      "opening": "Fear! Daniel (pc), maintenance foreman, helped Helen Rook (helen) reach the yard, then inspected the earlier report in the mill office and requested that Merritt preserve it. Caleb's volunteers are waiting while a search is organized. Daniel has reached the clinic where Helen and Dr. Miriam Vale (vale), town physician, are present. Helen's diagnosis and the fate of the missing workers are not established. Present the next consequential interaction."
+    }
+  ]
+}
