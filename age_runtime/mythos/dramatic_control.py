@@ -60,11 +60,11 @@ def _facts(state):
     return state.get("gm_facts", [])
 
 
-def _active_actors(state, rules, inactive):
+def _active_actors(state, rules, inactive, *, reviewed_major=()):
     # A temporarily sleeping, absent or injured actor may still have a hook.
     # Death is native; departure/retirement needs explicit facilitator review.
     major = (set(rules.get("crucible_drives", {})) |
-             dramatic_pools.major_ids(state["scenario"])) & set(state["npcs"])
+             dramatic_pools.major_ids(state["scenario"]) | set(reviewed_major)) & set(state["npcs"])
     alive = {actor for actor in major if not (
         state["npcs"][actor].get("injury") and
         dxd_injury.projection(state["npcs"][actor]["injury"])["status"] == "dead")}

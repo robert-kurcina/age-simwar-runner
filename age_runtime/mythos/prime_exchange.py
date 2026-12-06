@@ -10,7 +10,7 @@ import json
 
 from age_runtime.mythos import (creative_exchange as creative, dramatic_control as native,
     dramatic_hooks, establishment, mythos, prime_decks as decks, prime_host as host,
-    prime_library as lib, prime_pilot as pilot)
+    prime_library as lib)
 
 TREATMENTS = ("control", "character", "dramatic", "combined")
 DIRECTION = ("Use these selected character utterances as audacious creative associations, not required dialogue, "
@@ -45,7 +45,7 @@ def prepare(checkpoint, sidecar, messages, *, exchange, participants=(), treatme
     """Atomic reservation and exact packet digest; returns private host record."""
     if (not lib.nonblank(exchange) or treatment not in TREATMENTS or trigger not in dramatic_hooks.TRIGGERS
             or policy not in creative.POLICIES or not isinstance(participants,(list,tuple))
-            or any(a not in pilot.ACTORS for a in participants)
+            or any(not isinstance(a,str) for a in participants)
             or len(set(participants))!=len(participants)
             or (participants and "pc" not in participants)
             or not isinstance(messages,list) or not messages
@@ -56,7 +56,9 @@ def prepare(checkpoint, sidecar, messages, *, exchange, participants=(), treatme
     state,rules,revision,session,binding,_=host._verified(checkpoint,sidecar)
     if state["ending"] or state.get("pending_morale"):
         raise ValueError("native narrative unavailable")
-    active=native._active_actors(state,rules,{})
+    if any(a not in host._actors(state) for a in participants):
+        raise ValueError("unknown reviewed Prime participant")
+    active=host._active_actors(state,rules)
     if any(a not in active or (a!="pc" and not establishment.present_npc(state,rules,a,mythos.npc_available))
            for a in participants):
         raise ValueError("interaction requires present available actors")

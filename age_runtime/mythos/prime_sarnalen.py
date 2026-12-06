@@ -1,8 +1,4 @@
-"""PD7a: separate reviewed Seal source inventory and Graen composition.
-
-Not yet admitted to live prime_host. No new ancestry physiology, spells,
-mechanical permissions, or fabricated Major NPC properties.
-"""
+"""Reviewed Seal source inventory and composition; no new mechanical authority."""
 import copy
 import json
 from pathlib import Path
@@ -29,7 +25,11 @@ def opening(checkpoint):
     state,rules,revision = native._snapshot(checkpoint)
     if state["scenario"] != PROFILE or state["history"] or state["ending"]:
         raise ValueError("fresh reviewed Seal opening required")
-    if set(state["character_profiles"]) != set(ACTORS):
+    return {"revision":revision,"actors":_structured_instances(state,rules),"scenario":copy.deepcopy(SCENARIO)}
+
+
+def _structured_instances(state,rules):
+    if state["scenario"] != PROFILE or set(state["character_profiles"]) != set(ACTORS):
         raise ValueError("Seal roster changed")
     data=registry.load()
     rows={}
@@ -67,7 +67,7 @@ def opening(checkpoint):
                    "locator":"utilities.spells:"+name,"visibility":"host-reviewed",
                    "catalog_candidates":[],"target":None})
     prime_affordances.validate_profile(SCENARIO)
-    return {"revision":revision,"actors":rows,"scenario":copy.deepcopy(SCENARIO)}
+    return rows
 
 
 def records():
@@ -171,13 +171,30 @@ def dramatic_records():
     return result
 
 
+def source_instances(state,rules):
+    """Reviewed live snapshot; no inference of new story assignments."""
+    structured=_structured_instances(state,rules)
+    actual=roster_instances(state,rules)
+    actual["pc"]=structured["pc"]["instances"]
+    return actual
+
+
+def host_opening(checkpoint):
+    manifest=opening(checkpoint)
+    state,rules,revision=native._snapshot(checkpoint)
+    if revision!=manifest["revision"]:
+        raise ValueError("Seal opening changed")
+    actual=source_instances(state,rules)
+    manifest["actors"]={actor:{"instances":rows} for actor,rows in actual.items()}
+    return manifest
+
+
 def compose_roster(checkpoint):
     manifest=opening(checkpoint)
     state,rules,revision=native._snapshot(checkpoint)
     if revision!=manifest["revision"]:
         raise ValueError("Seal opening changed")
-    actual=roster_instances(state,rules)
-    actual["pc"]=manifest["actors"]["pc"]["instances"]
+    actual=source_instances(state,rules)
     library=roster_records()+dramatic_records()
     cards={actor:comp.semantic(library,rows,seed=state["seed"],owner=actor)
            for actor,rows in actual.items()}

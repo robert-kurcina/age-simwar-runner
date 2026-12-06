@@ -36,7 +36,7 @@ def reconcile(checkpoint, sidecar, library_path, *, revision, raw_pin, basis, re
     """Atomically reconcile changed sources without discarding valid cards.
 
     Retire is an optional mapping actor -> {opening assignment instance ID:
-    reviewed reason}. Retirement is monotonic for this pilot. No free-form
+    reviewed reason}. Retirement is monotonic for the reviewed profile. No free-form
     source addition or scenario capability expansion. All owners pass
     coverage/minimum gates before the native binding advances.
     """
@@ -56,7 +56,7 @@ def reconcile(checkpoint, sidecar, library_path, *, revision, raw_pin, basis, re
         for actor, items in (retire or {}).items():
             if actor not in sources or not isinstance(items,dict):
                 raise ValueError("invalid reviewed assignment retirement")
-            allowed={row["id"] for row in sources[actor] if row["family"] in ("secret","lure")}
+            allowed={row["id"] for row in sources[actor] if row["family"] in ("secret","lure","story_secret")}
             dest=retired.setdefault(actor,{})
             for key,reason in items.items():
                 if key not in allowed or not lib.nonblank(reason) or len(reason)>600:
