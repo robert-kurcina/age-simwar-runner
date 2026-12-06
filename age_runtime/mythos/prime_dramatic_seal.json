@@ -1,0 +1,1882 @@
+{
+  "version": 1,
+  "provenance": "Seal prospective scope; story a735d931a4592f8d7dd18a3ef6819d6afd9c172c; rules aeeb97c67dbe72aa2cf6f75e2d7f7c4e483262e1; v16 Corom review only as constraints; no assumed new spell or location authority.",
+  "cards": [
+    {
+      "id": "dramatic:seal:masonry:01",
+      "text": "A stone pier cracks!",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:masonry:02",
+      "text": "The stair gives way.",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:masonry:03",
+      "text": "A buried arch is uncovered.",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:masonry:04",
+      "text": "The floor slopes toward a newly opened gap.",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:masonry:05",
+      "text": "A shower of dust falls from the vault.",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:masonry:06",
+      "text": "An old door drops from its hinges.",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:masonry:07",
+      "text": "Water seeps through a fresh fracture.",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:masonry:08",
+      "text": "A hidden recess opens behind loose stones.",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:masonry:09",
+      "text": "A heavy block slides out of place.",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:masonry:10",
+      "text": "A forgotten stair descends farther.",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:masonry:11",
+      "text": "The passage fills with grit.",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:masonry:12",
+      "text": "A stone slab rings when struck.",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:masonry:13",
+      "text": "The wall bears fresh chisel marks.",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:masonry:14",
+      "text": "A beam of daylight penetrates the chamber.",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:masonry:15",
+      "text": "A gallery railing comes loose.",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:masonry:16",
+      "text": "An old support bears a new load.",
+      "tags": [
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:01",
+      "text": "A second inscription is uncovered.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:02",
+      "text": "A sealed jar lies beneath a displaced slab.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:03",
+      "text": "A fragment fits a previously missing edge.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:04",
+      "text": "A survey mark matches an older drawing.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:05",
+      "text": "A child's handprint is found in the mortar.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:06",
+      "text": "An unfamiliar maker's mark appears.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:07",
+      "text": "A hidden compartment contains a carefully wrapped object.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:08",
+      "text": "An old map shows a passage omitted from the survey.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:09",
+      "text": "A second set of tool marks crosses the first.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:10",
+      "text": "A coin lies embedded in a repair.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:11",
+      "text": "Two inscriptions use different scripts.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:12",
+      "text": "A witness recognizes a mark from another building.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:13",
+      "text": "A concealed step is found beneath debris.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:14",
+      "text": "A set of measurements contradicts the drawing.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:15",
+      "text": "A damaged tablet can be read from the other side.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:16",
+      "text": "An ancient fitting remains intact.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:17",
+      "text": "An unexpected cavity answers a tap.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:discovery:18",
+      "text": "A broken piece bears an unfinished inscription.",
+      "tags": [
+        "theme:discovery",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical",
+          "worked_masonry"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:01",
+      "text": "A luminous inscription changes its pattern.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:02",
+      "text": "An unfamiliar object emits a steady magical glow.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:03",
+      "text": "An examiner declares the working unfamiliar.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:04",
+      "text": "A magical examination reveals an unexpected second effect.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:05",
+      "text": "A spellcaster refuses to attempt a dangerous working.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:06",
+      "text": "A Magickal effect ends abruptly!",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:07",
+      "text": "An old working becomes perceptible.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:08",
+      "text": "A magical examination contradicts the expected account.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:09",
+      "text": "A spellcaster requests help with an unfamiliar effect.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:10",
+      "text": "An inscription contains a recognizable magical notation.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:11",
+      "text": "A magical aura is discovered on an otherwise ordinary object.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:12",
+      "text": "A working remains active after its apparent source is removed.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:13",
+      "text": "A witness recognizes the form of a magical inscription.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:14",
+      "text": "A spellcaster abandons a working before completing it.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:15",
+      "text": "Two examiners dispute the nature of a magical effect.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:magick:16",
+      "text": "A magical light illuminates a previously unseen detail.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "setting:sarna_len",
+        "theme:discovery"
+      ],
+      "requires": [
+        [
+          "magick"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:01",
+      "text": "A second commission is offered.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:02",
+      "text": "A guild examiner arrives unannounced.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:03",
+      "text": "A disputed survey is requested for review.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:04",
+      "text": "The clerk produces a corrected commission.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:05",
+      "text": "An apprentice volunteers to copy the record.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:06",
+      "text": "The survey fee is placed in escrow.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:07",
+      "text": "A guild representative asks for a public demonstration.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:08",
+      "text": "A rival surveyor arrives with a competing drawing.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:09",
+      "text": "A sponsor offers to fund further examination.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:10",
+      "text": "An unsigned inventory appears.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:11",
+      "text": "The guild offers access to another archive.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:12",
+      "text": "A commission is withdrawn.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:13",
+      "text": "An examiner brings a specialist's letter.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:14",
+      "text": "The survey is publicly commended.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:15",
+      "text": "An unexpected witness offers to certify the record.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:guild:16",
+      "text": "A messenger brings a new deadline.",
+      "tags": [
+        "institution:guild",
+        "theme:professional_opportunity"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:01",
+      "text": "A claimant produces an older document.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:02",
+      "text": "A rival offers to share the discovery.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:03",
+      "text": "A witness withdraws a claim.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:04",
+      "text": "Two parties demand the same object.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:05",
+      "text": "A purchaser increases the offer.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:06",
+      "text": "A claimant agrees to a witnessed inventory.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:07",
+      "text": "An apparent ally makes a separate bargain.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:08",
+      "text": "A previously unknown owner comes forward.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:09",
+      "text": "A disputed object is offered as collateral.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:10",
+      "text": "A rival publicly challenges the survey.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:11",
+      "text": "An accusation of theft is made!",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:12",
+      "text": "A signed agreement proves incomplete.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:13",
+      "text": "A witness identifies the wrong claimant.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:14",
+      "text": "A custodian refuses a request to remove an object.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:15",
+      "text": "A claimant offers a valuable concession.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:16",
+      "text": "An auction is announced.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:17",
+      "text": "A rival returns a disputed object.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:claims:18",
+      "text": "Someone offers to arbitrate the disagreement.",
+      "tags": [
+        "theme:competing_claims"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:01",
+      "text": "A crowd gathers at the warehouse.",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:02",
+      "text": "A messenger falls in the street.",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:03",
+      "text": "An argument spills through the doorway.",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:04",
+      "text": "A market stall collapses.",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:05",
+      "text": "A cart blocks the entrance.",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:06",
+      "text": "A fire breaks out nearby!",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:07",
+      "text": "A shopkeeper calls for help.",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:08",
+      "text": "A procession halts outside.",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:09",
+      "text": "A child returns a lost purse.",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:10",
+      "text": "A dispute over wages erupts.",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:11",
+      "text": "A group of workers asks for assistance.",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:12",
+      "text": "A gate is closed without warning.",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:13",
+      "text": "A merchant recognizes a visitor.",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:14",
+      "text": "An injured person arrives at the entrance.",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:15",
+      "text": "The warehouse keeper changes the terms of access.",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:urban:16",
+      "text": "A stranger offers directions to an old archive.",
+      "tags": [
+        "environment:urban"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:01",
+      "text": "A master artisan offers an apprenticeship.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:02",
+      "text": "A rival proposes a joint undertaking.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:03",
+      "text": "A stranger offers a generous reward.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:04",
+      "text": "An unexpected patron requests an interview.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:05",
+      "text": "A collector presents a gift.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:06",
+      "text": "A useful tool is offered on loan.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:07",
+      "text": "An invitation to a banquet arrives.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:08",
+      "text": "An old debt is forgiven.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:09",
+      "text": "A companion receives public recognition.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:10",
+      "text": "A scholar offers to share their notes.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:11",
+      "text": "A worker volunteers for a difficult task.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:12",
+      "text": "A new source of funding becomes available.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:13",
+      "text": "A familiar name is recommended for a commission.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:14",
+      "text": "An expert offers a second opinion without charge.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:15",
+      "text": "A successful examination attracts a new client.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:opportunity:16",
+      "text": "Someone offers a safe place to rest.",
+      "tags": [
+        "theme:professional_opportunity",
+        "genre:heroic_science_fantasy"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:01",
+      "text": "A person bursts into laughter.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:02",
+      "text": "Two estranged friends reconcile.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:03",
+      "text": "An apology is accepted.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:04",
+      "text": "A stranger refuses a reward.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:05",
+      "text": "Someone begins to sing.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:06",
+      "text": "A person admits a mistake in public.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:07",
+      "text": "A delighted child presents a gift.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:08",
+      "text": "An old acquaintance appears unexpectedly.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:09",
+      "text": "A companion proposes a toast.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:10",
+      "text": "A witness breaks into tears.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:11",
+      "text": "A long-awaited letter arrives.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:12",
+      "text": "A family offers a meal.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:13",
+      "text": "An argument ends in a handshake.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:14",
+      "text": "Someone asks for help with a private matter.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:15",
+      "text": "A traveler returns a borrowed possession.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:human:16",
+      "text": "A generous offer is made without conditions.",
+      "tags": [],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:01",
+      "text": "A lamp goes out!",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:02",
+      "text": "Someone calls for help beyond the arch.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:03",
+      "text": "A rope snaps.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:04",
+      "text": "A person slips from a ledge.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:05",
+      "text": "A heavy load swings out of control.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:06",
+      "text": "A passage is unexpectedly blocked.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:07",
+      "text": "A wounded person emerges from the darkness.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:08",
+      "text": "A trapped worker answers a call.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:09",
+      "text": "A companion loses their footing.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:10",
+      "text": "A sack spills its contents down a stair.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:11",
+      "text": "Water begins rising in a low recess.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:12",
+      "text": "A second group enters without warning.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:13",
+      "text": "Someone drops a precious object.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:14",
+      "text": "A loose ladder falls.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:15",
+      "text": "A door jams behind the party.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    },
+    {
+      "id": "dramatic:seal:danger:16",
+      "text": "A voice warns of falling stone.",
+      "tags": [
+        "genre:heroic_science_fantasy",
+        "environment:subterranean"
+      ],
+      "requires": [
+        [
+          "ordinary_physical"
+        ]
+      ]
+    }
+  ]
+}
