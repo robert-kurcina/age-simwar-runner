@@ -1,0 +1,60 @@
+[
+  {
+    "narrative": {
+      "kind": "open",
+      "id": "rescue",
+      "label": "Find Helen and give her a way out"
+    }
+  },
+  "arrange_shutdown",
+  "move:Winding Room Ruins",
+  {
+    "proposal": {
+      "action": "survey_lower_access",
+      "dice": {
+        "favor": 1,
+        "drama": 0
+      }
+    }
+  },
+  "move:Lower Platform",
+  "observe_lower",
+  {
+    "establish": {
+      "gm_fact": {
+        "id": "fact:helen-exit",
+        "description": "Daniel has personally shown Helen the surviving route to the yard via the winding room ruins. She agrees to leave by that route. Other workers have not been accounted for.",
+        "location": "Lower Platform",
+        "known_by": [
+          "pc",
+          "helen"
+        ],
+        "basis": "Exploratory facilitator-established local circumstance"
+      }
+    }
+  },
+  {
+    "establish": {
+      "npc_travel": {
+        "npc": "helen",
+        "destination": "Mill Yard",
+        "basis": "Helen chooses the personally shown exit.",
+        "route_fact": "fact:helen-exit",
+        "route_nodes": [
+          "Lower Platform",
+          "Winding Room Ruins",
+          "Mill Yard"
+        ]
+      }
+    }
+  },
+  "move:Winding Room Ruins",
+  "move:Mill Yard",
+  "wait:10",
+  {
+    "narrative": {
+      "kind": "complete",
+      "id": "rescue"
+    }
+  }
+]
