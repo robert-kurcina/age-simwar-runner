@@ -5,7 +5,8 @@ import json
 import random
 from pathlib import Path
 
-from age_runtime.mythos import character_primes, dramatic_control, establishment, expressive_primes, mythos
+from age_runtime.mythos import (character_primes, contextual_primes, dramatic_control,
+                                establishment, expressive_primes, mythos)
 
 VERSION = "interaction-primes-v1"
 DIRECTION = ("Use these private character associations as creative stimuli. They are not required "
@@ -87,7 +88,8 @@ class InteractionPrimes:
                 or not isinstance(participants, (list, tuple))
                 or any(not isinstance(a, str) or not a for a in participants)
                 or len(set(participants)) != len(participants)
-                or not isinstance(reviewed, (list, tuple)) or mode not in expressive_primes.MODES):
+                or not isinstance(reviewed, (list, tuple))
+                or mode not in expressive_primes.MODES + contextual_primes.MODES):
             raise ValueError("invalid host interaction prime address")
         self._path = Path(checkpoint)
         state, rules, self._revision = dramatic_control._snapshot(self._path)
@@ -114,12 +116,19 @@ class InteractionPrimes:
             if selection is not None:
                 if mode != "legacy":
                     selection["expressions"] = expressive_primes.expand(selection, pool[selection["source"]])
+                if mode in contextual_primes.MODES:
+                    rows = contextual_primes.expand(
+                        selection, state.get("character_profiles", {}).get(actor, {}))
+                    if rows:
+                        selection["expressions"] = [text for role, text in rows]
+                        selection["expression_roles"] = [role for role, text in rows]
                 draws.append(selection)
         self._receipt = {"version": VERSION, "seed": seed, "exchange": exchange,
                          "revision": self._revision, "candidate_counts": counts, "selections": draws}
         if mode != "legacy":
-            self._receipt.update(version=expressive_primes.VERSION, mode=mode)
-        if mode == "combined" and participants:
+            version = contextual_primes.VERSION if mode in contextual_primes.MODES else expressive_primes.VERSION
+            self._receipt.update(version=version, mode=mode)
+        if mode in ("combined", "contextual-combined") and participants:
             self._receipt["situational"] = expressive_primes.situational(
                 _rng(seed, exchange, "", "situational-v2"))
 
@@ -130,8 +139,12 @@ class InteractionPrimes:
         result = {"direction": DIRECTION,
                   "associations": [{"actor": d["actor"], "text": d["text"],
                                     **({"toward": d["target"]} if d["target"] else {}),
-                                    **({"expressions": list(d["expressions"])} if "expressions" in d else {})}
+                                    **({"expressions": list(d["expressions"])} if "expressions" in d else {}),
+                                    **({"expression_roles": list(d["expression_roles"])}
+                                       if "expression_roles" in d else {})}
                                    for d in self._receipt["selections"]]}
+        if self._receipt["version"] == contextual_primes.VERSION:
+            result["direction"] += " " + contextual_primes.DIRECTION
         if "situational" in self._receipt:
             result["situational"] = self._receipt["situational"]["text"]
         return result
