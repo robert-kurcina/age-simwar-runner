@@ -160,6 +160,32 @@ class DXDCharacterTests(unittest.TestCase):
             c.derive(raw, dict(legacy, zed_purchased_increase=1), affinity_optional=True)
         self.assertEqual(c.derive(raw, legacy, affinity_optional=True), before)
 
+    def test_current_zed_initialization_preserves_legacy_scenario(self):
+        story, rules = mythos.load("boothbay")
+        baseline = mythos._initial("boothbay", 42, story, rules)
+        revised = copy.deepcopy(rules)
+        cfg = revised["dxd"]
+        body = cfg["body_profiles"]["pc"]
+        body.pop("zed_adjustment", None)
+        background = cfg["character_profiles"]["pc"]["background"]
+        group = background.get("age_group", "Adult")
+        critical = c.CRITICAL[body["trade"]]
+        rolls = body["attribute_rolls"]
+        affinity = max(critical, key=rolls.__getitem__)
+        body.update(zed_rules=c.CURRENT_ZED_RULES, age_group=group,
+                    property_rules=c.CURRENT_HUMAN_RULES, affinity=affinity,
+                    zed_purchased_increase=1)
+        state = mythos._initial("boothbay", 42, story, revised)
+        expected = rolls[affinity] + c.ZED_AGE_MODIFIERS[group] + 1
+        self.assertEqual(state["dxd"]["attributes"]["ZED"], expected)
+        self.assertEqual(state["dxd"]["body"]["zed_provenance"]["purchased_increase"], 1)
+        self.assertEqual(state["dxd"]["body"]["affinity"], affinity)
+        self.assertNotEqual(state["source"], baseline["source"])
+        self.assertEqual(mythos._initial("boothbay", 42, story, rules), baseline)
+        background["age_group"] = "Infant" if group != "Infant" else "Adult"
+        with self.assertRaisesRegex(ValueError, "Age Group/body mismatch"):
+            c.validate_profile_bindings(cfg)
+
     def test_physical_properties(self):
         raw = dict.fromkeys(c.ROLLED, 7)
         p = c.derive(raw, {"stature": 50, "build": 50, "trade": "Service",
