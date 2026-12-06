@@ -200,8 +200,6 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
         from age_runtime.mythos import native_items
         scene_view["capability_book"]["held_magic_items"] = native_items.project(state, establishment.local_entities(state))
         scene_view["magic_rads"] = magic["rads"]
-    if dxd_zed.enabled(state["dxd"]):
-        scene_view["rads"] = dxd_zed.rads(state["dxd"])
         from age_runtime.mythos import native_identify
         scene_view["magical_identifications"] = native_identify.public_projection(state)
         from age_runtime.mythos import native_float
@@ -219,6 +217,8 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
             {"kind": "activate_radiance", "object": oid}
             for oid in establishment.local_entities(state)
             if native_items.available(state, rules, oid, establishment.local_entities)]
+    if dxd_zed.enabled(state["dxd"]):
+        scene_view["rads"] = dxd_zed.rads(state["dxd"])
     if rules.get("epistemic_shock"):
         from age_runtime.mythos import epistemic_shock
         temporary = epistemic_shock.status(state)
