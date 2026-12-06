@@ -14,12 +14,34 @@ from pathlib import Path
 
 from age_runtime.mythos import (dramatic_control as native, prime_bindings,
                                 prime_composition as comp, prime_decks as decks,
-                                prime_library as lib, prime_pilot as pilot)
+                                prime_library as lib, prime_pilot as pilot,
+                                prime_sarnalen as seal)
 
 SCENARIO = "scenario"
 
 
+def _profile(state):
+    profiles={pilot.PROFILE:pilot,seal.PROFILE:seal}
+    if state["scenario"] not in profiles:
+        raise ValueError("unsupported reviewed Prime profile")
+    return profiles[state["scenario"]]
+
+
+def _actors(state):
+    return _profile(state).ACTORS
+
+
+def _active_actors(state,rules):
+    # The Seal's reviewed story roster is not a Fear dramatic pool.
+    extra=set(seal.ACTORS)-{"pc"} if _profile(state) is seal else set()
+    return native._active_actors(state,rules,{},reviewed_major=extra)
+
+
 def _sources(state, rules):
+    profile=_profile(state)
+    if profile is seal:
+        return seal.source_instances(state,rules)
+    # Preserve existing Second Whistle raw source pins exactly.
     return {actor: prime_bindings.instances(state, rules, actor)
             for actor in pilot.ACTORS}
 
@@ -53,9 +75,10 @@ def _verified(checkpoint, sidecar, *, exact=True):
 
 
 def provision(checkpoint, sidecar, library_path, pin):
-    """Compose all six full decks before publishing any session database."""
-    manifest = pilot.opening(checkpoint)
+    """Compose every reviewed full deck before publishing a session database."""
     state, rules, revision = native._snapshot(checkpoint)
+    profile=_profile(state)
+    manifest = seal.host_opening(checkpoint) if profile is seal else pilot.opening(checkpoint)
     if manifest["revision"] != revision:
         raise ValueError("native checkpoint changed during admission")
     session = native._identity(checkpoint, state)
@@ -117,9 +140,9 @@ def reserve(checkpoint, sidecar, owner, exchange):
     state,rules,revision,session,row,_ = _verified(checkpoint,sidecar)
     if state["ending"] or state.get("pending_morale"):
         raise ValueError("native narrative unavailable")
-    if owner not in (*pilot.ACTORS, SCENARIO):
+    if owner not in (*_actors(state), SCENARIO):
         raise ValueError("unknown pilot owner")
-    if owner not in native._active_actors(state,rules,{}) and owner != SCENARIO:
+    if owner not in _active_actors(state,rules) and owner != SCENARIO:
         raise ValueError("inactive pilot owner")
     return decks.reserve(sidecar,session,owner,exchange,revision)
 
