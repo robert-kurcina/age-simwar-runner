@@ -1,6 +1,6 @@
 # Narrative v48 — restore experience-first development
 
-**CONTROLLING Narrative v51 amendment (2026-12-07):** [Adversarial GM and expanded GM Oath](narrative-v50-adversarial-gm.md#v51--n483a-executed-baseline-a-2026-12-07) owns active N48.3 sequencing. N48.3a (A, existing GM) completed on verified native runtime: three autonomous Spotlights, 13 history entries, four turns, four Prime dispositions, verified replay. **NEXT N48.3b (B, expanded Oath)** from the same paired opening, then C (Cooperative/Adversarial contributions and Director), review and conditional N48.4. Preserve A, Seal and all historical controls. Same-context exploratory scope; no runtime changes or independent acceptance claim. Older Narrative NEXT labels superseded; other tracks unchanged.
+**CONTROLLING Narrative v52 amendment (2026-12-07):** [Adversarial GM and expanded GM Oath](narrative-v50-adversarial-gm.md#v52--n483b-executed-expanded-oath-b-2026-12-07) owns active N48.3 sequencing. A/B completed, each three autonomous Spotlights and four matching selected Prime cards; corrected A ledger one Test, B four Tests, B Stress 5/Fatigue 1. Both replay verified. **NEXT N48.3c (C, Cooperative/Adversarial contributions and Director)** on the original paired opening, then comparative review and conditional extension. Capture actual Test ledgers and explicit player resource allocation; preserve A/B/Seal and historical controls. Same-context exploratory scope, no independent acceptance or runtime change; other tracks unchanged.
 
 ## Author direction and scope
 
