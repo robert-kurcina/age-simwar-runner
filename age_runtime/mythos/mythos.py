@@ -2090,6 +2090,13 @@ def gm_context(state, *, compact=False):
                                       compact=compact)
     from age_runtime.mythos import fictional_scope
     packet["referee"]["fictional_scope"] = fictional_scope.GUIDANCE
+    if compact:
+        packet["history_scope"]["guidance"] = (
+            "Counts describe entries trimmed from direct GM history collections relative to the "
+            "noncompact GM packet, not all history absent from this packet. Some records may "
+            "also appear in contextual memory or the player surface. Both modes have bounded "
+            "views; retrieve relevant older material through scoped Memory Book or full GM context."
+        )
     if compact and not state["ending"]:
         from age_runtime.mythos import narrative_memory
         public = projections.player_view(state, rules, legal, npc_available,
@@ -2100,6 +2107,11 @@ def gm_context(state, *, compact=False):
     if rules.get("narrative_establishment"):
         from age_runtime.mythos import gm_facts
         packet["referee"]["gm_facts"] = gm_facts.context(state, compact=compact)
+        if compact:
+            # This collection is added after compact_history has run.
+            omitted = len(state.get("gm_facts", [])) - len(packet["referee"]["gm_facts"])
+            if omitted:
+                packet["history_scope"]["omitted_counts"]["gm_facts"] = omitted
         packet["referee"]["gm_fact_authority"] = (
             "Use establish gm_fact to record new descriptive world truth: id fact:..., location or null, "
             "description, basis, known_by actor IDs (empty means GM only), optional supersedes current fact ID. "
