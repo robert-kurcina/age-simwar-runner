@@ -1,5 +1,7 @@
 # v46 — agree on the model, then optimize information retrieval
 
+**Status update:** v47 records selected model and operational resource envelope; see [native Qwen qualification](narrative-v47-native-qwen-qualification.md). Preserve this document as the selection rationale. O1 remains queued until the bounded native evidence is reviewed.
+
 ## Sequence and decision gate
 
 1. Complete model qualification and agree with the author on the primary local LLM/LRM and operating envelope.
