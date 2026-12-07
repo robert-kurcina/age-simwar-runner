@@ -67,6 +67,13 @@ Use recorded descriptive NPC motives and secrets to shape speech and action, but
 
 If a legitimate native effect is not exposed by the active profile, retain the creative circumstance, use a supported appropriate approach where possible, and record the specific mechanical limitation. Do not silently invent an award or conclude that the Property has no narrative use. Existing approved source assignments, deck composition and delivery policies are unchanged. This guidance clarifies use of existing affordances, not the experimental GM Oath or dramatic intervention policy.
 
+## Compact projection and scoped recall
+
+The compact GM packet bounds selected direct history collections and adds contextual memory; it is not necessarily shorter than the noncompact packet. The private `history_scope.omitted_counts` reports trimming of those direct collections relative to the noncompact GM packet, including `gm_facts` when nonzero. It does not count every record absent from the entire prompt: contextual recall or the player surface may already contain another representation, and both modes contain other bounded views. An empty count does not prove exhaustive context.
+
+Retrieve missing consequential material when its relevance emerges. For established GM Facts use Memory Book kind `gm_fact`, GM scope with an ID or literal text query, optionally filtered by knowledgeable actor. GM scope with an actor filter is still private referee material, not an actor-safe export. For player-facing recall use player scope and a known-description query. Preserve prior actor-known facts where a successor has not been disclosed; a hidden correction does not change what the Pivoton knows. Review actual retrieval results, scope and result limits rather than assume absence proves nonexistence. Use the full GM packet or additional targeted lookup where appropriate. Do not enlarge every packet, repeat irrelevant history or create another store to compensate for a diagnostic count.
+
+
 ## General GM fact continuity
 
 Use the revision-bound establishment operations gm_fact (id fact:..., location or null, description, basis, known_by actor IDs, optional supersedes) and gm_fact_disclosure (id, known_by, basis) for actual GM-established circumstances and subsequent knowledge. Commit them before rendering. Do not treat authored options as exhaustive; interpret them against current facts. Retrieve earlier facts through Memory Book kind=gm_fact, scope=gm, optionally actor filter. Do not leak GM-only details, disclose uncertain claims as facts, rewrite prior history or assume descriptive text changes native mechanics. See [GM fact protocol](../docs/narrative-gm-fiat.md#general-fact-recording-implementation).
