@@ -1,5 +1,7 @@
 # Narrative v50 — Adversarial GM and expanded GM Oath
 
+**Preserved comparison protocol and experiment record.** Consult [PLAN_NARRATIVE.md](../PLAN_NARRATIVE.md) for current sequencing. A/B evidence and their original treatment conditions remain intact; this record does not authorize work ahead of the semantic fidelity audit.
+
 Author-directed development amendment, 2026-12-07. Supersedes the single-treatment N48.3 contrast in the [v48/v49 experience-first roadmap](narrative-v48-chat-experience-first.md). Preserve N48.1 and N48.2 findings, the Seal continuation checkpoint, the eight formal matched openings, all independent qualification gates, and the autonomous Pivoton policy. The next experiment addresses the recurring conservative GM behavior, not runtime coverage or local model deployment.
 
 ## Hypothesis
@@ -35,7 +37,7 @@ The following is an opt-in interpretive supplement, not a replacement of the can
 
 Initially these are conceptual contributions within ChatGPT, not new agents, separate service processes, a second state store or a tension score. Use existing character Properties, Hooks & Cues, selected Semantic/Dramatic Primes, GM facts, Memory Book and existing event mechanisms. No exhaustive NPC simulation or fabricated hidden knowledge; use existing GM Fiat for unestablished history without assigning unchosen Pivoton actions or overriding committed facts.
 
-## N48.3 — Second Whistle exploratory comparison (active)
+## N48.3 — Second Whistle exploratory comparison (preserved protocol)
 
 Use fresh extra forks from one verified, source-compatible Second Whistle opening, with equivalent initial native state, seed, existing reviewed combined Prime configuration and creative policy. Preserve historic controls and prior artifacts unchanged. Use the same baseline GM context and material-first rendering in all arms. Never reuse a consumed Prime or redraw because it is inconvenient. Different choices and later eligible scopes may produce different draws and outcomes; these are adaptive trials, not matched-outcome causal tests.
 
@@ -49,13 +51,13 @@ Initial scope: three substantive Spotlights per arm or genuine earlier closure, 
 
 Evaluate anticipation, surprising but credible developments, NPC agency and emotional investment, Pivoton-specific stakes, materially distinct choices, opportunities to exploit actual DXD affordances, consequences, continuity and payoff. Compare what happened separately from prose quality. Also record overcorrection: arbitrary denial of earned success, repetitive escalation, false choices, genre contradictions, forced agency, unsupported native effects, knowledge leakage, tonal exhaustion, missed positive opportunities or premature closure. Distinguish dramatic opportunity from actual consequence and from player enjoyment. Verify native replay and paired Prime integrity; report limitations. Same-context role performance, fixed order and same-author review are exploratory, not independent inference, blind comparison, causal evidence or human UAT. No claim of superiority from more danger, words, Tests or Prime use alone.
 
-## Subsequent sequencing
+## Comparison sequence (subject to current Narrative plan)
 
 | ID | Decision |
 | --- | --- |
 | N48.3a (executed) | A completed at exploratory scope; see v51 record below. |
 | N48.3b (executed) | B completed at exploratory scope; see v52 record below. |
-| N48.3c (NEXT) | Execute C on equivalent fresh opening; compare creative possibilities and actual play against A/B. |
+| N48.3c (pending) | Execute C on equivalent fresh opening; compare creative possibilities and actual play against A/B. |
 | N48.3d | Review all three, including adverse findings; decide whether the Oath supplement, adversarial pass, both or neither merits retention for subsequent exploratory play. Fix only a demonstrated material defect. |
 | N48.4 (conditional) | Extend the most informative trajectory or a deliberate counterexample through meaningful consequences, changed relationships, relief and payoff; retain Seal continuation. |
 
@@ -116,4 +118,4 @@ B closing revision 1f141bca1fb73e2947335c0faaed3be64319f849a93190973bf1d6d008733
 
 Exploratory assessment: B generated concrete new lived circumstances rather than mainly testimony, a consequential rescue opportunity and a specific revelation that changes future rescue decisions. Same Semantic usage count conceals a stronger association-to-event connection in B. No increased injury, Fear or calamity quota needed. NPC initiative and personal guilt improved qualitatively; no independent character generation or demonstrated player enjoyment. The first apparent duplicate risks being mistaken for a visual-copying organism; maintain ambiguity and do not infer such power. Worker rescue uses incidental descriptive authority only. Potential XP opportunity review remains incomplete; zero recorded awards not proof of ineligibility. No explicit Favor consent in both arms; ongoing Major NPC Prime coverage gap unchanged. Fixed order, prior exposure to A, same-context performance and subjective review confound attribution to the supplement. This supports proceeding to C, not adopting B or claiming causal superiority. Preserve A, B, the paired opening and historical controls.
 
-**NEXT N48.3c:** fresh equivalent opening, B's exact Oath plus distinct Cooperative/Adversarial proposals and Director selection before native resolution. Capture each contribution separately, record selection/adaptation rationale, preserve player choices and actual resource allocations; use actual Test ledgers, evaluate additional creative value versus B and overcorrection. Do not alter Prime cadence, expand vocabularies, or require more Stress or damage. N48.3d review after C, then conditional extension. No separate agents, production policy, runtime, native rules or other-track changes.
+**N48.3c preserved treatment procedure (pending current-plan gate):** fresh equivalent opening, B's exact Oath plus distinct Cooperative/Adversarial proposals and Director selection before native resolution. Capture each contribution separately, record selection/adaptation rationale, preserve player choices and actual resource allocations; use actual Test ledgers, evaluate additional creative value versus B and overcorrection. Do not alter Prime cadence, expand vocabularies, or require more Stress or damage. N48.3d review after C, then conditional extension. No separate agents, production policy, runtime, native rules or other-track changes.
