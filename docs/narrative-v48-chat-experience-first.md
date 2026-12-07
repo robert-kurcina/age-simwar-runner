@@ -1,6 +1,6 @@
 # Narrative v48 — restore experience-first development
 
-**Historical experiment record (v48–v49).** This document records the experience-first transition and Seal exploration. The [current Narrative plan](../PLAN_NARRATIVE.md) is the sole active development queue. Subsequent A/B evidence and the preserved comparison procedure are in [v50–v52](narrative-v50-adversarial-gm.md).
+**Historical experiment record (v48–v49).** This document records the experience-first transition and Seal exploration. The [current Narrative plan](../PLAN_NARRATIVE.md) is the sole active development queue. Subsequent A/B/C evidence and the preserved comparison procedure are in [v50–v53](narrative-v50-adversarial-gm.md).
 
 ## Author direction and scope
 
