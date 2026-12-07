@@ -35,7 +35,7 @@ The following is an opt-in interpretive supplement, not a replacement of the can
 
 Initially these are conceptual contributions within ChatGPT, not new agents, separate service processes, a second state store or a tension score. Use existing character Properties, Hooks & Cues, selected Semantic/Dramatic Primes, GM facts, Memory Book and existing event mechanisms. No exhaustive NPC simulation or fabricated hidden knowledge; use existing GM Fiat for unestablished history without assigning unchosen Pivoton actions or overriding committed facts.
 
-## N48.3 — Second Whistle exploratory comparison (NEXT)
+## N48.3 — Second Whistle exploratory comparison (active)
 
 Use fresh extra forks from one verified, source-compatible Second Whistle opening, with equivalent initial native state, seed, existing reviewed combined Prime configuration and creative policy. Preserve historic controls and prior artifacts unchanged. Use the same baseline GM context and material-first rendering in all arms. Never reuse a consumed Prime or redraw because it is inconvenient. Different choices and later eligible scopes may produce different draws and outcomes; these are adaptive trials, not matched-outcome causal tests.
 
@@ -53,10 +53,35 @@ Evaluate anticipation, surprising but credible developments, NPC agency and emot
 
 | ID | Decision |
 | --- | --- |
-| N48.3a (NEXT) | Execute A on a fresh verified opening; capture evidence. |
-| N48.3b | Execute B on equivalent fresh opening; review against A. |
+| N48.3a (executed) | A completed at exploratory scope; see v51 record below. |
+| N48.3b (NEXT) | Execute B on equivalent fresh opening; review against A. |
 | N48.3c | Execute C on equivalent fresh opening; compare creative possibilities and actual play against A/B. |
 | N48.3d | Review all three, including adverse findings; decide whether the Oath supplement, adversarial pass, both or neither merits retention for subsequent exploratory play. Fix only a demonstrated material defect. |
 | N48.4 (conditional) | Extend the most informative trajectory or a deliberate counterexample through meaningful consequences, changed relationships, relief and payoff; retain Seal continuation. |
 
 Do not activate the experimental interpretation in ordinary gameplay or historical controls before evaluation and author agreement. If same-context contributions repeatedly collapse into one perspective, document that limitation; separate inference may be considered later with explicit author direction, not an automatic dependency. Local model work, multi-agent orchestration, E2/E3, the formal 96-Spotlight matrix, Prime vocabulary expansion and cross-project retrieval optimization remain deferred. No runtime, canonical Oath, native rules, production defaults, Strategic, service or Grand Tactical scope changes in this planning amendment.
+
+
+## v51 — N48.3a executed baseline A (2026-12-07)
+
+PR #766 merged at edab1659ae353ecf4fad99b2885bd4a0267b1c68. Executed the previously successful runtime bundle at 1c3ec7d44db8f17036b8b9a9f8aba9269399b6aa (planning changes since then do not change runtime); inner ZIP checksum verified and all 891 archived files compared byte-for-byte to extracted files, no mismatch. Second Whistle Epistemic, seed 42, library pin 4bb86f371cf6f60ff665e597125a0d8b9d6addea8c12866243925f1018d72b7b, six 120-card decks. Opening revision 2934d1c6b55110a397a04afd0adf0d6e3e0f07e4e1795507600f16563ed97a58, paired backup retained with empty history for B/C. A is a fresh extra fork, not one of the eight historical controls. Existing combined creative policy plus selected-only combined Primes, no expanded Oath or adversarial pass. Manual same-context prepare/settle at each boundary, player intent recorded before packet preparation, proposal before operations, rendering before next intent. This is manual facilitation, not external model transport or hard masking.
+
+| Observation | Actual |
+| --- | --- |
+| Completed Spotlights | 3, all autonomous |
+| History entries / native turns / activities | 13 / 4 / 4 |
+| Fictional elapsed | 06:00–06:09 (9 minutes) |
+| Tests | 0; four authored actions completed successfully without a Test |
+| Semantic | 2 recorded used, 1 unused; one of the uses weak/overlapping prior intent |
+| Dramatic | 1 realized, linked to new GM Fact |
+| Final condition | HP 18/18, Bodypoints 12/12; Composed, Ordered, uninjured, rested |
+| Verification | Native verify at each paired backup; three packet digests match; SQLite integrity OK, no foreign-key violations or pending exchanges; four delivered receipts and dispositions |
+| Final revision | 3a189877137634d650036a00936d3d362a634784784f17673a3b8282f15f9d2e |
+
+1. Daniel shut down the machinery and surveyed the ruined floor, warned wounded Eddie back from the edge, called for his sister. No location established from the cries. The selected likeness association was unused.
+2. At the transition trigger the selected Dramatic opportunity concerned a wounded person refusing treatment. Eddie refused Daniel's request to go to the yard for help/treatment, citing workers still below. Native survey identified lower access with difficult footing; no safety guarantee. The volunteer association overlapped already-recorded intent; recorded as used but not evidence that the Prime changed the choice.
+3. Daniel reached Helen on the lower platform via the actual observation action. Helen said she could stand with support and refused to abandon coworkers; she reported a voice calling her name after shutdown. This is testimony, not a confirmed additional anomaly or diagnosis. The other-force association informed the report. No actual evacuation, verified capacity to traverse, medical diagnosis or rescue established. Helen entered the compound Spotlight after the initial PC-only draw and received no own Prime; preserve this limitation across comparison.
+
+Captured prose 143/135/145 words (descriptive, not quality score). Material-first rendering was sustained but overly cautious: opening calamity and existing voice anomaly did most of the dramatic work. Added refusal and reported voice extended personal stakes but did not create materially new extraordinary experiences or consequences. No native Test, Fear or Shock was invoked, even after opening danger and uncanny experience; assess trigger omissions as GM mediation weakness, not evidence that the rules mandate automatic effects from mere anomaly. Helen's account is not comprehension of a compelling Revelation. First response mistakenly called the sister Mary instead of Helen; explicit erratum preserved alongside original capture before next intent. The native fact did not contain the incorrect name. Later narration corrected it; record as facilitator fidelity defect, not runtime corruption. Dialogue represented by local GM facts, not native NPC dialogue mechanics. All three initial draws were PC-only because reviewed Major NPCs were absent at those boundaries; do not compare raw usage rates uncritically. Preserve the quiescent A checkpoint, original paired opening and private artifacts; no raw transcripts or databases published.
+
+**NEXT N48.3b:** fork the same paired opening, apply only the expanded Oath supplement before GM creation, retain combined policy and Prime lifecycle, autonomously play three substantive Spotlights or genuine earlier closure. Review against A without forcing comparable outcomes, Tests or injury. Record creative and fidelity failures in both. C remains queued. No engine, canon, rule, Prime, independent inference or production default changes. Fixed-order same-context comparison remains exploratory; no causal or experiential superiority claim.
