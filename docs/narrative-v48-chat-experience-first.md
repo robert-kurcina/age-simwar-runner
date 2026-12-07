@@ -1,6 +1,6 @@
 # Narrative v48 — restore experience-first development
 
-**CONTROLLING Narrative v50 amendment (2026-12-07):** [Adversarial GM and expanded GM Oath](narrative-v50-adversarial-gm.md) owns the active N48.3 sequence. NEXT N48.3a: Second Whistle A (existing GM), then B (expanded Oath), C (distinct Cooperative/Adversarial contributions and Director selection), review, and conditional N48.4 extension. Three substantive Spotlights per arm or genuine earlier closure; autonomous same-context play, existing verified native engine and combined Prime delivery, fresh extra forks, no separate agents or runtime changes. N48.1/2 findings and all historical controls remain unchanged. Older NEXT instructions for Narrative are superseded; independent acceptance and other tracks unchanged.
+**CONTROLLING Narrative v51 amendment (2026-12-07):** [Adversarial GM and expanded GM Oath](narrative-v50-adversarial-gm.md#v51--n483a-executed-baseline-a-2026-12-07) owns active N48.3 sequencing. N48.3a (A, existing GM) completed on verified native runtime: three autonomous Spotlights, 13 history entries, four turns, four Prime dispositions, verified replay. **NEXT N48.3b (B, expanded Oath)** from the same paired opening, then C (Cooperative/Adversarial contributions and Director), review and conditional N48.4. Preserve A, Seal and all historical controls. Same-context exploratory scope; no runtime changes or independent acceptance claim. Older Narrative NEXT labels superseded; other tracks unchanged.
 
 ## Author direction and scope
 
