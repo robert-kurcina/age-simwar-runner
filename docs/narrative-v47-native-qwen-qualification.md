@@ -1,5 +1,7 @@
 # v47 — bounded native Qwen qualification
 
+**Superseded sequencing (2026-12-07):** [v48 ChatGPT experience-first development](narrative-v48-chat-experience-first.md) controls current Narrative work. Preserve this document as historical evidence and deferred acceptance scope. Local model qualification and optimization are suspended, not prerequisites for gameplay development; no outstanding historical NEXT instruction authorizes execution without renewed direction.
+
 ## Decision and verified antecedents
 
 AGE #762 merged at 37173e3b162233265ece76f3e10589bb592d1bca. Meta-Researcher #13 merged at c009cef0994d06adda2724beec62fb3654cda17a. Author accepted the operational update and continuation. Select the existing Qwen3.8-27B Q6_K as the primary local model for continued work, not a universal production-quality claim. The two private E2 archives, independently executed on the author's Mac, each contain a complete six-request batch at context 40960, max_tokens 12288, temperature 0.7, Parallel 4. The earlier unblinded review favors Qwen; independent blind review is not complete. Context treatment and generation allowance confound cross-model comparison; no isolated causal claim.

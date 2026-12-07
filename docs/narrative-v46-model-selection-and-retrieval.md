@@ -1,5 +1,7 @@
 # v46 — agree on the model, then optimize information retrieval
 
+**Superseded sequencing (2026-12-07):** [v48 ChatGPT experience-first development](narrative-v48-chat-experience-first.md) controls current Narrative work. Preserve this document as historical evidence and deferred acceptance scope. Local model qualification and optimization are suspended, not prerequisites for gameplay development; no outstanding historical NEXT instruction authorizes execution without renewed direction.
+
 **Status update:** v47 records selected model and operational resource envelope; see [native Qwen qualification](narrative-v47-native-qwen-qualification.md). Preserve this document as the selection rationale. O1 remains queued until the bounded native evidence is reviewed.
 
 ## Sequence and decision gate
