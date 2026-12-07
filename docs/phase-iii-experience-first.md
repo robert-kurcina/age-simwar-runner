@@ -1,5 +1,7 @@
 # Phase III — Experience-first Narrative roadmap
 
+**Superseded sequencing (2026-12-07):** [v48 ChatGPT experience-first development](narrative-v48-chat-experience-first.md) controls current Narrative work. Preserve this document as historical evidence and deferred acceptance scope. Local model qualification and optimization are suspended, not prerequisites for gameplay development; no outstanding historical NEXT instruction authorizes execution without renewed direction.
+
 **Controlling 2026-12-03 correction:** [Pivoton-centered experiential architecture](narrative-pivoton-experience-plan.md#active-sequence) governs the single active queue after merged #648. P1a ordinary earned Demeanor implemented; P1b contrasting premise NEXT; P2/P5 active in play, P4 bounded lifecycle repairs, P6 independent qualification. All earlier conflicting NEXT/WIP labels below are historical. Preserve Phase II freeze, Strategic, service and Grand Tactical gates and separate human/author acceptance.
 
 Date: 2026-12-01. Proposed by architecture review; merge constitutes acceptance of development ordering, not experiential acceptance. Single active queue; supersedes all earlier Narrative NEXT/WIP labels. Strategic, Phase II freeze, service and Grand Tactical scope unchanged.
