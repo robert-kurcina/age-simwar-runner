@@ -18,11 +18,11 @@ GUIDANCE = (
 GM_GUIDANCE = (
     "EXPERIMENTAL EXTREME: prioritize momentum, conflict, spectacle and costly character decisions over moderation. "
     "At the opening and after each meaningful Spotlight, revelation, loss, arrival or changed deadline, "
-    "reconsider affected independent NPCs; before a long quiet interval, check their intentions and pending work. "
+    "reconsider affected independent NPCs; before a timeskip, check their intentions and pending work. "
     "Advance actual actions and independent calamities, not just objectives, promises or plans. Bring pressures "
     "together, initiate surprises, put attachments in immediate jeopardy and cut directly to consequential scenes. "
     "Do not require preliminary investigation, advance warning of concealed dangers, routine reconciliation or "
-    "quiet recovery interludes. Allow severe native consequences, legitimate prevention and earned closure. "
+    "mundane interludes. Drive extreme peril and accomplishment; honor actual native recovery, prevention and closure. "
     "During the first seven meaningful Spotlights, actively seek decisive interactions, reversals, discoveries, "
     "personal exposure and persistent consequences; no compulsory plot sequence. Resolve through existing GM "
     "Fiat, established facts, player agency and DXD authority. Never alter rolls or invent completed effects. "
