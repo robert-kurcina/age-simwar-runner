@@ -1,7 +1,7 @@
-"""Reviewed ten-minute bandaging, using the existing timed event queue.
+"""Reviewed medical care using the existing timed event queue.
 
-Only the Bodypoint component is implemented; no Hitpoint pool exists yet.
-Supplies are explicit scenario allocations, not inferred from ambience.
+Legacy bandaging remains pinned to historical profiles. A separately reviewed
+Medic case resolves an actual caregiver Test and its once-per-accident effect.
 """
 from datetime import datetime, timedelta
 from age_runtime.core import dxd_injury, dxd_hitpoints
@@ -10,7 +10,7 @@ from random import Random
 
 def pending(state):
     return next((e for e in state.get("timed_detail_events", [])
-                 if e.get("authority") == "medical_bandage" and e["status"] == "scheduled"), None)
+                 if e.get("authority") in ("medical_bandage", "medical_treatment") and e["status"] == "scheduled"), None)
 
 
 def eligible(state, rules, nid, location, npc_available):
@@ -74,6 +74,116 @@ def resolve(state, rules, event, npc_available):
         event["hitpoints_restored"] = restored
     event.update(status="completed", bodypoints_restored=before - injury["injury"])
     state["observations"].append("Bandaging has restored one Bodypoint." if before else "Bandaging is complete.")
+
+
+def validate_treatment(rules):
+    from age_runtime.core import dxd
+    cfg = rules.get("medical_treatment")
+    fields = {"caregiver", "location", "incident", "expected_injury", "minutes", "tn"}
+    if (not isinstance(cfg, dict) or set(cfg) != fields
+            or rules.get("medical_bandaging") or rules.get("setting") != "Fear!"
+            or not all(rules.get(k) for k in ("native_injury_lifecycle", "native_hitpoints",
+                        "npc_temporal", "narrative_establishment"))
+            or not isinstance(cfg["caregiver"], str) or cfg["caregiver"] not in rules["npcs"]
+            or cfg["location"] not in rules["locations"]
+            or not isinstance(cfg["incident"], str) or not cfg["incident"].startswith("fact:")
+            or type(cfg["expected_injury"]) is not int or cfg["expected_injury"] < 1
+            or type(cfg["minutes"]) is not int or not 1 <= cfg["minutes"] <= 30
+            or type(cfg["tn"]) is not int or cfg["tn"] not in dxd.STANDARD_TNS):
+        raise ValueError("invalid reviewed Medic case")
+
+
+def schedule_treatment(state, rules, request, npc_available, text):
+    """One source-reviewed accident, not a universal wound diagnosis API."""
+    from age_runtime.mythos import gm_facts
+    cfg = rules.get("medical_treatment")
+    if (not cfg or state["ending"] or not isinstance(request, dict)
+            or set(request) != {"npc", "fact", "basis"}
+            or request["npc"] != cfg["caregiver"]
+            or state["location"] != cfg["location"]):
+        raise ValueError("reviewed Medic treatment unavailable")
+    nid = cfg["caregiver"]
+    pc, npc = state["dxd"], state["npcs"][nid]
+    # Require the actual failed, fall-bearing native action, not a new label
+    # assigned by the GM to a previously treated or unrelated injury.
+    action = "native:" + cfg["incident"]
+    if (pc["injury"]["injury"] != cfg["expected_injury"]
+            or dxd_injury.projection(pc["injury"])["status"] == "dead"
+            or not any(t["action"] == action and not t["result"]["passed"] for t in pc["tests"])
+            or not any(isinstance(h, dict) and h.get("narrative", {}).get("kind") == "native_adjudication"
+                       and h["narrative"].get("fact") == cfg["incident"]
+                       and h["narrative"].get("on_failure", {}).get("fall") for h in state["history"])):
+        raise ValueError("reviewed accident injury not established")
+    fact = next((f for f in gm_facts.projection(state) if f["id"] == request["fact"]), None)
+    if (not fact or "superseded_by" in fact or fact["location"] != state["location"]
+            or not {"pc", nid} <= set(fact["known_by"]) or fact["at"] != state["time"]
+            or fact["turn"] != state["turn"]):
+        raise ValueError("treatment requires current local mutually known care and consent fact")
+    if (not eligible(state, rules, nid, state["location"], npc_available)
+            or npc.get("morale", {}).get("fear", 0) >= 2
+            or type(npc.get("skills", {}).get("Medic")) is not int or npc["skills"]["Medic"] < 1):
+        raise ValueError("reviewed Medic unavailable")
+    ledger = state["timed_detail_events"]
+    if (pending(state) or len(ledger) >= 64
+            or any(e.get("authority") == "medical_treatment" for e in ledger)
+            or any(e["npc"] == nid and e["status"] == "scheduled" for e in ledger)
+            or state["medical_supplies"].get(nid, 0) != 1):
+        raise ValueError("reviewed single application unavailable")
+    due = datetime.fromisoformat(state["time"]) + timedelta(minutes=cfg["minutes"])
+    if due > datetime.fromisoformat(rules["end"]):
+        raise ValueError("treatment exceeds scenario horizon")
+    basis = text(request["basis"], 240)
+    state["medical_supplies"][nid] -= 1
+    ledger.append({"id": "medical:medic", "npc": nid, "object": None, "permission": None,
+                   "authority": "medical_treatment", "location": state["location"],
+                   "incident": cfg["incident"], "fact": fact["id"], "basis": basis,
+                   "scheduled_at": state["time"], "due": due.isoformat(), "status": "scheduled",
+                   "work_seconds": 0})
+
+
+def resolve_treatment(state, rules, event, npc_available):
+    from age_runtime.core import dxd, dxd_conditions, dxd_modifiers
+    from age_runtime.mythos import gm_facts
+    cfg = rules["medical_treatment"]
+    nid = event["npc"]
+    pc, npc = state["dxd"], state["npcs"][nid]
+    injury = pc["injury"]
+    fact = next((f for f in gm_facts.projection(state) if f["id"] == event["fact"]), None)
+    if (event["work_seconds"] != cfg["minutes"] * 60
+            or not eligible(state, rules, nid, event["location"], npc_available)
+            or npc.get("morale", {}).get("fear", 0) >= 2
+            or not fact or "superseded_by" in fact
+            or injury["injury"] != cfg["expected_injury"]
+            or dxd_injury.projection(injury)["status"] == "dead"):
+        event["status"] = "prerequisite_unmet"
+        return
+    gathered = dxd_modifiers.gather(npc["dxd_attributes"], npc["skills"], npc["dxd_traits"],
+                                   {"attribute": "KNO", "skill": "Medic"}, player=False)
+    args = dxd_modifiers.totals(gathered)
+    args["penalty"] += dxd_conditions.penalty_dice(npc["concerns"], decision=True)
+    args["penalty"] += dxd_injury.penalty_dice(npc["injury"])
+    args["penalty"] += int(npc.get("morale", {}).get("fear", 0) >= 1)
+    args["tn"] = cfg["tn"]
+    result = dxd.test(f"{state['seed']}:medic:{cfg['incident']}:{nid}", **args)
+    event.update(status="completed", test={"inputs": args, "gathered": gathered, "result": result},
+                 bodypoints_restored=0, hitpoints_restored=0)
+    if not result["passed"]:
+        state["observations"].append("The physician's reviewed treatment did not restore Bodypoints or Hitpoints.")
+        return
+    level = npc["skills"]["Medic"]
+    amount = min(injury["injury"], level * injury["capacity"] // 10)
+    injury["injury"] -= amount
+    injury.pop("recuperation", None)
+    if injury["injury"] <= injury["capacity"]:
+        injury["dying_seconds"] = 0
+        injury["dying_latched"] = False
+    die = Random(f"{state['seed']}:medic-recovery:{cfg['incident']}:{nid}").randint(1, 6)
+    hp = dxd_hitpoints.recover(pc["hitpoints"], die + level)
+    event.update(bodypoints_restored=amount, hitpoints_restored=hp, recovery_die=die)
+    from age_runtime.mythos import epistemic_shock
+    if amount or hp:
+        epistemic_shock.clear_fazed_on_recovery(state)
+    state["observations"].append(f"Successful Medic treatment restored {amount} Bodypoints and {hp} Hitpoints.")
 
 
 def awaken(state, rules, request, npc_available, text):
