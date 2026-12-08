@@ -2,7 +2,9 @@ import copy
 import json
 import unittest
 
-from age_runtime.mythos import crucible, mythos
+from age_runtime.core import dxd
+from age_runtime.mythos import crucible, mythos, npc_response
+from unittest.mock import patch
 
 BASE = "boothbay-integrated-s36-dxd-crucible-xp"
 SID = BASE + "-response"
@@ -29,6 +31,32 @@ def knowledge(state, knowers=("vane",)):
 
 
 class CrucibleResponseTests(unittest.TestCase):
+    def test_reviewed_response_full_standard_difficulty(self):
+        story, original = mythos.load(SID)
+        before = copy.deepcopy(original)
+        for tn in dxd.STANDARD_TNS:
+            rules = copy.deepcopy(original)
+            rules["npc_crisis_responses"]["vane_boat_rescue"]["test"]["tn"] = tn
+            npc_response.validate(rules)
+        for tn in (0, 47, True, 13.5):
+            rules = copy.deepcopy(original)
+            rules["npc_crisis_responses"]["vane_boat_rescue"]["test"]["tn"] = tn
+            with self.assertRaises(ValueError):
+                npc_response.validate(rules)
+        # Explicit synthetic source fork: use the same reviewed response and
+        # timeline, but a deliberately formidable TN to exercise execution.
+        rules = copy.deepcopy(original)
+        rules["npc_crisis_responses"]["vane_boat_rescue"]["test"]["tn"] = 46
+        with patch.object(mythos, "load", side_effect=lambda sid: (copy.deepcopy(story), copy.deepcopy(rules))):
+            opening = knowledge(crisis())
+            result = mythos.step(mythos.establish_step(opening, RESPONSE), "wait:30")
+            receipt = result["timed_detail_events"][-1]["test"]
+            self.assertEqual(receipt["inputs"]["tn"], 46)
+            self.assertEqual(receipt["result"]["tn"], 46)
+            self.assertFalse(receipt["result"]["passed"])
+            mythos.verify(result)
+        self.assertEqual(original, before)
+
     def test_native_response_changes_outcome_without_pc_test(self):
         opening = knowledge(crisis())
         self.assertTrue(opening["time"].endswith("09:46:00"))
