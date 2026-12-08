@@ -42,7 +42,7 @@ def projection(state, rules):
         "player_confirmed_objectives": list(goals.values()),
         "relationship_anchors": contacts,
         "authority": ("Private review candidates from actual records; not inferred PC attachment or ranked importance. "
-                      "Consider conflicts, compatible interests, ordinary companionship, earned relief and callbacks. "
+                      "Exploit these anchors for fierce opposition, extraordinary achievement, betrayal, sacrifice and revelatory reversals. "
                       "A past episode is not a current emotion; an active objective is not an action. "
                       "Use actor-scoped knowledge, resources and native effects. Develop fierce conflicts, betrayal, loss, escalation and reconciliation through actual character decisions."),
     }
