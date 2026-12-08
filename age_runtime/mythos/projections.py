@@ -217,6 +217,27 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
             {"kind": "activate_radiance", "object": oid}
             for oid in establishment.local_entities(state)
             if native_items.available(state, rules, oid, establishment.local_entities)]
+        # Profile support is distinct from current eligibility. Derive it
+        # from the same bounded native adapters that authorize execution;
+        # never disclose configured targets, routes or their hidden flags.
+        book = scene_view["capability_book"]
+        local_kinds = {action["kind"] for action in book["local_magic_actions"]}
+        for entry in book["entries"]:
+            if entry["kind"] != "spell":
+                continue
+            if native_float.supports_spell(rules, entry):
+                kind = "float_crossing"
+            elif native_identify.supports_spell(rules, entry):
+                kind = "identify_magic"
+            else:
+                # This local projection does not assess every native spell
+                # or combat adapter. Absence is not a generic coverage claim.
+                entry["execution_scope"] = "not_advertised"
+                continue
+            entry["execution_supported"] = True
+            entry["execution_scope"] = "bounded_profile"
+            entry["availability"] = ("available" if kind in local_kinds
+                                     else "not currently available")
     if dxd_zed.enabled(state["dxd"]):
         scene_view["rads"] = dxd_zed.rads(state["dxd"])
     if rules.get("epistemic_shock"):

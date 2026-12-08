@@ -33,6 +33,13 @@ def validate(rules):
         # the entire path, including safe abort back to the origin anchor.
 
 
+def supports_spell(rules, spell):
+    """Reviewed profile support, not current eligibility or target knowledge."""
+    return (bool(rules.get("native_float", {}).get("routes"))
+            and isinstance(spell, dict) and spell.get("name") == "Float"
+            and spell.get("level") == 1 and spell.get("ap") == 2)
+
+
 def available(state, rules, key):
     cfg = rules.get("native_float", {})
     pc = state["dxd"]
@@ -46,8 +53,7 @@ def available(state, rules, key):
             or not route_open(state, route)):
         return False
     spells = state.get("character_profiles", {}).get("pc", {}).get("utilities", {}).get("spells", [])
-    return (any(isinstance(s, dict) and s.get("name") == "Float"
-                and s.get("level") == 1 and s.get("ap") == 2 for s in spells)
+    return (any(supports_spell(rules, s) for s in spells)
             and not any(e["spell"] == "Float" for e in dxd_magic_effects.active_effects(
                 pc["magic"].get("effects", []), state["time"]))
             and datetime.fromisoformat(state["time"]) + timedelta(
