@@ -1,5 +1,8 @@
 """Creative contribution composition with real SQLite and mock native snapshot."""
 import copy
+import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from contextlib import ExitStack
@@ -47,6 +50,14 @@ class CreativeExchangeTests(unittest.TestCase):
             self.state['pacing']['spotlights'].append({'status': 'completed'})
             self.state['history'].append({'narrative': {'kind': 'complete'}})
         control.synchronize(self.path, self.db, self.review)
+
+    def test_cli_exposes_existing_imperative_policy(self):
+        mythos.start("boothbay-expanded", self.path, 43)
+        before = self.path.read_bytes()
+        proc = subprocess.run([sys.executable, "-m", "age_runtime.mythos.game", "creative-exchange",
+                               str(self.path), "--policy", "imperative"], capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(proc.stdout), {"preface": creative.IMPERATIVE, "provocation": None})
+        self.assertEqual(self.path.read_bytes(), before)
 
     def test_independent_treatments_and_frozen_control(self):
         self.assertEqual(self.prepare(), {'preface': None, 'provocation': None})

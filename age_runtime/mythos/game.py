@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import age_runtime.mythos.mythos as mythos
-from age_runtime.mythos import player_recap, narrative_memory
+from age_runtime.mythos import player_recap, narrative_memory, creative_exchange
 from age_runtime.core.scenario_profile import profile
 from age_runtime.core import opportunity_latitude as latitude
 
@@ -93,7 +93,7 @@ def main():
     completion.add_argument("database", type=Path)
     creative = sub.add_parser("creative-exchange", help="Facilitator: prepare one private creative contribution")
     creative.add_argument("session", type=Path)
-    creative.add_argument("--policy", choices=("ordinary", "audacity", "generate-before-fit", "combined"),
+    creative.add_argument("--policy", choices=creative_exchange.POLICIES,
                           default="ordinary")
     creative.add_argument("--hook-sidecar", type=Path)
     creative.add_argument("--trigger", choices=("periodic", "predicament-resolved",
@@ -175,7 +175,6 @@ def main():
     elif args.command == "gm":
         result = mythos.inspect_gm(args.session, compact=args.compact)
     elif args.command == "creative-exchange":
-        from age_runtime.mythos import creative_exchange
         import sqlite3
         try:
             result = creative_exchange.prepare(args.session, policy=args.policy,

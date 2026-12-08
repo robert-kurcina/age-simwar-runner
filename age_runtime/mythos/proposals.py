@@ -114,7 +114,7 @@ def validate_local(rules):
             if not isinstance(test, dict) or not fields <= set(test) or set(test) - fields - {"interaction"}:
                 raise ValueError("invalid capability Test")
             if (test["attribute"] not in rules["dxd"]["attributes"] or test["skill"] not in rules["dxd"]["skills"] and test["skill"] not in spec.get("qualification", {}).get("skills", {})
-                    or type(test["tn"]) is not int or not 2 <= test["tn"] <= 18
+                    or type(test["tn"]) is not int or not 2 <= test["tn"] <= max(dxd.STANDARD_TNS)
                     or test["significance"] not in ("routine", "minor", "important", "critical")
                     or type(test["decision"]) is not bool):
                 raise ValueError("invalid native capability Test")
