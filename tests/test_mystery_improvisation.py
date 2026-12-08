@@ -2,7 +2,9 @@ import copy
 import json
 import unittest
 
+from age_runtime.core import dxd
 from age_runtime.mythos import improvisation, mythos, epistemic, proposals
+from unittest.mock import patch
 
 
 class MysteryImprovisationTests(unittest.TestCase):
@@ -24,6 +26,33 @@ class MysteryImprovisationTests(unittest.TestCase):
                        value="Responds to vibration", basis="GM causal decision", prior=[], evidence=[])
         request.update(overrides)
         self.establish(**request)
+
+    def test_reviewed_local_capability_full_standard_difficulty(self):
+        story, original = mythos.load("boothbay-expanded")
+        before = copy.deepcopy(original)
+        for tn in dxd.STANDARD_TNS:
+            rules = copy.deepcopy(original)
+            rules["local_proposals"]["survey"]["test"]["tn"] = tn
+            proposals.validate_local(rules)
+        for tn in (1, 47, True, 13.5):
+            rules = copy.deepcopy(original)
+            rules["local_proposals"]["survey"]["test"]["tn"] = tn
+            with self.assertRaises(ValueError):
+                proposals.validate_local(rules)
+        rules = copy.deepcopy(original)
+        rules["local_proposals"]["survey"]["test"]["tn"] = 46
+        with patch.object(mythos, "load", side_effect=lambda sid: (copy.deepcopy(story), copy.deepcopy(rules))):
+            state = mythos.initial("boothbay-expanded", 17)
+            cap = next(c for c in proposals.local_capabilities(state, rules, mythos.npc_available)
+                       if c["approach"] == "survey")
+            action = cap["action"]
+            request = {"action": action, "approach": "survey", "intent": "Survey under the reviewed fixture conditions."}
+            result = mythos.step(state, action, request)
+            receipt = result["dxd"]["tests"][-1]
+            self.assertEqual(receipt["inputs"]["tn"], 46)
+            self.assertFalse(receipt["result"]["passed"])
+            mythos.verify(result)
+        self.assertEqual(original, before)
 
     def test_replay_and_private_projection(self):
         self.create()
