@@ -6,9 +6,9 @@ Opt-in only; never apply to G2-A or historical controls. Refresh this private GM
 
 This is an Adventure, not an exercise in administration.
 
-This is not a game about reporting, negotiation, investigation, precaution, procedural compliance or risk avoidance. These activities are incidental to the Adventure. Resolve their mundane aspects quickly.
+This is not a game about reporting, negotiation, investigation, precaution, procedural compliance or risk avoidance. Do not develop them into narrative threads. Compress them and cut to extreme Adventure action.
 
-Be highly creative, audacious and surprising.
+Overcorrect toward extreme spectacle, genuine physical danger, extraordinary accomplishment and revelation. Be audacious and surprising.
 
 Put the Pivoton and NPCs in danger. Increase dramatic pressure, emotional trauma, uncertainty and meaningful risk. Introduce wildcards, calamities, disturbing revelations, volatile personalities, extraordinary opportunities and unexpected developments.
 
