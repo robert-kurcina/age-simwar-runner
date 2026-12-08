@@ -29,6 +29,13 @@ def validate(rules):
             raise ValueError("invalid reviewed Identify facts")
 
 
+def supports_spell(rules, spell):
+    """Reviewed profile support, not current eligibility or target knowledge."""
+    return (bool(rules.get("native_identify", {}).get("objects"))
+            and isinstance(spell, dict) and spell.get("name") == "Identify"
+            and spell.get("level") == 1 and spell.get("ap") == 2)
+
+
 def eligible(state, rules, oid):
     pc = state["dxd"]
     cfg = rules.get("native_identify", {})
@@ -40,8 +47,7 @@ def eligible(state, rules, oid):
         return False
     profile = state.get("character_profiles", {}).get("pc", {})
     spells = profile.get("utilities", {}).get("spells", [])
-    if not any(isinstance(s, dict) and s.get("name") == "Identify"
-               and s.get("level") == 1 and s.get("ap") == 2 for s in spells):
+    if not any(supports_spell(rules, s) for s in spells):
         return False
     entity = establishment.local_entities(state).get(oid)
     return bool(entity and entity["kind"] == "object"
