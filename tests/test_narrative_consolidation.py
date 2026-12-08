@@ -9,6 +9,38 @@ from age_runtime.mythos import mythos, player_recap, projections
 
 
 class NarrativeConsolidationTests(unittest.TestCase):
+    def test_extreme_adventure_guidance_preserves_source_and_state(self):
+        for sid, field, obsolete, active in (
+            ("boothbay-expanded", "literary", "ordinary human warmth", "desperate physical jeopardy"),
+            ("the-unflooded-dxd-private-pacing", "pivoton", "Shift among personal life", "extraordinary exploration"),
+            ("last-dry-road", "pivoton", "Allow repair", "extraordinary intervention"),
+        ):
+            with self.subTest(sid=sid):
+                story, rules = mythos.load(sid)
+                original = copy.deepcopy(story)
+                state = mythos.initial(sid, 42)
+                before = copy.deepcopy(state)
+                for compact in (False, True):
+                    packet = mythos.gm_context(state, compact=compact)
+                    projected = packet["referee"]["dramatic_guidance"]
+                    self.assertIn(obsolete, original["dramatic_guidance"][field])
+                    self.assertNotIn(obsolete, projected[field])
+                    self.assertIn(active, projected[field])
+                    self.assertEqual(projected, projections.scenario_dramatic_guidance(story))
+                    for key, value in original["dramatic_guidance"].items():
+                        if key not in ("pivoton", "literary"):
+                            self.assertEqual(projected[key], value)
+                    self.assertNotIn("dramatic_guidance", packet["player_surface"])
+                self.assertEqual(story, original)
+                self.assertEqual(mythos.load(sid), (original, rules))
+                self.assertEqual(state, before)
+                mythos.verify(state)
+        story, _ = mythos.load("castine-revised")
+        original = copy.deepcopy(story)
+        self.assertIn("not compulsory cruelty or another catastrophe", story["dramatic_guidance"]["literary"])
+        self.assertIn("extraordinary calamities", projections.scenario_dramatic_guidance(story)["literary"])
+        self.assertEqual(story, original)
+
     def test_opt_in_intrinsic_psychology_pc_and_npc(self):
         from age_runtime.core import dxd_conditions
         story, rules = mythos.load("boothbay")

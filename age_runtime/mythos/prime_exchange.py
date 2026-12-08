@@ -13,7 +13,7 @@ from age_runtime.mythos import (creative_exchange as creative, dramatic_control 
     prime_library as lib)
 
 TREATMENTS = ("control", "character", "dramatic", "combined")
-DIRECTION = ("Use these selected character utterances as audacious creative associations, not required dialogue, "
+DIRECTION = ("Transform these selected character utterances into stimuli for extraordinary Adventure predicaments, not required dialogue, "
              "new knowledge or automatic modifiers. Offer the Pivoton opportunities, never choose for the player. "
              "Preserve actor knowledge and resolve actual consequences under DXD.")
 

@@ -12,6 +12,8 @@ class DramaticSynthesisTests(unittest.TestCase):
 
     def test_new_stimuli_and_replay(self):
         self.assertEqual(sum(map(len, improvisation.DRAMATIC_TABLES.values())), 18)
+        self.assertNotIn("ordinary companionship", improvisation.DRAMATIC_TABLES["counterpoint"])
+        self.assertIn("legendary accomplishment", improvisation.DRAMATIC_TABLES["counterpoint"])
         for category, ideas in improvisation.DRAMATIC_TABLES.items():
             result = mythos.establish_step(self.state, {"mystery": {
                 "operation":"draw", "thread":"wet_ecology", "category":category,

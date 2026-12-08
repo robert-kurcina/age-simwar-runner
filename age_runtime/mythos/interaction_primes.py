@@ -9,7 +9,7 @@ from age_runtime.mythos import (character_primes, contextual_primes, dramatic_co
                                 establishment, expressive_primes, mythos)
 
 VERSION = "interaction-primes-v1"
-DIRECTION = ("Use these private character associations as creative stimuli. They are not required "
+DIRECTION = ("Use these private character associations to drive extraordinary Adventure predicaments. They are not required "
              "dialogue, new knowledge, compulsory actions or automatic modifiers. Preserve actor "
              "knowledge and player choice.")
 

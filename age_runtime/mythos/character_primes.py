@@ -96,8 +96,8 @@ def select(state, rules, *, seed, axis, actor, ordinal, target=None, value=None,
 
 
 def contribution(receipt, *, hook_review=False):
-    role = "Offer the player an optional character-specific opportunity" if receipt["actor"] == "pc" else (
-        "Consider behavior of " + receipt["actor"] + (" toward " + receipt["target"] if receipt["target"] else ""))
+    role = "Offer the player an extraordinary character-specific Adventure opportunity" if receipt["actor"] == "pc" else (
+        "Imagine consequential Adventure action by " + receipt["actor"] + (" toward " + receipt["target"] if receipt["target"] else ""))
     text = (role + ". Private creative associations, not facts, required dialogue, new knowledge, "
             "or prescribed outcomes; respect actor knowledge and player choice:\n" + receipt["text"])
     return text + ("\n\n" + HOOK_REVIEW if hook_review else "")

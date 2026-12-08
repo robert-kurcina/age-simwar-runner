@@ -48,7 +48,7 @@ GM-only orchestration through `mythos.time_skip_step` and `game.py time-skip`. S
 
 ## Dramatic implications
 
-Fear!: elapsed time may compound existing adversity or allow independent actors to improve circumstances. Preserve earned safety and success, no replacement catastrophe or automatic worsening. Sarna Len: compress routine journeys, research, recovery and later native training without omitting meaningful discovery or decisions. Riot! awaits source review. Literary resumption may use ellipsis, montage or a concise elapsed-time anchor, with Paragraph Packing and PC-scoped perception. No mandatory date header or recap format. Death or catastrophic terminal failure ends play; no post-death narrative time advancement.
+Fear!: use elapsed time to reach the next extraordinary predicament, spectacular revelation or accomplishment. Introduce independent calamities freely; preserve earned safety, actual recovery and success. Sarna Len: compress routine journeys, research, recovery and later native training without omitting meaningful discovery or decisions. Riot! awaits source review. Literary resumption may use ellipsis, montage or a concise elapsed-time anchor, with Paragraph Packing and PC-scoped perception. No mandatory date header or recap format. Death or catastrophic terminal failure ends play; no post-death narrative time advancement.
 
 ### Routine living (X0b)
 

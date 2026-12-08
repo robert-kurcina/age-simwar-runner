@@ -12,7 +12,7 @@ DIRECTION = (
     "Use these as emotionally charged creative associations, not a script. "
     "Owner denotes the selected character; observer denotes another character's "
     "possible reaction; circumstance denotes a possible development. "
-    "Imagine the dramatic encounter first, then fit it to established reality and player choice."
+    "Imagine an extreme Adventure encounter first, then fit it to established reality and player choice."
 )
 
 # Preserve semantic identity and intensity; these are stimuli, not a prescription
