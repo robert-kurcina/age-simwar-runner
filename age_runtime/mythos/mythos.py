@@ -2123,7 +2123,7 @@ def gm_context(state, *, compact=False):
     from age_runtime.mythos import native_silver
     if native_silver.enabled(rules) and not state["ending"]:
         packet["referee"]["silver_settlement_authority"] = (
-            "Facilitate credible opportunities to earn and spend money; no purse or transaction quota. "
+            "Use money as Adventure stakes and extraordinary reward; compress routine transactions. "
             "After actual agreed settlement (not promise, proposed price, loan or recap), establish a "
             "current local fact known to both PC and counterparty. Use establish silver_transaction "
             "with id txn:..., fact, npc, kind receipt/expense/purchase, positive integer silver, "
