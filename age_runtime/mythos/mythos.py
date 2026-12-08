@@ -2259,7 +2259,7 @@ def gm_context(state, *, compact=False):
         packet["referee"]["native_adjudication_authority"] = (
             "Trusted GM narrative-request native_adjudication: current local PC-known fact, "
             "basis, stakes, seconds 1–3600, resolution test/morale/certain. "
-            "Test: owned attribute/skill/traits, tn, significance, decision, optional narrative; "
+            "Test: owned attribute/skill/traits, tn (contextual input 1–46), significance, decision, optional narrative; "
             "Resolve applicable Damage and Injury through DXD; commit resolved Injury and Concern exposure in the actual outcome branch. "
             "Morale: native kind/trigger; certain: exposure only. "
             "Declare perceivable stakes and obtain actual player intent/allocation before execution; "
@@ -2268,7 +2268,7 @@ def gm_context(state, *, compact=False):
             "one shared approximate Beat duration and the PC's applicable Test. When an NPC initiates an Action, "
             "the PC remains Active for the Narrative Test as Defender/Target; NPC opposition adjusts TN=7 "
             "using applicable signed DMs and dice conversion (extra Base/Bonus +3, Penalty -3). "
-            "Use narrative=true and a source-reviewed TN for ad hoc objective Tests; PC penalties are converted natively. "
+            "For unopposed tasks use Core difficulty: Easy 4, Average 7, Hard 10, Very Hard 13, Extremely Hard 16, Difficult 19, Very Difficult 22, Extremely Difficult 25, Formidable 28, Unlikely 37, Improbable 46. Set task difficulty before character competence. Create intrinsically difficult Adventure tasks from creative stimuli; do not default every meaningful Test to 7. Set the TN before resolution and apply DMs and chosen resources normally. Use narrative=true where applicable; PC penalties are converted natively. "
             "Do not charge those NPC or PC modifiers twice or roll an additional NPC Test. "
             "Zoom to Hybrid only for pivotal precise strikes, Damage, Reacts or movement, then resume Beats. "
             "A failed defense is not automatically an exact Hit or Damage. Commit supported resolved consequences; "
