@@ -1,4 +1,6 @@
-# Narrative v67 — HA.1 high-audacity Imperative trial
+# Narrative v67 — HA.1 alternate exploratory fork
+
+> **Historical alternate fork only.** This thread independently executed HA.1 from the same E1 close6 as the root trial. The active root trajectory is [v67 HA.1 execution](narrative-v67-ha1-execution.md), whose close8 and HA.2 queue remain authoritative. These are different fictional continuations, not consecutive Spotlights. Do not combine their histories, awards, relationships, native outcomes or archives. Preserve this report and its private `AGE-HA1-s8-private.zip` as counterevidence; the historical recommendations below are not active instructions. No further Imperative/E1 continuation belongs to the Human GM research thread.
 
 ## Scope and method
 
