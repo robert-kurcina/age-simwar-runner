@@ -11,8 +11,29 @@ def text(value, limit):
 def normalize(value):
     return " ".join(value.casefold().split())
 
+# This is a guard classification, not an action admission or validation API.
+# Only existing handlers whose reviewed operation does not require PC participation.
+def independent_npc_operation(rules, request):
+    if not isinstance(request, dict) or len(request) != 1:
+        return False
+    operation, payload = next(iter(request.items()))
+    if operation in ("npc_travel", "npc_agenda_depart", "npc_testimony", "npc_exchange",
+                     "npc_social_test", "npc_task", "npc_native_test", "npc_initiative"):
+        return True
+    if operation == "npc_objective":
+        return not rules.get("dialogue_requires_encounter")
+    if operation == "npc_activity":
+        return bool(rules.get("npc_temporal")) and not rules.get("npc_abstract_recovery")
+    if operation == "npc_lifecycle":
+        return isinstance(payload, dict) and payload.get("operation") in (
+            "sleep", "schedule", "duress", "end_activity", "reconcile")
+    return False
+
+
 def record(state, rules, request, npc_available=None):
-    if not rules.get("narrative_establishment") or state["ending"] or state["dxd"].get("activity", {}).get("status") == "asleep":
+    if (not rules.get("narrative_establishment") or state["ending"]
+            or (state["dxd"].get("activity", {}).get("status") == "asleep"
+                and not independent_npc_operation(rules, request))):
         raise ValueError("establishment unavailable")
     if not isinstance(request, dict) or len(request) != 1:
         raise ValueError("invalid establishment request")
@@ -171,6 +192,9 @@ def local_entities(state):
     return {eid: e for eid, e in entities.items() if e["location"] == state["location"]}
 
 def transfer(state, rules, transfers, npc_available):
+    from age_runtime.core import dxd_hitpoints
+    if dxd_hitpoints.incapacitated(state["dxd"]):
+        raise ValueError("physical incapacity prevents voluntary PC custody transfer")
     if not rules.get("narrative_custody"):
         raise ValueError("narrative custody unavailable")
     if not isinstance(transfers, list) or not 1 <= len(transfers) <= 12:
