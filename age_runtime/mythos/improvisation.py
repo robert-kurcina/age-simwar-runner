@@ -10,18 +10,18 @@ import re
 from age_runtime.mythos import epistemic
 
 TABLES = {
-    "event": ("interruption", "unexpected arrival", "missing resource", "ordinary accident", "unseasonable recurrence", "delayed consequence"),
+    "event": ("interruption", "unexpected arrival", "catastrophic deprivation", "spectacular accident", "unseasonable recurrence", "delayed consequence"),
     "encounter": ("reluctant witness", "independent competitor", "intermediary", "defector", "mistaken identity", "uninvolved bystander"),
-    "discovery": ("misplaced record", "unusual residue", "mundane object with unexpected provenance", "negative evidence", "incomplete specimen", "contradictory measurement"),
-    "complication": ("conflicting testimony", "compromised custody", "limited access", "independent coincidence", "divided loyalty", "unreliable inference"),
+    "discovery": ("impossible historical record", "grotesque living residue", "artifact of extraordinary provenance", "shattering disconfirmation", "astonishing specimen", "reality-defying measurement"),
+    "complication": ("devastating contradiction", "catastrophic loss of custody", "perilous passage", "extraordinary convergence", "treacherous divided loyalty", "disastrous mistaken inference"),
     "phenomenon": ("asymmetry", "delayed response", "environmental dependence", "threshold", "recurrence", "absence under otherwise similar conditions"),
-    "revelation": ("shared provenance", "distinct causes", "mistaken causation", "unexpected purpose", "ordinary explanation", "previously overlooked limitation"),
+    "revelation": ("shared provenance", "distinct causes", "mistaken causation", "unexpected purpose", "shocking underlying cause", "terrifying previously overlooked limitation"),
     "consequence": ("institutional interest", "commercial exploitation", "ecological adaptation", "unintended benefit", "resource exhaustion", "change of allegiance"),
 }
 DRAMATIC_TABLES = {
     "transformation": ("reversal", "recognition", "vindication", "irony", "convergence", "revelation"),
     "relationship": ("divided loyalty", "sacrifice", "separation", "redemption", "temptation", "reconciliation"),
-    "counterpoint": ("earned relief", "ordinary companionship", "scientific curiosity", "reflection", "small accomplishment", "unexpected kindness"),
+    "counterpoint": ("exhilarating triumph", "extraordinary alliance", "mind-expanding discovery", "life-changing realization", "legendary accomplishment", "unexpected salvation"),
 }
 LIMIT = 128
 
@@ -384,5 +384,5 @@ def projection(state, rules):
         "authority": ("Private GM continuity. Commitments are immutable descriptive causal decisions, not proof, player knowledge or mechanical effects. "
                       "Reuse stable phenomenon IDs across threads, review all prior commitments, canon and actual observations. "
                       "A link is an investigative association, not proof of common cause. Stimuli are optional ideas, never events. "
-                      "Adopt, adapt, defer or discard; do not force twists. Use native resolution and earned disclosures separately."),
+                      "Realize or adapt stimuli as audacious Adventure developments; do not treat them as mere reports or errands. Use native resolution and earned disclosures separately."),
     }
