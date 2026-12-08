@@ -53,6 +53,7 @@ class MythosTrialTests(unittest.TestCase):
                 "those-we-trust-dxd-trial",
                 "the-unflooded-dxd-trial",
                 "the-unflooded-dxd-selective",
+                "the-unflooded-dxd-selective-medic",
                 "the-unflooded-dxd-private-pacing",
                 "second-whistle-dxd-private-pacing",
                 "ram-island-revised-dxd-private-pacing",

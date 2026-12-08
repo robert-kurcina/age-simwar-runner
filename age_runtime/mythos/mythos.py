@@ -135,6 +135,11 @@ def _load_catalog(sid):
                 or not rules.get("native_injury") or not rules.get("native_injury_lifecycle")):
             raise ValueError("invalid reviewed Bodypoint accounting")
         rules["injury_accounting"] = entry["injury_accounting"]
+    if "medical_treatment" in entry:
+        if "medical_treatment" in rules:
+            raise ValueError("duplicate reviewed Medic case")
+        rules["medical_treatment"] = copy.deepcopy(entry["medical_treatment"])
+        medical.validate_treatment(rules)
     if "clock_response_windows" in entry:
         if not rules.get("activity") or not rules.get("event_clocks"):
             raise ValueError("reviewed response windows require chronological activity and clocks")
@@ -407,8 +412,10 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
         state["npc_expectations"] = []
     if rules.get("npc_travel"):
         state["npc_travel"] = []
-    if rules.get("timed_detail_event"):
+    if rules.get("timed_detail_event") or rules.get("medical_treatment"):
         state["timed_detail_events"] = []
+    if rules.get("medical_treatment"):
+        state["medical_supplies"] = {rules["medical_treatment"]["caregiver"]: 1}
     if rules.get("medical_bandaging"):
         if not (rules.get("native_injury_lifecycle") and rules.get("timed_detail_event") and rules.get("npc_temporal")):
             raise ValueError("medical bandaging requires injury lifecycle and timed NPC events")
@@ -1714,6 +1721,10 @@ def _apply_establishment(state, rules, request):
         medical.awaken(state, rules, request["assisted_awakening"], npc_available, establishment.text)
         state["history"].append({"establish": copy.deepcopy(request)})
         return
+    if isinstance(request, dict) and set(request) == {"medical_treatment"}:
+        medical.schedule_treatment(state, rules, request["medical_treatment"], npc_available, establishment.text)
+        state["history"].append({"establish": copy.deepcopy(request)})
+        return
     if isinstance(request, dict) and set(request) == {"medical_bandage"}:
         medical.schedule(state, rules, request["medical_bandage"], npc_available, establishment.text)
         state["history"].append({"establish": copy.deepcopy(request)})
@@ -2118,6 +2129,13 @@ def gm_context(state, *, compact=False):
             "Reconcile authored options with established facts; use native operations for material mechanics. "
             "Retrieve older facts through Memory Book kind=gm_fact, scope=gm or player; actor filter selects knowledgeable actors."
         )
+    if rules.get("medical_treatment") and not state["ending"]:
+        packet["referee"]["medical_treatment"] = {
+            "reviewed_case": copy.deepcopy(rules["medical_treatment"]),
+            "supplies": copy.deepcopy(state["medical_supplies"]),
+            "events": [copy.deepcopy(e) for e in state["timed_detail_events"]
+                       if e.get("authority") == "medical_treatment"],
+            "guidance": "Establish actual local care, consent and clinic supplies; use medical_treatment with npc, fact, basis. Resolve the actual caregiver's Medic Test on completed work. One reviewed accident application; no ordinary bandaging healing or assumed full recuperation."}
     from age_runtime.mythos import native_silver
     if native_silver.enabled(rules) and not state["ending"]:
         packet["referee"]["silver_settlement_authority"] = (

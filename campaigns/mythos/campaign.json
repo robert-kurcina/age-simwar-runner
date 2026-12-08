@@ -2592,6 +2592,35 @@
       "selective_npc_temporal": true
     },
     {
+      "id": "the-unflooded-dxd-selective-medic",
+      "title": "The Unflooded — reviewed Medic continuation",
+      "file": "the-unflooded.json",
+      "rules": "the-unflooded-trial.json",
+      "status": "trial",
+      "designation": "EA.1b continuation variant; one reviewed clinic treatment of the actual ledge accident, no ordinary bandaging recovery",
+      "native_physical_activation": {
+        "pc_bodypoint_adjustment": 0
+      },
+      "injury_accounting": "cumulative_v1",
+      "compulsory_fear": {
+        "safety": {
+          "High Mercy Square": {},
+          "Valley Market": {}
+        },
+        "nervous_all_tests": true
+      },
+      "epistemic_shock": true,
+      "selective_npc_temporal": true,
+      "medical_treatment": {
+        "caregiver": "iris",
+        "location": "County Clinic",
+        "incident": "fact:ledge_contest",
+        "expected_injury": 12,
+        "minutes": 10,
+        "tn": 13
+      }
+    },
+    {
       "id": "the-unflooded-dxd-private-pacing",
       "title": "The Unflooded — private pacing trial",
       "file": "the-unflooded.json",

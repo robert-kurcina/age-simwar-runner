@@ -197,7 +197,7 @@ def committed_event(state, nid):
 
 def pending_work(state, nid):
     return next((e for e in state.get("timed_detail_events", [])
-                 if e["npc"] == nid and e.get("authority") in ("npc_native_test", "npc_crisis_response")
+                 if e["npc"] == nid and e.get("authority") in ("npc_native_test", "npc_crisis_response", "medical_treatment")
                  and e["status"] == "scheduled" and "work_seconds" in e), None)
 
 def interrupt_work(state, nid, at, reason):
@@ -277,7 +277,7 @@ def selective_participants(state, engaged=None):
     active.update(e["npc"] for e in state.get("npc_travel", []) if e["status"] == "traveling")
     active.update(e["npc"] for e in state.get("timed_detail_events", [])
                   if e["status"] == "scheduled" and e.get("authority") in
-                  ("npc_native_test", "npc_crisis_response") and "work_seconds" in e)
+                  ("npc_native_test", "npc_crisis_response", "medical_treatment") and "work_seconds" in e)
     if engaged is not None:
         active.add(engaged)
     return active

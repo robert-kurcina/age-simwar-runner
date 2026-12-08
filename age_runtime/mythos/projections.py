@@ -736,7 +736,7 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
         # Authored-only private-pacing trials and the active revised Unflooded
         # reference need their reviewed premise. Other historical packets stay unchanged.
         # This is private scenario guidance, not player knowledge or new authority.
-        if (rules.get("pacing", {}).get("private") or state["scenario"] == "the-unflooded-dxd-selective") and "dramatic_guidance" in story:
+        if (rules.get("pacing", {}).get("private") or state["scenario"] in ("the-unflooded-dxd-selective", "the-unflooded-dxd-selective-medic")) and "dramatic_guidance" in story:
             ref["dramatic_guidance"] = scenario_dramatic_guidance(story)
         ref["native_character_context"] = native_character_context(state, relevant)
         if "institution_context" in rules:
