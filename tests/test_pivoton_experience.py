@@ -114,7 +114,8 @@ class PivotonExperienceTests(unittest.TestCase):
         self.assertEqual(crucible.reassessment(state)["guidance"], report["guidance"])
         self.assertEqual(state, before)
         self.assertIn("weirdness belongs", pivoton_experience.direction(old_rules))
-        self.assertIn("Waiting, withdrawal", crucible_local.actor_prompt(crucible.packets(old, ["vane"])["vane"]))
+        self.assertIn("Pursue bold, consequential action", crucible_local.actor_prompt(crucible.packets(old, ["vane"])["vane"]))
+        self.assertNotIn("Waiting, withdrawal", crucible_local.actor_prompt(crucible.packets(old, ["vane"])["vane"]))
         mythos.verify(state)
         mythos.verify(old)
 
