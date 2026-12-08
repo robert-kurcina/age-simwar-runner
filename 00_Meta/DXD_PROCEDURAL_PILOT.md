@@ -13,13 +13,13 @@ Situation & Clock -> Pressure -> Cues & Actions -> Test when necessary -> Degree
 - If outcome is certain under the circumstances, resolve without Test; otherwise use appropriate P02/P03. Consider triggered P04 and voluntary P05 where material.
 - Apply actual result, degrees, costs, consequences, position and elapsed time; recognize applicable awards before closing a Scene or Spotlight. Leave a consequential next decision or earned closure.
 
-Do not manufacture a Test, reward or complication merely to exercise a process. Ordinary narration and competent success remain valid.
+Do not manufacture a Test or reward merely to exercise a process. Foreground extreme Adventure circumstances and resolve routine activity by compression; honor competent success.
 
 ## P02 — Resolve an uncertain consequential action
 
 Source: Core Book II SL_654_roll_the_dice, SL_594_gathering_dms, SL_676_degrees_of_success_and.
 
-Before rolling: decide intent, method, actors and stakes; select applicable opposed/unopposed and Narrative/Technical procedure, source-backed Attributes, Skills, Traits, DMs, conditions and actual resource choices. Ordinarily begin with 2 Base dice, add any legitimate additional Base dice, apply Modifier dice cancellation/retention and opposed flattening as appropriate. Roll once through the authorized route, retain the number of dice dictated by Base dice, sum retained pips and applicable fixed modifiers. Determine result and Degrees under the applicable procedure; apply relevant effects, partial outcomes, and persistent consequences. Do not count every rolled Modifier die in the score. Do not invent modifiers, reroll failed choices or change the method after seeing the dice. Use source and current packet rather than assuming every Test has the same TN or every Skill a fixed Attribute.
+Before rolling: decide intent, method, actors and stakes; select applicable opposed/unopposed and Narrative/Technical procedure, source-backed Attributes, Skills, Traits, DMs, conditions and actual resource choices. Ordinarily begin with 2 Base dice, add any legitimate additional Base dice, apply Modifier dice cancellation/retention and opposed flattening as appropriate. Roll once through the authorized route, retain the number of dice dictated by Base dice, sum retained pips and applicable fixed modifiers. Determine result and Degrees under the applicable procedure; apply relevant effects, partial outcomes, and persistent consequences. Do not count every rolled Modifier die in the score. Do not invent modifiers, reroll failed choices or change the method after seeing the dice. Use source and current packet rather than assuming every Test has the same TN or every Skill a fixed Attribute. Core Book II SL_530 and SL_544: set the task before the character. Unopposed TNs 4/7/10/13/16/19/22/25/28/37/46; 7+ is Average, not a ceiling. Primes can introduce intrinsically difficult tasks or formidable opposition; they are not TN modifiers. Encourage Going for Style and apply actual DMs, adjTN and voluntary resources after setting the underlying task. Do not raise an unchanged task's TN to offset competence or obtain a desired outcome.
 
 ## P03 — Combat objective and Hybrid zoom
 
@@ -51,7 +51,7 @@ When setting-specific resources are relevant, check current pool, per-Test limit
 
 For magic, check actual known Spell/current entry, targeting, means, ignition/exhalation, Available Mana, payment/Flow, VSE/Cellburn, AP/Delay, effects, Fatigue and Rads as appropriate. Do not assume a legacy known-Spell entry certifies current targeting/cost or general native magic support. Apply recovery and maintenance only when applicable. Source-backed effects unsupported by the runner require an explicitly authorized alternative or a reported gap, not invented engine receipts.
 
-Create relevant opportunities for contracts, bargains, acquisition, investment, training and losses through independent circumstances. Check actual prices, availability, possession versus title, agreed compensation and payments. Track meaningful gains, expenditures and liabilities; no arbitrary wealth quota.
+Create extraordinary acquisitions, transformative rewards and consequential losses through independent Adventure circumstances; compress ordinary trade and training. Check actual prices, availability, possession versus title, agreed compensation and payments. Track meaningful gains, expenditures and liabilities; no arbitrary wealth quota.
 
 ## Source identity and operation boundary
 

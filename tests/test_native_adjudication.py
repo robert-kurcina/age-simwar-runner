@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from age_runtime.mythos import mythos
-from age_runtime.core import dxd_injury
+from age_runtime.core import dxd, dxd_injury
 
 
 class NativeAdjudicationTests(unittest.TestCase):
@@ -45,6 +45,33 @@ class NativeAdjudicationTests(unittest.TestCase):
             if len(outcomes) == 2:
                 break
         self.assertEqual(outcomes, {True, False})
+
+    def test_full_standard_difficulty_scale_and_atomic_bounds(self):
+        state = mythos.initial(self.SID, 42)
+        state = mythos.establish_step(state, self.fact_request(state))
+        before = copy.deepcopy(state)
+        for tn in dxd.STANDARD_TNS:
+            with self.subTest(tn=tn):
+                request = self.request()
+                request["test"]["tn"] = tn
+                result = mythos.narrative_step(state, request)
+                receipt = result["dxd"]["tests"][-1]
+                self.assertEqual(receipt["inputs"]["tn"], tn)
+                self.assertEqual(receipt["result"]["tn"], tn)
+                self.assertEqual(state, before)
+                mythos.verify(result)
+        for tn in (0, max(dxd.STANDARD_TNS) + 1, True, 13.5):
+            with self.subTest(invalid_tn=tn):
+                request = self.request()
+                request["test"]["tn"] = tn
+                with self.assertRaises(ValueError):
+                    mythos.narrative_step(state, request)
+                self.assertEqual(state, before)
+        for compact in (False, True):
+            guidance = mythos.gm_context(state, compact=compact)["referee"]["native_adjudication_authority"]
+            self.assertIn("Improbable 46", guidance)
+            self.assertIn("Set task difficulty before character competence", guidance)
+            self.assertIn("do not default every meaningful Test to 7", guidance)
 
     def test_certain_exposure_death_and_terminal(self):
         state = mythos.initial(self.SID, 42)
