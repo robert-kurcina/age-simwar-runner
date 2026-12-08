@@ -30,10 +30,10 @@ class NarrativeConsolidationTests(unittest.TestCase):
                     self.assertEqual(projected, projections.scenario_dramatic_guidance(story))
                     for key, value in original["dramatic_guidance"].items():
                         if key not in ("pivoton", "literary") and not (
-                            sid.startswith("the-unflooded-") and key in ("scope", "spectacle")
+                            sid == "the-unflooded-dxd-selective" and key in ("scope", "spectacle")
                         ):
                             self.assertEqual(projected[key], value)
-                    if sid.startswith("the-unflooded-"):
+                    if sid == "the-unflooded-dxd-selective":
                         self.assertIn("active combat", projected["pivoton"])
                         self.assertIn("mortal stakes", projected["pivoton"])
                         self.assertIn("punctuated dilemmas", projected["pivoton"])
