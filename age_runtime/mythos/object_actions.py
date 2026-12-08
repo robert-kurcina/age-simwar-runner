@@ -2,6 +2,9 @@
 import re
 
 def record(state, rules, request, local_entities, text):
+    from age_runtime.core import dxd_hitpoints
+    if dxd_hitpoints.incapacitated(state["dxd"]):
+        raise ValueError("physical incapacity prevents voluntary PC object action")
     required = {"id", "object", "before", "outcome", "authorization", "basis", "remnants"}
     if (not rules.get("consequential_objects") or not isinstance(request, dict)
             or set(request) not in (required, required | {"function_before", "function_after"})):

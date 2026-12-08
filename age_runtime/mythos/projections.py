@@ -343,6 +343,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     if state["ending"] or pc.get("activity", {}).get("status") == "asleep":
         conversational = set()
     relevant |= conversational
+    pc_can_converse = epistemic.pc_dialogue_blocker(state, rules) is None
     packet = {"rendering_contract": rendering_contract(state, rules),
             "audience": "gm_only", "source_revision": state["source"],
             "player_surface": recent,
@@ -355,7 +356,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
                                   "disclosed": state["npcs"][key]["disclosed"],
                                   "secret": state["npcs"][key]["secret"],
                                   "location": state["npcs"][key]["location"],
-                                  "conversation_available": key in conversational,
+                                  "conversation_available": pc_can_converse and key in conversational,
                                   "encounters": state["npcs"][key]["encounters"],
                                   "last_contact": state["npcs"][key]["last_contact"],
                                   "demeanor": state["relationships"].get(key),
@@ -653,6 +654,7 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
     conversational = {nid for nid in state["npcs"] if rules.get("epistemic_dialogue")
                       and epistemic.conversation_available(state, rules, nid, npc_available)}
     relevant |= conversational
+    pc_can_converse = epistemic.pc_dialogue_blocker(state, rules) is None
     surface = copy.deepcopy(public)
     surface["observations"] = surface["observations"][-8:]
     surface["memories"] = surface["memories"][-4:]
@@ -673,7 +675,7 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
                  "motivation": state["npcs"][nid]["motivation"],
                  "known_topics": state["npcs"][nid]["known_topics"],
                  "disclosed": state["npcs"][nid]["disclosed"],
-                 "conversation_available": nid in conversational,
+                 "conversation_available": pc_can_converse and nid in conversational,
                  **({"demeanor": state["relationships"][nid]} if rules.get("demeanor") else {}),
                  "local_actions": [a["id"] for a in local if a.get("npc") == nid],
                  **npc_portrayal(story, state["npcs"][nid]["name"]),

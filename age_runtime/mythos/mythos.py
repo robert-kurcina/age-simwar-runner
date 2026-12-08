@@ -1639,17 +1639,9 @@ def narrative(path, request, revision):
     return _commit(path, revision, narrative_step, request)
 
 def _apply_dialogue(state, rules, request):
-    if state.get("pending_morale"):
-        raise ValueError("resolve pending Morale Test first")
-    if state["ending"]:
-        raise ValueError("session ended; further dialogue unavailable")
-    if dxd_injury.incapacitated(state["dxd"].get("injury")):
-        raise ValueError("physical incapacity prevents dialogue")
-    from age_runtime.mythos import epistemic_shock
-    if epistemic_shock.status(state).get("delay"):
-        raise ValueError("ordinary Delay prevents significant dialogue until composure returns")
-    if fear_behavior.constrained(state, rules):
-        raise ValueError("compulsory Fear prevents ordinary dialogue until Safety")
+    blocker = epistemic.pc_dialogue_blocker(state, rules)
+    if blocker:
+        raise ValueError(blocker)
     epistemic.record(state, rules, request, npc_available)
     from age_runtime.mythos import pc_leverage
     pc_leverage.record_disclosure(state, rules, state["dialogue"][-1])
@@ -1726,13 +1718,12 @@ def _apply_establishment(state, rules, request):
         medical.schedule(state, rules, request["medical_bandage"], npc_available, establishment.text)
         state["history"].append({"establish": copy.deepcopy(request)})
         return
-    # A trusted GM's independent NPC journey is not a voluntary PC action.
-    # The existing travel handler still checks the traveler's own eligibility,
-    # commitments, reviewed route, scope and clock; all other guards remain.
-    independent_travel = isinstance(request, dict) and set(request) == {"npc_travel"}
-    if not independent_travel and dxd_injury.incapacitated(state["dxd"].get("injury")):
+    # Existing NPC-only handlers validate their own actors and dependencies.
+    # Do not use PC conditions as an additional restriction on those actions.
+    independent_npc = establishment.independent_npc_operation(rules, request)
+    if not independent_npc and dxd_injury.incapacitated(state["dxd"].get("injury")):
         raise ValueError("physical incapacity prevents ordinary establishment")
-    if not independent_travel and fear_behavior.constrained(state, rules):
+    if not independent_npc and fear_behavior.constrained(state, rules):
         raise ValueError("compulsory Fear prevents ordinary establishment until Safety")
     if isinstance(request, dict) and set(request) == {"demeanor_review"}:
         from age_runtime.mythos import demeanor_review
@@ -1761,7 +1752,7 @@ def batch_step(state, request):
     No partial checkpoint is returned or saved on failure.
     """
     _, rules = load(state["scenario"])
-    if not rules.get("narrative_batch") or state["ending"] or state["dxd"].get("activity", {}).get("status") == "asleep":
+    if not rules.get("narrative_batch") or state["ending"]:
         raise ValueError("narrative batch unavailable")
     if not isinstance(request, dict) or set(request) != {"operations"}:
         raise ValueError("invalid narrative batch")
@@ -1775,6 +1766,9 @@ def batch_step(state, request):
         if not isinstance(op, dict) or len(op) != 1:
             raise ValueError(f"invalid narrative operation {index}")
         try:
+            if (result["dxd"].get("activity", {}).get("status") == "asleep"
+                    and ("establish" not in op or not establishment.independent_npc_operation(rules, op["establish"]))):
+                raise ValueError("sleep permits only independent NPC establishment in a narrative batch")
             if "dialogue" in op:
                 _apply_dialogue(result, rules, op["dialogue"])
             elif "establish" in op:

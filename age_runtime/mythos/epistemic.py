@@ -12,6 +12,25 @@ def _text(value, limit):
         raise ValueError("invalid dialogue text")
     return value.strip()
 
+def pc_dialogue_blocker(state, rules):
+    """PC participation gate, distinct from an NPC's contact eligibility."""
+    from age_runtime.core import dxd_hitpoints
+    from age_runtime.mythos import epistemic_shock, fear_behavior
+    if state.get("pending_morale"):
+        return "resolve pending Morale Test first"
+    if state["ending"]:
+        return "session ended; further dialogue unavailable"
+    if dxd_hitpoints.incapacitated(state["dxd"]):
+        return "physical incapacity prevents dialogue"
+    if epistemic_shock.status(state).get("delay"):
+        return "ordinary Delay prevents significant dialogue until composure returns"
+    if fear_behavior.constrained(state, rules):
+        return "compulsory Fear prevents ordinary dialogue until Safety"
+    if not rules.get("epistemic_dialogue") or state["dxd"].get("activity", {}).get("status") == "asleep":
+        return "dialogue unavailable"
+    return None
+
+
 def conversation_available(state, rules, npc, npc_available, contact_fact=None):
     """Dialogue requires local presence, and optionally an authored encounter/window."""
     if state["ending"] or state["dxd"].get("activity", {}).get("status") == "asleep":
