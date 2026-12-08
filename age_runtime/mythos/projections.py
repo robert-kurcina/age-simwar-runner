@@ -109,13 +109,13 @@ def rendering_contract(state, rules=None):
             "Develop relationships, commitments, escalation, revelations, confrontations and extraordinary climaxes through lived encounters. "
             "Keep actual evidence and outcomes: never fabricate a callback or rewrite a resolved Test. Introduce surprising dangers and "
             "complications through creative GM Fiat, resolve applicable DXD consequences and honor voluntary departure. "
-            "Use proportionate prose; routine actions may be brief. Before release, privately review paragraph cohesion, "
+            "Compress mundane actions; devote prose to extreme, extraordinary and consequential Adventure experience. Before release, privately review paragraph cohesion, "
             "character voice, dialogue punctuation and attribution, paragraph packing, perceptual and emotional continuity, "
             "viewpoint, committed outcomes and player agency. Revise the rendered passage, not the resolved state. "
             "Stop at the next meaningful opportunity for player response. Do not recite this contract or the GM packet."
             + (
                 " Fear! Horror Affordance: privately review each substantive narrative turn for cumulative Ick Factor "
-                "and Compunction. Layer grounded violations of ordinary expectations, sensory unease, bodily or social "
+                "and Compunction. Layer grounded violations of ordinary expectations, sensory unease, bodily "
                 "vulnerability, dread and uncomfortable choices; carry actual residual consequences across exchanges. "
                 "Independent events may surprise or corner characters; not every situation has a clean solution. "
                 "Introduce uncanny Events, brutal opposition, horrifying discoveries and intersecting catastrophes. "
@@ -422,7 +422,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     if "medical_supplies" in state:
         packet["referee"]["medical_supplies"] = copy.deepcopy(state["medical_supplies"])
     if not state["ending"] and "dramatic_guidance" in story:
-        guidance = copy.deepcopy(story["dramatic_guidance"])
+        guidance = scenario_dramatic_guidance(story)
         from age_runtime.mythos import pivoton_experience
         if pivoton_experience.unrestrained(rules):
             # These two scenario fields are creative advice, not setting truth.
@@ -474,6 +474,34 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
     if compact:
         compact_history(packet)
     return copy.deepcopy(packet)
+
+
+def scenario_dramatic_guidance(story):
+    """Revise known legacy creative advice, not pinned scenario facts or authority."""
+    guidance = copy.deepcopy(story["dramatic_guidance"])
+    replacements = {
+        "literary": (
+            ("Build scientific uncertainty, personal stakes and ordinary human warmth alongside genuine danger.",
+             "Build extraordinary horror, desperate physical jeopardy and devastating personal stakes."),
+            ("Escalate concern through real consequences and conflicting human interests, not compulsory cruelty or another catastrophe.",
+             "Escalate through extraordinary calamities, fierce opposition and material consequences."),
+            ("No nihilistic conclusion, forced feelings, prescribed climax or plot armor.",
+             "No forced feelings, prescribed outcome or plot armor."),
+        ),
+        "pivoton": (
+            ("Shift among personal life, inquiry, exploration, survival, social action and confrontation as circumstances warrant.",
+             "Center extraordinary exploration, physical danger, discovery, confrontation and accomplishment; compress mundane dilemmas."),
+            ("Allow repair, assistance, retreat and changed priorities.",
+             "Center extraordinary intervention and consequential accomplishments."),
+            ("Support voluntary assistance, investigation, withdrawal and changed priorities;",
+             "Create extraordinary intervention and consequential accomplishments;"),
+        ),
+    }
+    for field, changes in replacements.items():
+        if field in guidance:
+            for old, new in changes:
+                guidance[field] = guidance[field].replace(old, new)
+    return guidance
 
 
 def native_character_context(state, relevant):
@@ -637,7 +665,7 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
                              "social_demeanor": bool(rules.get("social_demeanor"))},
             "intent_authority": proposals.intent_authority(state, rules),
             "guidance":  "Resolve mechanical effects through authored actions only. "
-                        "Use enabled continuity operations for actual local exchanges and mundane details. "
+                        "Use enabled continuity operations for actual local exchanges and consequential details. "
                         "Do not invent clues, simulate independent NPC actions, "
                         "or infer travel duration separately from total action time."
         }
@@ -682,7 +710,7 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
         # Keep this opt-in to preserve historical authored-only GM packets.
         # This is private scenario guidance, not player knowledge or new authority.
         if rules.get("pacing", {}).get("private") and "dramatic_guidance" in story:
-            ref["dramatic_guidance"] = copy.deepcopy(story["dramatic_guidance"])
+            ref["dramatic_guidance"] = scenario_dramatic_guidance(story)
         ref["native_character_context"] = native_character_context(state, relevant)
         if "institution_context" in rules:
             ref["institution_context"] = participant_profiles.narrative_institution_projection(rules["institution_context"], relevant)
