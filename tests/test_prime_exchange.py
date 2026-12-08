@@ -57,6 +57,40 @@ class ComposedExchangeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"already used"):
             self.dispatch("different",participants=["pc"],trigger="request")
 
+    def test_imperative_every_exchange_and_exact_retry(self):
+        original = self.cp.read_bytes()
+        baseline = [dict(m) for m in self.messages]
+        def fail(packet):
+            self.packets.append(packet)
+            raise RuntimeError("transport")
+        kwargs = dict(participants=["pc"], policy="imperative", trigger="request")
+        with self.assertRaises(RuntimeError):
+            creative_exchange.dispatch(self.cp, self.messages, fail, prime_session=self.db,
+                                       exchange="opening", **kwargs)
+        with self.assertRaisesRegex(ValueError, "retry address"):
+            self.dispatch("opening", participants=["pc"], policy="combined", trigger="request")
+        first = self.dispatch("opening", **kwargs)
+        self.assertEqual(self.packets[0], self.packets[1])
+        self.assertEqual(self.cp.read_bytes(), original)
+        self.assertEqual(self.messages, baseline)
+        self.assertEqual({r["owner"] for r in first["prime_receipts"]}, {"pc", "scenario"})
+        self.advance({"kind":"open", "id":"s1", "label":"Fixture"})
+        second = self.dispatch("second", participants=["pc"], policy="imperative")
+        self.assertEqual({r["owner"] for r in second["prime_receipts"]}, {"pc"})
+        for packet in self.packets:
+            self.assertEqual(packet[0], baseline[0])
+            self.assertEqual(packet[-1], baseline[-1])
+            self.assertEqual(len(packet), 3)
+            preface = packet[1]["content"]
+            self.assertEqual(preface.count(creative_exchange.IMPERATIVE), 1)
+            for cue in ("Harm the Pivoton.", "Increase misery and misfortune.", "Try to kill the Pivoton."):
+                self.assertEqual(preface.count(cue), 1)
+            self.assertNotIn(creative_exchange.GENERATE_BEFORE_FIT, preface)
+            self.assertNotIn(creative_exchange._audacity(), preface)
+        with sqlite3.connect(self.db) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM receipts WHERE status='delivered'").fetchone()[0], 3)
+            self.assertEqual(db.execute("SELECT count(*) FROM prime_exchanges WHERE status='delivered'").fetchone()[0], 2)
+
     def test_periodic_boundary_and_control(self):
         first=self.dispatch("control",treatment="control",participants=["pc"])
         self.assertEqual(first["prime_receipts"],[])
