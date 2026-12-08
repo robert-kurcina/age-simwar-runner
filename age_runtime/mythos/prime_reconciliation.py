@@ -10,12 +10,12 @@ from age_runtime.mythos import (dramatic_control as native, prime_composition as
     prime_decks as decks, prime_host as host, prime_library as lib)
 
 
-def initialize(db, state, rules, revision):
+def initialize(db, state, rules, revision, *, basis="Verified opening"):
     db.execute("""CREATE TABLE prime_source_reviews (
         seq INTEGER PRIMARY KEY, revision TEXT NOT NULL, raw_pin TEXT NOT NULL,
         retired TEXT NOT NULL, basis TEXT NOT NULL)""")
     db.execute("INSERT INTO prime_source_reviews VALUES (0,?,?,?,?)",
-               (revision,host._source_pin(state,rules),"{}","Verified opening"))
+               (revision,host._source_pin(state,rules),"{}",basis))
     db.execute("""CREATE TABLE prime_outcomes (
         exchange TEXT REFERENCES prime_exchanges(exchange), owner TEXT,
         seq INTEGER, revision TEXT NOT NULL, outcome TEXT NOT NULL,
