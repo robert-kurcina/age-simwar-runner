@@ -66,6 +66,8 @@ class CreativeExchangeTests(unittest.TestCase):
         self.assertEqual(self.prepare(policy='imperative'), expected)
         self.assertNotIn(creative.GENERATE_BEFORE_FIT, creative.IMPERATIVE)
         self.assertNotIn(creative._audacity(), creative.IMPERATIVE)
+        self.assertIn("actual physical harm, potentially lethal jeopardy", creative.IMPERATIVE)
+        self.assertIn("Social or financial loss does not fulfill physical or lethal objectives", creative.IMPERATIVE)
         self.assertFalse(self.db.exists())
         self.state['ending'] = {'reason': 'departure'}
         self.assertIsNone(self.prepare(policy='imperative'))
