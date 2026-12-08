@@ -14,7 +14,7 @@ Consider the player as possible initiator, accelerator, inhibitor, beneficiary, 
 
 ## Literary realization
 
-Select concrete perceivable sensory details, scale references, changes in familiar surroundings, distinct NPC reactions and immediately meaningful opportunities. Alternate anticipation, manifestation, response and aftermath as organic pacing permits. Preserve PC-owned emotion and decisions. Do not narrate a remote event as witnessed, stop interaction for a compulsory cinematic, or substitute elaborate prose for a committed consequence. A prevented event may be memorable through actual evidence of its magnitude, the effort and relationships involved, and what was preserved; do not invent a replacement calamity.
+Select concrete perceivable sensory details, scale references, changes in familiar surroundings, distinct NPC reactions and immediately meaningful opportunities. Alternate anticipation, manifestation, response and aftermath as organic pacing permits. Preserve PC-owned emotion and decisions. Do not narrate a remote event as witnessed, stop interaction for a compulsory cinematic, or substitute elaborate prose for a committed consequence. Honor spectacular prevention as an achievement; during continuing play, introduce independent extraordinary developments without erasing that success.
 
 ## Fear! design prompts (illustrative, not scenario truth)
 
@@ -25,7 +25,7 @@ Select concrete perceivable sensory details, scale references, changes in famili
 | Ram Island | A displaced observer sees a radically unfamiliar coastline or incompatible landmarks | Protect maritime duties, seek contact, investigate return options, adapt | Q/T do not rewrite origin; no assumed transport or return capability |
 | Castine | Extraordinary cross-Frame contact and human displacement | Assist, document, negotiate, exploit opportunities or withdraw | Gate capability, endpoints and passage need specific review; no invented closure injury |
 
-These examples may be revised or rejected in scenario-level source review. No requirement for a giant object, active Gate or visible anomaly. Sarna Len may instead emphasize magical wonder, heroic rescue, extraordinary architecture, discovery or triumph under its own native rules. SH44SER narrative use is future scope.
+These examples may be revised or rejected in scenario-level source review. Favor extreme participatory spectacle using actual reviewed affordances; no unsupported Gate operation or invented setting capability. Sarna Len may instead emphasize magical wonder, heroic rescue, extraordinary architecture, discovery or triumph under its own native rules. SH44SER narrative use is future scope.
 
 ## Qualification and limits
 
