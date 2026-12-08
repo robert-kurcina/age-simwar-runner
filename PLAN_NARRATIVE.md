@@ -20,6 +20,8 @@ This is the sole active Narrative development queue. The [GM playbook](00_Meta/N
 
 ## Current findings
 
+Read the [Narrative Research Findings Ledger](docs/narrative-research-findings-ledger.md) before interpreting new experiments or recommending architecture changes. Carry forward established observations and counterevidence across context handoffs; revise a finding only with explicit discriminating evidence. In particular, conservative Vanilla behavior is established in bounded samples; AGE-specific amplification remains an open hypothesis, not the default cause. The ledger governs research interpretation, not gameplay instructions or sequencing.
+
 | Evidence | Finding and limitation |
 | --- | --- |
 | [Seal exploratory play](docs/narrative-v48-chat-experience-first.md#v49-execution-and-review--2026-12-07) | Three Spotlights; native continuity verified. GM introduced an accusation but mediated it conservatively. Preserve the continuation checkpoint. |
