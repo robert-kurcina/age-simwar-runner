@@ -8,6 +8,9 @@ Play the Pivoton autonomously, capture actor-visible intent before private GM ma
 
 ## Current research boundary
 
+**Latest HGM creative-direction comparison — [Boothbay S7 matched probe](human-gm-boothbay-creative-comparison.md) EXECUTED.** Exact close6 forks; A failed basin search and departed; B preserved same failure, then extraordinary stranger emergence, native Shock pass and failed rescue DoF1, Injury2 and earned Challenge XP10. B is meaningful local adventuring but no full H0 qualification or causal/independent inference claim. Five new PC draws all unused across forks. Preserve both endpoints, continue B's injury and unresolved rescue consequence without another manufactured emergency; consider HGM.6 earlier. No production or root roadmap change.
+
+
 **Latest continuation — [Boothbay S4–S6](human-gm-boothbay-continuation.md) EXECUTED.** Exact #805 pair and runtime restored; actual independent rescue/fatality, failed Shock (+2 Stress), two physical danger Beats and two DoS1 passes; no new XP, PC Prime 0/11, NPC 6/9, Dramatic 0/1. H0 still unqualified; minor crossing likely should have been subordinate to inland encounter. 37 native operations, seven restored pairs, 11 packets and 21 dispositions verified. Next pursue consequential missing-person involvement or a genuinely extraordinary predicament; consider prospectively declared creative comparison and separated inference instead of repeating low-risk observation. Preserve close6 and ordinary baseline. No production or root roadmap changes.
 
 
