@@ -26,6 +26,16 @@ def _index(state):
     return {item["id"]: item for item in state.get("gm_facts", [])}
 
 
+def pc_unaware(state):
+    """Confirmed unconsciousness or sleep, not a general inference from Injury."""
+    from age_runtime.core import dxd_injury
+    pc = state["dxd"]
+    injury = pc.get("injury")
+    return (pc.get("activity", {}).get("status") == "asleep"
+            or pc.get("hitpoints", {}).get("unconscious", False)
+            or bool(injury and dxd_injury.projection(injury)["status"] == "coma"))
+
+
 def record(state, rules, request):
     required = {"id", "location", "description", "basis", "known_by"}
     if (not isinstance(request, dict) or not required <= set(request)
@@ -40,7 +50,7 @@ def record(state, rules, request):
     if location is not None and (not isinstance(location, str) or location not in rules["locations"]):
         raise ValueError("unknown GM fact location")
     known = _actors(state, request["known_by"])
-    if "pc" in known and (state["dxd"].get("activity", {}).get("status") == "asleep"
+    if "pc" in known and (pc_unaware(state)
                             or location not in (None, state["location"])):
         raise ValueError("establish remote or unperceived fact privately, then record earned disclosure")
     item = {"id": identity, "location": location,
@@ -68,8 +78,8 @@ def disclose(state, rules, request):
     audience = _actors(state, request["known_by"], nonempty=True)
     if set(audience) & set(item["known_by"]):
         raise ValueError("GM fact already known to actor")
-    if "pc" in audience and state["dxd"].get("activity", {}).get("status") == "asleep":
-        raise ValueError("sleeping PC cannot receive disclosure")
+    if "pc" in audience and pc_unaware(state):
+        raise ValueError("unaware PC cannot receive disclosure")
     basis = _text(request["basis"], 600)
     item["known_by"] = sorted(set(item["known_by"]) | set(audience))
     item.setdefault("disclosures", []).append({"known_by": audience, "basis": basis,
