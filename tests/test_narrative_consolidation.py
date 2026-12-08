@@ -13,6 +13,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
         for sid, field, obsolete, active in (
             ("boothbay-expanded", "literary", "ordinary human warmth", "desperate physical jeopardy"),
             ("the-unflooded-dxd-private-pacing", "pivoton", "Shift among personal life", "extraordinary exploration"),
+            ("the-unflooded-dxd-selective", "pivoton", "Shift among personal life", "extraordinary exploration"),
             ("last-dry-road", "pivoton", "Allow repair", "extraordinary intervention"),
         ):
             with self.subTest(sid=sid):
@@ -28,8 +29,19 @@ class NarrativeConsolidationTests(unittest.TestCase):
                     self.assertIn(active, projected[field])
                     self.assertEqual(projected, projections.scenario_dramatic_guidance(story))
                     for key, value in original["dramatic_guidance"].items():
-                        if key not in ("pivoton", "literary"):
+                        if key not in ("pivoton", "literary") and not (
+                            sid == "the-unflooded-dxd-selective" and key in ("scope", "spectacle")
+                        ):
                             self.assertEqual(projected[key], value)
+                    if sid == "the-unflooded-dxd-selective":
+                        self.assertIn("active combat", projected["pivoton"])
+                        self.assertIn("mortal stakes", projected["pivoton"])
+                        self.assertIn("punctuated dilemmas", projected["pivoton"])
+                        self.assertIn("provisional encounter candidate, not an admitted actor", projected["scope"])
+                        self.assertIn("before actualization", projected["scope"])
+                        self.assertIn("invented attack Damage", projected["spectacle"])
+                        self.assertNotIn("Rillthane", repr(packet["player_surface"]))
+                        self.assertNotIn("Rillthane", repr(mythos.view(state)))
                     self.assertNotIn("dramatic_guidance", packet["player_surface"])
                 self.assertEqual(story, original)
                 self.assertEqual(mythos.load(sid), (original, rules))

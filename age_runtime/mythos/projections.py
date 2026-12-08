@@ -497,6 +497,31 @@ def scenario_dramatic_guidance(story):
              "Create extraordinary intervention and consequential accomplishments;"),
         ),
     }
+    # The Unflooded's source JSON remains frozen for exact native replay.
+    # The v16 manuscript supersedes its legacy creative advice, not its authority.
+    if guidance.get("scope", "").startswith("Original GM-private manuscript docs/narrative-the-unflooded.md."):
+        guidance["pivoton"] = (
+            "100 advisory Spotlights; earned early closure allowed. Presume mundane focus is the LLM default. "
+            "Drive extraordinary exploration, immediate physical danger, mortal stakes, active combat where "
+            "actual opposing objectives arise, startling Denizen encounters and spectacular accomplishments. "
+            "Use the revised v16 GM-private manuscript. Family, livelihood, records and institutional matters "
+            "are punctuated dilemmas, not principal Adventure threads. Pursue independently motivated opposition "
+            "and new calamities, not cancellation of earlier success. Preserve actual player choices, source facts, "
+            "distinct Frame histories, private knowledge and native outcomes."
+        )
+        guidance["scope"] = guidance["scope"].replace(
+            "No new species, Sanity, Strategic engine or universal gate mechanics.",
+            "The v16 manuscript selects Rillthane as a provisional encounter candidate, not an admitted actor. "
+            "Review local ecology, individual capabilities and exact native resolution before actualization; "
+            "no inferred species powers, Sanity, Strategic engine or universal gate mechanics."
+        )
+        guidance["spectacle"] = (
+            "Foreground lived bodily jeopardy, fierce physical opposition, uncanny encounters and extraordinary "
+            "triumph. Set task TN or actual opposition before resolution; exercise genuine mortal exposure "
+            "and applicable native Fear, Shock, Injury and combat authority. No prescribed casualty, "
+            "automatic Injury, invented attack Damage or guaranteed survival. Do not default to negotiation "
+            "in place of resolving physical opposition."
+        )
     for field, changes in replacements.items():
         if field in guidance:
             for old, new in changes:
@@ -706,10 +731,10 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
                              if nid in conversational}
     ref["opportunity_policy"] = narrative_opportunity_policy(state)
     if not state["ending"]:
-        # Authored-only private-pacing trials still need their reviewed premise.
-        # Keep this opt-in to preserve historical authored-only GM packets.
+        # Authored-only private-pacing trials and the active revised Unflooded
+        # reference need their reviewed premise. Other historical packets stay unchanged.
         # This is private scenario guidance, not player knowledge or new authority.
-        if rules.get("pacing", {}).get("private") and "dramatic_guidance" in story:
+        if (rules.get("pacing", {}).get("private") or state["scenario"] == "the-unflooded-dxd-selective") and "dramatic_guidance" in story:
             ref["dramatic_guidance"] = scenario_dramatic_guidance(story)
         ref["native_character_context"] = native_character_context(state, relevant)
         if "institution_context" in rules:
