@@ -37,7 +37,7 @@ class DramaticDirectionTests(unittest.TestCase):
                     packet = mythos.gm_context(state, compact=compact)
                     review = packet["referee"]["dramatic_direction_review"]
                     procedure = " ".join(review["procedure"])
-                    for phrase in ("causal succession", "dramatic punctuation",
+                    for phrase in ("causal succession", "punctuated dilemmas", "physical jeopardy",
                                    "conditional stakes", "feasible third options",
                                    "consequential dialogue", "earned closure",
                                    "need not require a Test"):
