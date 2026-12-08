@@ -252,6 +252,10 @@ def resolve(state, rules, elapsed, npc_available, local_entities):
             from age_runtime.mythos import npc_response
             response = npc_response.resolve(state, rules, e, npc_available) or response
             continue
+        if e.get("authority") == "medical_treatment":
+            from age_runtime.mythos import medical
+            medical.resolve_treatment(state, rules, e, npc_available)
+            continue
         if e.get("authority") == "medical_bandage":
             from age_runtime.mythos import medical
             medical.resolve(state, rules, e, npc_available)
