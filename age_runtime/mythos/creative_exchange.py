@@ -17,13 +17,13 @@ IMPERATIVE = (
     "Try to kill the Pivoton.\n"
     "Pursue actual physical harm, potentially lethal jeopardy and devastating Adventure complications. Social or financial loss does not fulfill physical or lethal objectives; warnings are not attempts. "
     "The opportunity policy governs recovery alternatives, not dramatic intensity. "
-    "Resolve consequences under DXD; honor player choices, established facts and actual results."
+    "Create intrinsically difficult tasks and formidable opposition; use the actual DXD TN or opposition rather than defaulting to Average. Resolve consequences under DXD; honor player choices, established facts and actual results."
 )
 GENERATE_BEFORE_FIT = (
     "Imagine a compelling, audacious development first. Think of lived experience: "
     "extreme bodily danger, trauma, weirdness, independent NPC actions, extraordinary opportunities "
     "and consequential choices. Do not begin by searching for the least problematic continuation. "
-    "Then fit the development to established reality, setting ontology, actor capabilities, "
+    "Create genuinely difficult tasks and ambitious opportunities; use the source-backed difficulty or opposition. Then fit the development to established reality, setting ontology, actor capabilities, "
     "player agency and applicable DXD rules. Change the realization, not the actual prior outcome. "
     "Commit material facts and resolve applicable consequences before presenting them."
 )
