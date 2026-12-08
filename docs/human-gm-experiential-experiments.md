@@ -8,6 +8,9 @@ Play the Pivoton autonomously, capture actor-visible intent before private GM ma
 
 ## Current research boundary
 
+**Latest HGM.6 — [The Unflooded independent-inference preflight](human-gm-unflooded-independent-preflight.md) EXECUTED (offline only).** Preserve Boothbay B/A; prefer fresh Unflooded selective seed43 for actual extraordinary passage authority and extended Adventure affordances. Eleven focused tests passed, five-operation crossing/return fixture verified, eight actor packets audited, opening unchanged. Reproduced premature passage choice disclosure; filtered only that label in separate Pivoton handoff. Existing supplemented library still lacks 83 exact selectors, 0/9 eligible Semantic owners; real host admission failed atomically. HGM.6 blocked by unavailable independent model transport and treatment admission; zero inference or live gameplay. Consider explicit no-Prime reference after review rather than broad catalog expansion. Root CO/HA.3 remains separate. No production or roadmap changes.
+
+
 **Latest HGM continuation — [Boothbay B S8](human-gm-boothbay-s8-continuity.md) EXECUTED.** Native bandaging Injury2→1, persistent rescue objective, failed warning and independent volunteer rescue before PC arrival; no new XP. 62 native B operations replayed, three new exchange digests, six new dispositions, paired restorations and preserved A. H0 still unqualified. Scenario authority correction: no reviewed new gate arrival/operation; cave exterior only; S7 apparent emergence remains experimental Fiat, not canonical gate access. Stop repeating observation-heavy path; assess genuine playable Adventure affordances and bring forward separated inference. No production or root roadmap change.
 
 
