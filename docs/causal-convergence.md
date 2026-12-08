@@ -11,10 +11,11 @@ See [narrative pattern extraction](phase-iii-pattern-contracts.md) and
 
 Compose independent processes with credible origins, participants, means,
 limits and timescales. Let established conditions, decisions and outcomes
-change future opportunities, exposure and responsibilities. A powder-keg is
-a possible conjunction of processes, not a mandated dramatic arc. Escalation
-may be prevented, mitigated, exploited or resolved; relief, prosperity,
-cooperation, decisive success and uneventful periods are legitimate.
+change future opportunities, exposure and responsibilities. For Narrative,
+actively compose powder-kegs, extraordinary confrontations, transformations
+and triumphs; do not cultivate uneventful periods or routine concerns.
+For Strategic, a powder-keg is a possible conjunction, not a mandated arc.
+In either mode, honor actual prevention, mitigation and resolved outcomes.
 
 Ratcheting stakes means changed commitments or exposure, not automatically
 increased difficulty. A success must retain its benefit. New obligations
