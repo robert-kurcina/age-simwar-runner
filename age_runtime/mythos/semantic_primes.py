@@ -49,5 +49,5 @@ def select(*, seed, family, ordinal):
 
 
 def contribution(receipt):
-    return ("Creative associations (not established facts, required dialogue, or prescribed outcomes):\n"
+    return ("Creative stimuli for extreme Adventure developments (not established facts, required dialogue, or prescribed outcomes):\n"
             + receipt["text"])
