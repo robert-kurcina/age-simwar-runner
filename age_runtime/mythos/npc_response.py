@@ -36,7 +36,7 @@ def validate(rules):
         if (not isinstance(test, dict) or set(test) != {"attribute", "skill", "tn", "decision"}
                 or test["attribute"] not in ("PRE", "INT", "KNO", "POW", "REF", "STR", "FOR")
                 or not isinstance(test["skill"], str) or type(test["tn"]) is not int
-                or not 1 <= test["tn"] <= 20 or type(test["decision"]) is not bool):
+                or not 1 <= test["tn"] <= max(dxd.STANDARD_TNS) or type(test["decision"]) is not bool):
             raise ValueError("invalid reviewed response Test")
 
 
