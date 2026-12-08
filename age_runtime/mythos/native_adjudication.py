@@ -9,7 +9,7 @@ import re
 from random import Random
 from datetime import datetime, timedelta
 
-from age_runtime.core import dxd_conditions, dxd_fall, dxd_hitpoints, dxd_injury, dxd_morale, dxd_modifiers
+from age_runtime.core import dxd, dxd_conditions, dxd_fall, dxd_hitpoints, dxd_injury, dxd_morale, dxd_modifiers
 from age_runtime.mythos import dice_allocation, fear_behavior, pacing, gm_facts, epistemic_shock, hooks
 
 
@@ -162,7 +162,7 @@ def validate(state, rules, request):
                 or not {"attribute", "tn", "significance", "decision"} <= set(spec)
                 or set(spec) - {"attribute", "tn", "significance", "decision", "skill", "traits", "narrative"}
                 or not isinstance(spec["attribute"], str) or spec["attribute"] not in pc["attributes"]
-                or type(spec["tn"]) is not int or not 1 <= spec["tn"] <= 20
+                or type(spec["tn"]) is not int or not 1 <= spec["tn"] <= max(dxd.STANDARD_TNS)
                 or spec["significance"] not in ("routine", "minor", "important", "critical")
                 or type(spec["decision"]) is not bool
                 or ("narrative" in spec and type(spec["narrative"]) is not bool)
