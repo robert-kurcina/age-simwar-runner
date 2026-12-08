@@ -15,30 +15,32 @@ from pathlib import Path
 from age_runtime.mythos import (dramatic_control as native, prime_bindings,
                                 prime_composition as comp, prime_decks as decks,
                                 prime_library as lib, prime_pilot as pilot,
-                                prime_sarnalen as seal)
+                                prime_sarnalen as seal, prime_profiles as generic)
 
 SCENARIO = "scenario"
 
 
 def _profile(state):
     profiles={pilot.PROFILE:pilot,seal.PROFILE:seal}
-    if state["scenario"] not in profiles:
-        raise ValueError("unsupported reviewed Prime profile")
-    return profiles[state["scenario"]]
+    # Preserve historical pilot bindings; other verified scenarios use actual sources.
+    return profiles.get(state["scenario"], generic)
 
 
 def _actors(state):
-    return _profile(state).ACTORS
+    profile = _profile(state)
+    return generic.actors(state) if profile is generic else profile.ACTORS
 
 
 def _active_actors(state,rules):
-    # The Seal's reviewed story roster is not a Fear dramatic pool.
-    extra=set(seal.ACTORS)-{"pc"} if _profile(state) is seal else set()
+    # Structured nonlegacy rosters and Seal do not depend on the Fear dramatic pool.
+    extra=set(_actors(state))-{"pc"} if _profile(state) is not pilot else set()
     return native._active_actors(state,rules,{},reviewed_major=extra)
 
 
 def _sources(state, rules):
     profile=_profile(state)
+    if profile is generic:
+        return generic.sources(state,rules)
     if profile is seal:
         return seal.source_instances(state,rules)
     # Preserve existing Second Whistle raw source pins exactly.
@@ -74,11 +76,18 @@ def _verified(checkpoint, sidecar, *, exact=True):
         return state, rules, revision, session, dict(row), meta["pin"]
 
 
-def provision(checkpoint, sidecar, library_path, pin):
+def provision(checkpoint, sidecar, library_path, pin, *, allow_mid_session=False):
     """Compose every reviewed full deck before publishing a session database."""
     state, rules, revision = native._snapshot(checkpoint)
     profile=_profile(state)
-    manifest = seal.host_opening(checkpoint) if profile is seal else pilot.opening(checkpoint)
+    if profile is generic:
+        if (state["ending"] or state.get("pending_morale")
+                or state["pacing"]["current"] is not None
+                or (state["history"] and not allow_mid_session)):
+            raise ValueError("quiescent opening or explicit mid-session Prime admission required")
+        manifest = generic.manifest(state, rules, revision)
+    else:
+        manifest = seal.host_opening(checkpoint) if profile is seal else pilot.opening(checkpoint)
     if manifest["revision"] != revision:
         raise ValueError("native checkpoint changed during admission")
     session = native._identity(checkpoint, state)
@@ -104,7 +113,8 @@ def provision(checkpoint, sidecar, library_path, pin):
             from age_runtime.mythos import prime_exchange
             prime_exchange.initialize(db)
             from age_runtime.mythos import prime_reconciliation
-            prime_reconciliation.initialize(db, state, rules, revision)
+            prime_reconciliation.initialize(db, state, rules, revision,
+                basis="Verified mid-session admission" if state["history"] else "Verified opening")
             db.execute("INSERT INTO native_prime_binding VALUES (?,?,?,?,?,?,?)",
                        (state["scenario"],revision,_source_pin(state,rules),*native._prefix(state)))
         if native.mythos.digest(native.mythos.read(checkpoint)) != revision:
