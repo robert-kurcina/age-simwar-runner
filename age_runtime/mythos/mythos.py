@@ -1726,9 +1726,13 @@ def _apply_establishment(state, rules, request):
         medical.schedule(state, rules, request["medical_bandage"], npc_available, establishment.text)
         state["history"].append({"establish": copy.deepcopy(request)})
         return
-    if dxd_injury.incapacitated(state["dxd"].get("injury")):
+    # A trusted GM's independent NPC journey is not a voluntary PC action.
+    # The existing travel handler still checks the traveler's own eligibility,
+    # commitments, reviewed route, scope and clock; all other guards remain.
+    independent_travel = isinstance(request, dict) and set(request) == {"npc_travel"}
+    if not independent_travel and dxd_injury.incapacitated(state["dxd"].get("injury")):
         raise ValueError("physical incapacity prevents ordinary establishment")
-    if fear_behavior.constrained(state, rules):
+    if not independent_travel and fear_behavior.constrained(state, rules):
         raise ValueError("compulsory Fear prevents ordinary establishment until Safety")
     if isinstance(request, dict) and set(request) == {"demeanor_review"}:
         from age_runtime.mythos import demeanor_review

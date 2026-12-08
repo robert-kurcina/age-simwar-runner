@@ -76,6 +76,47 @@ class UnfloodedTests(unittest.TestCase):
         self.assertEqual(s["location"], LANDING)
         mythos.verify(s)
 
+    def test_independent_npc_travel_during_pc_fear_and_incapacity(self):
+        import copy
+        from age_runtime.core import dxd_injury
+        from age_runtime.mythos import fear_behavior
+        sid = "the-unflooded-dxd-selective"
+        _, rules = mythos.load(sid)
+        for mode in ("disordered", "coma", "both"):
+            with self.subTest(mode=mode):
+                # Synthetic condition fixture, not a replayed live Adventure.
+                state = mythos.step(mythos.initial(sid, 43), "move:" + LANDING)
+                if mode in ("disordered", "both"):
+                    state["dxd"]["morale"]["fear"] = 2
+                    self.assertTrue(fear_behavior.constrained(state, rules))
+                if mode == "coma":
+                    dxd_injury.apply(state["dxd"]["injury"], state["dxd"]["injury"]["capacity"] + 1)
+                    self.assertTrue(dxd_injury.incapacitated(state["dxd"]["injury"]))
+                if mode == "both":
+                    state["dxd"]["hitpoints"].update(unconscious=True, unconscious_seconds=0,
+                                                    minimum_seconds=1500, awakening_checks=[])
+                before = copy.deepcopy(state)
+                # Iris is at the clinic and has a reviewed origin-side road route.
+                req = {"npc_travel": {"npc": "iris", "destination": LANDING,
+                                      "basis": "Independent request to assist the injured."}}
+                with self.assertRaises(ValueError):
+                    mythos.establish_step(state, {"npc_travel": dict(req["npc_travel"], destination="Far Landing")})
+                with self.assertRaisesRegex(ValueError, "ordinary establishment"):
+                    mythos.establish_step(state, {"pc_objective": {}})
+                traveling = mythos.establish_step(state, req)
+                self.assertEqual(traveling["npc_travel"][-1]["status"], "traveling")
+                self.assertEqual(traveling["npcs"]["iris"]["location"], "County Clinic")
+                self.assertEqual(traveling["dxd"], before["dxd"])
+                self.assertEqual(traveling["location"], before["location"])
+                self.assertEqual(traveling["time"], before["time"])
+                self.assertEqual(state, before)
+                with self.assertRaises(ValueError):
+                    mythos.establish_step(traveling, req)
+                if mode in ("coma", "both"):
+                    advanced = mythos.step(traveling, "await_assistance")
+                    self.assertEqual(advanced["location"], LANDING)
+                    self.assertGreater(advanced["time"], traveling["time"])
+
     def test_advisory_target_and_early_departure(self):
         s = mythos.initial(SID, 42)
         _, rules = mythos.load(SID)
