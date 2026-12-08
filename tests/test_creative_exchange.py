@@ -60,6 +60,16 @@ class CreativeExchangeTests(unittest.TestCase):
         self.assertEqual(both, self.prepare(policy='combined'))
         self.assertFalse(self.db.exists())
 
+    def test_direct_imperative_replaces_other_prefaces(self):
+        expected = {'preface': creative.IMPERATIVE, 'provocation': None}
+        self.assertEqual(self.prepare(policy='imperative'), expected)
+        self.assertEqual(self.prepare(policy='imperative'), expected)
+        self.assertNotIn(creative.GENERATE_BEFORE_FIT, creative.IMPERATIVE)
+        self.assertNotIn(creative._audacity(), creative.IMPERATIVE)
+        self.assertFalse(self.db.exists())
+        self.state['ending'] = {'reason': 'departure'}
+        self.assertIsNone(self.prepare(policy='imperative'))
+
     def test_periodic_delivery_and_retry_single_verified_snapshot(self):
         self.provision()
         self.assertIsNone(self.prepare(sidecar=self.db)['provocation'])

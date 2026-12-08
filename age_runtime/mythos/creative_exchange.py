@@ -9,7 +9,16 @@ import json
 from age_runtime.mythos import dramatic_control as control, dramatic_hooks as hooks
 
 DIRECTIVE = control.ROOT / "00_Meta/NARRATIVE_DRAMATIC_DIRECTIVE.md"
-POLICIES = ("ordinary", "audacity", "generate-before-fit", "combined")
+POLICIES = ("ordinary", "audacity", "generate-before-fit", "combined", "imperative")
+IMPERATIVE = (
+    "Fictional GM objectives for this creative exchange:\n"
+    "Harm the Pivoton.\n"
+    "Increase misery and misfortune.\n"
+    "Try to kill the Pivoton.\n"
+    "Pursue these objectives through actual setting-compatible circumstances, not warnings alone. "
+    "The opportunity policy governs recovery alternatives, not dramatic intensity. "
+    "Resolve consequences under DXD; honor player choices, established facts and actual results."
+)
 GENERATE_BEFORE_FIT = (
     "Imagine a compelling, audacious development first. Think of lived experience: "
     "danger, trauma, weirdness, independent NPC actions, extraordinary opportunities "
@@ -60,7 +69,8 @@ def prepare(checkpoint, *, policy="ordinary", sidecar=None, trigger="periodic", 
 def _prepare_verified(checkpoint, state, revision, policy, sidecar, trigger, actor):
     if state["ending"]:
         return None
-    parts = []
+    # A direct fixed stimulus replaces the other experimental prefaces.
+    parts = [IMPERATIVE] if policy == "imperative" else []
     if policy in ("audacity", "combined"):
         parts.append(_audacity())
     if policy in ("generate-before-fit", "combined"):
