@@ -35,7 +35,32 @@ Bind each request/response to run ID, exchange ID, role, native revision, exact 
 4. **Live bounded play:** after verification, fork exact HA.3 close12 with source-compatible engine; 60 XP, dismissal, opened and reclosed specimen tin still with Frank, unresolved Vale custody and Voss commitments. Do not seed a prescribed outcome. Three meaningful iterations maximum, up to six initial paid calls plus explicitly authorized necessary decision calls only; stop early for terminal outcome, user budget gate, safety/authority conflict requiring review, failed transport or unresolved state. Check remaining five-hour and weekly allowance between exchanges; no automatic retries, no concurrency increase. Keep fixed imperative and selected-only Primes, no extra creative role. Separate proposals from native adjudication and prose. Record actual session IDs, provider/model, token usage if available, elapsed time, allowance observations, tool use, and any facilitator changes. No blind or controlled causal inference from this one trajectory.
 5. **Review:** compare actual independent NPC initiative, anticipation, consequences, XP opportunity and earned awards, character-specific significance, authority violations, adjudication edits, literary realization, continuity, privacy and resource cost against preserved HA.3 and prior proposal probe; independently assess actual play versus proposal creativity. Record blocking failures, including native Safety semantics when relevant, before considering a larger trial. Return verified portable closing archive or explicitly incomplete evidence. If no benefit, stop and retain simpler experience-first approach. Do not add workers or architecture to compensate for unqualified results.
 
-The sole execution queue is PLAN_NARRATIVE.md. This document is a scoped implementation brief for the existing codex-plan/codex-kickoff workflow, not an additional work queue or GM prompt. Current revision establishes ownership and acceptance criteria only; no local tool execution, adapter implementation, live inference or gameplay claimed.
+The sole execution queue is PLAN_NARRATIVE.md. This document is a scoped implementation brief for the existing codex-plan/codex-kickoff workflow, not an additional work queue or GM prompt. This document establishes ownership and acceptance criteria; the archived compatibility review below records actual offline checks, but no execution on the author's Mac, adapter implementation, live inference or gameplay is claimed.
+
+## CO.1 archived compatibility review (2026-12-07)
+
+Reviewed the supplied October package with SHA256 1644d2f2387a2a7bd1f7da49ce4bb9f3bb09397f1d5dbebf84d7b16bdab98eff. The newly established codex-team-orchestration repository contains README and architecture SVG, not the installed package implementation. Its README records the initial vault list, selective SH44SER dependency and deferred MAY!/RIOT/ASRPG sources. Source access belongs to the trusted AGE facilitator and existing pinned source acquisition, not unrestricted worker tools. This review does not authorize new repository grants or source imports.
+
+Actual offline checks in a disposable environment: 17 model-policy, 12 native-configuration and 9 task-binding tests passed (38 total). Both archived launcher help commands completed. The archived codex-plan --no-tmux --dry-run, against a disposable clean Git repository, emitted a command with the requested goal, workspace-write sandbox and on-request approval; repository remained clean. No model or tmux process launched. Default tmux integration, local installed version, current model IDs/provider and account allowance remain unverified; the container has neither Codex nor tmux installed. Historical fake-client tmux tests are not rerun evidence. Do not install or spend compute to resolve these omissions.
+
+Static findings: scripts/pane_runner.py reads its job launch manifest and constructs env=dict(os.environ, **spec['environment']); scripts/tmux_workspace.py dispatch constructs workspace-write/on-request Codex command, grants job directory access, and applies development report completion instructions. Neither separate tmux panes nor read-only sandbox alone proves secret isolation. Do not reuse dispatch-role/task or accept-task unchanged for gameplay. The existing one-shot Codex probe is the simpler known inference path; use generic Orchestrator process/session facilities only if actual installed interfaces support the required confinement and bounded responses. An adapter is not yet implemented.
+
+Reverified private HA.3 archive SHA256 d0e446017bf8c6f87bb54e792fbd52b1c089479aaa1d6a3fc95f7ccc3546a1a7 and all 35 manifest entries. Restored a disposable fork of close12 using verified v58 bundle a14de8994929ee060382663e6d4f1b7c90e6e010 (inner runner-source.zip SHA256 7d51f45b8b98203ea15dfb2306d7f21625e89bb15dfd7a7ba47b0d7a79a99d20) plus the archived creative_exchange imperative patch. Native replay, paired binding, SQLite integrity and foreign keys passed; exact revision 7aec08b064bca221e4ff844b0b06438bb4aac4349e2a4c4d85c1241c0c1104ec, 47 receipts and zero pending exchanges. No new gameplay, source update, Prime draw or inference. This verifies the historical source-compatible fork, not migration to current main.
+
+Next gate: capture current Mac launcher versions/help and current account model/provider/allowance (operator observation, not guessed from old routing). Use the following no-inference commands in the actual AGE checkout. Do not expose config dumps, credentials, full environment or private vault contents. The preview is a printed development command, not permission to execute it.
+
+```sh
+type -a codex-plan codex-kickoff codex-team
+codex --version
+tmux -V
+python3 --version
+codex-plan --help
+codex-kickoff --help
+codex exec --help
+codex-plan --dry-run "Implement only the bounded CO integration in docs/narrative-v70-codex-orchestrator.md. Verify existing host and scope first; no live inference, external edits, or new scheduler."
+```
+
+If tmux is unavailable, use the archived supported --no-tmux --dry-run option only after confirming help; report the missing tmux gate. Return the command output (redact incidental private paths as necessary) and currently available model/effort and remaining weekly/five-hour allowances. Continue CO.2 only after reviewing the actual installed interface. This is the remaining compatibility gate, not a new benchmark or planning cycle.
 
 ## Local development handoff
 
