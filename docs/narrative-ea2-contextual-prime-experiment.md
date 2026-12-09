@@ -1,6 +1,6 @@
 # EA.2 — Contextual Gate Flaw and Denizen Prime experiment
 
-**Status:** Author-approved experimental direction, 2026-12-08; prospective plan, no new live GM instructions, gameplay, cards, results or runtime changes in this increment. PLAN_NARRATIVE.md remains the sole ordered implementation roadmap. Use the HGM Glass Cannon-derived research protocol, not the separate root HA.3/CO trial.
+**Status:** Author-approved experimental direction, 2026-12-08; prospective plan, no new live GM instructions, gameplay, cards, results or runtime changes in this increment. PLAN_NARRATIVE.md remains the sole ordered implementation roadmap. Use the HGM GCNT-derived research protocol, not the separate root HA.3/CO trial.
 
 ## Question and causal distinction
 

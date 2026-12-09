@@ -257,6 +257,6 @@ Review this assessment when new evidence materially changes a goal's achievement
 - [v15 ontology, goal drift and performance qualification](docs/narrative-v15-ontology-goal-drift.md)
 - [v16 experiential charter, H1–H6 and acceptance](docs/narrative-v16-aaa-experiential-qualification.md)
 - [Autonomous experiential development](docs/narrative-v65-experiential-development.md)
-- [Glass Cannon human GM behavioral reference](docs/human-gm-behavioral-reference.md) and [neutral sample audit](docs/human-gm-neutral-sample-audit.md)
+- [GCNT human GM behavioral reference](docs/human-gm-behavioral-reference.md) and [neutral sample audit](docs/human-gm-neutral-sample-audit.md)
 - [Narrative Research Findings Ledger](docs/narrative-research-findings-ledger.md)
 - [Unified Narrative roadmap](PLAN_NARRATIVE.md)
