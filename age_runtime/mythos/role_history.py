@@ -119,6 +119,20 @@ class RoleHistory:
             db.execute("UPDATE exchanges SET response=? WHERE role=? AND exchange=?",
                        (response, role, exchange))
 
+    def receipt(self, role, exchange, packet_digest):
+        """Recover the accepted response or pending status without resending."""
+        _scope(role)
+        with self._tx() as db:
+            _, current, _, _ = self._current(db)
+            row = db.execute("SELECT * FROM exchanges WHERE role=? AND exchange=?",
+                             (role, exchange)).fetchone()
+            if (not row or row["digest"] != packet_digest or row["revision"] != current["revision"] or
+                    json.loads(row["packet"])["session"] != current["session"]):
+                raise ValueError("unknown, stale or mismatched role receipt")
+            if row["response"] is None:
+                return {"status": "pending"}
+            return {"status": "accepted", "response": json.loads(row["response"])}
+
     def stage_native(self, entry):
         """Record the exact next native history entry before host execution.
 
@@ -178,17 +192,24 @@ class RoleHistory:
             directory.rmdir()
             raise
 
-    def fork(self, directory):
-        """Restore a trusted private pair into fresh paths; old history retained."""
+    def fork(self, directory, *, existing_checkpoint=False):
+        """Restore a trusted pair; optionally attach to an exact Prime-restored checkpoint."""
         directory = Path(directory)
         old = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
         state, _, revision = native._snapshot(directory / "checkpoint.json")
         if revision != old["revision"]:
             raise ValueError("backup revision mismatch")
-        self.checkpoint.touch(mode=0o600, exist_ok=False)
+        checkpoint_bytes = (directory / "checkpoint.json").read_bytes()
+        if existing_checkpoint:
+            if (self.checkpoint.read_bytes() != checkpoint_bytes or
+                    native._snapshot(self.checkpoint)[2] != revision):
+                raise ValueError("existing checkpoint differs from role backup")
+        else:
+            self.checkpoint.touch(mode=0o600, exist_ok=False)
         copied = False
         try:
-            self.checkpoint.write_bytes((directory / "checkpoint.json").read_bytes())
+            if not existing_checkpoint:
+                self.checkpoint.write_bytes(checkpoint_bytes)
             from age_runtime.mythos.prime_host import _copy_db
             _copy_db(directory / "roles.sqlite", self.database)
             copied = True
@@ -199,7 +220,8 @@ class RoleHistory:
                     raise ValueError("backup role binding mismatch")
                 db.execute("UPDATE binding SET value=?", (_encode(_binding(self.checkpoint, state, revision)),))
         except BaseException:
-            self.checkpoint.unlink(missing_ok=True)
+            if not existing_checkpoint:
+                self.checkpoint.unlink(missing_ok=True)
             if copied:
                 self.database.unlink(missing_ok=True)
             raise
