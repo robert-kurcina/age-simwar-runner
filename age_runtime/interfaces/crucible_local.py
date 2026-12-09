@@ -64,7 +64,7 @@ def review(state, actors, responses):
     with admission.bind(state["scenario"]):
         intentions = crucible.collect(state, actors, responses)
         from age_runtime.mythos import crucible_drive
-        _, rules = mythos.load(state["scenario"])
+        _, rules = mythos.effective_source(state)
         guidance = GM_GUIDANCE + " " + crucible_drive.GM_GUIDANCE if crucible_drive.enabled(rules) else GM_GUIDANCE
         from age_runtime.mythos import pivoton_experience
         if pivoton_experience.enabled(rules):

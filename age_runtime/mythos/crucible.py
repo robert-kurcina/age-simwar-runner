@@ -134,7 +134,7 @@ def packets(state, actors):
     mythos.verify(state)
     if state["ending"]:
         raise ValueError("session ended")
-    story, rules = mythos.load(state["scenario"])
+    story, rules = mythos.effective_source(state)
     if mythos.digest([story, rules]) != state["source"]:
         raise ValueError("session source revision mismatch")
     revision = mythos.digest(state)
@@ -166,7 +166,7 @@ def reassessment(state, previous=None):
     """Private GM routing recommendation; never advances time or executes intentions."""
     from age_runtime.mythos import crucible_drive
     mythos.verify(state)
-    story, rules = mythos.load(state["scenario"])
+    story, rules = mythos.effective_source(state)
     if not crucible_drive.enabled(rules) or state["ending"]:
         raise ValueError("XP-driven Crucible cycle unavailable")
     if previous is not None:
