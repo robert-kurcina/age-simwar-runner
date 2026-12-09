@@ -1,0 +1,235 @@
+AICCM 2.1 — reconstructed deterministic playthrough
+This is a new reconstruction, not a recovered log of the earlier claimed run. Player choices are source-informed, not a blind playtest.
+
+Welcome to Adventure!
+Recover five treasures and return them to the building for 100 points.
+
+You are standing at the end of a road before a small brick building. Around you is a forest. A small stream flows out of the building and down a gully.
+Score: 0/100 · Treasures deposited: 0/5
+
+> ENTER
+You are inside a building, a well house for a large spring.
+There are some keys on the ground here.
+There is a shiny brass lamp nearby.
+There is food here.
+There is a bottle of water here.
+Score: 0/100 · Treasures deposited: 0/5
+
+> TAKE KEYS
+Taken.
+Score: 0/100 · Treasures deposited: 0/5
+
+> TAKE LAMP
+Taken.
+Score: 0/100 · Treasures deposited: 0/5
+
+> LIGHT LAMP
+Your lamp is now on.
+Score: 0/100 · Treasures deposited: 0/5
+
+> OUT
+You're at end of road again.
+Score: 0/100 · Treasures deposited: 0/5
+
+> DOWNSTREAM
+You are in a valley in the forest beside a stream tumbling along a rocky bed.
+Score: 0/100 · Treasures deposited: 0/5
+
+> DOWNSTREAM
+At your feet all the water of the stream splashes into a 2 inch slit in the rock. Downstream the streambed is bare rock.
+Score: 0/100 · Treasures deposited: 0/5
+
+> DOWNSTREAM
+You are in a 20 foot depression floored with bare dirt. Set into the dirt is a strong steel grate mounted in concrete. A dry streambed leads into the depression.
+The grate is locked
+Score: 0/100 · Treasures deposited: 0/5
+
+> OPEN GRATE
+The grate is now unlocked.
+Score: 0/100 · Treasures deposited: 0/5
+
+> DOWN
+You are in a small chamber beneath a 3x3 steel grate to the surface. A low crawl over cobbles leads inward to the west.
+The grate is open.
+Score: 0/100 · Treasures deposited: 0/5
+
+> WEST
+You are crawling over cobbles in a low passage. There is a dim light at the east end of the passage.
+There is a small wicker cage discarded nearby.
+Score: 0/100 · Treasures deposited: 0/5
+
+> TAKE CAGE
+Taken.
+Score: 0/100 · Treasures deposited: 0/5
+
+> WEST
+You are in a debris room, filled with stuff washed in from the surface. A low wide passage with cobbles becomes plugged with mud and debris here, but an awkward canyon leads upward and west. A note on the wall says 'magic word XYZZY'.
+A three foot black rod with a rusty star on an end lies nearby
+Score: 0/100 · Treasures deposited: 0/5
+
+> TAKE ROD
+Taken.
+Score: 0/100 · Treasures deposited: 0/5
+
+> WEST
+You are in an awkward sloping east/west canyon.
+Score: 0/100 · Treasures deposited: 0/5
+
+> WEST
+You are in a splendid chamber thirty feet high. The walls are frozen rivers of orange stone. An awkward canyon and a good passage exit from east and west sides of the chamber.
+A cheerful little bird is sitting here singing.
+Score: 0/100 · Treasures deposited: 0/5
+
+> DROP ROD
+Dropped.
+Score: 0/100 · Treasures deposited: 0/5
+
+> TAKE BIRD
+Taken.
+Score: 0/100 · Treasures deposited: 0/5
+
+> TAKE ROD
+Taken.
+Score: 0/100 · Treasures deposited: 0/5
+
+> WEST
+At your feet is a small pit breathing traces of white mist. An east passage ends here except for a small crack leading on.
+Rough stone steps lead down the pit.
+Score: 0/100 · Treasures deposited: 0/5
+
+> DOWN
+You are at one end of a vast hall stretching forward out of sight to the west. There are openings to either side. Nearby, a wide stone staircase leads downward. The hall is filled with wisps of white mist swaying to and fro almost as if alive. A cold wind blows up the staircase. There is a passage at the top of a dome behind you.
+Rough stone steps lead up the dome.
+Score: 0/100 · Treasures deposited: 0/5
+
+> SOUTH
+This is a low room with a crude note on the wall. It says 'you won't get it up the steps'.
+There is a large sparkling nugget of gold here!
+Score: 0/100 · Treasures deposited: 0/5
+
+> TAKE GOLD
+Taken.
+Score: 0/100 · Treasures deposited: 0/5
+
+> BACK
+You're in hall of mists.
+Score: 0/100 · Treasures deposited: 0/5
+
+> WEST
+You are on the east bank of a fissure slicing clear across the hall. The mist is quite thick here, and the fissure is too wide to jump.
+Score: 0/100 · Treasures deposited: 0/5
+
+> HINT
+My word for hitting something with the rod is 'strike'.
+Score: 0/100 · Treasures deposited: 0/5
+
+> STRIKE FISSURE
+A crystal bridge now spans the fissure.
+Score: 0/100 · Treasures deposited: 0/5
+
+> WEST
+You are on the west side of the fissure in the hall of mists.
+There are diamonds here!
+Score: 0/100 · Treasures deposited: 0/5
+
+> TAKE DIAMONDS
+Taken.
+Score: 0/100 · Treasures deposited: 0/5
+
+> BACK
+You're on east bank of fissure.
+A crystal bridge now spans the fissure.
+Score: 0/100 · Treasures deposited: 0/5
+
+> EAST
+You're in hall of mists.
+Score: 0/100 · Treasures deposited: 0/5
+
+> NORTH
+You are in the hall of the mountain king, with passages off in all directions.
+A huge green fierce snake bars the way!
+Score: 0/100 · Treasures deposited: 0/5
+
+> DROP BIRD
+Dropped.
+The little bird attacks the green snake, and in an astounding flurry drives the snake away.
+Score: 0/100 · Treasures deposited: 0/5
+
+> SOUTH
+You are in the south side chamber.
+There is precious jewelry here!
+Score: 0/100 · Treasures deposited: 0/5
+
+> TAKE JEWELRY
+Taken.
+Score: 0/100 · Treasures deposited: 0/5
+
+> NORTH
+You're in hall of mt king.
+A cheerful little bird is sitting here singing.
+Score: 0/100 · Treasures deposited: 0/5
+
+> WEST
+You are in the west side chamber of hall of mt king. A passage continues west and up here.
+There are many coins here!
+Score: 0/100 · Treasures deposited: 0/5
+
+> TAKE COINS
+Taken.
+Score: 0/100 · Treasures deposited: 0/5
+
+> EAST
+You're in hall of mt king.
+A cheerful little bird is sitting here singing.
+Score: 0/100 · Treasures deposited: 0/5
+
+> NORTH
+You are in a low n/s passage at a hole in the floor. The hole goes down to an e/w passage.
+There are bars of silver here!
+Score: 0/100 · Treasures deposited: 0/5
+
+> TAKE SILVER
+Taken.
+Score: 0/100 · Treasures deposited: 0/5
+
+> NORTH
+You are in a large room, with a passage to the south, a passage to the west, and a wall of broken rock to the east. There is a large 'Y2' on a rock in rooms center.
+Score: 0/100 · Treasures deposited: 0/5
+
+> SOUTH
+You are in a low n/s passage at a hole in the floor. The hole goes down to an e/w passage.
+Score: 0/100 · Treasures deposited: 0/5
+
+> NORTH
+A hollow voice says 'PLUGH'
+You're at Y2
+Score: 0/100 · Treasures deposited: 0/5
+
+> PLUGH
+You're inside building.
+There is food here.
+There is a bottle of water here.
+Score: 0/100 · Treasures deposited: 0/5
+
+> DROP GOLD
+Dropped.
+Score: 20/100 · Treasures deposited: 1/5
+
+> DROP DIAMONDS
+Dropped.
+Score: 40/100 · Treasures deposited: 2/5
+
+> DROP JEWELRY
+Dropped.
+Score: 60/100 · Treasures deposited: 3/5
+
+> DROP COINS
+Dropped.
+Score: 80/100 · Treasures deposited: 4/5
+
+> DROP SILVER
+Dropped.
+You have achieved the maximum possible score. Game over — victory.
+Score: 100/100 · Treasures deposited: 5/5
+
+Commands: 50; movement attempts: 28; RNG draws: 18; status: completed.
