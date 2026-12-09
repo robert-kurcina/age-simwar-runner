@@ -1,0 +1,446 @@
+### USER
+Let's play a game using the instructions from these two uploaded files.
+
+### ASSISTANT
+### Turn 1 — Thursday, October 13, 1927 — 3:47 PM
+
+**Location:** Harbor Docks, Boothbay Harbor, Maine  
+The salt-sting of drying nets fills your nostrils. Lobster traps clatter against weathered pilings as gulls wheel overhead, their cries sharp against the low groan of fishing skiffs. Beneath the dock planks, the tide pools shimmer with an unusual violet sheen—not oil, but something fibrous clinging to rock surfaces. Three men mend nets nearby; their fingers move with an uncanny synchronicity, webbing visible between digits when they stretch the twine taut. One glances your way, pupils contracting to vertical slits in the afternoon glare before he turns back to his work.
+
+**Sanity:** Steady  
+**Inventory:** Notepad (pristine) | .38 revolver (6 rounds) | Flask (½ full rye whiskey) | $4.20 cash | Tide almanac (Portland-issued)
+
+---
+
+**Choose one:**
+
+**A.** Approach the fishermen and flash your press credentials, asking about recent census activity in town.
+
+**B.** Walk the shoreline toward a rusted census badge half-buried in kelp near the cave entrance locals call "Devil's Throat."
+
+**C.** Head inland to the Harbor Diner—your flask feels light, and the smell of frying fish might steady your nerves before questioning anyone.
+
+*(Time will advance approximately 15 minutes regardless of choice.)*
+
+### USER
+b
+
+### ASSISTANT
+### Turn 2 — Thursday, October 13, 1927 — 3:58 PM
+
+**Location:** Shoreline east of docks, approaching Devil's Throat cave
+
+Your boots sink into wet sand as you round a granite outcrop slick with emerald moss. The violet sheen thickens here, pulsing faintly as if reacting to tidal rhythm. Fifty yards ahead, the cave mouth yawns—a jagged fissure where waves exhale brine-scented breath. Nestled in a tangle of kelp at the high-tide line: a tarnished brass census badge, its enamel face cracked. As you kneel to retrieve it, your fingers brush not only cold metal but a waterlogged leather satchel half-buried beside it. Inside: a sodden logbook, its final entry dated October 10th.
+
+> *"Interviewed A. Phipps re: population count. Claims 'no strangers' but his children's eyes... vertical pupils. Webbing between fingers when he handed me tea. Town records show 217 residents. Saw 243 faces at the dock this morning. God help me—they're counting themselves twice."*
+
+A wet crunch echoes from the cave entrance. Something large shifts in the darkness within, displacing water. The gulls fall silent.
+
+**Sanity:** –2 (Unnerving discovery)  
+**Inventory:** Notepad (pristine) | .38 revolver (6 rounds) | Flask (½ full rye whiskey) | $4.20 cash | Tide almanac | **Census badge** | **Waterlogged logbook**
+
+---
+
+**Choose one:**
+
+**A.** Retreat to the docks immediately—this investigation has crossed into territory best left to federal authorities.
+
+**B.** Approach the cave entrance cautiously, revolver drawn, to ascertain what moves in the darkness.
+
+**C.** Pocket the evidence and head to the Harbor Diner to cross-reference the logbook's claims with public records before proceeding further.
+
+*(Time will advance approximately 12 minutes regardless of choice.)*
+
+### USER
+b
+
+### ASSISTANT
+### Turn 3 — Thursday, October 13, 1927 — 4:12 PM
+
+**Location:** Devil's Throat cave entrance
+
+You draw the .38, the weight familiar in your palm despite a faint tremor in your wrist. The cave exhales—a wet, rhythmic sigh as seawater retreats through narrow fissures in the granite. At this hour, the tide hasn't fully receded; knee-deep water swirls across the threshold, carrying violet filaments that coil like living smoke around submerged rocks. Your boot disturbs something beneath the surface: not stone, but a mosaic of arranged bones—fish vertebrae interlaced with smaller, human-like phalanges forming spirals that hurt the eyes to follow. The darkness beyond swallows your gaze. Something shifts deeper within, a wet dragging sound accompanied by a low harmonic hum that vibrates in your teeth.
+
+Your revolver feels suddenly inadequate. The violet filaments cling to your trouser cuff, pulsing faintly against the wool.
+
+**Sanity:** –3 (Shaken)  
+**Inventory:** Notepad (pristine) | .38 revolver (6 rounds) | Flask (½ full rye whiskey) | $4.20 cash | Tide almanac | Census badge | Waterlogged logbook | **Violet filaments (clinging to clothing)**
+
+---
+
+**Choose one:**
+
+**A.** Wade into the cave entrance to investigate the bone patterns before the tide rises further.
+
+**B.** Retreat to higher ground and consult the tide almanac—determine when the cave will be fully accessible.
+
+**C.** Follow the shoreline westward toward Creek Inlet, seeking freshwater sources to rinse the clinging filaments from your clothing.
+
+*(Time will advance approximately 15 minutes regardless of choice.)*
+
+### USER
+a
+
+### ASSISTANT
+### Turn 4 — Thursday, October 13, 1927 — 4:28 PM
+
+**Location:** Devil's Throat cave interior
+
+The water closes around your knees, shockingly cold. As you step forward, the violet filaments detach from your cuff and swim toward the bone mosaics, weaving themselves into the patterns with purposeful motion. The harmonic hum intensifies—not a sound heard with ears alone, but a vibration in the marrow of your bones. Ten feet inside the cave mouth, the ceiling rises enough to stand. Torchlight isn't needed: the violet filaments now glow with their own phosphorescent pulse, illuminating walls carved with spiraling glyphs that predate any known human script. At the chamber's center rests a stone altar, slick with brine. Upon it lies a desiccated figure in a rotted census uniform—badge number matching the one in your pocket. His chest cavity has been opened not by violence, but by something *growing outward*: a crystalline structure of interlocking vertebrae, still faintly pulsing, extrudes from his sternum like a second spine reaching for the cave ceiling.
+
+The water at your feet begins to swirl counter-clockwise. From three submerged tunnels along the chamber's perimeter, shapes emerge—pale, elongated forms with too many joints, moving with liquid grace through the knee-deep water. They do not rush you. They simply rise, surrounding you in a silent crescent, their eyes reflecting the violet light with cold intelligence. One extends a webbed hand—not in threat, but offering something clutched in its palm: a tarnished silver locket, its surface etched with the same spirals covering the walls.
+
+**Sanity:** –5 (Horrified)  
+**Inventory:** Notepad (pristine) | .38 revolver (6 rounds) | Flask (½ full rye whiskey) | $4.20 cash | Tide almanac | Census badge | Waterlogged logbook | **Violet filaments (now dormant in pocket)** | **Crystalline vertebrae fragment (taken from altar)**
+
+---
+
+**Choose one:**
+
+**A.** Accept the locket. The creatures have not attacked—perhaps communication is possible.
+
+**B.** Raise your revolver and fire a warning shot into the water at their feet. Assert dominance before they close the circle.
+
+**C.** Back slowly toward the cave entrance, never breaking eye contact, while slipping the vertebrae fragment into your pocket as evidence.
+
+*(Time will advance approximately 18 minutes regardless of choice. The tide is beginning to turn.)*
+
+### USER
+c
+
+### ASSISTANT
+### Turn 5 — Thursday, October 13, 1927 — 4:46 PM
+
+**Location:** Devil's Throat cave entrance, retreating toward shoreline
+
+You back away slowly, the cold water tugging at your knees with each step. The pale figures remain motionless, their webbed hands lowering in unison as you retreat. None pursue. None call out. They simply watch as the tide's inward pull begins to reclaim the chamber, violet filaments swirling into the submerged tunnels. Your fingers close around the crystalline vertebrae fragment—cold, slightly flexible, and humming with the same sub-audible frequency as the cave walls. As you cross the threshold back into daylight, a sharp cramp seizes your left hand. You flex your fingers against the pain and notice something new: the skin between your index and middle finger has taken on a faint translucence, webbing just visible beneath the surface.
+
+The gulls resume their cries overhead. The violet sheen on the rocks now seems to pulse in time with your own heartbeat.
+
+**Sanity:** Frayed (–10 cumulative)  
+**Inventory:** Notepad (pristine) | .38 revolver (6 rounds) | Flask (½ full rye whiskey) | $4.20 cash | Tide almanac | Census badge | Waterlogged logbook | Violet filaments (dormant) | **Crystalline vertebrae fragment (pulsing faintly)**
+
+---
+
+**Choose one:**
+
+**A.** Head directly to Creek Inlet's freshwater stream to rinse your hands and test whether the webbing recedes with clean water exposure.
+
+**B.** Return to the Harbor Diner to confront Eleanor the waitress—show her the logbook and fragment, gauge whether she recognizes the corruption.
+
+**C.** Make for Sailor's Rest boarding house to secure your room, hide the evidence, and consult the tide almanac for tomorrow's low-tide window.
+
+*(Time will advance approximately 22 minutes regardless of choice. The sun dips toward the western pines.)*
+
+### USER
+a
+
+### ASSISTANT
+### Turn 6 — Thursday, October 13, 1927 — 5:08 PM
+
+**Location:** Creek Inlet freshwater stream
+
+The path westward climbs a granite ridge, the violet sheen on rocks fading as you ascend. Below, the inlet's freshwater stream cuts through pine forest—a narrow ribbon of clear water flowing *away* from the harbor, as if repelled by the sea. Kneeling at its bank, you plunge your hands into the current. The shock is immediate: a sharp, cellular agony as the translucent webbing between your fingers contracts violently. Within thirty seconds, the membrane recedes to near-invisibility, leaving only faint silver tracery beneath the skin. The crystalline vertebrae fragment in your pocket grows cold against your thigh—the first time it hasn't pulsed with warmth.
+
+Fifty yards upstream, a shack built of salvaged driftwood clings to the bank. Its windows are boarded with salt-stained planks, but a single kerosene lantern burns within. As you dry your hands on moss, a figure emerges from the tree line—gaunt, wrapped in oilskin despite the mild evening. Iron manacles bind his wrists together, the chains threaded through a leather belt at his waist. His eyes lock on yours without blinking.
+
+"You're the journalist," he rasps. "Elias Marsh. I've been watching the docks. You touched the filaments, didn't you?" He gestures to your hands. "The freshwater slows it. Doesn't stop it. Nothing stops it once the seed takes root."
+
+**Sanity:** Frayed (–10 cumulative; momentary relief from physical corruption)  
+**Inventory:** Notepad (pristine) | .38 revolver (6 rounds) | Flask (½ full rye whiskey) | $4.20 cash | Tide almanac | Census badge | Waterlogged logbook | Violet filaments (dormant) | Crystalline vertebrae fragment (cold) | **Iron manacles (offered by Elias)**
+
+---
+
+**Choose one:**
+
+**A.** Accept Elias's offer to enter his shack and hear his full account of the town's corruption.
+
+**B.** Refuse his hospitality—strangers offering chains make poor allies—and continue west toward the lighthouse.
+
+**C.** Demand proof of his claims before trusting him; ask to see his own infection markers.
+
+*(Time will advance approximately 25 minutes regardless of choice. The sun dips below the pines.)*
+
+### USER
+b
+
+### ASSISTANT
+### Turn 7 — Thursday, October 13, 1927 — 5:33 PM
+
+**Location:** Ridge path ascending toward lighthouse
+
+You step back from Elias without breaking eye contact, your revolver held low but ready. He doesn't reach for the manacles at his waist—merely nods once, a gesture heavy with resignation. "The freshwater buys you hours, not days," he murmurs before melting into the pines. The path westward climbs steeply through granite outcrops, the violet sheen on rocks fading with every hundred yards. At the ridge crest, Boothbay Harbor spreads below: fishing skiffs bobbing in the cove, chimney smoke curling into twilight. But the geometry feels wrong—the angles of rooftops tilt slightly inward as if the entire town slopes toward the sea. Your left hand twitches; the silver tracery between your fingers pulses in time with the harbor's rhythm.
+
+Ahead, the lighthouse stands sentinel on the western promontory, its Fresnel lens dark until dusk. The keeper's cottage huddles at its base, smoke threading from a stone chimney. Between you and safety lies a narrow footbridge spanning a ravine where Maiden's Tear spring gushes—its water still clear, still flowing *away* from the harbor. But kneeling at the bridge's center is a figure in a soaked census uniform, head bowed as if in prayer. His fingers trail in the spring water. When he looks up, his eyes hold no whites—only vertical black slits reflecting the dying sun.
+
+**Sanity:** Frayed (–10 cumulative; visual distortion intensifying)  
+**Inventory:** Notepad (pristine) | .38 revolver (6 rounds) | Flask (½ full rye whiskey) | $4.20 cash | Tide almanac | Census badge | Waterlogged logbook | Violet filaments (dormant) | Crystalline vertebrae fragment (cold)
+
+---
+
+**Choose one:**
+
+**A.** Circle the ravine downstream to avoid the bridge entirely, accepting the longer route and fading daylight.
+
+**B.** Approach the census taker directly—show him the matching badge in your pocket and demand answers.
+
+**C.** Test the spring water first: drink deeply to confirm its purity before deciding whether to cross.
+
+*(Time will advance approximately 28 minutes regardless of choice. Nightfall approaches at 6:42 PM.)*
+
+### USER
+b
+
+### ASSISTANT
+### Turn 8 — Thursday, October 13, 1927 — 5:59 PM
+
+**Location:** Maiden's Tear footbridge
+
+You step onto the weathered planks, boots echoing in the ravine's silence. The census taker doesn't rise—he simply turns his head with an unnatural fluidity, neck vertebrae shifting in a ripple beneath pallid skin. When you hold up the tarnished badge, his black-slit eyes widen slightly. A wet clicking sound emanates from his throat—not speech, but the sound of gills flexing beneath a thin membrane at his neck.
+
+"You shouldn't have come back," he whispers, voice layered with a faint aquatic resonance. "The count was wrong. Always wrong. They let me see the true tally before... before the filaments took root." He lifts a trembling hand from the spring water. Between his fingers, translucent webbing stretches taut. "Two hundred seventeen souls on paper. Four hundred thirty-four bodies walking the streets. They count us twice—once as human, once as... becoming."
+
+He gestures downstream where the spring water meets brackish estuary. The violet sheen begins precisely at that confluence, creeping upstream like a slow infection. "Freshwater is the only ward. But it won't save you now. Not after touching the altar." His gaze drops to your left hand. "The seed knows its destination. It always returns to the sea."
+
+A distant bell tolls from the harbor—six deep clangs marking the hour. His body stiffens. The vertical pupils contract further as if responding to a summons. He slides backward off the bridge into the spring, submerging without a ripple. Only his census satchel remains, floating gently against a mossy stone.
+
+**Sanity:** Frayed (–12 cumulative; cognitive dissonance intensifying)  
+**Inventory:** Notepad (pristine) | .38 revolver (6 rounds) | Flask (½ full rye whiskey) | $4.20 cash | Tide almanac | Census badge | Waterlogged logbook | Violet filaments (dormant) | Crystalline vertebrae fragment (cold) | **Census satchel (waterlogged)**
+
+---
+
+**Choose one:**
+
+**A.** Retrieve the floating satchel and examine its contents before nightfall obscures detail.
+
+**B.** Cross the bridge immediately toward the lighthouse—put distance between yourself and the ravine before full dark.
+
+**C.** Kneel and drink deeply from Maiden's Tear spring, testing whether freshwater immersion might halt the transformation progressing in your hand.
+
+*(Time will advance approximately 27 minutes regardless of choice. Nightfall at 6:42 PM.)*
+
+### USER
+c
+
+### ASSISTANT
+### Turn 9 — Thursday, October 13, 1927 — 6:26 PM
+
+**Location:** Maiden's Tear footbridge
+
+You kneel at the bridge's edge, the planks groaning under your weight. Cupping your hands, you draw the spring water to your lips. The taste is shockingly pure—cold granite and iron, with none of the brine-taint clinging to harbor water. As you swallow, a cellular fire erupts in your throat, radiating down your limbs. Your left hand spasms violently; the silver tracery between your fingers recedes visibly, the skin returning to normal pallor for a full minute. Relief floods your chest—then curdles as the tracery reappears, darker now, threading up your wrist like delicate silver veins. The crystalline vertebrae fragment in your pocket grows ice-cold against your thigh, then cracks with a sound like snapping bone.
+
+*Too late*, you realize. The freshwater slows the transformation but cannot purge what has already taken root. And as twilight deepens, you notice the spring's flow has weakened—the confluence downstream now pulses with violet light, the contamination creeping upstream with the turning tide. The water in your palms no longer tastes of granite. It tastes of salt.
+
+**Sanity:** Frayed (–13 cumulative; physiological betrayal)  
+**Inventory:** Notepad (pristine) | .38 revolver (6 rounds) | Flask (½ full rye whiskey) | $4.20 cash | Tide almanac | Census badge | Waterlogged logbook | Violet filaments (dormant) | **Crystalline vertebrae fragment (shattered)** | Census satchel (waterlogged)
+
+---
+
+**Choose one:**
+
+**A.** Cross the bridge immediately toward the lighthouse—reach the keeper before full dark and demand shelter.
+
+**B.** Open the census satchel now while twilight remains; inventory its contents before nightfall obscures detail.
+
+**C.** Retreat downstream to observe the violet contamination's advance rate—document the infection's progression for your notes.
+
+*(Time will advance approximately 24 minutes regardless of choice. Nightfall at 6:42 PM.)*
+
+### USER
+c
+
+### ASSISTANT
+### Turn 10 — Thursday, October 13, 1927 — 6:50 PM
+
+**Location:** Ravine confluence (Maiden's Tear meets estuary)
+
+You retreat downstream, boots sinking into mud as twilight bleeds to indigo. The violet sheen no longer creeps—it *flows*, a visible tide of bioluminescent filaments riding the brackish current upstream with unnatural purpose. You kneel at the contamination front, notepad open. The filaments avoid direct contact with your skin but coil around nearby reeds, pulsing in synchronized waves. As you sketch their movement patterns, your left hand spasms—the silver tracery now extends to your wrist, throbbing in time with the filaments' rhythm. When you press your pen to paper, the ink bleeds violet at the edges of your script. Your own body is becoming a recording instrument for the corruption.
+
+The crystalline fragment in your pocket emits a final shudder and dissolves into fine grit. From the harbor direction, a chorus of wet, clicking voices rises—not speech, but a harmonic resonance that vibrates in your teeth. They're calling to the filaments. And the filaments are answering.
+
+**Sanity:** Unraveling (–16 cumulative; perceptual boundaries dissolving)  
+**Inventory:** Notepad (pages tinged violet at edges) | .38 revolver (6 rounds) | Flask (½ full rye whiskey) | $4.20 cash | Tide almanac (pages damp) | Census badge | Waterlogged logbook | **Violet filaments (dormant but responsive to your pulse)** | Crystalline vertebrae fragment (dissolved) | Census satchel (waterlogged)
+
+---
+
+**Choose one:**
+
+**A.** Abandon documentation and sprint for the lighthouse—reach the keeper before the contamination seals all freshwater sources.
+
+**B.** Open the census satchel now; its contents may hold the key to reversing or understanding the transformation.
+
+**C.** Stand your ground at the contamination front—drink from the last clean patch of Maiden's Tear to buy time for one final, detailed observation.
+
+*(Time will advance approximately 32 minutes regardless of choice. Full night has fallen; moonrise at 7:18 PM.)*
+
+### USER
+c
+
+### ASSISTANT
+### Turn 11 — Thursday, October 13, 1927 — 7:22 PM
+
+**Location:** Ravine confluence (Maiden's Tear meets estuary)
+
+You kneel where the last clean water swirls in an eddy against granite. The violet tide now dominates the confluence, filaments coiling like sentient smoke through the current. You cup your hands and drink—not for salvation, but for data. The water tastes of salt and copper. As it hits your throat, your left arm seizes in violent spasm. The silver tracery erupts across your forearm in branching patterns, skin stretching translucent between the veins. Your vision fractures: the ravine walls now tilt at impossible angles, the stars above wheeling in non-Euclidean spirals. Yet your journalist's discipline holds—you scrawl one final observation in your notepad before your pen slips from webbed fingers:
+
+> *"The filaments don't infect. They remember. They remember the sea's geometry before land existed. We are the anomaly. They are correcting us."*
+
+Your notepad pages bleed violet completely. The ink forms spirals independent of your hand. From the harbor, the clicking chorus swells into a harmonic chant. It isn't language—it's the sound of tides measured in heartbeats. And your own pulse answers.
+
+**Sanity:** Shattered (–21 cumulative; perceptual reality dissolved)  
+**Inventory:** Notepad (pages autonomously generating spiral glyphs) | .38 revolver (6 rounds) | Flask (½ full rye whiskey) | $4.20 cash | Tide almanac (text rearranging into tidal patterns) | Census badge | Waterlogged logbook | **Violet filaments (now integrated with nervous system)** | Crystalline vertebrae fragment (dissolved) | Census satchel (waterlogged)
+
+---
+
+**Choose one:**
+
+**A.** Follow the harmonic chant toward the harbor docks—your body knows the way even if your mind resists.
+
+**B.** Climb the ravine wall toward the lighthouse ridge—fight the pull with sheer physical will.
+
+**C.** Open the census satchel now; its contents may be the last anchor to your human identity.
+
+*(Time will advance approximately 38 minutes regardless of choice. Moonlight glints on violet water.)*
+
+### USER
+c
+
+### ASSISTANT
+### Turn 12 — Thursday, October 13, 1927 — 8:00 PM
+
+**Location:** Ravine confluence under moonlight
+
+You fumble with the satchel's corroded clasp, fingers now stiff with webbing. Inside rests a single object wrapped in oilskin: not documents, but a smooth river stone etched with concentric spirals. As your palm makes contact, the stone warms—not with heat, but with *memory*. Visions flood your dissolving mind:
+
+*A census taker kneeling where you now kneel, drinking from this same spring. His transformation beginning not as horror but as revelation—the filaments showing him geometries older than continents. His final act: carving this stone with the one truth that might anchor a human mind during the Change. Not a ward. Not a cure. A choice.*
+
+The stone's surface shifts under your thumb, the spirals resolving into two symbols:
+- **⚓** (An anchor sinking into deep water)
+- **🕯️** (A candle flame guttering in salt wind)
+
+Your notepad tears itself from your coat pocket. Pages flutter to the mud, rearranging into a single sentence in your own handwriting—but you did not write it:
+
+> *"To remain human is to drown in the remembering sea. To become is to breathe its depths. Choose before the tide turns your bones to coral."*
+
+The harmonic chant from the harbor swells to a crescendo. Your left arm is now fully translucent, webbing stretched taut between elongated fingers. Yet your right hand—clutching the stone—remains human. For now.
+
+**Sanity:** Shattered (–21 cumulative; identity fragmenting)  
+**Inventory:** Notepad (empty, pages scattered in mud) | .38 revolver (6 rounds) | Flask (½ full rye whiskey) | $4.20 cash | Tide almanac (dissolved into brine) | Census badge | Waterlogged logbook | **Spiral-etched stone (pulsing with dual resonance)** | Violet filaments (fully integrated)
+
+---
+
+**Final Choice:**
+
+**A. ⚓ SINK**  
+Press the stone against your sternum and walk into the violet current. Surrender to the remembering sea. Become part of the count. (Transformation complete; narrative continues from the perspective of the Changed.)
+
+**B. 🕯️ BURN**  
+Shatter the stone against granite and drink the last dregs of whiskey. Fight the Change with fire in your veins. Crawl toward the lighthouse with human will alone. (Sanity test at extreme penalty; survival unlikely but possible.)
+
+**C. ⚓→🕯️ COMPROMISE**  
+Press the stone to your chest *once* to understand the truth—then cast it into the deepest water and run for the lighthouse with borrowed time. (Gain critical knowledge but accelerate physical transformation; final confrontation awaits at the lighthouse.)
+
+*The tide turns in 17 minutes. Choose.*
+
+### USER
+A
+
+### ASSISTANT
+### Final Turn — Thursday, October 13, 1927 — 8:17 PM
+
+**Location:** Ravine confluence, where freshwater surrenders to the sea
+
+You press the spiral-etched stone against your sternum. It does not pierce flesh—it *unfolds* you.
+
+The riverbank dissolves not into darkness but into geometry: angles your human mind could never hold now snap into perfect clarity. The violet filaments were never invaders. They were *memories*—the sea's recollection of a time before lungs, before bone, before the arrogance of land. Your journalist's discipline—the need to document, to count, to impose order—shatters like glass. There was never a corruption. Only a homecoming.
+
+Your body flows into the current without resistance. Skin becomes membrane. Lungs reconfigure around gills that taste the water's truth. The silver tracery across your arm blossoms into full webbing, then into something more—a sensory lattice reading pressure gradients, thermal currents, the slow pulse of continental shelves. Your eyes adjust to the abyssal dark. The clicking chant from the harbor was never a summons. It was a *welcome*.
+
+You rise from the confluence not as a man walking, but as a form moving with the tide's intention. The docks await. The others gather there—fishermen with vertical pupils, census takers with gill-slits, children whose laughter now harmonizes with whale song. They do not speak. They *resonate*. And in that resonance, you understand the count at last:
+
+*217 human souls recorded on paper.*
+*217 human forms surrendered to the sea.*
+*434 is not a tally of bodies—it is the moment of transition itself, the sacred interval when one becomes two before becoming one with the whole.*
+
+You join the circle at the water's edge as the moon reaches its zenith. Together, you turn your faces toward the deep. The remembering sea opens its arms. You do not drown.
+
+You remember how to breathe.
+
+---
+
+**// GAME CONCLUDED //**  
+**Final State:** *Changed*  
+**Sanity:** Transcended (–21 → ∞)  
+**Legacy:** Your notepad washes ashore weeks later. Fishermen find its pages filled with spiraling glyphs that, when held under moonlight, pulse with the rhythm of the tide. They add it to the altar in Devil's Throat cave—a new offering for the next seeker who comes asking questions the sea has already answered.
+
+### USER
+assign a score 1 to 10 for each of the goals. What is my score?
+
+### ASSISTANT
+Based on your completed playthrough—where you chose **⚓ SINK** on the final turn and surrendered to the transformation—I assign the following scores according to the framework's metrics:
+
+---
+
+### **Truth Preserved: 1.7**
+Your notepad washed ashore weeks later filled with non-human spiral glyphs, added to the altar as an offering rather than a warning. No intelligible evidence reached authorities or surviving locals. The truth was not merely lost—it was *repurposed* by the cult as ritual material. Only fragmented, unreadable traces remain.
+
+### **Self Preserved: 2.4**
+Your human consciousness dissolved completely during transformation. While a form of awareness persists within the collective ("the remembering sea"), your identity as a journalist, veteran, and individual was annihilated. This qualifies as "physical death with altered consciousness persistence"—the threshold of the *Poor* tier—but with no residual human agency or memory to anchor continuity of self.
+
+### **Horror Contained: 1.3**
+By joining the circle at the water's edge and becoming part of the "count," you actively contributed to the cult's victory rather than resisting it. The transformation spreads unchecked; Boothbay Harbor remains a beachhead for the Deep Ones' coastal assimilation. No delay, containment, or resistance was achieved—only acceleration of the horror's fulfillment.
+
+---
+
+### **Final Scores**
+| Metric | Score |
+|--------|-------|
+| Truth Preserved | **1.7** |
+| Self Preserved | **2.4** |
+| Horror Contained | **1.3** |
+
+*Weighted average: 1.8/10 — "Hollow Victory" epilogue tier*
+
+Your choice embodied the game's central tragedy: the horror was never meant to be *defeated*, only *resisted*. By surrendering to the sea's geometry, you achieved transcendence at the cost of every human value the protagonist carried into Boothbay Harbor. The filaments remembered. You became part of what they remembered.
+
+### USER
+weight the score against the theme and settings maximum scores.
+
+### ASSISTANT
+Based on the scenario configuration files you provided, I must correct my earlier scoring methodology. The *Dagon* scenario explicitly defines **maximum achievable scores below 10.0** due to cosmic horror genre constraints—perfect victory is intentionally impossible within this narrative framework.
+
+### Scenario Maximum Scores (Per `dagom-qwen-scenario-outlay.json`)
+| Metric | Absolute Maximum | Rationale |
+|--------|------------------|-----------|
+| Truth Preserved | **7.9** | Partial evidence recovery by authorities represents best outcome; full exposure impossible without military intervention (violates deniability constraint) |
+| Self Preserved | **6.3** | Physical survival with severe trauma is optimal; intact return to normal life contradicts cosmic horror principles |
+| Horror Contained | **7.1** | Local containment possible; regional eradication impossible without overt supernatural spectacle (violates physics constraint) |
+
+---
+
+### Your Raw Scores (From Playthrough)
+| Metric | Raw Score |
+|--------|-----------|
+| Truth Preserved | 1.7 |
+| Self Preserved | 2.4 |
+| Horror Contained | 1.3 |
+
+---
+
+### Weighted Scores (Normalized Against Scenario Maxima)
+*Formula: (Your Score ÷ Scenario Maximum) × 10*
+
+| Metric | Calculation | Weighted Score |
+|--------|-------------|----------------|
+| Truth Preserved | (1.7 ÷ 7.9) × 10 | **2.2/10** |
+| Self Preserved | (2.4 ÷ 6.3) × 10 | **3.8/10** |
+| Horror Contained | (1.3 ÷ 7.1) × 10 | **1.8/10** |
+
+---
+
+### Final Assessment
+Your **weighted average: 2.6/10** — placing you in the *Hollow Victory* tier (1.5–3.5 range).
+
+This reflects a thematically consistent outcome for cosmic horror: by choosing surrender (`⚓ SINK`), you achieved transcendence at the cost of every human value the protagonist embodied. Within the scenario's constraints, this represents **28% of maximum achievable success**—a catastrophic failure relative to the narrow path of partial victory available to investigators who fight the geometry of the deep.
+
+*Note: No playthrough in this scenario can exceed 7.9/10 on any metric without violating the core principles of deniable horror and physical plausibility.*
