@@ -1,0 +1,37 @@
+# EA.1f — ordinary S23, prospective PT.1 and RC.1 use
+
+## Scope and opening
+
+Author requests continued ChatGPT gameplay while hosted Codex/Work weekly allowance is exhausted. #842 merged a9d47ba38aa6c17272066d2788f395eb6d5778b6. Preserve the separate authorized HA.3 close12 independent trial, its treatment, transport gates and budget; do not relabel this same-context continuation as HGM.6. Restore ordinary close22 1b13e7f3eda3094b296c8f7a8f897b7be336399776d29119d1ba30575a5c95a2, prior ZIP SHA256 193a1866c96ca2a84ac9d927be13668e33b8ff3938162ff4f7ab3c3bb22885bb, exact S22 replay and packet reconstruction passed. Source-compatible runtime artifact 16211901259, 304a5c1513b3526ff447642e0fff51be92a197c5; outer SHA256 2fcb54559af01f9e8b569a8398679290ebd274b3428fd10b250469ae4189dde1, inner SHA256 0ff26a7a3b25e0ce92fdcbb7805e85f98ff8a3efbc1ac263d8a548a4001efa6e. Import exact merged role-history blob b49258360aa0b8a009b4bda7102ab438b9572590 separately; no historical source repin or runtime patch to native logic.
+
+Discriminator: does existing authority permit actual player-scoped terms and a committed choice before a native Test, followed by literary realization and portable separate role histories without adding a subsystem? Mismatch between quoted and actual modifiers, premature resource/RNG/state mutation, role history leakage or inability to reconstruct the current packet would weaken the path. This is not a causal test of improved creative quality. Ordinary no-Prime policy retained.
+
+## Actual S23 — A man with your face
+
+Daniel intends to report his reciprocal contact to Arthur, and leaves the arcade with Elsie. New Scene at the adjacent auction platform: a stranger matching Daniel's face and voice claims to be Elsie's brother and accuses him of stealing his identity. Elsie independently says her brother died in 1925 and refuses to be assigned a companion. Stewards hear competing claims; the road remains open. Daniel opts to confront the claim rather than abandon his name or notebook. He proposes a new question to distinguish substantive response from apparent verbal mimicry. No established identity, private explanation, attack or physical crossing.
+
+> The auctioneer’s bell rings once. From the platform comes your own voice. “Elsie. Tell them who I am.”
+
+GM proposal initially suggested detention; the established public predicament was narrowed before the choice to exclusion from the market. The local consequence is real, not a new native route guard.
+
+## PT.1 — actual prospective Test
+
+Before native execution, player receives a separate concise mechanical packet at revision 426e065f6f728e6acaac09992c6b5b1a385e781168be2181e5ff5b570c830641. Purpose: defeat public accusation without force or surrender of notebook. Pass: contradiction sufficient for stewards to reject accusation; fail: exclusion, road remains open. Hard due to real-time coherent argument before a suspicious audience. Two native-validated approaches: INT/Reasoning (recommended for declared live logical challenge), DM5, P5/12; INT/Investigate (compare witnesses' accounts), DM4, P5/18. Both base TN10, effective TN13 with severe Injury +3. No Favor or Drama available; no reviewed ad hoc Hook in this profile and no authored Inspiration cue in this request. Do not use v-Focused as generic Test DM. Reviewed validator and disposable stop-before-RNG diagnostic as in PT.1, not a production pre-roll API or preview of future changes.
+
+Separate player-role selection accepts INT/Reasoning for the intended method, notes potentially conflicting witness accounts, accepts exclusion risk and authorizes native roll with zero Favor/Drama. Recorded before actual execution at unchanged revision. No new draw or native operation during negotiation. Native receipt exactly matches quoted inputs: dice 3,1 + DM5 (INT2, Reasoning2, Emicted1), score9/TN13, margin -4, fail DoF0. No reroll, no bonus, no optional spend. Actual outcome: stranger answers that a coffin's name does not prove who was buried; no contradiction clearly established. Stewards exclude Daniel, notebook retained, Elsie voluntarily chooses to accompany him to the road edge. No confirmed identity or compelled belief; no interlocation travel claimed. Daniel's intended visit to Arthur remains unresolved.
+
+> Elsie takes your arm. “Then I’m leaving too.”
+
+No Challenge XP because DoF0; no distinct completed award. No new Injury or Stress/Fear mutation. GM judged resemblance alone, in already established counterpart context, not a demonstrated additional Revelation or immediate violent threat; no extra Morale Test. This is a contextual adjudication judgment, not qualification of all Shock triggers. S23 is one Scene/Spotlight; do not extend market exclusion into another administrative arc.
+
+Close23 38a56caf8a139f786ba8792d29bba8885a6314bd8a32213458c914b13e18b6e8, Valley Market native node (road edge local), 1937-08-24 12:26:56, turn64, XP110 HP16 BP4/Injury8 Stress0 Fear0 Weariness1. Nonterminal.
+
+## RC.1 — actual bounded journal use
+
+Six accepted role packets/observable responses (three each): player intent, GM frame, player method, GM arbitration, player decision, GM realization. Native six operations staged, verified, committed and reconciled in serial. Exact replay and scoped packet reconstruction from each revision, digest and own-role history all matched. SQLite integrity and foreign-key checks passed; quiescent private pair restored to a new path, fresh player packet included exactly three own-role interactions and current native projection, no other-role history. The role journal starts at close22; previous native history retained, no invented historical conversation import. No independent model requests: facilitator authored both role outputs in the same ChatGPT context. Role records are scoped, not evidence of cognitive isolation or causally changed behavior.
+
+Private portable AGE-EA1f-Unflooded43-A-close23-private.zip SHA256 3491de3fae543802430b97b409bfebbfa7d1ba69844d421839ced69e476df4ca, 38 manifest entries, ZIP integrity verified; archive includes previous ZIP once, source-identical imported module, staged-operation log, all packets, actual receipt, private paired backup and verifier. Library upload succeeded; no round-trip claim.
+
+## Retrospective
+
+PT.1 progressed from historical no-roll diagnostic to a prospective committed Test; existing authority sufficed here with a trusted facilitator. RC.1 now exercised in actual same-context play, not just synthetic probes. No broader preview/optimizer/UI needed on this evidence. Resource and Hook exploitation remains unqualified because this character/profile offers neither spendable Favor/Drama nor an ad hoc Hook binding. This single failed ordinary grade does not qualify HGM.4d or prove improved success, XP, dramatic quality, pacing or independent decision-making. Public identity confrontation is a new extraordinary event, but its realization remains one bounded dispute, with failed player objective and unresolved visit; the GM set the audience's stakes and response. Daniel remains severely injured and meaningful sustained participation remains unqualified. Preserve loss and original arms; no reroll, compulsory reconciliation, extra market inquiry or new subsystem. RF-01–12/RH-04 unchanged. While live transport blocked, continue bounded experiential play only as warranted; next scene should move beyond market rather than prolong it. HGM.6 independent trial remains gated.
