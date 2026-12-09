@@ -1,0 +1,201 @@
+{
+  "scope": "Read-only authored presentation fixture from S23 published report. Not original packet bytes or live runtime. No new roll or state mutation. All paths show the historical Reasoning selection only.",
+  "source": {
+    "path": "docs/narrative-ea1f-unflooded-close23.md",
+    "blob": "afb72d71be053301daa2b220c3747e6cc975bc6a",
+    "revision": "426e065f6f728e6acaac09992c6b5b1a385e781168be2181e5ff5b570c830641"
+  },
+  "opening": "The auctioneer’s bell rings once. From the platform comes your own voice. “Elsie. Tell them who I am.” The stranger bears your face and claims you have stolen his identity. Elsie says her brother died in 1925. The stewards hear both claims. The road remains open.",
+  "intent": "I want to expose a contradiction in his account without force or giving up my notebook.",
+  "terms": {
+    "purpose": "Discredit the accusation without force or surrender of the notebook.",
+    "pass": "A contradiction sufficient for the stewards to reject the accusation.",
+    "fail": "Exclusion from the market; the road remains open.",
+    "recommended": "INT / Reasoning — challenge his account directly.",
+    "alternative": "INT / Investigate — compare the witnesses’ accounts.",
+    "baseTN": 10,
+    "injuryAdjustment": 3,
+    "effectiveTN": 13,
+    "reasoningDM": 5,
+    "investigateDM": 4,
+    "favor": 0,
+    "drama": 0,
+    "reasoningProbability": "5/12",
+    "investigateProbability": "5/18",
+    "scope": "Historical terms only. No reviewed ad hoc Hook or authored Inspiration cue in this request."
+  },
+  "authorization": "Use INT / Reasoning to challenge his account. I accept the risk of exclusion and authorize the Test without spending Favor or Drama.",
+  "receipt": {
+    "dice": [
+      3,
+      1
+    ],
+    "dm": 5,
+    "score": 9,
+    "tn": 13,
+    "margin": -4,
+    "result": "Fail",
+    "dof": 0,
+    "favorSpent": 0,
+    "dramaSpent": 0,
+    "xpAwarded": 0
+  },
+  "outcome": "The stranger answers that the name on a coffin does not prove who was buried. The stewards find no decisive contradiction. They exclude you from the market, but you keep your notebook. Elsie takes your arm. “Then I’m leaving too.” She accompanies you to the road edge. His identity remains unresolved. Your intended visit to Arthur is still ahead.",
+  "variants": [
+    {
+      "id": "A",
+      "label": "Combined presentation",
+      "steps": [
+        {
+          "kind": "fiction",
+          "fields": [
+            "opening"
+          ]
+        },
+        {
+          "kind": "player_intent",
+          "fields": [
+            "intent"
+          ]
+        },
+        {
+          "kind": "proposal",
+          "fields": [
+            "terms"
+          ],
+          "delivery": "All relevant terms inline, including both approaches, risks, modifiers and available resources."
+        },
+        {
+          "kind": "historical_authorization",
+          "fields": [
+            "authorization"
+          ]
+        },
+        {
+          "kind": "historical_result",
+          "fields": [
+            "receipt",
+            "outcome"
+          ],
+          "delivery": "Receipt and Fiction together."
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "label": "Conversational",
+      "steps": [
+        {
+          "kind": "fiction",
+          "fields": [
+            "opening"
+          ]
+        },
+        {
+          "kind": "player_intent",
+          "fields": [
+            "intent"
+          ]
+        },
+        {
+          "kind": "proposal",
+          "fields": [
+            "terms.purpose",
+            "terms.pass",
+            "terms.fail",
+            "terms.recommended",
+            "terms.alternative",
+            "terms.effectiveTN",
+            "terms.reasoningDM",
+            "terms.investigateDM",
+            "terms.favor",
+            "terms.drama",
+            "terms.scope"
+          ],
+          "delivery": "Concise spoken-style proposal; remaining breakdown available by asking."
+        },
+        {
+          "kind": "inspection",
+          "fields": [
+            "terms.baseTN",
+            "terms.injuryAdjustment",
+            "terms.reasoningProbability",
+            "terms.investigateProbability"
+          ],
+          "delivery": "Historical presentation-only request: explain both TN and odds."
+        },
+        {
+          "kind": "historical_authorization",
+          "fields": [
+            "authorization"
+          ]
+        },
+        {
+          "kind": "historical_result",
+          "fields": [
+            "receipt",
+            "outcome"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "label": "Conversational + on-demand panel emulation",
+      "steps": [
+        {
+          "kind": "fiction",
+          "fields": [
+            "opening"
+          ]
+        },
+        {
+          "kind": "player_intent",
+          "fields": [
+            "intent"
+          ]
+        },
+        {
+          "kind": "proposal",
+          "fields": [
+            "terms.purpose",
+            "terms.pass",
+            "terms.fail",
+            "terms.recommended",
+            "terms.alternative",
+            "terms.effectiveTN",
+            "terms.reasoningDM",
+            "terms.investigateDM",
+            "terms.favor",
+            "terms.drama",
+            "terms.scope"
+          ],
+          "delivery": "Identical visible proposal to B; optional detail disclosure is a read-only local projection."
+        },
+        {
+          "kind": "inspection",
+          "fields": [
+            "terms.baseTN",
+            "terms.injuryAdjustment",
+            "terms.reasoningProbability",
+            "terms.investigateProbability"
+          ],
+          "delivery": "Expand text details. No new inference assumed; precomputed historical terms."
+        },
+        {
+          "kind": "historical_authorization",
+          "fields": [
+            "authorization"
+          ]
+        },
+        {
+          "kind": "historical_result",
+          "fields": [
+            "receipt",
+            "outcome"
+          ]
+        }
+      ]
+    }
+  ]
+}
