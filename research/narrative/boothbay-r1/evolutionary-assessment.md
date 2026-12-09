@@ -20,6 +20,10 @@ The earlier [AICCM constrained narrative probe](../2026-12-09-aiccm-experiential
 
 AICCM complements the Mythos experiments by emphasizing discovery and problem solving within authored spatial and causal constraints, rather than free invention of the world. The future research question is whether an LLM can make constrained exploration engaging while preserving route legality, object state, puzzle dependencies, player-owned intent and earned discovery. AGE should distinguish this authored-world authority from its own creative GM latitude. Record actual transcripts, execution mode (instruction-only versus reference adapter), source revision, rejected/accepted actions, state transitions, puzzle completion and human experience when available. Preserve original-edition fidelity and explicitly declared adaptations separately. No new AICCM experiment, verification of its test suite, or change to its repository is claimed here.
 
+## Interaction-scope clarification (author, 2026-12-09)
+
+The author emphasizes that both AIMythos and AICCM provided limited experiences: the GM exposed relatively little decision-relevant information at a time, and the Pivoton Player made simple choices among salient possibilities. AIMythos supplied explicit menus; AICCM supplied short free-form commands within its authored world. Neither is a sufficient benchmark for the richer AGE experience, complex free-form intentions, Character expression or sustained campaigns. Preserve their useful economy and responsiveness without imposing mandatory choice menus, fixed prose budgets or a simplified world. A compact Player-facing view is distinct from limited GM-side context, procedural authority or imaginative scope. See the [compact R1 continuation](compact-fork/audit.md) for a bounded external feasibility exercise; no isolated presentation effect or human acceptance established.
+
 ## Inherited strengths and necessary improvements
 
 | Predecessor capability | Concrete Qwen evidence | Limitation | AGE successor capability / research question |
