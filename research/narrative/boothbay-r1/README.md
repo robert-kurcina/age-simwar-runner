@@ -2,6 +2,10 @@
 
 2026-12-09. AGE research evidence, not launch context, runtime guidance or a qualified causal result. Companion to [AIMythos PR #1](https://github.com/robert-kurcina/aimythos/pull/1). Local source copies: [Qwen transcript](qwen-source.txt), [frozen R1 protocol](PROTOCOL.md), [R1 transcript](session.md), [R1 audit](audit.md). All four Git blob hashes verified against their respective originals: 18bc863f57be4d38bd92c74cef24c8ceaec9ee81, d95d3cfccbdf3518828f2baaf566464c3e3aaaf0, d9cfd73ab718e49f349ee4c108a1ae89c6641e62, 412e4617d7c791bfd82798d91c0ca1206495d03a. The original two Qwen upload identities are unknown; starting cash matches dagon-basic, so $4.20 is NOT established drift. Preserve both source variants, not a fabricated common baseline.
 
+## Evolutionary context
+
+Author identifies AIMythos as the predecessor of AGE Narrative. See [evolutionary assessment](evolutionary-assessment.md) for capability inheritance, strengths to preserve, limitations to remedy and proposed AGE qualification. The comparison below is evidence supporting that evolutionary research, not merely an unrelated model benchmark.
+
 ## Observation, not causal attribution
 
 Qwen: 13 narrated Turns, 12 actual author selections, body horror by T5, voluntary irreversible assimilation at T13. R1: 19 narrated Turns, 18 same-context simulated selections, 15 executed seeded Tests, 7 full successes, 5 limited outcomes, 3 failures. Final Sanity Shaken, Injury Bruised, late exposure with unresolved symptoms, partial documentary accomplishment, no demonstrated containment. Correct TN breakdown from the preserved receipts: TN7 five Tests/four successes; TN10 ten Tests/three successes. The earlier chat's 6/9 split was erroneous; aggregate counts correct. R1 1,667 GM scene words, ~88 per Turn, versus prior approximate Qwen 2,437/~187; scope excludes menus/state and endpoint scoring. Not a controlled prose-quality measure. R1 more auditable and compliant with its own repaired rules, not established better mechanics or a better Adventure. No human comparative preference test.
