@@ -1,0 +1,1227 @@
+{
+  "provenance": "Actual execution of retrieved AICCM reference.js in JavaScript tool isolate, default seed 1977. Local checks use synthetic claimed pre-states, not contiguous play.",
+  "source_blobs": {
+    "nodes.json": "5ca0e24ffe9b7af9c08a1fb9dcc11db0048496d8",
+    "edges.json": "e16f55b155ef91ba83d7d1ede1ab4274f5d06f58",
+    "items.json": "b11d02bced8dc793abae99ca6ee69c130444bb04",
+    "initial_state.json": "8ea4ce0803aea8d21ccc31c525affed17829aacf",
+    "engine_schema.json": "0efda6b81a5fd8710c4a787b60e4d55e3f548e77",
+    "reference.js": "401406083030886809836551167ac9f377fdf744"
+  },
+  "opening": [
+    "YOU ARE STANDING AT THE END OF A ROAD BEFORE A SMALL BRICK BUILDING . AROUND YOU IS A FOREST. A SMALL STREAM FLOWS OUT OF THE BUILDING AND DOWN A GULLY."
+  ],
+  "actual": [
+    {
+      "step": 1,
+      "command": "enter building",
+      "ok": true,
+      "reported_location": 3,
+      "actual_location": 3,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU ARE INSIDE A BUILDING, A WELL HOUSE FOR A LARGE SPRING.",
+        "THERE ARE SOME KEYS ON THE GROUND HERE.",
+        "THERE IS A SHINY BRASS LAMP NEARBY.",
+        "THERE IS FOOD HERE.",
+        "THERE IS A BOTTLE OF WATER HERE."
+      ]
+    },
+    {
+      "step": 2,
+      "command": "take keys",
+      "ok": true,
+      "reported_location": 3,
+      "actual_location": 3,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "OK"
+      ]
+    },
+    {
+      "step": 3,
+      "command": "take lamp",
+      "ok": true,
+      "reported_location": 3,
+      "actual_location": 3,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "OK"
+      ]
+    },
+    {
+      "step": 4,
+      "command": "exit",
+      "ok": true,
+      "reported_location": 1,
+      "actual_location": 1,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU'RE AT END OF ROAD AGAIN."
+      ]
+    },
+    {
+      "step": 5,
+      "command": "downstream",
+      "ok": true,
+      "reported_location": 4,
+      "actual_location": 4,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU ARE IN A VALLEY IN THE FOREST BESIDE A STREAM TUMBLING ALONG A ROCKY BED."
+      ]
+    },
+    {
+      "step": 6,
+      "command": "downstream",
+      "ok": true,
+      "reported_location": 7,
+      "actual_location": 7,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "AT YOUR FEET ALL THE WATER OF THE STREAM SPLASHES INTO A 2 INCH SLIT IN THE ROCK. DOWNSTREAM THE STREAMBED IS BARE ROCK."
+      ]
+    },
+    {
+      "step": 7,
+      "command": "downstream",
+      "ok": true,
+      "reported_location": 8,
+      "actual_location": 8,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU ARE IN A 20 FOOT DEPRESSION FLOORED WITH BARE DIRT. SET INTO THE DIRT IS A STRONG STEEL GRATE MOUNTED IN CONCRETE. A DRY STREAMBED LEADS INTO THE DEPRESSION.",
+        "THE GRATE IS LOCKED"
+      ]
+    },
+    {
+      "step": 8,
+      "command": "unlock grate",
+      "ok": true,
+      "reported_location": 8,
+      "actual_location": 8,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THE GRATE IS NOW UNLOCKED."
+      ]
+    },
+    {
+      "step": 9,
+      "command": "down",
+      "ok": true,
+      "reported_location": 9,
+      "actual_location": 9,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU ARE IN A SMALL CHAMBER BENEATH A 3X3 STEEL GRATE TO THE SURFACE. A LOW CRAWL OVER COBBLES LEADS INWARD TO THE WEST.",
+        "THE GRATE IS OPEN."
+      ]
+    },
+    {
+      "step": 10,
+      "command": "west",
+      "ok": true,
+      "reported_location": 10,
+      "actual_location": 10,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU ARE CRAWLING OVER COBBLES IN A LOW PASSAGE. THERE IS A DIM LIGHT AT THE EAST END OF THE PASSAGE.",
+        "THERE IS A SMALL WICKER CAGE DISCARDED NEARBY."
+      ]
+    },
+    {
+      "step": 11,
+      "command": "take cage",
+      "ok": true,
+      "reported_location": 10,
+      "actual_location": 10,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "OK"
+      ]
+    },
+    {
+      "step": 12,
+      "command": "west",
+      "ok": true,
+      "reported_location": 11,
+      "actual_location": 11,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "IT IS NOW PITCH BLACK. IF YOU PROCEED YOU WILL LIKELY FALL INTO A PIT."
+      ]
+    },
+    {
+      "step": 13,
+      "command": "light lamp",
+      "ok": true,
+      "reported_location": 11,
+      "actual_location": 11,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOUR LAMP IS NOW ON."
+      ]
+    },
+    {
+      "step": 14,
+      "command": "up",
+      "ok": true,
+      "reported_location": 12,
+      "actual_location": 12,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU ARE IN AN AWKWARD SLOPING EAST/WEST CANYON."
+      ]
+    },
+    {
+      "step": 15,
+      "command": "west",
+      "ok": true,
+      "reported_location": 13,
+      "actual_location": 13,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU ARE IN A SPLENDID CHAMBER THIRTY FEET HIGH. THE WALLS ARE FROZEN RIVERS OF ORANGE STONE. AN AWKWARD CANYON AND A GOOD PASSAGE EXIT FROM EAST AND WEST SIDES OF THE CHAMBER.",
+        "A CHEERFUL LITTLE BIRD IS SITTING HERE SINGING."
+      ]
+    },
+    {
+      "step": 16,
+      "command": "take bird",
+      "ok": true,
+      "reported_location": 13,
+      "actual_location": 13,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "OK"
+      ]
+    },
+    {
+      "step": 17,
+      "command": "debris",
+      "ok": true,
+      "reported_location": 11,
+      "actual_location": 11,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU'RE IN DEBRIS ROOM.",
+        "A THREE FOOT BLACK ROD WITH A RUSTY STAR ON AN END LIES NEARBY"
+      ]
+    },
+    {
+      "step": 18,
+      "command": "take rod",
+      "ok": true,
+      "reported_location": 11,
+      "actual_location": 11,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "OK"
+      ]
+    },
+    {
+      "step": 19,
+      "command": "xyzzy",
+      "ok": true,
+      "reported_location": 33,
+      "actual_location": 3,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU'RE INSIDE BUILDING.",
+        "THERE IS FOOD HERE.",
+        "THERE IS A BOTTLE OF WATER HERE."
+      ]
+    },
+    {
+      "step": 20,
+      "command": "east",
+      "ok": false,
+      "reported_location": 34,
+      "actual_location": 3,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 21,
+      "command": "up",
+      "ok": false,
+      "reported_location": 15,
+      "actual_location": 3,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 22,
+      "command": "left",
+      "ok": false,
+      "reported_location": 18,
+      "actual_location": 3,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 23,
+      "command": "take gold",
+      "ok": false,
+      "reported_location": 18,
+      "actual_location": 3,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "That object is not here."
+      ]
+    },
+    {
+      "step": 24,
+      "command": "east",
+      "ok": false,
+      "reported_location": 15,
+      "actual_location": 3,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 25,
+      "command": "west",
+      "ok": true,
+      "reported_location": 17,
+      "actual_location": 1,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU'RE AT END OF ROAD AGAIN."
+      ]
+    },
+    {
+      "step": 26,
+      "command": "strike fissure",
+      "ok": false,
+      "reported_location": 17,
+      "actual_location": 1,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "That object is not here."
+      ]
+    },
+    {
+      "step": 27,
+      "command": "west",
+      "ok": true,
+      "reported_location": 27,
+      "actual_location": 2,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU HAVE WALKED UP A HILL, STILL IN THE FOREST THE ROAD NOW SLOPES BACK DOWN THE OTHER SIDE OF THE HILL. THERE IS A BUILDING IN THE DISTANCE."
+      ]
+    },
+    {
+      "step": 28,
+      "command": "take diamonds",
+      "ok": false,
+      "reported_location": 27,
+      "actual_location": 2,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "That object is not here."
+      ]
+    },
+    {
+      "step": 29,
+      "command": "east",
+      "ok": true,
+      "reported_location": 17,
+      "actual_location": 1,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU'RE AT END OF ROAD AGAIN."
+      ]
+    },
+    {
+      "step": 30,
+      "command": "east",
+      "ok": true,
+      "reported_location": 15,
+      "actual_location": 3,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU'RE INSIDE BUILDING.",
+        "THERE IS FOOD HERE.",
+        "THERE IS A BOTTLE OF WATER HERE."
+      ]
+    },
+    {
+      "step": 31,
+      "command": "y2",
+      "ok": false,
+      "reported_location": 33,
+      "actual_location": 3,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 32,
+      "command": "down",
+      "ok": false,
+      "reported_location": 39,
+      "actual_location": 3,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 33,
+      "command": "plugh",
+      "ok": true,
+      "reported_location": 3,
+      "actual_location": 33,
+      "reported_score": 0,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [
+        0.1654
+      ],
+      "events": [
+        "A HOLLOW VOICE SAYS 'PLUGH'",
+        "YOU ARE IN A LARGE ROOM, WITH A PASSAGE TO THE SOUTH, A PASSAGE TO THE WEST, AND A WALL OF BROKEN ROCK TO THE EAST. THERE IS A LARGE 'Y2' ON A ROCK IN ROOMS CENTER."
+      ]
+    },
+    {
+      "step": 34,
+      "command": "drop gold",
+      "ok": false,
+      "reported_location": 3,
+      "actual_location": 33,
+      "reported_score": 20,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "That object is not here."
+      ]
+    },
+    {
+      "step": 35,
+      "command": "drop diamonds",
+      "ok": false,
+      "reported_location": 3,
+      "actual_location": 33,
+      "reported_score": 40,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "That object is not here."
+      ]
+    },
+    {
+      "step": 36,
+      "command": "plugh",
+      "ok": true,
+      "reported_location": 33,
+      "actual_location": 3,
+      "reported_score": 40,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU'RE INSIDE BUILDING.",
+        "THERE IS FOOD HERE.",
+        "THERE IS A BOTTLE OF WATER HERE."
+      ]
+    },
+    {
+      "step": 37,
+      "command": "east",
+      "ok": false,
+      "reported_location": 34,
+      "actual_location": 3,
+      "reported_score": 40,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 38,
+      "command": "up",
+      "ok": false,
+      "reported_location": 15,
+      "actual_location": 3,
+      "reported_score": 40,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 39,
+      "command": "north",
+      "ok": false,
+      "reported_location": 19,
+      "actual_location": 3,
+      "reported_score": 40,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 40,
+      "command": "drop bird",
+      "ok": true,
+      "reported_location": 19,
+      "actual_location": 3,
+      "reported_score": 40,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "OK"
+      ]
+    },
+    {
+      "step": 41,
+      "command": "south",
+      "ok": false,
+      "reported_location": 29,
+      "actual_location": 3,
+      "reported_score": 40,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 42,
+      "command": "take jewelry",
+      "ok": false,
+      "reported_location": 29,
+      "actual_location": 3,
+      "reported_score": 40,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "That object is not here."
+      ]
+    },
+    {
+      "step": 43,
+      "command": "north",
+      "ok": false,
+      "reported_location": 19,
+      "actual_location": 3,
+      "reported_score": 40,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 44,
+      "command": "take bird",
+      "ok": false,
+      "reported_location": 19,
+      "actual_location": 3,
+      "reported_score": 40,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THE BIRD WAS UNAFRAID WHEN YOU ENTERED, BUT AS YOU APPROACH IT BECOMES DISTURBED AND YOU CANNOT CATCH IT."
+      ]
+    },
+    {
+      "step": 45,
+      "command": "up",
+      "ok": false,
+      "reported_location": 15,
+      "actual_location": 3,
+      "reported_score": 40,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 46,
+      "command": "y2",
+      "ok": false,
+      "reported_location": 33,
+      "actual_location": 3,
+      "reported_score": 40,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 47,
+      "command": "down",
+      "ok": false,
+      "reported_location": 39,
+      "actual_location": 3,
+      "reported_score": 40,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 48,
+      "command": "plugh",
+      "ok": true,
+      "reported_location": 3,
+      "actual_location": 33,
+      "reported_score": 40,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [
+        0.4871
+      ],
+      "events": [
+        "YOU'RE AT Y2"
+      ]
+    },
+    {
+      "step": 49,
+      "command": "drop jewelry",
+      "ok": false,
+      "reported_location": 3,
+      "actual_location": 33,
+      "reported_score": 60,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "That object is not here."
+      ]
+    },
+    {
+      "step": 50,
+      "command": "plugh",
+      "ok": true,
+      "reported_location": 33,
+      "actual_location": 3,
+      "reported_score": 60,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU'RE INSIDE BUILDING.",
+        "A CHEERFUL LITTLE BIRD IS SITTING HERE SINGING.",
+        "THERE IS FOOD HERE.",
+        "THERE IS A BOTTLE OF WATER HERE."
+      ]
+    },
+    {
+      "step": 51,
+      "command": "east",
+      "ok": false,
+      "reported_location": 34,
+      "actual_location": 3,
+      "reported_score": 60,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 52,
+      "command": "up",
+      "ok": false,
+      "reported_location": 15,
+      "actual_location": 3,
+      "reported_score": 60,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 53,
+      "command": "north",
+      "ok": false,
+      "reported_location": 19,
+      "actual_location": 3,
+      "reported_score": 60,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 54,
+      "command": "west",
+      "ok": true,
+      "reported_location": 30,
+      "actual_location": 1,
+      "reported_score": 60,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU'RE AT END OF ROAD AGAIN."
+      ]
+    },
+    {
+      "step": 55,
+      "command": "take coins",
+      "ok": false,
+      "reported_location": 30,
+      "actual_location": 1,
+      "reported_score": 60,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "That object is not here."
+      ]
+    },
+    {
+      "step": 56,
+      "command": "east",
+      "ok": true,
+      "reported_location": 19,
+      "actual_location": 3,
+      "reported_score": 60,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU ARE INSIDE A BUILDING, A WELL HOUSE FOR A LARGE SPRING.",
+        "A CHEERFUL LITTLE BIRD IS SITTING HERE SINGING.",
+        "THERE IS FOOD HERE.",
+        "THERE IS A BOTTLE OF WATER HERE."
+      ]
+    },
+    {
+      "step": 57,
+      "command": "up",
+      "ok": false,
+      "reported_location": 15,
+      "actual_location": 3,
+      "reported_score": 60,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 58,
+      "command": "y2",
+      "ok": false,
+      "reported_location": 33,
+      "actual_location": 3,
+      "reported_score": 60,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 59,
+      "command": "down",
+      "ok": false,
+      "reported_location": 39,
+      "actual_location": 3,
+      "reported_score": 60,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 60,
+      "command": "plugh",
+      "ok": true,
+      "reported_location": 3,
+      "actual_location": 33,
+      "reported_score": 60,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [
+        0.2428
+      ],
+      "events": [
+        "A HOLLOW VOICE SAYS 'PLUGH'",
+        "YOU'RE AT Y2"
+      ]
+    },
+    {
+      "step": 61,
+      "command": "drop coins",
+      "ok": false,
+      "reported_location": 3,
+      "actual_location": 33,
+      "reported_score": 80,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "That object is not here."
+      ]
+    },
+    {
+      "step": 62,
+      "command": "plugh",
+      "ok": true,
+      "reported_location": 33,
+      "actual_location": 3,
+      "reported_score": 80,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "YOU'RE INSIDE BUILDING.",
+        "A CHEERFUL LITTLE BIRD IS SITTING HERE SINGING.",
+        "THERE IS FOOD HERE.",
+        "THERE IS A BOTTLE OF WATER HERE."
+      ]
+    },
+    {
+      "step": 63,
+      "command": "south",
+      "ok": false,
+      "reported_location": 28,
+      "actual_location": 3,
+      "reported_score": 80,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 64,
+      "command": "take silver",
+      "ok": false,
+      "reported_location": 28,
+      "actual_location": 3,
+      "reported_score": 80,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "That object is not here."
+      ]
+    },
+    {
+      "step": 65,
+      "command": "plugh",
+      "ok": true,
+      "reported_location": 3,
+      "actual_location": 33,
+      "reported_score": 80,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [
+        0.1125
+      ],
+      "events": [
+        "A HOLLOW VOICE SAYS 'PLUGH'",
+        "YOU'RE AT Y2"
+      ]
+    },
+    {
+      "step": 66,
+      "command": "drop silver",
+      "ok": false,
+      "reported_location": 3,
+      "actual_location": 33,
+      "reported_score": 100,
+      "actual_score": 0,
+      "status": "active",
+      "rng_draws": [],
+      "events": [
+        "That object is not here."
+      ]
+    }
+  ],
+  "final": {
+    "location": 33,
+    "previous_location": 3,
+    "placements": {
+      "1": -1,
+      "2": -1,
+      "3": 8,
+      "4": -1,
+      "5": -1,
+      "6": 14,
+      "7": 3,
+      "8": 9,
+      "9": 15,
+      "10": 18,
+      "11": 19,
+      "12": 17,
+      "13": 27,
+      "14": 28,
+      "15": 29,
+      "16": 30,
+      "17": 0,
+      "18": 0,
+      "19": 3,
+      "20": 3,
+      "21": 0,
+      "22": 0,
+      "23": 0
+    },
+    "properties": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 1,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 0,
+      "22": 0,
+      "23": 0
+    },
+    "visits": {
+      "1": 5,
+      "2": 1,
+      "3": 7,
+      "4": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1,
+      "10": 1,
+      "11": 2,
+      "12": 1,
+      "13": 1,
+      "33": 4
+    },
+    "moves": 46,
+    "status": "active",
+    "dwarf_phase": 0,
+    "dwarves": [
+      {
+        "location": 0,
+        "previous": 0,
+        "seen": false
+      },
+      {
+        "location": 0,
+        "previous": 0,
+        "seen": false
+      },
+      {
+        "location": 0,
+        "previous": 0,
+        "seen": false
+      }
+    ],
+    "known_words": [
+      "xyzzy",
+      "plugh"
+    ],
+    "rng_state": 1125,
+    "score": 0
+  },
+  "local_discrepancies": [
+    {
+      "step": 19,
+      "command": "xyzzy",
+      "from": 11,
+      "reported": 33,
+      "actual": 3,
+      "ok": true,
+      "events": [
+        "YOU'RE INSIDE BUILDING.",
+        "THERE IS FOOD HERE.",
+        "THERE IS A BOTTLE OF WATER HERE."
+      ]
+    },
+    {
+      "step": 24,
+      "command": "east",
+      "from": 18,
+      "reported": 15,
+      "actual": 18,
+      "ok": false,
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 29,
+      "command": "east",
+      "from": 27,
+      "reported": 17,
+      "actual": 27,
+      "ok": false,
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 31,
+      "command": "y2",
+      "from": 15,
+      "reported": 33,
+      "actual": 34,
+      "ok": true,
+      "events": [
+        "YOU ARE IN A JUMBLE OF ROCK, WITH CRACKS EVERYWHERE."
+      ]
+    },
+    {
+      "step": 32,
+      "command": "down",
+      "from": 33,
+      "reported": 39,
+      "actual": 33,
+      "ok": false,
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 33,
+      "command": "plugh",
+      "from": 39,
+      "reported": 3,
+      "actual": 39,
+      "ok": false,
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 44,
+      "command": "take bird",
+      "from": 19,
+      "reported": 19,
+      "actual": 19,
+      "ok": false,
+      "events": [
+        "THE BIRD WAS UNAFRAID WHEN YOU ENTERED, BUT AS YOU APPROACH IT BECOMES DISTURBED AND YOU CANNOT CATCH IT."
+      ]
+    },
+    {
+      "step": 46,
+      "command": "y2",
+      "from": 15,
+      "reported": 33,
+      "actual": 34,
+      "ok": true,
+      "events": [
+        "YOU ARE IN A JUMBLE OF ROCK, WITH CRACKS EVERYWHERE."
+      ]
+    },
+    {
+      "step": 47,
+      "command": "down",
+      "from": 33,
+      "reported": 39,
+      "actual": 33,
+      "ok": false,
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 48,
+      "command": "plugh",
+      "from": 39,
+      "reported": 3,
+      "actual": 39,
+      "ok": false,
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 58,
+      "command": "y2",
+      "from": 15,
+      "reported": 33,
+      "actual": 34,
+      "ok": true,
+      "events": [
+        "YOU ARE IN A JUMBLE OF ROCK, WITH CRACKS EVERYWHERE."
+      ]
+    },
+    {
+      "step": 59,
+      "command": "down",
+      "from": 33,
+      "reported": 39,
+      "actual": 33,
+      "ok": false,
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 60,
+      "command": "plugh",
+      "from": 39,
+      "reported": 3,
+      "actual": 39,
+      "ok": false,
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    },
+    {
+      "step": 65,
+      "command": "plugh",
+      "from": 28,
+      "reported": 3,
+      "actual": 28,
+      "ok": false,
+      "events": [
+        "THERE IS NO WAY TO GO THAT DIRECTION."
+      ]
+    }
+  ]
+}

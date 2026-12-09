@@ -2,6 +2,10 @@
 
 This directory preserves standalone exploratory narrative research, including experiments outside the AGE runtime. It is evidence, not active GM guidance, a scenario catalog, canonical setting material or a second development queue. The active sequencing authority remains [PLAN_NARRATIVE.md](../../PLAN_NARRATIVE.md); the author has put the current AGE experiment sequence on hold while examining Vanilla LLM behavior.
 
+## Influences and related research projects
+
+The author identifies [Dagon Basic](https://github.com/robert-kurcina/dagon-basic), [AIMythos](https://github.com/robert-kurcina/aimythos) and [AICCM](https://github.com/robert-kurcina/aiccm) as influences on AGE Narrative. See the [evolutionary assessment and source provenance](boothbay-r1/evolutionary-assessment.md) for their distinct contributions and research limitations. AIMythos is the explicitly identified predecessor; Dagon Basic provides a compact instruction-driven Horror reference, and AICCM contributes a source-constrained exploration and adjudication reference. AICCM's rebuilt configuration is undergoing separate research; the [supplied Qwen playthrough and reference replay](2026-12-09-aiccm-qwen-review.md) and [supplemental replay audit](aiccm-qwen-2.1/README.md) are archived; further experiential findings are pending. The older AICCM probe below remains evidence of its original configuration only.
+
 ## Research records
 
 | Date | Record | Configuration | Principal observation |
@@ -15,6 +19,9 @@ This directory preserves standalone exploratory narrative research, including ex
 | 2026-12-09 | [Gemini — Whisper-Heart](gemini-heroic_fantasy_ttrpg_session.md) | Author-reported GeminiAI; 24 complete exchanges | Independent opponents, escalating pursuit, ritual climax and personal redemption; favorable adjudication and local feasibility issues. |
 | 2026-12-09 | [Claude — Skerrow's Ford](claude-part1.md) | Author-reported ClaudeAI; stopped by author after part 1 | Rich oath-driven character and horror opening; two complete exchanges, no endpoint. |
 | 2026-12-09 | [Cross-provider comparative analysis](vanilla-heroic-fantasy-cross-provider-comparison.md) | 48 complete exchanges plus one incomplete response; all three originals byte-verified | Prompt permits conceptual diversity; separate motive, activity, dramatic initiative, adjudication, prose and artifact completion. Model/settings unknown; no causal ranking. |
+| 2026-12-09 | [AICCM — constrained narrative comparator](2026-12-09-aiccm-experiential-probe.md) | External fixed graph, researcher-aware scripted player, deterministic test adapter; strict and in-memory reachability overlay | Original graph blocked after one move; repaired 15-input probe reached all seven nodes but cannot win. Distinguishes local transition validity from global playability, agency and dramatic quality. |
+| 2026-12-09 | [Boothbay R1 and Qwen predecessor evidence](boothbay-r1/README.md) · [Evolutionary assessment](boothbay-r1/evolutionary-assessment.md) | Human-selected Qwen menus versus same-context R1 simulated play with actual seeded Tests | Distinguishes creative affordances, consequence propagation and procedural fidelity; documents related repositories and pending AICCM research. |
+| 2026-12-09 | [AICCM Qwen transcript](aiccm-qwen-transcript.md) · [Fidelity review](2026-12-09-aiccm-qwen-review.md) · [Supplemental replay audit and reproducer](aiccm-qwen-2.1/README.md) | Same author-supplied 66-command session; configuration revision assumed; default-seed reference replay and separate synthetic local checks | Reported 100/100 versus actual 0/100; first location divergence at command 19 (XYZZY); 13 local movement mismatches plus one bird-capture mismatch; darkness and first-visit description defects. Not independent experiential trials. |
 
 The original Sun session record is preserved in full, including exact stated GM and Player instructions, the authored dialogue, and the contemporaneous review. The transcript is 2,695 words including review, 208 lines, 15,542 bytes (UTF-8 with final newline), SHA-256 `06074f095bfbbe522a1315ec64af7e6ea1a1226cc785fd2d3b00407ad4e7e5f1`.
 

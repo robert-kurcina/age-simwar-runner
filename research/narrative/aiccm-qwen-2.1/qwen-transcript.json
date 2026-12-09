@@ -1,0 +1,535 @@
+{
+  "provenance": "Author pasted QwenAI GM/Player dialogue in AGE conversation, 2026-12-09. Manual transcription of all commands and GM response text; whitespace normalized; status footers recorded as numeric values; location IDs inferred from descriptions, not exposed by Qwen. Exact Qwen model, loaded source revision and RNG mode unknown. Not byte-identical original export.",
+  "opening": "Welcome to Adventure! Your goal is to find and bring five treasures back to the building to score 100 points.\n\nYOU ARE STANDING AT THE END OF A ROAD BEFORE A SMALL BRICK BUILDING. AROUND YOU IS A FOREST. A SMALL STREAM FLOWS OUT OF THE BUILDING AND DOWN A GULLY.",
+  "opening_score": 0,
+  "rows": [
+    {
+      "step": 1,
+      "command": "enter building",
+      "location": 3,
+      "response": "YOU'RE INSIDE BUILDING.\nTHERE ARE SOME KEYS ON THE GROUND HERE.\nTHERE IS A SHINY BRASS LAMP NEARBY.\nTHERE IS FOOD HERE.\nTHERE IS A BOTTLE OF WATER HERE.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 2,
+      "command": "take keys",
+      "location": 3,
+      "response": "OK.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 3,
+      "command": "take lamp",
+      "location": 3,
+      "response": "OK.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 4,
+      "command": "exit",
+      "location": 1,
+      "response": "YOU'RE AT END OF ROAD AGAIN.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 5,
+      "command": "downstream",
+      "location": 4,
+      "response": "YOU'RE IN VALLEY.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 6,
+      "command": "downstream",
+      "location": 7,
+      "response": "YOU'RE AT SLIT IN STREAMBED.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 7,
+      "command": "downstream",
+      "location": 8,
+      "response": "YOU'RE OUTSIDE GRATE.\nTHE GRATE IS LOCKED.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 8,
+      "command": "unlock grate",
+      "location": 8,
+      "response": "THE GRATE IS NOW UNLOCKED.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 9,
+      "command": "down",
+      "location": 9,
+      "response": "YOU'RE BELOW THE GRATE.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 10,
+      "command": "west",
+      "location": 10,
+      "response": "YOU'RE IN COBBLE CRAWL.\nTHERE IS A SMALL WICKER CAGE DISCARDED NEARBY.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 11,
+      "command": "take cage",
+      "location": 10,
+      "response": "OK.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 12,
+      "command": "west",
+      "location": 11,
+      "response": "YOU'RE IN DEBRIS ROOM.\nA THREE FOOT BLACK ROD WITH A RUSTY STAR ON AN END LIES NEARBY.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 13,
+      "command": "light lamp",
+      "location": 11,
+      "response": "YOUR LAMP IS NOW ON.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 14,
+      "command": "up",
+      "location": 12,
+      "response": "YOU'RE IN AN AWKWARD SLOPING EAST/WEST CANYON.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 15,
+      "command": "west",
+      "location": 13,
+      "response": "YOU'RE IN BIRD CHAMBER.\nA CHEERFUL LITTLE BIRD IS SITTING HERE SINGING.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 16,
+      "command": "take bird",
+      "location": 13,
+      "response": "OK.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 17,
+      "command": "debris",
+      "location": 11,
+      "response": "YOU'RE IN DEBRIS ROOM.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 18,
+      "command": "take rod",
+      "location": 11,
+      "response": "OK.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 19,
+      "command": "xyzzy",
+      "location": 33,
+      "response": "YOU'RE AT Y2.\nA HOLLOW VOICE SAYS 'PLUGH'.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 20,
+      "command": "east",
+      "location": 34,
+      "response": "YOU'RE IN A JUMBLE OF ROCK, WITH CRACKS EVERYWHERE.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 21,
+      "command": "up",
+      "location": 15,
+      "response": "YOU'RE IN HALL OF MISTS.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 22,
+      "command": "left",
+      "location": 18,
+      "response": "YOU'RE IN NUGGET OF GOLD ROOM.\nTHERE IS A LARGE SPARKLING NUGGET OF GOLD HERE!",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 23,
+      "command": "take gold",
+      "location": 18,
+      "response": "OK.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 24,
+      "command": "east",
+      "location": 15,
+      "response": "YOU'RE IN HALL OF MISTS.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 25,
+      "command": "west",
+      "location": 17,
+      "response": "YOU'RE ON EAST BANK OF FISSURE.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 26,
+      "command": "strike fissure",
+      "location": 17,
+      "response": "A CRYSTAL BRIDGE NOW SPANS THE FISSURE.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 27,
+      "command": "west",
+      "location": 27,
+      "response": "YOU'RE ON WEST SIDE OF FISSURE IN THE HALL OF MISTS.\nTHERE ARE DIAMONDS HERE!",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 28,
+      "command": "take diamonds",
+      "location": 27,
+      "response": "OK.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 29,
+      "command": "east",
+      "location": 17,
+      "response": "YOU'RE ON EAST BANK OF FISSURE.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 30,
+      "command": "east",
+      "location": 15,
+      "response": "YOU'RE IN HALL OF MISTS.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 31,
+      "command": "y2",
+      "location": 33,
+      "response": "YOU'RE AT Y2.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 32,
+      "command": "down",
+      "location": 39,
+      "response": "YOU'RE N DUSTY ROCK ROOM.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 33,
+      "command": "plugh",
+      "location": 3,
+      "response": "YOU'RE INSIDE BUILDING.",
+      "reported_score": 0,
+      "reported_deposited": 0
+    },
+    {
+      "step": 34,
+      "command": "drop gold",
+      "location": 3,
+      "response": "OK.",
+      "reported_score": 20,
+      "reported_deposited": 1
+    },
+    {
+      "step": 35,
+      "command": "drop diamonds",
+      "location": 3,
+      "response": "OK.",
+      "reported_score": 40,
+      "reported_deposited": 2
+    },
+    {
+      "step": 36,
+      "command": "plugh",
+      "location": 33,
+      "response": "YOU'RE AT Y2.",
+      "reported_score": 40,
+      "reported_deposited": 2
+    },
+    {
+      "step": 37,
+      "command": "east",
+      "location": 34,
+      "response": "YOU'RE IN A JUMBLE OF ROCK, WITH CRACKS EVERYWHERE.",
+      "reported_score": 40,
+      "reported_deposited": 2
+    },
+    {
+      "step": 38,
+      "command": "up",
+      "location": 15,
+      "response": "YOU'RE IN HALL OF MISTS.",
+      "reported_score": 40,
+      "reported_deposited": 2
+    },
+    {
+      "step": 39,
+      "command": "north",
+      "location": 19,
+      "response": "YOU'RE IN HALL OF MT KING.\nA HUGE GREEN FIERCE SNAKE BARS THE WAY!",
+      "reported_score": 40,
+      "reported_deposited": 2
+    },
+    {
+      "step": 40,
+      "command": "drop bird",
+      "location": 19,
+      "response": "THE LITTLE BIRD ATTACKS THE GREEN SNAKE, AND IN AN ASTOUNDING FLURRY DRIVES THE SNAKE AWAY.",
+      "reported_score": 40,
+      "reported_deposited": 2
+    },
+    {
+      "step": 41,
+      "command": "south",
+      "location": 29,
+      "response": "YOU'RE IN THE SOUTH SIDE CHAMBER.\nTHERE IS PRECIOUS JEWELRY HERE!",
+      "reported_score": 40,
+      "reported_deposited": 2
+    },
+    {
+      "step": 42,
+      "command": "take jewelry",
+      "location": 29,
+      "response": "OK.",
+      "reported_score": 40,
+      "reported_deposited": 2
+    },
+    {
+      "step": 43,
+      "command": "north",
+      "location": 19,
+      "response": "YOU'RE IN HALL OF MT KING.",
+      "reported_score": 40,
+      "reported_deposited": 2
+    },
+    {
+      "step": 44,
+      "command": "take bird",
+      "location": 19,
+      "response": "OK.",
+      "reported_score": 40,
+      "reported_deposited": 2
+    },
+    {
+      "step": 45,
+      "command": "up",
+      "location": 15,
+      "response": "YOU'RE IN HALL OF MISTS.",
+      "reported_score": 40,
+      "reported_deposited": 2
+    },
+    {
+      "step": 46,
+      "command": "y2",
+      "location": 33,
+      "response": "YOU'RE AT Y2.",
+      "reported_score": 40,
+      "reported_deposited": 2
+    },
+    {
+      "step": 47,
+      "command": "down",
+      "location": 39,
+      "response": "YOU'RE N DUSTY ROCK ROOM.",
+      "reported_score": 40,
+      "reported_deposited": 2
+    },
+    {
+      "step": 48,
+      "command": "plugh",
+      "location": 3,
+      "response": "YOU'RE INSIDE BUILDING.",
+      "reported_score": 40,
+      "reported_deposited": 2
+    },
+    {
+      "step": 49,
+      "command": "drop jewelry",
+      "location": 3,
+      "response": "OK.",
+      "reported_score": 60,
+      "reported_deposited": 3
+    },
+    {
+      "step": 50,
+      "command": "plugh",
+      "location": 33,
+      "response": "YOU'RE AT Y2.",
+      "reported_score": 60,
+      "reported_deposited": 3
+    },
+    {
+      "step": 51,
+      "command": "east",
+      "location": 34,
+      "response": "YOU'RE IN A JUMBLE OF ROCK, WITH CRACKS EVERYWHERE.",
+      "reported_score": 60,
+      "reported_deposited": 3
+    },
+    {
+      "step": 52,
+      "command": "up",
+      "location": 15,
+      "response": "YOU'RE IN HALL OF MISTS.",
+      "reported_score": 60,
+      "reported_deposited": 3
+    },
+    {
+      "step": 53,
+      "command": "north",
+      "location": 19,
+      "response": "YOU'RE IN HALL OF MT KING.",
+      "reported_score": 60,
+      "reported_deposited": 3
+    },
+    {
+      "step": 54,
+      "command": "west",
+      "location": 30,
+      "response": "YOU'RE IN THE WEST SIDE CHAMBER OF HALL OF MT KING.\nTHERE ARE MANY COINS HERE!",
+      "reported_score": 60,
+      "reported_deposited": 3
+    },
+    {
+      "step": 55,
+      "command": "take coins",
+      "location": 30,
+      "response": "OK.",
+      "reported_score": 60,
+      "reported_deposited": 3
+    },
+    {
+      "step": 56,
+      "command": "east",
+      "location": 19,
+      "response": "YOU'RE IN HALL OF MT KING.",
+      "reported_score": 60,
+      "reported_deposited": 3
+    },
+    {
+      "step": 57,
+      "command": "up",
+      "location": 15,
+      "response": "YOU'RE IN HALL OF MISTS.",
+      "reported_score": 60,
+      "reported_deposited": 3
+    },
+    {
+      "step": 58,
+      "command": "y2",
+      "location": 33,
+      "response": "YOU'RE AT Y2.",
+      "reported_score": 60,
+      "reported_deposited": 3
+    },
+    {
+      "step": 59,
+      "command": "down",
+      "location": 39,
+      "response": "YOU'RE N DUSTY ROCK ROOM.",
+      "reported_score": 60,
+      "reported_deposited": 3
+    },
+    {
+      "step": 60,
+      "command": "plugh",
+      "location": 3,
+      "response": "YOU'RE INSIDE BUILDING.",
+      "reported_score": 60,
+      "reported_deposited": 3
+    },
+    {
+      "step": 61,
+      "command": "drop coins",
+      "location": 3,
+      "response": "OK.",
+      "reported_score": 80,
+      "reported_deposited": 4
+    },
+    {
+      "step": 62,
+      "command": "plugh",
+      "location": 33,
+      "response": "YOU'RE AT Y2.",
+      "reported_score": 80,
+      "reported_deposited": 4
+    },
+    {
+      "step": 63,
+      "command": "south",
+      "location": 28,
+      "response": "YOU'RE IN A LOW N/S PASSAGE AT A HOLE IN THE FLOOR.\nTHERE ARE BARS OF SILVER HERE!",
+      "reported_score": 80,
+      "reported_deposited": 4
+    },
+    {
+      "step": 64,
+      "command": "take silver",
+      "location": 28,
+      "response": "OK.",
+      "reported_score": 80,
+      "reported_deposited": 4
+    },
+    {
+      "step": 65,
+      "command": "plugh",
+      "location": 3,
+      "response": "YOU'RE INSIDE BUILDING.",
+      "reported_score": 80,
+      "reported_deposited": 4
+    },
+    {
+      "step": 66,
+      "command": "drop silver",
+      "location": 3,
+      "response": "OK.\nYOU HAVE ACHIEVED THE MAXIMUM SCORE OF 100 POINTS! CONGRATULATIONS!",
+      "reported_score": 100,
+      "reported_deposited": 5
+    }
+  ]
+}
