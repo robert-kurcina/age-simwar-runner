@@ -1,0 +1,45 @@
+{
+  "scope": "Executed structural audit of authored fixture only. No native authority, actual UI, inference, latency, security or user acceptance tested.",
+  "checks": [
+    {
+      "id": "A",
+      "completeTermsBeforeAuthorization": true,
+      "earlyOutcomeFields": [],
+      "authorizationBeforeResult": true,
+      "resultDisplays": 1,
+      "inspectionEvents": 0,
+      "sharedHistoricalReceipt": true
+    },
+    {
+      "id": "B",
+      "completeTermsBeforeAuthorization": true,
+      "earlyOutcomeFields": [],
+      "authorizationBeforeResult": true,
+      "resultDisplays": 1,
+      "inspectionEvents": 1,
+      "sharedHistoricalReceipt": true
+    },
+    {
+      "id": "C",
+      "completeTermsBeforeAuthorization": true,
+      "earlyOutcomeFields": [],
+      "authorizationBeforeResult": true,
+      "resultDisplays": 1,
+      "inspectionEvents": 1,
+      "sharedHistoricalReceipt": true
+    }
+  ],
+  "ordinary2d6ArithmeticCrossCheck": [
+    {
+      "dm": 5,
+      "success": 15,
+      "total": 36
+    },
+    {
+      "dm": 4,
+      "success": 10,
+      "total": 36
+    }
+  ],
+  "receiptArithmetic": true
+}
