@@ -148,8 +148,12 @@ When the player explicitly establishes or changes an enduring objective, use
 the existing establishment operation `{"pc_objective":{"id":"pcgoal:example","operation":"create","goal":"...","confirmation":"..."}}`.
 The confirmation must faithfully reflect actual player words, never a GM inference.
 Use the same ID for revise (with goal), defer, resume or abandon; achieve also
-requires an exact earned discovery string and player confirmation of completion.
-This is a bounded evidence pilot, not a general accomplishment verifier.
+requires player confirmation of completion and exactly one evidence field: an exact
+earned `discovery` string or the ID of a current PC-known GM `fact` establishing
+the completed accomplishment. The trusted facilitator reviews relevance and
+completion; mere availability of a fact, planned action, or successful Test is
+not sufficient. No hidden or superseded fact may substantiate closure. This
+is a bounded evidence mechanism, not a general accomplishment verifier.
 Objectives are derived from the existing history and visible in inspect,
 recap, recall and GM context. They confer no mechanical effect, time advance,
 reward, access or permission. Do not automatically close an objective when
