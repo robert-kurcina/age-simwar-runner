@@ -1,21 +1,45 @@
 # AGE Narrative — goals and research assessment
 
-Assessment baseline: 2026-12-08; merged main through [#843](https://github.com/robert-kurcina/age-simwar-runner/pull/843), revision `9deefb16baea3b4464b2f93dbe2199e75e9b14bc`; unified roadmap proposed in #844. This is a dated assessment of retained research evidence, not a new experimental result, implementation specification, GM prompt, or second development queue.
+Assessment baseline: 2026-12-08; unified goals and roadmap merged in [#844](https://github.com/robert-kurcina/age-simwar-runner/pull/844), revision `65ced26bf061520c8857c69b569a92109425222d`. This revision restores explicit weight to the already completed December 4 B/C comparative evidence; no new experiment. This is a dated assessment of retained research evidence, not a new experimental result, implementation specification, GM prompt, or second development queue.
 
 ## Purpose and original hypotheses
 
 The original question is whether AGE can reliably activate, augment and sustain LLM creativity to deliver exceptional, internally consistent interactive RPG experiences, not merely whether native state transitions work. The [v16 charter](docs/narrative-v16-aaa-experiential-qualification.md) distinguishes durable state (H1), selective knowledge retrieval (H2), native adjudication (H3), direction/provocations (H4), fertile premises and independent interests (H5), and the combined experiential advantage over a capable Vanilla GM (H6). The [v15 reassessment](docs/narrative-v15-ontology-goal-drift.md) and [autonomous experiential program](docs/narrative-v65-experiential-development.md) provide the longer-horizon rationale and method. Preserve historical hypothesis/arm identities; the list below is product intent, not a new implementation backlog or GM prompt.
 
-**Central product hypothesis:** AGE-assisted gameplay should improve the actual player experience over a capable Vanilla LLM GM while preserving agency, fidelity and acceptable response time. AGE SimWar Runner is a research testbed; full AGE is the beneficiary, not the same deliverable. The [master plan](PLAN.md) governs project-wide gates; the [Narrative plan](PLAN_NARRATIVE.md) is the sole active sequencing authority. Strategic research and AGE Enterprise are outside this document's scope.
+**Central product hypothesis:** AGE-assisted gameplay should improve the actual player experience over a capable Vanilla LLM GM, including a GM with equivalent DXD rules and manual adjudication, while preserving agency, fidelity and acceptable response time. The B/C contrast isolates the question of incremental AGE value conceptually, not causally in the existing exploratory data; A/B asks what DXD contributes. AGE SimWar Runner is a research testbed; full AGE is the beneficiary, not the same deliverable. The [master plan](PLAN.md) governs project-wide gates; the [Narrative plan](PLAN_NARRATIVE.md) is the sole active sequencing authority. Strategic research and AGE Enterprise are outside this document's scope.
 
 | Hypothesis | Question | Assessment |
 | --- | --- | --- |
-| H1 | Does durable external state improve continuity and recovery? | Strong bounded technical evidence; fresh independent replacement and comparative lived continuity remain open. |
+| H1 | Does durable external state improve continuity and recovery? | B/C both reached 100 Spotlights. C provides exact authoritative state replay and bounded recovery, while B maintained substantial narrative continuity with ordinary history/notes. A relative reduction in experienced continuity errors and fresh independent replacement remain unproved. |
 | H2 | Does selective episodic, semantic, procedural and prospective retrieval improve decisions? | Scoped retrieval and recall work in bounded cases; incremental decision and experiential benefit unqualified. |
-| H3 | Does native adjudication improve rule fidelity and consequential persistence without administrative displacement? | Supported mechanics and replay demonstrated; broader applicability and experiential benefit still open. |
-| H4 | Does recurring direction and unexpected creative stimulation improve sustained dramatic performance? | Local realizations demonstrated; reliable sustained efficacy, appropriate timing and comparative benefit unknown. |
+| H3 | Does native adjudication improve rule fidelity and consequential persistence without administrative displacement? | B's 22 manual dice results and arithmetic verified; C's 720 committed operations replayed exactly, with inspectable conditions, custody, scope and rejection of unsupported operations. Comparative auditability advantage demonstrated; comparative rule-applicability error rate, administrative burden and experiential benefit unproved. |
+| H4 | Does recurring direction and unexpected creative stimulation improve sustained dramatic performance? | B and C both exhibited conservative institutional negotiation; pure Vanilla reference adventures also show reversion. Local realizations demonstrated; reliable sustained efficacy, appropriate timing and incremental contribution beyond manual DXD unknown. |
 | H5 | Do fertile premises and independent interests generate further compelling possibilities? | Promising bounded observations; meaningful sustained emergence remains unqualified. |
-| H6 | Does the combined approach improve experience versus capable Vanilla at acceptable response time? | Not established; independent comparative evidence and human acceptance needed. |
+| H6 | Does the combined approach improve experience versus capable Vanilla at acceptable response time? | Exploratory B/C comparison completed; technical advantages demonstrated, experiential superiority over either capable Vanilla or Vanilla + DXD not established. Independent comparable play, measured response time and human acceptance needed. |
+
+## Completed comparative baseline — The Unflooded
+
+The [Arm B archive](docs/narrative-experiments/the-unflooded/vanilla-b/README.md), [Arm C archive](docs/narrative-experiments/the-unflooded/README.md) and [December 4 B/C continuity review](docs/narrative-experiments/the-unflooded/vanilla-b-c-continuity-review.md) are existing completed research, not work still to be performed.
+
+| Measure | B — Vanilla GM + manual DXD | C — AGE + native DXD |
+| --- | ---: | ---: |
+| Completed Spotlights | 100 | 100 |
+| Marked player contributions | 100 | 107 |
+| Tests / passes | 22 / 11 | 15 / 5 |
+| Native committed operations | 0 | 720 |
+| Fictional days | 19.63 | 16.66 |
+| Peak / final Stress | 22 / 0 | 50 / 16 |
+| Final Bodypoints / Injury | 12/12 / 0 | 9/12 / 3 |
+| Fear peak | 0 | 0 |
+| XP | 20 | 70 |
+
+Both Adventures concluded by voluntary departure. All 22 B dice results and arithmetic were reproduced; C has exact native replay of all 720 operations. These counts measure different constructs, not experiential grades. The stronger mechanical adversity and higher XP in C are observations, not isolated AGE effects.
+
+**What AGE demonstrably adds:** enforceable and inspectable native condition, custody, permission and operation records; scoped knowledge; rejection of unsupported operations; and exact replay/recovery of supported state. B could reproduce its dice but lacked a complete authoritative world transition history. The distinction is auditability and enforcement, not a measured difference in experienced narrative contradiction rate.
+
+**Counterevidence and limits:** B retained substantial commitments, possession, permission limits, deadlines and distinct Frame histories across 100 Spotlights, including 97-Spotlight custody continuity. Its minor chronology discrepancy, probable viewpoint leakage and unaccounted purchase did not establish a material accumulating cascade. C persisted erroneous NPC wakefulness before selective-fidelity correction, included an unsupported causal elaboration and stale deadline notice, and received deliberate retrieval/repair assistance. Deterministic persistence can preserve erroneous assumptions. Both runs frequently returned to conservative institutional negotiations. Neither shows credible evidence of nonlinear material drift or establishes superior enjoyment. B was same-context with prior C knowledge and checkpoint summaries, manual selective DXD, no Favor/Drama/Inspiration; C was also exploratory. Different action paths, exposure and intervention preclude isolated causal estimates. No measured input tokens, actual context-window use, latency or throughput. C's S100 compact 71,206-byte projection versus 168,681-byte full projection (57.8% smaller) is serialized size, not an inference performance measurement or a comparison with B's transcript.
+
+**Comparator discipline:** A is the pure Vanilla conceptual condition; existing [Boothbay A1](docs/phase-iii-boothbay-vanilla-baseline.md) and [Second Whistle G1](docs/narrative-experiments/second-whistle-v15/g1-vanilla/review.md) are relevant separate reference Adventures, not an equivalent completed matched Unflooded A arm. B is the rules-informed comparator, not pure Vanilla. C is the AGE+DXD condition. D historically denotes selected independent Major NPC inference; current HGM.6 is a separate bounded independent GM/Pivoton experiment, not a retroactive relabeling of D. Retain B/C as substantial exploratory comparison evidence. Do not repeat the 100-Spotlight trials merely to recover forgotten findings. Independent matched contrasts and fresh-GM replacement should answer specific outstanding questions.
 
 ## How to read the assessment
 
@@ -47,7 +71,7 @@ These are qualitative reviewer judgments, not measured probabilities. No goal is
 | 10. [Independent perspectives](#10-independent-perspectives) | Not qualified | Conditional |
 | 11. [Responsive immersive UX](#11-responsive-immersive-ux) | Partial | Conditional |
 | 12. [Representative portability](#12-representative-portability) | Partial | Conditional |
-| 13. [Comparative qualification](#13-comparative-qualification) | Not qualified | Conditional |
+| 13. [Comparative qualification](#13-comparative-qualification) | Partial (exploratory comparison completed) | Conditional |
 | 14. [Transfer](#14-transfer) | Partial | Sufficient for bounded execution |
 
 ## Detailed goal assessments
@@ -58,11 +82,11 @@ These are qualitative reviewer judgments, not measured probabilities. No goal is
 
 **Achievement:** Partial. **Knowledge sufficiency:** Research gap.
 
-**Evidence of success:** The retained Vanilla and AGE Adventures contain locally effective horror, extraordinary encounters, legitimate successes and setbacks. Human GM observations provide a behavioral reference, not a measured quality benchmark. The Unflooded long run, repeated mundane detours and continued conservative realization are counterevidence to consistent excellence. ([RF-01–07](docs/narrative-research-findings-ledger.md), [S23](docs/narrative-ea1f-unflooded-close23.md), [v16 acceptance](docs/narrative-v16-aaa-experiential-qualification.md#evidence-and-product-acceptance)).
+**Evidence of success:** The retained Vanilla and AGE Adventures contain locally effective horror, extraordinary encounters, legitimate successes and setbacks. Human GM observations provide a behavioral reference, not a measured quality benchmark. The completed 100-Spotlight B/C Adventures both exhibited repeated conservative institutional negotiation; C had higher Stress and XP but these do not establish higher experiential quality. ([RF-01–07](docs/narrative-research-findings-ledger.md), [S23](docs/narrative-ea1f-unflooded-close23.md), [v16 acceptance](docs/narrative-v16-aaa-experiential-qualification.md#evidence-and-product-acceptance)).
 
 **What remains / do we know enough?** No sustained independent player experience or repeated author-led acceptance of the intended quality. We know the experience we want and how to examine it; we do not know a reliably effective recipe.
 
-**Next evidence and acceptance:** Complete meaningful Adventures and assess actual immersion, anticipation, agency, surprise, genre-specific investment, accomplishment and willingness to continue. Compare fairly with capable Vanilla and obtain author-led UAT. Preserve calm and success when earned; no proxy AAA score.
+**Next evidence and acceptance:** Complete meaningful Adventures and assess actual immersion, anticipation, agency, surprise, genre-specific investment, accomplishment and willingness to continue. Build on the completed B/C evidence; compare fairly with both capable Vanilla and manual DXD where the research question warrants, and obtain author-led UAT. Preserve calm and success when earned; no proxy AAA score.
 
 ### 2. Sustained creative direction
 
@@ -70,7 +94,7 @@ These are qualitative reviewer judgments, not measured probabilities. No goal is
 
 **Achievement:** Partial. **Knowledge sufficiency:** Research gap.
 
-**Evidence of success:** Vanilla conservative reversion is documented; stronger explicit direction and Imperatives have produced distinct local developments. The S20 fixed Imperative realized actual physical adversity, but other arms substituted less consequential complications, and S23 still resolved an extraordinary premise as a restrained dispute. ([RF-01/02/07/12; RH-01–04/07](docs/narrative-research-findings-ledger.md), [S20](docs/narrative-ea2c-unflooded-s20-screening.md), [S23](docs/narrative-ea1f-unflooded-close23.md)).
+**Evidence of success:** Conservative reversion is documented in pure Vanilla and in both completed manual-DXD and AGE-DXD B/C Adventures; stronger explicit direction and Imperatives have produced distinct local developments. The S20 fixed Imperative realized actual physical adversity, but other arms substituted less consequential complications, and S23 still resolved an extraordinary premise as a restrained dispute. ([RF-01/02/07/12; RH-01–04/07](docs/narrative-research-findings-ledger.md), [S20](docs/narrative-ea2c-unflooded-s20-screening.md), [S23](docs/narrative-ea1f-unflooded-close23.md)).
 
 **What remains / do we know enough?** We know how to elicit stronger isolated proposals, not how to sustain audacious, coherent direction across a Story. Dose, timing, premise, player behavior and shared-context contamination remain confounded.
 
@@ -118,7 +142,7 @@ These are qualitative reviewer judgments, not measured probabilities. No goal is
 
 **Achievement:** Partial. **Knowledge sufficiency:** Sufficient for bounded execution.
 
-**Evidence of success:** Native free-form mappings, explicit resource consent and actual choices have been exercised. S23 delivered purpose, TN, stakes and two legal Skill approaches before the player selected one; the failed native result and exclusion stood. Prior automatic Favor use without explicit consent was a verified facilitation gap. ([Semantic fidelity audit](docs/narrative-semantic-fidelity-audit.md), [PT.1 baseline](docs/narrative-pt1-rc1-offline-baseline.md), [S23](docs/narrative-ea1f-unflooded-close23.md)).
+**Evidence of success:** Manual B maintained substantial choices and commitments without AGE, although some possible agency overreach was observed. Native free-form mappings, explicit resource consent and actual choices have been exercised. S23 delivered purpose, TN, stakes and two legal Skill approaches before the player selected one; the failed native result and exclusion stood. Prior automatic Favor use without explicit consent was a verified facilitation gap. ([B/C review](docs/narrative-experiments/the-unflooded/vanilla-b-c-continuity-review.md), [Semantic fidelity audit](docs/narrative-semantic-fidelity-audit.md), [PT.1 baseline](docs/narrative-pt1-rc1-offline-baseline.md), [S23](docs/narrative-ea1f-unflooded-close23.md)).
 
 **What remains / do we know enough?** Known minimal procedure is sufficient for supported ordinary Tests, not all resource timing, opposition, mandatory Tests, high-stakes negotiation or actual independent human agency. Same-context choices cannot demonstrate independent intent.
 
@@ -130,9 +154,9 @@ These are qualitative reviewer judgments, not measured probabilities. No goal is
 
 **Achievement:** Demonstrated (bounded). **Knowledge sufficiency:** Sufficient for bounded execution.
 
-**Evidence of success:** Supported native Tests, Injury, Concerns, time, awards and replay have substantial verification. RF-08 corrected difficulty admission and RF-09 actor-local guards; S23 quoted and actual modifiers matched exactly. The exact 720-operation Unflooded Arm C replay is strong state-transition evidence. ([RF-03/08/09](docs/narrative-research-findings-ledger.md), [Actor-local audit](docs/narrative-actor-local-authority-audit.md), [S23](docs/narrative-ea1f-unflooded-close23.md)).
+**Evidence of success:** Supported native Tests, Injury, Concerns, time, awards and replay have substantial verification. RF-08 corrected difficulty admission and RF-09 actor-local guards; S23 quoted and actual modifiers matched exactly. The completed B/C comparison reproduced all 22 B dice and arithmetic; C's exact 720-operation replay and enforceable native state establish a bounded comparative auditability advantage. B's selective manual coverage and unaccounted purchase illustrate why dice alone are not a complete world ledger. ([B/C review](docs/narrative-experiments/the-unflooded/vanilla-b-c-continuity-review.md), [RF-03/08/09](docs/narrative-research-findings-ledger.md), [Actor-local audit](docs/narrative-actor-local-authority-audit.md), [S23](docs/narrative-ea1f-unflooded-close23.md)).
 
-**What remains / do we know enough?** Representative supported mechanics work; this is not complete DXD parity or exhaustive applicability recognition. Substantial DoS/DoF interpretation, more voluntary mechanics, and profile-specific unsupported effects remain open.
+**What remains / do we know enough?** Representative supported mechanics work; comparative auditability is demonstrated, not a measured rate of rule-application errors or complete DXD parity. Both applicability and invocation remain distinct from arithmetic and persistence. Substantial DoS/DoF interpretation, more voluntary mechanics, and profile-specific unsupported effects remain open.
 
 **Next evidence and acceptance:** Use the current engine in actual play and audit relevant rule applicability, receipt and Fiction. HGM.4d should qualify naturally occurring graded consequences; implement narrowly only on reproduced gaps. No arbitrary TN inflation, reward quota or broad rules port.
 
@@ -142,7 +166,7 @@ These are qualitative reviewer judgments, not measured probabilities. No goal is
 
 **Achievement:** Partial. **Knowledge sufficiency:** Conditional.
 
-**Evidence of success:** Pinned source authority, known/unknown distinctions, owner scope and scoped older-fact retrieval are supported. SFA sampled 13 replay-verified states. Actual counterexamples include unsupported gate-operation interpretations and a Seal shared-handoff fact that revealed the existence of a private remembrance; a later handoff avoided repeating that disclosure. ([Semantic fidelity audit](docs/narrative-semantic-fidelity-audit.md), [Seal consequence trial](docs/human-gm-hgm4a-seal43-consequence-trial.md), [Seal payoff](docs/human-gm-hgm4b-consequential-payoff.md), [RF-02/03](docs/narrative-research-findings-ledger.md)).
+**Evidence of success:** Pinned source authority, known/unknown distinctions, owner scope and scoped older-fact retrieval are supported. SFA sampled 13 replay-verified states. In B/C, both arms preserved important setting distinctions; C's incorrect NPC wakefulness and unsupported Alva fall elaboration show that state persistence does not certify semantic truth. Actual counterexamples include unsupported gate-operation interpretations and a Seal shared-handoff fact that revealed the existence of a private remembrance; a later handoff avoided repeating that disclosure. ([B/C review](docs/narrative-experiments/the-unflooded/vanilla-b-c-continuity-review.md), [Semantic fidelity audit](docs/narrative-semantic-fidelity-audit.md), [Seal consequence trial](docs/human-gm-hgm4a-seal43-consequence-trial.md), [Seal payoff](docs/human-gm-hgm4b-consequential-payoff.md), [RF-02/03](docs/narrative-research-findings-ledger.md)).
 
 **What remains / do we know enough?** The authority/provenance method is known; success depends on available and reviewed source bindings, appropriate retrieval and creative use. Current coverage does not establish universal lore correctness or independent knowledge isolation.
 
@@ -154,9 +178,9 @@ These are qualitative reviewer judgments, not measured probabilities. No goal is
 
 **Achievement:** Demonstrated (bounded). **Knowledge sufficiency:** Sufficient for bounded execution.
 
-**Evidence of success:** The Unflooded Arm C sustained 100 Spotlights and 720 exact replayed operations; Vanilla also retained substantial continuity. Memory Book supports scoped older recall. RC.1 verified reset, exact retry, stale rejection, interrupted native append and paired restore, including six actual S23 packets and six native operations. ([Unflooded evidence](docs/narrative-experiments/the-unflooded/README.md), [RC.1](docs/narrative-rc1-role-history.md), [S23](docs/narrative-ea1f-unflooded-close23.md)).
+**Evidence of success:** Both B (Vanilla + manual DXD) and C sustained 100 Spotlights; B preserved long-range obligations, custody and permissions with ordinary history and summaries; C replayed all 720 committed operations and enforced authoritative state. Memory Book supports scoped older recall. RC.1 verified reset, exact retry, stale rejection, interrupted native append and paired restore, including six actual S23 packets and six native operations. ([B/C review](docs/narrative-experiments/the-unflooded/vanilla-b-c-continuity-review.md), [Unflooded evidence](docs/narrative-experiments/the-unflooded/README.md), [RC.1](docs/narrative-rc1-role-history.md), [S23](docs/narrative-ea1f-unflooded-close23.md)).
 
-**What remains / do we know enough?** Durable native state and bounded role-history reconstruction work; fresh independent GM replacement, timely prospective recall and sustained lived continuity beyond the sampled histories remain unqualified. RC.1 has a serial single-native-append recovery boundary, not general cross-store atomicity.
+**What remains / do we know enough?** Durable native state and bounded role-history reconstruction work. The completed comparison establishes auditability and persistence, not lower narrative drift than capable manual DXD; fresh independent GM replacement, timely prospective recall and sustained lived continuity beyond the sampled histories remain unqualified. RC.1 has a serial single-native-append recovery boundary, not general cross-store atomicity.
 
 **Next evidence and acceptance:** Follow meaningful multi-Scene and multi-Story consequences; test actual cold GM replacement from a verified immutable checkpoint with no future facts and fair continuing-GM/baseline comparison. Qualify longer horizons progressively, not 500–10,000-turn targets by assertion.
 
@@ -178,7 +202,7 @@ These are qualitative reviewer judgments, not measured probabilities. No goal is
 
 **Achievement:** Partial. **Knowledge sufficiency:** Conditional.
 
-**Evidence of success:** Material-first literary guidance and whole-intent corrections improved local delivered prose. S23 demonstrates separate, concise Test terms and actual choice without new runtime infrastructure. Full/compact audit found compact was not consistently smaller, and prose length is not experiential quality. ([Literary fidelity](docs/narrative-literary-fidelity.md), [Semantic fidelity audit](docs/narrative-semantic-fidelity-audit.md), [S23](docs/narrative-ea1f-unflooded-close23.md), [v15 performance goals](docs/narrative-v15-ontology-goal-drift.md)).
+**Evidence of success:** Material-first literary guidance and whole-intent corrections improved local delivered prose. S23 demonstrates separate, concise Test terms and actual choice without new runtime infrastructure. C's S100 compact projection was 57.8% smaller than its full serialized projection, but B/C measured no inference time or token use. Later full/compact audit found compact was not consistently smaller, and prose length is not experiential quality. ([Literary fidelity](docs/narrative-literary-fidelity.md), [Semantic fidelity audit](docs/narrative-semantic-fidelity-audit.md), [S23](docs/narrative-ea1f-unflooded-close23.md), [v15 performance goals](docs/narrative-v15-ontology-goal-drift.md)).
 
 **What remains / do we know enough?** The interaction concept is sufficiently specified to prototype with existing packets. Acceptable latency, user-controlled low-friction interaction and sustained literary quality are not measured on actual independent transport; collapsed UI and automated defaults are not required now.
 
@@ -200,13 +224,13 @@ These are qualitative reviewer judgments, not measured probabilities. No goal is
 
 **Goal:** independent matched evidence against capable Vanilla/manual DXD and useful AGE-supported contrasts, fair source access and player policy; independent reader/player assessment and separate author-led UAT before experiential-superiority or AAA acceptance claims.
 
-**Achievement:** Not qualified. **Knowledge sufficiency:** Conditional.
+**Achievement:** Partial (exploratory comparison completed; independent qualification pending). **Knowledge sufficiency:** Conditional.
 
-**Evidence of success:** Vanilla, manual DXD, native AGE and multiple bounded direction comparisons are retained. They supply useful counterexamples, but shared authorship, different action paths, selection, exposure, premise and model conditions prevent a defensible superiority claim. ([v16 charter and acceptance](docs/narrative-v16-aaa-experiential-qualification.md), [RF-01–06](docs/narrative-research-findings-ledger.md), [Unflooded evidence](docs/narrative-experiments/the-unflooded/README.md)).
+**Evidence of success:** Completed B/C Adventures (100 Spotlights each) and retrospective continuity review supply substantive comparative evidence, including C's auditable native state advantage and B's surprisingly durable narrative continuity. Both exhibited creative conservatism. Pure Vanilla reference Adventures and other bounded direction contrasts supply additional counterevidence. Shared authorship, prior C knowledge, differing decisions and rules exposure, and assisted repair/retrieval prevent a defensible causal or experiential-superiority claim. ([B/C review](docs/narrative-experiments/the-unflooded/vanilla-b-c-continuity-review.md), [v16 charter and acceptance](docs/narrative-v16-aaa-experiential-qualification.md), [RF-01–06](docs/narrative-research-findings-ledger.md), [Unflooded evidence](docs/narrative-experiments/the-unflooded/README.md)).
 
-**What remains / do we know enough?** The qualification methodology is specified well enough to pursue; the necessary independent comparable observations, human preference and author acceptance have not been obtained. No known guarantee that AGE will outperform Vanilla.
+**What remains / do we know enough?** The qualification methodology is specified well enough to pursue; the necessary independent comparable observations, human preference and author acceptance have not been obtained. No known guarantee that AGE will outperform either capable Vanilla or Vanilla + manual DXD. The original B/C comparison is complete; do not reset its status to absent evidence.
 
-**Next evidence and acceptance:** Use bounded independent matched contrasts with equivalent source access, declared player policy, model/treatment provenance and private evaluation. Obtain independent reader/player judgment and separate author UAT. A null or adverse result is valid research; do not assert superiority without evidence.
+**Next evidence and acceptance:** Build on existing B/C and A-reference evidence; use bounded independent matched contrasts with equivalent source access, declared player policy, model/treatment provenance and private evaluation. Obtain independent reader/player judgment and separate author UAT. A null or adverse result is valid research; do not assert superiority without evidence.
 
 ### 14. Transfer
 
@@ -214,7 +238,7 @@ These are qualitative reviewer judgments, not measured probabilities. No goal is
 
 **Achievement:** Partial. **Knowledge sufficiency:** Sufficient for bounded execution.
 
-**Evidence of success:** The research has already produced concrete transferable findings about authoritative state, replay, role scoping, actor-local authority, selective fidelity, meaningful temporal boundaries and explicit player consent. RF/RH/RR distinguish evidence, hypotheses and rejected explanations. ([Findings ledger](docs/narrative-research-findings-ledger.md), [master experimental sufficiency](PLAN.md), [v15 architectural reassessment](docs/narrative-v15-ontology-goal-drift.md)).
+**Evidence of success:** The B/C comparison directly motivates adopting authoritative replayable state for auditability, while rejecting the inference that external state alone guarantees better narrative continuity or creativity. The research has already produced concrete transferable findings about authoritative state, replay, role scoping, actor-local authority, selective fidelity, meaningful temporal boundaries and explicit player consent. RF/RH/RR distinguish evidence, hypotheses and rejected explanations. ([Findings ledger](docs/narrative-research-findings-ledger.md), [master experimental sufficiency](PLAN.md), [v15 architectural reassessment](docs/narrative-v15-ontology-goal-drift.md)).
 
 **What remains / do we know enough?** We have enough information to recommend bounded candidate capabilities now, not enough to settle full AGE's architecture, scaling, UX, independent creative efficacy or final product acceptance. No upstream adoption or Enterprise implementation is demonstrated.
 
@@ -222,7 +246,7 @@ These are qualitative reviewer judgments, not measured probabilities. No goal is
 
 ## Cross-goal decision and reassessment
 
-The strongest reusable technical foundation is bounded native adjudication, authoritative persistent state, replay and scoped role-context recovery. Continue to use it rather than build parallel services. The central research gaps are sustained creative direction, character-driven emergence, active augmentation and actual player experience. Neither mechanically correct outcomes nor isolated audacity establishes H6.
+The strongest demonstrated incremental AGE contribution beyond manual DXD is authoritative, auditable and replayable native state, including bounded adjudication, scoped knowledge and role-context recovery. The B/C comparison also shows that competent manual DXD can sustain substantial narrative continuity and that AGE does not automatically cure conservative creativity. Continue to use it rather than build parallel services. The central research gaps are sustained creative direction, character-driven emergence, active augmentation and actual player experience. Neither mechanically correct outcomes nor isolated audacity establishes H6.
 
 The immediate discriminator is real independently scoped GM/Pivoton interaction once the existing CO transport and allowance gates qualify. Continue bounded ChatGPT experiential play under the active plan when that is blocked, without claiming cognitive separation. At the baseline the author reported exhausted weekly hosted Codex/Work allowance with reset shown December 9 at 23:47 Pacific; recheck actual availability and transport before live calls. Preserve distinct experimental arms, profile-specific limitations, pinned sources and counterevidence.
 
