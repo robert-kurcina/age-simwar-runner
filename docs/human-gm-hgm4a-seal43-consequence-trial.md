@@ -2,7 +2,7 @@
 
 ## Question and actual procedure
 
-Executed the [Glass Cannon-derived protocol](human-gm-experiential-experiments.md) after #792 merged. Human reference: E14.5/E15.1 (aftermath and institutional response), E15.4 (independent NPC commitment), E16.3–4 (honored success and gratitude creating opportunity). These are retained observations from Time for Chaos, not new transcript inspection or proof of improvisation. No further caption acquisition.
+Executed the [GCNT-derived protocol](human-gm-experiential-experiments.md) after #792 merged. Human reference: E14.5/E15.1 (aftermath and institutional response), E15.4 (independent NPC commitment), E16.3–4 (honored success and gratitude creating opportunity). These are retained observations from Time for Chaos, not new transcript inspection or proof of improvisation. No further caption acquisition.
 
 Restored exact archived Seal-43 close3 `d975b3aa644ec3782eb14d1f40cbe4ebe6a041b0bdc4c489ed73952300af7f45`, seed 43, source archive SHA256 `1b8280329107cfdb1782ea16ae222d1cded73a8b5e4337b27b54aa190dbe056f`; all 49 manifest entries checked. Verified runtime artifact 16117569189, revision a14de8994929ee060382663e6d4f1b7c90e6e010, checksum and 264 relevant extracted runtime/scenario/guidance source files byte-identical to archive. Native replay and exact binding checked. Two fresh independent path-bound forks (H0/H1) with identical initial deck/card/shuffle/composition/receipt/exchange/outcome/native-binding tables, 12 inherited receipts each. Earlier Seal used D1; both new arms explicitly use the ordinary D0 role reminder, combined periodic selected-only Prime policy, current verified playbook and separate final prose. No masked Direction, Imperatives, new runtime or rules.
 

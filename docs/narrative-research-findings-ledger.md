@@ -1,6 +1,6 @@
 # Narrative Research Findings Ledger
 
-Established 2026-12-08 following the author's correction of repeated analytical regression after #809. This is a research knowledge register, not a GM prompt, a new runtime component, a replacement plan, or a queue of experiments. [PLAN_NARRATIVE.md](../PLAN_NARRATIVE.md) remains the sole active development queue. [HGM protocol](human-gm-experiential-experiments.md) governs the scoped Glass Cannon research. Prior evidence remains immutable; corrections here supersede interpretations, not historical transcripts or state.
+Established 2026-12-08 following the author's correction of repeated analytical regression after #809. This is a research knowledge register, not a GM prompt, a new runtime component, a replacement plan, or a queue of experiments. [PLAN_NARRATIVE.md](../PLAN_NARRATIVE.md) remains the sole active development queue. [HGM protocol](human-gm-experiential-experiments.md) governs the scoped GCNT research. Prior evidence remains immutable; corrections here supersede interpretations, not historical transcripts or state.
 
 ## 1. Standing conclusions
 
