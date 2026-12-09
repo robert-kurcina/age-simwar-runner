@@ -56,7 +56,7 @@ C emulates a view, not an actual interactive implementation. A combines relevant
 
 ## Executed checks and volume
 
-[Structural audit results](presentation-audit.json) calculated against the authored data: all three place the entire expanded historical terms before authorization, do not reference receipt/outcome fields before authorization, display one historical result afterward and use the same receipt. Enumerated 36 ordinary 2D6 outcomes independently check 15/36 (DM5) and 10/36 (DM4) for TN13; actual dice3+1+5=9, margin -4. These checks are of data structure/arithmetic, not runtime security, actual state isolation, native replay, exactly-once execution, legal preview support or generated prose fidelity. The display text was manually reviewed against the report. The fixture's wording that the Arthur visit is still ahead means only unresolved; the renderings use the more precise wording. No guarantee of future travel.
+[Structural audit results](presentation-audit.json) calculated against the authored data: all three place the entire expanded historical terms before authorization, do not reference receipt/outcome fields before authorization, display one historical result afterward and use the same receipt. Enumerated 36 ordinary 2D6 outcomes independently check 15/36 (DM5) and 10/36 (DM4) for TN13; actual dice3+1+5=9, margin -4. These checks are of data structure/arithmetic, not runtime security, actual state isolation, native replay, exactly-once execution, legal preview support or generated prose fidelity. The display text was manually reviewed against the report. The intended visit to Arthur remains unfulfilled; no future travel is guaranteed.
 
 | Measure | A | B | C |
 | --- | ---: | ---: | ---: |
