@@ -1,0 +1,159 @@
+{
+  "scope": "Reexecuted historical archive verifiers and read-only no-roll diagnostics on reconstructed copies; no new alternative execution, human trial or panel.",
+  "source": "0ff26a7a3b25e0ce92fdcbb7805e85f98ff8a3efbc1ac263d8a548a4001efa6e",
+  "s23": {
+    "archive_sha256": "3491de3fae543802430b97b409bfebbfa7d1ba69844d421839ced69e476df4ca",
+    "revision": "426e065f6f728e6acaac09992c6b5b1a385e781168be2181e5ff5b570c830641",
+    "closing": "38a56caf8a139f786ba8792d29bba8885a6314bd8a32213458c914b13e18b6e8",
+    "operations": 6,
+    "packets": 6,
+    "paired_restore": "passed",
+    "initial_favor": 0,
+    "quotes": [
+      {
+        "skill": "Reasoning",
+        "allocation": {
+          "favor": 0,
+          "drama": 0
+        },
+        "tn": 13,
+        "dm": 5,
+        "probability": [
+          5,
+          12
+        ]
+      },
+      {
+        "skill": "Investigate",
+        "allocation": {
+          "favor": 0,
+          "drama": 0
+        },
+        "tn": 13,
+        "dm": 4,
+        "probability": [
+          5,
+          18
+        ]
+      }
+    ],
+    "rejected": [
+      [
+        "overspend",
+        "dice allocation exceeds applicable resources"
+      ],
+      [
+        "unowned skill",
+        "invalid native Test specification"
+      ],
+      [
+        "repeat adjudicated fact",
+        "fact already adjudicated; establish materially changed circumstances"
+      ]
+    ],
+    "historical_result": {
+      "score": 9,
+      "tn": 13,
+      "dof": 0,
+      "passed": false
+    },
+    "fiction_words": [
+      99,
+      115
+    ],
+    "pretest_digest_unchanged": true,
+    "new_alternative_rolls": 0
+  },
+  "seal": {
+    "archive_sha256": "d55c75865f442d9bee3a3000b7fc23391dec90436073e245c0910f4ad4a8eeca",
+    "revision": "93ea87517bc1cd88c520c4979334c64d7f5af0d22c3b113a5f2f05f4a112145a",
+    "closing_s5": "ee84cb9f474631ea8d291e7a409f447b043b990b4c7e08f59fe985fb45755eba",
+    "closing_s6": "58e1220ace2db257a6077997f851f64e8d5fc7f95e16927f6891f2c74a6b3639",
+    "prior_verified_operations": 46,
+    "prior_verified_projections": 36,
+    "operations": 13,
+    "packets": 12,
+    "paired_restore": "passed for both",
+    "initial_favor": 2,
+    "quotes": [
+      {
+        "skill": "Cryptography",
+        "allocation": {
+          "favor": 0
+        },
+        "tn": 13,
+        "dm": 7,
+        "probability": [
+          13,
+          18
+        ]
+      },
+      {
+        "skill": "Cryptography",
+        "allocation": {
+          "favor": 1
+        },
+        "tn": 13,
+        "dm": 7,
+        "probability": [
+          103,
+          108
+        ]
+      },
+      {
+        "skill": "Cryptography",
+        "allocation": {
+          "favor": 2
+        },
+        "tn": 13,
+        "dm": 7,
+        "probability": [
+          1291,
+          1296
+        ]
+      }
+    ],
+    "rejected": [
+      [
+        "overspend",
+        "dice allocation exceeds applicable resources"
+      ],
+      [
+        "unowned skill",
+        "invalid native Test specification"
+      ],
+      [
+        "repeat adjudicated fact",
+        "fact already adjudicated; establish materially changed circumstances"
+      ],
+      [
+        "missing explicit resource decision",
+        "explicit player dice allocation required, including zero"
+      ],
+      [
+        "allocation on certain action",
+        "certain resolution requires explicit exposure"
+      ]
+    ],
+    "certain_communication": {
+      "validated": true,
+      "test_delta": 0
+    },
+    "historical_result": {
+      "score": 20,
+      "tn": 13,
+      "dos": 1,
+      "passed": true
+    },
+    "favor_after": 1,
+    "favor_at_close": 1,
+    "fiction_words": [
+      196,
+      161,
+      24,
+      142
+    ],
+    "pretest_digest_unchanged": true,
+    "new_alternative_rolls": 0
+  }
+}
