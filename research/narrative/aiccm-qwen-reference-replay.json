@@ -1,0 +1,7005 @@
+{
+  "reference_blob": "401406083030886809836551167ac9f377fdf744",
+  "mode": "default seed",
+  "rows": [
+    {
+      "turn": 1,
+      "command": "enter building",
+      "reported_location_inferred": 3,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU ARE INSIDE A BUILDING, A WELL HOUSE FOR A LARGE SPRING.",
+          "THERE ARE SOME KEYS ON THE GROUND HERE.",
+          "THERE IS A SHINY BRASS LAMP NEARBY.",
+          "THERE IS FOOD HERE.",
+          "THERE IS A BOTTLE OF WATER HERE."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 1,
+          "placements": {
+            "1": 3,
+            "2": 3,
+            "3": 8,
+            "4": 10,
+            "5": 11,
+            "6": 14,
+            "7": 13,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 1,
+            "3": 1
+          },
+          "moves": 1,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "command": "take keys",
+      "reported_location_inferred": 3,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "OK"
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 1,
+          "placements": {
+            "1": -1,
+            "2": 3,
+            "3": 8,
+            "4": 10,
+            "5": 11,
+            "6": 14,
+            "7": 13,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 1,
+            "3": 1
+          },
+          "moves": 1,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "command": "take lamp",
+      "reported_location_inferred": 3,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "OK"
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 1,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": 10,
+            "5": 11,
+            "6": 14,
+            "7": 13,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 1,
+            "3": 1
+          },
+          "moves": 1,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "command": "exit",
+      "reported_location_inferred": 1,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU'RE AT END OF ROAD AGAIN."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 1,
+          "previous_location": 3,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": 10,
+            "5": 11,
+            "6": 14,
+            "7": 13,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 1
+          },
+          "moves": 2,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "command": "downstream",
+      "reported_location_inferred": 4,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU ARE IN A VALLEY IN THE FOREST BESIDE A STREAM TUMBLING ALONG A ROCKY BED."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 4,
+          "previous_location": 1,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": 10,
+            "5": 11,
+            "6": 14,
+            "7": 13,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 1,
+            "4": 1
+          },
+          "moves": 3,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 6,
+      "command": "downstream",
+      "reported_location_inferred": 7,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "AT YOUR FEET ALL THE WATER OF THE STREAM SPLASHES INTO A 2 INCH SLIT IN THE ROCK. DOWNSTREAM THE STREAMBED IS BARE ROCK."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 7,
+          "previous_location": 4,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": 10,
+            "5": 11,
+            "6": 14,
+            "7": 13,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 1,
+            "4": 1,
+            "7": 1
+          },
+          "moves": 4,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 7,
+      "command": "downstream",
+      "reported_location_inferred": 8,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU ARE IN A 20 FOOT DEPRESSION FLOORED WITH BARE DIRT. SET INTO THE DIRT IS A STRONG STEEL GRATE MOUNTED IN CONCRETE. A DRY STREAMBED LEADS INTO THE DEPRESSION.",
+          "THE GRATE IS LOCKED"
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 8,
+          "previous_location": 7,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": 10,
+            "5": 11,
+            "6": 14,
+            "7": 13,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 1,
+            "4": 1,
+            "7": 1,
+            "8": 1
+          },
+          "moves": 5,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 8,
+      "command": "unlock grate",
+      "reported_location_inferred": 8,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "THE GRATE IS NOW UNLOCKED."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 8,
+          "previous_location": 7,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": 10,
+            "5": 11,
+            "6": 14,
+            "7": 13,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 1,
+            "4": 1,
+            "7": 1,
+            "8": 1
+          },
+          "moves": 5,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 9,
+      "command": "down",
+      "reported_location_inferred": 9,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU ARE IN A SMALL CHAMBER BENEATH A 3X3 STEEL GRATE TO THE SURFACE. A LOW CRAWL OVER COBBLES LEADS INWARD TO THE WEST.",
+          "THE GRATE IS OPEN."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 9,
+          "previous_location": 8,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": 10,
+            "5": 11,
+            "6": 14,
+            "7": 13,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 1,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "moves": 6,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 10,
+      "command": "west",
+      "reported_location_inferred": 10,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU ARE CRAWLING OVER COBBLES IN A LOW PASSAGE. THERE IS A DIM LIGHT AT THE EAST END OF THE PASSAGE.",
+          "THERE IS A SMALL WICKER CAGE DISCARDED NEARBY."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 10,
+          "previous_location": 9,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": 10,
+            "5": 11,
+            "6": 14,
+            "7": 13,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 1,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1
+          },
+          "moves": 7,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 11,
+      "command": "take cage",
+      "reported_location_inferred": 10,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "OK"
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 10,
+          "previous_location": 9,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": 11,
+            "6": 14,
+            "7": 13,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 1,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1
+          },
+          "moves": 7,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 12,
+      "command": "west",
+      "reported_location_inferred": 11,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "IT IS NOW PITCH BLACK. IF YOU PROCEED YOU WILL LIKELY FALL INTO A PIT."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 11,
+          "previous_location": 10,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": 11,
+            "6": 14,
+            "7": 13,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 1,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 1
+          },
+          "moves": 8,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 13,
+      "command": "light lamp",
+      "reported_location_inferred": 11,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOUR LAMP IS NOW ON."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 11,
+          "previous_location": 10,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": 11,
+            "6": 14,
+            "7": 13,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 1,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 1
+          },
+          "moves": 8,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 14,
+      "command": "up",
+      "reported_location_inferred": 12,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU ARE IN AN AWKWARD SLOPING EAST/WEST CANYON."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 12,
+          "previous_location": 11,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": 11,
+            "6": 14,
+            "7": 13,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 1,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 1,
+            "12": 1
+          },
+          "moves": 9,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 15,
+      "command": "west",
+      "reported_location_inferred": 13,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU ARE IN A SPLENDID CHAMBER THIRTY FEET HIGH. THE WALLS ARE FROZEN RIVERS OF ORANGE STONE. AN AWKWARD CANYON AND A GOOD PASSAGE EXIT FROM EAST AND WEST SIDES OF THE CHAMBER.",
+          "A CHEERFUL LITTLE BIRD IS SITTING HERE SINGING."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 13,
+          "previous_location": 12,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": 11,
+            "6": 14,
+            "7": 13,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 1,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 1,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 10,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 16,
+      "command": "take bird",
+      "reported_location_inferred": 13,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "OK"
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 13,
+          "previous_location": 12,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": 11,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 1,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 1,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 10,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 17,
+      "command": "debris",
+      "reported_location_inferred": 11,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU'RE IN DEBRIS ROOM.",
+          "A THREE FOOT BLACK ROD WITH A RUSTY STAR ON AN END LIES NEARBY"
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 11,
+          "previous_location": 13,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": 11,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 1,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 11,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 18,
+      "command": "take rod",
+      "reported_location_inferred": 11,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "OK"
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 11,
+          "previous_location": 13,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 1,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 11,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 19,
+      "command": "xyzzy",
+      "reported_location_inferred": 33,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU'RE INSIDE BUILDING.",
+          "THERE IS FOOD HERE.",
+          "THERE IS A BOTTLE OF WATER HERE."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 11,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 2,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 12,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 20,
+      "command": "east",
+      "reported_location_inferred": 34,
+      "reported_score": 0,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 11,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 2,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 13,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 21,
+      "command": "up",
+      "reported_location_inferred": 15,
+      "reported_score": 0,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 11,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 2,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 14,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 22,
+      "command": "left",
+      "reported_location_inferred": 18,
+      "reported_score": 0,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 11,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 2,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 15,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 23,
+      "command": "take gold",
+      "reported_location_inferred": 18,
+      "reported_score": 0,
+      "reference": {
+        "ok": false,
+        "events": [
+          "That object is not here."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 11,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 2,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 15,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 24,
+      "command": "east",
+      "reported_location_inferred": 15,
+      "reported_score": 0,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 11,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 2,
+            "3": 2,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 16,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 25,
+      "command": "west",
+      "reported_location_inferred": 17,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU'RE AT END OF ROAD AGAIN."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 1,
+          "previous_location": 3,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 3,
+            "3": 2,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 17,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 26,
+      "command": "strike fissure",
+      "reported_location_inferred": 17,
+      "reported_score": 0,
+      "reference": {
+        "ok": false,
+        "events": [
+          "That object is not here."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 1,
+          "previous_location": 3,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 3,
+            "3": 2,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 17,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 27,
+      "command": "west",
+      "reported_location_inferred": 27,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU HAVE WALKED UP A HILL, STILL IN THE FOREST THE ROAD NOW SLOPES BACK DOWN THE OTHER SIDE OF THE HILL. THERE IS A BUILDING IN THE DISTANCE."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 2,
+          "previous_location": 1,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 3,
+            "2": 1,
+            "3": 2,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 18,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 28,
+      "command": "take diamonds",
+      "reported_location_inferred": 27,
+      "reported_score": 0,
+      "reference": {
+        "ok": false,
+        "events": [
+          "That object is not here."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 2,
+          "previous_location": 1,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 3,
+            "2": 1,
+            "3": 2,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 18,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 29,
+      "command": "east",
+      "reported_location_inferred": 17,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU'RE AT END OF ROAD AGAIN."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 1,
+          "previous_location": 2,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 2,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 19,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 30,
+      "command": "east",
+      "reported_location_inferred": 15,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU'RE INSIDE BUILDING.",
+          "THERE IS FOOD HERE.",
+          "THERE IS A BOTTLE OF WATER HERE."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 1,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 3,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 20,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 31,
+      "command": "y2",
+      "reported_location_inferred": 33,
+      "reported_score": 0,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 1,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 3,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 21,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 32,
+      "command": "down",
+      "reported_location_inferred": 39,
+      "reported_score": 0,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 1,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 3,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1
+          },
+          "moves": 22,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy"
+          ],
+          "rng_state": 1977,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 33,
+      "command": "plugh",
+      "reported_location_inferred": 3,
+      "reported_score": 0,
+      "reference": {
+        "ok": true,
+        "events": [
+          "A HOLLOW VOICE SAYS 'PLUGH'",
+          "YOU ARE IN A LARGE ROOM, WITH A PASSAGE TO THE SOUTH, A PASSAGE TO THE WEST, AND A WALL OF BROKEN ROCK TO THE EAST. THERE IS A LARGE 'Y2' ON A ROCK IN ROOMS CENTER."
+        ],
+        "randomDraws": [
+          0.1654
+        ],
+        "state": {
+          "location": 33,
+          "previous_location": 3,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 3,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 1
+          },
+          "moves": 23,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1654,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 34,
+      "command": "drop gold",
+      "reported_location_inferred": 3,
+      "reported_score": 20,
+      "reference": {
+        "ok": false,
+        "events": [
+          "That object is not here."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 33,
+          "previous_location": 3,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 3,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 1
+          },
+          "moves": 23,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1654,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 35,
+      "command": "drop diamonds",
+      "reported_location_inferred": 3,
+      "reported_score": 40,
+      "reference": {
+        "ok": false,
+        "events": [
+          "That object is not here."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 33,
+          "previous_location": 3,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 3,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 1
+          },
+          "moves": 23,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1654,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 36,
+      "command": "plugh",
+      "reported_location_inferred": 33,
+      "reported_score": 40,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU'RE INSIDE BUILDING.",
+          "THERE IS FOOD HERE.",
+          "THERE IS A BOTTLE OF WATER HERE."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 4,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 1
+          },
+          "moves": 24,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1654,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 37,
+      "command": "east",
+      "reported_location_inferred": 34,
+      "reported_score": 40,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 4,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 1
+          },
+          "moves": 25,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1654,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 38,
+      "command": "up",
+      "reported_location_inferred": 15,
+      "reported_score": 40,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 4,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 1
+          },
+          "moves": 26,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1654,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 39,
+      "command": "north",
+      "reported_location_inferred": 19,
+      "reported_score": 40,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": -1,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 4,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 1
+          },
+          "moves": 27,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1654,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 40,
+      "command": "drop bird",
+      "reported_location_inferred": 19,
+      "reported_score": 40,
+      "reference": {
+        "ok": true,
+        "events": [
+          "OK"
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 4,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 1
+          },
+          "moves": 27,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1654,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 41,
+      "command": "south",
+      "reported_location_inferred": 29,
+      "reported_score": 40,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 4,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 1
+          },
+          "moves": 28,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1654,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 42,
+      "command": "take jewelry",
+      "reported_location_inferred": 29,
+      "reported_score": 40,
+      "reference": {
+        "ok": false,
+        "events": [
+          "That object is not here."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 4,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 1
+          },
+          "moves": 28,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1654,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 43,
+      "command": "north",
+      "reported_location_inferred": 19,
+      "reported_score": 40,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 4,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 1
+          },
+          "moves": 29,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1654,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 44,
+      "command": "take bird",
+      "reported_location_inferred": 19,
+      "reported_score": 40,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THE BIRD WAS UNAFRAID WHEN YOU ENTERED, BUT AS YOU APPROACH IT BECOMES DISTURBED AND YOU CANNOT CATCH IT."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 4,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 1
+          },
+          "moves": 29,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1654,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 45,
+      "command": "up",
+      "reported_location_inferred": 15,
+      "reported_score": 40,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 4,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 1
+          },
+          "moves": 30,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1654,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 46,
+      "command": "y2",
+      "reported_location_inferred": 33,
+      "reported_score": 40,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 4,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 1
+          },
+          "moves": 31,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1654,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 47,
+      "command": "down",
+      "reported_location_inferred": 39,
+      "reported_score": 40,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 4,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 1
+          },
+          "moves": 32,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1654,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 48,
+      "command": "plugh",
+      "reported_location_inferred": 3,
+      "reported_score": 40,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU'RE AT Y2"
+        ],
+        "randomDraws": [
+          0.4871
+        ],
+        "state": {
+          "location": 33,
+          "previous_location": 3,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 4,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 2
+          },
+          "moves": 33,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 4871,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 49,
+      "command": "drop jewelry",
+      "reported_location_inferred": 3,
+      "reported_score": 60,
+      "reference": {
+        "ok": false,
+        "events": [
+          "That object is not here."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 33,
+          "previous_location": 3,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 4,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 2
+          },
+          "moves": 33,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 4871,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 50,
+      "command": "plugh",
+      "reported_location_inferred": 33,
+      "reported_score": 60,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU'RE INSIDE BUILDING.",
+          "A CHEERFUL LITTLE BIRD IS SITTING HERE SINGING.",
+          "THERE IS FOOD HERE.",
+          "THERE IS A BOTTLE OF WATER HERE."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 5,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 2
+          },
+          "moves": 34,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 4871,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 51,
+      "command": "east",
+      "reported_location_inferred": 34,
+      "reported_score": 60,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 5,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 2
+          },
+          "moves": 35,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 4871,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 52,
+      "command": "up",
+      "reported_location_inferred": 15,
+      "reported_score": 60,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 5,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 2
+          },
+          "moves": 36,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 4871,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 53,
+      "command": "north",
+      "reported_location_inferred": 19,
+      "reported_score": 60,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 4,
+            "2": 1,
+            "3": 5,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 2
+          },
+          "moves": 37,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 4871,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 54,
+      "command": "west",
+      "reported_location_inferred": 30,
+      "reported_score": 60,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU'RE AT END OF ROAD AGAIN."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 1,
+          "previous_location": 3,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 5,
+            "2": 1,
+            "3": 5,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 2
+          },
+          "moves": 38,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 4871,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 55,
+      "command": "take coins",
+      "reported_location_inferred": 30,
+      "reported_score": 60,
+      "reference": {
+        "ok": false,
+        "events": [
+          "That object is not here."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 1,
+          "previous_location": 3,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 5,
+            "2": 1,
+            "3": 5,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 2
+          },
+          "moves": 38,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 4871,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 56,
+      "command": "east",
+      "reported_location_inferred": 19,
+      "reported_score": 60,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU ARE INSIDE A BUILDING, A WELL HOUSE FOR A LARGE SPRING.",
+          "A CHEERFUL LITTLE BIRD IS SITTING HERE SINGING.",
+          "THERE IS FOOD HERE.",
+          "THERE IS A BOTTLE OF WATER HERE."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 1,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 5,
+            "2": 1,
+            "3": 6,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 2
+          },
+          "moves": 39,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 4871,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 57,
+      "command": "up",
+      "reported_location_inferred": 15,
+      "reported_score": 60,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 1,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 5,
+            "2": 1,
+            "3": 6,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 2
+          },
+          "moves": 40,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 4871,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 58,
+      "command": "y2",
+      "reported_location_inferred": 33,
+      "reported_score": 60,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 1,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 5,
+            "2": 1,
+            "3": 6,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 2
+          },
+          "moves": 41,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 4871,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 59,
+      "command": "down",
+      "reported_location_inferred": 39,
+      "reported_score": 60,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 1,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 5,
+            "2": 1,
+            "3": 6,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 2
+          },
+          "moves": 42,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 4871,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 60,
+      "command": "plugh",
+      "reported_location_inferred": 3,
+      "reported_score": 60,
+      "reference": {
+        "ok": true,
+        "events": [
+          "A HOLLOW VOICE SAYS 'PLUGH'",
+          "YOU'RE AT Y2"
+        ],
+        "randomDraws": [
+          0.2428
+        ],
+        "state": {
+          "location": 33,
+          "previous_location": 3,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 5,
+            "2": 1,
+            "3": 6,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 3
+          },
+          "moves": 43,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 2428,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 61,
+      "command": "drop coins",
+      "reported_location_inferred": 3,
+      "reported_score": 80,
+      "reference": {
+        "ok": false,
+        "events": [
+          "That object is not here."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 33,
+          "previous_location": 3,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 5,
+            "2": 1,
+            "3": 6,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 3
+          },
+          "moves": 43,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 2428,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 62,
+      "command": "plugh",
+      "reported_location_inferred": 33,
+      "reported_score": 80,
+      "reference": {
+        "ok": true,
+        "events": [
+          "YOU'RE INSIDE BUILDING.",
+          "A CHEERFUL LITTLE BIRD IS SITTING HERE SINGING.",
+          "THERE IS FOOD HERE.",
+          "THERE IS A BOTTLE OF WATER HERE."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 5,
+            "2": 1,
+            "3": 7,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 3
+          },
+          "moves": 44,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 2428,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 63,
+      "command": "south",
+      "reported_location_inferred": 28,
+      "reported_score": 80,
+      "reference": {
+        "ok": false,
+        "events": [
+          "THERE IS NO WAY TO GO THAT DIRECTION."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 5,
+            "2": 1,
+            "3": 7,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 3
+          },
+          "moves": 45,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 2428,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 64,
+      "command": "take silver",
+      "reported_location_inferred": 28,
+      "reported_score": 80,
+      "reference": {
+        "ok": false,
+        "events": [
+          "That object is not here."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 3,
+          "previous_location": 33,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 5,
+            "2": 1,
+            "3": 7,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 3
+          },
+          "moves": 45,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 2428,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 65,
+      "command": "plugh",
+      "reported_location_inferred": 3,
+      "reported_score": 80,
+      "reference": {
+        "ok": true,
+        "events": [
+          "A HOLLOW VOICE SAYS 'PLUGH'",
+          "YOU'RE AT Y2"
+        ],
+        "randomDraws": [
+          0.1125
+        ],
+        "state": {
+          "location": 33,
+          "previous_location": 3,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 5,
+            "2": 1,
+            "3": 7,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 4
+          },
+          "moves": 46,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1125,
+          "score": 0
+        }
+      }
+    },
+    {
+      "turn": 66,
+      "command": "drop silver",
+      "reported_location_inferred": 3,
+      "reported_score": 100,
+      "reference": {
+        "ok": false,
+        "events": [
+          "That object is not here."
+        ],
+        "randomDraws": [],
+        "state": {
+          "location": 33,
+          "previous_location": 3,
+          "placements": {
+            "1": -1,
+            "2": -1,
+            "3": 8,
+            "4": -1,
+            "5": -1,
+            "6": 14,
+            "7": 3,
+            "8": 9,
+            "9": 15,
+            "10": 18,
+            "11": 19,
+            "12": 17,
+            "13": 27,
+            "14": 28,
+            "15": 29,
+            "16": 30,
+            "17": 0,
+            "18": 0,
+            "19": 3,
+            "20": 3,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "properties": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 1,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0
+          },
+          "visits": {
+            "1": 5,
+            "2": 1,
+            "3": 7,
+            "4": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "33": 4
+          },
+          "moves": 46,
+          "status": "active",
+          "dwarf_phase": 0,
+          "dwarves": [
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            },
+            {
+              "location": 0,
+              "previous": 0,
+              "seen": false
+            }
+          ],
+          "known_words": [
+            "xyzzy",
+            "plugh"
+          ],
+          "rng_state": 1125,
+          "score": 0
+        }
+      }
+    }
+  ],
+  "final": {
+    "location": 33,
+    "previous_location": 3,
+    "placements": {
+      "1": -1,
+      "2": -1,
+      "3": 8,
+      "4": -1,
+      "5": -1,
+      "6": 14,
+      "7": 3,
+      "8": 9,
+      "9": 15,
+      "10": 18,
+      "11": 19,
+      "12": 17,
+      "13": 27,
+      "14": 28,
+      "15": 29,
+      "16": 30,
+      "17": 0,
+      "18": 0,
+      "19": 3,
+      "20": 3,
+      "21": 0,
+      "22": 0,
+      "23": 0
+    },
+    "properties": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 1,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 0,
+      "22": 0,
+      "23": 0
+    },
+    "visits": {
+      "1": 5,
+      "2": 1,
+      "3": 7,
+      "4": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1,
+      "10": 1,
+      "11": 2,
+      "12": 1,
+      "13": 1,
+      "33": 4
+    },
+    "moves": 46,
+    "status": "active",
+    "dwarf_phase": 0,
+    "dwarves": [
+      {
+        "location": 0,
+        "previous": 0,
+        "seen": false
+      },
+      {
+        "location": 0,
+        "previous": 0,
+        "seen": false
+      },
+      {
+        "location": 0,
+        "previous": 0,
+        "seen": false
+      }
+    ],
+    "known_words": [
+      "xyzzy",
+      "plugh"
+    ],
+    "rng_state": 1125,
+    "score": 0
+  }
+}
