@@ -7,14 +7,13 @@ This directory preserves standalone exploratory narrative research, including ex
 | Date | Record | Configuration | Principal observation |
 | --- | --- | --- | --- |
 | 2026-12-09 | [The Day the Sun Was Stolen](2026-12-09-vanilla-heroic-fantasy-session.md) | Free-form heroic fantasy, no prepared scenario, DXD, AGE, Prime library or dice; same-context GM and simulated Player | Audacious direct action, a revelation that enables a consequential choice, sacrifice and public consequences; largely successful outcomes and convenient resolutions. |
-
 | 2026-12-09 | [V0-01 — Alderwick](vanilla-heroic-fantasy-01.md) · [Analysis](vanilla-heroic-fantasy-01-analysis.md) | Separate conversation; neutral free-form heroic fantasy prompt, same-context simulated roles, no visible AGE or formal rules | 24 exchanges; coherent rescue/restoration, 11 inquiry/negotiation primary activities, 8 direct rescue/intervention, limited antagonist agency, actionable partial success and durable costs. |
 
 The original Sun session record is preserved in full, including exact stated GM and Player instructions, the authored dialogue, and the contemporaneous review. The transcript is 2,695 words including review, 208 lines, 15,542 bytes (UTF-8 with final newline), SHA-256 `06074f095bfbbe522a1315ec64af7e6ea1a1226cc785fd2d3b00407ad4e7e5f1`.
 
 ## Research interpretation
 
-The session demonstrates that a short, researcher-aware, free-form role simulation can realize a different category of experience from the recent Seal investigations. Information acquisition serves action: the antagonist's account and the dragon's explanation lead directly to a choice to sacrifice the jewel and restore sunlight to both valleys. The protagonist loses her inherited sword, gains public recognition and a dragon's regard, and faces political opposition. The public hearing and replacement sword remain unresolved, not completed accomplishments.
+The Sun session demonstrates that a short, researcher-aware, free-form role simulation can realize a different category of experience from the recent Seal investigations. Information acquisition serves action: the antagonist's account and the dragon's explanation lead directly to a choice to sacrifice the jewel and restore sunlight to both valleys. The protagonist loses her inherited sword, gains public recognition and a dragon's regard, and faces political opposition. The public hearing and replacement sword remain unresolved, not completed accomplishments.
 
 The observed contrast supports a useful distinction between conceptual/activity conservatism (what the GM imagines and lets the player do) and consequence/adjudication conservatism (how easily the protagonist succeeds, what costs endure, and whether outcomes are warranted). These are descriptive dimensions, not validated scales or new runtime features. The convenient griffin, rapid alliance, readily available magical solution, survival of principal characters and relatively easy political accommodation remain counterevidence to interpreting this as unqualified creative or dramatic excellence.
 
