@@ -35,6 +35,9 @@ class RoleHistoryTests(unittest.TestCase):
         self.assertEqual(p["history"], [])
         self.host = role_history.RoleHistory(self.cp, self.db)
         self.assertEqual(p, self.host.prepare("player", "one", p["visible"]))
+        self.assertEqual(self.host.receipt("player", "one", mythos.digest(p)), {"status": "pending"})
+        with self.assertRaises(ValueError):
+            self.host.receipt("gm", "one", mythos.digest(p))
         with self.assertRaises(ValueError):
             self.host.prepare("player", "one", {"tn": 7})
         with self.assertRaises(ValueError):
@@ -44,6 +47,9 @@ class RoleHistoryTests(unittest.TestCase):
         choice = {"choice": "PLAYER-PRIVATE", "roll": True}
         for _ in range(2):
             self.host.accept("player", "one", mythos.digest(p), choice)
+        self.host = role_history.RoleHistory(self.cp, self.db)
+        self.assertEqual(self.host.receipt("player", "one", mythos.digest(p)),
+                         {"status": "accepted", "response": choice})
         with self.assertRaises(ValueError):
             self.host.accept("player", "one", mythos.digest(p), {})
         g = self.send("gm", "two", {"intent": "accepted"}, {})
@@ -89,3 +95,27 @@ class RoleHistoryTests(unittest.TestCase):
             self.host.reconcile()
         with self.assertRaises(ValueError):
             self.host.prepare("player", "new", {})
+
+    def test_attach_exact_existing_checkpoint(self):
+        self.send("player", "one", {"tn": 13}, {"roll": True})
+        pair = self.root / "pair"
+        self.host.backup(pair)
+        cp = self.root / "restored.json"
+        cp.write_bytes((pair / "checkpoint.json").read_bytes())
+        restored = role_history.RoleHistory(cp, self.root / "restored.sqlite")
+        restored.fork(pair, existing_checkpoint=True)
+        self.assertEqual(restored.reconcile(), "settled")
+        self.assertEqual(len(restored.prepare("player", "next", {})["history"]), 1)
+        original_bytes = cp.read_bytes()
+        with self.assertRaises(FileExistsError):
+            restored.fork(pair, existing_checkpoint=True)
+        self.assertEqual(cp.read_bytes(), original_bytes)
+        # Different valid native revision must fail without deleting either source.
+        other = self.root / "different.json"
+        mythos.start("boothbay-expanded", other, 18)
+        before = other.read_bytes()
+        bad = self.root / "different.sqlite"
+        with self.assertRaisesRegex(ValueError, "existing checkpoint differs"):
+            role_history.RoleHistory(other, bad).fork(pair, existing_checkpoint=True)
+        self.assertEqual(other.read_bytes(), before)
+        self.assertFalse(bad.exists())
