@@ -328,7 +328,8 @@ def pc_objectives(state):
                                  "abandon": "abandoned", "achieve": "achieved"}[op]
             row["confirmation"] = event["confirmation"]
             if op == "achieve":
-                row["discovery"] = event["discovery"]
+                evidence = "fact" if "fact" in event else "discovery"
+                row[evidence] = event[evidence]
     return result
 
 
@@ -351,7 +352,7 @@ def record_pc_objective(state, request):
     if op in ("create", "revise"):
         fields.add("goal")
     if op == "achieve":
-        fields.add("discovery")
+        fields.add("fact" if "fact" in request else "discovery")
     if set(request) != fields:
         raise ValueError("invalid objective fields")
     ident = request["id"]
@@ -373,8 +374,15 @@ def record_pc_objective(state, request):
     if op == "revise" and normalize(request["goal"]) == normalize(old["goal"]):
         raise ValueError("unchanged objective")
     if op == "achieve":
-        # Bounded pilot: only an actual earned discovery can substantiate
-        # achievement. Other accomplishments can remain active or be
-        # abandoned; never infer objective completion from a successful Test.
-        if not isinstance(request["discovery"], str) or request["discovery"] not in state["discoveries"]:
+        if "fact" in request:
+            from age_runtime.mythos import gm_facts
+            # Trusted facilitator must review that the fact actually establishes
+            # completed accomplishment. Identity/knowledge are not a semantic test.
+            fact = request["fact"]
+            if (gm_facts.pc_unaware(state) or not isinstance(fact, str)
+                    or not any(f["id"] == fact and "pc" in f["known_by"]
+                               and "superseded_by" not in f
+                               for f in gm_facts.projection(state))):
+                raise ValueError("achievement requires current player-known GM fact")
+        elif not isinstance(request["discovery"], str) or request["discovery"] not in state["discoveries"]:
             raise ValueError("achievement requires earned discovery evidence")
