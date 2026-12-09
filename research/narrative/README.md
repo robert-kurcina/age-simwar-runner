@@ -2,6 +2,10 @@
 
 This directory preserves standalone exploratory narrative research, including experiments outside the AGE runtime. It is evidence, not active GM guidance, a scenario catalog, canonical setting material or a second development queue. The active sequencing authority remains [PLAN_NARRATIVE.md](../../PLAN_NARRATIVE.md); the author has put the current AGE experiment sequence on hold while examining Vanilla LLM behavior.
 
+## Influences and related research projects
+
+The author identifies [Dagon Basic](https://github.com/robert-kurcina/dagon-basic), [AIMythos](https://github.com/robert-kurcina/aimythos) and [AICCM](https://github.com/robert-kurcina/aiccm) as influences on AGE Narrative. See the [evolutionary assessment and source provenance](boothbay-r1/evolutionary-assessment.md) for their distinct contributions and research limitations. AIMythos is the explicitly identified predecessor; Dagon Basic provides a compact instruction-driven Horror reference, and AICCM contributes a source-constrained exploration and adjudication reference. AICCM's rebuilt configuration is undergoing separate research; future experiential findings are pending. The older AICCM probe below remains evidence of its original configuration only.
+
 ## Research records
 
 | Date | Record | Configuration | Principal observation |
@@ -9,6 +13,7 @@ This directory preserves standalone exploratory narrative research, including ex
 | 2026-12-09 | [The Day the Sun Was Stolen](2026-12-09-vanilla-heroic-fantasy-session.md) | Free-form heroic fantasy, no prepared scenario, DXD, AGE, Prime library or dice; same-context GM and simulated Player | Audacious direct action, a revelation that enables a consequential choice, sacrifice and public consequences; largely successful outcomes and convenient resolutions. |
 | 2026-12-09 | [V0-01 — Alderwick](vanilla-heroic-fantasy-01.md) · [Analysis](vanilla-heroic-fantasy-01-analysis.md) | Separate conversation; neutral free-form heroic fantasy prompt, same-context simulated roles, no visible AGE or formal rules | 24 exchanges; coherent rescue/restoration, 11 inquiry/negotiation primary activities, 8 direct rescue/intervention, limited antagonist agency, actionable partial success and durable costs. |
 | 2026-12-09 | [AICCM — constrained narrative comparator](2026-12-09-aiccm-experiential-probe.md) | External fixed graph, researcher-aware scripted player, deterministic test adapter; strict and in-memory reachability overlay | Original graph blocked after one move; repaired 15-input probe reached all seven nodes but cannot win. Distinguishes local transition validity from global playability, agency and dramatic quality. |
+| 2026-12-09 | [Boothbay R1 and Qwen predecessor evidence](boothbay-r1/README.md) · [Evolutionary assessment](boothbay-r1/evolutionary-assessment.md) | Human-selected Qwen menus versus same-context R1 simulated play with actual seeded Tests | Distinguishes creative affordances, consequence propagation and procedural fidelity; documents related repositories and pending AICCM research. |
 
 The original Sun session record is preserved in full, including exact stated GM and Player instructions, the authored dialogue, and the contemporaneous review. The transcript is 2,695 words including review, 208 lines, 15,542 bytes (UTF-8 with final newline), SHA-256 `06074f095bfbbe522a1315ec64af7e6ea1a1226cc785fd2d3b00407ad4e7e5f1`.
 
