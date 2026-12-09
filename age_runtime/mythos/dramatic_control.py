@@ -36,7 +36,7 @@ def _snapshot(checkpoint):
     state = mythos.read(Path(checkpoint))
     with admission.bind(state["scenario"]):
         mythos.verify(state)
-        _, rules = mythos.load(state["scenario"])
+        _, rules = mythos.effective_source(state)
     if "pacing" not in state:
         raise ValueError("native narrative pacing required")
     return state, rules, mythos.digest(state)

@@ -305,7 +305,7 @@ def inspect_checkpoint(path, **filters):
     """Read-only trusted runtime API; rebuild from verified JSON on demand."""
     from age_runtime.mythos import mythos
     state = mythos._verified_read(path)
-    _, rules = mythos.load(state["scenario"])
+    _, rules = mythos.effective_source(state)
     with closing(open_index(state, mythos.view(state, full_history=True),
                             mythos.digest(state), rules=rules)) as db:
         return {"revision": mythos.digest(state), "entries": retrieve(db, **filters)}

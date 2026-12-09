@@ -27,6 +27,12 @@ def load(sid):
     return _load_catalog(sid)
 
 
+def effective_source(state):
+    """Resolve committed prospective geography over the pinned base source."""
+    from age_runtime.mythos import spatial_extension
+    return spatial_extension.effective(state, *load(state["scenario"]))
+
+
 def _load_catalog(sid):
     matches = [(root, s) for root in (ROOT, ROOT.parent / "sarna-len")
                if (root / "campaign.json").is_file()
@@ -994,7 +1000,7 @@ def finish_activity(state, rules, action, a, success, reason=None, proposal=None
     return state
 
 def step(state, action, proposal=None, commitment=None):
-    _, rules = load(state["scenario"])
+    _, rules = effective_source(state)
     return _step(copy.deepcopy(state), rules, action, proposal, commitment)
 
 
@@ -1633,7 +1639,7 @@ def _apply_narrative(state, rules, request):
 
 def narrative_step(state, request):
     result = copy.deepcopy(state)
-    _, rules = load(result["scenario"])
+    _, rules = effective_source(result)
     _apply_narrative(result, rules, request)
     return result
 
@@ -1658,7 +1664,7 @@ def _apply_dialogue(state, rules, request):
 
 def dialogue_step(state, request):
     result = copy.deepcopy(state)
-    _, rules = load(result["scenario"])
+    _, rules = effective_source(result)
     _apply_dialogue(result, rules, request)
     return result
 
@@ -1670,6 +1676,11 @@ def _apply_establishment(state, rules, request):
         raise ValueError("resolve pending Morale Test first")
     if state["ending"]:
         raise ValueError("session ended; further establishment unavailable")
+    if isinstance(request, dict) and set(request) == {"spatial_extension"}:
+        from age_runtime.mythos import spatial_extension
+        spatial_extension.record(state, rules, request["spatial_extension"])
+        state["history"].append({"establish": copy.deepcopy(request)})
+        return
     if isinstance(request, dict) and set(request) == {"continuing_pressure"}:
         from age_runtime.mythos import continuing_pressure
         continuing_pressure.record(state, rules, request["continuing_pressure"])
@@ -1752,7 +1763,7 @@ def _apply_establishment(state, rules, request):
 
 def establish_step(state, request):
     result = copy.deepcopy(state)
-    _, rules = load(result["scenario"])
+    _, rules = effective_source(result)
     _apply_establishment(result, rules, request)
     return result
 
@@ -1762,7 +1773,7 @@ def batch_step(state, request):
     Constituent history entries retain existing replay and sequence semantics.
     No partial checkpoint is returned or saved on failure.
     """
-    _, rules = load(state["scenario"])
+    _, rules = effective_source(state)
     if not rules.get("narrative_batch") or state["ending"]:
         raise ValueError("narrative batch unavailable")
     if not isinstance(request, dict) or set(request) != {"operations"}:
@@ -1777,6 +1788,8 @@ def batch_step(state, request):
         if not isinstance(op, dict) or len(op) != 1:
             raise ValueError(f"invalid narrative operation {index}")
         try:
+            if isinstance(op.get("establish"), dict) and "spatial_extension" in op["establish"]:
+                raise ValueError("spatial extension requires standalone establishment")
             if (result["dxd"].get("activity", {}).get("status") == "asleep"
                     and ("establish" not in op or not establishment.independent_npc_operation(rules, op["establish"]))):
                 raise ValueError("sleep permits only independent NPC establishment in a narrative batch")
@@ -1806,7 +1819,7 @@ def routine_living_step(state, request):
             or not isinstance(request["steps"], list)
             or not 1 <= len(request["steps"]) <= 24):
         raise ValueError("invalid routine living request; acceptance and adequate provisions required")
-    _, rules = load(state["scenario"])
+    _, rules = effective_source(state)
     # Validate the whole request before any work; later real-world availability
     # changes are distinct from malformed instructions.
     for step in request["steps"]:
@@ -1945,7 +1958,7 @@ def time_skip_step(state, request):
             or type(request["accepted_wait"]) is not bool
             or request["accepted_wait"] != (request["mode"] == "waiting")):
         raise ValueError("invalid time-skip request; waiting requires explicit acceptance")
-    _, rules = load(state["scenario"])
+    _, rules = effective_source(state)
     if state["ending"] or state.get("pending_morale") or not state["dxd"].get("activity"):
         raise ValueError("time-skip unavailable")
     result = copy.deepcopy(state)
@@ -2054,7 +2067,8 @@ def verify(state):
     cursor = 0
     for entry in state["history"]:
         operation = copy.deepcopy(entry)
-        config = copy.deepcopy(rules)
+        from age_runtime.mythos import spatial_extension
+        _, config = spatial_extension.effective(replay, copy.deepcopy(story), copy.deepcopy(rules))
         if isinstance(operation, dict) and "establish" in operation:
             _apply_establishment(replay, config, operation["establish"])
             continue
@@ -2085,14 +2099,14 @@ def verify(state):
 
 
 def view(state, *, full_history=False):
-    _, rules = load(state["scenario"])
+    _, rules = effective_source(state)
     return projections.player_view(state, rules, options(state, rules),
                                    npc_available, digest, DEMEANORS,
                                    full_history=full_history)
 
 
 def gm_context(state, *, compact=False):
-    story, rules = load(state["scenario"])
+    story, rules = effective_source(state)
     legal = options(state, rules)
     packet = projections.referee_view(state, story, rules, legal,
                                       npc_available, digest, DEMEANORS,
