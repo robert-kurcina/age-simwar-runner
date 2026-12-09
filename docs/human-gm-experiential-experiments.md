@@ -2,13 +2,27 @@
 
 ## Scope and ownership
 
-Author directs this research thread back to the Glass Cannon-derived experiments. Use the existing [behavioral reference](human-gm-behavioral-reference.md) (47 selective observations) and [neutral sample audit](human-gm-neutral-sample-audit.md) (30 fixed 90-second windows from Time for Chaos S4 E7–16). The observations can overlap; raw tracks were not durably retained. No new paid caption retrieval, invented quotes, speaker attribution or frequency claims. The root `PLAN_NARRATIVE.md` continues to govern shared development priorities. This is a bounded research protocol and evidence record, not a second master roadmap or active GM prompt. Maintain independent research forks and review their results before proposing integration. Do not advance the root E1/HA.2 trajectory, change its plan rows, duplicate its experiments, or merge different fictional histories. Root high-audacity experiments are independent of these human-GM hypotheses.
+This Glass Cannon-derived protocol is retained as a research reference within the unified Narrative program. [PLAN_NARRATIVE.md](../PLAN_NARRATIVE.md) is the sole active development queue, including both root and Human GM/Semantic Primes research. Retain the [behavioral reference](human-gm-behavioral-reference.md) (47 selected observations) and [neutral sample audit](human-gm-neutral-sample-audit.md) (30 fixed 90-second windows from Time for Chaos S4 E7–16); these may overlap. No durable raw tracks, additional paid retrieval, invented quotes, speaker attribution or frequency claims. Preserve all original experimental arms, treatment-specific instructions, native pins and checkpoint histories; never merge fictional histories. Historical restrictions on separate workstream ownership below describe the original study design, not parallel active development instructions.
+
+## Unified development disposition
+
+Reviewed remote main `9deefb16baea3b4464b2f93dbe2199e75e9b14bc` (merged #843), `narrative-fidelity` `b8882251c76f0f05ad82636b2ca15ce5ce0185ac` and `narrative-human-gm` `a49bc33a9efd6d995358d0b7207a1a84a8467c1c`, common base `7341aad5875b23894ebced373b62ed2ac6e27e2f`. Remote branches diverged (24/28 ahead and 333 behind main respectively at review). Compared the 15 changed paths on the Human GM descendant against main and, for shared guidance/runtime, the common base:
+
+- Four fidelity reports and four regression modules have identical blobs.
+- Both Human GM reports retain all original lines; main adds archival scope notices.
+- The compact-history diagnostic additions in mythos.py are retained; main has subsequent native changes.
+- Chat gameplay and operations reference retain the branch's added guidance; GM playbook retains all added lines except Scene/Spotlight wording superseded by the later explicit Scene definition. The branch-local plan is superseded by the integrated main plan.
+- The fidelity branch's 13-path package was integrated in [v58](narrative-v58-fidelity-integration.md); #775 is closed and redundant. HGM.3 and subsequent HGM/EA work are recorded on main.
+
+Recommendation: retire both remote branches as active development references after author review; no literal merge, rebase or replay of their stale plan. Keep historical refs and experiment archives. The local worktree and any unpushed changes were not inspected; review local status/diffs before removing it. No branch deletion or worktree mutation authorized or performed. This is a content reconciliation, not a new runtime or CI qualification.
+
+Current development: ordinary close23 remains the bounded ChatGPT continuation while hosted inference is blocked. HGM.6/CO uses its already authorized distinct HA.3 close12 fork when transport and allowance qualify; HGM.4d follows actual independent play as practical. The evidence below is preserved as historical research, not a queue of repeated actions.
 
 Play the Pivoton autonomously, capture actor-visible intent before private GM material, commit actual AGE/DXD outcomes, then deliver full prose. Same-context authorship is exploratory, not independent human equivalence. Keep existing Primes, Oath, native rules, scope and resource consent. Human techniques are affordances, not compulsory moves. Do not import Call of Cthulhu's Sanity, Luck, pushed-roll or advancement rules. No new runtime component, catalog, character system, mandatory prompt stage or general mechanic. Evidence-based minimal changes may be proposed after the experiments, with author review.
 
 ## Research interpretation
 
-Use the [Narrative Research Findings Ledger](narrative-research-findings-ledger.md) for every retrospective and proposed architectural change. Identify relevant RF/RH/RR entries, compare actual outcomes against prior counterevidence, and state what changed or remains unchanged. Conservative GM behavior predates AGE; recurrence in AGE is not evidence that AGE caused it. Investigate specific mechanisms and durable creative impetus without silently reopening rejected explanations. Existing HGM scope and active research boundary remain unchanged; this is retrospective discipline, not an additional gameplay stage.
+Use the [Narrative Research Findings Ledger](narrative-research-findings-ledger.md) for every retrospective and proposed architectural change. Identify relevant RF/RH/RR entries, compare actual outcomes against prior counterevidence, and state what changed or remains unchanged. Conservative GM behavior predates AGE; recurrence in AGE is not evidence that AGE caused it. Investigate specific mechanisms and durable creative impetus without silently reopening rejected explanations. Apply this discipline to the unified research queue; it is not an additional gameplay stage.
 
 ## Adventure focus and objective realization — author clarification 2026-12-08
 
@@ -20,7 +34,9 @@ At the next distinct supported Adventure boundary, prospectively inspect two dis
 
 The fresh Unflooded opening remains the candidate; an explicitly reviewed unprimed reference can test sustained Adventure focus without awaiting another library expansion. Do not change root HA.3/CO sequence. Preserve native rules, ontology, earned outcomes and player ownership. No live treatment change or gameplay is claimed in this clarification.
 
-## Current research boundary
+## Historical research boundary (preserved evidence)
+
+The following entries record earlier checkpoints and next-step decisions at their original dates. They are superseded as active sequencing by the unified roadmap; do not repeat these experiments or treat their original workstream restrictions as current instructions.
 
 **Current execution boundary — [EA.1e S21 partial recovery and Scene transition](narrative-ea1e-unflooded-close21.md).** Preserve [EA.2c S20](narrative-ea2c-unflooded-s20-screening.md) and all separate histories. Ordinary A leaves secured grounded boat with scout, native 22min travel and 30min quiet Safety montage, Stress15→0 Fear1→0. Actual new Scene at Valley Market; inventor's unusual living plant repair medium, failed seated Engineer score11/effective TN13 DoF0; native P7/12, disclosed P5/12 omitted Emicted1, preserve error and outcome. Close21 12:25:56 XP110 HP16 BP4/Injury8 Stress0 Fear0 Weariness1 Favor0. Twelve operations, three packets, one Test and exact extracted replay. Partial, not transformative success: another apparatus prerequisite was poor experiential selection. Next directly qualify one source-compatible exceptional recovery capability or supported long time recovery, actual consent and effects, no repeat Medic, unsupported genetic Trait, arbitrary BP edit or additional repair/inquiry/logistics loop. Preserve failed cradle. Narrow versioned authority if necessary; then meaningful extraordinary PC participation. B coma and all earlier branches preserved. RC.1 offline still pending and independent; HGM.4d/6 and CO as in PLAN_NARRATIVE.md. No new RF, runtime, independent inference or corpus expansion.
 
