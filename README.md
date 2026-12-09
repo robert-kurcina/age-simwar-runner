@@ -2,6 +2,8 @@
 
 Play scenario-based games in a single ChatGPT conversation. ChatGPT presents the story and interprets your decisions; the bundled Python engine resolves actions and maintains authoritative game state.
 
+**Research and development:** AGE SimWar Runner is an experimental testbed. See [Narrative goals and research assessment](GOALS_NARRATIVE.md) for the original research objectives, current evidence of success, unresolved questions and knowledge sufficiency for each goal. The [master development plan](PLAN.md) and [active Narrative roadmap](PLAN_NARRATIVE.md) govern implementation and experimental sequencing.
+
 ## 1. Choose how to play
 
 | Method | Requirements |
