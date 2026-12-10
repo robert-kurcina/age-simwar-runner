@@ -1,0 +1,31 @@
+# Those We Trust — The annex
+
+2026-12-09. #890 merged at 048ce66386f8241814ebe1e1455e9d9627a6225a. Bounded same-context continuation of the [Pivoton-centered opening](2026-12-09-those-we-trust-pivoton-opening.md), under the #888 guard. Exact previous close reproduced. Same admitted profile, source b85b8e4888940a3f46bab529aeead36ba8defa6dff1d26338092ba0604edc57b, unchanged RNG stream. No new opening, clocks, profiles, source, runtime or alternative roll. Independent role transport remains unavailable in this chat.
+
+## Actual experience
+
+Martin waits for Mercer and obtains her admission of earlier adverse observations. She offers to show him the living material at the annex, with no guarantee of diagnosis or cure. Eleanor chooses to remain with her family and asks Martin to discover what he can. Martin accepts the opportunity. Ordinary waiting and travel are compressed; three existing native NPC travel operations establish Mercer's actual co-location (home, annex, clinic) solely for the Pivoton's lived encounter. No private NPC subplot or additional actor inference.
+
+At the annex, Mercer admits Martin to the treatment room. He observes a detached living mass exerting force on its steel-mesh cage and moving the rack. The partition's track is distorted. Source-compatible new local GM Fiat, not newly generated mass, remote control, a diagnosed causal mechanism or an approved combat profile. Retreat is available. The extraordinary observation has personal significance because of Eleanor's treatment, without proving that she will share Ruth's symptoms.
+
+| Boundary | Actual native result | Consequence |
+| --- | --- | --- |
+| Revelation | Shock/Amazement, POW, no Favor; dice1/3, effective DM−2, 2/TN7 DoF1, probability5/18 | Stress5, native Epistemic Shock award10 XP (Challenge minimum); no acute Delay, Fear or forced belief |
+| Voluntary intervention | INT/Engineer, Favor1, dice1/2/3 +4 =10/TN16 DoF1; probability3/8 | Partition jams, rack strikes Martin, resolved Injury3; containment fails, Challenge10 XP |
+| Withdrawal | Actual native move to Clinic with Mercer; certain 60s warning and question | No further Test, no guaranteed compliance, cure, specimen escape or containment. Mercer identifies Silas Vane as financier and controller of freight documents, not the ultimate source. |
+
+Martin deliberately attempts to preserve the specimen rather than destroy it, in hope that understanding it might help Eleanor. This is a consequential decision, not an obligation to attempt containment. The high difficulty is grounded in the distorted track and moving load within reach; the safe retreat alternative remains. After failure, Martin stops the attempt rather than rerolling and prioritizes his responsibility to Eleanor. He retains one Favor. The next opportunity is to return to his family with the actual account or pursue Vane. No new decision executed at close.
+
+## Verification and evidence
+
+Opening a8944c8557c7da658d6f11616367b5338316e4bc529415e5fc47ed31161dbd3c, closing cd162b3a6b6207e4da814a7678c408d8d030aad0cf1dd3c889c1ad54b26599de. Original opening verifier succeeds; 18 new operations, two Tests, three validated requests, eight public views replay exactly. History prefix, prior Test, source, relationships, incidental profiles and zero Event Clocks preserved. One actual household-to-medical Scene transition, second completed Spotlight. At 1931-02-09 18:21:25: Clinic, turn9, XP30, Favor1, Injury3/BP10 of13, HP16, Stress5, Ordered. Silas receives no new GM facts; Clara knows Mercer's home explanation, not the subsequent annex events. Native travel of Ada is relevant to this scene only. No separate simulated treatment or recovery. Reconstructed runtime with #889 patches, 13 relevant source blobs matched against current main, not a complete current-main checkout.
+
+Private archive `/AGE/AGE-those-we-trust-annex-continuation.zip`, 84,867 bytes, SHA256 `d05db1fc250183f8afcd9204753ff7690e422a84fd93bfe0a72819322a77030b`; 22 hashed members plus manifest; CRC and member hashes passed, Library upload succeeded using actual exported source reference. No independent download round-trip. Contains actual sequential dialogue, protocol, accepted operations, Test receipts, views, source ledger and executable verifier. Use `python verify.py /path/to/reconstructed-runtime /path/to/prior-opening`. Prior admission and source unchanged. Keep private evidence out of live Player context.
+
+## Assessment and disposition
+
+This is a stronger Pivoton-centered sequence than another ordinary interview. It has actual extraordinary personal discovery, a dangerous but optional intervention, meaningful failure, withdrawal and a new choice. No NPC profiles or precise Event Clocks added. Martin's Engineer is relevant to his practical means, not an automatic success. His hope for Eleanor motivates the decision without guaranteeing that preserving this specimen benefits her. The two failures remain; no contrived second rescue or deferred hidden success.
+
+Limitations: same-context authored participant choices and NPC consent, GM-authored local hazard, provisional semantic/physical plausibility of the mass moving the enclosure, difficulty and Injury judgments. The observed movement does not establish its detailed mechanics or the treatment's biological causality. Shock is justified by apprehending its autonomous force and implications, not by mere observation or confirmed prognosis. Arrival and ordinary local medical attention are compatible GM Fiat, not medical resolution. Earlier voluntary player choices remain; no independent model inference, human UAT, completed Adventure, comparative experiential-quality finding, or high-degree-success realization. The new evidence supports further play, not a new subsystem, moral vector, precise clock or mechanical audit.
+
+Next: preserve the failed containment as unresolved background, honor Martin's Injury and Eleanor's participation, and let the next actual choice move toward personally consequential adventure rather than another extended research/medical discussion. Compress routine care and travel when appropriate. HGM.6/HA.3 conditions and the broader hold remain unchanged.
