@@ -8,9 +8,20 @@ def capacities(attributes):
             "recovery_rate": max(1, 3 + attribute_dm(attributes["POW"])
                                  + attribute_dm(attributes["FOR"])) + attributes["SIZ"] // 5}
 
-def initial(attributes):
+BLOCK_RECOVERY = "block_v1"
+
+
+def initial(attributes, *, weariness_recovery=None):
+    if weariness_recovery not in (None, BLOCK_RECOVERY):
+        raise ValueError("unsupported Weariness recovery rules")
     return {"capacity": capacities(attributes), "fatigue": 0, "stress": 0,
-            "weariness": 0}
+            "weariness": 0,
+            **({"weariness_recovery": BLOCK_RECOVERY} if weariness_recovery == BLOCK_RECOVERY else {})}
+
+
+def waking_weariness_seconds(state):
+    """Keep legacy source-pinned hourly recovery; new rules use six-hour Blocks."""
+    return 21600 if state.get("weariness_recovery") == BLOCK_RECOVERY else 3600
 
 def degrees(state):
     c = state["capacity"]
@@ -47,13 +58,13 @@ def recover(state, minutes, *, safe=False, restful=False):
     state["fatigue"] = max(0, state["fatigue"] - fatigue)
     if safe:
         state["stress"] = max(state.get("min_stress", 0), state["stress"] - minutes // 10 * rr)
-    state["weariness"] = max(0, state["weariness"] - minutes // 60 * rr)
+    state["weariness"] = max(0, state["weariness"] - minutes // (waking_weariness_seconds(state) // 60) * rr)
 
 def recover_rest_overlap(state, before_seconds, after_seconds, *, safe=False):
     """Credit newly completed intervals of one continuous quiet/rest episode.
 
-    Uses the same minute Fatigue alternative and ten-minute Stress/hourly
-    Weariness Recovery Rate as detailed quiet/rest activity, without an
+    Uses the same minute Fatigue alternative, ten-minute Stress and
+    source-pinned waking Weariness cadence as detailed quiet/rest activity, without an
     awake clock. Caller owns monotonic elapsed episode accounting.
     """
     if (type(before_seconds) is not int or type(after_seconds) is not int
@@ -65,7 +76,7 @@ def recover_rest_overlap(state, before_seconds, after_seconds, *, safe=False):
     state["fatigue"] = max(0, state["fatigue"] - completed(60))
     if safe:
         state["stress"] = max(state.get("min_stress", 0), state["stress"] - completed(600) * rr)
-    state["weariness"] = max(0, state["weariness"] - completed(3600) * rr)
+    state["weariness"] = max(0, state["weariness"] - completed(waking_weariness_seconds(state)) * rr)
 
 
 def describe(state):
@@ -128,7 +139,8 @@ def advance_activity(state, clock, seconds, activity, *, safe=False, seed="", at
     """Advance one homogeneous interval; return actual seconds before forced sleep.
 
     Minute Fatigue recovery is the selected native alternative. Full quiet
-    rest uses Recovery Rate Weariness; low-energy activity uses one/hour.
+    rest uses Recovery Rate Weariness; low-energy activity uses one per
+    source-pinned waking recovery interval.
     Sleep recovery is handled at waking, not stacked with ordinary rest.
     """
     if type(seconds) is not int or seconds < 0 or activity not in ACTIVITIES:
@@ -144,6 +156,7 @@ def advance_activity(state, clock, seconds, activity, *, safe=False, seed="", at
     if clock["status"] != "awake":
         raise ValueError("character is asleep")
     rr = state["capacity"]["recovery_rate"]
+    weariness_unit = waking_weariness_seconds(state)
     remaining = seconds
     while remaining:
         awake = clock["awake_seconds"]
@@ -158,18 +171,23 @@ def advance_activity(state, clock, seconds, activity, *, safe=False, seed="", at
         quiet = activity in ("quiet", "rest", "low_energy", "restorative")
         weariness_rate = rr if activity in ("quiet", "rest") else 1
         # Preserve fractional progress only while the same recovery mode applies.
-        if clock["activity"] != activity:
+        previous = clock["activity"]
+        same_mode = (previous == activity or (
+            state.get("weariness_recovery") == BLOCK_RECOVERY and (
+                (previous in ("quiet", "rest") and activity in ("quiet", "rest"))
+                or (previous in ("low_energy", "restorative") and activity in ("low_energy", "restorative")))))
+        if not same_mode:
             clock["remainder"].pop("weariness", None)
         # Recovery can change either Degree and therefore the Sleep Limit.
         if quiet:
-            chunk = min(chunk, 3600 - clock["remainder"].get("weariness", 0))
+            chunk = min(chunk, weariness_unit - clock["remainder"].get("weariness", 0))
         if quiet and safe:
             chunk = min(chunk, 600 - clock["remainder"].get("stress", 0))
         if activity == "restorative":
             chunk = min(chunk, 3600 - clock["remainder"].get("restorative", 0))
         fatigue = _interval(clock, "fatigue", chunk, 60, quiet)
         stress = _interval(clock, "stress", chunk, 600, quiet and safe) * rr
-        weariness = _interval(clock, "weariness", chunk, 3600, quiet) * weariness_rate
+        weariness = _interval(clock, "weariness", chunk, weariness_unit, quiet) * weariness_rate
         restorative = _interval(clock, "restorative", chunk, 3600, activity == "restorative")
         for _ in range(restorative):
             n = clock.get("restorative_rolls", 0)
