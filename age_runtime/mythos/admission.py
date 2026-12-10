@@ -178,7 +178,8 @@ def admit(candidate):
     if (not isinstance(candidate, dict)
             or not {"version", "base", "opening"} <= set(candidate)
             or set(candidate) - {"version", "base", "opening", "generation",
-                                 "timed_clock_observation_policy", "player_inspiration"}
+                                 "timed_clock_observation_policy", "player_inspiration",
+                                 "recovery_scope_policy"}
             or type(candidate["version"]) is not int or candidate["version"] not in (1, 2)
             or len(canonical(candidate)) > MAX_CANDIDATE):
         raise ValueError("invalid bounded admission candidate")
@@ -204,6 +205,11 @@ def admit(candidate):
         if version != 2 or "player_inspiration" in rules:
             raise ValueError("invalid Inspiration admission")
         rules["player_inspiration"] = copy.deepcopy(candidate["player_inspiration"])
+    if "recovery_scope_policy" in candidate:
+        if (version != 2 or candidate["recovery_scope_policy"] != "independent_encounters_v1"
+                or "recovery_scope_policy" in rules):
+            raise ValueError("invalid reviewed recovery scope activation")
+        rules["recovery_scope_policy"] = candidate["recovery_scope_policy"]
     package = {"version": version, "base": base, "base_source": base_source,
                "story": story, "rules": rules}
     if version == 2:
