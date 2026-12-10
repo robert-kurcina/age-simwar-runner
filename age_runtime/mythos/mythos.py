@@ -315,6 +315,10 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
             or rules.get("resolution") != "dxd" or not rules.get("native_injury")
             or not rules.get("native_injury_lifecycle")):
         raise ValueError("invalid reviewed Bodypoint accounting")
+    if "weariness_recovery" in rules and (
+            rules["weariness_recovery"] != dxd_conditions.BLOCK_RECOVERY
+            or rules.get("resolution") != "dxd"):
+        raise ValueError("invalid reviewed Weariness recovery rules")
     latitude.validate(rules.get("opportunity_latitude", latitude.DEFAULT))
     if "recovery_scope_policy" in rules and (
             rules["recovery_scope_policy"] != "independent_encounters_v1"
@@ -492,7 +496,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
         state["dxd"] = {"attributes": derived["pc"]["attributes"], "body": derived["pc"],
                         "skills": copy.deepcopy(cfg["skills"]), "traits": copy.deepcopy(cfg.get("traits", {})),
                         "favor": cfg["favor"]["initial"], "tests": [], "inspirations": [], "memory_edits": [], "morale": dxd_morale.initial(),
-                        "concerns": dxd_conditions.initial(derived["pc"]["attributes"]),
+                        "concerns": dxd_conditions.initial(derived["pc"]["attributes"],
+                            weariness_recovery=rules.get("weariness_recovery")),
                         "inactive_major_attributes": {key: derived[key]["attributes"] for key in inactive_names},
                         "inactive_major_bodies": {key: derived[key] for key in inactive_names}}
         if cfg.get("pml_concern_adjustments"):
@@ -539,7 +544,8 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
                 profile["skills"] = copy.deepcopy(state["character_profiles"][nid]["proficiencies"]["skills"])
                 profile["dxd_traits"] = copy.deepcopy(state["character_profiles"][nid]["proficiencies"]["traits"])
             if rules.get("interpersonal_duress"):
-                profile["concerns"] = dxd_conditions.initial(profile["dxd_attributes"])
+                profile["concerns"] = dxd_conditions.initial(profile["dxd_attributes"],
+                    weariness_recovery=rules.get("weariness_recovery"))
                 profile["concerns"]["capacity"]["resilience"] += profile.get("skills", {}).get("Grit", 0)
                 if rules.get("intrinsic_psychology"):
                     dxd_psychology.initialize_intrinsic(profile["concerns"], profile["dxd_traits"])
