@@ -64,7 +64,7 @@ def select(state, rules, *, seed, axis, actor, ordinal, target=None, value=None,
     """
     if (type(seed) is not int or type(ordinal) is not int or not isinstance(axis, str)
             or axis not in DECK or not isinstance(actor, str)
-            or state["ending"] or state.get("pending_morale")):
+            or state["ending"] or (state.get("pending_morale") or state.get("pending_inspiration"))):
         raise ValueError("invalid character prime address")
     if actor != "pc" and not establishment.present_npc(state, rules, actor, mythos.npc_available):
         raise ValueError("character prime requires a present available actor")

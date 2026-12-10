@@ -55,7 +55,7 @@ def resolve(state, rules, action, digest):
     hook = (dxd_commitment.effective_demeanor(state, action.get("npc"), action) if rules.get("demeanor") and spec["attribute"] == "PRE"
             else 1 if spec.get("relationship_bonus") and state["relationships"][spec["relationship_bonus"]] >= 1 else 0)
     cue = spec.get("inspiration")
-    inspiration_dm = dxd_inspiration.applicable_dm(pc["inspirations"], [cue["tag"]] if cue else [])
+    inspiration_dm = dxd_inspiration.applicable_dm(pc["inspirations"], ([cue["tag"]] if cue else []) + action.get("inspiration_tags", []))
     policy = cfg["favor"]
     emicted = dxd.emicted_favor(available=pc["favor"], maximum=policy["maximum"],
                                  enabled=policy.get("emicted", False))
@@ -140,7 +140,7 @@ def resolve(state, rules, action, digest):
     first = (dxd.opposed if interaction == "pivotal" else dxd.test)(digest(seed_parts), **args)
     result = first
     inspired = None
-    if (interaction != "pivotal" and not first["passed"] and cue and cfg.get("inspiration", {}).get("enabled")
+    if (interaction != "pivotal" and not first["passed"] and cue and not rules.get("player_inspiration") and cfg.get("inspiration", {}).get("enabled")
             and dxd_inspiration.eligible(chance, turn=state["turn"],
                 last_turn=pc["inspirations"][-1]["turn"] if pc["inspirations"] else None,
                 consequence=cue["consequence"], maximum=policy["maximum"],
@@ -153,7 +153,10 @@ def resolve(state, rules, action, digest):
         result = dxd.test(digest(seed_parts + ["inspiration"]), **retry)
         dxd_conditions.add(pc["concerns"], weariness=1)
     affinity_cost = dxd_zed.commit_affinity(pc, spec) if affinity else None
-    dxd_context.record(state, emotional_triggers, result)
+    if action.get("offer_inspiration") and not result["passed"]:
+        action["deferred_emotional_triggers"] = emotional_triggers
+    else:
+        dxd_context.record(state, emotional_triggers, result)
     drama_context = {}
     if "drama" in pc:
         from age_runtime.mythos import pacing

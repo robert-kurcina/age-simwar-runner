@@ -151,6 +151,12 @@ def player_view(state, rules, legal, npc_available, digest, demeanor_labels, *, 
         scene_view["pending_test"] = {"kind":"morale", "attribute":spec["attribute"],
                                       "maximum":dice_allocation.limits(state, rules, spec)}
 
+    if state.get("pending_inspiration"):
+        from age_runtime.mythos import player_inspiration
+        scene_view["pending_test"] = player_inspiration.projection(state)
+    if rules.get("player_inspiration"):
+        scene_view["inspiration_memories"] = [dict(id=i["tag"], memory=i["memory"], basis=i["basis"])
+                                               for i in state["dxd"]["inspirations"] if i["source"] == "player"]
     if "drama" in state["dxd"]:
         from age_runtime.core import dxd_drama
         pool = state["dxd"]["drama"]

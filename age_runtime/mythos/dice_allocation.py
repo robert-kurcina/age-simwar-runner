@@ -52,7 +52,7 @@ def validate(state, rules, spec, choice):
 def projection(state, rules, legal, npc_available):
     """Resource limits for actual authorized methods, not hidden consequences."""
     if (not (rules.get("player_dice_allocation") or dxd_zed.enabled(state["dxd"])) or state["ending"]
-            or state.get("pending_morale")):
+            or (state.get("pending_morale") or state.get("pending_inspiration"))):
         return []
     from age_runtime.mythos import proposals, beats
     result = []
