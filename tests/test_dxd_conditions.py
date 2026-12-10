@@ -189,3 +189,30 @@ class DXDBlockRecoveryTests(unittest.TestCase):
         c.add(state, weariness=10)
         c.recover(state, 60, restful=True)
         self.assertEqual(state["weariness"], 6)
+
+
+    def test_admission_pins_pc_and_npc_recovery_without_rebinding(self):
+        import tempfile
+        from unittest.mock import patch
+        from age_runtime.mythos import admission, mythos
+        candidate = {"version": 2, "base": "those-we-trust-dxd-trial",
+                     "opening": "A fresh Adventure."}
+        with tempfile.TemporaryDirectory() as directory, patch.dict(
+                "os.environ", {"AGE_ADMITTED_SCENARIOS": directory}):
+            old = mythos.initial(admission.admit(candidate), 11)
+            new = mythos.initial(admission.admit(dict(candidate,
+                                 weariness_recovery=c.BLOCK_RECOVERY)), 11)
+            self.assertNotEqual(old["source"], new["source"])
+            self.assertNotIn("weariness_recovery", old["dxd"]["concerns"])
+            self.assertEqual(new["dxd"]["concerns"]["weariness_recovery"], c.BLOCK_RECOVERY)
+            npc_concerns = [npc["concerns"] for npc in new["npcs"].values() if "concerns" in npc]
+            self.assertTrue(npc_concerns)
+            for concerns in npc_concerns:
+                self.assertEqual(concerns["weariness_recovery"], c.BLOCK_RECOVERY)
+            for state in (old, new):
+                mythos.verify(state)
+            for invalid in (None, True, "unknown"):
+                with self.assertRaisesRegex(ValueError, "invalid reviewed Weariness recovery activation"):
+                    admission.admit(dict(candidate, weariness_recovery=invalid))
+            with self.assertRaisesRegex(ValueError, "invalid reviewed Weariness recovery activation"):
+                admission.admit(dict(candidate, version=1, weariness_recovery=c.BLOCK_RECOVERY))
