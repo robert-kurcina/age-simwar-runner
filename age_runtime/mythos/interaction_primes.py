@@ -93,7 +93,7 @@ class InteractionPrimes:
             raise ValueError("invalid host interaction prime address")
         self._path = Path(checkpoint)
         state, rules, self._revision = dramatic_control._snapshot(self._path)
-        if state["ending"] or state.get("pending_morale"):
+        if state["ending"] or (state.get("pending_morale") or state.get("pending_inspiration")):
             raise ValueError("interaction unavailable")
         if any(a != "pc" and not establishment.present_npc(state, rules, a, mythos.npc_available)
                for a in participants):

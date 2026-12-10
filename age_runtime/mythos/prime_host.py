@@ -81,7 +81,7 @@ def provision(checkpoint, sidecar, library_path, pin, *, allow_mid_session=False
     state, rules, revision = native._snapshot(checkpoint)
     profile=_profile(state)
     if profile is generic:
-        if (state["ending"] or state.get("pending_morale")
+        if (state["ending"] or (state.get("pending_morale") or state.get("pending_inspiration"))
                 or state["pacing"]["current"] is not None
                 or (state["history"] and not allow_mid_session)):
             raise ValueError("quiescent opening or explicit mid-session Prime admission required")
@@ -148,7 +148,7 @@ def synchronize(checkpoint, sidecar):
 def reserve(checkpoint, sidecar, owner, exchange):
     """Host-only. One stable exchange address per owner, native revision bound."""
     state,rules,revision,session,row,_ = _verified(checkpoint,sidecar)
-    if state["ending"] or state.get("pending_morale"):
+    if state["ending"] or (state.get("pending_morale") or state.get("pending_inspiration")):
         raise ValueError("native narrative unavailable")
     if owner not in (*_actors(state), SCENARIO):
         raise ValueError("unknown pilot owner")

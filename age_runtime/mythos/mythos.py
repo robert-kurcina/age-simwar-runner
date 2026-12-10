@@ -305,6 +305,8 @@ def initial(sid, seed, opportunity_latitude=None):
 def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
     from age_runtime.mythos import vocal_delivery
     vocal_delivery.validate_story(story)
+    from age_runtime.mythos import player_inspiration
+    player_inspiration.validate_policy(rules)
     from age_runtime.mythos import crucible_drives
     crucible_drives.validate(rules)
     from age_runtime.mythos import npc_response
@@ -640,7 +642,7 @@ def spatial_options(state, rules, candidates):
     return result
 
 def options(state, rules):
-    if state.get("pending_morale"):
+    if (state.get("pending_morale") or state.get("pending_inspiration")):
         return []
     if state["ending"]:
         return []
@@ -953,7 +955,7 @@ def activity_segment(state, rules, seconds, mode, *, safe=False, interruptible=F
             break
         # Abstract quiet intervals stop at native compulsory restrictions,
         # not at irrelevant changes to authored choice IDs.
-        if abstract and (state.get("pending_morale") or fear_behavior.constrained(state, rules)):
+        if abstract and ((state.get("pending_morale") or state.get("pending_inspiration")) or fear_behavior.constrained(state, rules)):
             reason = "compulsory_interruption"
             break
         # Only reviewed, actually observed timed resolutions interrupt awake
@@ -1005,7 +1007,7 @@ def step(state, action, proposal=None, commitment=None):
 
 
 def _step(state, rules, action, proposal=None, commitment=None):
-    if state.get("pending_morale"):
+    if (state.get("pending_morale") or state.get("pending_inspiration")):
         raise ValueError("resolve pending Morale Test first")
     if state["ending"]:
         raise ValueError("session ended; further gameplay unavailable")
@@ -1459,7 +1461,7 @@ def apply_memory(state, event, memory):
     Only the latest Turn's already-triggered Inspiration is eligible.
     Wording is untrusted narrative input, not a source of new facts.
     """
-    if state.get("pending_morale"):
+    if (state.get("pending_morale") or state.get("pending_inspiration")):
         raise ValueError("resolve pending Morale Test first")
     if state["ending"]:
         raise ValueError("session ended; memory editing unavailable")
@@ -1492,7 +1494,7 @@ def _abstract_elapsed(state, rules, request):
         raise ValueError("invalid abstract elapsed request")
     pc = state["dxd"]
     clock = pc.get("activity")
-    if (state["ending"] or state.get("pending_morale") or not clock
+    if (state["ending"] or (state.get("pending_morale") or state.get("pending_inspiration")) or not clock
             or not rules.get("bounded_waiting") or "pacing" not in state
             or pacing.current(state) is not None
             or clock["status"] == "asleep" or dxd_hitpoints.incapacitated(pc)
@@ -1532,7 +1534,7 @@ def _sleep_at_refuge(state, rules, request):
             or not rules.get("narrative_establishment") or not rules.get("activity")
             or not state["dxd"].get("activity")
             or state["dxd"]["activity"]["status"] != "awake"
-            or state["ending"] or state.get("pending_morale")
+            or state["ending"] or (state.get("pending_morale") or state.get("pending_inspiration"))
             or dxd_hitpoints.incapacitated(state["dxd"])
             or fear_behavior.constrained(state, rules)
             or state["location"] == rules["activity"]["sleep_location"]):
@@ -1557,6 +1559,11 @@ def _sleep_at_refuge(state, rules, request):
 
 
 def _apply_narrative(state, rules, request):
+    if state.get("pending_inspiration"):
+        from age_runtime.mythos import player_inspiration
+        player_inspiration.finish(state, rules, request, digest, ending_projection)
+        state["history"].append({"narrative": copy.deepcopy(request)})
+        return
     if state.get("pending_morale"):
         if not isinstance(request, dict) or set(request) != {"kind", "dice"} or request["kind"] != "resolve_morale":
             raise ValueError("resolve pending Morale Test first")
@@ -1652,6 +1659,8 @@ def narrative(path, request, revision):
     return _commit(path, revision, narrative_step, request)
 
 def _apply_dialogue(state, rules, request):
+    if state.get("pending_inspiration"):
+        raise ValueError("resolve pending Inspiration Test first")
     blocker = epistemic.pc_dialogue_blocker(state, rules)
     if blocker:
         raise ValueError(blocker)
@@ -1672,7 +1681,7 @@ def dialogue(path, request, revision):
     return _commit(path, revision, dialogue_step, request)
 
 def _apply_establishment(state, rules, request):
-    if state.get("pending_morale"):
+    if (state.get("pending_morale") or state.get("pending_inspiration")):
         raise ValueError("resolve pending Morale Test first")
     if state["ending"]:
         raise ValueError("session ended; further establishment unavailable")
@@ -1839,7 +1848,7 @@ def routine_living_step(state, request):
             valid = False
         if not valid:
             raise ValueError("invalid routine step")
-    if (state["ending"] or state.get("pending_morale") or "pacing" not in state
+    if (state["ending"] or (state.get("pending_morale") or state.get("pending_inspiration")) or "pacing" not in state
             or pacing.current(state) is not None or not state["dxd"].get("activity")
             or not rules.get("bounded_waiting")):
         raise ValueError("routine living unavailable")
@@ -1850,7 +1859,7 @@ def routine_living_step(state, request):
     reason = "completed"
     for step in request["steps"]:
         pc = result["dxd"]
-        if (result["ending"] or result.get("pending_morale")
+        if (result["ending"] or (result.get("pending_morale") or result.get("pending_inspiration"))
                 or dxd_hitpoints.incapacitated(pc)
                 or fear_behavior.constrained(result, rules)):
             reason = "native_restriction"
@@ -1909,7 +1918,7 @@ def routine_living_step(state, request):
         if result["ending"]:
             reason = "terminal"
             break
-        if result.get("pending_morale"):
+        if (result.get("pending_morale") or result.get("pending_inspiration")):
             reason = "pending_decision"
             break
         if result["last_result"].get("interrupted") or not result["last_result"]["success"]:
@@ -1959,7 +1968,7 @@ def time_skip_step(state, request):
             or request["accepted_wait"] != (request["mode"] == "waiting")):
         raise ValueError("invalid time-skip request; waiting requires explicit acceptance")
     _, rules = effective_source(state)
-    if state["ending"] or state.get("pending_morale") or not state["dxd"].get("activity"):
+    if state["ending"] or (state.get("pending_morale") or state.get("pending_inspiration")) or not state["dxd"].get("activity"):
         raise ValueError("time-skip unavailable")
     result = copy.deepcopy(state)
     mode = request["mode"]
@@ -2005,7 +2014,7 @@ def time_skip_step(state, request):
         if result["ending"]:
             reason = "terminal"
             break
-        if result.get("pending_morale"):
+        if (result.get("pending_morale") or result.get("pending_inspiration")):
             reason = "pending_decision"
             break
         if result["last_result"].get("interrupted") or not result["last_result"]["success"]:
@@ -2090,7 +2099,7 @@ def verify(state):
             replay = _step(replay, config, proposal["action"], proposal)
         else:
             replay = _step(replay, config, operation)
-        while not replay.get("pending_morale") and cursor < len(edits) and edits[cursor]["turn"] == replay["turn"]:
+        while not (replay.get("pending_morale") or replay.get("pending_inspiration")) and cursor < len(edits) and edits[cursor]["turn"] == replay["turn"]:
             e = edits[cursor]
             apply_memory(replay, e["event"], e["memory"])
             cursor += 1
@@ -2305,6 +2314,14 @@ def gm_context(state, *, compact=False):
             "identify missing native authority explicitly; the ordinary Damage arithmetic helper is not a gameplay operation. "
             "Inspect actual result and interruptions; see GM protocol."
         )
+    if rules.get("player_inspiration"):
+        packet["referee"]["player_inspiration_authority"] = (
+            "Opt-in single-session generic unopposed Test pilot. On pending_test kind inspiration, "
+            "show the initial failure; ask Player to decline or provide a relevant flashback. "
+            "Submit resolve_inspiration with accepted=false, or accepted=true, memory and basis "
+            "after GM review. No other action, awards, time or narration of final consequences until resolved. "
+            "For a later genuinely similar Test, use inspiration_cues [{id,basis}] with recorded memory ID; "
+            "GM reviews relevance and actual Player use. No automatic new Flashback.")
     if rules.get("narrative_establishment") and not state["ending"]:
         if rules.get("npc_travel"):
             packet["referee"]["reviewed_npc_route_authority"] = (

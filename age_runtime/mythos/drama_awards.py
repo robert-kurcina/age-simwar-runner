@@ -6,7 +6,7 @@ from age_runtime.mythos import pacing
 def candidates(state):
     pc = state["dxd"]
     pool = pc.get("drama")
-    if pool is None or state["ending"] or state.get("pending_morale"):
+    if pool is None or state["ending"] or (state.get("pending_morale") or state.get("pending_inspiration")):
         return []
     focus = pacing.current(state)
     scene = pacing.scene_instance(state)
@@ -65,7 +65,7 @@ def circumstance_candidates(state, rules):
     """
     from age_runtime.mythos import pc_leverage
     pool = state["dxd"].get("drama")
-    if not pool or state["ending"] or state.get("pending_morale"):
+    if not pool or state["ending"] or (state.get("pending_morale") or state.get("pending_inspiration")):
         return []
     focus = pacing.current(state)
     scene = pacing.scene_instance(state)

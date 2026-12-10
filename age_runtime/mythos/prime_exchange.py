@@ -54,7 +54,7 @@ def prepare(checkpoint, sidecar, messages, *, exchange, participants=(), treatme
     baseline=copy.deepcopy(messages)
     lib.canonical(baseline)
     state,rules,revision,session,binding,_=host._verified(checkpoint,sidecar)
-    if state["ending"] or state.get("pending_morale"):
+    if state["ending"] or (state.get("pending_morale") or state.get("pending_inspiration")):
         raise ValueError("native narrative unavailable")
     if any(a not in host._actors(state) for a in participants):
         raise ValueError("unknown reviewed Prime participant")

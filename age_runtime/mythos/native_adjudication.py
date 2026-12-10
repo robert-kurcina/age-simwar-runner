@@ -115,7 +115,7 @@ def _apply_effects(state, value, action_id):
 def validate(state, rules, request):
     required = {"kind", "fact", "basis", "seconds", "resolution", "stakes"}
     if (not isinstance(request, dict) or not required <= set(request)
-            or set(request) - required - {"test", "morale", "dice", "on_success", "on_failure", "exposure", "strain", "epistemic_shock", "ad_hoc_hook", "activity_receipt"}
+            or set(request) - required - {"test", "morale", "dice", "on_success", "on_failure", "exposure", "strain", "epistemic_shock", "ad_hoc_hook", "activity_receipt", "inspiration_cues"}
             or request["kind"] != "native_adjudication"
             or ("activity_receipt" in request and request["activity_receipt"] != "v1")
             or not _text(request["basis"]) or not _text(request["stakes"])
@@ -155,7 +155,7 @@ def validate(state, rules, request):
     mode = request["resolution"]
     extra = set(request) - required - {"strain", "epistemic_shock", "activity_receipt"}
     if mode == "test":
-        if "test" not in extra or extra - {"test", "dice", "on_success", "on_failure", "ad_hoc_hook"}:
+        if "test" not in extra or extra - {"test", "dice", "on_success", "on_failure", "ad_hoc_hook", "inspiration_cues"}:
             raise ValueError("invalid native Test fields")
         spec = request["test"]
         if (not isinstance(spec, dict)
@@ -170,6 +170,8 @@ def validate(state, rules, request):
                 or ("traits" in spec and (not isinstance(spec["traits"], list)
                     or any(not isinstance(t, str) or t not in pc["traits"] for t in spec["traits"])))):
             raise ValueError("invalid native Test specification")
+        from age_runtime.mythos import player_inspiration
+        player_inspiration.tags(state, rules, spec, request)
         dxd_modifiers.gather(pc["attributes"], pc["skills"], pc["traits"], spec)
         if "ad_hoc_hook" in request:
             hooks.reviewed_ad_hoc(state, rules, spec, request["ad_hoc_hook"])
@@ -245,8 +247,15 @@ def execute(state, rules, request, activity_segment, resolve, ending_projection)
                 action["test"]["morale_event"] = action_id
             # Resource eligibility may change during the action. Reject the
             # transition rather than silently reduce an accepted allocation.
+            from age_runtime.mythos import player_inspiration
+            if mode == "test":
+                action["inspiration_tags"] = player_inspiration.tags(state, rules, spec, request)
+                action["offer_inspiration"] = player_inspiration.eligible(state, rules, spec)
             passed = resolve(state, rules, action)
             result = pc["tests"][-1]["result"]
+            if action.get("offer_inspiration") and not passed:
+                player_inspiration.defer(state, request, action, elapsed, strain)
+                return
             if selected_hook is not None:
                 hooks.record_voluntary(state, action, rules)
             if mode == "morale":
