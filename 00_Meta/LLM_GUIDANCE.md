@@ -9,3 +9,11 @@
 - Report test execution status accurately and distinguish assumptions from verified facts.
 
 - Merge routine and breaking-change PRs only after successful verification and applicable branch protections, within this repository's authorization; hold unverified changes. Never bypass required checks.
+
+## Narrative research drift guard
+
+For Narrative development, read [the controlling plan](../PLAN_NARRATIVE.md#controlling-pivoton-centrality-and-drift-guard--2026-12-09) and [Pivoton centrality](NARRATIVE_GM.md#pivoton-centrality-and-variable-narrative-resolution). The product is an exceptional Pivoton-centered Adventure, not exhaustive world simulation. This scope does not change Strategic or deferred Grand Tactical goals.
+
+Before opening a new work item, implementing a feature, or continuing a merged PR chain, identify the actual Player-facing deficiency or active hypothesis, the evidence that warrants work, and the smallest sufficient change. Name the next meaningful Pivoton experience that the work enables; a demonstrated authority defect may instead name the concrete incorrect outcome or exposure it prevents. Compare with simpler GM Fiat, abstraction or existing supported authority first. If only simulation completeness, coverage, more NPC activity or more bookkeeping improves, defer the work. Do not turn a local defect into a general subsystem qualification by default.
+
+Review the proposed increment against the plan before submission: what material experiential or authority problem was resolved, what evidence supports that claim, what scope was deliberately omitted, and what remains unqualified? Keep this concise in the PR or existing research record. If the actual result does not warrant the proposed next task, revise or stop rather than preserve momentum. No additional mandatory model call, scoring system or audit document. Do not overwrite frozen controls, historical evidence or actual committed outcomes. The active plan, not historical research suggestions, governs the next increment.
