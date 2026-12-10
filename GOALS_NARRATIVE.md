@@ -122,7 +122,7 @@ These are qualitative reviewer judgments, not measured probabilities. No goal is
 
 **What remains / do we know enough?** We know how to represent independent events and motives within supported authority. We do not yet know how to sustain consequential emergence that keeps the Pivoton pivotal without scripted outcomes or excessive offscreen simulation.
 
-**Next evidence and acceptance:** Follow fertile premises, independent actors and player choices through actual extended Stories; compare opportunity, response and payoff after Revelations. Distinguish creative independence from process-level independent inference; no requirement for an agent per NPC.
+**Next evidence and acceptance:** Follow fertile premises, independent actors and player choices through actual extended Stories; compare opportunity, response and payoff after Revelations. The Pivoton is the principal narrative subject. Resolve Major NPC activity selectively, normally by off-scene GM Fiat; represent Minor NPCs incidentally or in aggregate, promoting only when continuing dramatic significance warrants. Use exact timing and independent inference only when materially useful to the Adventure. Distinguish creative independence from process-level independent inference; no requirement for an agent per NPC. See the [controlling plan](PLAN_NARRATIVE.md#controlling-pivoton-centrality-and-drift-guard--2026-12-09).
 
 ### 5. Active augmentation
 
