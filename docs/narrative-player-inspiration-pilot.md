@@ -20,3 +20,6 @@ Next prospective facilitator delivery: verify actual offers, Player-owned flashb
 ## Actual exploratory facilitation
 
 [Demonstration S2](../research/narrative/2026-12-09-va2-demonstration-spotlight2.md) now exercises the eligible post-failure offer in fresh sequential same-context play: 14/TN16 → voluntary Player Flashback → 20/TN16, Favor paid once, +1 Weariness, Drama award1, persistent memory player:6 and witnessed accomplishment. Exact state/packet replay; actual later similar Cue and independent Player uptake still unqualified. Preserve original annex checkpoint and current fresh close; do not manufacture failures or similarity to demonstrate a Cue. No additional implementation required by this result.
+
+
+[Demonstration S3](../research/narrative/2026-12-09-va2-demonstration-spotlight3.md) verifies actual voluntary use of the earned Drama in a later distinct Scene (Shock/Horrifying8/TN7), then voluntary Favor1 on Narrative Combat STR14/TN7 DoS1. The prior Flashback is retained but not applicable to these POW/STR actions. Later genuinely similar Cue remains mechanically tested, not yet observed in experiential play. Do not force a Cue to qualify coverage.
