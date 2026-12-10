@@ -452,7 +452,7 @@ def referee_view(state, story, rules, legal, npc_available, digest, demeanor_lab
                                     for key in ecology["indirect_species"]},
             "authority": "Private biological context only; presence, perception and effects require committed evidence. Do not reveal unearned species identities or actualize indirect candidates."}
 
-    packet["referee"]["opportunity_policy"] = narrative_opportunity_policy(state)
+    packet["referee"]["opportunity_policy"] = narrative_opportunity_policy(state, rules)
     if not state["ending"]:
         packet["referee"]["native_character_context"] = native_character_context(state, relevant)
         if "institution_context" in rules:
@@ -575,7 +575,7 @@ def fidelity_review(state):
     }
 
 
-def narrative_opportunity_policy(state):
+def narrative_opportunity_policy(state, rules=None):
     """Facilitation guidance only: never an eligibility or resolution modifier."""
     policy = latitude.policy(state.get("opportunity_latitude", latitude.DEFAULT))
     policy["constraints"].extend([
@@ -583,6 +583,13 @@ def narrative_opportunity_policy(state):
         "Offer only plausible alternatives consistent with established fictional facts and actual NPC consent.",
         "Do not materialize an encounter, restore time or resources, reopen an ended session, or override a native Test merely to facilitate progress.",
     ])
+    if not state["ending"] and (rules or {}).get("recovery_scope_policy") == "independent_encounters_v1":
+        policy["constraints"][-1] = (
+            "Recovery from a closed opportunity does not entitle the Pivoton to an encounter, resource, "
+            "reversal or exception that nullifies an earned consequence. This policy does not restrict the "
+            "GM's ordinary authority to introduce new independent encounters, Events or opportunities "
+            "consistent with established Fiction and applicable rules. Never restore spent time or resources, "
+            "reopen an ended session or override a native Test merely to facilitate progress.")
     if state["ending"]:
         policy["guidance"] = ("Session ended. Give a concise epilogue in one to three sentences: "
                               "the established terminal consequence, immediate objective outcome, "
@@ -737,7 +744,7 @@ def authored_referee_view(state, story, rules, legal, public, npc_available, *, 
     if rules.get("npc_objective_continuity"):
         ref["npc_agency"] = {nid: context for nid, context in npc_agency.projection(state).items()
                              if nid in conversational}
-    ref["opportunity_policy"] = narrative_opportunity_policy(state)
+    ref["opportunity_policy"] = narrative_opportunity_policy(state, rules)
     if not state["ending"]:
         # Authored-only private-pacing trials and the active revised Unflooded
         # reference need their reviewed premise. Other historical packets stay unchanged.

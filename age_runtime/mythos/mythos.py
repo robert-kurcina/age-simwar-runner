@@ -316,6 +316,11 @@ def _initial(sid, seed, story, rules, *, opportunity_latitude=None):
             or not rules.get("native_injury_lifecycle")):
         raise ValueError("invalid reviewed Bodypoint accounting")
     latitude.validate(rules.get("opportunity_latitude", latitude.DEFAULT))
+    if "recovery_scope_policy" in rules and (
+            rules["recovery_scope_policy"] != "independent_encounters_v1"
+            or not rules.get("narrative_establishment") or not rules.get("activity")
+            or rules.get("resolution") != "dxd"):
+        raise ValueError("invalid reviewed recovery scope policy")
     if "environmental_context" in rules:
         from age_runtime.mythos import narrative_memory
         narrative_memory.validate_environment(rules)
