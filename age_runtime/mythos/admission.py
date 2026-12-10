@@ -176,8 +176,9 @@ def admit(candidate):
     """
     from age_runtime.mythos import mythos
     if (not isinstance(candidate, dict)
-            or set(candidate) not in ({"version", "base", "opening"},
-                                      {"version", "base", "opening", "generation"})
+            or not {"version", "base", "opening"} <= set(candidate)
+            or set(candidate) - {"version", "base", "opening", "generation",
+                                 "timed_clock_observation_policy"}
             or type(candidate["version"]) is not int or candidate["version"] not in (1, 2)
             or len(canonical(candidate)) > MAX_CANDIDATE):
         raise ValueError("invalid bounded admission candidate")
@@ -194,6 +195,11 @@ def admit(candidate):
         validate_native_baseline(rules)
     base_source = mythos.digest([story, rules])
     rules["opening"] = opening
+    if "timed_clock_observation_policy" in candidate:
+        if (version != 2 or candidate["timed_clock_observation_policy"] != "anchored_v1"
+                or "timed_clock_observation_policy" in rules):
+            raise ValueError("invalid reviewed timed clock observation activation")
+        rules["timed_clock_observation_policy"] = candidate["timed_clock_observation_policy"]
     package = {"version": version, "base": base, "base_source": base_source,
                "story": story, "rules": rules}
     if version == 2:
