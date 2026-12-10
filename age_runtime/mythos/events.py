@@ -65,6 +65,11 @@ def validate_dated(rules):
 def validate(rules):
     from age_runtime.mythos import fear_cascades
     fear_cascades.validate(rules)
+    if "timed_clock_observation_policy" in rules and (
+            rules["timed_clock_observation_policy"] != "anchored_v1"
+            or not rules.get("activity") or not rules.get("spatial")
+            or not rules.get("event_clocks")):
+        raise ValueError("invalid timed clock observation policy")
     locations = set(rules["locations"])
     actions = {a["id"] for a in rules["actions"]}
     for key, cfg in rules.get("event_clocks", {}).items():
@@ -115,7 +120,7 @@ def initial(rules):
             "encounter": {"dice": 0, "seconds": 0, "checks": [], "seen": []},
             "ledger": []}
 
-def mark(state, key, cfg, amount):
+def mark(state, key, cfg, amount, *, in_transit=False):
     data = state["narrative_events"]
     clock = data["clocks"][key]
     if clock["resolved"] or not amount:
@@ -127,7 +132,9 @@ def mark(state, key, cfg, amount):
         for f in cfg["grant"]:
             if f not in state["flags"]:
                 state["flags"].append(f)
-        if cfg.get("observation") and eligible(state, cfg.get("visibility", {})):
+        visibility = cfg.get("visibility", {})
+        if (cfg.get("observation") and eligible(state, visibility)
+                and not (in_transit and visibility.get("locations"))):
             state["observations"].append(cfg["observation"])
             return True
     return False
@@ -194,7 +201,7 @@ def seconds_to_mark(clock, cfg):
     return cfg["interval_seconds"] - clock["seconds"] + clock.get("timing_offset", 0)
 
 
-def advance_time(state, rules, seconds):
+def advance_time(state, rules, seconds, *, in_transit=False):
     """Advance all same-boundary clocks; report reviewed visible resolutions."""
     if "narrative_events" not in state:
         return
@@ -212,7 +219,11 @@ def advance_time(state, rules, seconds):
         excess = seconds - remaining
         clock.pop("timing_offset", None)
         marks, clock["seconds"] = divmod(excess, cfg["interval_seconds"])
-        observed = mark(state, key, cfg, marks + 1)
+        # The departure node is an anchor for movement, not a witness location.
+        # Apply the source-bound observation policy only; clock progress and
+        # world consequences are unchanged, including legacy replay.
+        observed = mark(state, key, cfg, marks + 1, in_transit=(
+            in_transit and rules.get("timed_clock_observation_policy") == "anchored_v1"))
         if observed and key in rules.get("clock_response_windows", ()):
             response = True
     return response
