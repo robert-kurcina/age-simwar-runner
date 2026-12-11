@@ -1,0 +1,95 @@
+# Repository organization — staged migration
+
+Status: proposed for author review, 2026-12-11. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
+
+## Current problem
+
+The inspected main tree contains 1,097 tracked blobs and 24 root files. Narrative/Mythos implementation, Strategic implementation and common mechanisms are interleaved in age_runtime/core, age_runtime/mythos and age_runtime/interfaces. Actualizer is already an identifiable package. Campaigns, scenarios, framework definitions, research, historical evidence, documentation, tests and command entry points are spread across several directories. Most root Python entry points are compatibility aliases, not independent implementations. Existing workflows, frozen evidence and external users rely on some of those paths.
+
+## Target ownership and layout
+
+Use top-level sibling subprojects rather than add a projects/ wrapper and change Actualizer's established Python module name.
+
+```text
+age-simwar-runner/
+  README.md
+  AGENTS.md
+  PLAN.md                    # master scope and sequencing links
+  .github/
+  00_Meta/                   # shared governance, provenance, policies
+  narrative/
+    README.md
+    PLAN.md
+    GOALS.md
+    runtime/                 # only after dependency/namespace review
+    frameworks/
+    campaigns/
+    scenarios/
+    scripts/
+    tests/
+    docs/
+    research/
+  strategic/
+    README.md
+    PLAN.md
+    runtime/
+    frameworks/
+    campaigns/
+    scenarios/
+    scripts/
+    tests/
+    docs/
+    research/
+  actualizer/
+    README.md
+    PLAN.md
+    engine.py                # keep current module imports initially
+    analysis.py
+    __main__.py
+    fixtures/
+    scripts/                 # only standalone track-specific commands
+    tests/
+    evidence/
+  age_runtime/               # shared state/rules/transport/authority
+    core/
+    interfaces/
+    examples/
+  scripts/                   # cross-track commands and repository automation
+  tests/                     # shared and integration tests
+  docs/                      # cross-track architecture, migration, contracts
+  research/                  # cross-track research only
+```
+
+The tree is a target ownership model, not a commitment to create empty directories or to move every package. Keep Python implementations at their current import paths until an explicit dependency audit proves safe relocation. Shared DXD rules, actor/state authority, source compilation, transport, interface and persistence mechanisms must not be copied into each track. Some modules now named core are Strategic-specific, and some interfaces are track-specific; classify by actual consumers, not directory name. Preserve Mythos as a source/framework identifier where required; Narrative is the research track, not a reason to rename canon IDs. Grand remains deferred; retain its existing plan and explicit scope without inventing a fourth implemented subproject.
+
+## Script policy
+
+- scripts/ contains repository-wide operator commands, validation, build/export and maintenance scripts.
+- A subproject's scripts/ contains commands used only by that track. Prefer python -m package for real package entry points. No duplicated wrapper implementation.
+- Runtime modules remain importable libraries, not arbitrary script directories.
+- tools/ is transitional: audit masked_direction.py and run_e2.py, including exported bundle placement and paths relative to __file__, before relocation. Do not break private-bundle exclusion rules.
+- Root compatibility modules are transitional public entry points. Inventory their callers, update CI, README and instructions, then remove only after compatibility is qualified or an explicit breaking-change decision. Avoid permanent duplicate command surfaces.
+
+## Migration sequence and gates
+
+| Phase | Change | Gate |
+| --- | --- | --- |
+| R0 | Document layout, ownership rules and baseline | Author review; no file moves |
+| R1 | Inventory tracked paths and their consumers; assign owner and disposition | Machine-readable move manifest, shared/track/legacy classifications, unresolved items explicit |
+| R2 | Consolidate script entry points; update callers, workflows and docs | Existing root compatibility, module imports, CLI smoke tests and chat bundle replay/export |
+| R3 | Establish Narrative and Strategic project homes, move track-owned plans/docs/research in bounded batches | Single authoritative plan per track, link checks, unchanged historical evidence |
+| R4 | Move track-owned frameworks/campaigns/scenarios and tests as appropriate | Relative-path and discovery checks, same test set and scenario receipts |
+| R5 | Relocate proven track-specific runtime modules only if beneficial | Import dependency analysis, exact replay, cross-track tests, no circular dependency or duplicated authority |
+| R6 | Remove retired shims/empty directories after review | Clean root, documented migration map, verified compatibility or accepted break |
+
+Do not move all 1,097 files in one PR. Begin with the lowest-risk script batch after R1; no behavior changes in structural PRs. Existing Narrative, Strategic and Actualizer queues remain independent; avoid concurrent refactors of files under active experimental development. Do not change test or experiment semantics just to make a move pass.
+
+## Dependency and verification requirements
+
+Inventory imports, explicit path strings, Path(__file__) computations, glob/discovery routines, JSON relative references, workflow commands, documentation links, handoff/export scripts and external command examples. Distinguish immutable evidence (leave original references intact, provide a mapping) from current executable configuration (update paths and qualify). Preserve identities, versioned source authority, file bytes and recorded receipts when moving historical artifacts; never rewrite a frozen trial to fit the new layout. A move-only diff should be demonstrably move-only except for required references.
+
+Capture baseline git revision, test discovery list, full test outcomes and existing CI smoke commands before each move. Compare after: Python 3.10/3.12 unittest discovery, existing runner/demo/library/campaign smoke checks, public chat-bundle workflow including private-data exclusion and exact restored session, Actualizer report and any affected track-specific tests. Record test skips/failures rather than claim parity from unexecuted code. Check links and JSON path resolution; provide a reversible old-to-new path map. No merge until required verification passes.
+
+## Non-goals
+
+No new package ecosystem, monorepo framework, services, Enterprise architecture, new source mechanics or change to experimental priorities. The purpose is discoverable ownership and clean command surfaces, not maximal directory nesting. R0 records the desired target; subsequent PRs implement only verified increments.
