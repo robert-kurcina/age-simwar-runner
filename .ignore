@@ -1,0 +1,5 @@
+# Retired material is excluded from default ripgrep discovery.
+_tombstone/
+Tombstone/
+tombstone/
+tombstoned_experiments/

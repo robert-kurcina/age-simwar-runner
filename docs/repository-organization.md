@@ -1,6 +1,6 @@
 # Repository organization — staged migration
 
-Status: proposed for author review, 2026-12-11. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
+Status: R0 accepted and merged, 2026-12-11. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
 
 ## Current problem
 
@@ -17,6 +17,7 @@ age-simwar-runner/
   PLAN.md                    # master scope and sequencing links
   .github/
   00_Meta/                   # shared governance, provenance, policies
+  _tombstone/                # retired material; excluded from active context and exports
   narrative/
     README.md
     PLAN.md
@@ -93,3 +94,7 @@ Capture baseline git revision, test discovery list, full test outcomes and exist
 ## Non-goals
 
 No new package ecosystem, monorepo framework, services, Enterprise architecture, new source mechanics or change to experimental priorities. The purpose is discoverable ownership and clean command surfaces, not maximal directory nesting. R0 records the desired target; subsequent PRs implement only verified increments.
+
+## Retirement during migration
+
+Follow [Tombstone policy](../00_Meta/TOMBSTONE.md). Use a tracked root `_tombstone/` preserving original paths; classify legacy separately from active/shared files, preserve byte-identical historical snapshots, record successor and provenance, and validate all active consumers before retirement. Do not include archived content in the ownership inventory's semantic analysis, LLM packets, discovery or runtime exports. Path metadata may be recorded for exclusion verification without reading contents. Existing frozen active evidence is not automatically retired.
