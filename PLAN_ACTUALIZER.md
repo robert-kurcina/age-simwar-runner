@@ -55,3 +55,7 @@ Record question, smallest test, observed evidence, failures, limits and recommen
 ## A1/A2 implementation checkpoint — 2026-12-11
 
 A0: DONE (architecture and charter merged). A1/A2: WIP, reference implementation submitted for review. Finite deterministic schema, shared transition interpreter, BFS Solver, exhaustive bounded analysis, bird fixture and original/revised Harrow fixtures, CLI/report, regression tests. Test execution and acceptance remain distinct from implementation. No stochastic DXD, generator, GM integration or cross-scale work in this increment. Run the commands in [Actualizer README](actualizer/README.md); retain actual outputs and reconcile historical enumeration before marking qualification complete. A3 remains deferred until A1/A2 evidence is reviewed.
+
+### A1/A2 bounded local qualification — 2026-12-11
+
+A1/A2: DONE for the finite deterministic reference scope. PR #908 merged; [author verification](actualizer/evidence/2026-12-11-a1-a2-author-verification.md) records nine passing tests and reproduced abstract reports. A3 is next within Actualizer, subject to coordination with repository organization; this does not qualify any later hypothesis or production integration.
