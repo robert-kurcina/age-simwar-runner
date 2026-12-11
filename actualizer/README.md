@@ -27,9 +27,9 @@ AIGen Stories retains its own branch-local state, Fit, Scan, Cold Critic, Select
 
 ## Evidence and provenance
 
-- [AICCM lock-and-key analysis](https://github.com/robert-kurcina/aiccm/blob/main/research/2026-12-10-lock-and-key-analysis.md)
-- [Procedural Interaction Grammar discussion](https://github.com/robert-kurcina/aiccm/blob/main/research/idea-procedural-interaction-grammar.md)
-- [Harrow Point worked Fear! example](https://github.com/robert-kurcina/aiccm/blob/main/research/idea-example-generated-fear.md)
+- [AICCM lock-and-key analysis](https://github.com/robert-kurcina/aiccm/blob/main/_research/2026-12-10-lock-and-key-analysis.md)
+- [Procedural Interaction Grammar discussion](https://github.com/robert-kurcina/aiccm/blob/main/_research/idea-procedural-interaction-grammar.md)
+- [Harrow Point worked Fear! example](https://github.com/robert-kurcina/aiccm/blob/main/_research/idea-example-generated-fear.md)
 - [Narrative research assessment](../GOALS_NARRATIVE.md)
 - [Master plan](../PLAN.md)
 
