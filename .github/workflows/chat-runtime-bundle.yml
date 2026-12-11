@@ -33,7 +33,7 @@ jobs:
           python play.py inspect "$work/restored.json" --actor coordinator
           python play.py start campaigns/civic-recovery/campaign.json community-assistance "$work/linked.json" --from-session "$work/restored.json"
           python play.py inspect "$work/linked.json" --actor coordinator
-      - name: Export exact tracked public source
+      - name: Export pinned active public source (exclude Tombstone)
         shell: bash
         run: |
           set -euo pipefail
@@ -53,6 +53,11 @@ jobs:
                            if name.startswith(("age-simwar-runner/private/", "age-simwar-runner/tools/simwar/"))]
               if forbidden:
                   raise SystemExit("Private paths in public bundle: " + ", ".join(forbidden))
+              retired = [name for name in z.namelist()
+                         if set(part.casefold() for part in name.split("/"))
+                         & {"_tombstone", "tombstone", "tombstoned_experiments"}]
+              if retired:
+                  raise SystemExit("Retired paths in active bundle: " + ", ".join(retired))
           PY
           printf '%s\n' "$revision" > "$RUNNER_TEMP/chat-bundle/ENGINE_REVISION.txt"
           cd "$RUNNER_TEMP/chat-bundle"
