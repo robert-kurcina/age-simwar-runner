@@ -36,3 +36,23 @@ AIGen Stories retains its own branch-local state, Fit, Scan, Cold Critic, Select
 Historical chat-reported Harrow Point enumeration is not an executable evidence artifact. Reproduce using a checked-in configuration and script; label differences and limits. Do not claim DXD, spatial, NPC or experiential qualification from an abstract success-only model.
 
 Retain configuration and content versions, seeds, state transitions, solution/rejection witnesses, counterexamples, budgets, transcripts and assessments as applicable. Each experiment concludes adopt/refine/reject/investigate; no automatic upstream adoption.
+
+## A1/A2 reference implementation
+
+From repository root, using Python 3.10+ and only the standard library:
+
+```sh
+python -m unittest tests.test_actualizer -v
+python -m actualizer actualizer/fixtures/bird.json
+python -m actualizer actualizer/fixtures/harrow_point.json --max-states 100000
+python -m actualizer actualizer/fixtures/bird.json --replay take_cage drop_rod capture go_snake release
+python -m actualizer.report
+```
+
+The version-1 schema is enforced by `Model` in `engine.py`. It deliberately models finite scalar Property domains rather than a new entity database. Property names are stable references; initial values must exactly match the declared domains. Use JSON booleans, strings or integers (homogeneous domains), explicit goal/failure predicates, positive integer action durations, resource costs and scheduled events. Predicates: all, any, not, eq, ge, le. Effects: set, add. Empty all is true; empty any is false. Unknown fields, invalid references, malformed operators and out-of-domain values are rejected; dynamic domain errors are configuration errors, not pruned transitions. Clue text is GM-facing metadata, not a Knowledge projection. No stochastic outcomes, actor scheduling, full source parser, generative semantics or DXD are implemented.
+
+Time starts at zero; costs and guard evaluation occur at action start. Effects apply at completion, before events at that same tick. Intermediate events occur in declaration order at their scheduled tick and may terminate an action before completion. Failure predicate wins a same-tick goal conflict; goal at horizon is accepted, otherwise horizon is terminal failure. An action must fit within the horizon. No implicit wait: declare wait explicitly. Irreversibility is represented by the absence of a restoring transition, not a universal immutability mechanism. Callers must use model-produced states; complete finite state including time is the search key.
+
+The Solver uses breadth-first search (minimum action count, not minimum elapsed time) and replays its witness through the same transition function. `witness`, `infeasible` (finite frontier exhausted) and `unknown` (expansion budget exhausted) are distinct. The separate exhaustive analyzer caps discovered states and returns unknown if truncated; its reverse reachability counts method participation even where different Actions converge. The report emits abstract state counts, not probabilities, and a replayable witness. The revised Harrow fixture adds explicit wait and abort; abort is a valid non-goal terminal outcome, not a full-objective victory. It must not be conflated with the original fixture or the historical delays-only count.
+
+A1/A2 implementation submitted for review; executable tests and report must be run before qualification. No claim of canonical AICCM parity, Fear! canon, actual DXD, epistemic solvability, generation or experiential superiority.

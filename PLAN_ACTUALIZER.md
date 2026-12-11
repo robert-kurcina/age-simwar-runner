@@ -51,3 +51,7 @@ Measure mechanical replay, discoverability, agency, meaningful decisions and cal
 ## Closure
 
 Record question, smallest test, observed evidence, failures, limits and recommendation (adopt/refine/reject/investigate). Keep code and evidence local to this track until qualified transfer is reviewed separately. Existing AICCM, Narrative, Strategic, Solo City and AIGen product authority remains unchanged.
+
+## A1/A2 implementation checkpoint — 2026-12-11
+
+A0: DONE (architecture and charter merged). A1/A2: WIP, reference implementation submitted for review. Finite deterministic schema, shared transition interpreter, BFS Solver, exhaustive bounded analysis, bird fixture and original/revised Harrow fixtures, CLI/report, regression tests. Test execution and acceptance remain distinct from implementation. No stochastic DXD, generator, GM integration or cross-scale work in this increment. Run the commands in [Actualizer README](actualizer/README.md); retain actual outputs and reconcile historical enumeration before marking qualification complete. A3 remains deferred until A1/A2 evidence is reviewed.

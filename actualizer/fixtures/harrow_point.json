@@ -1,0 +1,1048 @@
+{
+  "version": 1,
+  "id": "harrow-point-original-abstract",
+  "description": "Manually authored 9-lock success-only abstraction; no method-specific injury, evidence effects, movement or DXD. Receiver guard enforced. No delays in original action list.",
+  "horizon": 15,
+  "domains": {
+    "energy": [
+      0,
+      1,
+      2
+    ],
+    "receiver": [
+      false,
+      true
+    ],
+    "archive_lost": [
+      false,
+      true
+    ],
+    "researcher_lost": [
+      false,
+      true
+    ],
+    "major_incident": [
+      false,
+      true
+    ],
+    "L01": [
+      false,
+      true
+    ],
+    "L02": [
+      false,
+      true
+    ],
+    "L03": [
+      false,
+      true
+    ],
+    "L04": [
+      false,
+      true
+    ],
+    "L05": [
+      false,
+      true
+    ],
+    "L06": [
+      false,
+      true
+    ],
+    "L07": [
+      false,
+      true
+    ],
+    "L08": [
+      false,
+      true
+    ],
+    "L09": [
+      false,
+      true
+    ]
+  },
+  "initial": {
+    "energy": 2,
+    "receiver": true,
+    "archive_lost": false,
+    "researcher_lost": false,
+    "major_incident": false,
+    "L01": false,
+    "L02": false,
+    "L03": false,
+    "L04": false,
+    "L05": false,
+    "L06": false,
+    "L07": false,
+    "L08": false,
+    "L09": false
+  },
+  "actions": [
+    {
+      "id": "L01A",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L01",
+              false
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L01",
+            true
+          ]
+        }
+      ],
+      "cost": {
+        "energy": 1
+      },
+      "clue": "Powered entry"
+    },
+    {
+      "id": "L01B",
+      "duration": 2,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L01",
+              false
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L01",
+            true
+          ]
+        }
+      ],
+      "clue": "Maintenance bypass"
+    },
+    {
+      "id": "L01C",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L01",
+              false
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L01",
+            true
+          ]
+        }
+      ],
+      "clue": "Force entry"
+    },
+    {
+      "id": "L02A",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L02",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "receiver",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L02",
+            true
+          ]
+        }
+      ],
+      "clue": "Survey receiver"
+    },
+    {
+      "id": "L02B",
+      "duration": 2,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L02",
+              false
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L02",
+            true
+          ]
+        }
+      ],
+      "clue": "Research records"
+    },
+    {
+      "id": "L02C",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L02",
+              false
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L02",
+            true
+          ]
+        }
+      ],
+      "clue": "Intercom interview"
+    },
+    {
+      "id": "L03A",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L03",
+              false
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L03",
+            true
+          ]
+        }
+      ],
+      "cost": {
+        "energy": 1
+      },
+      "clue": "Powered shutters"
+    },
+    {
+      "id": "L03B",
+      "duration": 2,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L03",
+              false
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L03",
+            true
+          ]
+        }
+      ],
+      "clue": "Maintenance passage"
+    },
+    {
+      "id": "L03C",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L03",
+              false
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L03",
+            true
+          ]
+        }
+      ],
+      "clue": "Exposed gallery"
+    },
+    {
+      "id": "L04A",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L04",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L01",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L02",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L04",
+            true
+          ]
+        }
+      ],
+      "cost": {
+        "energy": 1
+      },
+      "clue": "Suppression controller"
+    },
+    {
+      "id": "L04B",
+      "duration": 2,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L04",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L01",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L02",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L04",
+            true
+          ]
+        }
+      ],
+      "clue": "Manual interruption"
+    },
+    {
+      "id": "L04C",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L04",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L01",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L02",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L04",
+            true
+          ]
+        }
+      ],
+      "clue": "Destroy coupling"
+    },
+    {
+      "id": "L05A",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L05",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L01",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L03",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "receiver",
+              false
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L05",
+            true
+          ]
+        }
+      ],
+      "cost": {
+        "energy": 1
+      },
+      "clue": "Powered extraction"
+    },
+    {
+      "id": "L05B",
+      "duration": 2,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L05",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L01",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L03",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "receiver",
+              false
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L05",
+            true
+          ]
+        }
+      ],
+      "clue": "Assisted extraction"
+    },
+    {
+      "id": "L05C",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L05",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L01",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L03",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "receiver",
+              false
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L05",
+            true
+          ]
+        }
+      ],
+      "clue": "Emergency extraction"
+    },
+    {
+      "id": "L06A",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L06",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L01",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L02",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L06",
+            true
+          ]
+        }
+      ],
+      "cost": {
+        "energy": 1
+      },
+      "clue": "Isolation controller"
+    },
+    {
+      "id": "L06B",
+      "duration": 2,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L06",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L01",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L02",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L06",
+            true
+          ]
+        }
+      ],
+      "clue": "Manual isolation"
+    },
+    {
+      "id": "L06C",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L06",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L01",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L02",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L06",
+            true
+          ]
+        }
+      ],
+      "clue": "Destructive shutdown"
+    },
+    {
+      "id": "L07A",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L07",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L04",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L06",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L07",
+            true
+          ]
+        }
+      ],
+      "cost": {
+        "energy": 1
+      },
+      "clue": "Controlled termination"
+    },
+    {
+      "id": "L07B",
+      "duration": 2,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L07",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L04",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L06",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L07",
+            true
+          ]
+        }
+      ],
+      "clue": "Manual decoupling"
+    },
+    {
+      "id": "L07C",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L07",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L04",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L06",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L07",
+            true
+          ]
+        }
+      ],
+      "clue": "Sacrificial termination"
+    },
+    {
+      "id": "L08A",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L08",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L05",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L03",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L08",
+            true
+          ]
+        }
+      ],
+      "cost": {
+        "energy": 1
+      },
+      "clue": "Evacuation cart"
+    },
+    {
+      "id": "L08B",
+      "duration": 2,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L08",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L05",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L03",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L08",
+            true
+          ]
+        }
+      ],
+      "clue": "Protected escort"
+    },
+    {
+      "id": "L08C",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L08",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L05",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L03",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L08",
+            true
+          ]
+        }
+      ],
+      "clue": "Exposed shortcut"
+    },
+    {
+      "id": "L09A",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L09",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L07",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L08",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L09",
+            true
+          ]
+        }
+      ],
+      "cost": {
+        "energy": 1
+      },
+      "clue": "Emergency launch"
+    },
+    {
+      "id": "L09B",
+      "duration": 2,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L09",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L07",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L08",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L09",
+            true
+          ]
+        }
+      ],
+      "clue": "Service road"
+    },
+    {
+      "id": "L09C",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "L09",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "L07",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "L08",
+              true
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "L09",
+            true
+          ]
+        }
+      ],
+      "clue": "External rescue point"
+    },
+    {
+      "id": "receiver_off",
+      "duration": 1,
+      "requires": {
+        "eq": [
+          "receiver",
+          true
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "receiver",
+            false
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "archive_loss",
+      "at": 6,
+      "requires": {
+        "eq": [
+          "L04",
+          false
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "archive_lost",
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "researcher_death",
+      "at": 10,
+      "requires": {
+        "eq": [
+          "L05",
+          false
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "researcher_lost",
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "major_incident",
+      "at": 14,
+      "requires": {
+        "eq": [
+          "L07",
+          false
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "major_incident",
+            true
+          ]
+        }
+      ]
+    }
+  ],
+  "goal": {
+    "eq": [
+      "L09",
+      true
+    ]
+  }
+}
