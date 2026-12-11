@@ -4,4 +4,4 @@ Not active guidance or retrieval context. See the operative [Tombstone policy](.
 
 ## Initial retirement migration
 
-The previously retired `00_Meta/Tombstone/` directory was relocated intact to `_tombstone/00_Meta/Tombstone/` from main revision 5cf45d7f03be80698678c5acc72da8a417079a4c. Its two guidance snapshots and original archival README retain identical blob contents. The original README records the earlier snapshot provenance and replacements. Internal historical relative links are not active navigation. Use the pinned original revision to resolve them.
+The previously retired `00_Meta/Tombstone/` directory was relocated intact to `_tombstone/00_Meta/` from main revision 5cf45d7f03be80698678c5acc72da8a417079a4c. Its two guidance snapshots and original archival README retain identical blob contents. The original README records the earlier snapshot provenance and replacements. Internal historical relative links are not active navigation. Use the pinned original revision to resolve them.
