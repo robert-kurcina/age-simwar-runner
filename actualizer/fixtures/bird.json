@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "id": "aiccm-derived-bird",
+  "description": "Synthetic abstraction of source relationships, not source-game parity. Capture requires cage, bird availability and absence of rod; release at snake differs from feeding.",
+  "horizon": 8,
+  "domains": {
+    "cage": [
+      false,
+      true
+    ],
+    "rod": [
+      false,
+      true
+    ],
+    "bird": [
+      "free",
+      "caged",
+      "lost"
+    ],
+    "snake": [
+      "blocking",
+      "gone"
+    ],
+    "location": [
+      "chamber",
+      "snake"
+    ]
+  },
+  "initial": {
+    "cage": false,
+    "rod": true,
+    "bird": "free",
+    "snake": "blocking",
+    "location": "chamber"
+  },
+  "actions": [
+    {
+      "id": "take_cage",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "location",
+              "chamber"
+            ]
+          },
+          {
+            "eq": [
+              "cage",
+              false
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "cage",
+            true
+          ]
+        }
+      ],
+      "clue": "Wicker cage."
+    },
+    {
+      "id": "drop_rod",
+      "duration": 1,
+      "requires": {
+        "eq": [
+          "rod",
+          true
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "rod",
+            false
+          ]
+        }
+      ],
+      "clue": "Bird recoils from the rod."
+    },
+    {
+      "id": "capture",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "location",
+              "chamber"
+            ]
+          },
+          {
+            "eq": [
+              "cage",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "bird",
+              "free"
+            ]
+          },
+          {
+            "not": {
+              "eq": [
+                "rod",
+                true
+              ]
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "bird",
+            "caged"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "go_snake",
+      "duration": 1,
+      "requires": {
+        "eq": [
+          "location",
+          "chamber"
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "location",
+            "snake"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "return_chamber",
+      "duration": 1,
+      "requires": {
+        "eq": [
+          "location",
+          "snake"
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "location",
+            "chamber"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "location",
+              "snake"
+            ]
+          },
+          {
+            "eq": [
+              "bird",
+              "caged"
+            ]
+          },
+          {
+            "eq": [
+              "snake",
+              "blocking"
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "snake",
+            "gone"
+          ]
+        },
+        {
+          "set": [
+            "bird",
+            "free"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feed",
+      "duration": 1,
+      "requires": {
+        "all": [
+          {
+            "eq": [
+              "location",
+              "snake"
+            ]
+          },
+          {
+            "eq": [
+              "bird",
+              "caged"
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "set": [
+            "bird",
+            "lost"
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "goal": {
+    "eq": [
+      "snake",
+      "gone"
+    ]
+  },
+  "failure": {
+    "eq": [
+      "bird",
+      "lost"
+    ]
+  }
+}
