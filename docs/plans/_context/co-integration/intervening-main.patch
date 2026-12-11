@@ -1,0 +1,428 @@
+diff --git a/00_Meta/CHAT_GAMEPLAY.md b/00_Meta/CHAT_GAMEPLAY.md
+index 58d5dda6..d539a675 100644
+--- a/00_Meta/CHAT_GAMEPLAY.md
++++ b/00_Meta/CHAT_GAMEPLAY.md
+@@ -25,6 +25,8 @@ For the separately enabled interaction Semantic Prime treatment, bind the actual
+ 
+ ### Composed Prime Deck delivery
+ 
++Host-only admission: preserve the existing frozen Second Whistle and Seal adapters/libraries. For other verified DXD scenarios in a supported setting, build a new pinned library with `prime_library.build(library_path, prime_profiles.records(setting_name))` or an explicitly reviewed compatible literal library, then call `prime_host.provision(checkpoint, sidecar, library_path, pin)`. Actual roster and source instances determine deck membership; no per-scenario Python registration. Coverage shortages block admission; add compatible source-bound expressions, not fictitious Properties or a thin deck. Conservative generic setting scope does not authorize scenario-specific powers. For an explicitly authorized transition of an existing unprimed Adventure, use `allow_mid_session=True` at a verified quiescent nonterminal boundary; never reset an existing deck or backfill deliveries. Record the new treatment boundary. Restore already admitted sessions with their pinned library and paired backup instead of provisioning again. Keep library and admission details outside the GM packet. See [reusable provisioning](../docs/human-gm-generic-prime-provisioning.md).
++
+ When the reviewed composed character/combined treatment is explicitly selected, use its own SQLite-backed exchange path, not the separate `interaction_primes` tool or the legacy dramatic sidecar. The trusted facilitator supplies a fresh baseline without prior active Prime contributions to `creative_exchange.dispatch(checkpoint, baseline_messages, send, prime_session=..., exchange=..., participants=..., treatment=..., trigger=..., policy=...)`; the manual host may use `prime_exchange.prepare` / `settle` and keep the private receipts outside the GM prompt. Keep the actual launch treatment and policy unchanged. Only selected actor-associated text and any already-scheduled dramatic opportunity enter the creative packet.
+ 
+ Before each meaningful creative interaction, determine actual participating actors, not every nearby NPC or the original Spotlight roster. Check the verified checkpoint, reviewed owner set and present/available state; include the Pivoton for supported Pivoton-facing exchanges. An actor arriving or renewing consequential dialogue can be eligible within the same Spotlight. Synchronize after genuine native progress; use one stable exchange address at an unused committed revision. Do not request a new packet solely because of an internal operation or the passage of time. Do not advance the native state merely to permit a draw. At an already-used revision, retain the available creative material, continue play, and privately note any genuine coverage gap. Unreviewed, absent or unavailable actors cannot receive composed associations; do not invent ownership or source assignments. Changed sources require existing reviewed reconciliation.
+diff --git a/age_runtime/mythos/prime_host.py b/age_runtime/mythos/prime_host.py
+index 1355c501..cabca2b9 100644
+--- a/age_runtime/mythos/prime_host.py
++++ b/age_runtime/mythos/prime_host.py
+@@ -15,30 +15,32 @@ from pathlib import Path
+ from age_runtime.mythos import (dramatic_control as native, prime_bindings,
+                                 prime_composition as comp, prime_decks as decks,
+                                 prime_library as lib, prime_pilot as pilot,
+-                                prime_sarnalen as seal)
++                                prime_sarnalen as seal, prime_profiles as generic)
+ 
+ SCENARIO = "scenario"
+ 
+ 
+ def _profile(state):
+     profiles={pilot.PROFILE:pilot,seal.PROFILE:seal}
+-    if state["scenario"] not in profiles:
+-        raise ValueError("unsupported reviewed Prime profile")
+-    return profiles[state["scenario"]]
++    # Preserve historical pilot bindings; other verified scenarios use actual sources.
++    return profiles.get(state["scenario"], generic)
+ 
+ 
+ def _actors(state):
+-    return _profile(state).ACTORS
++    profile = _profile(state)
++    return generic.actors(state) if profile is generic else profile.ACTORS
+ 
+ 
+ def _active_actors(state,rules):
+-    # The Seal's reviewed story roster is not a Fear dramatic pool.
+-    extra=set(seal.ACTORS)-{"pc"} if _profile(state) is seal else set()
++    # Structured nonlegacy rosters and Seal do not depend on the Fear dramatic pool.
++    extra=set(_actors(state))-{"pc"} if _profile(state) is not pilot else set()
+     return native._active_actors(state,rules,{},reviewed_major=extra)
+ 
+ 
+ def _sources(state, rules):
+     profile=_profile(state)
++    if profile is generic:
++        return generic.sources(state,rules)
+     if profile is seal:
+         return seal.source_instances(state,rules)
+     # Preserve existing Second Whistle raw source pins exactly.
+@@ -74,11 +76,18 @@ def _verified(checkpoint, sidecar, *, exact=True):
+         return state, rules, revision, session, dict(row), meta["pin"]
+ 
+ 
+-def provision(checkpoint, sidecar, library_path, pin):
++def provision(checkpoint, sidecar, library_path, pin, *, allow_mid_session=False):
+     """Compose every reviewed full deck before publishing a session database."""
+     state, rules, revision = native._snapshot(checkpoint)
+     profile=_profile(state)
+-    manifest = seal.host_opening(checkpoint) if profile is seal else pilot.opening(checkpoint)
++    if profile is generic:
++        if (state["ending"] or state.get("pending_morale")
++                or state["pacing"]["current"] is not None
++                or (state["history"] and not allow_mid_session)):
++            raise ValueError("quiescent opening or explicit mid-session Prime admission required")
++        manifest = generic.manifest(state, rules, revision)
++    else:
++        manifest = seal.host_opening(checkpoint) if profile is seal else pilot.opening(checkpoint)
+     if manifest["revision"] != revision:
+         raise ValueError("native checkpoint changed during admission")
+     session = native._identity(checkpoint, state)
+@@ -104,7 +113,8 @@ def provision(checkpoint, sidecar, library_path, pin):
+             from age_runtime.mythos import prime_exchange
+             prime_exchange.initialize(db)
+             from age_runtime.mythos import prime_reconciliation
+-            prime_reconciliation.initialize(db, state, rules, revision)
++            prime_reconciliation.initialize(db, state, rules, revision,
++                basis="Verified mid-session admission" if state["history"] else "Verified opening")
+             db.execute("INSERT INTO native_prime_binding VALUES (?,?,?,?,?,?,?)",
+                        (state["scenario"],revision,_source_pin(state,rules),*native._prefix(state)))
+         if native.mythos.digest(native.mythos.read(checkpoint)) != revision:
+diff --git a/age_runtime/mythos/prime_profiles.py b/age_runtime/mythos/prime_profiles.py
+new file mode 100644
+index 00000000..83280213
+--- /dev/null
++++ b/age_runtime/mythos/prime_profiles.py
+@@ -0,0 +1,93 @@
++"""Scenario-independent opt-in Prime composition for verified DXD profiles.
++
++Conservative setting-level scope, not inference of local powers or ownership.
++The facilitator supplies a pinned literal library. Missing exact coverage fails
++admission; no fabricated Property, automatic catalog alias, or fallback draw.
++"""
++from pathlib import Path
++import json
++
++from age_runtime.mythos import (prime_bindings, prime_affordances,
++    prime_library as lib, prime_decks as decks, prime_semantic_library,
++    prime_dramatic_library, prime_sarnalen)
++
++SETTINGS = {
++    "Fear!": ("core-options", "fear", "science_horror"),
++    "Sarna Len": ("sarnalen-traits", "sarna_len", "heroic_science_fantasy"),
++}
++SOURCE = Path(__file__).with_name("prime_shared_supplement.json")
++SHARED = frozenset(("skill", "trait", "age_years", "age_group", "sex", "gender",
++    "heritage", "environ", "society", "culture", "species", "lineage", "trade",
++    "profession", "professional_rank", "languages", "current_region",
++    "current_settlement", "demeanor", "spell", "personality", "descriptor",
++    "notable_feature", "blemish", "cultural_affinity", "beliefs"))
++
++
++def setting(rules):
++    if rules.get("resolution") != "dxd" or rules.get("setting") not in SETTINGS:
++        raise ValueError("no reviewed setting scope for composed Primes")
++    return SETTINGS[rules["setting"]]
++
++
++def actors(state):
++    roster = set(state.get("character_profiles", {}))
++    if "pc" not in roster or not roster - {"pc"} <= set(state["npcs"]):
++        raise ValueError("actual structured Prime roster required")
++    return tuple(sorted(roster))
++
++
++def sources(state, rules):
++    catalog, _, _ = setting(rules)
++    result = {}
++    for actor in actors(state):
++        rows = prime_bindings.instances(state, rules, actor, catalog=catalog)
++        for spell in state["character_profiles"][actor]["utilities"].get("spells", []):
++            if not isinstance(spell, dict) or not lib.nonblank(spell.get("name")):
++                raise ValueError("structured acquired spell required")
++            name = spell["name"]
++            rows.append({"id": "spell:"+name, "family": "spell", "value": name,
++                         "locator": "utilities.spells:"+name, "visibility": "host-reviewed",
++                         "catalog_candidates": [], "target": None})
++        result[actor] = rows
++    return result
++
++
++def manifest(state, rules, revision):
++    _, name, genre = setting(rules)
++    scenario = {"id": state["scenario"], "affordances": {"genre": [genre], "setting": [name]},
++                "capabilities": ["ordinary_physical"],
++                "provenance": "setting-scope-v1; verified scenario source "+state["source"]}
++    prime_affordances.validate_profile(scenario)
++    return {"revision": revision, "actors": {a: {"instances": rows}
++            for a, rows in sources(state, rules).items()}, "scenario": scenario}
++
++
++def records(setting_name):
++    """Reusable reviewed literal records, not a deck or a scenario assignment."""
++    if setting_name not in SETTINGS:
++        raise ValueError("no reviewed Prime library for setting")
++    old = (prime_semantic_library.records() if setting_name == "Fear!"
++           else prime_sarnalen.roster_records())
++    result = [c for c in old if all(s["family"] in SHARED
++                                  for s in c["metadata"]["sources"])]
++    # Private assignment IDs and scenario-specific Hooks are not portable.
++    result += prime_dramatic_library.records() + prime_sarnalen.dramatic_records()
++    data = json.loads(SOURCE.read_text(encoding="utf-8"))
++    if data["version"] != 1:
++        raise ValueError("unsupported shared Prime library")
++    seen = set()
++    for family, value, expressions in data["semantic"] if setting_name == "Fear!" else []:
++        selector = {"family": family, "value": value}
++        for i, text in enumerate(expressions, 1):
++            key = (lib.digest(selector), decks._normalized(text))
++            if not lib.nonblank(text) or not key[1] or key in seen:
++                raise ValueError("invalid shared Semantic expression")
++            seen.add(key)
++            result.append({"id": "semantic:shared:"+key[0]+":"+str(i), "kind": "semantic", "text": text,
++                           "metadata": {"sources": [selector], "role": "owner", "provenance": data["provenance"]}})
++    for i, text in enumerate(data["dramatic"], 1):
++        if not lib.nonblank(text) or not decks._normalized(text):
++            raise ValueError("invalid shared Dramatic expression")
++        result.append({"id": "dramatic:shared:"+str(i), "kind": "dramatic", "text": text,
++                       "metadata": {"tags": [], "requires": [["ordinary_physical"]], "provenance": data["provenance"]}})
++    return result
+diff --git a/age_runtime/mythos/prime_reconciliation.py b/age_runtime/mythos/prime_reconciliation.py
+index 942c973e..56c9c37c 100644
+--- a/age_runtime/mythos/prime_reconciliation.py
++++ b/age_runtime/mythos/prime_reconciliation.py
+@@ -10,12 +10,12 @@ from age_runtime.mythos import (dramatic_control as native, prime_composition as
+     prime_decks as decks, prime_host as host, prime_library as lib)
+ 
+ 
+-def initialize(db, state, rules, revision):
++def initialize(db, state, rules, revision, *, basis="Verified opening"):
+     db.execute("""CREATE TABLE prime_source_reviews (
+         seq INTEGER PRIMARY KEY, revision TEXT NOT NULL, raw_pin TEXT NOT NULL,
+         retired TEXT NOT NULL, basis TEXT NOT NULL)""")
+     db.execute("INSERT INTO prime_source_reviews VALUES (0,?,?,?,?)",
+-               (revision,host._source_pin(state,rules),"{}","Verified opening"))
++               (revision,host._source_pin(state,rules),"{}",basis))
+     db.execute("""CREATE TABLE prime_outcomes (
+         exchange TEXT REFERENCES prime_exchanges(exchange), owner TEXT,
+         seq INTEGER, revision TEXT NOT NULL, outcome TEXT NOT NULL,
+diff --git a/age_runtime/mythos/prime_shared_supplement.json b/age_runtime/mythos/prime_shared_supplement.json
+new file mode 100644
+index 00000000..d4bca6b1
+--- /dev/null
++++ b/age_runtime/mythos/prime_shared_supplement.json
+@@ -0,0 +1,31 @@
++{
++  "version": 1,
++  "provenance": "HGM reusable literal supplement: actual Fear Character Property coverage and ordinary dramatic opportunities, no new assignments or setting powers",
++  "semantic": [
++    ["trait", "[Emotional > Injury]", ["I remember the first injured person I tended.", "That sound brings it all back.", "Let me see how badly they're hurt.", "I need a moment before I can continue.", "Stay with me, please.", "Why does this affect me so much?", "Someone must help them.", "I can ask for a second pair of hands.", "I don't want to watch another person suffer.", "I can still do something useful."]],
++    ["trait", "[Bond > Son]", ["Where has my son gone?", "I promised I'd be there for him.", "He has plans of his own.", "I ought to hear his side of it.", "What would I tell his mother?", "I need to know he's safe.", "He can make his own decision.", "My work can wait until I've heard from him."]],
++    ["trait", "[Stubborn]", ["Show me why I should change my mind.", "I said what I meant.", "I'll hear you out, but don't expect agreement.", "I'm not giving up on this.", "There must be another way.", "I want to finish what I started.", "That's a point I hadn't considered.", "I won't be hurried into promising anything."]],
++    ["trait", "[Phobia > Deep Water]", ["I can't see the bottom.", "Keep to the dry side.", "Could you go with me?", "I need a different route.", "How deep is it there?", "I can help from here.", "Don't leave me alone at the edge.", "That crossing is too much for me right now."]],
++    ["trait", "[Bond > Daughter]", ["Has anyone seen my daughter?", "She's old enough to decide.", "Tell her I kept my promise.", "I'd like to hear what she thinks.", "She shouldn't have to bear this alone.", "I wonder what she hopes for.", "I can give her something worth keeping.", "We haven't had time to talk properly."]],
++    ["trait", "[Emotional > Flooding]", ["The water has reached that mark again.", "I remember what we lost last time.", "I need to see the things we saved.", "I can't bear to leave everything behind.", "Let me know when the water recedes.", "Can we make a place above the waterline?", "I want to know where everyone went.", "At least this time we had warning."]],
++    ["skill", "Craft > Pump maintenance", ["Listen to the rhythm of the pump.", "That fitting wasn't seated properly.", "Can we reach it from the dry side?", "Check the intake before blaming the drive.", "The pressure has changed.", "We need to inspect the seal.", "Someone should record the readings.", "I'll explain what can be repaired."]],
++    ["skill", "Labor > Station maintenance", ["Who is assigned to this shift?", "Clear that access path.", "Let me fetch the right tool.", "The station cannot run without a crew.", "We should check the stock of spares.", "That work needs two people.", "I'll tell the next shift what's changed.", "I know where the dry footing is."]],
++    ["skill", "Labor > Household", ["Let's sort what can be carried.", "Put the dry things together.", "I can mend that.", "Who still needs a meal?", "The clean linen is over here.", "We can share the work.", "Keep the important papers separate.", "I'll make room for another person.", "There is useful work even here.", "This belonged to someone; ask before moving it."]],
++    ["age_years", 30, ["Thirty years, and I still have much to learn.", "I wonder where I'll be in another decade.", "I can choose what comes next.", "Some things seem different than they did ten years ago."]],
++    ["age_years", 45, ["I have had time to reconsider old decisions.", "What have I done with these forty-five years?", "There is still time to begin something different.", "I can tell you what I remember, not what happened before my time."]],
++    ["age_years", 24, ["Twenty-four years isn't the whole of a life.", "I have choices I haven't made yet.", "I want to learn before I take responsibility for that.", "Where might this lead me in five years?"]],
++    ["age_years", 38, ["Things I hoped for years ago still matter.", "I'm thirty-eight; I can speak for myself.", "I wonder which memories I'll keep.", "There's more ahead than what happened yesterday."]],
++    ["age_years", 19, ["I'm nineteen; ask me, not someone speaking for me.", "I want to decide what I do next.", "I haven't had this opportunity before.", "I have things I'd like to learn for myself."]],
++    ["current_region", "Maine, United States", ["The coast looks different today.", "Ask someone who knows this stretch of Maine.", "The weather has changed since morning.", "Do the neighboring settlements know?", "That reminds me of another place along the coast.", "I'd like to know how far this has spread."]],
++    ["current_settlement", "Fictional coastal settlement", ["Who lives beyond the next turning?", "Where do people gather when something happens?", "Someone here may know the older route.", "What news has reached the settlement?", "The shoreline is part of people's livelihood.", "A visitor wouldn't know that custom.", "Where can we meet later?", "We should hear from the households themselves."]],
++    ["profession", "Relief worker", ["Who needs help most urgently?", "Let me find a place for people to recover.", "We can't promise supplies we don't have.", "I can offer care without taking charge of the station.", "Tell me what you need, not what I assume.", "We should account for the people already helped.", "I need to leave time for the next call.", "Ask before treating someone."]],
++    ["profession", "Station foreperson", ["My crew needs a decision.", "Who authorized that work?", "I will not send someone into danger blindly.", "Tell me what is actually broken.", "The next shift deserves a proper handover.", "I have to answer for this.", "Who can take over while I'm away?", "Let the relief workers do their own work."]],
++    ["profession", "Maintenance assistant", ["I can inspect it if the foreperson agrees.", "Show me how you'd do that.", "I haven't been given that assignment.", "The work is worth doing properly.", "Could I take responsibility for this part?", "Someone should tell the foreperson what we found.", "I want to become better at this trade.", "I can offer a practical alternative."]],
++    ["profession", "Resident", ["This is where I live.", "Our neighbors have problems of their own.", "I have obligations outside this emergency.", "Ask the people who own the place.", "I can offer something from my household.", "I would like to return when it's safe.", "Who will keep an eye on things here?", "I know someone who might help.", "Our ordinary work matters too.", "Let me choose what to keep."]],
++    ["skill", "Reasoning", ["These accounts cannot both be right.", "What evidence would settle that?", "Let's separate the observation from the explanation.", "There is another plausible interpretation.", "What changed between those two events?", "That conclusion needs another premise.", "Which detail have we overlooked?", "Could we test that without committing ourselves?"]],
++    ["trait", "[Bond > Sister]", ["Has my sister heard the news?", "I know she can make her own decisions.", "We have not always agreed.", "I want her to have a choice.", "I owe her a visit.", "She knows why this matters to me.", "Let me hear what my sister wants.", "I can help her without taking over."]],
++    ["trait", "[Doubt]", ["What if I've got it wrong?", "I would like a second opinion.", "There is a part I still don't understand.", "I need to decide despite the uncertainty.", "Perhaps that confidence is misplaced.", "What would persuade me otherwise?", "I can admit I don't know.", "Let me check before I promise."]],
++    ["profession", "Maintenance fitter", ["A proper fitting should not need that force.", "I'll inspect the joint before replacing anything.", "What was the original specification?", "That wear tells us something.", "Can the damaged part be repaired?", "The equipment needs to be made safe first.", "Let me explain the actual fault.", "A good repair should last beyond this shift."]]
++  ],
++  "dramatic": ["A stranger recognizes a familiar keepsake.", "Two people independently offer the same explanation.", "An unexpected invitation arrives.", "Someone makes a public promise.", "An old dispute is suddenly resolved.", "A carefully preserved letter is discovered.", "A person chooses to relinquish a claim.", "An unanticipated guest brings good news.", "A familiar face appears in an unfamiliar place.", "A long-standing debt is forgiven.", "A minor misunderstanding grows into an argument.", "A respected person asks for private advice.", "A companion refuses to abandon a commitment.", "A person reveals a previously unspoken ambition.", "A long-awaited visitor arrives much earlier than expected.", "A small crowd gathers to witness an extraordinary performance.", "Someone offers to teach a valuable craft.", "A gift arrives with a surprising inscription.", "An object thought lost is returned by a stranger.", "A witness changes their account in public.", "A doorway is found blocked by fallen material.", "A carefully prepared meal is interrupted by unexpected news.", "Two rivals discover a shared interest.", "A person gives up their own place for someone else.", "An overlooked mark changes the meaning of an object.", "A sudden gust scatters important papers.", "A familiar path has become impassable.", "A voice carries clearly across a great distance.", "The expected messenger does not arrive.", "Someone arrives with a contradictory message.", "A public celebration breaks out unexpectedly.", "A person volunteers a difficult responsibility.", "A frightened animal seeks shelter.", "An unexpected abundance of supplies becomes available.", "A person is asked to judge a dispute.", "An apparently empty container proves surprisingly heavy.", "An unexpected melody recalls an earlier encounter.", "Two strangers claim the same possession.", "Someone withdraws an important offer.", "A companion notices a hidden craftsmanship detail.", "A person admits that an earlier warning was ignored.", "A stranger offers a place to rest.", "A rare opportunity becomes available to only one person.", "An old agreement becomes relevant again.", "A new alliance is proposed by an unlikely person.", "The missing part of a damaged object is found.", "A person chooses to stay when everyone expects departure.", "A familiar place is unexpectedly quiet.", "Someone asks to accompany the next journey.", "A grateful person introduces an unexpected acquaintance.", "A ceremony begins without its expected participant.", "An unexpected change of weather reveals an impressive view.", "A person offers testimony against their own interest.", "A skill once dismissed proves valuable.", "An unfinished work is completed by an unexpected helper.", "An apparent mistake turns out to be deliberate craftsmanship.", "A small kindness is remembered at an important moment.", "Two groups arrive seeking incompatible outcomes.", "A person discovers that their work has been appreciated.", "A previously inaccessible ordinary route opens."]
++}
+diff --git a/docs/human-gm-experiential-experiments.md b/docs/human-gm-experiential-experiments.md
+index 33154a0a..1c2d79f5 100644
+--- a/docs/human-gm-experiential-experiments.md
++++ b/docs/human-gm-experiential-experiments.md
+@@ -14,6 +14,8 @@ Play the Pivoton autonomously, capture actor-visible intent before private GM ma
+ 
+ **HGM.4b/c — [Ruth family and temporal selection trial](human-gm-hgm4bc-ruth-temporal.md) EXECUTED (bounded).** Fresh Water at Edith's Door seed43, existing profile and no reviewed SQLite Prime deck. Two Spotlights, native household agreement DoS1, protected sewing orders, actual independent Edith travel/reunion, native relationship +3. One unnecessary Favor spent on a certain TN7/DM+6 pass; preserve error. 60-minute accepted quiet interval interrupts at 45 minutes on actual mat release; later conversation interrupts at landing obstruction. 27 operations and three checkpoints verify. HGM.4c bounded timeskip/interruption supported; Ruth's intrinsic Stress remains 1, no acute consequence or recovery efficacy claim. Resume actual close2 only if meaningful; otherwise honor closure and choose a distinct verified research boundary with an existing acute personal consequence. Do not force a condition. **HGM.4d DEFERRED (author suggestion):** [graded DoS/DoF outcome realization](https://github.com/robert-kurcina/age-simwar-runner/pull/798#issuecomment-7505974695); inspect actual receipts and DXD authority before any change. No new root-plan or runtime modification.
+ 
++**Prime provisioning correction — [reusable actual-roster composition](human-gm-generic-prime-provisioning.md) IMPLEMENTED.** Retain both historical adapters and add a setting-scoped generic path, exact source coverage and pinned reusable expressions. Ruth and Last Dry Road provision successfully with the same library; 44 focused tests passed. Ruth's exact close2 now has a verified new paired SQLite session (five Semantic decks and one Dramatic deck, all at least 100, no draws); original unprimed history unchanged. Resume from the paired boundary after review, ordinary creative treatment plus composed Primes explicitly enabled prospectively. No new gameplay yet; Boothbay still requires actual library coverage, not additional roster code. HGM.4b/c and deferred HGM.4d questions remain as above.
++
+ ## Experimental protocol (HGM.4a design retained as history)
+ 
+ | Research question | Retained Glass Cannon evidence | Actual AGE experiment and observation |
+diff --git a/docs/human-gm-generic-prime-provisioning.md b/docs/human-gm-generic-prime-provisioning.md
+new file mode 100644
+index 00000000..852c496f
+--- /dev/null
++++ b/docs/human-gm-generic-prime-provisioning.md
+@@ -0,0 +1,32 @@
++# HGM — reusable composed Prime provisioning
++
++## Confirmed limitation and correction
++
++Author asked why Ruth lacked a reviewed SQLite Prime deck, then approved correction. The original host selected only the Second Whistle and Seal adapters; every other native scenario was rejected before composition. That restriction was useful for pilot qualification, but obstructed comparative gameplay even where actual structured Character Properties exist. The expression library also had genuine gaps: Ruth's Emotional > Injury, station and household Skills, Bond and Phobia Traits, age, region and profession selectors; Last Dry Road additionally lacked Reasoning, Bond > Sister, Doubt and Maintenance fitter.
++
++Retain existing pilot adapters exactly for historical source pins, composition and receipt compatibility. For other verified native DXD scenarios, derive the actual structured roster and current source instances through the existing prime_bindings machinery. Acquired structured spells remain exact source values. Use reviewed setting-level genre and catalog scope for Fear! or Sarna Len, with ordinary physical compatibility as the conservative default. Do not infer scenario-specific alien powers, Magick effects, new Traits, cultural categories, private assignments or mechanical authority. Unknown settings, absent actual profiles, missing exact expression coverage and less than 100 distinct compatible cards fail admission; never quietly omit a Property, install a thin deck or draw from an incompatible genre. The native scenario's own admission/replay remains mandatory. This is removal of per-scenario Python registration, not exhaustive support for arbitrary Character Sheets.
++
++The host builds a pinned SQLite library from reusable literal records. Existing setting-specific semantic records are reused for portable exact source families; old scenario-specific Hook and private assignment IDs are not indiscriminately reused. Add 24 exact-selector groups in prime_shared_supplement.json and 60 ordinary dramatic expressions, shared by compatible settings. No character is assigned a new Property by the library. Composed decks use existing deterministic coverage-first matching, minimum 100, target 120, actual source binding, existing shuffle, reconciliation, delivery and backup. Generic dramatic scope intentionally does not presume scenario-specific capabilities; extending reviewed genre/capability data is distinct from eliminating the registration bottleneck. Setting-level scope and this finite literal library are not evidence of universal support. Story-only motives remain descriptive; this adapter does not invent formal Desires/Secrets from prose.
++
++The legacy opening-only requirement remains unchanged for the two frozen adapters. For other profiles allow ordinary fresh admission or explicitly authorized `allow_mid_session=True` on a verified quiescent checkpoint with no active Spotlight, pending Morale or terminal result. No mutation, time advance, redraw, backfilled receipts or fabricated history. First source review records mid-session admission. Host-only paths and the existing selected-only projection remain private. Preserve the separate legacy sidecars and never attach another composed sidecar to an already active treatment. Actual source change requires reviewed reconciliation, not stale membership or a regenerated session.
++
++## Tests and actual saved boundary
++
++Used the previously verified #797 synthetic merge runtime 27b28120eacdfc7daebcb34c86d7ea56a0f62d4f (tree dbcb6bf0c0761f48e09d4cc11731f73d2d320719, artifact 16134975756), with only the tested five code/data/test files changed. Compared main d9067762b63636edba496b1b97c825e9f5631d1b against merged #797: intervening changes are documentation only. 36 test_prime* tests and eight Character Property fidelity / creative exchange tests passed locally (44 total); 5 new tests include actual Ruth and Last Dry Road admission with the same library, coverage per source instance, compatible Dramatic cards, no absent-NPC draw, selected-only exact retry, paired backup/fork, explicit mid-session admission, source-change reconciliation after an actual household Test, unknown setting and missing coverage failure without a published sidecar. Initial new test used wrong trigger name; corrected to existing request trigger. Existing SQLite ResourceWarnings observed in historical test suite; no test failures after correction. Full current-main CI is separate.
++
++Restored original Ruth close2 from AGE-HGM4bc-Ruth-private.zip SHA256 37691eb64a4acfe42a7ae46dc53e33dee4e0b712161a7905eb14192ff965e366, all 37 manifest hashes verified. Native revision 9b464d60812a3bb91e5153cc158c6bbd0ec500141bd8c14aa70477bf9335bd3c. Explicitly provisioned a new sidecar at that exact boundary; original native bytes unchanged. 1000 library records, library pin 0a32fdc7d5fe19622598677380bdb934b14d7aa0c817c6c59d39fffb06aed91b.
++
++| Owner | Distinct compatible cards |
++| --- | ---: |
++| Ruth | 120 |
++| Mercer | 120 |
++| Pike | 120 |
++| Edith | 120 |
++| Alice | 118 |
++| Scenario | 120 |
++
++All six decks satisfy the existing 100 minimum. Zero delivered or reserved cards in the actual paired checkpoint. A separate disposable diagnostic fork prepared and reproduced four selected receipts at an explicit request; it was not a gameplay delivery and is not the continuation pair. Backup/fork, native replay, SQLite integrity and foreign keys passed. Also restored original MD.3a D0 close3 44f848bdab06c1919220129e07aa3666a24594c0d3c92a5c06941a4c85b5a78a and Seal-43 close3 d975b3aa644ec3782eb14d1f40cbe4ebe6a041b0bdc4c489ed73952300af7f45 under the patched runtime; both synchronized and their deck/card/composition/shuffle/receipt/exchange/outcome/source-review tables matched exactly after restore. No historical rewrites.
++
++Private AGE-HGM4bc-Ruth-primed-close2.zip, 148998 bytes, SHA256 0f9fb936a9af59f1a58fadca65b5051ed4d18cf48047ad585d7e707ed66362f0; verified ZIP/read-back hashes, stored in personal Library. Restore close2-primed with its pinned library via prime_host.fork; keep original unprimed archive separate. No raw private records committed. No new actual play or claims of experiential improvement; this is a new treatment boundary after S2, not a retroactive controlled comparison.
++
++The generic path is proven on two actual nonlegacy Fear! scenarios. Boothbay still has explicit expression shortages (Skills, demographic/occupational values, private Hook and specific Trait/Tragedy sources); no universal corpus claim or automatic inference. Future new scenarios should use the same generic path and add only actual compatible coverage data when necessary. No need for another Python roster registration. Generic Sarna Len setting scope is implemented but only the existing legacy Seal adapter is qualified in actual play; further profiles require actual coverage tests. The next HGM increment resumes Ruth from this new paired boundary with selected-only delivery and ordinary existing creative policy, if meaningful; retain prior outcomes, HGM.4b acute-consequence question, HGM.4c recovery question and deferred HGM.4d. Root plan and root Adventure untouched.
+diff --git a/tests/test_prime_profiles.py b/tests/test_prime_profiles.py
+new file mode 100644
+index 00000000..6bbd7b80
+--- /dev/null
++++ b/tests/test_prime_profiles.py
+@@ -0,0 +1,128 @@
++"""Generic provisioning from actual sources, not a registered scenario roster."""
++import copy
++from contextlib import closing
++import json
++import sqlite3
++import tempfile
++import unittest
++from pathlib import Path
++
++from age_runtime.mythos import (mythos, prime_host as host, prime_profiles as profiles,
++    prime_library as lib, prime_exchange as exchange, prime_reconciliation as review,
++    prime_composition as comp, prime_affordances)
++
++
++class GenericPrimeProfileTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.tmp.cleanup)
++        self.p = Path(self.tmp.name)
++        self.cp = self.p / "native.json"
++        self.db = self.p / "session.sqlite"
++        self.lp = self.p / "library.sqlite"
++        mythos.start("water-at-ediths-door", self.cp, 43)
++        self.pin = lib.build(self.lp, profiles.records("Fear!"))
++
++    def provision(self, **kwargs):
++        return host.provision(self.cp, self.db, self.lp, self.pin, **kwargs)
++
++    def test_composition_selected_only_and_portable_pair(self):
++        state = mythos.read(self.cp)
++        _, rules = mythos.load(state["scenario"])
++        sources = profiles.sources(state, rules)
++        result = self.provision()
++        self.assertEqual(set(result["deck_sizes"]), set(sources) | {"scenario"})
++        self.assertTrue(all(100 <= n <= 120 for n in result["deck_sizes"].values()))
++        self.assertEqual(mythos.read(self.cp), state)
++        records = lib.read(self.lp, self.pin)
++        with closing(sqlite3.connect(self.db)) as db:
++            for owner, rows in sources.items():
++                by_id = {r["id"]: r for r in rows}
++                seen = set()
++                for prime, bindings in db.execute("SELECT prime,bindings FROM cards WHERE owner=?", (owner,)):
++                    for key in json.loads(bindings):
++                        seen.add(key)
++                        self.assertIn(comp._selector(by_id[key]), records[prime]["metadata"]["sources"])
++                self.assertEqual(seen, set(by_id))
++            scenario = profiles.manifest(state, rules, mythos.digest(state))["scenario"]
++            for (prime,) in db.execute("SELECT prime FROM cards WHERE owner='scenario'"):
++                card = records[prime]
++                self.assertTrue(prime_affordances.eligible(scenario, {
++                    "id": prime, "text": card["text"], "tags": card["metadata"]["tags"],
++                    "requires": card["metadata"]["requires"]}))
++        baseline = [{"role": "user", "content": "Speak with Alice."}]
++        with self.assertRaisesRegex(ValueError, "present available"):
++            exchange.prepare(self.cp, self.db, baseline, exchange="away", participants=["pc", "foreperson"])
++        receipt = exchange.prepare(self.cp, self.db, baseline, exchange="first", participants=["pc", "daughter"], trigger="request")
++        self.assertEqual(receipt, exchange.prepare(self.cp, self.db, baseline, exchange="first", participants=["pc", "daughter"], trigger="request"))
++        self.assertEqual(len(receipt["receipts"]), 3)
++        packet = lib.canonical(receipt["packet"])
++        for r in receipt["receipts"]:
++            self.assertIn(r["text"], packet)
++            self.assertNotIn(r["card"], packet)
++        self.assertNotIn(self.pin, packet)
++        exchange.settle(self.cp, self.db, "first")
++        host.backup(self.cp, self.db, self.p / "backup")
++        host.fork(self.p / "backup", self.p / "fork.json", self.p / "fork.sqlite", self.lp)
++        self.assertEqual(mythos.read(self.p / "fork.json"), state)
++
++    def test_mid_session_requires_quiescent_explicit_admission(self):
++        mythos.narrative(self.cp, {"kind": "open", "id": "s1", "label": "Family"}, mythos.digest(mythos.read(self.cp)))
++        with self.assertRaisesRegex(ValueError, "quiescent"):
++            self.provision(allow_mid_session=True)
++        mythos.act(self.cp, "move:Workers' Row", mythos.digest(mythos.read(self.cp)))
++        mythos.narrative(self.cp, {"kind": "complete", "id": "s1"}, mythos.digest(mythos.read(self.cp)))
++        before = self.cp.read_bytes()
++        with self.assertRaisesRegex(ValueError, "mid-session"):
++            self.provision()
++        self.assertFalse(self.db.exists())
++        result = self.provision(allow_mid_session=True)
++        self.assertEqual(self.cp.read_bytes(), before)
++        with closing(sqlite3.connect(self.db)) as db:
++            self.assertEqual(db.execute("SELECT count(*) FROM receipts").fetchone()[0], 0)
++            self.assertEqual(db.execute("SELECT basis FROM prime_source_reviews").fetchone()[0], "Verified mid-session admission")
++        self.assertEqual(result["revision"], mythos.digest(mythos.read(self.cp)))
++        mythos.narrative(self.cp, {"kind": "open", "id": "s2", "label": "Help"}, result["revision"])
++        host.synchronize(self.cp, self.db)
++        self.assertEqual(review.review(self.cp, self.db)["revision"], mythos.digest(mythos.read(self.cp)))
++
++    def test_second_actual_scenario_uses_same_library(self):
++        other = self.p / "other.json"
++        db = self.p / "other.sqlite"
++        mythos.start("last-dry-road", other, 43)
++        result = host.provision(other, db, self.lp, self.pin)
++        self.assertTrue(all(n >= 100 for n in result["deck_sizes"].values()))
++        self.assertEqual(set(result["deck_sizes"]), set(mythos.read(other)["character_profiles"]) | {"scenario"})
++
++    def test_native_relationship_change_requires_reconciliation(self):
++        self.provision()
++        before = review.review(self.cp, self.db)
++        for action in ("meet_alice", "confirm_alice_location", "ask_edith"):
++            mythos.act(self.cp, action, mythos.digest(mythos.read(self.cp)))
++            host.synchronize(self.cp, self.db)
++        mythos.act(self.cp, "assist_household", mythos.digest(mythos.read(self.cp)),
++                   {"action": "assist_household", "dice": {"favor": 0, "drama": 0}})
++        with self.assertRaisesRegex(ValueError, "reviewed reconciliation"):
++            host.synchronize(self.cp, self.db)
++        after = review.review(self.cp, self.db)
++        self.assertNotEqual(before["raw_pin"], after["raw_pin"])
++        counts = review.reconcile(self.cp, self.db, self.lp, revision=after["revision"],
++                                  raw_pin=after["raw_pin"], basis="Actual household relationship change")
++        self.assertTrue(all(n >= 100 for n in counts.values()))
++        self.assertEqual(host.synchronize(self.cp, self.db), after["revision"])
++
++    def test_missing_coverage_fails_closed_and_scope_is_not_scenario_id(self):
++        other = copy.deepcopy(mythos.read(self.cp))
++        _, rules = mythos.load(other["scenario"])
++        other["scenario"] = "another-verified-scenario"
++        self.assertEqual(profiles.manifest(other, rules, "fixture")["scenario"]["capabilities"], ["ordinary_physical"])
++        with self.assertRaisesRegex(ValueError, "setting scope"):
++            profiles.manifest(other, dict(rules, setting="Unknown"), "fixture")
++        records = [r for r in profiles.records("Fear!") if not any(
++            s == {"family": "trait", "value": "[Emotional > Injury]"}
++            for s in r["metadata"].get("sources", []))]
++        bad = self.p / "short.sqlite"
++        pin = lib.build(bad, records)
++        with self.assertRaisesRegex(ValueError, "coverage shortage"):
++            host.provision(self.cp, self.db, bad, pin)
++        self.assertFalse(self.db.exists())

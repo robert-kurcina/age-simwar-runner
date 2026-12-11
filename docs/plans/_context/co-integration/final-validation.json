@@ -1,0 +1,56 @@
+{
+  "checked_at_utc": "2026-12-08T05:27:35.996153+00:00",
+  "head": "dcfbcca0dc1d961bc210af017403a525c24f449b",
+  "plan_sha256": "6f16f9c355010afb969a0ca6c71e5341c8ea45f8dc42e3f0541a46007b49785f",
+  "ledger_sha256": "15cc4dc6f47e72be176dbfb58724fc501a24c4923dab452113cec85e1c56d77a",
+  "policy_sha256": "8157d306aa87eaec84a7e41d1dfea3b3b7c5d94abd44a8638a36649280a4e99b",
+  "requirements": 45,
+  "trace_equal": true,
+  "source_scope_ok": true,
+  "status": "?? docs/plans/_context/co-integration/\n?? docs/plans/_context/co-slice-1-brief.md\n?? docs/plans/_context/co-slice-2-brief.md\n?? docs/plans/_context/co-slice-3-brief.md\n?? docs/plans/_context/co-slice-4-brief.md\n?? docs/plans/_context/co-writer-brief.md\n?? docs/plans/_context/co-writer-correction.md\n?? docs/plans/main-development-plan.md\n?? docs/plans/main-findings-merged.md\n?? docs/plans/main-plan.md\n",
+  "checks": {
+    "development_structure": {
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "/Users/kitrok/codex-team-orchestration/codex/skills/plan-branch/scripts/validate_dev_plan.py",
+        "/Users/kitrok/projects/age-simwar-runner/docs/plans/main-development-plan.md",
+        "--ledger",
+        "/Users/kitrok/projects/age-simwar-runner/docs/plans/main-plan.md"
+      ],
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    "package_routing": {
+      "exit_code": 0,
+      "command": [
+        "/Users/kitrok/codex-team-orchestration/bin/codex-team",
+        "validate",
+        "/Users/kitrok/projects/age-simwar-runner/docs/plans/main-development-plan.md",
+        "--ledger",
+        "/Users/kitrok/projects/age-simwar-runner/docs/plans/main-plan.md",
+        "--policy",
+        "/Users/kitrok/.agents/codex-team/plans/plan-cvqgdhwz/model-routing.json"
+      ],
+      "stdout": "OK\n",
+      "stderr": ""
+    },
+    "kickoff_preview": {
+      "exit_code": 0,
+      "command": [
+        "/Users/kitrok/codex-team-orchestration/bin/codex-kickoff",
+        "/Users/kitrok/projects/age-simwar-runner/docs/plans/main-development-plan.md",
+        "--dry-run",
+        "--no-hooks",
+        "--reviewed",
+        "--ledger",
+        "/Users/kitrok/projects/age-simwar-runner/docs/plans/main-plan.md",
+        "--policy",
+        "/Users/kitrok/.agents/codex-team/plans/plan-cvqgdhwz/model-routing.json"
+      ],
+      "stdout": "{\n  \"plan\": \"/Users/kitrok/projects/age-simwar-runner/docs/plans/main-development-plan.md\",\n  \"ledger\": \"/Users/kitrok/projects/age-simwar-runner/docs/plans/main-plan.md\",\n  \"repos\": [\n    {\n      \"name\": \"AGE\",\n      \"source\": \"/Users/kitrok/projects/age-simwar-runner\",\n      \"access\": \"edit\",\n      \"base\": \"dcfbcca0dc1d961bc210af017403a525c24f449b\",\n      \"common_dir\": \"/Users/kitrok/projects/age-simwar-runner/.git\",\n      \"initial_status\": \"?? docs/plans/_context/co-integration/\\n?? docs/plans/_context/co-slice-1-brief.md\\n?? docs/plans/_context/co-slice-2-brief.md\\n?? docs/plans/_context/co-slice-3-brief.md\\n?? docs/plans/_context/co-slice-4-brief.md\\n?? docs/plans/_context/co-writer-brief.md\\n?? docs/plans/_context/co-writer-correction.md\\n?? docs/plans/main-development-plan.md\\n?? docs/plans/main-findings-merged.md\\n?? docs/plans/main-plan.md\",\n      \"role\": \"primary\"\n    }\n  ],\n  \"team_orchestration\": {\n    \"backend\": \"tmux\",\n    \"maximum_workers\": 4\n  },\n  \"team_roster\": [\n    {\n      \"task_id\": \"A1\",\n      \"name\": \"CO Preflight\",\n      \"repo\": \"AGE\",\n      \"depends_on\": \"None\",\n      \"profile\": \"mechanical\",\n      \"model\": \"gpt-6-luna\",\n      \"effort\": \"high\",\n      \"requested_role\": \"team_mechanical_worker\",\n      \"policy_path\": \"/Users/kitrok/.agents/codex-team/plans/plan-cvqgdhwz/model-routing.json\",\n      \"policy_sha256\": \"8157d306aa87eaec84a7e41d1dfea3b3b7c5d94abd44a8638a36649280a4e99b\",\n      \"source\": \"role/profile policy\",\n      \"escalation_reason\": null\n    },\n    {\n      \"task_id\": \"B1\",\n      \"name\": \"CO Packets\",\n      \"repo\": \"AGE\",\n      \"depends_on\": \"A1\",\n      \"profile\": \"implementation\",\n      \"model\": \"gpt-6.1-sol\",\n      \"effort\": \"medium\",\n      \"requested_role\": \"team_worker\",\n      \"policy_path\": \"/Users/kitrok/.agents/codex-team/plans/plan-cvqgdhwz/model-routing.json\",\n      \"policy_sha256\": \"8157d306aa87eaec84a7e41d1dfea3b3b7c5d94abd44a8638a36649280a4e99b\",\n      \"source\": \"role/profile policy\",\n      \"escalation_reason\": null\n    },\n    {\n      \"task_id\": \"B2\",\n      \"name\": \"CO Transport\",\n      \"repo\": \"AGE\",\n      \"depends_on\": \"B1\",\n      \"profile\": \"implementation\",\n      \"model\": \"gpt-6.1-sol\",\n      \"effort\": \"medium\",\n      \"requested_role\": \"team_worker\",\n      \"policy_path\": \"/Users/kitrok/.agents/codex-team/plans/plan-cvqgdhwz/model-routing.json\",\n      \"policy_sha256\": \"8157d306aa87eaec84a7e41d1dfea3b3b7c5d94abd44a8638a36649280a4e99b\",\n      \"source\": \"role/profile policy\",\n      \"escalation_reason\": null\n    },\n    {\n      \"task_id\": \"C1\",\n      \"name\": \"CO Fixtures\",\n      \"repo\": \"AGE\",\n      \"depends_on\": \"B2\",\n      \"profile\": \"implementation\",\n      \"model\": \"gpt-6.1-sol\",\n      \"effort\": \"medium\",\n      \"requested_role\": \"team_worker\",\n      \"policy_path\": \"/Users/kitrok/.agents/codex-team/plans/plan-cvqgdhwz/model-routing.json\",\n      \"policy_sha256\": \"8157d306aa87eaec84a7e41d1dfea3b3b7c5d94abd44a8638a36649280a4e99b\",\n      \"source\": \"role/profile policy\",\n      \"escalation_reason\": null\n    },\n    {\n      \"task_id\": \"C2\",\n      \"name\": \"CO Usage\",\n      \"repo\": \"AGE\",\n      \"depends_on\": \"C1\",\n      \"profile\": \"mechanical\",\n      \"model\": \"gpt-6-luna\",\n      \"effort\": \"high\",\n      \"requested_role\": \"team_mechanical_worker\",\n      \"policy_path\": \"/Users/kitrok/.agents/codex-team/plans/plan-cvqgdhwz/model-routing.json\",\n      \"policy_sha256\": \"8157d306aa87eaec84a7e41d1dfea3b3b7c5d94abd44a8638a36649280a4e99b\",\n      \"source\": \"role/profile policy\",\n      \"escalation_reason\": null\n    }\n  ],\n  \"model_policy\": {\n    \"path\": \"/Users/kitrok/.agents/codex-team/plans/plan-cvqgdhwz/model-routing.json\",\n    \"sha256\": \"8157d306aa87eaec84a7e41d1dfea3b3b7c5d94abd44a8638a36649280a4e99b\",\n    \"profiles\": {\n      \"mechanical\": {\n        \"model\": \"gpt-6-luna\",\n        \"effort\": \"high\"\n      },\n      \"implementation\": {\n        \"model\": \"gpt-6.1-sol\",\n        \"effort\": \"medium\"\n      },\n      \"planning\": {\n        \"model\": \"gpt-6.1-sol\",\n        \"effort\": \"high\"\n      },\n      \"review\": {\n        \"model\": \"gpt-6.1-sol\",\n        \"effort\": \"high\"\n      },\n      \"audit\": {\n        \"model\": \"gpt-6.1-sol\",\n        \"effort\": \"xhigh\"\n      },\n      \"escalation\": {\n        \"model\": \"gpt-6-astra\",\n        \"effort\": \"low\"\n      }\n    }\n  },\n  \"task_routing\": {\n    \"A1\": {\n      \"profile\": \"mechanical\",\n      \"model\": \"gpt-6-luna\",\n      \"effort\": \"high\",\n      \"requested_role\": \"team_mechanical_worker\",\n      \"policy_path\": \"/Users/kitrok/.agents/codex-team/plans/plan-cvqgdhwz/model-routing.json\",\n      \"policy_sha256\": \"8157d306aa87eaec84a7e41d1dfea3b3b7c5d94abd44a8638a36649280a4e99b\",\n      \"source\": \"role/profile policy\",\n      \"escalation_reason\": null\n    },\n    \"B1\": {\n      \"profile\": \"implementation\",\n      \"model\": \"gpt-6.1-sol\",\n      \"effort\": \"medium\",\n      \"requested_role\": \"team_worker\",\n      \"policy_path\": \"/Users/kitrok/.agents/codex-team/plans/plan-cvqgdhwz/model-routing.json\",\n      \"policy_sha256\": \"8157d306aa87eaec84a7e41d1dfea3b3b7c5d94abd44a8638a36649280a4e99b\",\n      \"source\": \"role/profile policy\",\n      \"escalation_reason\": null\n    },\n    \"B2\": {\n      \"profile\": \"implementation\",\n      \"model\": \"gpt-6.1-sol\",\n      \"effort\": \"medium\",\n      \"requested_role\": \"team_worker\",\n      \"policy_path\": \"/Users/kitrok/.agents/codex-team/plans/plan-cvqgdhwz/model-routing.json\",\n      \"policy_sha256\": \"8157d306aa87eaec84a7e41d1dfea3b3b7c5d94abd44a8638a36649280a4e99b\",\n      \"source\": \"role/profile policy\",\n      \"escalation_reason\": null\n    },\n    \"C1\": {\n      \"profile\": \"implementation\",\n      \"model\": \"gpt-6.1-sol\",\n      \"effort\": \"medium\",\n      \"requested_role\": \"team_worker\",\n      \"policy_path\": \"/Users/kitrok/.agents/codex-team/plans/plan-cvqgdhwz/model-routing.json\",\n      \"policy_sha256\": \"8157d306aa87eaec84a7e41d1dfea3b3b7c5d94abd44a8638a36649280a4e99b\",\n      \"source\": \"role/profile policy\",\n      \"escalation_reason\": null\n    },\n    \"C2\": {\n      \"profile\": \"mechanical\",\n      \"model\": \"gpt-6-luna\",\n      \"effort\": \"high\",\n      \"requested_role\": \"team_mechanical_worker\",\n      \"policy_path\": \"/Users/kitrok/.agents/codex-team/plans/plan-cvqgdhwz/model-routing.json\",\n      \"policy_sha256\": \"8157d306aa87eaec84a7e41d1dfea3b3b7c5d94abd44a8638a36649280a4e99b\",\n      \"source\": \"role/profile policy\",\n      \"escalation_reason\": null\n    }\n  },\n  \"lead_routing\": {\n    \"profile\": \"implementation\",\n    \"model\": \"gpt-6.1-sol\",\n    \"effort\": \"medium\",\n    \"requested_role\": \"team_executor\",\n    \"policy_path\": \"/Users/kitrok/.agents/codex-team/plans/plan-cvqgdhwz/model-routing.json\",\n    \"policy_sha256\": \"8157d306aa87eaec84a7e41d1dfea3b3b7c5d94abd44a8638a36649280a4e99b\",\n    \"source\": \"role/profile policy\",\n    \"escalation_reason\": null\n  }\n}\nWould create worktrees only for edit repos, persist a run manifest, then launch Codex.\n",
+      "stderr": ""
+    }
+  },
+  "evidence_limits": "24 existing focused offline tests passed in reviewer evidence; no new product implementation, actual independent-model or information-isolation qualification, gameplay or HA.3 replay."
+}
