@@ -232,7 +232,7 @@ Keep diagnostic details private unless player-visible rules or requested mechani
 
 ## Prospective recovery-policy scope clarification
 
-For new reviewed v2 admissions only, `"recovery_scope_policy":"independent_encounters_v1"` clarifies the private nonterminal GM opportunity policy. This is not a new recovery mechanic, a new option or permission to nullify an earned consequence. The GM remains free to introduce new independent encounters, Events and extraordinary opportunities consistent with established Fiction and applicable rules. Existing source packages, terminal closure, Strategic recovery rules, native eligibility, Player options and historical packet replay are unchanged. Do not retroactively activate the policy for an old session or change a fixed experimental treatment. See [AI.3b qualification](../research/narrative/2026-12-09-ai3b-va2-demonstration.md).
+For new reviewed v2 admissions only, `"recovery_scope_policy":"independent_encounters_v1"` clarifies the private nonterminal GM opportunity policy. This is not a new recovery mechanic, a new option or permission to nullify an earned consequence. The GM remains free to introduce new independent encounters, Events and extraordinary opportunities consistent with established Fiction and applicable rules. Existing source packages, terminal closure, Strategic recovery rules, native eligibility, Player options and historical packet replay are unchanged. Do not retroactively activate the policy for an old session or change a fixed experimental treatment. See [AI.3b qualification](../_research/narrative/2026-12-09-ai3b-va2-demonstration.md).
 
 ## Player-declared Inspiration (opt-in pilot)
 

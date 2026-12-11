@@ -29,7 +29,7 @@ age-simwar-runner/
     scripts/
     tests/
     docs/
-    research/
+    _research/
   strategic/
     README.md
     PLAN.md
@@ -40,7 +40,7 @@ age-simwar-runner/
     scripts/
     tests/
     docs/
-    research/
+    _research/
   actualizer/
     README.md
     PLAN.md
@@ -58,7 +58,7 @@ age-simwar-runner/
   scripts/                   # cross-track commands and repository automation
   tests/                     # shared and integration tests
   docs/                      # cross-track architecture, migration, contracts
-  research/                  # cross-track research only
+  _research/                  # cross-track research only
 ```
 
 The tree is a target ownership model, not a commitment to create empty directories or to move every package. Keep Python implementations at their current import paths until an explicit dependency audit proves safe relocation. Shared DXD rules, actor/state authority, source compilation, transport, interface and persistence mechanisms must not be copied into each track. Some modules now named core are Strategic-specific, and some interfaces are track-specific; classify by actual consumers, not directory name. Preserve Mythos as a source/framework identifier where required; Narrative is the research track, not a reason to rename canon IDs. Grand remains deferred; retain its existing plan and explicit scope without inventing a fourth implemented subproject.
