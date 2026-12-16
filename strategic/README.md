@@ -17,3 +17,5 @@ Great War, historical-boundary, Strait Compact opening, attention, direction and
 Rehearsal, decision-cycle, continuity, planning, trial, interaction and settlement regressions now also live under the Strategic test directory. See the [R4d4 cumulative map](../docs/migration/r4d4-test-module-map.tsv) for current module names; shared fixtures retain their established root paths.
 
 Conflagration, Production Accord, institutional rehearsal, matrix permission/effect, staff and faction regression modules now also reside in the Strategic test directory. The [R4d6 cumulative map](../docs/migration/r4d6-test-module-map.tsv) records current module names. Existing helper imports and Agent Pilot legacy invocation remain supported.
+
+Indirect agency, compound order, concern exchange, dynamic development, model faction, novel intervention and private matrix suites are colocated here. See the [R4d8 cumulative map](../docs/migration/r4d8-test-module-map.tsv).

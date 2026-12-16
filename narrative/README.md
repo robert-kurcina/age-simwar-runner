@@ -15,3 +15,5 @@ Native gameplay and the `prime_*` regression cluster are also colocated; the [R4
 The remaining named Prime suites, associated Hook and qualification tests, and Narrative physical/Fear profile integrations now also reside in the track test directory. See the [R4d5 cumulative map](../docs/migration/r4d5-test-module-map.tsv). Shared DXD unit tests remain in the root pending final shared-engine disposition; existing cross-test helper import names are retained.
 
 Crucible, Pivoton, authored scenario integration, Mythos catalog/replay, Narrative consolidation, memory, XP, character fidelity and spotlight regressions now also reside in this track's test directory. See the [R4d7 cumulative map](../docs/migration/r4d7-test-module-map.tsv). Legacy invocation and helper imports remain supported; shared DXD rules remain at the repository root pending disposition.
+
+Additional local fact, consequence, character/NPC, pacing, time and rendering regressions now reside under Narrative tests. See the [R4d8 cumulative map](../docs/migration/r4d8-test-module-map.tsv); legacy helpers remain supported.
