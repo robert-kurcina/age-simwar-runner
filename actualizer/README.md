@@ -42,7 +42,7 @@ Retain configuration and content versions, seeds, state transitions, solution/re
 From repository root, using Python 3.10+ and only the standard library:
 
 ```sh
-python -m unittest tests.test_actualizer -v
+python -m unittest actualizer.tests.cases -v
 python -m actualizer actualizer/fixtures/bird.json
 python -m actualizer actualizer/fixtures/harrow_point.json --max-states 100000
 python -m actualizer actualizer/fixtures/bird.json --replay take_cage drop_rod capture go_snake release
@@ -56,3 +56,5 @@ Time starts at zero; costs and guard evaluation occur at action start. Effects a
 The Solver uses breadth-first search (minimum action count, not minimum elapsed time) and replays its witness through the same transition function. `witness`, `infeasible` (finite frontier exhausted) and `unknown` (expansion budget exhausted) are distinct. The separate exhaustive analyzer caps discovered states and returns unknown if truncated; its reverse reachability counts method participation even where different Actions converge. The report emits abstract state counts, not probabilities, and a replayable witness. The revised Harrow fixture adds explicit wait and abort; abort is a valid non-goal terminal outcome, not a full-objective victory. It must not be conflated with the original fixture or the historical delays-only count.
 
 A1/A2 implementation submitted for review; executable tests and report must be run before qualification. No claim of canonical AICCM parity, Fear! canon, actual DXD, epistemic solvability, generation or experiential superiority.
+
+The test implementation lives in `actualizer/tests/cases.py`. The legacy `python -m unittest tests.test_actualizer -v` and root discovery remain supported through a thin discovery adapter; do not rename `cases.py` to `test_*.py` while that adapter exists, or the default discovery pattern may execute the same suite twice.
