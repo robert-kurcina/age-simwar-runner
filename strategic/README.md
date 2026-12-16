@@ -9,3 +9,5 @@ The [Strategic qualification scenarios](scenarios/qualification/) are colocated 
 The bundled [Conflagration](scenarios/sh44ser/conflagration/README.md), [Production Accord](scenarios/sh44ser/production-accord/README.md), and [Great War Manafount](scenarios/great-war/manafount/README.md) rehearsal groups are colocated here. Their public discovery paths follow these physical locations; scenario IDs, draft qualification and source identities are unchanged.
 
 The standalone quarterly matrix rehearsal and Great War quarterly boundary fixtures also reside in [scenarios/](scenarios/); the boundary is non-playable. Shared institutional and demo examples remain at the repository root.
+
+The Disputed Succession and River Basin Relief regression implementations live in [tests/](tests/). For focused execution use, for example, `python -m unittest strategic.tests.cases_disputed_succession -v`; repository and root tests-only discovery still use the legacy adapters. See the [test migration map](../docs/migration/r4d1-test-module-map.tsv).
