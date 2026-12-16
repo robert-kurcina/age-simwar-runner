@@ -33,7 +33,7 @@ def _count(value):
 
 def evidence(checkpoint):
     """One verified native snapshot; collect bounded evidence, not a story score."""
-    from age_runtime.mythos import admission, agreements, mythos, npc_agency
+    from narrative.runtime import admission, agreements, mythos, npc_agency
     state = mythos.read(Path(checkpoint))
     with admission.bind(state["scenario"]):
         mythos.verify(state)

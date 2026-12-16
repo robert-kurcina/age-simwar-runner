@@ -281,6 +281,83 @@ jobs:
           assert not any(row["unresolved_internal"] for row in report["python_inventory"].values())
           print("R5a2 complete baseline disposition:", counts)
           PY
+      - name: Verify R5c1 coherent Narrative runtime relocation
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r5c1-narrative-runtime'
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=7ccb3a2ec30faf4f0035f297293da4cbd912e974
+          git fetch --no-tags --depth=1 origin "$baseline"
+          work="$(mktemp -d)"
+          mkdir "$work/baseline"
+          git archive "$baseline" | tar -xf - -C "$work/baseline"
+          python - "$work/baseline" "$RUNNER_TEMP/r5a-runtime-dependencies.json" <<'PY'
+          import ast, csv, hashlib, json, sys
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          def blob(raw):
+              return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw).hexdigest()
+          with Path("docs/migration/r5c1-runtime-moves.tsv").open() as stream:
+              rows = list(csv.DictReader(stream, delimiter="\t"))
+          assert len(rows) == 111
+          assert len({r["new_path"] for r in rows}) == 111
+          assert {r["old_path"] for r in rows} == {p.relative_to(root).as_posix() for p in (root / "age_runtime/mythos").iterdir() if p.is_file()} | {"age_runtime/interfaces/crucible_local.py"}
+          assert {r["new_path"] for r in rows} == {p.as_posix() for p in Path("narrative/runtime").iterdir() if p.is_file()}
+          assert sum(r["change"] == "exact" for r in rows) == 30
+          for r in rows:
+              old, new = root / r["old_path"], Path(r["new_path"])
+              before, after = old.read_bytes(), new.read_bytes()
+              assert blob(before) == r["baseline_blob"], r
+              assert blob(after) == r["candidate_blob"], r
+              expected = before.replace(b"age_runtime.mythos", b"narrative.runtime") if old.suffix == ".py" else before
+              if r["change"] == "namespace_and_fingerprint":
+                  assert old.name == "admission.py"
+                  def other_code(raw):
+                      tree = ast.parse(raw)
+                      tree.body = [n for n in tree.body if not isinstance(n, ast.FunctionDef) or n.name != "engine_source"]
+                      return ast.dump(tree, include_attributes=False)
+                  assert other_code(expected) == other_code(after), r
+              else:
+                  assert expected == after, r
+              if old.suffix == ".json":
+                  assert not Path(r["old_path"]).exists(), r
+          report = json.loads(Path(sys.argv[2]).read_text())
+          assert report["counts"]["runtime_modules"] == 214
+          assert sum(r["path"].startswith("narrative/runtime/") for r in report["runtime"]) == 104
+          assert sum(r["category"] == "compatibility" for r in report["python_inventory"].values()) == 104
+          assert not report["errors"] and not report["missing_seeds"]
+          assert not any(r["unresolved_internal"] for r in report["python_inventory"].values())
+          assert not any(e["target"].startswith("age_runtime.mythos") or e["target"] == "age_runtime.interfaces.crucible_local"
+                         for r in report["python_inventory"].values() if r["category"] == "runtime" for e in r["imports"])
+          print("111 moved paths, exact blobs/namespace changes, and canonical graph verified")
+          PY
+          python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
+          printf '%s  %s\n' 'c2d4fe92fe215876a2fcdc752e192ee4f746c299c80798219d1124744cd3767b' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
+          python scripts/audit_scenario_contracts.py --output "$RUNNER_TEMP/r4c-scenario-contracts.json"
+          printf '%s  %s\n' 'c8f82f5ac0a73177c8643d7815b8f1d0f7802a297170fda988436083eb27601c' "$RUNNER_TEMP/r4c-scenario-contracts.json" | sha256sum -c -
+          cat > "$work/replay.py" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from age_runtime.core import runner
+          from age_runtime.mythos import mythos
+          out = Path(sys.argv[1])
+          out.mkdir()
+          s = json.loads(Path("scenarios/demo.json").read_text())
+          b = runner.advance(s, runner.initialize(s))
+          runner.verify_checkpoint(s, b)
+          runner.save(out / "strategic.json", b)
+          m = mythos.step(mythos.initial("boothbay", 42), "inspect_docks")
+          mythos.verify(m)
+          runner.save(out / "narrative.json", m)
+          PY
+          (cd "$work/baseline" && PYTHONHASHSEED=0 PYTHONPATH=. python "$work/replay.py" "$work/before" && PYTHONHASHSEED=0 python game.py list > "$work/before/catalog.json" && PYTHONHASHSEED=0 python game.py describe mythos boothbay > "$work/before/profile.json")
+          PYTHONHASHSEED=0 PYTHONPATH=. python "$work/replay.py" "$work/after"
+          PYTHONHASHSEED=0 python game.py list > "$work/after/catalog.json"
+          PYTHONHASHSEED=0 python game.py describe mythos boothbay > "$work/after/profile.json"
+          for name in strategic narrative catalog profile; do
+            cmp "$work/before/$name.json" "$work/after/$name.json"
+          done
+          python -m unittest tests.test_narrative_runtime_ownership tests.test_native_admission_baseline tests.test_shared_interfaces tests.test_mythos tests.test_crucible_local tests.test_creative_exchange -q
       - name: Capture Actualizer reference report
         run: |
           python -m actualizer.report > "$RUNNER_TEMP/r1b-actualizer.txt"
