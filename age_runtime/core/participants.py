@@ -1,7 +1,7 @@
 """Compile dated participant profiles; no decision policy or gameplay effects."""
 import copy
 import re
-from age_runtime.core.runner import digest
+from age_runtime.core.persistence import digest
 from age_runtime.core.source_compiler import checked_date, resolve_reference, resolve_evidence
 
 ID = re.compile(r"[a-z0-9][a-z0-9_.-]*")

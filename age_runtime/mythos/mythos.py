@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from age_runtime.core import opportunity_latitude as latitude
 from age_runtime.core import participants as participant_profiles
-from age_runtime.core.runner import save
+from age_runtime.core.persistence import save
 from age_runtime.mythos import projections, resolution, npc_agenda, settlement_activity, incidental_people, fear_behavior
 from age_runtime.mythos import spatial, pacing, events as narrative_events, proposals, beats, continuity, nominations, hooks, epistemic, establishment, agreements, locks, timed_details, emotions, reminders, npc_time, action_observations, behavior, expectations, npc_travel, npc_agency, medical
 from age_runtime.core import dxd_magic
