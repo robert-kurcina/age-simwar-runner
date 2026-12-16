@@ -1,0 +1,15 @@
+# R4c1 repair — missed Strategic Agent Pilot consumer
+
+Baseline `6dbe3288782155b23212ef1c5c1a0b1d6389966e` (#929 merged), tree `a1d2461423001f3f1a8ae2bf5683470562cab370`. R4c1 migration audit 49813743528 succeeded, but [Tests 49813743459](https://github.com/robert-kurcina/age-simwar-runner/actions/runs/49813743459) and [Chat runtime bundle 49813743505](https://github.com/robert-kurcina/age-simwar-runner/actions/runs/49813743505) failed. Python 3.10 ran all 1,253 tests with three errors; Python 3.12 matrix job was cancelled, and the bundle failed at its initial pinned-source test step. Do not represent the merged migration as qualified.
+
+## Root cause and correction
+
+The 58-test focused selection did not include tests.test_strategic_agent_pilot. The actual interface constructs ROOT / "scenarios" / "qualification" from separate path components rather than a single literal. It reads strait-compact-s5a.json and strait-compact-s5a-opening.json before its inference/relay loop. The previous migration missed this consumer. Three tests raised FileNotFoundError before inference, not because the Strategic mechanisms or scenario source changed. Rebase this single path expression to strategic/scenarios/qualification. All test assertions, authored data, operator attestations, model boundaries, source hashes and game rules are unchanged.
+
+## Additional regression gate
+
+Extend the existing committed-blob reference audit to report and, under --reject-legacy-qualification-paths, reject the common obsolete qualification path forms in active executable text. Normalize same-line quoted component joins, including the missed expression; distinguish canonical prefixed paths. Keep history/research/evidence/candidate documents out of this rejection gate, and retain existing private/retired exclusion fences before reading blobs. Self-test both positive and negative cases. This is targeted static detection, not proof of full dynamic-path closure. Do not replace complete regression execution with a path scan or focused selection.
+
+Local repair on the previously verified #928 public source bundle plus the R4c1 path substitutions: all three previously failing pilot tests passed under Python 3.13 with their existing mocks/relay fixtures (no external inference); scanner self-test passed, and zero obsolete qualification references detected in active executable files. CI must enforce both existing exact source-contract checksums, targeted pilot tests, the full Python 3.10/3.12 suite and extracted offline bundle. Record actual results before another configuration move. Candidate checks are pending at submission.
+
+The error changes no historical receipt or experiment priority. The installed engine fingerprint will change because the interface source changed. Keep old pins unchanged. No further scenario relocation in this repair; SH44SER and Great War resume only after the repair is qualified. Future relocation batches must inspect both runtime and test consumers, including path-component construction, and run complete regression rather than treat focused tests as sufficient.
