@@ -11,3 +11,5 @@ The first four track-owned candidate regression modules live in [tests/](tests/)
 The dramatic-control, delivery, direction, hooks, rendering, timing and related prose regression modules now also live in this project's tests directory. See the [cumulative test migration map](../docs/migration/r4d2-test-module-map.tsv) for canonical and legacy module names.
 
 Native gameplay and the `prime_*` regression cluster are also colocated; the [R4d3 cumulative map](../docs/migration/r4d3-test-module-map.tsv) supersedes the earlier maps for current navigation. Additional Prime and portable physical-profile suites remain subject to ownership/dependency review. Legacy test invocation remains supported.
+
+The remaining named Prime suites, associated Hook and qualification tests, and Narrative physical/Fear profile integrations now also reside in the track test directory. See the [R4d5 cumulative map](../docs/migration/r4d5-test-module-map.tsv). Shared DXD unit tests remain in the root pending final shared-engine disposition; existing cross-test helper import names are retained.
