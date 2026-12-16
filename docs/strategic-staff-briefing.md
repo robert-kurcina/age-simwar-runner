@@ -4,7 +4,7 @@ Use `python play.py private staff-brief SESSION.json` for a read-only,
 actor-scoped structured briefing. The command does not write a checkpoint and
 does not depend on a language model. An optional presentation JSON can be
 supplied with `--presentation PATH`; the existing
-`frameworks/strategic/presentation.json` defines five intervention domains.
+`strategic/frameworks/presentation.json` defines five intervention domains.
 
 A presentation can add explicit, reviewed mappings:
 
