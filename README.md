@@ -98,7 +98,7 @@ python -m unittest discover -v
 | age_runtime/examples/ | Demonstration implementations |
 | campaigns/ | Shared public Civic Recovery example |
 | scenarios/ | Shared examples and not-yet-relocated Strategic scenario inputs |
-| strategic/scenarios/qualification/ | Strategic qualification inputs and state-only fixtures |
+| strategic/scenarios/ | Strategic qualification inputs and bundled SH44SER/Great War rehearsals |
 | narrative/campaigns/ | Mythos and Sarna Len authored campaigns and trial overlays |
 | narrative/frameworks/mythos/ | Narrative framework and reviewed reference libraries |
 | strategic/frameworks/ | Strategic presentation profile and design presets |

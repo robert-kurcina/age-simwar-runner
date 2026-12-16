@@ -7,7 +7,7 @@ from age_runtime.core.draft_rehearsal import start_rehearsal
 from age_runtime.core.private_play import pending_factions, model_packet, model_choice, update, verify, record_decision
 from age_runtime.core.runner import digest
 
-ROOT = Path(__file__).resolve().parents[1] / "scenarios/sh44ser/production-accord/inventory.json"
+ROOT = Path(__file__).resolve().parents[1] / "strategic/scenarios/sh44ser/production-accord/inventory.json"
 SID = "production-accord-critical-goods-draft"
 
 

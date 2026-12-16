@@ -8,7 +8,7 @@ from age_runtime.core.private_play import establish_context, pending_factions, m
 from age_runtime.core.runner import digest
 from age_runtime.core.transition_preview import transition_preview, continue_rehearsal
 
-ROOT = Path(__file__).resolve().parents[1] / "scenarios/sh44ser/conflagration/inventory.json"
+ROOT = Path(__file__).resolve().parents[1] / "strategic/scenarios/sh44ser/conflagration/inventory.json"
 SOURCE = "mainlander-ingress-regional-draft"
 TARGET = "early-reconstruction-regional-draft"
 

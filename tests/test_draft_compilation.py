@@ -12,7 +12,7 @@ from age_runtime.core.source_compiler import parse_json
 from age_runtime.core.private_play import select
 from age_runtime.core.runner import initialize, verify_checkpoint, digest
 
-ROOT = Path(__file__).resolve().parents[1] / "scenarios/sh44ser/conflagration"
+ROOT = Path(__file__).resolve().parents[1] / "strategic/scenarios/sh44ser/conflagration"
 
 
 class DraftCompilationTest(unittest.TestCase):

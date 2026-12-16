@@ -13,7 +13,7 @@ import tempfile
 from age_runtime.core.runner import digest
 
 ROOT = Path(__file__).resolve().parents[2]
-SPEC = ROOT / "scenarios/great-war/manafount/scenario.json"
+SPEC = ROOT / "strategic/scenarios/great-war/manafount/scenario.json"
 
 
 def marker(pl):
@@ -340,7 +340,7 @@ def discovery(root=None):
                           "duration": {"clock": "event-driven-Time!", "endpoint_year": s["endpoint"]},
                           "conclusion": {"mode": "state-summary", "competitive_scoring": False},
                           "launcher": "python -m age_runtime.core.great_war",
-                          "guide": "scenarios/great-war/manafount/README.md"}]}
+                          "guide": "strategic/scenarios/great-war/manafount/README.md"}]}
 
 
 def main():

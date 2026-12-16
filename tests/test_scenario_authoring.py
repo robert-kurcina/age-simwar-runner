@@ -6,7 +6,7 @@ from pathlib import Path
 
 from age_runtime.core.scenario_authoring import review_candidate
 
-ROOT = Path(__file__).resolve().parents[1] / "scenarios/sh44ser/conflagration"
+ROOT = Path(__file__).resolve().parents[1] / "strategic/scenarios/sh44ser/conflagration"
 
 
 class ScenarioAuthoringTests(unittest.TestCase):

@@ -36,7 +36,7 @@ Use the shared draft-catalog entry point from the runner root with an already au
 
 ```sh
 python -m age_runtime.core.draft_compilation \
-  scenarios/sh44ser/conflagration/inventory.json \
+  strategic/scenarios/sh44ser/conflagration/inventory.json \
   /private/owners.json /private/new-compiled-output
 ```
 

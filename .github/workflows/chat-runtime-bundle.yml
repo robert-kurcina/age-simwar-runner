@@ -170,7 +170,7 @@ jobs:
           work="$(mktemp -d)"
           python -m zipfile -e "$out/runner-source.zip" "$work"
           cd "$work/age-simwar-runner"
-          inventory=scenarios/sh44ser/conflagration/inventory.json
+          inventory=strategic/scenarios/sh44ser/conflagration/inventory.json
           python play.py private discover "$inventory" > "$work/menu.json"
           python - "$inventory" "$work/menu.json" <<'PY'
           import json
