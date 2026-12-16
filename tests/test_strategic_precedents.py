@@ -12,7 +12,7 @@ from age_runtime.core.inference_context import project, orders_at_turn, developm
 class StrategicPrecedentTests(unittest.TestCase):
     def test_scoped_history_and_supersession(self):
         s = json.loads((Path(__file__).resolve().parents[1] /
-                        "scenarios/quarterly-matrix-synthetic.json").read_text())
+                        "strategic/scenarios/quarterly-matrix-synthetic.json").read_text())
         s["strategic_establishment"] = True
         t = s["turn_minutes"]
         s["dependent_events"] = [

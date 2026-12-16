@@ -8,7 +8,7 @@ from age_runtime.core import dxd_character, dxd_magic, capability_book
 class NativeMagicFoundationTests(unittest.TestCase):
     def setUp(self):
         self.pc = json.loads((Path(__file__).resolve().parents[1] /
-                              "docs/candidates/seal-graen-character.json").read_text())["profiles"]["pc"]
+                              "narrative/candidates/seal-graen-character.json").read_text())["profiles"]["pc"]
         a = dxd_character.derive(self.pc["attributes"], self.pc["body"])["attributes"]
         self.pool = dxd_magic.initial_manapool(a)
 

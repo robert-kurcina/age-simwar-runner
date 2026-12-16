@@ -29,7 +29,7 @@ class NativeAdmissionBaselineTests(unittest.TestCase):
                           'opening': 'The keeper hears water beating against the landing.'}
 
     def generated(self):
-        result = json.loads((ROOT / 'docs/candidates/phase-iii-cargo-platform.json').read_text())
+        result = json.loads((ROOT / 'narrative/candidates/phase-iii-cargo-platform.json').read_text())
         result.update(version=2, base=BASE)
         return result
 

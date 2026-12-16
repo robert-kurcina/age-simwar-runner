@@ -12,7 +12,7 @@ from age_runtime.core.runner import digest
 class IndirectAgencyTests(unittest.TestCase):
     def opening(self, root):
         s = json.loads((Path(__file__).resolve().parents[1] /
-                        "scenarios/quarterly-matrix-synthetic.json").read_text())
+                        "strategic/scenarios/quarterly-matrix-synthetic.json").read_text())
         for key, value in {"regional_presence_a": 5, "institutional_pressure_a": 2,
                            "policy_accommodation": 0}.items():
             s["initial"][key] = value

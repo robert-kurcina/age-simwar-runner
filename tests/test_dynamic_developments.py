@@ -11,7 +11,7 @@ from age_runtime.core.institutional_memory import recall
 class DynamicDevelopmentTests(unittest.TestCase):
     def setUp(self):
         self.s = json.loads((Path(__file__).resolve().parents[1] /
-                             "scenarios/quarterly-matrix-synthetic.json").read_text())
+                             "strategic/scenarios/quarterly-matrix-synthetic.json").read_text())
         self.s["dynamic_developments"] = True
         self.t = self.s["turn_minutes"]
         self.command = {"stage": {"id": "dsc:disruption", "minute": 2*self.t,

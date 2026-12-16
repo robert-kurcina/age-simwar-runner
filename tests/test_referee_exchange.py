@@ -18,7 +18,7 @@ class RefereeExchangeTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
         scenario = json.loads((Path(__file__).resolve().parents[1] /
-                                "scenarios/quarterly-matrix-synthetic.json").read_text())
+                                "strategic/scenarios/quarterly-matrix-synthetic.json").read_text())
         (root / "spec.json").write_text(json.dumps({"version": 1,
             "effective_date": "-1524-01-01", "scenario": scenario, "initial_refs": {}}))
         inventory = root / "inventory.json"

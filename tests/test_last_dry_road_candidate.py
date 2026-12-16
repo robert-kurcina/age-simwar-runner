@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from age_runtime.mythos import mythos, spatial
 
-PATH = Path(__file__).resolve().parents[1] / "docs/candidates/last-dry-road-configuration.json"
+PATH = Path(__file__).resolve().parents[1] / "narrative/candidates/last-dry-road-configuration.json"
 
 
 class TerminalRehearsalMixin:

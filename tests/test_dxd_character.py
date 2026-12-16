@@ -8,7 +8,7 @@ class DXDCharacterTests(unittest.TestCase):
         import json
         from pathlib import Path
         from age_runtime.core import dxd_conditions, dxd_psychology
-        path = Path(__file__).resolve().parents[1] / "docs/candidates/last-dry-road-characters.json"
+        path = Path(__file__).resolve().parents[1] / "narrative/candidates/last-dry-road-characters.json"
         candidate = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(candidate["date"], "1927-10-24")
         self.assertTrue(candidate["intrinsic_psychology"])
@@ -336,7 +336,7 @@ class DXDCharacterTests(unittest.TestCase):
         from pathlib import Path
         from age_runtime.core import dxd
         candidate = json.loads((Path(__file__).resolve().parents[1] /
-                                "docs/candidates/seal-graen-character.json").read_text())
+                                "narrative/candidates/seal-graen-character.json").read_text())
         pc = candidate["profiles"]["pc"]
         profile = pc["profile"]
         proficiency = profile["proficiencies"]
@@ -366,7 +366,7 @@ class DXDCharacterTests(unittest.TestCase):
         import json
         from pathlib import Path
         from age_runtime.core import dxd_conditions
-        root = Path(__file__).resolve().parents[1] / "docs/candidates"
+        root = Path(__file__).resolve().parents[1] / "narrative/candidates"
         candidate = json.loads((root / "seal-graen-character.json").read_text())["profiles"]["pc"]
         rules = json.loads((root / "seal-rules-candidate.json").read_text())
         story = json.loads((root / "seal-story-candidate.json").read_text())["story_config"]

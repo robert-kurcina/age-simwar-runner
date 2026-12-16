@@ -11,7 +11,7 @@ from age_runtime.core.observations import observe
 class FactionPackageTests(unittest.TestCase):
     def setUp(self):
         self.s = json.loads((Path(__file__).resolve().parents[1] /
-                             "scenarios/quarterly-matrix-synthetic.json").read_text())
+                             "strategic/scenarios/quarterly-matrix-synthetic.json").read_text())
         self.state = runner.initialize(self.s)
         self.novel = {"intervention": {
             "id": "limited-counter", "intent": "Apply limited counterpressure",

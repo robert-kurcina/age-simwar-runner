@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 from age_runtime.mythos import mythos
 
-PATH = Path(__file__).resolve().parents[1] / "docs/candidates/ram-island-displacement.json"
+PATH = Path(__file__).resolve().parents[1] / "narrative/candidates/ram-island-displacement.json"
 
 class RamIslandDisplacementTests(unittest.TestCase):
     def setUp(self):

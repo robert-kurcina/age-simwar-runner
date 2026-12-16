@@ -7,7 +7,7 @@ from pathlib import Path
 from age_runtime.core.historical_boundary import quarterly_window, validate_opening_boundary
 
 
-BOUNDARY = Path(__file__).resolve().parents[1] / "scenarios" / "great-war-quarterly-boundary.json"
+BOUNDARY = Path(__file__).resolve().parents[1] / "strategic/scenarios/great-war-quarterly-boundary.json"
 
 
 class HistoricalBoundaryTests(unittest.TestCase):

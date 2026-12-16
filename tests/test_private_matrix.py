@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class PrivateMatrixTests(unittest.TestCase):
     def test_complete_matrix_session(self):
-        s = json.loads((ROOT / "scenarios/quarterly-matrix-synthetic.json").read_text())
+        s = json.loads((ROOT / "strategic/scenarios/quarterly-matrix-synthetic.json").read_text())
         s["dependent_events"] = [{"id": "route-pressure", "minute": s["turn_minutes"],
                                   "participant": "patron_a",
                                   "requires": [{"key": "transit_access", "at_least": 7}],
@@ -114,7 +114,7 @@ class PrivateMatrixTests(unittest.TestCase):
             self.assertNotEqual(*results)
 
     def test_matrix_adapter_does_not_relax_accounting(self):
-        s = json.loads((ROOT / "scenarios/quarterly-matrix-synthetic.json").read_text())
+        s = json.loads((ROOT / "strategic/scenarios/quarterly-matrix-synthetic.json").read_text())
         s["initial"]["patron_a_free"] += 1
         with self.assertRaises(ValueError):
             play.supported(s)

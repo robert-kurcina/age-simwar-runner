@@ -22,7 +22,7 @@ class GeneratedCompositionTests(unittest.TestCase):
         env = patch.dict(os.environ, {"AGE_ADMITTED_SCENARIOS": str(self.root / "admitted")})
         env.start()
         self.addCleanup(env.stop)
-        self.candidate = json.loads((ROOT / "docs/candidates/phase-iii-cargo-platform.json").read_text())
+        self.candidate = json.loads((ROOT / "narrative/candidates/phase-iii-cargo-platform.json").read_text())
         self.sid = admission.admit(self.candidate)
 
     def act(self, state, action, proposal=None):

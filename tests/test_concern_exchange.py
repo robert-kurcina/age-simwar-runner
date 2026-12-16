@@ -17,7 +17,7 @@ class ConcernExchangeTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
         s = json.loads((Path(__file__).resolve().parents[1] /
-                        "scenarios/quarterly-matrix-synthetic.json").read_text())
+                        "strategic/scenarios/quarterly-matrix-synthetic.json").read_text())
         self.t = s["turn_minutes"]
         s.update(dynamic_developments=True, dynamic_negotiation=True,
                  strategic_establishment=True)
