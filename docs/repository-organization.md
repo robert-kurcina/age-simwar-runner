@@ -174,3 +174,7 @@ PR #927 merged at `4c6e588dc0254bdafbe0fda7dc3f7ac2cfdd4dbf`; Tests and exact so
 ### R4c1 Strategic qualification relocation — 2026-12-16
 
 PR #928 merged at `24b99cda04a7dd5f7e526b96b00d3433d1c77b8a`; preflight Tests and audit passed. [R4c1 record](migration/r4c1-strategic-qualification.md) and [move map](migration/r4c1-strategic-qualification-moves.tsv) relocate the 12 qualification JSON blobs unchanged. Locally verified public archive, ran 58 affected tests successfully, and reproduced both R4b and R4c report hashes exactly. Candidate CI enforces both prior hashes, Tests and bundle gates. Next SH44SER and Great War groups, with explicit review of public path metadata and direct consumers; candidate/admission records remain separate.
+
+### R4c1 repair — 2026-12-16
+
+PR #929 merged at `6dbe3288782155b23212ef1c5c1a0b1d6389966e` with source-contract audit passed but Tests and offline bundle failed: three Strategic Agent Pilot tests referenced the removed qualification path through a split-component runtime expression. [Repair record](migration/r4c1-qualification-pilot-repair.md) rebases that expression only, adds a targeted obsolete-path audit gate, retains both exact report hashes, and requires full regression and offline bundle qualification. Local focused repair tests passed; candidate checks outstanding. Do not proceed to SH44SER/Great War relocation until full repair qualification passes.

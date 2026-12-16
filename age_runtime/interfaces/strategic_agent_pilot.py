@@ -44,7 +44,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         raise ValueError("unknown pilot inference backend")
     if backend == "local":
         endpoint(base)
-    root = ROOT / "scenarios" / "qualification"
+    root = ROOT / "strategic/scenarios/qualification"
     scenario, initial = read_json(root / SCENARIO), read_json(root / OPENING)
     output = Path(output)
     output.mkdir(mode=0o700, parents=True, exist_ok=False)

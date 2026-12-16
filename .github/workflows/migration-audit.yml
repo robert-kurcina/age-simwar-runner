@@ -19,21 +19,24 @@ jobs:
       - name: Scan pinned checkout without retired or private content
         run: |
           python scripts/audit_migration_consumers.py --self-test
-          python scripts/audit_migration_consumers.py --output "$RUNNER_TEMP/r1b-consumers.json"
+          python scripts/audit_migration_consumers.py --reject-legacy-qualification-paths --output "$RUNNER_TEMP/r1b-consumers.json"
       - name: Verify existing R4b source and opening contracts
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4c1-strategic-qualification'
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4c1-qualification-pilot-repair'
         shell: bash
         run: |
           set -euo pipefail
           python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
           printf '%s  %s\n' '6eab0e1bc9e9c044ebfe27ec79ed40ed465935ce62332d38c523ac3bb634cba3' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
       - name: Verify R4c Strategic scenario opening contracts
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4c1-strategic-qualification'
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4c1-qualification-pilot-repair'
         shell: bash
         run: |
           set -euo pipefail
           python scripts/audit_scenario_contracts.py --output "$RUNNER_TEMP/r4c-scenario-contracts.json"
           printf '%s  %s\n' 'c8f82f5ac0a73177c8643d7815b8f1d0f7802a297170fda988436083eb27601c' "$RUNNER_TEMP/r4c-scenario-contracts.json" | sha256sum -c -
+      - name: Verify Strategic Agent Pilot path repair
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4c1-qualification-pilot-repair'
+        run: python -m unittest tests.test_strategic_agent_pilot -v
       - name: Capture Actualizer reference report
         run: |
           python -m actualizer.report > "$RUNNER_TEMP/r1b-actualizer.txt"
