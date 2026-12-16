@@ -24,8 +24,8 @@ NARRATIVE_DOCS = re.compile(r"narrative-(?:chat-play-qualification|gm-fiat|time-
 SOURCE_PATHS = re.compile(r"\b(?:frameworks|campaigns)\b")
 MYTHOS_FRAMEWORKS = re.compile(r"\b(?:CHARACTER_DESIGN\.md|character-system\.json|fear-metaphysical-sources\.json|fear-zoology\.json|framework\.json|professional-progression\.json|provenance\.json)\b")
 SCENARIO_PATHS = re.compile(r"\bscenarios\b|docs/candidates|narrative/candidates|scenario-spec\.json|inventory\.json")
-# Detect the two common literal forms of the retired qualification location.
-LEGACY_QUALIFICATION = re.compile(r"(?<!strategic/)\bscenarios/qualification(?:/|\b)")
+# Detect common literal forms of relocated Strategic scenario directories.
+LEGACY_STRATEGIC_SCENARIO = re.compile(r"(?<!strategic/)\bscenarios/(?:qualification|sh44ser|great-war)(?:/|(?=[\"']|$))")
 EXECUTABLE_SUFFIXES = {".py", ".yaml", ".yml", ".sh", ".js", ".ps1", ".bat"}
 DYNAMIC = re.compile(r"\b(?:__file__|importlib|run_module|run_path|glob|rglob)\b")
 TEXT_SUFFIXES = {".py", ".md", ".json", ".txt", ".yaml", ".yml", ".toml",
@@ -48,10 +48,10 @@ def text_kind(path):
     return p.suffix.casefold() in TEXT_SUFFIXES or p.name in TEXT_NAMES
 
 
-def legacy_qualification_lines(source):
+def legacy_strategic_scenario_lines(source):
     # Normalize same-line quoted path component joins, not arbitrary code.
     return [number for number, line in enumerate(source.splitlines(), 1)
-            if LEGACY_QUALIFICATION.search(re.sub(r"[\"']\s*/\s*[\"']", "/", line))]
+            if LEGACY_STRATEGIC_SCENARIO.search(re.sub(r"[\"']\s*/\s*[\"']", "/", line))]
 
 
 def active_executable(path):
@@ -141,7 +141,7 @@ def inspect(root):
         raise SystemExit("Tracked checkout must match HEAD; use a clean checkout")
     report = {"revision": git(root, "rev-parse", "HEAD").decode().strip(),
               "counts": {}, "matches": [], "skipped": [], "parse_errors": [],
-              "research_links": [], "legacy_qualification_refs": []}
+              "research_links": [], "legacy_strategic_scenario_refs": []}
     def count(k):
         report["counts"][k] = report["counts"].get(k, 0) + 1
 
@@ -187,9 +187,9 @@ def inspect(root):
             continue
         count("scanned")
         if active_executable(path):
-            report["legacy_qualification_refs"].extend(
+            report["legacy_strategic_scenario_refs"].extend(
                 {"path": path, "line": number}
-                for number in legacy_qualification_lines(source))
+                for number in legacy_strategic_scenario_lines(source))
         lines = {"tool_refs": [], "wrapper_cli_refs": [], "dynamic_path_refs": [], "track_plan_refs": [], "research_path_refs": [], "strategic_doc_refs": [], "narrative_doc_refs": [], "source_path_refs": [], "mythos_framework_refs": [], "scenario_candidate_refs": []}
         for number, line in enumerate(source.splitlines(), 1):
             for label, pattern in (("tool_refs", TOOLS), ("wrapper_cli_refs", CLI),
@@ -230,10 +230,14 @@ def self_test():
     assert MYTHOS_FRAMEWORKS.search('FRAMEWORK_ROOT / "fear-zoology.json"')
     assert SCENARIO_PATHS.search("scenarios/sh44ser/conflagration/inventory.json")
     assert SCENARIO_PATHS.search("docs/candidates/seal-story-candidate.json")
-    assert legacy_qualification_lines('ROOT / "scenarios" / "qualification"') == [1]
-    assert legacy_qualification_lines('"scenarios/qualification/inventory.json"') == [1]
-    assert not legacy_qualification_lines('ROOT / "strategic" / "scenarios" / "qualification"')
-    assert not legacy_qualification_lines('"strategic/scenarios/qualification/inventory.json"')
+    assert legacy_strategic_scenario_lines('ROOT / "scenarios" / "qualification"') == [1]
+    assert legacy_strategic_scenario_lines('"scenarios/qualification/inventory.json"') == [1]
+    assert not legacy_strategic_scenario_lines('ROOT / "strategic" / "scenarios" / "qualification"')
+    assert not legacy_strategic_scenario_lines('"strategic/scenarios/qualification/inventory.json"')
+    assert legacy_strategic_scenario_lines('ROOT / "scenarios" / "sh44ser" / "conflagration"') == [1]
+    assert legacy_strategic_scenario_lines('"scenarios/great-war/manafount/README.md"') == [1]
+    assert not legacy_strategic_scenario_lines('"strategic/scenarios/sh44ser/conflagration/inventory.json"')
+    assert not legacy_strategic_scenario_lines('"scenarios/great-war-quarterly-boundary.json"')
     assert active_executable("age_runtime/interfaces/strategic_agent_pilot.py")
     assert not active_executable("narrative/_research/example/replay.js")
     assert NARRATIVE_DOCS.search("docs/narrative-gm-fiat.md#anchor")
@@ -264,8 +268,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--reject-legacy-qualification-paths", action="store_true",
-                        help="Fail on detected obsolete qualification paths in active executable text")
+    parser.add_argument("--reject-legacy-strategic-scenario-paths", "--reject-legacy-qualification-paths", action="store_true",
+                        help="Fail on detected obsolete Strategic scenario paths in active executable text")
     args = parser.parse_args()
     if args.self_test:
         self_test()
@@ -278,14 +282,14 @@ def main():
     print(json.dumps({"revision": report["revision"], "counts": report["counts"],
                       "matching_files": len(report["matches"]),
                       "parse_errors": len(report["parse_errors"]),
-                      "legacy_qualification_refs": len(report["legacy_qualification_refs"]),
+                      "legacy_strategic_scenario_refs": len(report["legacy_strategic_scenario_refs"]),
                       "research_link_sources": len(report["research_links"]),
                       "research_links_needing_review": sum(
                           link["needs_review"] for item in report["research_links"]
                           for link in item["links"])}, sort_keys=True))
-    if args.reject_legacy_qualification_paths and report["legacy_qualification_refs"]:
-        raise SystemExit("Obsolete qualification paths: " +
-                         json.dumps(report["legacy_qualification_refs"]))
+    if args.reject_legacy_strategic_scenario_paths and report["legacy_strategic_scenario_refs"]:
+        raise SystemExit("Obsolete Strategic scenario paths: " +
+                         json.dumps(report["legacy_strategic_scenario_refs"]))
 
 
 if __name__ == "__main__":

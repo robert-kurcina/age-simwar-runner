@@ -19,8 +19,8 @@ from age_runtime.core.private_play import eligible_perspectives, inventory
 # Keys are stable report identifiers, not physical path strings.
 INVENTORIES = (
     ("qualification", "strategic/scenarios/qualification/inventory.json"),
-    ("conflagration", "scenarios/sh44ser/conflagration/inventory.json"),
-    ("production-accord", "scenarios/sh44ser/production-accord/inventory.json"),
+    ("conflagration", "strategic/scenarios/sh44ser/conflagration/inventory.json"),
+    ("production-accord", "strategic/scenarios/sh44ser/production-accord/inventory.json"),
 )
 
 

@@ -8,7 +8,7 @@ from age_runtime.core.player_requests import planning_packet, planning_prompt, v
 from age_runtime.core.private_play import record_decision
 from age_runtime.core.runner import digest
 
-ROOT = Path(__file__).resolve().parents[1] / "scenarios/sh44ser/conflagration/inventory.json"
+ROOT = Path(__file__).resolve().parents[1] / "strategic/scenarios/sh44ser/conflagration/inventory.json"
 SID = "mainlander-ingress-regional-draft"
 
 

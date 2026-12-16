@@ -13,7 +13,7 @@ from age_runtime.core.runner import (
 from age_runtime.core.observations import observe
 from age_runtime.core.institutional_memory import recall
 
-ROOT = Path(__file__).resolve().parents[1] / "scenarios/sh44ser/conflagration"
+ROOT = Path(__file__).resolve().parents[1] / "strategic/scenarios/sh44ser/conflagration"
 CATALOG = ROOT / "inventory.json"
 
 

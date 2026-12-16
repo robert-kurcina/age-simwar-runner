@@ -114,8 +114,8 @@ def bundled_catalog(root=None):
     """Discover explicitly tracked strategic rehearsal inventories, not private files."""
     from pathlib import Path
     root = Path(root) if root is not None else Path(__file__).resolve().parents[2]
-    entries = ("scenarios/sh44ser/conflagration/inventory.json",
-               "scenarios/sh44ser/production-accord/inventory.json")
+    entries = ("strategic/scenarios/sh44ser/conflagration/inventory.json",
+               "strategic/scenarios/sh44ser/production-accord/inventory.json")
     result = []
     for relative in entries:
         menu = discover(root / relative)

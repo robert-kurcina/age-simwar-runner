@@ -6,7 +6,7 @@ from pathlib import Path
 
 from age_runtime.core.campaign_discovery import discover
 
-ROOT = Path(__file__).resolve().parents[1] / "scenarios/sh44ser/conflagration/inventory.json"
+ROOT = Path(__file__).resolve().parents[1] / "strategic/scenarios/sh44ser/conflagration/inventory.json"
 
 
 class CampaignDiscoveryTests(unittest.TestCase):

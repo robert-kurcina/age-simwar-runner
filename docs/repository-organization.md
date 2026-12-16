@@ -178,3 +178,7 @@ PR #928 merged at `24b99cda04a7dd5f7e526b96b00d3433d1c77b8a`; preflight Tests an
 ### R4c1 repair — 2026-12-16
 
 PR #929 merged at `6dbe3288782155b23212ef1c5c1a0b1d6389966e` with source-contract audit passed but Tests and offline bundle failed: three Strategic Agent Pilot tests referenced the removed qualification path through a split-component runtime expression. [Repair record](migration/r4c1-qualification-pilot-repair.md) rebases that expression only, adds a targeted obsolete-path audit gate, retains both exact report hashes, and requires full regression and offline bundle qualification. Local focused repair tests passed; candidate checks outstanding. Do not proceed to SH44SER/Great War relocation until full repair qualification passes.
+
+### R4c2 bundled Strategic scenarios — 2026-12-16
+
+PR #930 merged at `baf95efe4c236b15b4f4a23875a3f1913fac9158`; repair audit and Tests passed and local full suite passed 1,253/1,253, repair bundle still running at review. [R4c2 record](migration/r4c2-bundled-strategic-scenarios.md) and [move map](migration/r4c2-bundled-strategic-moves.tsv) relocate 16 files (14 exact blobs, two README command-path edits). Local 61 focused tests passed; R4c hash unchanged, R4b only strategic catalog digest changed due to three verified navigation strings. CI checks new explained R4b checksum, original R4c checksum, obsolete path guard, full Tests and both public bundles. No new admission or experiment changes. Next standalone fixtures and Narrative candidate inputs.
