@@ -21,34 +21,34 @@ jobs:
           python scripts/audit_migration_consumers.py --self-test
           python scripts/audit_migration_consumers.py --reject-legacy-strategic-scenario-paths --output "$RUNNER_TEMP/r1b-consumers.json"
       - name: Verify R4b source and opening contracts with reviewed navigation paths
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d1-test-ownership-pilot'
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d2-dramatic-strategic-tests'
         shell: bash
         run: |
           set -euo pipefail
           python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
           printf '%s  %s\n' 'c2d4fe92fe215876a2fcdc752e192ee4f746c299c80798219d1124744cd3767b' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
       - name: Verify R4c Strategic scenario opening contracts
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d1-test-ownership-pilot'
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d2-dramatic-strategic-tests'
         shell: bash
         run: |
           set -euo pipefail
           python scripts/audit_scenario_contracts.py --output "$RUNNER_TEMP/r4c-scenario-contracts.json"
           printf '%s  %s\n' 'c8f82f5ac0a73177c8643d7815b8f1d0f7802a297170fda988436083eb27601c' "$RUNNER_TEMP/r4c-scenario-contracts.json" | sha256sum -c -
       - name: Verify Strategic Agent Pilot path repair
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d1-test-ownership-pilot'
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d2-dramatic-strategic-tests'
         run: python -m unittest tests.test_strategic_agent_pilot -v
       - name: Verify R4d test ownership and discovery
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d1-test-ownership-pilot'
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d2-dramatic-strategic-tests'
         shell: bash
         run: |
           set -euo pipefail
-          baseline=cbda227f653d55f4d168ca1ce70edc00f77545c6
+          baseline=b8f11b7029b7cd10f1bd38a0a3c90dcbeecc16c2
           git fetch --no-tags --depth=1 origin "$baseline"
           mkdir -p "$RUNNER_TEMP/r4d-baseline"
           git archive "$baseline" | tar -xf - -C "$RUNNER_TEMP/r4d-baseline"
-          python scripts/audit_test_discovery.py --baseline "$RUNNER_TEMP/r4d-baseline" --map docs/migration/r4d1-test-module-map.tsv --inventory "$RUNNER_TEMP/r4d-inventory.json" --output "$RUNNER_TEMP/r4d-discovery.json"
-          python -m unittest narrative.tests.cases_castine_institutional_displacement_candidate narrative.tests.cases_ram_island_displacement_candidate narrative.tests.cases_last_dry_road_candidate narrative.tests.cases_seal_candidate strategic.tests.cases_disputed_succession strategic.tests.cases_river_basin_qualification tests.test_admitted_narrative -q
-          python -m unittest tests.test_castine_institutional_displacement_candidate tests.test_ram_island_displacement_candidate tests.test_last_dry_road_candidate tests.test_seal_candidate tests.test_disputed_succession tests.test_river_basin_qualification -q
+          python scripts/audit_test_discovery.py --baseline "$RUNNER_TEMP/r4d-baseline" --map docs/migration/r4d2-test-module-map.tsv --inventory "$RUNNER_TEMP/r4d-inventory.json" --output "$RUNNER_TEMP/r4d-discovery.json"
+          python -m unittest narrative.tests.cases_authorial_prose_contract narrative.tests.cases_dramatic_control narrative.tests.cases_dramatic_control_native narrative.tests.cases_dramatic_delivery narrative.tests.cases_dramatic_direction narrative.tests.cases_dramatic_hooks narrative.tests.cases_dramatic_rendering_contract narrative.tests.cases_dramatic_synthesis narrative.tests.cases_dramatic_timing narrative.tests.cases_shared_dramatic_pools strategic.tests.cases_great_war strategic.tests.cases_historical_boundary strategic.tests.cases_strait_compact_opening strategic.tests.cases_strategic_attention strategic.tests.cases_strategic_direction strategic.tests.cases_strategic_revelation_trial -q
+          python -m unittest tests.test_authorial_prose_contract tests.test_dramatic_control tests.test_dramatic_control_native tests.test_dramatic_delivery tests.test_dramatic_direction tests.test_dramatic_hooks tests.test_dramatic_rendering_contract tests.test_dramatic_synthesis tests.test_dramatic_timing tests.test_shared_dramatic_pools tests.test_great_war tests.test_historical_boundary tests.test_strait_compact_opening tests.test_strategic_attention tests.test_strategic_direction tests.test_strategic_revelation_trial -q
       - name: Capture Actualizer reference report
         run: |
           python -m actualizer.report > "$RUNNER_TEMP/r1b-actualizer.txt"
