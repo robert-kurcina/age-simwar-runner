@@ -3,23 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from age_runtime.core.runner import validate
-
-def bundled_manifest_paths(root):
-    """Discover bundled manifests in historical campaign-directory order.
-
-    Narrative's two relocated catalogs have one physical authority. Do not
-    silently pick a stale legacy copy or admit new implicit Narrative roots.
-    The remaining root campaign discovery contract is unchanged.
-    """
-    root = Path(root)
-    names = ("mythos", "sarna-len")
-    paths = list((root / "campaigns").glob("*/campaign.json"))
-    if any(path.parent.name in names for path in paths):
-        raise ValueError("legacy Narrative campaign manifest present; use narrative/campaigns")
-    paths.extend(path for name in names
-                 if (path := root / "narrative" / "campaigns" / name / "campaign.json").is_file())
-    return sorted(paths, key=lambda path: path.parent.name)
-
+from age_runtime.core.campaign_catalog import bundled_manifest_paths
 
 def load_campaign(path):
     path = Path(path).resolve()

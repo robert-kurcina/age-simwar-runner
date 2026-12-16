@@ -199,6 +199,61 @@ jobs:
           cmp "$work/before/strategic.json" "$work/after/strategic.json"
           cmp "$work/before/narrative.json" "$work/after/narrative.json"
           python -m unittest tests.test_source_inputs tests.test_source_compiler tests.test_participants tests.test_configuration_evidence tests.test_setting_intelligence tests.test_local_model tests.test_crucible_local tests.test_faction_context tests.test_historical_dates tests.test_runner tests.test_mythos -q
+      - name: Verify R5b3 catalog and transport boundaries
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r5b3-shared-catalog-transport'
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=25342add154e3c8590a58aae77ab01ca3f9d215d
+          git fetch --no-tags --depth=1 origin "$baseline"
+          work="$(mktemp -d)"
+          mkdir "$work/baseline"
+          git archive "$baseline" | tar -xf - -C "$work/baseline"
+          python - "$work/baseline" <<'PY'
+          import ast
+          from pathlib import Path
+          import sys
+          def definitions(path):
+              source = path.read_text()
+              return {node.name: ast.get_source_segment(source, node)
+                      for node in ast.parse(source).body
+                      if isinstance(node, (ast.FunctionDef, ast.ClassDef))}
+          for old, new, expected in [
+              ("age_runtime/core/campaign.py", "age_runtime/core/campaign_catalog.py", {"bundled_manifest_paths"}),
+              ("age_runtime/interfaces/local_model.py", "age_runtime/interfaces/model_transport.py", {"NoRedirect", "endpoint", "complete_json"}),
+          ]:
+              before = definitions(Path(sys.argv[1]) / old)
+              moved = definitions(Path(new))
+              retained = definitions(Path(old))
+              assert set(moved) == expected
+              assert all(before[name] == body for name, body in moved.items())
+              assert retained == {name: body for name, body in before.items() if name not in moved}
+          print("Exact moved and retained catalog/transport definitions verified")
+          PY
+          cat > "$work/replay.py" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from age_runtime.core import runner
+          from age_runtime.mythos import mythos
+          out = Path(sys.argv[1])
+          out.mkdir()
+          s = json.loads(Path("scenarios/demo.json").read_text())
+          b = runner.advance(s, runner.initialize(s))
+          runner.verify_checkpoint(s, b)
+          runner.save(out / "strategic.json", b)
+          m = mythos.step(mythos.initial("boothbay", 42), "inspect_docks")
+          mythos.verify(m)
+          runner.save(out / "narrative.json", m)
+          print(runner.digest(b), mythos.digest(m))
+          PY
+          (cd "$work/baseline" && PYTHONHASHSEED=0 PYTHONPATH=. python "$work/replay.py" "$work/before" && PYTHONHASHSEED=0 python game.py list > "$work/before/catalog.json" && PYTHONHASHSEED=0 python game.py describe mythos boothbay > "$work/before/profile.json")
+          PYTHONHASHSEED=0 PYTHONPATH=. python "$work/replay.py" "$work/after"
+          PYTHONHASHSEED=0 python game.py list > "$work/after/catalog.json"
+          PYTHONHASHSEED=0 python game.py describe mythos boothbay > "$work/after/profile.json"
+          for name in strategic narrative catalog profile; do
+            cmp "$work/before/$name.json" "$work/after/$name.json"
+          done
+          python -m unittest tests.test_shared_interfaces tests.test_local_model tests.test_campaign_discovery tests.test_scenario_profile tests.test_crucible_local tests.test_referee_exchange tests.test_concern_exchange tests.test_strategic_interaction tests.test_strategic_settlement tests.test_faction_deliberation tests.test_strategic_cycle tests.test_strategic_agent_pilot tests.test_strategic_trial tests.test_runner tests.test_mythos -q
       - name: Capture R5a runtime dependency evidence
         run: |
           python scripts/audit_runtime_dependencies.py --self-test

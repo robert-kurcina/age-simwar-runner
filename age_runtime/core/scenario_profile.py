@@ -1,7 +1,7 @@
 """Common descriptive profile of existing scenarios, not a new rules engine."""
 import json
 from pathlib import Path
-from age_runtime.core.campaign import bundled_manifest_paths
+from age_runtime.core.campaign_catalog import bundled_manifest_paths
 
 ROOT = Path(__file__).resolve().parents[2]
 
