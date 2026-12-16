@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+from age_runtime.core.persistence import digest, save
 from age_runtime.core.actors import validate_actors, evaluate
 from age_runtime.core import dynamic_developments
 from age_runtime.core.events import validate_dependent_events, resolve_dependent_events
@@ -17,9 +18,6 @@ from age_runtime.core import negotiation, communications, diplomacy, establishme
 
 CHECKPOINT_VERSION = 2
 GAME_LENGTHS = {"Short": 6, "Standard": 12, "Extended": 24}
-
-def digest(value):
-    return hashlib.sha256(json.dumps(value, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
 def integer(value):
     return type(value) is int
@@ -550,20 +548,6 @@ def verify_checkpoint(s, state):
             expected = advance(s, expected)
     if index != len(records) or digest(expected) != digest(state):
         raise ValueError("checkpoint differs from deterministic replay")
-
-def save(path, state):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=path.parent)
-    try:
-        with os.fdopen(fd, "w") as f:
-            json.dump(state, f, indent=2, allow_nan=False)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp, path)
-    finally:
-        if os.path.exists(tmp):
-            os.unlink(tmp)
 
 def main():
     p = argparse.ArgumentParser()

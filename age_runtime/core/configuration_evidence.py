@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import re
 
-from age_runtime.core.runner import digest
+from age_runtime.core.persistence import digest
 from age_runtime.core.source_compiler import checked_date, parse_json, resolve_evidence
 from age_runtime.core.setting_intelligence import _read_document
 
