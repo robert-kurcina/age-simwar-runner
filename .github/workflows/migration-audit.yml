@@ -20,22 +20,13 @@ jobs:
         run: |
           python scripts/audit_migration_consumers.py --self-test
           python scripts/audit_migration_consumers.py --output "$RUNNER_TEMP/r1b-consumers.json"
-      - name: Compare R4a discovery with pinned public baseline
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4a-actualizer-tests'
+      - name: Verify R4b1 public source and opening contracts
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4b1-strategic-frameworks'
         shell: bash
         run: |
           set -euo pipefail
-          baseline=60e14580cd60f38dee1762e12ce6449dff4c0f60
-          git fetch --no-tags --depth=1 origin "$baseline"
-          mkdir -p "$RUNNER_TEMP/r4a-baseline"
-          git archive "$baseline" | tar -xf - -C "$RUNNER_TEMP/r4a-baseline"
-          python scripts/audit_test_discovery.py --baseline "$RUNNER_TEMP/r4a-baseline" --output "$RUNNER_TEMP/r4a-discovery.json"
-          python -m unittest actualizer.tests.cases -v
-          python -m unittest tests.test_actualizer -v
-          python tests/test_actualizer.py
-      - name: Capture R4b public source and opening contracts
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4b-source-path-preflight'
-        run: python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
+          python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
+          printf '%s  %s\n' '6eab0e1bc9e9c044ebfe27ec79ed40ed465935ce62332d38c523ac3bb634cba3' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
       - name: Capture Actualizer reference report
         run: |
           python -m actualizer.report > "$RUNNER_TEMP/r1b-actualizer.txt"
@@ -46,6 +37,5 @@ jobs:
           path: |
             ${{ runner.temp }}/r1b-consumers.json
             ${{ runner.temp }}/r1b-actualizer.txt
-            ${{ runner.temp }}/r4a-discovery.json
             ${{ runner.temp }}/r4b-source-contracts.json
           if-no-files-found: error

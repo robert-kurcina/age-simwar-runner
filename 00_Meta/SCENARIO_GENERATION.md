@@ -135,7 +135,7 @@ a bounded preparation helper, not automatic narrative scenario registration.
 
 ## Strategic presentation
 
-Use the staff-briefing profile in frameworks/strategic/presentation.json as a presentation preference, not a resolution rule. Report actual player results, other participant developments if available, assessment, then legal options. Show fewer options if only fewer are supported. Do not fabricate independent actor actions, effects or confidence estimates. Free-form requests must map to validated actions; unsupported requests do not execute. Optional statements are narrative unless the engine explicitly supports consequences.
+Use the staff-briefing profile in strategic/frameworks/presentation.json as a presentation preference, not a resolution rule. Report actual player results, other participant developments if available, assessment, then legal options. Show fewer options if only fewer are supported. Do not fabricate independent actor actions, effects or confidence estimates. Free-form requests must map to validated actions; unsupported requests do not execute. Optional statements are narrative unless the engine explicitly supports consequences.
 
 Duration presets and challenge/fidelity/visibility labels in settings.json are design suggestions only. Do not claim a setting changes mechanics until the selected framework implements it.
 
