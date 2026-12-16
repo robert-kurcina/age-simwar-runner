@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from age_runtime.mythos import metaphysical_sources, mythos
 
-LIBRARY = json.loads((Path(__file__).resolve().parents[1] / "frameworks/mythos/fear-metaphysical-sources.json").read_text(encoding="utf-8"))
+LIBRARY = json.loads((Path(__file__).resolve().parents[1] / "narrative/frameworks/mythos/fear-metaphysical-sources.json").read_text(encoding="utf-8"))
 
 class MetaphysicalSourcesTests(unittest.TestCase):
     def test_boothbay_runtime_binding(self):
