@@ -1,6 +1,6 @@
 # Repository organization — staged migration
 
-Status: R0 accepted and merged, 2026-12-11. R1a merged; R1b scoped audit executed, broader ownership review remains open; R2a merged and qualified; R3a Actualizer plan relocation merged; R3b Narrative plan and goals relocation merged; R3c Strategic plan relocation merged; R3d research relocation preflight merged; R3e Narrative research relocation merged; R3f Strategic operative documentation submitted 2026-12-15. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
+Status: R0 accepted and merged, 2026-12-11. R1a merged; R1b scoped audit executed, broader ownership review remains open; R2a merged and qualified; R3a Actualizer plan relocation merged; R3b Narrative plan and goals relocation merged; R3c Strategic plan relocation merged; R3d research relocation preflight merged; R3e Narrative research relocation merged; R3f Strategic operative documentation merged; R3g Narrative operative documentation submitted 2026-12-15. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
 
 ## Current problem
 
@@ -138,3 +138,7 @@ PR #918 merged at `6062f15143308f5e456f03af1519c3ad06dc1e72`. Preflight artifact
 ### R3f Strategic operative documentation — 2026-12-15
 
 PR #919 merged at `cf59b24cd65278e9f3cceb8f0ec7841ffd6dcc01`, with candidate migration audit passed and behavioral checks outstanding at review. [R3f record](migration/r3f-strategic-docs.md) and [path map](migration/r3f-strategic-docs.tsv) move four operative documents to `strategic/docs/` while retaining old heading/anchor indexes and rebasing active consumers. No frozen evidence or runtime changes. Candidate CI and executable-reference review remain required. Next bounded batch: Narrative operative documentation; broader root docs classification, R4 and R2b remain open.
+
+### R3g Narrative operative documentation — 2026-12-15
+
+PR #920 merged at `a8eff2f33444f8c2b10efa6a5abfeeac6c8fa707`; its migration audit passed, behavioral CI outstanding at inspection. [R3g record](migration/r3g-narrative-docs.md) and [path map](migration/r3g-narrative-docs.tsv) move eight operative documents into `narrative/docs/`, preserving old heading indexes and updating active consumers. Shared governance stays in 00_Meta. No experimental behavior or historical research changes. Next R3h remaining documentation classification, then R4 path/discovery/replay qualification. Broader R1 and R2b remain open.
