@@ -1,6 +1,6 @@
 # Repository organization — staged migration
 
-Status: R0 accepted and merged, 2026-12-11. R1a merged; R1b scoped audit executed, broader ownership review remains open; R2a merged and qualified; R3a Actualizer plan relocation merged; R3b Narrative plan and goals relocation merged; R3c Strategic plan relocation merged; R3d research relocation preflight merged; R3e Narrative research relocation merged; R3f Strategic operative documentation merged; R3g Narrative operative documentation submitted 2026-12-15. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
+Status: R0 accepted and merged, 2026-12-11. R1a merged; R1b scoped audit executed, broader ownership review remains open; R2a merged and qualified; R3a Actualizer plan relocation merged; R3b Narrative plan and goals relocation merged; R3c Strategic plan relocation merged; R3d research relocation preflight merged; R3e Narrative research relocation merged; R3f Strategic operative documentation merged; R3g Narrative operative documentation merged; R3h root docs disposition and R4 transition submitted 2026-12-16. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
 
 ## Current problem
 
@@ -142,3 +142,7 @@ PR #919 merged at `cf59b24cd65278e9f3cceb8f0ec7841ffd6dcc01`, with candidate mig
 ### R3g Narrative operative documentation — 2026-12-15
 
 PR #920 merged at `a8eff2f33444f8c2b10efa6a5abfeeac6c8fa707`; its migration audit passed, behavioral CI outstanding at inspection. [R3g record](migration/r3g-narrative-docs.md) and [path map](migration/r3g-narrative-docs.tsv) move eight operative documents into `narrative/docs/`, preserving old heading indexes and updating active consumers. Shared governance stays in 00_Meta. No experimental behavior or historical research changes. Next R3h remaining documentation classification, then R4 path/discovery/replay qualification. Broader R1 and R2b remain open.
+
+### R3h root documentation disposition and R4 transition — 2026-12-16
+
+PR #921 merged at `0381c5551e9628986060506924984eb1ddbb7358`; candidate Tests, Chat runtime bundle and migration audit all passed. [R3h disposition record](migration/r3h-root-docs-disposition.md) and [pinned manifest](migration/r3h-root-docs-disposition.tsv) classify all 461 eligible baseline root documentation files at path level, with explicit confidence and handling; see the [documentation index](README.md). Distinct authoritative track homes are established. Physical relocation of mixed historical material is not a prerequisite for R4; preserve existing paths until scoped source-pin, authority and consumer review. Proceed with Actualizer test ownership first, with fixture-path, exact discovery and compatibility verification; then review framework/campaign/scenario/candidate dependencies. R1 broader review and R2b remain open; no source or historical evidence moved in R3h.
