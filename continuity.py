@@ -1,6 +1,6 @@
-"""Compatibility entry point; implementation is in age_runtime.core.continuity."""
+"""Compatibility entry point; implementation is in strategic.runtime.continuity."""
 import sys
-from age_runtime.core import continuity as _implementation
+from strategic.runtime import continuity as _implementation
 
 if __name__ == "__main__":
     _implementation.main()

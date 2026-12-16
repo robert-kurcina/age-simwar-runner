@@ -1,6 +1,6 @@
-"""Compatibility entry point; implementation is in age_runtime.core.private_play."""
+"""Compatibility entry point; implementation is in strategic.runtime.private_play."""
 import sys
-from age_runtime.core import private_play as _implementation
+from strategic.runtime import private_play as _implementation
 
 if __name__ == "__main__":
     _implementation.main()

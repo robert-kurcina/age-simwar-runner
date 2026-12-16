@@ -10,7 +10,7 @@ def read(path):
 
 def profile(campaign_id, scenario_id):
     if campaign_id == "great-war":
-        from age_runtime.core.great_war import discovery
+        from strategic.runtime.great_war import discovery
         entry = discovery()["episodes"][0]
         if scenario_id != entry["id"]:
             raise ValueError("unknown Great War scenario")

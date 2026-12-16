@@ -2,8 +2,8 @@
 import argparse
 import json
 from pathlib import Path
-from age_runtime.core.observations import observe
-from age_runtime.core.runner import verify_checkpoint, digest
+from strategic.runtime.observations import observe
+from strategic.runtime.runner import verify_checkpoint, digest
 
 def interpretation_packet(state, actor_id):
     """Export only the public demonstration's actor-local reports.

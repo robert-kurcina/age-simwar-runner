@@ -1,6 +1,6 @@
-"""Compatibility entry point; implementation is in age_runtime.core.chat_handoff."""
+"""Compatibility entry point; implementation is in strategic.runtime.chat_handoff."""
 import sys
-from age_runtime.core import chat_handoff as _implementation
+from strategic.runtime import chat_handoff as _implementation
 
 if __name__ == "__main__":
     _implementation.main()

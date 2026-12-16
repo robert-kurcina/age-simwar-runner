@@ -124,11 +124,11 @@ def engine_source():
     # Include canonical relocated sources and the installed compatibility layer.
     # Keep existing age_runtime-relative manifest keys; new paths are explicit.
     shared = root / "age_runtime"
-    runtime = root / "narrative" / "runtime"
+    runtimes = (root / "narrative" / "runtime", root / "strategic" / "runtime")
     manifest = {path.relative_to(shared).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
                 for path in sorted(shared.rglob("*.py")) if path.is_file()}
     manifest.update({path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
-                     for path in sorted(runtime.rglob("*.py")) if path.is_file()})
+                     for runtime in runtimes for path in sorted(runtime.rglob("*.py")) if path.is_file()})
     return hashlib.sha256(canonical(manifest)).hexdigest()
 
 

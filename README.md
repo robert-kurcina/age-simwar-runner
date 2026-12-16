@@ -8,7 +8,7 @@ Play scenario-based games in a single ChatGPT conversation. ChatGPT presents the
 
 ![AGE target ownership architecture: Narrative, Strategic and Actualizer under shared governance, with shared runtime mechanisms and a conditional Actualizer connection](docs/assets/age-target-architecture.svg)
 
-The diagram shows the **target ownership model**, not the current Python import graph. Narrative and Strategic configurations, research and regression implementations have been colocated; the Narrative runtime is colocated under `narrative/runtime/`, with legacy import aliases retained. Strategic runtime separation remains subject to dependency qualification. Actualizer retains its independent package and does not require a shared-runtime dependency. See the [staged migration](docs/repository-organization.md) and [complete test ownership disposition](docs/migration/r4d9-test-disposition.tsv).
+The diagram shows the **target ownership model**, not the current Python import graph. Narrative and Strategic configurations, research and regression implementations have been colocated; the Narrative runtime is colocated under `narrative/runtime/`, with legacy import aliases retained. Strategic implementations are colocated under `strategic/runtime/`, with legacy Core and interface aliases retained pending retirement. Actualizer retains its independent package and does not require a shared-runtime dependency. See the [staged migration](docs/repository-organization.md) and [complete test ownership disposition](docs/migration/r4d9-test-disposition.tsv).
 
 ## 1. Choose how to play
 
@@ -98,10 +98,11 @@ python -m unittest discover -v
 | Directory | Purpose |
 | --- | --- |
 | [00_Meta/](00_Meta/) | LLM gameplay/development guidance and provenance |
-| age_runtime/core/ | Strategic engine and session management |
+| age_runtime/core/ | Shared rules, persistence, source inputs, catalog/profile contracts and legacy Strategic aliases |
+| strategic/runtime/ | Canonical Strategic adjudication, campaign/session tools and inference interfaces |
 | narrative/runtime/ | Canonical Mythos and Narrative Crucible implementations and Prime libraries |
 | age_runtime/mythos/ | Legacy Python import and command compatibility aliases |
-| age_runtime/interfaces/ | Shared transport, maps, Strategic interfaces and legacy Crucible alias |
+| age_runtime/interfaces/ | Shared transport, maps, demonstration interfaces and legacy aliases |
 | age_runtime/examples/ | Demonstration implementations |
 | campaigns/ | Shared public Civic Recovery example |
 | scenarios/ | Shared demo and institutional regression examples |
