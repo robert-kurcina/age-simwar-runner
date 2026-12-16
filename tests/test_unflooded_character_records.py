@@ -8,7 +8,7 @@ from age_runtime.mythos import mythos
 
 SID = "the-unflooded-dxd-trial"
 ROOT = Path(__file__).resolve().parents[1]
-RECORDS = ROOT / "campaigns/mythos/the-unflooded-character-records.json"
+RECORDS = ROOT / "narrative/campaigns/mythos/the-unflooded-character-records.json"
 CAREERS = {
     "Academic": ["Read Reasoning Lore Investigate Language History Maths Science Teach", "Office Politics Suss §Letters §Academics", "Connections Leadership Medic Wares", "Engineer Design Sophistry"],
     "Artisan": ["Craft Design Labor Wares Maths Engineer Reasoning Barter Office", "Teach Domus Science Service §Academics", "Leadership Connections Read Navigation", "Politics Medic Persuade"],

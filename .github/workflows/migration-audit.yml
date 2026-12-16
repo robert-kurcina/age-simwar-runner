@@ -20,8 +20,8 @@ jobs:
         run: |
           python scripts/audit_migration_consumers.py --self-test
           python scripts/audit_migration_consumers.py --output "$RUNNER_TEMP/r1b-consumers.json"
-      - name: Verify R4b2 public source and opening contracts
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4b2-mythos-frameworks'
+      - name: Verify R4b3 public source and opening contracts
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4b3-narrative-campaigns'
         shell: bash
         run: |
           set -euo pipefail

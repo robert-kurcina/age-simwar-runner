@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from age_runtime.core.campaign import bundled_manifest_paths
 import age_runtime.mythos.mythos as mythos
 from age_runtime.mythos import player_recap, narrative_memory, creative_exchange
 from age_runtime.core.scenario_profile import profile
@@ -11,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def catalog():
     result = []
-    for path in sorted((ROOT / "campaigns").glob("*/campaign.json")):
+    for path in bundled_manifest_paths(ROOT):
         data = json.loads(path.read_text(encoding="utf-8"))
         if data.get("framework") == "mythos":
             entries = [entry for entry in data["scenarios"] if not entry.get("retired")]
