@@ -21,28 +21,28 @@ jobs:
           python scripts/audit_migration_consumers.py --self-test
           python scripts/audit_migration_consumers.py --reject-legacy-strategic-scenario-paths --output "$RUNNER_TEMP/r1b-consumers.json"
       - name: Verify R4b source and opening contracts with reviewed navigation paths
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d6-strategic-rehearsal-tests'
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d7-narrative-integration-tests'
         shell: bash
         run: |
           set -euo pipefail
           python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
           printf '%s  %s\n' 'c2d4fe92fe215876a2fcdc752e192ee4f746c299c80798219d1124744cd3767b' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
       - name: Verify R4c Strategic scenario opening contracts
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d6-strategic-rehearsal-tests'
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d7-narrative-integration-tests'
         shell: bash
         run: |
           set -euo pipefail
           python scripts/audit_scenario_contracts.py --output "$RUNNER_TEMP/r4c-scenario-contracts.json"
           printf '%s  %s\n' 'c8f82f5ac0a73177c8643d7815b8f1d0f7802a297170fda988436083eb27601c' "$RUNNER_TEMP/r4c-scenario-contracts.json" | sha256sum -c -
       - name: Verify Strategic Agent Pilot path repair
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d6-strategic-rehearsal-tests'
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d7-narrative-integration-tests'
         run: python -m unittest tests.test_strategic_agent_pilot -v
       - name: Verify R4d test ownership and discovery
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d6-strategic-rehearsal-tests'
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d7-narrative-integration-tests'
         shell: bash
         run: |
           set -euo pipefail
-          baseline=504f2cf1fe7f2d6cea54832ae1119c202ceafe1b
+          baseline=ad25cf0206a2eec9d6e3b519dbc8736753afc747
           git fetch --no-tags --depth=1 origin "$baseline"
           mkdir -p "$RUNNER_TEMP/r4d-baseline"
           git archive "$baseline" | tar -xf - -C "$RUNNER_TEMP/r4d-baseline"
@@ -53,11 +53,11 @@ jobs:
           from pathlib import Path
           baseline = Path(sys.argv[1])
           root = Path.cwd()
-          with (root / "docs/migration/r4d5-test-module-map.tsv").open() as stream:
-              prior = {row["old_module"]: row["new_module"] for row in csv.DictReader(stream, delimiter="\t")}
           with (root / "docs/migration/r4d6-test-module-map.tsv").open() as stream:
+              prior = {row["old_module"]: row["new_module"] for row in csv.DictReader(stream, delimiter="\t")}
+          with (root / "docs/migration/r4d7-test-module-map.tsv").open() as stream:
               current = {row["old_module"]: row["new_module"] for row in csv.DictReader(stream, delimiter="\t")}
-          assert len(prior) == 90 and len(current) == 106
+          assert len(prior) == 106 and len(current) == 130
           assert all(current.get(old) == new for old, new in prior.items())
           for old, new in current.items():
               if old in prior:
@@ -65,15 +65,15 @@ jobs:
               before = (baseline / (old.replace(".", "/") + ".py")).read_bytes()
               after = (root / (new.replace(".", "/") + ".py")).read_bytes()
               source = b"Path(__file__).resolve().parents[1]"
-              expected = 0 if old in {"tests.test_conflagration_outcomes", "tests.test_strategic_agent_pilot", "tests.test_matrix_effects", "tests.test_staff_briefing"} else 2 if old == "tests.test_strategic_permissions" else 1
+              expected = 1 if old in {"tests.test_unflooded_character_records", "tests.test_admitted_narrative"} else 0
               assert before.count(source) == expected, old
               before = before.replace(source, b"Path(__file__).resolve().parents[2]")
               assert before == after, old
-          print("16 relocated implementations verified against pinned baseline")
+          print("24 relocated implementations verified against pinned baseline")
           PY
-          python scripts/audit_test_discovery.py --baseline "$RUNNER_TEMP/r4d-baseline" --map docs/migration/r4d6-test-module-map.tsv --inventory "$RUNNER_TEMP/r4d-inventory.json" --output "$RUNNER_TEMP/r4d-discovery.json"
-          python -m unittest strategic.tests.cases_conflagration_drafts strategic.tests.cases_conflagration_outcomes strategic.tests.cases_production_accord strategic.tests.cases_strategic_agent_pilot strategic.tests.cases_independent_funding strategic.tests.cases_grant_inspection_qualification strategic.tests.cases_institutional_consent strategic.tests.cases_institutional_memory strategic.tests.cases_strategic_permissions strategic.tests.cases_matrix_qualification strategic.tests.cases_matrix_permission_gates strategic.tests.cases_matrix_permissions strategic.tests.cases_matrix_effects strategic.tests.cases_staff_briefing strategic.tests.cases_faction_deliberation strategic.tests.cases_faction_packages -q
-          python -m unittest tests.test_conflagration_drafts tests.test_conflagration_outcomes tests.test_production_accord tests.test_strategic_agent_pilot tests.test_independent_funding tests.test_grant_inspection_qualification tests.test_institutional_consent tests.test_institutional_memory tests.test_strategic_permissions tests.test_matrix_qualification tests.test_matrix_permission_gates tests.test_matrix_permissions tests.test_matrix_effects tests.test_staff_briefing tests.test_faction_deliberation tests.test_faction_packages -q
+          python scripts/audit_test_discovery.py --baseline "$RUNNER_TEMP/r4d-baseline" --map docs/migration/r4d7-test-module-map.tsv --inventory "$RUNNER_TEMP/r4d-inventory.json" --output "$RUNNER_TEMP/r4d-discovery.json"
+          python -m unittest narrative.tests.cases_crucible narrative.tests.cases_crucible_drive narrative.tests.cases_crucible_high_drama narrative.tests.cases_crucible_local narrative.tests.cases_crucible_mobile narrative.tests.cases_crucible_response narrative.tests.cases_crucible_social_drive narrative.tests.cases_pivoton_experience narrative.tests.cases_boothbay_integrated narrative.tests.cases_boothbay_trajectories narrative.tests.cases_second_whistle narrative.tests.cases_the_unflooded narrative.tests.cases_those_we_trust narrative.tests.cases_seal_dxd_qualification narrative.tests.cases_unflooded_character_records narrative.tests.cases_mythos narrative.tests.cases_admitted_narrative narrative.tests.cases_narrative_consolidation narrative.tests.cases_narrative_memory narrative.tests.cases_adventure_xp narrative.tests.cases_character_affordances narrative.tests.cases_character_property_fidelity narrative.tests.cases_spotlight_battery narrative.tests.cases_epistemic_shock -q
+          python -m unittest tests.test_crucible tests.test_crucible_drive tests.test_crucible_high_drama tests.test_crucible_local tests.test_crucible_mobile tests.test_crucible_response tests.test_crucible_social_drive tests.test_pivoton_experience tests.test_boothbay_integrated tests.test_boothbay_trajectories tests.test_second_whistle tests.test_the_unflooded tests.test_those_we_trust tests.test_seal_dxd_qualification tests.test_unflooded_character_records tests.test_mythos tests.test_admitted_narrative tests.test_narrative_consolidation tests.test_narrative_memory tests.test_adventure_xp tests.test_character_affordances tests.test_character_property_fidelity tests.test_spotlight_battery tests.test_epistemic_shock -q
       - name: Capture Actualizer reference report
         run: |
           python -m actualizer.report > "$RUNNER_TEMP/r1b-actualizer.txt"
