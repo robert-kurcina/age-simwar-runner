@@ -1,6 +1,6 @@
 # Repository organization — staged migration
 
-Status: R0 accepted and merged, 2026-12-11. R1a merged; R1b scoped audit executed, broader ownership review remains open; R2a merged and qualified; R3a Actualizer plan relocation submitted 2026-12-15. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
+Status: R0 accepted and merged, 2026-12-11. R1a merged; R1b scoped audit executed, broader ownership review remains open; R2a merged and qualified; R3a Actualizer plan relocation merged; R3b Narrative plan and goals relocation submitted 2026-12-15. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
 
 ## Current problem
 
@@ -118,3 +118,7 @@ R1b is **not complete** merely because the audit runs: review the artifact's too
 PR #914 merged at `cebcd05ec3944dc24502d32053c82b59fac92388`, tree `22ffebf6645d179aeb30dd83dc6abb6ea83f4b97`, identical to its reviewed candidate. Baseline [Tests](https://github.com/robert-kurcina/age-simwar-runner/actions/runs/49742335637) and [bundle](https://github.com/robert-kurcina/age-simwar-runner/actions/runs/49742335751) passed; candidate [Tests](https://github.com/robert-kurcina/age-simwar-runner/actions/runs/49742546059), [bundle](https://github.com/robert-kurcina/age-simwar-runner/actions/runs/49742546121) and [migration audit](https://github.com/robert-kurcina/age-simwar-runner/actions/runs/49742546083) passed. R2a is qualified for its tested scope. Remaining E2 relocation and root compatibility cleanup are explicitly deferred pending exact-path/export and external-consumer qualification; do not block independent documentation-only batches on these. Broader R1 review remains open.
 
 R3a moves the Actualizer plan to [actualizer/PLAN.md](../actualizer/PLAN.md), with only relative link rebasing. The old root path is a navigation-only index retaining section headings and forwarding links; it is not operative plan content. Master plan and READMEs point directly to the authoritative track plan. No research sequencing, code, fixtures or frozen evidence changes. See [R3a migration record](migration/r3a-actualizer-plan.md). Narrative and Strategic plans stay in place until their larger reference surfaces are audited. R3a qualification pending candidate CI and link verification.
+
+### R3b Narrative project home — 2026-12-15
+
+PR #915 merged at `b59ee26e3f8d69ed112a02ff1caa641328f3f8d3`. Its migration audit passed; full Tests and Chat runtime bundle were still running at R3b review. Move the sole Narrative queue and goals assessment to [narrative/PLAN.md](../narrative/PLAN.md) and [narrative/GOALS.md](../narrative/GOALS.md), preserving the body except Markdown destination rebasing, and retain root navigation indexes with all original headings. Update master, README and active governance references; no research or runtime relocation. See [migration record](migration/r3b-narrative-plans.md). Full CI and consumer review remain gates; unknown machine readers of old root plan paths must switch. Strategic plan remains at root pending R3c.

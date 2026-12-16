@@ -11,6 +11,7 @@ WRAPPERS = ("browser_play", "campaign", "chat_handoff", "comparison", "continuit
             "demo", "game", "interpretation", "library_service", "play",
             "private_play", "runner", "source_compiler", "visualization")
 TOOLS = re.compile(r"\b(?:masked_direction|run_e2)\b")
+PLANS = re.compile(r"(?:PLAN_NARRATIVE|GOALS_NARRATIVE|PLAN_STRATEGIC|PLAN_ACTUALIZER)\.md|(?:narrative|strategic|actualizer)/(?:PLAN|GOALS)\.md")
 CLI = re.compile(r"\b(?:" + "|".join(WRAPPERS) + r")\.py\b")
 DYNAMIC = re.compile(r"\b(?:__file__|importlib|run_module|run_path|glob|rglob)\b")
 TEXT_SUFFIXES = {".py", ".md", ".json", ".txt", ".yaml", ".yml", ".toml",
@@ -88,10 +89,10 @@ def inspect(root):
             report["skipped"].append({"path": path, "reason": "decode_error"})
             continue
         count("scanned")
-        lines = {"tool_refs": [], "wrapper_cli_refs": [], "dynamic_path_refs": []}
+        lines = {"tool_refs": [], "wrapper_cli_refs": [], "dynamic_path_refs": [], "track_plan_refs": []}
         for number, line in enumerate(source.splitlines(), 1):
             for label, pattern in (("tool_refs", TOOLS), ("wrapper_cli_refs", CLI),
-                                   ("dynamic_path_refs", DYNAMIC)):
+                                   ("dynamic_path_refs", DYNAMIC), ("track_plan_refs", PLANS)):
                 if pattern.search(line):
                     lines[label].append(number)
         imports = []
@@ -116,6 +117,8 @@ def self_test():
     assert not excluded("tools/masked_direction.py")
     assert TOOLS.search("python -m tools.masked_direction")
     assert TOOLS.search("from tools import run_e2")
+    assert PLANS.search("../PLAN_NARRATIVE.md#anchor")
+    assert PLANS.search("narrative/GOALS.md")
     assert CLI.search("python game.py list")
     assert not CLI.search("endgame.py")
     assert import_hits("from tools import masked_direction\nimport runner as r\n") == [
