@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from age_runtime.core.source_inputs import parse_json
-from age_runtime.interfaces.local_model import complete_json, endpoint
+from age_runtime.interfaces.model_transport import complete_json, endpoint
 from age_runtime.mythos import admission, crucible, mythos
 
 GUIDANCE = (

@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from age_runtime.core.campaign import bundled_manifest_paths
+from age_runtime.core.campaign_catalog import bundled_manifest_paths
 import age_runtime.mythos.mythos as mythos
 from age_runtime.mythos import player_recap, narrative_memory, creative_exchange
 from age_runtime.core.scenario_profile import profile
