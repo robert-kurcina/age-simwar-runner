@@ -1,0 +1,211 @@
+module	current_path	disposition	rationale
+actualizer	actualizer/__init__.py	actualizer_keep	Independent existing Actualizer package; retain implementation and import path.
+actualizer.__main__	actualizer/__main__.py	actualizer_keep	Independent existing Actualizer package; retain implementation and import path.
+actualizer.analysis	actualizer/analysis.py	actualizer_keep	Independent existing Actualizer package; retain implementation and import path.
+actualizer.engine	actualizer/engine.py	actualizer_keep	Independent existing Actualizer package; retain implementation and import path.
+actualizer.report	actualizer/report.py	actualizer_keep	Independent existing Actualizer package; retain implementation and import path.
+age_runtime	age_runtime/__init__.py	shared_keep	Shared AGE namespace initializer; keep public import root.
+age_runtime.core	age_runtime/core/__init__.py	shared_keep	Keep shared namespace initializer while compatibility paths remain.
+age_runtime.core.actions	age_runtime/core/actions.py	strategic_candidate	Civilian request, civic accounting and review validation.
+age_runtime.core.actors	age_runtime/core/actors.py	strategic_candidate	Scenario actor metadata and objective evaluation for the existing civilian runner.
+age_runtime.core.campaign	age_runtime/core/campaign.py	mixed_hold	Shared catalog/manifest discovery consumed by Mythos game and scenario profiles; also loads Strategic campaign scenarios.
+age_runtime.core.campaign_discovery	age_runtime/core/campaign_discovery.py	strategic_candidate	Strategic draft catalog/progression and private session discovery.
+age_runtime.core.canonical_batch	age_runtime/core/canonical_batch.py	strategic_candidate	Private Strategic batch preparation and reviewed delivery.
+age_runtime.core.capability_book	age_runtime/core/capability_book.py	shared_keep	Read-only native capability projection; retain with DXD foundations, not a new authority.
+age_runtime.core.causal_compiler	age_runtime/core/causal_compiler.py	strategic_candidate	Offline compilation of Strategic causal matrix patterns.
+age_runtime.core.chat_handoff	age_runtime/core/chat_handoff.py	mixed_hold	Portable session exchange currently covers civilian runner; public checkpoint/export compatibility is a separate contract.
+age_runtime.core.communications	age_runtime/core/communications.py	strategic_candidate	Faction statements, propositions and scoped diplomatic records.
+age_runtime.core.comparison	age_runtime/core/comparison.py	strategic_candidate	Completed administrative session comparison.
+age_runtime.core.concern_exchange	age_runtime/core/concern_exchange.py	strategic_candidate	Strategic referee concern orchestration and confirmation.
+age_runtime.core.configuration_evidence	age_runtime/core/configuration_evidence.py	shared_keep	Generic trusted configuration/evidence binding; current narrative review use does not establish exclusive ownership.
+age_runtime.core.continuity	age_runtime/core/continuity.py	strategic_candidate	Civilian campaign transition and continuity.
+age_runtime.core.decision_support	age_runtime/core/decision_support.py	strategic_candidate	Actor-local Strategic matrix choices and decision briefs.
+age_runtime.core.diplomacy	age_runtime/core/diplomacy.py	strategic_candidate	Qualitative faction diplomatic history.
+age_runtime.core.draft_compilation	age_runtime/core/draft_compilation.py	strategic_candidate	Draft-only Strategic inventory compilation.
+age_runtime.core.draft_rehearsal	age_runtime/core/draft_rehearsal.py	strategic_candidate	Source-independent Strategic draft rehearsal.
+age_runtime.core.dxd	age_runtime/core/dxd.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_character	age_runtime/core/dxd_character.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_commitment	age_runtime/core/dxd_commitment.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_conditions	age_runtime/core/dxd_conditions.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_context	age_runtime/core/dxd_context.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_damage	age_runtime/core/dxd_damage.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_drama	age_runtime/core/dxd_drama.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_fall	age_runtime/core/dxd_fall.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_hitpoints	age_runtime/core/dxd_hitpoints.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_injury	age_runtime/core/dxd_injury.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_inspiration	age_runtime/core/dxd_inspiration.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_magic	age_runtime/core/dxd_magic.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_magic_effects	age_runtime/core/dxd_magic_effects.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_modifiers	age_runtime/core/dxd_modifiers.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_morale	age_runtime/core/dxd_morale.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_physical_disability	age_runtime/core/dxd_physical_disability.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_progression	age_runtime/core/dxd_progression.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_psychology	age_runtime/core/dxd_psychology.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dxd_zed	age_runtime/core/dxd_zed.py	shared_keep	Native DXD foundation; preserve existing shared rule contract even when current direct runtime consumers are Narrative.
+age_runtime.core.dynamic_developments	age_runtime/core/dynamic_developments.py	strategic_candidate	Admission of prospective Strategic matrix developments.
+age_runtime.core.economy	age_runtime/core/economy.py	strategic_candidate	SH44SER civilian project and capacity accounting.
+age_runtime.core.establishment	age_runtime/core/establishment.py	strategic_candidate	Strategic referee-established context.
+age_runtime.core.event_generator	age_runtime/core/event_generator.py	strategic_candidate	Reviewed one-shot Strategic developments.
+age_runtime.core.events	age_runtime/core/events.py	strategic_candidate	Civilian institutional dependent event execution; distinct from Mythos clocks.
+age_runtime.core.faction_deliberation	age_runtime/core/faction_deliberation.py	strategic_candidate	Independent faction decision windows.
+age_runtime.core.github_resources	age_runtime/core/github_resources.py	mixed_hold	Optional pinned GitHub transport tied to Strategic resource acquisition; retain until transport/API boundary review.
+age_runtime.core.great_war	age_runtime/core/great_war.py	strategic_candidate	Native Great War Event/Manafount rehearsal; preserve public CLI and shared profile dispatch.
+age_runtime.core.historical_boundary	age_runtime/core/historical_boundary.py	strategic_candidate	Strategic scenario opening/time-window validation.
+age_runtime.core.historical_dates	age_runtime/core/historical_dates.py	shared_keep	Signed date arithmetic consumed by pinned-source compilation.
+age_runtime.core.inference_context	age_runtime/core/inference_context.py	strategic_candidate	Authorized Strategic observation history projections.
+age_runtime.core.institutional_memory	age_runtime/core/institutional_memory.py	strategic_candidate	Institutional recall derived from faction-scoped observations.
+age_runtime.core.matrix_effects	age_runtime/core/matrix_effects.py	strategic_candidate	Accounted Strategic matrix consequences.
+age_runtime.core.matrix_qualification	age_runtime/core/matrix_qualification.py	strategic_candidate	Scripted Strategic matrix qualification.
+age_runtime.core.negotiation	age_runtime/core/negotiation.py	strategic_candidate	Strategic transfer and permission terms.
+age_runtime.core.novel_interventions	age_runtime/core/novel_interventions.py	strategic_candidate	Referee-reviewed one-interval matrix interventions.
+age_runtime.core.observations	age_runtime/core/observations.py	strategic_candidate	Existing civilian/Strategic actor projection; preserve cross-track authority principle, not duplicate mechanics.
+age_runtime.core.opportunity_latitude	age_runtime/core/opportunity_latitude.py	mixed_hold	Shared facilitator policy with Strategic project/objective assessment helpers; do not duplicate or conflate policy and adjudication.
+age_runtime.core.participants	age_runtime/core/participants.py	mixed_hold	Contains Strategic faction binding and Narrative institution compilation; preserve shared profile contract.
+age_runtime.core.phase_memory	age_runtime/core/phase_memory.py	strategic_candidate	Strategic actor-local historical carry.
+age_runtime.core.play	age_runtime/core/play.py	strategic_candidate	Civilian campaign referee CLI; preserve public root command.
+age_runtime.core.player_requests	age_runtime/core/player_requests.py	strategic_candidate	Civilian proposals, confirmation and Strategic planning.
+age_runtime.core.presets	age_runtime/core/presets.py	strategic_candidate	Strategic authored scenario variants.
+age_runtime.core.private_continuity	age_runtime/core/private_continuity.py	strategic_candidate	Referee-approved private civilian continuity.
+age_runtime.core.private_openings	age_runtime/core/private_openings.py	strategic_candidate	Reviewed private Strategic opening export.
+age_runtime.core.private_play	age_runtime/core/private_play.py	strategic_candidate	Private Strategic session and perspective adapter.
+age_runtime.core.referee_exchange	age_runtime/core/referee_exchange.py	strategic_candidate	Strategic matrix referee review/confirmation.
+age_runtime.core.reserve_accounting	age_runtime/core/reserve_accounting.py	strategic_candidate	Strategic reserve ledger.
+age_runtime.core.resource_acquisition	age_runtime/core/resource_acquisition.py	mixed_hold	Selective resource verification uses Strategic inventory; shared pinning concerns must be reviewed before moving.
+age_runtime.core.reviewed_delivery	age_runtime/core/reviewed_delivery.py	strategic_candidate	Digest-bound reviewed private Strategic staging.
+age_runtime.core.runner	age_runtime/core/runner.py	mixed_hold	Strategic turn adjudication plus digest/save used by Narrative and common source/participant contracts; extract primitives first.
+age_runtime.core.scenario_authoring	age_runtime/core/scenario_authoring.py	strategic_candidate	Strategic scenario candidate review.
+age_runtime.core.scenario_preparation	age_runtime/core/scenario_preparation.py	strategic_candidate	Strategic preparation/readiness reporting.
+age_runtime.core.scenario_profile	age_runtime/core/scenario_profile.py	mixed_hold	Common description facade with conditional Great War discovery; retain public interface and qualify dispatch.
+age_runtime.core.setting_intelligence	age_runtime/core/setting_intelligence.py	shared_keep	Read-only vault discovery and pinned document inspection; no track adjudication.
+age_runtime.core.source_compiler	age_runtime/core/source_compiler.py	mixed_hold	Pinned source, strict JSON and reference utilities coexist with Strategic scenario compilation and runner validation; split only by proven callable boundary.
+age_runtime.core.staff_briefing	age_runtime/core/staff_briefing.py	strategic_candidate	Read-only Strategic staff projection.
+age_runtime.core.stock_accounting	age_runtime/core/stock_accounting.py	strategic_candidate	Strategic stock ledger and flows.
+age_runtime.core.strategic_attention	age_runtime/core/strategic_attention.py	strategic_candidate	Strategic attention/pacing selection.
+age_runtime.core.strategic_configuration_review	age_runtime/core/strategic_configuration_review.py	strategic_candidate	Strategic configuration review.
+age_runtime.core.strategic_cycle	age_runtime/core/strategic_cycle.py	strategic_candidate	Strategic decision-cycle orchestration.
+age_runtime.core.strategic_direction	age_runtime/core/strategic_direction.py	strategic_candidate	Strategic GM/staff direction.
+age_runtime.core.strategic_interaction	age_runtime/core/strategic_interaction.py	strategic_candidate	Strategic faction interaction.
+age_runtime.core.strategic_settlement	age_runtime/core/strategic_settlement.py	strategic_candidate	Strategic settlement of reviewed interaction.
+age_runtime.core.terminal_debrief	age_runtime/core/terminal_debrief.py	strategic_candidate	Actor-scoped terminal matrix evidence.
+age_runtime.core.transition_preview	age_runtime/core/transition_preview.py	strategic_candidate	Strategic scenario progression/transition preview.
+age_runtime.examples	age_runtime/examples/__init__.py	shared_demo_keep	Shared bundled example and demonstration contract; no relocation justified.
+age_runtime.examples.demo	age_runtime/examples/demo.py	shared_demo_keep	Shared bundled example and demonstration contract; no relocation justified.
+age_runtime.examples.library_service	age_runtime/examples/library_service.py	shared_demo_keep	Shared bundled example and demonstration contract; no relocation justified.
+age_runtime.interfaces	age_runtime/interfaces/__init__.py	shared_keep	Shared interface namespace initializer; retain compatibility.
+age_runtime.interfaces.browser_play	age_runtime/interfaces/browser_play.py	strategic_candidate	Single-writer browser interface over private civilian sessions.
+age_runtime.interfaces.crucible_local	age_runtime/interfaces/crucible_local.py	narrative_candidate	Narrative Major NPC deliberation and Pivoton/Crucible local inference.
+age_runtime.interfaces.game_map	age_runtime/interfaces/game_map.py	shared_keep	Read-only geographic projection; currently Strategic consumer, neutral interface contract retained.
+age_runtime.interfaces.image_map	age_runtime/interfaces/image_map.py	shared_keep	Pinned image coordinates/reference projection; no track simulation authority.
+age_runtime.interfaces.interactive_play	age_runtime/interfaces/interactive_play.py	strategic_candidate	Private Strategic session terminal interface.
+age_runtime.interfaces.interpretation	age_runtime/interfaces/interpretation.py	shared_demo_keep	Read-only bundled synthetic library demonstration.
+age_runtime.interfaces.loading_ui	age_runtime/interfaces/loading_ui.py	shared_keep	Independent browser loading presentation.
+age_runtime.interfaces.local_model	age_runtime/interfaces/local_model.py	mixed_hold	Generic loopback endpoint/complete_json transport plus Strategic proposal, faction and referee calls; preserve patchable public API.
+age_runtime.interfaces.narrative	age_runtime/interfaces/narrative.py	strategic_candidate	Despite its name, optional commentary over private Strategic briefing, not Mythos runtime.
+age_runtime.interfaces.strategic_agent_pilot	age_runtime/interfaces/strategic_agent_pilot.py	strategic_candidate	Strategic independent-role interactive pilot.
+age_runtime.interfaces.strategic_revelation_trial	age_runtime/interfaces/strategic_revelation_trial.py	strategic_candidate	Strategic Harbor Compact referee trial.
+age_runtime.interfaces.strategic_trial	age_runtime/interfaces/strategic_trial.py	strategic_candidate	Detached Strategic local-model trial.
+age_runtime.interfaces.strategic_trial_cli	age_runtime/interfaces/strategic_trial_cli.py	strategic_candidate	Strategic paired-trial CLI.
+age_runtime.interfaces.visualization	age_runtime/interfaces/visualization.py	strategic_candidate	Read-only verified private Strategic session visualization.
+age_runtime.mythos	age_runtime/mythos/__init__.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.action_observations	age_runtime/mythos/action_observations.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.admission	age_runtime/mythos/admission.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.adventure_xp	age_runtime/mythos/adventure_xp.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.aftermath	age_runtime/mythos/aftermath.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.agreements	age_runtime/mythos/agreements.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.beats	age_runtime/mythos/beats.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.behavior	age_runtime/mythos/behavior.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.character_primes	age_runtime/mythos/character_primes.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.confirmed_damage	age_runtime/mythos/confirmed_damage.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.contextual_flags	age_runtime/mythos/contextual_flags.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.contextual_primes	age_runtime/mythos/contextual_primes.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.continuing_pressure	age_runtime/mythos/continuing_pressure.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.continuity	age_runtime/mythos/continuity.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.creative_exchange	age_runtime/mythos/creative_exchange.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.crucible	age_runtime/mythos/crucible.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.crucible_drive	age_runtime/mythos/crucible_drive.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.crucible_drives	age_runtime/mythos/crucible_drives.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.demeanor_review	age_runtime/mythos/demeanor_review.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.dice_allocation	age_runtime/mythos/dice_allocation.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.drama_awards	age_runtime/mythos/drama_awards.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.dramatic_control	age_runtime/mythos/dramatic_control.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.dramatic_direction	age_runtime/mythos/dramatic_direction.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.dramatic_hooks	age_runtime/mythos/dramatic_hooks.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.dramatic_pools	age_runtime/mythos/dramatic_pools.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.dxd_audit	age_runtime/mythos/dxd_audit.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.emotions	age_runtime/mythos/emotions.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.epistemic	age_runtime/mythos/epistemic.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.epistemic_shock	age_runtime/mythos/epistemic_shock.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.establishment	age_runtime/mythos/establishment.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.events	age_runtime/mythos/events.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.expectations	age_runtime/mythos/expectations.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.expressive_primes	age_runtime/mythos/expressive_primes.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.fear_behavior	age_runtime/mythos/fear_behavior.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.fear_cascades	age_runtime/mythos/fear_cascades.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.fictional_scope	age_runtime/mythos/fictional_scope.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.game	age_runtime/mythos/game.py	mixed_hold	Public game/catalog gateway combines Mythos commands with cross-track discovery; keep facade until entry-point review.
+age_runtime.mythos.genre	age_runtime/mythos/genre.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.gm_facts	age_runtime/mythos/gm_facts.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.hooks	age_runtime/mythos/hooks.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.improvisation	age_runtime/mythos/improvisation.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.incidental_people	age_runtime/mythos/incidental_people.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.interaction_primes	age_runtime/mythos/interaction_primes.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.locks	age_runtime/mythos/locks.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.medical	age_runtime/mythos/medical.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.metaphysical_sources	age_runtime/mythos/metaphysical_sources.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.morale_support	age_runtime/mythos/morale_support.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.mystery_graph	age_runtime/mythos/mystery_graph.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.mythos	age_runtime/mythos/mythos.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.narrative_memory	age_runtime/mythos/narrative_memory.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.native_adjudication	age_runtime/mythos/native_adjudication.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.native_combat_magic	age_runtime/mythos/native_combat_magic.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.native_dispel	age_runtime/mythos/native_dispel.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.native_float	age_runtime/mythos/native_float.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.native_identify	age_runtime/mythos/native_identify.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.native_items	age_runtime/mythos/native_items.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.native_silver	age_runtime/mythos/native_silver.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.nominations	age_runtime/mythos/nominations.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.npc_agency	age_runtime/mythos/npc_agency.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.npc_agenda	age_runtime/mythos/npc_agenda.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.npc_injury	age_runtime/mythos/npc_injury.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.npc_morale	age_runtime/mythos/npc_morale.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.npc_response	age_runtime/mythos/npc_response.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.npc_time	age_runtime/mythos/npc_time.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.npc_travel	age_runtime/mythos/npc_travel.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.object_actions	age_runtime/mythos/object_actions.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.pacing	age_runtime/mythos/pacing.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.pattern_admission	age_runtime/mythos/pattern_admission.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.pattern_compiler	age_runtime/mythos/pattern_compiler.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.pattern_validation	age_runtime/mythos/pattern_validation.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.pc_leverage	age_runtime/mythos/pc_leverage.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.pivoton_experience	age_runtime/mythos/pivoton_experience.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.player_inspiration	age_runtime/mythos/player_inspiration.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.player_recap	age_runtime/mythos/player_recap.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.prime_affordances	age_runtime/mythos/prime_affordances.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.prime_bindings	age_runtime/mythos/prime_bindings.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.prime_composition	age_runtime/mythos/prime_composition.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.prime_decks	age_runtime/mythos/prime_decks.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.prime_dramatic_library	age_runtime/mythos/prime_dramatic_library.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.prime_exchange	age_runtime/mythos/prime_exchange.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.prime_host	age_runtime/mythos/prime_host.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.prime_library	age_runtime/mythos/prime_library.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.prime_pilot	age_runtime/mythos/prime_pilot.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.prime_profiles	age_runtime/mythos/prime_profiles.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.prime_reconciliation	age_runtime/mythos/prime_reconciliation.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.prime_sarnalen	age_runtime/mythos/prime_sarnalen.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.prime_semantic_library	age_runtime/mythos/prime_semantic_library.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.prime_source_registry	age_runtime/mythos/prime_source_registry.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.private_pacing	age_runtime/mythos/private_pacing.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.projections	age_runtime/mythos/projections.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.proposals	age_runtime/mythos/proposals.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.reminders	age_runtime/mythos/reminders.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.resolution	age_runtime/mythos/resolution.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.role_history	age_runtime/mythos/role_history.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.semantic_primes	age_runtime/mythos/semantic_primes.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.session_resources	age_runtime/mythos/session_resources.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.settlement_activity	age_runtime/mythos/settlement_activity.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.significance	age_runtime/mythos/significance.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.spatial	age_runtime/mythos/spatial.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.spatial_extension	age_runtime/mythos/spatial_extension.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.terse_primes	age_runtime/mythos/terse_primes.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.timed_details	age_runtime/mythos/timed_details.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.
+age_runtime.mythos.vocal_delivery	age_runtime/mythos/vocal_delivery.py	narrative_candidate	Mythos-specific implementation/package contract; retain as coherent Narrative cluster pending path, cycle and compatibility qualification.

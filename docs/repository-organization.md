@@ -226,3 +226,7 @@ PR #940 merged at `4127a376dd0584bed51d623692ce0c6c4a06431f`; outstanding predec
 ### R5a runtime dependency inventory — 2026-12-16
 
 PR #941 merged at `4cb52dc11de996314c50e8417a3547eefff4422c`; all #940 and #941 verification gates passed. R4 qualified. [R5a record](migration/r5a-runtime-dependencies.md) establishes an executable static runtime/import and consumer inventory; [target architecture](assets/age-target-architecture.svg) is linked from the root README. No runtime moved. Review the generated audit artifact, cross-track dependencies, dynamic paths, package cycles and source/export contracts before choosing R5b. R1 residual consumer review and R2b entry-point disposition remain integrated with R5/R6.
+
+### R5a2 runtime ownership and boundary review — 2026-12-16
+
+PR #942 merged at `c26b3dfec464ffe6fa52a4fcb87e1dd6ce640fb5`; all three gates passed. Verified audit artifact 17036600784 and source bundle 17035887259; audit tree equals merged main. [R5a2 record](migration/r5a2-runtime-ownership.md) and [210-module baseline ownership ledger](migration/r5a2-runtime-ownership.tsv) record all candidate/retention dispositions. Eight static cycle groups, 51 cross-track seed-reached modules and 30 outside current seeds; reachability is not ownership. No runtime changes. First R5b seam: extract exact existing runner save and canonical digest primitives, preserve the distinct Mythos digest and legacy imports; review source/catalog/model transport boundaries separately. R5b/c remain conditional on replay, dependency and bundle qualification.
