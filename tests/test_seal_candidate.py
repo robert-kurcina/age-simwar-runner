@@ -8,7 +8,7 @@ from age_runtime.mythos import mythos
 
 class SealCandidateTests(unittest.TestCase):
     def test_contrasting_survey_and_withdrawal(self):
-        root = Path(__file__).resolve().parents[1] / "docs/candidates"
+        root = Path(__file__).resolve().parents[1] / "narrative/candidates"
         story = json.loads((root / "seal-story-candidate.json").read_text())["story_config"]
         rules = json.loads((root / "seal-rules-candidate.json").read_text())
         with patch.object(mythos, "load", side_effect=lambda sid: (copy.deepcopy(story), copy.deepcopy(rules))):
@@ -31,7 +31,7 @@ class SealCandidateTests(unittest.TestCase):
 
 
     def test_claims_and_purchase_window_are_independent_of_survey(self):
-        root = Path(__file__).resolve().parents[1] / "docs/candidates"
+        root = Path(__file__).resolve().parents[1] / "narrative/candidates"
         story = json.loads((root / "seal-story-candidate.json").read_text())["story_config"]
         rules = json.loads((root / "seal-rules-candidate.json").read_text())
         with patch.object(mythos, "load", side_effect=lambda sid: (copy.deepcopy(story), copy.deepcopy(rules))):
@@ -56,7 +56,7 @@ class SealCandidateTests(unittest.TestCase):
 
     def test_float_and_optional_opposition_configuration(self):
         from age_runtime.mythos import native_float, native_combat_magic, beats
-        root = Path(__file__).resolve().parents[1] / "docs/candidates"
+        root = Path(__file__).resolve().parents[1] / "narrative/candidates"
         story = json.loads((root / "seal-story-candidate.json").read_text())["story_config"]
         rules = json.loads((root / "seal-rules-candidate.json").read_text())
         native_float.validate(rules)
@@ -76,7 +76,7 @@ class SealCandidateTests(unittest.TestCase):
 
     def test_context_reassessment_after_movement_and_dated_change(self):
         from age_runtime.mythos import contextual_flags
-        root = Path(__file__).resolve().parents[1] / "docs/candidates"
+        root = Path(__file__).resolve().parents[1] / "narrative/candidates"
         rules = json.loads((root / "seal-rules-candidate.json").read_text())
         contextual_flags.validate(rules)
         state = {"location": "Chamber", "flags": ["seal_recorded", "salvage_contact",
@@ -93,7 +93,7 @@ class SealCandidateTests(unittest.TestCase):
 
     def test_integrated_item_chain_and_replay(self):
         from age_runtime.mythos import establishment
-        root = Path(__file__).resolve().parents[1] / "docs/candidates"
+        root = Path(__file__).resolve().parents[1] / "narrative/candidates"
         story = json.loads((root / "seal-story-candidate.json").read_text())["story_config"]
         rules = json.loads((root / "seal-rules-candidate.json").read_text())
         oid = "inc:radiance_lamp"
@@ -143,7 +143,7 @@ class SealCandidateTests(unittest.TestCase):
 
     def test_integrated_opposition_and_avoidance_replay(self):
         from age_runtime.mythos import beats
-        root = Path(__file__).resolve().parents[1] / "docs/candidates"
+        root = Path(__file__).resolve().parents[1] / "narrative/candidates"
         story = json.loads((root / "seal-story-candidate.json").read_text())["story_config"]
         rules = json.loads((root / "seal-rules-candidate.json").read_text())
         with patch.object(mythos, "load", side_effect=lambda sid: (copy.deepcopy(story), copy.deepcopy(rules))):

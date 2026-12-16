@@ -7,3 +7,5 @@ The controlling roadmap, qualification run card, scenario authoring procedure an
 The [Strategic qualification scenarios](scenarios/qualification/) are colocated here. This inventory and its state-only fixtures retain their existing draft and research status; relocation does not admit or qualify a scenario.
 
 The bundled [Conflagration](scenarios/sh44ser/conflagration/README.md), [Production Accord](scenarios/sh44ser/production-accord/README.md), and [Great War Manafount](scenarios/great-war/manafount/README.md) rehearsal groups are colocated here. Their public discovery paths follow these physical locations; scenario IDs, draft qualification and source identities are unchanged.
+
+The standalone quarterly matrix rehearsal and Great War quarterly boundary fixtures also reside in [scenarios/](scenarios/); the boundary is non-playable. Shared institutional and demo examples remain at the repository root.

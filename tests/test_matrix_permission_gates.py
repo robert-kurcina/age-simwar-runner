@@ -11,7 +11,7 @@ from age_runtime.core.decision_support import matrix_choices
 class MatrixPermissionGateTests(unittest.TestCase):
     def setUp(self):
         self.s = json.loads((Path(__file__).resolve().parents[1] /
-                             "scenarios/quarterly-matrix-synthetic.json").read_text())
+                             "strategic/scenarios/quarterly-matrix-synthetic.json").read_text())
         self.t = self.s["turn_minutes"]
         self.s["dynamic_negotiation"] = True
         self.s["permission_terms"] = {"corridor": {

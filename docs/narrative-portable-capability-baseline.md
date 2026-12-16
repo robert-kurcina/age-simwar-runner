@@ -83,7 +83,7 @@ Example new opening-only candidate (select a reviewed base appropriate to the st
 }
 ```
 
-For bounded generation, use the existing typed generation structure (see docs/candidates/phase-iii-cargo-platform.json as a legacy reference; prospective v2 requires the qualified base and version 2). Review the actual generated bindings, timeline, evidence, characters and physical circumstances. Do not treat prose as executable source. Explicit trusted operator admission is still required:
+For bounded generation, use the existing typed generation structure (see narrative/candidates/phase-iii-cargo-platform.json as a legacy reference; prospective v2 requires the qualified base and version 2). Review the actual generated bindings, timeline, evidence, characters and physical circumstances. Do not treat prose as executable source. Explicit trusted operator admission is still required:
 
 ```sh
 umask 077

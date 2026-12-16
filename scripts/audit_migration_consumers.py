@@ -25,7 +25,10 @@ SOURCE_PATHS = re.compile(r"\b(?:frameworks|campaigns)\b")
 MYTHOS_FRAMEWORKS = re.compile(r"\b(?:CHARACTER_DESIGN\.md|character-system\.json|fear-metaphysical-sources\.json|fear-zoology\.json|framework\.json|professional-progression\.json|provenance\.json)\b")
 SCENARIO_PATHS = re.compile(r"\bscenarios\b|docs/candidates|narrative/candidates|scenario-spec\.json|inventory\.json")
 # Detect common literal forms of relocated Strategic scenario directories.
-LEGACY_STRATEGIC_SCENARIO = re.compile(r"(?<!strategic/)\bscenarios/(?:qualification|sh44ser|great-war)(?:/|(?=[\"']|$))")
+LEGACY_STRATEGIC_SCENARIO = re.compile(
+    r"(?<!strategic/)\bscenarios/(?:(?:qualification|sh44ser|great-war)(?:/|(?=[\"']|$))"
+    r"|(?:great-war-quarterly-boundary|quarterly-matrix-synthetic)\.json\b)"
+    r"|\bdocs/candidates(?:/|(?=[\"']|$))")
 EXECUTABLE_SUFFIXES = {".py", ".yaml", ".yml", ".sh", ".js", ".ps1", ".bat"}
 DYNAMIC = re.compile(r"\b(?:__file__|importlib|run_module|run_path|glob|rglob)\b")
 TEXT_SUFFIXES = {".py", ".md", ".json", ".txt", ".yaml", ".yml", ".toml",
@@ -237,7 +240,12 @@ def self_test():
     assert legacy_strategic_scenario_lines('ROOT / "scenarios" / "sh44ser" / "conflagration"') == [1]
     assert legacy_strategic_scenario_lines('"scenarios/great-war/manafount/README.md"') == [1]
     assert not legacy_strategic_scenario_lines('"strategic/scenarios/sh44ser/conflagration/inventory.json"')
-    assert not legacy_strategic_scenario_lines('"scenarios/great-war-quarterly-boundary.json"')
+    assert legacy_strategic_scenario_lines('"scenarios/great-war-quarterly-boundary.json"') == [1]
+    assert legacy_strategic_scenario_lines('ROOT / "scenarios" / "quarterly-matrix-synthetic.json"') == [1]
+    assert legacy_strategic_scenario_lines('"docs/candidates/seal-story-candidate.json"') == [1]
+    assert legacy_strategic_scenario_lines('ROOT / "docs" / "candidates"') == [1]
+    assert not legacy_strategic_scenario_lines('"strategic/scenarios/great-war-quarterly-boundary.json"')
+    assert not legacy_strategic_scenario_lines('"narrative/candidates/seal-story-candidate.json"')
     assert active_executable("age_runtime/interfaces/strategic_agent_pilot.py")
     assert not active_executable("narrative/_research/example/replay.js")
     assert NARRATIVE_DOCS.search("docs/narrative-gm-fiat.md#anchor")
@@ -269,7 +277,7 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--reject-legacy-strategic-scenario-paths", "--reject-legacy-qualification-paths", action="store_true",
-                        help="Fail on detected obsolete Strategic scenario paths in active executable text")
+                        help="Fail on detected obsolete Strategic scenario and Narrative candidate paths in active executable text")
     args = parser.parse_args()
     if args.self_test:
         self_test()
@@ -288,7 +296,7 @@ def main():
                           link["needs_review"] for item in report["research_links"]
                           for link in item["links"])}, sort_keys=True))
     if args.reject_legacy_strategic_scenario_paths and report["legacy_strategic_scenario_refs"]:
-        raise SystemExit("Obsolete Strategic scenario paths: " +
+        raise SystemExit("Obsolete scenario or candidate paths: " +
                          json.dumps(report["legacy_strategic_scenario_refs"]))
 
 

@@ -10,7 +10,7 @@ from age_runtime.core.causal_compiler import compile_causal_pattern
 class CausalCompilerTests(unittest.TestCase):
     def setUp(self):
         self.s = json.loads((Path(__file__).resolve().parents[1] /
-                             "scenarios/quarterly-matrix-synthetic.json").read_text())
+                             "strategic/scenarios/quarterly-matrix-synthetic.json").read_text())
         t = self.s["turn_minutes"]
         self.stages = [
             {"id": "disruption", "minute": t, "participant": "patron_a",

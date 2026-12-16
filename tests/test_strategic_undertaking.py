@@ -16,7 +16,7 @@ from age_runtime.core.institutional_memory import recall
 class StrategicUndertakingTests(unittest.TestCase):
     def scenario(self):
         s = json.loads((Path(__file__).resolve().parents[1] /
-                        "scenarios/quarterly-matrix-synthetic.json").read_text())
+                        "strategic/scenarios/quarterly-matrix-synthetic.json").read_text())
         s["strategic_establishment"] = True
         # An existing independent actor sponsors a corridor maintenance office.
         # This is synthetic authored authority, not inferred from a label.

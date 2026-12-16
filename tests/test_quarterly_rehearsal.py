@@ -9,7 +9,7 @@ from age_runtime.core.observations import observe
 
 class QuarterlyRehearsalTests(unittest.TestCase):
     def test_eight_turns_with_independent_choices(self):
-        path = Path(__file__).resolve().parents[1] / "scenarios/quarterly-matrix-synthetic.json"
+        path = Path(__file__).resolve().parents[1] / "strategic/scenarios/quarterly-matrix-synthetic.json"
         s = json.loads(path.read_text())
         self.assertEqual(s["end_minute"] // s["turn_minutes"], 8)
         results = []

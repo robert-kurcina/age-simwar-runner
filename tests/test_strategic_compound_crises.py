@@ -12,7 +12,7 @@ from age_runtime.core.decision_support import matrix_choices
 class CompoundCrisisTests(unittest.TestCase):
     def setUp(self):
         self.s = json.loads((Path(__file__).resolve().parents[1] /
-                             "scenarios/quarterly-matrix-synthetic.json").read_text())
+                             "strategic/scenarios/quarterly-matrix-synthetic.json").read_text())
         self.s.update(dynamic_developments=True, strategic_establishment=True,
                       dynamic_negotiation=True)
         self.t = self.s["turn_minutes"]

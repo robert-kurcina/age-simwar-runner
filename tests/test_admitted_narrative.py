@@ -27,7 +27,7 @@ class AdmittedNarrativeTests(unittest.TestCase):
         self.assertEqual(profile("sarna-len","seal-beneath-city")["conclusion"]["metrics"],[])
 
     def test_materialization_matches_reviewed_inputs(self):
-        root = Path(__file__).resolve().parents[1] / "docs/candidates"
+        root = Path(__file__).resolve().parents[1] / "narrative/candidates"
         for sid, name in (("ram-island-revised","ram-island-displacement.json"),
                           ("castine-revised","castine-institutional-displacement.json")):
             candidate = json.loads((root/name).read_text())

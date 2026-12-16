@@ -33,7 +33,7 @@ class MatrixQualificationTests(unittest.TestCase):
 
     def test_complete_comparative_runs(self):
         scenario = json.loads((Path(__file__).resolve().parents[1] /
-                              "scenarios/quarterly-matrix-synthetic.json").read_text())
+                              "strategic/scenarios/quarterly-matrix-synthetic.json").read_text())
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "spec.json").write_text(json.dumps({"version": 1,

@@ -4,7 +4,7 @@ All engine, campaign, scenario, calibration and testing work belongs to AGE.
 Canonical vaults are read-only dependencies. Do not create branches, commits
 or pull requests in dependency repositories for AGE work.
 
-The public `scenarios/quarterly-matrix-synthetic.json` is an eight-turn
+The public `strategic/scenarios/quarterly-matrix-synthetic.json` is an eight-turn
 mechanical rehearsal using anonymous actors and hypothetical values. It is not
 a historical opening or an approved historical roster.
 
