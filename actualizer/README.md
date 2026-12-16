@@ -30,7 +30,7 @@ AIGen Stories retains its own branch-local state, Fit, Scan, Cold Critic, Select
 - [AICCM lock-and-key analysis](https://github.com/robert-kurcina/aiccm/blob/main/_research/2026-12-10-lock-and-key-analysis.md)
 - [Procedural Interaction Grammar discussion](https://github.com/robert-kurcina/aiccm/blob/main/_research/idea-procedural-interaction-grammar.md)
 - [Harrow Point worked Fear! example](https://github.com/robert-kurcina/aiccm/blob/main/_research/idea-example-generated-fear.md)
-- [Narrative research assessment](../GOALS_NARRATIVE.md)
+- [Narrative research assessment](../narrative/GOALS.md)
 - [Master plan](../PLAN.md)
 
 Historical chat-reported Harrow Point enumeration is not an executable evidence artifact. Reproduce using a checked-in configuration and script; label differences and limits. Do not claim DXD, spatial, NPC or experiential qualification from an abstract success-only model.
