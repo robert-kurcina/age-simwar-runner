@@ -2,7 +2,7 @@
 
 Author-endorsed research direction, 2026-12-11. Documentation only; no implementation or qualification claim.
 
-Actualizer is an independent AGE SimWar Runner research track alongside Narrative and Strategic. The conceptual architecture is owned by [vault-age White Paper 13](https://github.com/robert-kurcina/vault-age/blob/main/10_White_Papers/13_Actualizer_and_Procedural_Actualization.md) and proposed ADR-00008. [PLAN_ACTUALIZER.md](../PLAN_ACTUALIZER.md) owns this track's experimental sequence. Existing Narrative and Strategic active queues, acceptance gates and scope are unchanged.
+Actualizer is an independent AGE SimWar Runner research track alongside Narrative and Strategic. The conceptual architecture is owned by [vault-age White Paper 13](https://github.com/robert-kurcina/vault-age/blob/main/10_White_Papers/13_Actualizer_and_Procedural_Actualization.md) and proposed ADR-00008. [PLAN.md](PLAN.md) owns this track's experimental sequence. Existing Narrative and Strategic active queues, acceptance gates and scope are unchanged.
 
 ## Mission
 

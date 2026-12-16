@@ -1,6 +1,6 @@
 # Repository organization — staged migration
 
-Status: R0 accepted and merged, 2026-12-11. R1a path inventory submitted 2026-12-15; R1b consumer audit and baseline execution remain pending. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
+Status: R0 accepted and merged, 2026-12-11. R1a merged; R1b scoped audit executed, broader ownership review remains open; R2a merged and qualified; R3a Actualizer plan relocation submitted 2026-12-15. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
 
 ## Current problem
 
@@ -112,3 +112,9 @@ R1b is **not complete** merely because the audit runs: review the artifact's too
 ### R2a candidate — 2026-12-15
 
 [Scoped audit evidence and masked Direction relocation](migration/r2a-masked-direction.md). R1b scanner and Actualizer report passed; broader R1 review remains open. First isolated relocation is a draft candidate pending baseline and candidate behavioral CI, with exact selector blob preservation and old-path compatibility. E2 and all root compatibility wrappers remain in place.
+
+### R2a completed; R3a plan relocation — 2026-12-15
+
+PR #914 merged at `cebcd05ec3944dc24502d32053c82b59fac92388`, tree `22ffebf6645d179aeb30dd83dc6abb6ea83f4b97`, identical to its reviewed candidate. Baseline [Tests](https://github.com/robert-kurcina/age-simwar-runner/actions/runs/49742335637) and [bundle](https://github.com/robert-kurcina/age-simwar-runner/actions/runs/49742335751) passed; candidate [Tests](https://github.com/robert-kurcina/age-simwar-runner/actions/runs/49742546059), [bundle](https://github.com/robert-kurcina/age-simwar-runner/actions/runs/49742546121) and [migration audit](https://github.com/robert-kurcina/age-simwar-runner/actions/runs/49742546083) passed. R2a is qualified for its tested scope. Remaining E2 relocation and root compatibility cleanup are explicitly deferred pending exact-path/export and external-consumer qualification; do not block independent documentation-only batches on these. Broader R1 review remains open.
+
+R3a moves the Actualizer plan to [actualizer/PLAN.md](../actualizer/PLAN.md), with only relative link rebasing. The old root path is a navigation-only index retaining section headings and forwarding links; it is not operative plan content. Master plan and READMEs point directly to the authoritative track plan. No research sequencing, code, fixtures or frozen evidence changes. See [R3a migration record](migration/r3a-actualizer-plan.md). Narrative and Strategic plans stay in place until their larger reference surfaces are audited. R3a qualification pending candidate CI and link verification.
