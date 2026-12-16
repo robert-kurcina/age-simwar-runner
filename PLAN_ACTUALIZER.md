@@ -1,4 +1,4 @@
-# Actualizer — research plan (relocated)
+# Actualizer — research plan
 
 The sole active Actualizer research plan is now [actualizer/PLAN.md](actualizer/PLAN.md). This file is a compatibility navigation index only, not a second plan or research queue. Historical references to this path remain navigable; use the pinned original Git revision for frozen evidence. Make all future plan changes at the new location.
 
