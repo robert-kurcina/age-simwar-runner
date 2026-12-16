@@ -2,6 +2,7 @@
 import argparse
 import ast
 import json
+import posixpath
 import re
 import subprocess
 from pathlib import Path, PurePosixPath
@@ -13,9 +14,14 @@ WRAPPERS = ("browser_play", "campaign", "chat_handoff", "comparison", "continuit
 TOOLS = re.compile(r"\b(?:masked_direction|run_e2)\b")
 PLANS = re.compile(r"(?:PLAN_NARRATIVE|GOALS_NARRATIVE|PLAN_STRATEGIC|PLAN_ACTUALIZER)\.md|(?:narrative|strategic|actualizer)/(?:PLAN|GOALS)\.md")
 CLI = re.compile(r"\b(?:" + "|".join(WRAPPERS) + r")\.py\b")
+RESEARCH_PATH = re.compile(r"(?:_research/narrative|narrative/_research)(?:/|\b)")
+MARKDOWN_LINK = re.compile(r"!?\[[^\]\n]*\]\(([^)\n]+)\)")
+MARKDOWN_DEFINITION = re.compile(r"^\s{0,3}\[[^\]\n]+\]:\s+(\S+)")
+RESEARCH_OLD = "_research/narrative"
+RESEARCH_NEW = "narrative/_research"
 DYNAMIC = re.compile(r"\b(?:__file__|importlib|run_module|run_path|glob|rglob)\b")
 TEXT_SUFFIXES = {".py", ".md", ".json", ".txt", ".yaml", ".yml", ".toml",
-                 ".ini", ".cfg", ".sh", ".ps1", ".bat", ".tsv", ".rst"}
+                 ".ini", ".cfg", ".sh", ".ps1", ".bat", ".tsv", ".rst", ".js"}
 TEXT_NAMES = {".gitignore", ".gitattributes", ".ignore", "Makefile"}
 
 
@@ -52,16 +58,86 @@ def import_hits(source):
     return sorted(found, key=lambda x: (x["line"], x["name"]))
 
 
+def projected_path(path):
+    if path == RESEARCH_OLD or path.startswith(RESEARCH_OLD + "/"):
+        return RESEARCH_NEW + path[len(RESEARCH_OLD):]
+    return path
+
+
+def local_link(source_path, raw):
+    # Simple inline/reference-definition destinations only. Ignore anchors,
+    # external URLs, absolute paths and unsupported link syntax.
+    raw = raw.strip()
+    if raw.startswith("<") and ">" in raw:
+        raw = raw[1:raw.index(">")]
+    else:
+        raw = raw.split(maxsplit=1)[0] if raw else ""
+    if not raw or raw.startswith(("#", "/", "\\")) or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", raw):
+        return None
+    from urllib.parse import unquote
+    target = unquote(raw.split("#", 1)[0].split("?", 1)[0])
+    if not target:
+        return None
+    result = posixpath.normpath(posixpath.join(posixpath.dirname(source_path), target))
+    if result == ".." or result.startswith("../"):
+        return None
+    return result
+
+
+def research_links(path, source, paths, projected_paths):
+    # Locate candidate links touching the move, not every Markdown link in
+    # the repository. Keep paths/line numbers only, never surrounding prose.
+    records = []
+    for number, line in enumerate(source.splitlines(), 1):
+        matches = list(MARKDOWN_LINK.finditer(line))
+        definition = MARKDOWN_DEFINITION.match(line)
+        if definition:
+            matches.append(definition)
+        for match in matches:
+            raw = match.group(1)
+            target = local_link(path, raw)
+            if target is None:
+                continue
+            if projected_path(path) == path and projected_path(target) == target:
+                continue
+            if excluded(target + "/placeholder") or target == "private":
+                continue
+            projected_target = local_link(projected_path(path), raw)
+            expected = projected_path(target)
+            records.append({"line": number, "target": target,
+                            "baseline_exists": target in paths,
+                            "projected_source": projected_path(path),
+                            "projected_target": projected_target,
+                            "expected_target": expected,
+                            "projected_exists": projected_target in projected_paths,
+                            "needs_review": projected_target != expected})
+    return records
+
+
 def inspect(root):
     if subprocess.run(["git", "-C", str(root), "diff", "--quiet", "HEAD", "--"],
                       check=False).returncode != 0:
         raise SystemExit("Tracked checkout must match HEAD; use a clean checkout")
     report = {"revision": git(root, "rev-parse", "HEAD").decode().strip(),
-              "counts": {}, "matches": [], "skipped": [], "parse_errors": []}
+              "counts": {}, "matches": [], "skipped": [], "parse_errors": [],
+              "research_links": []}
     def count(k):
         report["counts"][k] = report["counts"].get(k, 0) + 1
 
-    for record in git(root, "ls-tree", "-rz", "HEAD").split(b"\0"):
+    tree_records = git(root, "ls-tree", "-rz", "HEAD").split(b"\0")
+    paths = set()
+    for record in tree_records:
+        if record:
+            meta, raw_path = record.split(b"\t", 1)
+            if meta.split()[1] != b"blob":
+                continue
+            path = raw_path.decode("utf-8", errors="surrogateescape")
+            if excluded(path):
+                continue
+            paths.add(path)
+            paths.update(str(p) for p in PurePosixPath(path).parents)
+    projected_paths = {projected_path(p) for p in paths}
+    for record in tree_records:
         if not record:
             continue
         meta, raw_path = record.split(b"\t", 1)
@@ -89,12 +165,17 @@ def inspect(root):
             report["skipped"].append({"path": path, "reason": "decode_error"})
             continue
         count("scanned")
-        lines = {"tool_refs": [], "wrapper_cli_refs": [], "dynamic_path_refs": [], "track_plan_refs": []}
+        lines = {"tool_refs": [], "wrapper_cli_refs": [], "dynamic_path_refs": [], "track_plan_refs": [], "research_path_refs": []}
         for number, line in enumerate(source.splitlines(), 1):
             for label, pattern in (("tool_refs", TOOLS), ("wrapper_cli_refs", CLI),
-                                   ("dynamic_path_refs", DYNAMIC), ("track_plan_refs", PLANS)):
+                                   ("dynamic_path_refs", DYNAMIC), ("track_plan_refs", PLANS),
+                                   ("research_path_refs", RESEARCH_PATH)):
                 if pattern.search(line):
                     lines[label].append(number)
+        if path.endswith(".md"):
+            links = research_links(path, source, paths, projected_paths)
+            if links:
+                report["research_links"].append({"path": path, "links": links})
         imports = []
         if path.endswith(".py"):
             try:
@@ -119,6 +200,19 @@ def self_test():
     assert TOOLS.search("from tools import run_e2")
     assert PLANS.search("../PLAN_NARRATIVE.md#anchor")
     assert PLANS.search("narrative/GOALS.md")
+    assert RESEARCH_PATH.search("../_research/narrative/file.md")
+    assert RESEARCH_PATH.search("narrative/_research/file.md")
+    paths = {"_research/narrative/a.md", "_research/narrative/b.md", "docs/x.md"}
+    projected = {projected_path(p) for p in paths}
+    incoming = research_links("docs/x.md", "[a](../_research/narrative/a.md#heading)", paths, projected)
+    assert incoming[0]["baseline_exists"] and incoming[0]["needs_review"]
+    assert not incoming[0]["projected_exists"]
+    internal = research_links("_research/narrative/a.md", "[b](b.md)", paths, projected)
+    assert internal[0]["projected_exists"] and not internal[0]["needs_review"]
+    outgoing = research_links("_research/narrative/a.md", "[x](../../docs/x.md)", paths, projected)
+    assert outgoing[0]["projected_exists"] and not outgoing[0]["needs_review"]
+    assert local_link("a.md", "https://example.com/a") is None
+    assert local_link("docs/x.md", "../_research/narrative/a.md#x") == "_research/narrative/a.md"
     assert CLI.search("python game.py list")
     assert not CLI.search("endgame.py")
     assert import_hits("from tools import masked_direction\nimport runner as r\n") == [
@@ -141,7 +235,11 @@ def main():
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({"revision": report["revision"], "counts": report["counts"],
                       "matching_files": len(report["matches"]),
-                      "parse_errors": len(report["parse_errors"])}, sort_keys=True))
+                      "parse_errors": len(report["parse_errors"]),
+                      "research_link_sources": len(report["research_links"]),
+                      "research_links_needing_review": sum(
+                          link["needs_review"] for item in report["research_links"]
+                          for link in item["links"])}, sort_keys=True))
 
 
 if __name__ == "__main__":
