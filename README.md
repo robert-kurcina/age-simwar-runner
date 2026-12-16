@@ -4,6 +4,12 @@ Play scenario-based games in a single ChatGPT conversation. ChatGPT presents the
 
 **Research and development:** AGE SimWar Runner is an experimental testbed. See [Narrative goals and research assessment](narrative/GOALS.md) for the original research objectives, current evidence of success, unresolved questions and knowledge sufficiency for each goal. The [master development plan](PLAN.md) and [active Narrative roadmap](narrative/PLAN.md) govern implementation and experimental sequencing. The [Strategic plan](strategic/PLAN.md) governs the independent Strategic research track. The [Actualizer charter](actualizer/README.md) and [Actualizer plan](actualizer/PLAN.md) govern that independent research track.
 
+## Repository architecture
+
+![AGE target ownership architecture: Narrative, Strategic and Actualizer under shared governance, with shared runtime mechanisms and a conditional Actualizer connection](docs/assets/age-target-architecture.svg)
+
+The diagram shows the **target ownership model**, not the current Python import graph. Narrative and Strategic configurations, research and regression implementations have been colocated; runtime separation is subject to dependency qualification. Actualizer retains its independent package and does not require a shared-runtime dependency. See the [staged migration](docs/repository-organization.md) and [complete test ownership disposition](docs/migration/r4d9-test-disposition.tsv).
+
 ## 1. Choose how to play
 
 | Method | Requirements |
