@@ -17,7 +17,7 @@ Authoring instructions for the LLM: propose only the minimum necessary mechanics
 A strategic scenario models the position of independently acting factions
 between consequential interventions. It need not use the same statistics as
 another scenario. Use the minimal reusable semantic contract in
-[PLAN_STRATEGIC.md](../PLAN_STRATEGIC.md#minimal-reusable-strategic-management-model).
+[strategic/PLAN.md](../strategic/PLAN.md#minimal-reusable-strategic-management-model).
 This guidance does not extend the currently supported candidate reviewer or
 session adapter; matrix session support is an explicit pending work package.
 

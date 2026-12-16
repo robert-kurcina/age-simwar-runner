@@ -1,6 +1,6 @@
 # Repository organization — staged migration
 
-Status: R0 accepted and merged, 2026-12-11. R1a merged; R1b scoped audit executed, broader ownership review remains open; R2a merged and qualified; R3a Actualizer plan relocation merged; R3b Narrative plan and goals relocation submitted 2026-12-15. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
+Status: R0 accepted and merged, 2026-12-11. R1a merged; R1b scoped audit executed, broader ownership review remains open; R2a merged and qualified; R3a Actualizer plan relocation merged; R3b Narrative plan and goals relocation merged; R3c Strategic plan relocation submitted 2026-12-15. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
 
 ## Current problem
 
@@ -122,3 +122,7 @@ R3a moves the Actualizer plan to [actualizer/PLAN.md](../actualizer/PLAN.md), wi
 ### R3b Narrative project home — 2026-12-15
 
 PR #915 merged at `b59ee26e3f8d69ed112a02ff1caa641328f3f8d3`. Its migration audit passed; full Tests and Chat runtime bundle were still running at R3b review. Move the sole Narrative queue and goals assessment to [narrative/PLAN.md](../narrative/PLAN.md) and [narrative/GOALS.md](../narrative/GOALS.md), preserving the body except Markdown destination rebasing, and retain root navigation indexes with all original headings. Update master, README and active governance references; no research or runtime relocation. See [migration record](migration/r3b-narrative-plans.md). Full CI and consumer review remain gates; unknown machine readers of old root plan paths must switch. Strategic plan remains at root pending R3c.
+
+### R3c Strategic project home — 2026-12-15
+
+PR #916 merged at `2db628a5c1788763eaf366950fefb417a9210a9b`. The [R3b migration audit](https://github.com/robert-kurcina/age-simwar-runner/actions/runs/49743916936) passed; downloaded artifact 16972588950 was SHA-256 verified. It scanned 1,066 files with zero AST parse errors and identified plan references in documents and the scanner, not executable runtime/test files in its supported scan scope. R3a Tests passed; R3a bundle and R3b behavioral CI were still running at review. Move the sole Strategic plan to [strategic/PLAN.md](../strategic/PLAN.md), preserving text except relative Markdown link destinations. Retain old root heading index and update active cross-track and Strategic procedure links. See [R3c record](migration/r3c-strategic-plan.md). All three project homes now exist in the candidate. No runtime moves or change to the deferred Grand Tactical gate. Next: qualify R3c, review track research/document relocations and R4 candidate consumers in bounded batches; do not presume broader R1/R2/R3 completion.

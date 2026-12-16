@@ -120,7 +120,7 @@ road networks or population baselines. All sources remain read-only.
 Source navigation is pinned to Sarna Len revision
 `fe2d4bcf16f1c127efd92ace8642f1cdd9c739e6` and Great War revision
 `da7e1140e92d5450fd82393acc2a15a3ff36a037`. Exact source inventory and
-use restrictions belong in [the strategic plan](../PLAN_STRATEGIC.md).
+use restrictions belong in [the strategic plan](../strategic/PLAN.md).
 The workbook paths were located, not newly decoded in this increment.
 
 Use the physical-feature topology IDs as candidate stable geographical
@@ -153,7 +153,7 @@ Do not copy restricted source values or maps into public Git.
 ## Staff-exercise contract
 
 Follow the author-approved strategic matrix experience contract in
-[PLAN_STRATEGIC.md](../PLAN_STRATEGIC.md). The player acts as a Deity in
+[strategic/PLAN.md](../strategic/PLAN.md). The player acts as a Deity in
 strategic capacity, not as an Embodiment in a personal scene. Mortal
 institutions and other Deities make independent decisions.
 
