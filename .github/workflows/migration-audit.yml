@@ -21,59 +21,59 @@ jobs:
           python scripts/audit_migration_consumers.py --self-test
           python scripts/audit_migration_consumers.py --reject-legacy-strategic-scenario-paths --output "$RUNNER_TEMP/r1b-consumers.json"
       - name: Verify R4b source and opening contracts with reviewed navigation paths
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d3-native-prime-tests'
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d4-strategic-cycle-tests'
         shell: bash
         run: |
           set -euo pipefail
           python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
           printf '%s  %s\n' 'c2d4fe92fe215876a2fcdc752e192ee4f746c299c80798219d1124744cd3767b' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
       - name: Verify R4c Strategic scenario opening contracts
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d3-native-prime-tests'
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d4-strategic-cycle-tests'
         shell: bash
         run: |
           set -euo pipefail
           python scripts/audit_scenario_contracts.py --output "$RUNNER_TEMP/r4c-scenario-contracts.json"
           printf '%s  %s\n' 'c8f82f5ac0a73177c8643d7815b8f1d0f7802a297170fda988436083eb27601c' "$RUNNER_TEMP/r4c-scenario-contracts.json" | sha256sum -c -
       - name: Verify Strategic Agent Pilot path repair
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d3-native-prime-tests'
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d4-strategic-cycle-tests'
         run: python -m unittest tests.test_strategic_agent_pilot -v
       - name: Verify R4d test ownership and discovery
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d3-native-prime-tests'
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d4-strategic-cycle-tests'
         shell: bash
         run: |
           set -euo pipefail
-          baseline=ee72e38ad3cd485142734c53a9b0dac1df2db7f9
+          baseline=9043449406c12d1575a94d89a508c0cb164832be
           git fetch --no-tags --depth=1 origin "$baseline"
           mkdir -p "$RUNNER_TEMP/r4d-baseline"
           git archive "$baseline" | tar -xf - -C "$RUNNER_TEMP/r4d-baseline"
-          # Verify exact implementations against the pinned baseline, allowing one reviewed fixture-root rebase.
+          # Verify exact implementations against the pinned baseline, allowing reviewed fixture-root rebases.
           python - "$RUNNER_TEMP/r4d-baseline" <<'PY'
           import csv
           import sys
           from pathlib import Path
           baseline = Path(sys.argv[1])
           root = Path.cwd()
-          with (root / "docs/migration/r4d2-test-module-map.tsv").open() as stream:
-              prior = {row["old_module"]: row["new_module"] for row in csv.DictReader(stream, delimiter="\t")}
           with (root / "docs/migration/r4d3-test-module-map.tsv").open() as stream:
+              prior = {row["old_module"]: row["new_module"] for row in csv.DictReader(stream, delimiter="\t")}
+          with (root / "docs/migration/r4d4-test-module-map.tsv").open() as stream:
               current = {row["old_module"]: row["new_module"] for row in csv.DictReader(stream, delimiter="\t")}
-          assert len(prior) == 22 and len(current) == 50
+          assert len(prior) == 50 and len(current) == 66
           assert all(current.get(old) == new for old, new in prior.items())
           for old, new in current.items():
               if old in prior:
                   continue
               before = (baseline / (old.replace(".", "/") + ".py")).read_bytes()
               after = (root / (new.replace(".", "/") + ".py")).read_bytes()
-              if old == "tests.test_native_admission_baseline":
-                  source = b"Path(__file__).resolve().parents[1]"
-                  assert before.count(source) == 1
-                  before = before.replace(source, b"Path(__file__).resolve().parents[2]")
+              source = b"Path(__file__).resolve().parents[1]"
+              expected = 0 if old == "tests.test_strategic_decision_brief" else 2 if old == "tests.test_strategic_continuity" else 1
+              assert before.count(source) == expected, old
+              before = before.replace(source, b"Path(__file__).resolve().parents[2]")
               assert before == after, old
-          print("28 relocated implementations verified against pinned baseline")
+          print("16 relocated implementations verified against pinned baseline")
           PY
-          python scripts/audit_test_discovery.py --baseline "$RUNNER_TEMP/r4d-baseline" --map docs/migration/r4d3-test-module-map.tsv --inventory "$RUNNER_TEMP/r4d-inventory.json" --output "$RUNNER_TEMP/r4d-discovery.json"
-          python -m unittest narrative.tests.cases_native_activity_receipts narrative.tests.cases_native_adjudication narrative.tests.cases_native_admission_baseline narrative.tests.cases_native_attrition_trajectory narrative.tests.cases_native_combat_magic narrative.tests.cases_native_dispel narrative.tests.cases_native_float narrative.tests.cases_native_identify narrative.tests.cases_native_items narrative.tests.cases_native_mortality_qualification narrative.tests.cases_native_silver narrative.tests.cases_native_strain narrative.tests.cases_last_dry_road_native_physical narrative.tests.cases_ram_island_fertility_native narrative.tests.cases_prime_bindings narrative.tests.cases_prime_composition narrative.tests.cases_prime_decks narrative.tests.cases_prime_dramatic_library narrative.tests.cases_prime_exchange narrative.tests.cases_prime_host narrative.tests.cases_prime_interaction_boundaries narrative.tests.cases_prime_profiles narrative.tests.cases_prime_reconciliation narrative.tests.cases_prime_sarnalen narrative.tests.cases_prime_seal_host narrative.tests.cases_prime_seal_roster narrative.tests.cases_prime_semantic_library narrative.tests.cases_prime_source_registry -q
-          python -m unittest tests.test_native_activity_receipts tests.test_native_adjudication tests.test_native_admission_baseline tests.test_native_attrition_trajectory tests.test_native_combat_magic tests.test_native_dispel tests.test_native_float tests.test_native_identify tests.test_native_items tests.test_native_mortality_qualification tests.test_native_silver tests.test_native_strain tests.test_last_dry_road_native_physical tests.test_ram_island_fertility_native tests.test_prime_bindings tests.test_prime_composition tests.test_prime_decks tests.test_prime_dramatic_library tests.test_prime_exchange tests.test_prime_host tests.test_prime_interaction_boundaries tests.test_prime_profiles tests.test_prime_reconciliation tests.test_prime_sarnalen tests.test_prime_seal_host tests.test_prime_seal_roster tests.test_prime_semantic_library tests.test_prime_source_registry -q
+          python scripts/audit_test_discovery.py --baseline "$RUNNER_TEMP/r4d-baseline" --map docs/migration/r4d4-test-module-map.tsv --inventory "$RUNNER_TEMP/r4d-inventory.json" --output "$RUNNER_TEMP/r4d-discovery.json"
+          python -m unittest strategic.tests.cases_quarterly_rehearsal strategic.tests.cases_regional_cooperation_rehearsal strategic.tests.cases_strategic_cycle strategic.tests.cases_strategic_continuity strategic.tests.cases_strategic_decision_brief strategic.tests.cases_strategic_planning strategic.tests.cases_strategic_trial strategic.tests.cases_strategic_trial_cli strategic.tests.cases_strategic_interaction strategic.tests.cases_strategic_settlement strategic.tests.cases_strategic_developments strategic.tests.cases_strategic_establishment strategic.tests.cases_strategic_compound_crises strategic.tests.cases_strategic_undertaking strategic.tests.cases_strategic_configuration_review strategic.tests.cases_strategic_precedents -q
+          python -m unittest tests.test_quarterly_rehearsal tests.test_regional_cooperation_rehearsal tests.test_strategic_cycle tests.test_strategic_continuity tests.test_strategic_decision_brief tests.test_strategic_planning tests.test_strategic_trial tests.test_strategic_trial_cli tests.test_strategic_interaction tests.test_strategic_settlement tests.test_strategic_developments tests.test_strategic_establishment tests.test_strategic_compound_crises tests.test_strategic_undertaking tests.test_strategic_configuration_review tests.test_strategic_precedents -q
       - name: Capture Actualizer reference report
         run: |
           python -m actualizer.report > "$RUNNER_TEMP/r1b-actualizer.txt"
