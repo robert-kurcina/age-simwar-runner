@@ -11,7 +11,7 @@ from age_runtime.core.strategic_configuration_review import audit
 
 class DisputedSuccessionTests(unittest.TestCase):
     def setUp(self):
-        inventory = Path(__file__).resolve().parents[1] / "scenarios/qualification/inventory.json"
+        inventory = Path(__file__).resolve().parents[1] / "strategic/scenarios/qualification/inventory.json"
         self.session = start_rehearsal(inventory, "disputed-succession-synthetic", "council")
         self.s = self.session["header"]["compiled"]["scenario"]
         self.t = self.s["turn_minutes"]

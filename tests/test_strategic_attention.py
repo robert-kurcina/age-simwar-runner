@@ -11,7 +11,7 @@ from age_runtime.core.strategic_direction import state_only_staff_prompt
 
 class StrategicAttentionTests(unittest.TestCase):
     def setUp(self):
-        root = Path(__file__).resolve().parents[1] / "scenarios/qualification"
+        root = Path(__file__).resolve().parents[1] / "strategic/scenarios/qualification"
         self.s = json.loads((root / "estuary-assurance-state-only.json").read_text())
         opening = json.loads((root / "estuary-assurance-state-only-opening.json").read_text())
         self.state = runner.initialize(self.s)

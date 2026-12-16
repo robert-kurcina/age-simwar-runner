@@ -11,7 +11,7 @@ class StrategicConfigurationReviewTests(unittest.TestCase):
     def setUp(self):
         root = Path(__file__).resolve().parents[1] / "scenarios"
         self.quarterly = json.loads((root / "quarterly-matrix-synthetic.json").read_text())
-        self.relief = json.loads((root / "qualification/river-basin-relief.json").read_text())["scenario"]
+        self.relief = json.loads((root.parent / "strategic/scenarios/qualification/river-basin-relief.json").read_text())["scenario"]
 
     def test_distinct_native_configurations(self):
         for scenario, turns, actors in ((self.quarterly, 8, 7), (self.relief, 6, 3)):

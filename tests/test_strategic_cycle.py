@@ -12,7 +12,7 @@ from age_runtime.core.observations import observe
 
 class StrategicCycleTests(unittest.TestCase):
     def setUp(self):
-        root = Path(__file__).resolve().parents[1] / "scenarios/qualification"
+        root = Path(__file__).resolve().parents[1] / "strategic/scenarios/qualification"
         self.s = json.loads((root / "strait-compact-s5a.json").read_text())
         self.opening = json.loads((root / "strait-compact-s5a-opening.json").read_text())
         self.state = self.initialize()

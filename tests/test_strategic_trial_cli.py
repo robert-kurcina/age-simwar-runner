@@ -11,7 +11,7 @@ class StrategicTrialCLITests(unittest.TestCase):
     def setUp(self):
         self.root = Path(__file__).resolve().parents[1]
         self.corpus = self.root / "docs/strategic-concerns-corpus.md"
-        self.inventory = self.root / "scenarios/qualification/inventory.json"
+        self.inventory = self.root / "strategic/scenarios/qualification/inventory.json"
 
     def test_exact_corpus_prompts(self):
         self.assertEqual(shortlist(self.corpus, ["DSC-007", "W-001"]), [

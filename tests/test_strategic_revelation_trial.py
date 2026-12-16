@@ -40,7 +40,7 @@ class StrategicRevelationTrialTests(unittest.TestCase):
         self.assertEqual(t.balance, -3)
 
     def test_config_and_scoped_opening(self):
-        root = Path(__file__).resolve().parents[1] / "scenarios/qualification"
+        root = Path(__file__).resolve().parents[1] / "strategic/scenarios/qualification"
         cfg = json.loads((root / "harbor-compact-combined.json").read_text())
         spec = json.loads((root / cfg["scenario"]).read_text())
         opening = json.loads((root / cfg["opening"]).read_text())

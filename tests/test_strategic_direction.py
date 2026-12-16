@@ -9,7 +9,7 @@ from age_runtime.interfaces.strategic_revelation_trial import opening_for_trial
 
 class StrategicDirectionTests(unittest.TestCase):
     def setUp(self):
-        root = Path(__file__).resolve().parents[1] / "scenarios/qualification"
+        root = Path(__file__).resolve().parents[1] / "strategic/scenarios/qualification"
         cfg = json.loads((root / "harbor-compact-combined.json").read_text())
         self.spec = json.loads((root / cfg["scenario"]).read_text())
         opening = opening_for_trial(json.loads((root / cfg["opening"]).read_text()),
@@ -80,7 +80,7 @@ class StrategicDirectionTests(unittest.TestCase):
 
     def test_estuary_opening_and_private_preferences(self):
         from age_runtime.core.observations import observe
-        root = Path(__file__).resolve().parents[1] / "scenarios/qualification"
+        root = Path(__file__).resolve().parents[1] / "strategic/scenarios/qualification"
         spec = json.loads((root / "estuary-assurance-state-only.json").read_text())
         opening = json.loads((root / "estuary-assurance-state-only-opening.json").read_text())
         state = runner.initialize(spec)
