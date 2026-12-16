@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 590" role="img" aria-labelledby="title desc">
+  <title id="title">AGE research repository — target ownership architecture</title>
+  <desc id="desc">Narrative, Strategic and Actualizer are sibling research tracks under shared governance. Narrative and Strategic use shared AGE state, rules and transport. Actualizer remains independent; any common-runtime connection is conditional on evidence.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #233344; }
+      .heading { font-size: 23px; font-weight: 650; }
+      .sub { font-size: 16px; fill: #46566a; }
+      .track { font-size: 22px; font-weight: 650; }
+      .body { font-size: 17px; }
+      .small { font-size: 14px; fill: #46566a; }
+    </style>
+  </defs>
+  <rect width="960" height="590" rx="18" fill="#f8fafc"/>
+  <rect x="30" y="25" width="900" height="87" rx="11" fill="#e7edf3" stroke="#a6b3c2"/>
+  <text x="480" y="59" class="heading" text-anchor="middle">AGE Research Repository</text>
+  <text x="480" y="88" class="sub" text-anchor="middle">Governance · Plans · Research</text>
+  <g stroke-width="2" fill="none">
+    <path d="M170 112 V150" stroke="#438c78"/>
+    <path d="M480 112 V150" stroke="#648bd1"/>
+    <path d="M790 112 V150" stroke="#a88c51"/>
+  </g>
+  <g>
+    <rect x="30" y="150" width="280" height="220" rx="11" fill="#e8f3ee" stroke="#438c78" stroke-width="2"/>
+    <rect x="340" y="150" width="280" height="220" rx="11" fill="#ebf1fb" stroke="#648bd1" stroke-width="2"/>
+    <rect x="650" y="150" width="280" height="220" rx="11" fill="#f6f0e3" stroke="#a88c51" stroke-width="2"/>
+    <g text-anchor="middle">
+      <text x="170" y="188" class="track">Narrative</text>
+      <text x="480" y="188" class="track">Strategic</text>
+      <text x="790" y="188" class="track">Actualizer</text>
+      <text x="170" y="227" class="body">Runtime</text>
+      <text x="480" y="227" class="body">Runtime</text>
+      <text x="790" y="227" class="body">Runtime</text>
+      <text x="170" y="263" class="body">Configuration</text>
+      <text x="480" y="263" class="body">Configuration</text>
+      <text x="790" y="263" class="body">Configuration</text>
+      <text x="170" y="299" class="body">Tests</text>
+      <text x="480" y="299" class="body">Tests</text>
+      <text x="790" y="299" class="body">Tests</text>
+      <text x="170" y="335" class="body">Research</text>
+      <text x="480" y="335" class="body">Research</text>
+      <text x="790" y="335" class="body">Research</text>
+    </g>
+  </g>
+  <g stroke-width="2.5" fill="none">
+    <path d="M170 370 V421" stroke="#438c78"/>
+    <path d="M480 370 V421" stroke="#648bd1"/>
+    <path d="M790 370 V421" stroke="#a88c51" stroke-dasharray="7 6"/>
+  </g>
+  <rect x="30" y="421" width="900" height="132" rx="11" fill="#e7edf3" stroke="#a6b3c2"/>
+  <g text-anchor="middle">
+    <text x="480" y="454" class="heading">Shared AGE Runtime</text>
+    <text x="480" y="486" class="body">DXD · State authority · Source compilation</text>
+    <text x="480" y="513" class="body">Persistence · Transport · Common mechanisms</text>
+    <text x="480" y="539" class="body">Shared regression tests</text>
+    <text x="480" y="576" class="small">Target ownership · Dashed connection is conditional, not an existing dependency.</text>
+  </g>
+</svg>

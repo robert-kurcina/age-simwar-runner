@@ -1,6 +1,6 @@
 # Repository organization — staged migration
 
-Status: R0 accepted and merged, 2026-12-11. R1a merged; R1b scoped audit executed, broader ownership review remains open; R2a merged and qualified; R3a Actualizer plan relocation merged; R3b Narrative plan and goals relocation merged; R3c Strategic plan relocation merged; R3d research relocation preflight merged; R3e Narrative research relocation merged; R3f Strategic operative documentation merged; R3g Narrative operative documentation merged; R3h root docs disposition and R4 transition submitted 2026-12-16. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
+Status: R0 accepted; R1 scoped inventory and R2a completed, broader consumer/entry-point review remains open; R3 project homes established; R4 completed and qualified (#941 merged, all gates passed); R5a dependency evidence candidate. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
 
 ## Current problem
 
@@ -222,3 +222,7 @@ PR #939 merged at `972aa0ac7f3a15fca8786a983e0de327b8545619`; previous outstandi
 ### R4d9 final test ownership disposition — 2026-12-16
 
 PR #940 merged at `4127a376dd0584bed51d623692ce0c6c4a06431f`; outstanding predecessor and candidate verification remain prerequisites. [R4d9 record](migration/r4d9-test-ownership-closure.md), [cumulative map](migration/r4d9-test-module-map.tsv) and [complete disposition](migration/r4d9-test-disposition.tsv) relocate 23 remaining track-owned modules (16 Narrative, seven Strategic; 13 exact blobs, ten root rebases), and explicitly retain 41 root suites. All 240 original modules have one disposition: 144 Narrative, 54 Strategic, one Actualizer, 41 retained. No runtime or assertion changes. CI checks bytes, discovery, focused invocations, source hashes, complete disposition, full Tests and bundle. R4 physical work complete in candidate; qualification contingent on merge and all gates. Next R5a runtime dependency and export inventory; R1 broader review and R2b entry-point disposition integrated with R5/R6. R6 compatibility retirement and final gates remain open.
+
+### R5a runtime dependency inventory — 2026-12-16
+
+PR #941 merged at `4cb52dc11de996314c50e8417a3547eefff4422c`; all #940 and #941 verification gates passed. R4 qualified. [R5a record](migration/r5a-runtime-dependencies.md) establishes an executable static runtime/import and consumer inventory; [target architecture](assets/age-target-architecture.svg) is linked from the root README. No runtime moved. Review the generated audit artifact, cross-track dependencies, dynamic paths, package cycles and source/export contracts before choosing R5b. R1 residual consumer review and R2b entry-point disposition remain integrated with R5/R6.

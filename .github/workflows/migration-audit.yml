@@ -4,6 +4,11 @@ on:
   pull_request:
     paths:
       - 'scripts/audit_migration_consumers.py'
+      - 'scripts/audit_runtime_dependencies.py'
+      - 'age_runtime/**'
+      - 'actualizer/**'
+      - 'narrative/runtime/**'
+      - 'strategic/runtime/**'
       - 'docs/migration/**'
       - '.github/workflows/migration-audit.yml'
 permissions:
@@ -96,6 +101,10 @@ jobs:
           PY
           python -m unittest narrative.tests.cases_actor_local_authority narrative.tests.cases_capability_book_projection narrative.tests.cases_clock_response_windows narrative.tests.cases_compiled_resource_previews narrative.tests.cases_contextual_event_library narrative.tests.cases_dxd_audit narrative.tests.cases_generated_composition narrative.tests.cases_masked_direction narrative.tests.cases_metaphysical_sources narrative.tests.cases_pattern_compiler narrative.tests.cases_pattern_validation narrative.tests.cases_role_history narrative.tests.cases_scenario_admission narrative.tests.cases_session_resources narrative.tests.cases_settlement_activity narrative.tests.cases_timed_clock_travel_observation strategic.tests.cases_causal_compiler strategic.tests.cases_draft_compilation strategic.tests.cases_opportunity_latitude strategic.tests.cases_phase_memory strategic.tests.cases_scenario_authoring strategic.tests.cases_scenario_preparation strategic.tests.cases_transition_preview -q
           python -m unittest tests.test_actor_local_authority tests.test_capability_book_projection tests.test_clock_response_windows tests.test_compiled_resource_previews tests.test_contextual_event_library tests.test_dxd_audit tests.test_generated_composition tests.test_masked_direction tests.test_metaphysical_sources tests.test_pattern_compiler tests.test_pattern_validation tests.test_role_history tests.test_scenario_admission tests.test_session_resources tests.test_settlement_activity tests.test_timed_clock_travel_observation tests.test_causal_compiler tests.test_draft_compilation tests.test_opportunity_latitude tests.test_phase_memory tests.test_scenario_authoring tests.test_scenario_preparation tests.test_transition_preview -q
+      - name: Capture R5a runtime dependency evidence
+        run: |
+          python scripts/audit_runtime_dependencies.py --self-test
+          python scripts/audit_runtime_dependencies.py --output "$RUNNER_TEMP/r5a-runtime-dependencies.json"
       - name: Capture Actualizer reference report
         run: |
           python -m actualizer.report > "$RUNNER_TEMP/r1b-actualizer.txt"
@@ -110,4 +119,5 @@ jobs:
             ${{ runner.temp }}/r4c-scenario-contracts.json
             ${{ runner.temp }}/r4d-inventory.json
             ${{ runner.temp }}/r4d-discovery.json
+            ${{ runner.temp }}/r5a-runtime-dependencies.json
           if-no-files-found: error
