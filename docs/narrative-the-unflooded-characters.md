@@ -1,6 +1,6 @@
 # The Unflooded — DXD Character Records
 
-GM-private. The authoritative authored roster is [the-unflooded-character-records.json](../campaigns/mythos/the-unflooded-character-records.json). The runtime binds the Major NPC Skill maps, sources, age groups, rank, language and recorded Traits. The Minor NPC records are referee references, not automatically registered actors.
+GM-private. The authoritative authored roster is [the-unflooded-character-records.json](../narrative/campaigns/mythos/the-unflooded-character-records.json). The runtime binds the Major NPC Skill maps, sources, age groups, rank, language and recorded Traits. The Minor NPC records are referee references, not automatically registered actors.
 
 Core source: `a7f8ea58798d738dd65af9805a446861331e9138`, Books II, III, IV and VII. Ordinary creation uses Age Skillpoints, not Fast-tracking. All Heritage packages are curated from formative circumstances; same field duplicates use highest level plus one per additional source, conservatively capped before purchases. Each purchase is recorded separately with source, IM, qualified rank, soft limit, multiplier and cost. Scope descriptions do not imply separate specialization ranks or dice. Personal Wealth is directly assigned under Core and kept separate from workplace access and runtime cash. No disability compensation, social-rank or wealth equalization grants. No new generic engine changes. Daniel's PC sheet is deliberately unchanged.
 

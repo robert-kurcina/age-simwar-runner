@@ -12,7 +12,7 @@ from age_runtime.mythos import spatial, pacing, events as narrative_events, prop
 from age_runtime.core import dxd_magic
 from age_runtime.core import dxd, dxd_conditions, dxd_inspiration, dxd_character, dxd_modifiers, dxd_morale, dxd_psychology, dxd_commitment, dxd_context, dxd_progression, dxd_injury, dxd_hitpoints
 
-ROOT = Path(__file__).resolve().parents[2] / "campaigns" / "mythos"
+ROOT = Path(__file__).resolve().parents[2] / "narrative" / "campaigns" / "mythos"
 FRAMEWORK_ROOT = Path(__file__).resolve().parents[2] / "narrative" / "frameworks" / "mythos"
 
 def digest(value):

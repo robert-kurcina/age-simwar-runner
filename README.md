@@ -97,6 +97,7 @@ python -m unittest discover -v
 | age_runtime/interfaces/ | Narrative, maps and model interfaces |
 | age_runtime/examples/ | Demonstration implementations |
 | campaigns/, scenarios/ | Shared and not-yet-relocated authored configurations and trial overlays |
+| narrative/campaigns/ | Mythos and Sarna Len authored campaigns and trial overlays |
 | narrative/frameworks/mythos/ | Narrative framework and reviewed reference libraries |
 | strategic/frameworks/ | Strategic presentation profile and design presets |
 | tests/ | Regression tests |

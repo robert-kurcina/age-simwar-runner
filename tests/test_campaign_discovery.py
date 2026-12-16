@@ -60,3 +60,26 @@ class CampaignDiscoveryTests(unittest.TestCase):
         self.assertEqual(campaigns[2]["episodes"][0]["duration"]["clock"], "event-driven-Time!")
         self.assertNotIn("inventory", campaigns[2])
         self.assertEqual(campaigns, bundled_catalog())
+
+
+    def test_relocated_manifest_order(self):
+        from age_runtime.core.campaign import bundled_manifest_paths
+        root = Path(__file__).resolve().parents[1]
+        paths = bundled_manifest_paths(root)
+        self.assertEqual([p.relative_to(root).as_posix() for p in paths], [
+            "campaigns/civic-recovery/campaign.json",
+            "narrative/campaigns/mythos/campaign.json",
+            "narrative/campaigns/sarna-len/campaign.json",
+        ])
+
+    def test_relocated_manifest_rejects_legacy_copy(self):
+        from age_runtime.core.campaign import bundled_manifest_paths
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for relative in ("campaigns/mythos/campaign.json",
+                             "narrative/campaigns/mythos/campaign.json"):
+                path = root / relative
+                path.parent.mkdir(parents=True)
+                path.write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "legacy Narrative campaign"):
+                bundled_manifest_paths(root)

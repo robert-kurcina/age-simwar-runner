@@ -1,6 +1,7 @@
 """Common descriptive profile of existing scenarios, not a new rules engine."""
 import json
 from pathlib import Path
+from age_runtime.core.campaign import bundled_manifest_paths
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -20,7 +21,7 @@ def profile(campaign_id, scenario_id):
                 "perspectives": [p["id"] for p in entry["perspectives"]],
                 "duration": entry["duration"], "conclusion": entry["conclusion"]}
     # Resolve only known catalog IDs, never user-supplied filesystem paths.
-    for path in sorted((ROOT / "campaigns").glob("*/campaign.json")):
+    for path in bundled_manifest_paths(ROOT):
         manifest = read(path)
         if manifest["id"] != campaign_id:
             continue
