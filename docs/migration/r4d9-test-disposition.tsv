@@ -1,0 +1,241 @@
+original_module	classification	canonical_module	rationale
+tests.test_actor_local_authority	track_narrative	narrative.tests.cases_actor_local_authority	Track-specific regression; root discovery adapter retained.
+tests.test_actualizer	track_actualizer	actualizer.tests.cases	Actualizer-specific regression; separate R4a mapping.
+tests.test_ad_hoc_hooks	track_narrative	narrative.tests.cases_ad_hoc_hooks	Track-specific regression; root discovery adapter retained.
+tests.test_adaptive_aftermath	track_narrative	narrative.tests.cases_adaptive_aftermath	Track-specific regression; root discovery adapter retained.
+tests.test_admitted_narrative	track_narrative	narrative.tests.cases_admitted_narrative	Track-specific regression; root discovery adapter retained.
+tests.test_adventure_xp	track_narrative	narrative.tests.cases_adventure_xp	Track-specific regression; root discovery adapter retained.
+tests.test_assistance_capacity	shared_engine	tests.test_assistance_capacity	Common runner, accounting, authority, source or transport contract; revisit runtime owner in R5, not a test relocation requirement.
+tests.test_authorial_prose_contract	track_narrative	narrative.tests.cases_authorial_prose_contract	Track-specific regression; root discovery adapter retained.
+tests.test_boothbay_immediate_fear	track_narrative	narrative.tests.cases_boothbay_immediate_fear	Track-specific regression; root discovery adapter retained.
+tests.test_boothbay_integrated	track_narrative	narrative.tests.cases_boothbay_integrated	Track-specific regression; root discovery adapter retained.
+tests.test_boothbay_trajectories	track_narrative	narrative.tests.cases_boothbay_trajectories	Track-specific regression; root discovery adapter retained.
+tests.test_campaign_discovery	shared_integration	tests.test_campaign_discovery	Repository/shared session, catalog, runner or interface integration; preserve root contract even when a fixture is track-specific.
+tests.test_capability_book_projection	track_narrative	narrative.tests.cases_capability_book_projection	Track-specific regression; root discovery adapter retained.
+tests.test_castine_institutional_displacement_candidate	track_narrative	narrative.tests.cases_castine_institutional_displacement_candidate	Track-specific regression; root discovery adapter retained.
+tests.test_causal_compiler	track_strategic	strategic.tests.cases_causal_compiler	Track-specific regression; root discovery adapter retained.
+tests.test_character_affordances	track_narrative	narrative.tests.cases_character_affordances	Track-specific regression; root discovery adapter retained.
+tests.test_character_primes	track_narrative	narrative.tests.cases_character_primes	Track-specific regression; root discovery adapter retained.
+tests.test_character_property_fidelity	track_narrative	narrative.tests.cases_character_property_fidelity	Track-specific regression; root discovery adapter retained.
+tests.test_chat_handoff	shared_integration	tests.test_chat_handoff	Repository/shared session, catalog, runner or interface integration; preserve root contract even when a fixture is track-specific.
+tests.test_clock_response_windows	track_narrative	narrative.tests.cases_clock_response_windows	Track-specific regression; root discovery adapter retained.
+tests.test_communications	shared_engine	tests.test_communications	Common runner, accounting, authority, source or transport contract; revisit runtime owner in R5, not a test relocation requirement.
+tests.test_compact_fact_fidelity	track_narrative	narrative.tests.cases_compact_fact_fidelity	Track-specific regression; root discovery adapter retained.
+tests.test_compiled_resource_previews	track_narrative	narrative.tests.cases_compiled_resource_previews	Track-specific regression; root discovery adapter retained.
+tests.test_compound_orders	track_strategic	strategic.tests.cases_compound_orders	Track-specific regression; root discovery adapter retained.
+tests.test_concern_exchange	track_strategic	strategic.tests.cases_concern_exchange	Track-specific regression; root discovery adapter retained.
+tests.test_configuration_evidence	shared_engine	tests.test_configuration_evidence	Common runner, accounting, authority, source or transport contract; revisit runtime owner in R5, not a test relocation requirement.
+tests.test_confirmed_damage	track_narrative	narrative.tests.cases_confirmed_damage	Track-specific regression; root discovery adapter retained.
+tests.test_conflagration_drafts	track_strategic	strategic.tests.cases_conflagration_drafts	Track-specific regression; root discovery adapter retained.
+tests.test_conflagration_outcomes	track_strategic	strategic.tests.cases_conflagration_outcomes	Track-specific regression; root discovery adapter retained.
+tests.test_consequential_closure	track_narrative	narrative.tests.cases_consequential_closure	Track-specific regression; root discovery adapter retained.
+tests.test_contextual_event_library	track_narrative	narrative.tests.cases_contextual_event_library	Track-specific regression; root discovery adapter retained.
+tests.test_contextual_primes	track_narrative	narrative.tests.cases_contextual_primes	Track-specific regression; root discovery adapter retained.
+tests.test_continuing_pressure	track_narrative	narrative.tests.cases_continuing_pressure	Track-specific regression; root discovery adapter retained.
+tests.test_creative_exchange	track_narrative	narrative.tests.cases_creative_exchange	Track-specific regression; root discovery adapter retained.
+tests.test_crucible	track_narrative	narrative.tests.cases_crucible	Track-specific regression; root discovery adapter retained.
+tests.test_crucible_drive	track_narrative	narrative.tests.cases_crucible_drive	Track-specific regression; root discovery adapter retained.
+tests.test_crucible_high_drama	track_narrative	narrative.tests.cases_crucible_high_drama	Track-specific regression; root discovery adapter retained.
+tests.test_crucible_local	track_narrative	narrative.tests.cases_crucible_local	Track-specific regression; root discovery adapter retained.
+tests.test_crucible_mobile	track_narrative	narrative.tests.cases_crucible_mobile	Track-specific regression; root discovery adapter retained.
+tests.test_crucible_response	track_narrative	narrative.tests.cases_crucible_response	Track-specific regression; root discovery adapter retained.
+tests.test_crucible_social_drive	track_narrative	narrative.tests.cases_crucible_social_drive	Track-specific regression; root discovery adapter retained.
+tests.test_cumulative_bodypoints	track_narrative	narrative.tests.cases_cumulative_bodypoints	Track-specific regression; root discovery adapter retained.
+tests.test_danger_approaches	track_narrative	narrative.tests.cases_danger_approaches	Track-specific regression; root discovery adapter retained.
+tests.test_demeanor_review	track_narrative	narrative.tests.cases_demeanor_review	Track-specific regression; root discovery adapter retained.
+tests.test_dependent_events	shared_engine	tests.test_dependent_events	Common runner, accounting, authority, source or transport contract; revisit runtime owner in R5, not a test relocation requirement.
+tests.test_disputed_succession	track_strategic	strategic.tests.cases_disputed_succession	Track-specific regression; root discovery adapter retained.
+tests.test_draft_compilation	track_strategic	strategic.tests.cases_draft_compilation	Track-specific regression; root discovery adapter retained.
+tests.test_drama_boundaries	track_narrative	narrative.tests.cases_drama_boundaries	Track-specific regression; root discovery adapter retained.
+tests.test_dramatic_control	track_narrative	narrative.tests.cases_dramatic_control	Track-specific regression; root discovery adapter retained.
+tests.test_dramatic_control_native	track_narrative	narrative.tests.cases_dramatic_control_native	Track-specific regression; root discovery adapter retained.
+tests.test_dramatic_delivery	track_narrative	narrative.tests.cases_dramatic_delivery	Track-specific regression; root discovery adapter retained.
+tests.test_dramatic_direction	track_narrative	narrative.tests.cases_dramatic_direction	Track-specific regression; root discovery adapter retained.
+tests.test_dramatic_hooks	track_narrative	narrative.tests.cases_dramatic_hooks	Track-specific regression; root discovery adapter retained.
+tests.test_dramatic_rendering_contract	track_narrative	narrative.tests.cases_dramatic_rendering_contract	Track-specific regression; root discovery adapter retained.
+tests.test_dramatic_synthesis	track_narrative	narrative.tests.cases_dramatic_synthesis	Track-specific regression; root discovery adapter retained.
+tests.test_dramatic_timing	track_narrative	narrative.tests.cases_dramatic_timing	Track-specific regression; root discovery adapter retained.
+tests.test_dxd	shared_rules	tests.test_dxd	Standalone core DXD mechanics; independent of track placement.
+tests.test_dxd_audit	track_narrative	narrative.tests.cases_dxd_audit	Track-specific regression; root discovery adapter retained.
+tests.test_dxd_character	shared_rules_integration	tests.test_dxd_character	Core DXD contracts plus Narrative fixtures/integration; retain intact, no assertion split.
+tests.test_dxd_conditions	shared_rules_integration	tests.test_dxd_conditions	Core DXD contracts plus Narrative fixtures/integration; retain intact, no assertion split.
+tests.test_dxd_damage	shared_rules	tests.test_dxd_damage	Standalone core DXD mechanics; independent of track placement.
+tests.test_dxd_drama	shared_rules	tests.test_dxd_drama	Standalone core DXD mechanics; independent of track placement.
+tests.test_dxd_fall	shared_rules_integration	tests.test_dxd_fall	Core DXD contracts plus Narrative fixtures/integration; retain intact, no assertion split.
+tests.test_dxd_hitpoints	shared_rules_integration	tests.test_dxd_hitpoints	Core DXD contracts plus Narrative fixtures/integration; retain intact, no assertion split.
+tests.test_dxd_injury	shared_rules_integration	tests.test_dxd_injury	Core DXD contracts plus Narrative fixtures/integration; retain intact, no assertion split.
+tests.test_dxd_inspiration	shared_rules	tests.test_dxd_inspiration	Standalone core DXD mechanics; independent of track placement.
+tests.test_dxd_magic	shared_rules_integration	tests.test_dxd_magic	Core DXD contracts plus Narrative fixtures/integration; retain intact, no assertion split.
+tests.test_dxd_magic_effects	shared_rules	tests.test_dxd_magic_effects	Standalone core DXD mechanics; independent of track placement.
+tests.test_dxd_modifiers	shared_rules	tests.test_dxd_modifiers	Standalone core DXD mechanics; independent of track placement.
+tests.test_dxd_morale	shared_rules	tests.test_dxd_morale	Standalone core DXD mechanics; independent of track placement.
+tests.test_dxd_physical_disability	shared_rules	tests.test_dxd_physical_disability	Standalone core DXD mechanics; independent of track placement.
+tests.test_dxd_psychology	shared_rules	tests.test_dxd_psychology	Standalone core DXD mechanics; independent of track placement.
+tests.test_dxd_recuperation	shared_rules	tests.test_dxd_recuperation	Standalone core DXD mechanics; independent of track placement.
+tests.test_dxd_zed	shared_rules_integration	tests.test_dxd_zed	Core DXD contracts plus Narrative fixtures/integration; retain intact, no assertion split.
+tests.test_dynamic_developments	track_strategic	strategic.tests.cases_dynamic_developments	Track-specific regression; root discovery adapter retained.
+tests.test_e2_preflight	migration_guard	tests.test_e2_preflight	Legacy tool or migration compatibility contract; review retirement in R6.
+tests.test_economy	shared_engine	tests.test_economy	Common runner, accounting, authority, source or transport contract; revisit runtime owner in R5, not a test relocation requirement.
+tests.test_epistemic_shock	track_narrative	narrative.tests.cases_epistemic_shock	Track-specific regression; root discovery adapter retained.
+tests.test_explicit_resource_fidelity	track_narrative	narrative.tests.cases_explicit_resource_fidelity	Track-specific regression; root discovery adapter retained.
+tests.test_expressive_primes	track_narrative	narrative.tests.cases_expressive_primes	Track-specific regression; root discovery adapter retained.
+tests.test_expressive_qualification_packets	track_narrative	narrative.tests.cases_expressive_qualification_packets	Track-specific regression; root discovery adapter retained.
+tests.test_faction_context	shared_engine	tests.test_faction_context	Common runner, accounting, authority, source or transport contract; revisit runtime owner in R5, not a test relocation requirement.
+tests.test_faction_deliberation	track_strategic	strategic.tests.cases_faction_deliberation	Track-specific regression; root discovery adapter retained.
+tests.test_faction_packages	track_strategic	strategic.tests.cases_faction_packages	Track-specific regression; root discovery adapter retained.
+tests.test_fall_stun_alert	track_narrative	narrative.tests.cases_fall_stun_alert	Track-specific regression; root discovery adapter retained.
+tests.test_family_emergency	track_narrative	narrative.tests.cases_family_emergency	Track-specific regression; root discovery adapter retained.
+tests.test_fear_cascades	track_narrative	narrative.tests.cases_fear_cascades	Track-specific regression; root discovery adapter retained.
+tests.test_fear_communion	track_narrative	narrative.tests.cases_fear_communion	Track-specific regression; root discovery adapter retained.
+tests.test_fear_horror_affordance	track_narrative	narrative.tests.cases_fear_horror_affordance	Track-specific regression; root discovery adapter retained.
+tests.test_fear_institutional_response	track_narrative	narrative.tests.cases_fear_institutional_response	Track-specific regression; root discovery adapter retained.
+tests.test_generated_composition	track_narrative	narrative.tests.cases_generated_composition	Track-specific regression; root discovery adapter retained.
+tests.test_gm_facts	track_narrative	narrative.tests.cases_gm_facts	Track-specific regression; root discovery adapter retained.
+tests.test_grant_inspection_qualification	track_strategic	strategic.tests.cases_grant_inspection_qualification	Track-specific regression; root discovery adapter retained.
+tests.test_great_war	track_strategic	strategic.tests.cases_great_war	Track-specific regression; root discovery adapter retained.
+tests.test_historical_boundary	track_strategic	strategic.tests.cases_historical_boundary	Track-specific regression; root discovery adapter retained.
+tests.test_historical_dates	shared_engine	tests.test_historical_dates	Common runner, accounting, authority, source or transport contract; revisit runtime owner in R5, not a test relocation requirement.
+tests.test_incidental_people	track_narrative	narrative.tests.cases_incidental_people	Track-specific regression; root discovery adapter retained.
+tests.test_independent_funding	track_strategic	strategic.tests.cases_independent_funding	Track-specific regression; root discovery adapter retained.
+tests.test_indirect_agency	track_strategic	strategic.tests.cases_indirect_agency	Track-specific regression; root discovery adapter retained.
+tests.test_injury_fear	track_narrative	narrative.tests.cases_injury_fear	Track-specific regression; root discovery adapter retained.
+tests.test_institutional_consent	track_strategic	strategic.tests.cases_institutional_consent	Track-specific regression; root discovery adapter retained.
+tests.test_institutional_memory	track_strategic	strategic.tests.cases_institutional_memory	Track-specific regression; root discovery adapter retained.
+tests.test_interaction_hook_cycle	track_narrative	narrative.tests.cases_interaction_hook_cycle	Track-specific regression; root discovery adapter retained.
+tests.test_interaction_primes	track_narrative	narrative.tests.cases_interaction_primes	Track-specific regression; root discovery adapter retained.
+tests.test_last_dry_road_candidate	track_narrative	narrative.tests.cases_last_dry_road_candidate	Track-specific regression; root discovery adapter retained.
+tests.test_last_dry_road_native_physical	track_narrative	narrative.tests.cases_last_dry_road_native_physical	Track-specific regression; root discovery adapter retained.
+tests.test_local_model	shared_engine	tests.test_local_model	Common runner, accounting, authority, source or transport contract; revisit runtime owner in R5, not a test relocation requirement.
+tests.test_local_refuge_sleep	track_narrative	narrative.tests.cases_local_refuge_sleep	Track-specific regression; root discovery adapter retained.
+tests.test_masked_direction	track_narrative	narrative.tests.cases_masked_direction	Track-specific regression; root discovery adapter retained.
+tests.test_masked_direction_migration	migration_guard	tests.test_masked_direction_migration	Legacy tool or migration compatibility contract; review retirement in R6.
+tests.test_matrix_effects	track_strategic	strategic.tests.cases_matrix_effects	Track-specific regression; root discovery adapter retained.
+tests.test_matrix_permission_gates	track_strategic	strategic.tests.cases_matrix_permission_gates	Track-specific regression; root discovery adapter retained.
+tests.test_matrix_permissions	track_strategic	strategic.tests.cases_matrix_permissions	Track-specific regression; root discovery adapter retained.
+tests.test_matrix_qualification	track_strategic	strategic.tests.cases_matrix_qualification	Track-specific regression; root discovery adapter retained.
+tests.test_medical	track_narrative	narrative.tests.cases_medical	Track-specific regression; root discovery adapter retained.
+tests.test_metaphysical_sources	track_narrative	narrative.tests.cases_metaphysical_sources	Track-specific regression; root discovery adapter retained.
+tests.test_model_factions	track_strategic	strategic.tests.cases_model_factions	Track-specific regression; root discovery adapter retained.
+tests.test_morale_support	track_narrative	narrative.tests.cases_morale_support	Track-specific regression; root discovery adapter retained.
+tests.test_mystery_graph	track_narrative	narrative.tests.cases_mystery_graph	Track-specific regression; root discovery adapter retained.
+tests.test_mystery_improvisation	track_narrative	narrative.tests.cases_mystery_improvisation	Track-specific regression; root discovery adapter retained.
+tests.test_mythos	track_narrative	narrative.tests.cases_mythos	Track-specific regression; root discovery adapter retained.
+tests.test_narrative_consolidation	track_narrative	narrative.tests.cases_narrative_consolidation	Track-specific regression; root discovery adapter retained.
+tests.test_narrative_memory	track_narrative	narrative.tests.cases_narrative_memory	Track-specific regression; root discovery adapter retained.
+tests.test_native_activity_receipts	track_narrative	narrative.tests.cases_native_activity_receipts	Track-specific regression; root discovery adapter retained.
+tests.test_native_adjudication	track_narrative	narrative.tests.cases_native_adjudication	Track-specific regression; root discovery adapter retained.
+tests.test_native_admission_baseline	track_narrative	narrative.tests.cases_native_admission_baseline	Track-specific regression; root discovery adapter retained.
+tests.test_native_attrition_trajectory	track_narrative	narrative.tests.cases_native_attrition_trajectory	Track-specific regression; root discovery adapter retained.
+tests.test_native_combat_magic	track_narrative	narrative.tests.cases_native_combat_magic	Track-specific regression; root discovery adapter retained.
+tests.test_native_dispel	track_narrative	narrative.tests.cases_native_dispel	Track-specific regression; root discovery adapter retained.
+tests.test_native_float	track_narrative	narrative.tests.cases_native_float	Track-specific regression; root discovery adapter retained.
+tests.test_native_identify	track_narrative	narrative.tests.cases_native_identify	Track-specific regression; root discovery adapter retained.
+tests.test_native_items	track_narrative	narrative.tests.cases_native_items	Track-specific regression; root discovery adapter retained.
+tests.test_native_mortality_qualification	track_narrative	narrative.tests.cases_native_mortality_qualification	Track-specific regression; root discovery adapter retained.
+tests.test_native_silver	track_narrative	narrative.tests.cases_native_silver	Track-specific regression; root discovery adapter retained.
+tests.test_native_strain	track_narrative	narrative.tests.cases_native_strain	Track-specific regression; root discovery adapter retained.
+tests.test_neutral_inquiry	track_narrative	narrative.tests.cases_neutral_inquiry	Track-specific regression; root discovery adapter retained.
+tests.test_novel_interventions	track_strategic	strategic.tests.cases_novel_interventions	Track-specific regression; root discovery adapter retained.
+tests.test_npc_agenda	track_narrative	narrative.tests.cases_npc_agenda	Track-specific regression; root discovery adapter retained.
+tests.test_npc_injury_authority	track_narrative	narrative.tests.cases_npc_injury_authority	Track-specific regression; root discovery adapter retained.
+tests.test_npc_morale	track_narrative	narrative.tests.cases_npc_morale	Track-specific regression; root discovery adapter retained.
+tests.test_opportunity_latitude	track_strategic	strategic.tests.cases_opportunity_latitude	Track-specific regression; root discovery adapter retained.
+tests.test_participants	shared_integration	tests.test_participants	Repository/shared session, catalog, runner or interface integration; preserve root contract even when a fixture is track-specific.
+tests.test_passenger_collateral	track_narrative	narrative.tests.cases_passenger_collateral	Track-specific regression; root discovery adapter retained.
+tests.test_pattern_compiler	track_narrative	narrative.tests.cases_pattern_compiler	Track-specific regression; root discovery adapter retained.
+tests.test_pattern_validation	track_narrative	narrative.tests.cases_pattern_validation	Track-specific regression; root discovery adapter retained.
+tests.test_pc_leverage	track_narrative	narrative.tests.cases_pc_leverage	Track-specific regression; root discovery adapter retained.
+tests.test_pc_objective_fact	track_narrative	narrative.tests.cases_pc_objective_fact	Track-specific regression; root discovery adapter retained.
+tests.test_pending_morale	track_narrative	narrative.tests.cases_pending_morale	Track-specific regression; root discovery adapter retained.
+tests.test_personal_event_clocks	track_narrative	narrative.tests.cases_personal_event_clocks	Track-specific regression; root discovery adapter retained.
+tests.test_phase_memory	track_strategic	strategic.tests.cases_phase_memory	Track-specific regression; root discovery adapter retained.
+tests.test_pivoton_experience	track_narrative	narrative.tests.cases_pivoton_experience	Track-specific regression; root discovery adapter retained.
+tests.test_play	shared_integration	tests.test_play	Repository/shared session, catalog, runner or interface integration; preserve root contract even when a fixture is track-specific.
+tests.test_player_inspiration	track_narrative	narrative.tests.cases_player_inspiration	Track-specific regression; root discovery adapter retained.
+tests.test_player_recap	track_narrative	narrative.tests.cases_player_recap	Track-specific regression; root discovery adapter retained.
+tests.test_portable_fear_safety	track_narrative	narrative.tests.cases_portable_fear_safety	Track-specific regression; root discovery adapter retained.
+tests.test_portable_physical_profiles	track_narrative	narrative.tests.cases_portable_physical_profiles	Track-specific regression; root discovery adapter retained.
+tests.test_portable_response_windows	track_narrative	narrative.tests.cases_portable_response_windows	Track-specific regression; root discovery adapter retained.
+tests.test_prime_bindings	track_narrative	narrative.tests.cases_prime_bindings	Track-specific regression; root discovery adapter retained.
+tests.test_prime_composition	track_narrative	narrative.tests.cases_prime_composition	Track-specific regression; root discovery adapter retained.
+tests.test_prime_decks	track_narrative	narrative.tests.cases_prime_decks	Track-specific regression; root discovery adapter retained.
+tests.test_prime_dramatic_library	track_narrative	narrative.tests.cases_prime_dramatic_library	Track-specific regression; root discovery adapter retained.
+tests.test_prime_exchange	track_narrative	narrative.tests.cases_prime_exchange	Track-specific regression; root discovery adapter retained.
+tests.test_prime_host	track_narrative	narrative.tests.cases_prime_host	Track-specific regression; root discovery adapter retained.
+tests.test_prime_interaction_boundaries	track_narrative	narrative.tests.cases_prime_interaction_boundaries	Track-specific regression; root discovery adapter retained.
+tests.test_prime_profiles	track_narrative	narrative.tests.cases_prime_profiles	Track-specific regression; root discovery adapter retained.
+tests.test_prime_reconciliation	track_narrative	narrative.tests.cases_prime_reconciliation	Track-specific regression; root discovery adapter retained.
+tests.test_prime_sarnalen	track_narrative	narrative.tests.cases_prime_sarnalen	Track-specific regression; root discovery adapter retained.
+tests.test_prime_seal_host	track_narrative	narrative.tests.cases_prime_seal_host	Track-specific regression; root discovery adapter retained.
+tests.test_prime_seal_roster	track_narrative	narrative.tests.cases_prime_seal_roster	Track-specific regression; root discovery adapter retained.
+tests.test_prime_semantic_library	track_narrative	narrative.tests.cases_prime_semantic_library	Track-specific regression; root discovery adapter retained.
+tests.test_prime_source_registry	track_narrative	narrative.tests.cases_prime_source_registry	Track-specific regression; root discovery adapter retained.
+tests.test_private_economy	shared_integration	tests.test_private_economy	Repository/shared session, catalog, runner or interface integration; preserve root contract even when a fixture is track-specific.
+tests.test_private_matrix	track_strategic	strategic.tests.cases_private_matrix	Track-specific regression; root discovery adapter retained.
+tests.test_private_pacing	track_narrative	narrative.tests.cases_private_pacing	Track-specific regression; root discovery adapter retained.
+tests.test_private_pacing_native	track_narrative	narrative.tests.cases_private_pacing_native	Track-specific regression; root discovery adapter retained.
+tests.test_private_play	shared_integration	tests.test_private_play	Repository/shared session, catalog, runner or interface integration; preserve root contract even when a fixture is track-specific.
+tests.test_production_accord	track_strategic	strategic.tests.cases_production_accord	Track-specific regression; root discovery adapter retained.
+tests.test_quarterly_rehearsal	track_strategic	strategic.tests.cases_quarterly_rehearsal	Track-specific regression; root discovery adapter retained.
+tests.test_ram_island_displacement_candidate	track_narrative	narrative.tests.cases_ram_island_displacement_candidate	Track-specific regression; root discovery adapter retained.
+tests.test_ram_island_fertility_native	track_narrative	narrative.tests.cases_ram_island_fertility_native	Track-specific regression; root discovery adapter retained.
+tests.test_recovery_scope_policy	track_narrative	narrative.tests.cases_recovery_scope_policy	Track-specific regression; root discovery adapter retained.
+tests.test_referee_exchange	shared_integration	tests.test_referee_exchange	Repository/shared session, catalog, runner or interface integration; preserve root contract even when a fixture is track-specific.
+tests.test_regional_cooperation_rehearsal	track_strategic	strategic.tests.cases_regional_cooperation_rehearsal	Track-specific regression; root discovery adapter retained.
+tests.test_reserve_accounting	shared_engine	tests.test_reserve_accounting	Common runner, accounting, authority, source or transport contract; revisit runtime owner in R5, not a test relocation requirement.
+tests.test_reviewed_medic	track_narrative	narrative.tests.cases_reviewed_medic	Track-specific regression; root discovery adapter retained.
+tests.test_reviewed_npc_contact	track_narrative	narrative.tests.cases_reviewed_npc_contact	Track-specific regression; root discovery adapter retained.
+tests.test_river_basin_qualification	track_strategic	strategic.tests.cases_river_basin_qualification	Track-specific regression; root discovery adapter retained.
+tests.test_role_history	track_narrative	narrative.tests.cases_role_history	Track-specific regression; root discovery adapter retained.
+tests.test_runner	shared_integration	tests.test_runner	Repository/shared session, catalog, runner or interface integration; preserve root contract even when a fixture is track-specific.
+tests.test_scenario_admission	track_narrative	narrative.tests.cases_scenario_admission	Track-specific regression; root discovery adapter retained.
+tests.test_scenario_authoring	track_strategic	strategic.tests.cases_scenario_authoring	Track-specific regression; root discovery adapter retained.
+tests.test_scenario_preparation	track_strategic	strategic.tests.cases_scenario_preparation	Track-specific regression; root discovery adapter retained.
+tests.test_scenario_profile	shared_integration	tests.test_scenario_profile	Repository/shared session, catalog, runner or interface integration; preserve root contract even when a fixture is track-specific.
+tests.test_seal_candidate	track_narrative	narrative.tests.cases_seal_candidate	Track-specific regression; root discovery adapter retained.
+tests.test_seal_dxd_qualification	track_narrative	narrative.tests.cases_seal_dxd_qualification	Track-specific regression; root discovery adapter retained.
+tests.test_second_whistle	track_narrative	narrative.tests.cases_second_whistle	Track-specific regression; root discovery adapter retained.
+tests.test_selective_npc_reconciliation	track_narrative	narrative.tests.cases_selective_npc_reconciliation	Track-specific regression; root discovery adapter retained.
+tests.test_selective_npc_time	track_narrative	narrative.tests.cases_selective_npc_time	Track-specific regression; root discovery adapter retained.
+tests.test_semantic_primes	track_narrative	narrative.tests.cases_semantic_primes	Track-specific regression; root discovery adapter retained.
+tests.test_session_resources	track_narrative	narrative.tests.cases_session_resources	Track-specific regression; root discovery adapter retained.
+tests.test_setting_intelligence	shared_engine	tests.test_setting_intelligence	Common runner, accounting, authority, source or transport contract; revisit runtime owner in R5, not a test relocation requirement.
+tests.test_settlement_activity	track_narrative	narrative.tests.cases_settlement_activity	Track-specific regression; root discovery adapter retained.
+tests.test_shared_dramatic_pools	track_narrative	narrative.tests.cases_shared_dramatic_pools	Track-specific regression; root discovery adapter retained.
+tests.test_source_compiler	shared_engine	tests.test_source_compiler	Common runner, accounting, authority, source or transport contract; revisit runtime owner in R5, not a test relocation requirement.
+tests.test_spatial_extension	track_narrative	narrative.tests.cases_spatial_extension	Track-specific regression; root discovery adapter retained.
+tests.test_specialist_metaplot	track_narrative	narrative.tests.cases_specialist_metaplot	Track-specific regression; root discovery adapter retained.
+tests.test_spotlight_battery	track_narrative	narrative.tests.cases_spotlight_battery	Track-specific regression; root discovery adapter retained.
+tests.test_staff_briefing	track_strategic	strategic.tests.cases_staff_briefing	Track-specific regression; root discovery adapter retained.
+tests.test_stock_accounting	shared_engine	tests.test_stock_accounting	Common runner, accounting, authority, source or transport contract; revisit runtime owner in R5, not a test relocation requirement.
+tests.test_strait_compact_opening	track_strategic	strategic.tests.cases_strait_compact_opening	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_agent_pilot	track_strategic	strategic.tests.cases_strategic_agent_pilot	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_attention	track_strategic	strategic.tests.cases_strategic_attention	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_compound_crises	track_strategic	strategic.tests.cases_strategic_compound_crises	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_configuration_review	track_strategic	strategic.tests.cases_strategic_configuration_review	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_continuity	track_strategic	strategic.tests.cases_strategic_continuity	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_cycle	track_strategic	strategic.tests.cases_strategic_cycle	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_decision_brief	track_strategic	strategic.tests.cases_strategic_decision_brief	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_developments	track_strategic	strategic.tests.cases_strategic_developments	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_direction	track_strategic	strategic.tests.cases_strategic_direction	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_establishment	track_strategic	strategic.tests.cases_strategic_establishment	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_interaction	track_strategic	strategic.tests.cases_strategic_interaction	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_permissions	track_strategic	strategic.tests.cases_strategic_permissions	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_planning	track_strategic	strategic.tests.cases_strategic_planning	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_precedents	track_strategic	strategic.tests.cases_strategic_precedents	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_revelation_trial	track_strategic	strategic.tests.cases_strategic_revelation_trial	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_settlement	track_strategic	strategic.tests.cases_strategic_settlement	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_trial	track_strategic	strategic.tests.cases_strategic_trial	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_trial_cli	track_strategic	strategic.tests.cases_strategic_trial_cli	Track-specific regression; root discovery adapter retained.
+tests.test_strategic_undertaking	track_strategic	strategic.tests.cases_strategic_undertaking	Track-specific regression; root discovery adapter retained.
+tests.test_stress_presentation	track_narrative	narrative.tests.cases_stress_presentation	Track-specific regression; root discovery adapter retained.
+tests.test_terminal_ledger	shared_engine	tests.test_terminal_ledger	Common runner, accounting, authority, source or transport contract; revisit runtime owner in R5, not a test relocation requirement.
+tests.test_terse_primes	track_narrative	narrative.tests.cases_terse_primes	Track-specific regression; root discovery adapter retained.
+tests.test_the_unflooded	track_narrative	narrative.tests.cases_the_unflooded	Track-specific regression; root discovery adapter retained.
+tests.test_those_we_trust	track_narrative	narrative.tests.cases_those_we_trust	Track-specific regression; root discovery adapter retained.
+tests.test_time_skip	track_narrative	narrative.tests.cases_time_skip	Track-specific regression; root discovery adapter retained.
+tests.test_time_skip_qualification	track_narrative	narrative.tests.cases_time_skip_qualification	Track-specific regression; root discovery adapter retained.
+tests.test_timed_clock_travel_observation	track_narrative	narrative.tests.cases_timed_clock_travel_observation	Track-specific regression; root discovery adapter retained.
+tests.test_transition_preview	track_strategic	strategic.tests.cases_transition_preview	Track-specific regression; root discovery adapter retained.
+tests.test_unflooded_character_records	track_narrative	narrative.tests.cases_unflooded_character_records	Track-specific regression; root discovery adapter retained.
+tests.test_vocal_delivery	track_narrative	narrative.tests.cases_vocal_delivery	Track-specific regression; root discovery adapter retained.

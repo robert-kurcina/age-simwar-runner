@@ -19,3 +19,5 @@ Rehearsal, decision-cycle, continuity, planning, trial, interaction and settleme
 Conflagration, Production Accord, institutional rehearsal, matrix permission/effect, staff and faction regression modules now also reside in the Strategic test directory. The [R4d6 cumulative map](../docs/migration/r4d6-test-module-map.tsv) records current module names. Existing helper imports and Agent Pilot legacy invocation remain supported.
 
 Indirect agency, compound order, concern exchange, dynamic development, model faction, novel intervention and private matrix suites are colocated here. See the [R4d8 cumulative map](../docs/migration/r4d8-test-module-map.tsv).
+
+The [final R4d9 test disposition](../docs/migration/r4d9-test-disposition.tsv) records 54 Strategic-owned implementations, their legacy adapters and all retained shared tests. R4 closure remains conditional on verification; runtime ownership is a separate R5 decision.
