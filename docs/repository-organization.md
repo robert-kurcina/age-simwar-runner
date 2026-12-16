@@ -1,6 +1,6 @@
 # Repository organization — staged migration
 
-Status: R0 accepted and merged, 2026-12-11. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
+Status: R0 accepted and merged, 2026-12-11. R1a path inventory submitted 2026-12-15; R1b consumer audit and baseline execution remain pending. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
 
 ## Current problem
 
@@ -98,3 +98,7 @@ No new package ecosystem, monorepo framework, services, Enterprise architecture,
 ## Retirement during migration
 
 Follow [Tombstone policy](../00_Meta/TOMBSTONE.md). Use a tracked root `_tombstone/` preserving original paths; classify legacy separately from active/shared files, preserve byte-identical historical snapshots, record successor and provenance, and validate all active consumers before retirement. Do not include archived content in the ownership inventory's semantic analysis, LLM packets, discovery or runtime exports. Path metadata may be recorded for exclusion verification without reading contents. Existing frozen active evidence is not automatically retired.
+
+## R1 checkpoint — 2026-12-15
+
+See [R1a ownership review](migration/r1-ownership-review.md) and [pinned path manifest](migration/r1-baseline-paths.tsv). All 1,104 baseline blobs are enumerated with provisional disposition; all 14 root wrappers were inspected and current CI command dependencies recorded. The first R2 candidate is the Narrative masked-direction tool, subject to R1b consumer and baseline gates. Retain the frozen E2 runner and root compatibility commands pending their audits. No runtime or evidence moves authorized by R1a. No tests executed in the remote-only session; R1 remains open.
