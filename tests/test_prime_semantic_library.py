@@ -1,29 +1,18 @@
-import tempfile
+"""Legacy discovery and invocation adapter; implementation in narrative.tests.cases_prime_semantic_library."""
 import unittest
-from pathlib import Path
 
-from age_runtime.mythos import mythos, prime_pilot, prime_composition, prime_semantic_library, prime_library
+if __name__ == "__main__" and not __package__:
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from narrative.tests.cases_prime_semantic_library import *  # re-export existing test cases and helpers
+from narrative.tests import cases_prime_semantic_library as _implementation
 
 
-class AuthoredSemanticPrimeTests(unittest.TestCase):
-    def test_all_actual_opening_sources_covered(self):
-        records = prime_semantic_library.records()
-        self.assertEqual(len(records), 500)
-        with tempfile.TemporaryDirectory() as root:
-            root = Path(root)
-            db = root / "library.sqlite"
-            pin = prime_library.build(db, records)
-            restored = list(prime_library.read(db, pin).values())
-            for seed in (41, 42, 63):
-                cp = root / f"opening-{seed}.json"
-                mythos.start(prime_pilot.PROFILE, cp, seed)
-                opening = prime_pilot.opening(cp)
-                for actor, profile in opening["actors"].items():
-                    with self.subTest(seed=seed, actor=actor):
-                        cards = prime_composition.semantic(restored, profile["instances"], seed=seed, owner=actor)
-                        self.assertEqual(len(cards), 120)
-                        self.assertEqual({b for c in cards for b in c["bindings"]},
-                                         {r["id"] for r in profile["instances"]})
-                        by_id = {c["id"]: c for c in records}
-                        if actor != "helen":
-                            self.assertFalse(any(by_id[c["prime"]]["metadata"]["sources"][0]["value"] == "helen-warning" for c in cards))
+def __getattr__(name):
+    return getattr(_implementation, name)
+
+
+if __name__ == "__main__":
+    unittest.main()
