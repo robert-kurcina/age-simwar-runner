@@ -33,6 +33,9 @@ jobs:
           python -m unittest actualizer.tests.cases -v
           python -m unittest tests.test_actualizer -v
           python tests/test_actualizer.py
+      - name: Capture R4b public source and opening contracts
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4b-source-path-preflight'
+        run: python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
       - name: Capture Actualizer reference report
         run: |
           python -m actualizer.report > "$RUNNER_TEMP/r1b-actualizer.txt"
@@ -44,4 +47,5 @@ jobs:
             ${{ runner.temp }}/r1b-consumers.json
             ${{ runner.temp }}/r1b-actualizer.txt
             ${{ runner.temp }}/r4a-discovery.json
+            ${{ runner.temp }}/r4b-source-contracts.json
           if-no-files-found: error
