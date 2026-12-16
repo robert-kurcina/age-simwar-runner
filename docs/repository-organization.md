@@ -1,6 +1,6 @@
 # Repository organization — staged migration
 
-Status: R0 accepted and merged, 2026-12-11. R1a merged; R1b scoped audit executed, broader ownership review remains open; R2a merged and qualified; R3a Actualizer plan relocation merged; R3b Narrative plan and goals relocation merged; R3c Strategic plan relocation merged; R3d research relocation preflight submitted 2026-12-15. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
+Status: R0 accepted and merged, 2026-12-11. R1a merged; R1b scoped audit executed, broader ownership review remains open; R2a merged and qualified; R3a Actualizer plan relocation merged; R3b Narrative plan and goals relocation merged; R3c Strategic plan relocation merged; R3d research relocation preflight merged; R3e Narrative research relocation submitted 2026-12-15. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
 
 ## Current problem
 
@@ -130,3 +130,7 @@ PR #916 merged at `2db628a5c1788763eaf366950fefb417a9210a9b`. The [R3b migration
 ### R3d research relocation preflight — 2026-12-15
 
 PR #917 merged at `05f4eacc63b6c5868d1c244d86910e41201c69f0`; migration audit succeeded, full behavioral checks pending at review. [R3d preflight](migration/r3d-research-preflight.md) and [exact proposed map](migration/r3d-narrative-research-map.tsv) enumerate all 63 Narrative research blobs and extend the existing audit to preview incoming and internal Markdown link dependencies. No research moved in this preflight. No Strategic research subtree exists at the root. Next apply the map in one bounded evidence-preserving batch only after reviewing actual reference output and required regressions.
+
+### R3e Narrative research relocation — 2026-12-15
+
+PR #918 merged at `6062f15143308f5e456f03af1519c3ad06dc1e72`. Preflight artifact verified: 197 candidate links, 40 required rebases, no baseline missing targets, zero Python parse errors. All 63 research blobs retain exact identities and modes under [Narrative research](../narrative/_research/README.md); former README preserved as historical-index.md, with a new navigation README. [Executed map](migration/r3e-narrative-research-moves.tsv) and [evidence record](migration/r3e-narrative-research-relocation.md) distinguish current and historical paths. Shared research root remains for cross-track material; no Strategic research scaffold. No changes to research conclusions, priority, runtime or historical receipts. Candidate and outstanding baseline CI remain gates. Next review track-owned docs and R4 configuration/test dependencies; broader R1 and R2b still open.
