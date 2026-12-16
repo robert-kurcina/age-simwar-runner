@@ -10,7 +10,7 @@ from age_runtime.interfaces.strategic_trial import paired, run_branch
 
 class StrategicTrialTests(unittest.TestCase):
     def setUp(self):
-        inventory = Path(__file__).resolve().parents[1] / "scenarios/qualification/inventory.json"
+        inventory = Path(__file__).resolve().parents[1] / "strategic/scenarios/qualification/inventory.json"
         self.opening = start_rehearsal(inventory, "disputed-succession-synthetic", "council")
         self.prompts = [{"id": "W-test", "text": "An unexpected civic appeal."}]
 

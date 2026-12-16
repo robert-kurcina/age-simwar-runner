@@ -9,7 +9,7 @@ from age_runtime.core.strategic_direction import state_only_staff_prompt
 
 class StraitCompactOpeningTests(unittest.TestCase):
     def test_frozen_opening_scope_and_anchoring(self):
-        root = Path(__file__).resolve().parents[1] / "scenarios/qualification"
+        root = Path(__file__).resolve().parents[1] / "strategic/scenarios/qualification"
         spec = json.loads((root / "strait-compact-s5a.json").read_text())
         opening = json.loads((root / "strait-compact-s5a-opening.json").read_text())
         state = runner.initialize(spec)

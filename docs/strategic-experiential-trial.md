@@ -2,7 +2,7 @@
 
 Use the explicit experimental runner in age_runtime.interfaces.strategic_trial to compare matched opening checkpoints. It does not save or modify live sessions. A configured loopback model is required for actual inference; injected callbacks are for controlled tests only.
 
-From the repository root in a Python session, load a synthetic rehearsal via start_rehearsal from age_runtime.core.draft_rehearsal. Use scenarios/qualification/inventory.json and either river-basin-relief-synthetic / water_board or disputed-succession-synthetic / council. Prepare a trusted shortlist of corpus ID/text pairs; ensure the text matches the corpus. Call paired(opening, model=actual_model_id, prompts=shortlist, approve_concern=review_callback). The callback must return an explicit boolean after semantic review; do not approve every proposal by default. Retain results privately because the final checkpoint and concern reviews contain hidden facts. The runner logs actor-visible before/after briefs, selected player intent, interpretation, concern review/admission and elapsed wall time. Compare both branches; they share opening but independent choices may diverge, so differences are not causal estimates.
+From the repository root in a Python session, load a synthetic rehearsal via start_rehearsal from age_runtime.core.draft_rehearsal. Use strategic/scenarios/qualification/inventory.json and either river-basin-relief-synthetic / water_board or disputed-succession-synthetic / council. Prepare a trusted shortlist of corpus ID/text pairs; ensure the text matches the corpus. Call paired(opening, model=actual_model_id, prompts=shortlist, approve_concern=review_callback). The callback must return an explicit boolean after semantic review; do not approve every proposal by default. Retain results privately because the final checkpoint and concern reviews contain hidden facts. The runner logs actor-visible before/after briefs, selected player intent, interpretation, concern review/admission and elapsed wall time. Compare both branches; they share opening but independent choices may diverge, so differences are not causal estimates.
 
 Assess decision variety, strategic tradeoffs, institution-specific motivations, meaningful uncertainty, credible independent causes, preserved achievements, pacing, human stakes, player comprehension, terminal closure and inference burden. Record specific turn evidence, counterexamples and whether to adopt/refine/reject. Do not derive experiential ratings automatically from property totals.
 
@@ -14,7 +14,7 @@ Start LM Studio's local server and use its exact loaded model identifier. From t
 
 ```sh
 python -m age_runtime.interfaces.strategic_trial_cli \
-  --inventory scenarios/qualification/inventory.json \
+  --inventory strategic/scenarios/qualification/inventory.json \
   --scenario disputed-succession-synthetic --actor council \
   --model YOUR_LOADED_MODEL_ID \
   --concern DSC-076 --concern DSC-099 --concern DSC-119 \

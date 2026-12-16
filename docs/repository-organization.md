@@ -170,3 +170,7 @@ PR #926 merged at `0610e17ef54b50a83dea30d71460aef1f07e3da4`; source-contract au
 ### R4b4/R4c shared campaign disposition and scenario preflight — 2026-12-16
 
 PR #927 merged at `4c6e588dc0254bdafbe0fda7dc3f7ac2cfdd4dbf`; Tests and exact source-contract audit passed, bundle outstanding at inspection. [R4c record](migration/r4c-scenario-candidate-preflight.md) closes the physical R4b disposition by retaining Civic Recovery as a shared public example: 41 relocated track-owned files and five intentionally retained. The [scenario/candidate map](migration/r4c-scenario-candidate-map.tsv) inventories 56 files and adds a public per-perspective opening contract audit while preserving the prior R4b report. No source inputs moved in this preflight. Next inspect artifact and consumers before applying coherent R4c group moves; no change to experiment sequencing or source authority.
+
+### R4c1 Strategic qualification relocation — 2026-12-16
+
+PR #928 merged at `24b99cda04a7dd5f7e526b96b00d3433d1c77b8a`; preflight Tests and audit passed. [R4c1 record](migration/r4c1-strategic-qualification.md) and [move map](migration/r4c1-strategic-qualification-moves.tsv) relocate the 12 qualification JSON blobs unchanged. Locally verified public archive, ran 58 affected tests successfully, and reproduced both R4b and R4c report hashes exactly. Candidate CI enforces both prior hashes, Tests and bundle gates. Next SH44SER and Great War groups, with explicit review of public path metadata and direct consumers; candidate/admission records remain separate.
