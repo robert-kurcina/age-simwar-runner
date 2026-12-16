@@ -1,0 +1,33 @@
+name: R1b migration audit
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/audit_migration_consumers.py'
+      - 'docs/migration/**'
+      - '.github/workflows/migration-audit.yml'
+permissions:
+  contents: read
+jobs:
+  reference-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scan pinned checkout without retired or private content
+        run: |
+          python scripts/audit_migration_consumers.py --self-test
+          python scripts/audit_migration_consumers.py --output "$RUNNER_TEMP/r1b-consumers.json"
+      - name: Capture Actualizer reference report
+        run: |
+          python -m actualizer.report > "$RUNNER_TEMP/r1b-actualizer.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r1b-migration-audit
+          path: |
+            ${{ runner.temp }}/r1b-consumers.json
+            ${{ runner.temp }}/r1b-actualizer.txt
+          if-no-files-found: error
