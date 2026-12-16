@@ -105,6 +105,29 @@ jobs:
         run: |
           python scripts/audit_runtime_dependencies.py --self-test
           python scripts/audit_runtime_dependencies.py --output "$RUNNER_TEMP/r5a-runtime-dependencies.json"
+      - name: Verify R5a2 baseline runtime ownership ledger
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r5a2-runtime-ownership'
+        run: |
+          python - "$RUNNER_TEMP/r5a-runtime-dependencies.json" <<'PY'
+          import csv
+          import json
+          import sys
+          from collections import Counter
+          from pathlib import Path
+          report = json.loads(Path(sys.argv[1]).read_text())
+          with Path("docs/migration/r5a2-runtime-ownership.tsv").open() as stream:
+              rows = list(csv.DictReader(stream, delimiter="\t"))
+          actual = {row["module"]: row["path"] for row in report["runtime"]}
+          assert len(rows) == len(actual) == 210
+          assert len({row["module"] for row in rows}) == 210
+          assert {row["module"]: row["current_path"] for row in rows} == actual
+          assert all(row["rationale"].strip() for row in rows)
+          counts = Counter(row["disposition"] for row in rows)
+          assert counts == {"actualizer_keep":5,"shared_keep":29,"strategic_candidate":58,"mixed_hold":11,"shared_demo_keep":4,"narrative_candidate":103}, counts
+          assert not report["errors"] and not report["missing_seeds"]
+          assert not any(row["unresolved_internal"] for row in report["python_inventory"].values())
+          print("R5a2 complete baseline disposition:", counts)
+          PY
       - name: Capture Actualizer reference report
         run: |
           python -m actualizer.report > "$RUNNER_TEMP/r1b-actualizer.txt"
