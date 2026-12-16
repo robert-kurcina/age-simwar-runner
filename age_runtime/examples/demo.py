@@ -2,8 +2,8 @@
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from age_runtime.core.runner import initialize, advance, submit_request, save, verify_checkpoint
-from age_runtime.core.observations import observe
+from strategic.runtime.runner import initialize, advance, submit_request, save, verify_checkpoint
+from strategic.runtime.observations import observe
 
 def run_demo():
     scenario = json.loads((Path(__file__).resolve().parents[2] / "scenarios/demo.json").read_text())

@@ -1,6 +1,6 @@
-"""Compatibility entry point; implementation is in age_runtime.core.campaign."""
+"""Compatibility entry point; implementation is in strategic.runtime.campaign."""
 import sys
-from age_runtime.core import campaign as _implementation
+from strategic.runtime import campaign as _implementation
 
 if __name__ == "__main__":
     _implementation.main()

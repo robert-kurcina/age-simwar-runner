@@ -1,5 +1,5 @@
-"""Compatibility entry point; implementation is in age_runtime.interfaces.visualization."""
+"""Compatibility entry point; implementation is in strategic.runtime.visualization."""
 import sys
-from age_runtime.interfaces import visualization as _implementation
+from strategic.runtime import visualization as _implementation
 
 sys.modules[__name__] = _implementation

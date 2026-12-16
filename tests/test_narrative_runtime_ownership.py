@@ -45,9 +45,11 @@ for name in names:
         manifest = {p.relative_to(shared).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                     for p in shared.rglob("*.py") if p.is_file()}
         manifest.update({p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-                         for p in RUNTIME.rglob("*.py") if p.is_file()})
+                         for runtime in (RUNTIME, ROOT / "strategic" / "runtime")
+                         for p in runtime.rglob("*.py") if p.is_file()})
         self.assertIn("narrative/runtime/mythos.py", manifest)
         self.assertIn("mythos/mythos.py", manifest)
+        self.assertIn("strategic/runtime/runner.py", manifest)
         self.assertEqual(admission.engine_source(), hashlib.sha256(admission.canonical(manifest)).hexdigest())
 
     def test_canonical_entry_import_isolation(self):

@@ -358,6 +358,96 @@ jobs:
             cmp "$work/before/$name.json" "$work/after/$name.json"
           done
           python -m unittest tests.test_narrative_runtime_ownership tests.test_native_admission_baseline tests.test_shared_interfaces tests.test_mythos tests.test_crucible_local tests.test_creative_exchange -q
+      - name: Verify R5c2 coherent Strategic runtime relocation
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r5c2-strategic-runtime'
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=360cc83265b82521f47fb5685a8203d12623550d
+          git fetch --no-tags --depth=1 origin "$baseline"
+          work="$(mktemp -d)"
+          mkdir "$work/baseline"
+          git archive "$baseline" | tar -xf - -C "$work/baseline"
+          python - "$work/baseline" "$RUNNER_TEMP/r5a-runtime-dependencies.json" <<'PY'
+          import ast, csv, hashlib, json, re, sys
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          def blob(raw):
+              return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw).hexdigest()
+          with Path("docs/migration/r5c2-runtime-moves.tsv").open() as stream:
+              rows = list(csv.DictReader(stream, delimiter="\t"))
+          assert len(rows) == 65
+          assert len({r["old_path"] for r in rows}) == len({r["new_path"] for r in rows}) == 65
+          assert {r["new_path"] for r in rows} | {"strategic/runtime/__init__.py"} == {p.as_posix() for p in Path("strategic/runtime").glob("*.py")}
+          assert sum(r["change"] == "exact" for r in rows) == 10
+          assert sum(r["cli"] == "true" for r in rows) == 22
+          mapping = {r["old_path"][:-3].replace("/", "."): r["new_path"][:-3].replace("/", ".") for r in rows}
+          full = re.compile(r"(?m)^(\s*(?:from|import) )(" + "|".join(re.escape(n) for n in sorted(mapping)) + r")(?=\s|$)")
+          package = re.compile(r"(?m)^(\s*from )(age_runtime\.(?:core|interfaces))( import\s*(?:\(\s*)?)([A-Za-z_][A-Za-z_0-9]*)")
+          for r in rows:
+              before = (root / r["old_path"]).read_bytes()
+              after = Path(r["new_path"]).read_bytes()
+              assert blob(before) == r["baseline_blob"] and blob(after) == r["candidate_blob"], r
+              expected = full.sub(lambda m: m[1] + mapping[m[2]], before.decode())
+              expected = package.sub(lambda m: m[1] + ("strategic.runtime" if m[2] + "." + m[4] in mapping else m[2]) + m[3] + m[4], expected)
+              assert expected.encode() == after, r
+              assert (before == after) == (r["change"] == "exact"), r
+              # Independently ensure normalization modifies imports, not other AST nodes.
+              def nonimports(raw):
+                  class StripImports(ast.NodeTransformer):
+                      def visit_Import(self, node):
+                          return ast.Pass()
+                      def visit_ImportFrom(self, node):
+                          return ast.Pass()
+                  return ast.dump(StripImports().visit(ast.parse(raw)), include_attributes=False)
+              assert nonimports(before) == nonimports(after), r
+          report = json.loads(Path(sys.argv[2]).read_text())
+          assert report["counts"]["runtime_modules"] == 215
+          assert sum(r["path"].startswith("strategic/runtime/") for r in report["runtime"]) == 66
+          aliases = {r["module"] for r in report["python_inventory"].values() if r["category"] == "compatibility"}
+          assert len(aliases) == 169
+          assert not report["errors"] and not report["missing_seeds"]
+          assert not any(r["unresolved_internal"] for r in report["python_inventory"].values())
+          assert not any(e["target"] in aliases for r in report["python_inventory"].values() if r["category"] == "runtime" for e in r["imports"])
+          assert not any((src.startswith("narrative.runtime") and dst.startswith("strategic.runtime")) or
+                         (src.startswith("strategic.runtime") and dst.startswith("narrative.runtime"))
+                         for src, targets in report["runtime_edges"].items() for dst in targets)
+          assert sorted(map(len, report["runtime_cycle_groups"])) == [2, 2, 2, 2, 3, 16, 17, 28]
+          print("65 moves, exact/import-only parity, and canonical graph verified")
+          PY
+          python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
+          printf '%s  %s\n' 'c2d4fe92fe215876a2fcdc752e192ee4f746c299c80798219d1124744cd3767b' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
+          python scripts/audit_scenario_contracts.py --output "$RUNNER_TEMP/r4c-scenario-contracts.json"
+          printf '%s  %s\n' 'c8f82f5ac0a73177c8643d7815b8f1d0f7802a297170fda988436083eb27601c' "$RUNNER_TEMP/r4c-scenario-contracts.json" | sha256sum -c -
+          cat > "$work/replay.py" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from age_runtime.core import runner
+          from age_runtime.mythos import mythos
+          out = Path(sys.argv[1])
+          out.mkdir()
+          s = json.loads(Path("scenarios/demo.json").read_text())
+          b = runner.advance(s, runner.initialize(s))
+          runner.verify_checkpoint(s, b)
+          runner.save(out / "strategic.json", b)
+          m = mythos.step(mythos.initial("boothbay", 42), "inspect_docks")
+          mythos.verify(m)
+          runner.save(out / "narrative.json", m)
+          PY
+          replay() {
+            local out="$1"
+            PYTHONHASHSEED=0 PYTHONPATH=. python "$work/replay.py" "$out"
+            PYTHONHASHSEED=0 python game.py list > "$out/catalog.json"
+            PYTHONHASHSEED=0 python game.py describe mythos boothbay > "$out/profile.json"
+            PYTHONHASHSEED=0 python game.py describe great-war manafount-rehearsal > "$out/great-war-profile.json"
+            PYTHONHASHSEED=0 python play.py private bundled-catalog > "$out/strategic-catalog.json"
+          }
+          (cd "$work/baseline" && replay "$work/before")
+          replay "$work/after"
+          for name in strategic narrative catalog profile great-war-profile strategic-catalog; do
+            cmp "$work/before/$name.json" "$work/after/$name.json"
+          done
+          python -m unittest tests.test_strategic_runtime_ownership tests.test_narrative_runtime_ownership tests.test_runner tests.test_private_play tests.test_local_model tests.test_great_war tests.test_strategic_agent_pilot -q
       - name: Capture Actualizer reference report
         run: |
           python -m actualizer.report > "$RUNNER_TEMP/r1b-actualizer.txt"
