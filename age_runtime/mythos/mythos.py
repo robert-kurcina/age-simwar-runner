@@ -13,6 +13,7 @@ from age_runtime.core import dxd_magic
 from age_runtime.core import dxd, dxd_conditions, dxd_inspiration, dxd_character, dxd_modifiers, dxd_morale, dxd_psychology, dxd_commitment, dxd_context, dxd_progression, dxd_injury, dxd_hitpoints
 
 ROOT = Path(__file__).resolve().parents[2] / "campaigns" / "mythos"
+FRAMEWORK_ROOT = Path(__file__).resolve().parents[2] / "narrative" / "frameworks" / "mythos"
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
@@ -50,7 +51,8 @@ def _load_catalog(sid):
         library_path = "frameworks/mythos/fear-zoology.json"
         if ecology["library"] != library_path:
             raise ValueError("unsupported zoological library")
-        library = read(ROOT.parents[1] / library_path)
+        # Resolve the reviewed logical identifier at its physical project location.
+        library = read(FRAMEWORK_ROOT / "fear-zoology.json")
         ids = ecology["active_species"] + ecology["indirect_species"]
         if len(ids) != len(set(ids)) or not set(ids) <= set(library["species"]):
             raise ValueError("invalid regional species references")
@@ -230,7 +232,7 @@ def _load_catalog(sid):
         native_silver.validate_policy(rules)
     if "metaphysical_sources" in rules:
         from age_runtime.mythos import metaphysical_sources
-        library_path = ROOT.parents[1] / "frameworks/mythos/fear-metaphysical-sources.json"
+        library_path = FRAMEWORK_ROOT / "fear-metaphysical-sources.json"
         library = read(library_path)
         metaphysical_sources.validate_selection(rules["metaphysical_sources"], library)
         story["metaphysical_context"] = metaphysical_sources.projection(rules["metaphysical_sources"], library)

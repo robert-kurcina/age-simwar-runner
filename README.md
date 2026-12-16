@@ -96,7 +96,8 @@ python -m unittest discover -v
 | age_runtime/mythos/ | Character-oriented gameplay |
 | age_runtime/interfaces/ | Narrative, maps and model interfaces |
 | age_runtime/examples/ | Demonstration implementations |
-| campaigns/, frameworks/, scenarios/ | Shared and not-yet-relocated authored configurations and trial overlays |
+| campaigns/, scenarios/ | Shared and not-yet-relocated authored configurations and trial overlays |
+| narrative/frameworks/mythos/ | Narrative framework and reviewed reference libraries |
 | strategic/frameworks/ | Strategic presentation profile and design presets |
 | tests/ | Regression tests |
 | [docs/](docs/) | Technical documentation |
