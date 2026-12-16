@@ -12,7 +12,7 @@ import re
 import posixpath
 from collections import deque
 
-from age_runtime.core.source_compiler import git, read_pinned_source, parse_json
+from age_runtime.core.source_inputs import git, read_pinned_source, parse_json
 
 _COMMIT = re.compile(r"[0-9a-f]{40}\Z")
 _TOKEN = re.compile(r"[^\W_]+", re.UNICODE)

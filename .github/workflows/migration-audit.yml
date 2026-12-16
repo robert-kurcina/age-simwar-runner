@@ -150,6 +150,55 @@ jobs:
           cmp "$work/before/strategic.json" "$work/after/strategic.json"
           cmp "$work/before/narrative.json" "$work/after/narrative.json"
           python -m unittest tests.test_persistence tests.test_participants tests.test_configuration_evidence tests.test_chat_handoff tests.test_runner tests.test_mythos -q
+      - name: Verify R5b2 source inputs and baseline replay
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r5b2-shared-source-inputs'
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=bb191e31e993a468e9bdb7c028d045dfdcbdb725
+          git fetch --no-tags --depth=1 origin "$baseline"
+          work="$(mktemp -d)"
+          mkdir "$work/baseline"
+          git archive "$baseline" | tar -xf - -C "$work/baseline"
+          python - "$work/baseline" <<'PY'
+          import ast
+          from pathlib import Path
+          import sys
+          def functions(path):
+              source = path.read_text()
+              return {node.name: ast.get_source_segment(source, node)
+                      for node in ast.parse(source).body if isinstance(node, ast.FunctionDef)}
+          before = functions(Path(sys.argv[1]) / "age_runtime/core/source_compiler.py")
+          after = functions(Path("age_runtime/core/source_inputs.py"))
+          assert set(after) == {"unique_pairs", "parse_json", "git", "read_pinned_source", "resolve_reference", "resolve_evidence"}
+          assert all(before[name] == body for name, body in after.items())
+          remaining = functions(Path("age_runtime/core/source_compiler.py"))
+          assert remaining == {k: v for k, v in before.items() if k not in after}
+          print("Exact source input and remaining compiler bodies verified")
+          PY
+          cat > "$work/replay.py" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from age_runtime.core import runner
+          from age_runtime.mythos import mythos
+          out = Path(sys.argv[1])
+          out.mkdir()
+          s = json.loads(Path("scenarios/demo.json").read_text())
+          b = runner.advance(s, runner.initialize(s))
+          runner.verify_checkpoint(s, b)
+          runner.save(out / "strategic.json", b)
+          m = mythos.step(mythos.initial("boothbay", 42), "inspect_docks")
+          mythos.verify(m)
+          runner.save(out / "narrative.json", m)
+          print(runner.digest(b), mythos.digest(m))
+          PY
+          # Existing unordered dictionary construction makes unseeded raw JSON
+          # byte comparison flaky across processes. Preserve serialization.
+          (cd "$work/baseline" && PYTHONHASHSEED=0 PYTHONPATH=. python "$work/replay.py" "$work/before")
+          PYTHONHASHSEED=0 PYTHONPATH=. python "$work/replay.py" "$work/after"
+          cmp "$work/before/strategic.json" "$work/after/strategic.json"
+          cmp "$work/before/narrative.json" "$work/after/narrative.json"
+          python -m unittest tests.test_source_inputs tests.test_source_compiler tests.test_participants tests.test_configuration_evidence tests.test_setting_intelligence tests.test_local_model tests.test_crucible_local tests.test_faction_context tests.test_historical_dates tests.test_runner tests.test_mythos -q
       - name: Capture R5a runtime dependency evidence
         run: |
           python scripts/audit_runtime_dependencies.py --self-test

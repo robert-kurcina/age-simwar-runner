@@ -6,7 +6,7 @@ from copy import deepcopy
 import re
 import struct
 from pathlib import PurePosixPath
-from age_runtime.core.source_compiler import read_pinned_source, checked_date
+from age_runtime.core.source_inputs import read_pinned_source, checked_date
 
 
 def resolve(entry, compiled, date, owners):

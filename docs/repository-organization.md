@@ -234,3 +234,7 @@ PR #942 merged at `c26b3dfec464ffe6fa52a4fcb87e1dd6ce640fb5`; all three gates pa
 ### R5b1 shared persistence extraction — 2026-12-16
 
 PR #943 merged at `c938b1b4531cda07711305bebaeb6016190791ac`; all gates passed. [R5b1 record](migration/r5b1-shared-persistence.md): extract exact runner digest/save into shared persistence, retain legacy exports and the distinct Mythos digest, rewire three reviewed primitive-only callers. Five new shared tests; 180 targeted tests passed in extracted local candidate and both representative saved replay checkpoints matched baseline bytes. CI repeats exact bodies, baseline replay, targeted tests, dependency audit, full Tests and bundle. Other indirect runner dependencies remain; next R5b2 source/compiler and participant boundaries.
+
+### R5b2 shared pinned-source inputs — 2026-12-16
+
+PR #944 merged at `bb191e31e993a468e9bdb7c028d045dfdcbdb725`; all three gates passed. [R5b2 record](migration/r5b2-shared-source-inputs.md): extract six exact pin/JSON/reference helpers into shared source_inputs, retain compiler and root compatibility, redirect seven reviewed callers. 200 targeted local tests passed; both representative checkpoints match baseline under fixed Python hash seed. Pre-existing unordered Narrative dictionary serialization noted separately; no persistence changes. CI repeats exact bodies, seeded parity, full Tests and offline bundle. Next catalog/profile and model transport seam review.
