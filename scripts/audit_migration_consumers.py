@@ -19,6 +19,7 @@ MARKDOWN_LINK = re.compile(r"!?\[[^\]\n]*\]\(([^)\n]+)\)")
 MARKDOWN_DEFINITION = re.compile(r"^\s{0,3}\[[^\]\n]+\]:\s+(\S+)")
 RESEARCH_OLD = "_research/narrative"
 RESEARCH_NEW = "narrative/_research"
+TRACK_DOCS = re.compile(r"(?:strategic-experience-first|strategic-chat-play-qualification|strategic-scenario-authoring|great-war-experience)\.md")
 DYNAMIC = re.compile(r"\b(?:__file__|importlib|run_module|run_path|glob|rglob)\b")
 TEXT_SUFFIXES = {".py", ".md", ".json", ".txt", ".yaml", ".yml", ".toml",
                  ".ini", ".cfg", ".sh", ".ps1", ".bat", ".tsv", ".rst", ".js"}
@@ -165,11 +166,11 @@ def inspect(root):
             report["skipped"].append({"path": path, "reason": "decode_error"})
             continue
         count("scanned")
-        lines = {"tool_refs": [], "wrapper_cli_refs": [], "dynamic_path_refs": [], "track_plan_refs": [], "research_path_refs": []}
+        lines = {"tool_refs": [], "wrapper_cli_refs": [], "dynamic_path_refs": [], "track_plan_refs": [], "research_path_refs": [], "strategic_doc_refs": []}
         for number, line in enumerate(source.splitlines(), 1):
             for label, pattern in (("tool_refs", TOOLS), ("wrapper_cli_refs", CLI),
                                    ("dynamic_path_refs", DYNAMIC), ("track_plan_refs", PLANS),
-                                   ("research_path_refs", RESEARCH_PATH)):
+                                   ("research_path_refs", RESEARCH_PATH), ("strategic_doc_refs", TRACK_DOCS)):
                 if pattern.search(line):
                     lines[label].append(number)
         if path.endswith(".md"):
@@ -200,6 +201,8 @@ def self_test():
     assert TOOLS.search("from tools import run_e2")
     assert PLANS.search("../PLAN_NARRATIVE.md#anchor")
     assert PLANS.search("narrative/GOALS.md")
+    assert TRACK_DOCS.search("docs/strategic-experience-first.md#anchor")
+    assert TRACK_DOCS.search("strategic/docs/great-war-experience.md")
     assert RESEARCH_PATH.search("../_research/narrative/file.md")
     assert RESEARCH_PATH.search("narrative/_research/file.md")
     paths = {"_research/narrative/a.md", "_research/narrative/b.md", "docs/x.md"}

@@ -1,6 +1,6 @@
 # Repository organization — staged migration
 
-Status: R0 accepted and merged, 2026-12-11. R1a merged; R1b scoped audit executed, broader ownership review remains open; R2a merged and qualified; R3a Actualizer plan relocation merged; R3b Narrative plan and goals relocation merged; R3c Strategic plan relocation merged; R3d research relocation preflight merged; R3e Narrative research relocation submitted 2026-12-15. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
+Status: R0 accepted and merged, 2026-12-11. R1a merged; R1b scoped audit executed, broader ownership review remains open; R2a merged and qualified; R3a Actualizer plan relocation merged; R3b Narrative plan and goals relocation merged; R3c Strategic plan relocation merged; R3d research relocation preflight merged; R3e Narrative research relocation merged; R3f Strategic operative documentation submitted 2026-12-15. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
 
 ## Current problem
 
@@ -134,3 +134,7 @@ PR #917 merged at `05f4eacc63b6c5868d1c244d86910e41201c69f0`; migration audit su
 ### R3e Narrative research relocation — 2026-12-15
 
 PR #918 merged at `6062f15143308f5e456f03af1519c3ad06dc1e72`. Preflight artifact verified: 197 candidate links, 40 required rebases, no baseline missing targets, zero Python parse errors. All 63 research blobs retain exact identities and modes under [Narrative research](../narrative/_research/README.md); former README preserved as historical-index.md, with a new navigation README. [Executed map](migration/r3e-narrative-research-moves.tsv) and [evidence record](migration/r3e-narrative-research-relocation.md) distinguish current and historical paths. Shared research root remains for cross-track material; no Strategic research scaffold. No changes to research conclusions, priority, runtime or historical receipts. Candidate and outstanding baseline CI remain gates. Next review track-owned docs and R4 configuration/test dependencies; broader R1 and R2b still open.
+
+### R3f Strategic operative documentation — 2026-12-15
+
+PR #919 merged at `cf59b24cd65278e9f3cceb8f0ec7841ffd6dcc01`, with candidate migration audit passed and behavioral checks outstanding at review. [R3f record](migration/r3f-strategic-docs.md) and [path map](migration/r3f-strategic-docs.tsv) move four operative documents to `strategic/docs/` while retaining old heading/anchor indexes and rebasing active consumers. No frozen evidence or runtime changes. Candidate CI and executable-reference review remain required. Next bounded batch: Narrative operative documentation; broader root docs classification, R4 and R2b remain open.
