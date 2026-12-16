@@ -1,6 +1,6 @@
-"""Compatibility entry point; implementation is in age_runtime.mythos.game."""
+"""Compatibility entry point; implementation is in narrative.runtime.game."""
 import sys
-from age_runtime.mythos import game as _implementation
+from narrative.runtime import game as _implementation
 
 if __name__ == "__main__":
     _implementation.main()

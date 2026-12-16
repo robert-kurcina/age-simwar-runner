@@ -25,7 +25,7 @@ DYNAMIC_CALLS = {"import_module", "__import__", "run_module", "run_path",
                  "subprocess.run", "subprocess.Popen", "subprocess.check_output",
                  "subprocess.check_call"}
 SEEDS = {
-    "narrative": ("age_runtime.mythos.mythos", "age_runtime.mythos.game"),
+    "narrative": ("narrative.runtime.mythos", "narrative.runtime.game", "narrative.runtime.crucible_local"),
     "strategic": ("age_runtime.core.runner", "age_runtime.core.private_play",
                   "age_runtime.core.play", "age_runtime.core.great_war"),
     "actualizer": ("actualizer.engine", "actualizer.report", "actualizer.__main__"),
@@ -47,6 +47,8 @@ def category(path):
         return "reference_or_evidence"
     if "tests" in p[:-1]:
         return "test"
+    if p[:2] == ("age_runtime", "mythos") or path == "age_runtime/interfaces/crucible_local.py":
+        return "compatibility"
     if p[0] == "age_runtime":
         return "runtime"
     if p[0] == "actualizer" and len(p) == 2 and p[-1].endswith(".py"):
