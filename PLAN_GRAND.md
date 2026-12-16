@@ -1,7 +1,7 @@
 # Grand tactical play — development plan
 
 Status: author-directed concept, 2026-11-28. **Design only; DEFERRED (master P4, lowest priority).**
-This is a third gameplay track, not a replacement for [strategic play](PLAN_STRATEGIC.md) or [narrative play](PLAN_NARRATIVE.md). [PLAN.md](PLAN.md) remains the common authority. Both independent tracks must record explicit author-led UAT approval before any Grand Tactical implementation or prototyping. CI and mechanical qualification are insufficient. Master PLAN.md controls priority and activation. AGE Enterprise remains out of scope.
+This is a deferred gameplay track, not a replacement for [strategic play](strategic/PLAN.md) or [narrative play](narrative/PLAN.md). [PLAN.md](PLAN.md) remains the common authority. Both independent tracks must record explicit author-led UAT approval before any Grand Tactical implementation or prototyping. CI and mechanical qualification are insufficient. Master PLAN.md controls priority and activation. AGE Enterprise remains out of scope.
 
 ## Purpose
 
@@ -133,7 +133,7 @@ These are design invariants, not a mandate for a shared database, new scheduler,
 
 | Priority / status | Deliverable and exit criterion |
 |---|---|
-| GATE — BLOCKED | Both PLAN_NARRATIVE.md and PLAN_STRATEGIC.md must record explicit author-led UAT approval. No Grand Tactical implementation, prototyping or integration before both approvals. |
+| GATE — BLOCKED | Both narrative/PLAN.md and strategic/PLAN.md must record explicit author-led UAT approval. No Grand Tactical implementation, prototyping or integration before both approvals. |
 | P4 DEFERRED | Select one bounded embodiment, region, dated interval and authority relationship. Pin sources, separate fixed canon from working hypotheses and approve the private scenario configuration. |
 | P4 DEFERRED | Author one meaningful dilemma crossing both scales in each direction. Identify owning properties, the smallest accepted handoff and possible refusal/failure. Do not generalize beyond demonstrated need. |
 | P4 DEFERRED | Prototype one complete personal encounter → strategic commitment → elapsed interval → personal consequence loop, preserving scoped knowledge, resource accounting and replay. |

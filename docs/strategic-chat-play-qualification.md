@@ -1,6 +1,6 @@
 # Strategic Chat play qualification — facilitator run card
 
-This is a **play procedure**, not an additional engine or a fictional SH44SER source. Use it to run a bounded player-led strategic session with the current executable runtime and record reproducible evidence. Follow [PLAN_STRATEGIC.md](../PLAN_STRATEGIC.md) for scope and qualification state.
+This is a **play procedure**, not an additional engine or a fictional SH44SER source. Use it to run a bounded player-led strategic session with the current executable runtime and record reproducible evidence. Follow [strategic/PLAN.md](../strategic/PLAN.md) for scope and qualification state.
 
 ## Entry checks
 
