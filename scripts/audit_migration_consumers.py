@@ -1,0 +1,145 @@
+"""Read-only R1b reference inventory; not a proof of dependency closure."""
+import argparse
+import ast
+import json
+import re
+import subprocess
+from pathlib import Path, PurePosixPath
+
+RETIRED = {"_tombstone", "tombstone", "tombstoned_experiments"}
+WRAPPERS = ("browser_play", "campaign", "chat_handoff", "comparison", "continuity",
+            "demo", "game", "interpretation", "library_service", "play",
+            "private_play", "runner", "source_compiler", "visualization")
+TOOLS = re.compile(r"\b(?:masked_direction|run_e2)\b")
+CLI = re.compile(r"\b(?:" + "|".join(WRAPPERS) + r")\.py\b")
+DYNAMIC = re.compile(r"\b(?:__file__|importlib|run_module|run_path|glob|rglob)\b")
+TEXT_SUFFIXES = {".py", ".md", ".json", ".txt", ".yaml", ".yml", ".toml",
+                 ".ini", ".cfg", ".sh", ".ps1", ".bat", ".tsv", ".rst"}
+TEXT_NAMES = {".gitignore", ".gitattributes", ".ignore", "Makefile"}
+
+
+def git(root, *args):
+    return subprocess.check_output(["git", "-C", str(root), *args])
+
+
+def excluded(path):
+    parts = [p.casefold() for p in PurePosixPath(path).parts]
+    return bool(set(parts[:-1]) & (RETIRED | {"private"})) or any(
+        parts[i:i+2] == ["tools", "simwar"] for i in range(len(parts)-1))
+
+
+def text_kind(path):
+    p = PurePosixPath(path)
+    return p.suffix.casefold() in TEXT_SUFFIXES or p.name in TEXT_NAMES
+
+
+def import_hits(source):
+    found = []
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            names = [a.name for a in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            names = [node.module or ""] + [a.name for a in node.names]
+        else:
+            continue
+        for name in names:
+            parts = name.split(".")
+            if parts[0] in WRAPPERS or any(
+                p in {"masked_direction", "run_e2"} for p in parts
+            ):
+                found.append({"line": node.lineno, "name": name})
+    return sorted(found, key=lambda x: (x["line"], x["name"]))
+
+
+def inspect(root):
+    if subprocess.run(["git", "-C", str(root), "diff", "--quiet", "HEAD", "--"],
+                      check=False).returncode != 0:
+        raise SystemExit("Tracked checkout must match HEAD; use a clean checkout")
+    report = {"revision": git(root, "rev-parse", "HEAD").decode().strip(),
+              "counts": {}, "matches": [], "skipped": [], "parse_errors": []}
+    def count(k):
+        report["counts"][k] = report["counts"].get(k, 0) + 1
+
+    for record in git(root, "ls-tree", "-rz", "HEAD").split(b"\0"):
+        if not record:
+            continue
+        meta, raw_path = record.split(b"\t", 1)
+        mode, kind, blob = meta.decode("ascii").split()
+        path = raw_path.decode("utf-8", errors="surrogateescape")
+        count("tree_entries")
+        # Before any content read: directory fences, regular blobs, text candidates.
+        if excluded(path):
+            count("excluded")
+            continue
+        if kind != "blob" or mode not in {"100644", "100755"} or not text_kind(path):
+            count("non_text_or_nonregular")
+            report["skipped"].append({"path": path, "reason": "non_text_or_nonregular"})
+            continue
+        # Read the exact committed blob rather than a worktree path or symlink.
+        raw = git(root, "cat-file", "blob", blob)
+        if b"\0" in raw:
+            count("binary")
+            report["skipped"].append({"path": path, "reason": "binary"})
+            continue
+        try:
+            source = raw.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            count("decode_error")
+            report["skipped"].append({"path": path, "reason": "decode_error"})
+            continue
+        count("scanned")
+        lines = {"tool_refs": [], "wrapper_cli_refs": [], "dynamic_path_refs": []}
+        for number, line in enumerate(source.splitlines(), 1):
+            for label, pattern in (("tool_refs", TOOLS), ("wrapper_cli_refs", CLI),
+                                   ("dynamic_path_refs", DYNAMIC)):
+                if pattern.search(line):
+                    lines[label].append(number)
+        imports = []
+        if path.endswith(".py"):
+            try:
+                imports = import_hits(source)
+            except (SyntaxError, ValueError) as exc:
+                report["parse_errors"].append({"path": path, "line": getattr(exc, "lineno", None)})
+        if any(lines.values()) or imports:
+            # No matched content, private job data or archived directory names.
+            report["matches"].append({"path": path, **lines, "imports": imports})
+    return report
+
+
+def self_test():
+    assert excluded("x/Tombstone/bad.md")
+    assert excluded("_tombstone/hidden.py")
+    assert excluded("x/tombstoned_experiments/a.md")
+    assert excluded("tools/simwar/input.json")
+    assert excluded("private/jobs.json")
+    assert not excluded("docs/tombstone-policy.md")
+    assert not excluded("tools/masked_direction.py")
+    assert TOOLS.search("python -m tools.masked_direction")
+    assert TOOLS.search("from tools import run_e2")
+    assert CLI.search("python game.py list")
+    assert not CLI.search("endgame.py")
+    assert import_hits("from tools import masked_direction\nimport runner as r\n") == [
+        {"line": 1, "name": "masked_direction"}, {"line": 2, "name": "runner"}]
+    print("R1b scanner self-test passed")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    if args.self_test:
+        self_test()
+        return
+    if args.output is None:
+        parser.error("--output is required")
+    root = Path(git(Path.cwd(), "rev-parse", "--show-toplevel").decode().strip())
+    report = inspect(root)
+    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps({"revision": report["revision"], "counts": report["counts"],
+                      "matching_files": len(report["matches"]),
+                      "parse_errors": len(report["parse_errors"])}, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
