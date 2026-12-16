@@ -2,7 +2,7 @@
 import copy
 import re
 from age_runtime.core.persistence import digest
-from age_runtime.core.source_compiler import checked_date, resolve_reference, resolve_evidence
+from age_runtime.core.source_inputs import checked_date, resolve_reference, resolve_evidence
 
 ID = re.compile(r"[a-z0-9][a-z0-9_.-]*")
 KINDS = {"individual", "organization"}
