@@ -20,13 +20,16 @@ jobs:
         run: |
           python scripts/audit_migration_consumers.py --self-test
           python scripts/audit_migration_consumers.py --output "$RUNNER_TEMP/r1b-consumers.json"
-      - name: Verify R4b3 public source and opening contracts
-        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4b3-narrative-campaigns'
+      - name: Verify existing R4b source and opening contracts
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4c-scenario-candidate-preflight'
         shell: bash
         run: |
           set -euo pipefail
           python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
           printf '%s  %s\n' '6eab0e1bc9e9c044ebfe27ec79ed40ed465935ce62332d38c523ac3bb634cba3' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
+      - name: Capture R4c Strategic scenario opening contracts
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4c-scenario-candidate-preflight'
+        run: python scripts/audit_scenario_contracts.py --output "$RUNNER_TEMP/r4c-scenario-contracts.json"
       - name: Capture Actualizer reference report
         run: |
           python -m actualizer.report > "$RUNNER_TEMP/r1b-actualizer.txt"
@@ -38,4 +41,5 @@ jobs:
             ${{ runner.temp }}/r1b-consumers.json
             ${{ runner.temp }}/r1b-actualizer.txt
             ${{ runner.temp }}/r4b-source-contracts.json
+            ${{ runner.temp }}/r4c-scenario-contracts.json
           if-no-files-found: error

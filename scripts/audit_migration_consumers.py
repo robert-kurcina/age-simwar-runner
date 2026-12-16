@@ -23,6 +23,7 @@ TRACK_DOCS = re.compile(r"(?:strategic-experience-first|strategic-chat-play-qual
 NARRATIVE_DOCS = re.compile(r"narrative-(?:chat-play-qualification|gm-fiat|time-management|selective-simulation-fidelity|stakes-forewarning|character-portrayal|rule-of-fun-scene-role-context|spectacle)\.md")
 SOURCE_PATHS = re.compile(r"\b(?:frameworks|campaigns)\b")
 MYTHOS_FRAMEWORKS = re.compile(r"\b(?:CHARACTER_DESIGN\.md|character-system\.json|fear-metaphysical-sources\.json|fear-zoology\.json|framework\.json|professional-progression\.json|provenance\.json)\b")
+SCENARIO_PATHS = re.compile(r"\bscenarios\b|docs/candidates|narrative/candidates|scenario-spec\.json|inventory\.json")
 DYNAMIC = re.compile(r"\b(?:__file__|importlib|run_module|run_path|glob|rglob)\b")
 TEXT_SUFFIXES = {".py", ".md", ".json", ".txt", ".yaml", ".yml", ".toml",
                  ".ini", ".cfg", ".sh", ".ps1", ".bat", ".tsv", ".rst", ".js"}
@@ -169,11 +170,11 @@ def inspect(root):
             report["skipped"].append({"path": path, "reason": "decode_error"})
             continue
         count("scanned")
-        lines = {"tool_refs": [], "wrapper_cli_refs": [], "dynamic_path_refs": [], "track_plan_refs": [], "research_path_refs": [], "strategic_doc_refs": [], "narrative_doc_refs": [], "source_path_refs": [], "mythos_framework_refs": []}
+        lines = {"tool_refs": [], "wrapper_cli_refs": [], "dynamic_path_refs": [], "track_plan_refs": [], "research_path_refs": [], "strategic_doc_refs": [], "narrative_doc_refs": [], "source_path_refs": [], "mythos_framework_refs": [], "scenario_candidate_refs": []}
         for number, line in enumerate(source.splitlines(), 1):
             for label, pattern in (("tool_refs", TOOLS), ("wrapper_cli_refs", CLI),
                                    ("dynamic_path_refs", DYNAMIC), ("track_plan_refs", PLANS),
-                                   ("research_path_refs", RESEARCH_PATH), ("strategic_doc_refs", TRACK_DOCS), ("narrative_doc_refs", NARRATIVE_DOCS), ("source_path_refs", SOURCE_PATHS), ("mythos_framework_refs", MYTHOS_FRAMEWORKS)):
+                                   ("research_path_refs", RESEARCH_PATH), ("strategic_doc_refs", TRACK_DOCS), ("narrative_doc_refs", NARRATIVE_DOCS), ("source_path_refs", SOURCE_PATHS), ("mythos_framework_refs", MYTHOS_FRAMEWORKS), ("scenario_candidate_refs", SCENARIO_PATHS)):
                 if pattern.search(line):
                     lines[label].append(number)
         if path.endswith(".md"):
@@ -207,6 +208,8 @@ def self_test():
     assert SOURCE_PATHS.search('ROOT / "campaigns"')
     assert SOURCE_PATHS.search("frameworks/mythos/fear-zoology.json")
     assert MYTHOS_FRAMEWORKS.search('FRAMEWORK_ROOT / "fear-zoology.json"')
+    assert SCENARIO_PATHS.search("scenarios/sh44ser/conflagration/inventory.json")
+    assert SCENARIO_PATHS.search("docs/candidates/seal-story-candidate.json")
     assert NARRATIVE_DOCS.search("docs/narrative-gm-fiat.md#anchor")
     assert NARRATIVE_DOCS.search("narrative/docs/narrative-time-management.md")
     assert TRACK_DOCS.search("docs/strategic-experience-first.md#anchor")
