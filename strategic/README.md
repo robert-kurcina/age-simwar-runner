@@ -13,3 +13,5 @@ The standalone quarterly matrix rehearsal and Great War quarterly boundary fixtu
 The Disputed Succession and River Basin Relief regression implementations live in [tests/](tests/). For focused execution use, for example, `python -m unittest strategic.tests.cases_disputed_succession -v`; repository and root tests-only discovery still use the legacy adapters. See the [test migration map](../docs/migration/r4d1-test-module-map.tsv).
 
 Great War, historical-boundary, Strait Compact opening, attention, direction and revelation trial regression modules are now also project-owned. The [cumulative test migration map](../docs/migration/r4d2-test-module-map.tsv) records canonical and legacy invocation names.
+
+Rehearsal, decision-cycle, continuity, planning, trial, interaction and settlement regressions now also live under the Strategic test directory. See the [R4d4 cumulative map](../docs/migration/r4d4-test-module-map.tsv) for current module names; shared fixtures retain their established root paths.

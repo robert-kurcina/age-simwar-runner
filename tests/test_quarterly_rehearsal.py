@@ -1,37 +1,18 @@
-"""Exercise the distribution-safe full quarterly matrix through the real runner."""
-import json
-from pathlib import Path
+"""Legacy discovery and invocation adapter; implementation in strategic.tests.cases_quarterly_rehearsal."""
 import unittest
 
-from age_runtime.core import runner
-from age_runtime.core.observations import observe
+if __name__ == "__main__" and not __package__:
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from strategic.tests.cases_quarterly_rehearsal import *  # re-export existing test cases and helpers
+from strategic.tests import cases_quarterly_rehearsal as _implementation
 
 
-class QuarterlyRehearsalTests(unittest.TestCase):
-    def test_eight_turns_with_independent_choices(self):
-        path = Path(__file__).resolve().parents[1] / "strategic/scenarios/quarterly-matrix-synthetic.json"
-        s = json.loads(path.read_text())
-        self.assertEqual(s["end_minute"] // s["turn_minutes"], 8)
-        results = []
-        for active in (False, True):
-            state = runner.initialize(s)
-            for _ in range(8):
-                state = runner.submit_request(s, state, "patron_a", {"action": "patron_a_routes"})
-                for actor in s["model_factions"]:
-                    packet = runner.faction_packet(s, state, actor)
-                    action = next(iter(packet["observation"]["available_requests"])) if active else None
-                    state = runner.accept_faction_choice(s, state, actor, packet,
-                                                         {"packet_id": packet["packet_id"], "action": action})
-                state = runner.advance(s, state)
-                runner.verify_checkpoint(s, state)
-                for account in s["reserve_accounts"].values():
-                    self.assertEqual(sum(state["values"][k] for k in
-                                         [account["available"], account["depleted"], *account["commitments"].values()]),
-                                     account["capacity"])
-                for account in s["stock_accounts"].values():
-                    self.assertGreaterEqual(state["values"][account["key"]], 0)
-            self.assertEqual(state["turn"], 8)
-            self.assertEqual(runner.advance(s, state), state)
-            self.assertNotIn("patron_b_free", observe(s, state, "patron_a")["values"])
-            results.append(state["values"])
-        self.assertNotEqual(*results)
+def __getattr__(name):
+    return getattr(_implementation, name)
+
+
+if __name__ == "__main__":
+    unittest.main()
