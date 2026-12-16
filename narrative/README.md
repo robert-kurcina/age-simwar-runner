@@ -7,3 +7,5 @@ Current ownership is transitional: the Narrative-specific masked Direction comma
 The [Narrative candidate collection](candidates/) retains the reviewed input and admission evidence at its original content identities. These are not a second admitted scenario catalog; consult the active campaign manifests and current admission policy before execution.
 
 The first four track-owned candidate regression modules live in [tests/](tests/). Their canonical `cases_*` modules are selectable with `python -m unittest narrative.tests.cases_seal_candidate -v` (for example); legacy root `tests.test_*` invocation and discovery remain supported by single-implementation adapters. See the [test migration map](../docs/migration/r4d1-test-module-map.tsv). Do not rename these implementation files to `test_*.py` while the adapters exist.
+
+The dramatic-control, delivery, direction, hooks, rendering, timing and related prose regression modules now also live in this project's tests directory. See the [cumulative test migration map](../docs/migration/r4d2-test-module-map.tsv) for canonical and legacy module names.
