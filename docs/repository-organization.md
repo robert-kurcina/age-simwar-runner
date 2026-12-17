@@ -1,10 +1,10 @@
 # Repository organization — staged migration
 
-Status: R0–R4 qualified; R5 qualified (#949 merged and all gates passed); R6a1 qualified (#950 merged and all gates passed); R6a2 qualified (#951 merged and all gates passed); R6b candidate; R6c closure remains open. Structural maintenance only; no gameplay or research-priority changes.
+Status: R0–R4 qualified; R5 qualified (#949 merged and all gates passed); R6a1 qualified (#950 merged and all gates passed); R6a2 qualified (#951 merged and all gates passed); R6b qualified (#952 merged and all gates passed); R6c closure candidate (final qualification of merged baseline passed; documentation-only close requires candidate CI and merge). Structural maintenance only; no gameplay or research-priority changes.
 
-## Current problem
+## Original problem (R0 baseline)
 
-The inspected main tree contains 1,097 tracked blobs and 24 root files. Narrative/Mythos implementation, Strategic implementation and common mechanisms are interleaved in age_runtime/core, age_runtime/mythos and age_runtime/interfaces. Actualizer is already an identifiable package. Campaigns, scenarios, framework definitions, research, historical evidence, documentation, tests and command entry points are spread across several directories. Most root Python entry points are compatibility aliases, not independent implementations. Existing workflows, frozen evidence and external users rely on some of those paths.
+The originally inspected main tree contains 1,097 tracked blobs and 24 root files. Narrative/Mythos implementation, Strategic implementation and common mechanisms are interleaved in age_runtime/core, age_runtime/mythos and age_runtime/interfaces. Actualizer is already an identifiable package. Campaigns, scenarios, framework definitions, research, historical evidence, documentation, tests and command entry points are spread across several directories. Most root Python entry points are compatibility aliases, not independent implementations. Existing workflows, frozen evidence and external users rely on some of those paths.
 
 ## Target ownership and layout
 
@@ -268,3 +268,8 @@ PR #950 merged at `f37098ef5719fcfff10c33b98b21de5df85429ea`; all three gates pa
 ### R6b compatibility and migration-gate disposition
 
 PR #951 merged at `d6c4762b9fa7a8fbc48fdbfcd27818428017b933`; remote compare against its head reports no changed files. Local full regression 1,274/1,274 passed, Tests, migration audit and offline bundle all succeeded. [R6b compatibility review](migration/r6b-compatibility.md) and [185-path disposition](migration/r6b-compatibility-disposition.tsv) retain supported aliases, root interfaces, legacy discovery, Masked Direction and frozen E2. Retire 12 branch-only audit steps; preserve original workflow bytes in the Tombstone and all permanent gates. Remove the spurious fixed Narrative runtime module-count constraint while retaining its historical alias witness. Candidate qualification and final R6c replay/discovery/export remain required.
+
+
+### R6c final structural qualification — 2026-12-17
+
+PR #952 merged at `238babfdb0b7f558fd9ffe2a68fa95588dd70c40`; all three CI gates passed. [Final qualification and handoff](migration/r6c-final-qualification.md) records the actual CI artifact checksums, verified public source and ownership, exact seeded replay/catalog output, identical discovery and compatibility identities, and remaining limitations. No runtime, fixture, policy or research change in this closure candidate. After this documentation-only PR merges with all gates passed, R0–R6 structural maintenance is closed; subsequent development follows the existing independent track plans. Supported compatibility surfaces remain an ongoing obligation, not an unfinished retirement queue.
