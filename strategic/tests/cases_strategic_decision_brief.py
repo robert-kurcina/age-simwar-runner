@@ -1,9 +1,9 @@
 """Decision brief projection: actor-local, detached and nonmechanical."""
 import unittest
 
-from age_runtime.core.decision_support import decision_brief
-from age_runtime.core.observations import observe
-from age_runtime.core.runner import initialize, digest, communicate
+from strategic.runtime.decision_support import decision_brief
+from strategic.runtime.observations import observe
+from strategic.runtime.runner import initialize, digest, communicate
 from tests.test_conflagration_drafts import load, decide, finish
 
 
@@ -64,8 +64,8 @@ class StrategicDecisionBriefTest(unittest.TestCase):
 
     def test_faction_brief_preserves_packet_binding_and_scope(self):
         from unittest.mock import patch
-        from age_runtime.core.private_play import model_decision_brief
-        from age_runtime.core.runner import faction_packet, accept_faction_choice
+        from strategic.runtime.private_play import model_decision_brief
+        from strategic.runtime.runner import faction_packet, accept_faction_choice
         s = load("mainlander-ingress")["scenario"]
         state = initialize(s)
         state = communicate(s, state, "fiji", digest(state), {
@@ -75,7 +75,7 @@ class StrategicDecisionBriefTest(unittest.TestCase):
         before = digest(state)
         for actor in ("shanter", "vanuatu"):
             packet = faction_packet(s, state, actor)
-            with patch("age_runtime.core.private_play.model_packet", return_value=packet) as routed:
+            with patch("strategic.runtime.private_play.model_packet", return_value=packet) as routed:
                 exchange = model_decision_brief({}, actor)
                 routed.assert_called_once_with({}, actor)
             self.assertEqual(exchange["packet"], packet)

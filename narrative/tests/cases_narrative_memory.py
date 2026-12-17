@@ -5,8 +5,8 @@ import unittest
 from contextlib import closing
 from pathlib import Path
 
-from age_runtime.mythos import mythos, narrative_memory
-from age_runtime.core.runner import save
+from narrative.runtime import mythos, narrative_memory
+from strategic.runtime.runner import save
 
 
 class NarrativeMemoryTests(unittest.TestCase):
@@ -190,7 +190,7 @@ class NarrativeMemoryTests(unittest.TestCase):
 
 
     def test_rendering_contract_is_private_and_survives_context_compaction(self):
-        from age_runtime.mythos import projections
+        from narrative.runtime import projections
         for sid in ("boothbay-integrated", "castine"):
             with self.subTest(scenario=sid):
                 state = mythos.initial(sid, 17)

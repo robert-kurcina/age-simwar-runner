@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 
 from age_runtime.core import dxd, dxd_progression
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 
 SID = "the-unflooded-dxd-trial"
 ROOT = Path(__file__).resolve().parents[2]

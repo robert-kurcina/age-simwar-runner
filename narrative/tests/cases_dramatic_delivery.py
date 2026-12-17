@@ -7,7 +7,7 @@ from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
 
-from age_runtime.mythos import creative_exchange as creative, dramatic_control as control, dramatic_hooks as hooks, mythos
+from narrative.runtime import creative_exchange as creative, dramatic_control as control, dramatic_hooks as hooks, mythos
 
 TABLE = '\n'.join(f'| U{i:02d} | source | local scope | danger | Event U{i:02d}. |' for i in range(1, 31))
 IDS = [f'U{i:02d}' for i in range(1, 31)]

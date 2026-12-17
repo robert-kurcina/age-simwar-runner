@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import creative_exchange, dramatic_control as control, dramatic_hooks, mythos
+from narrative.runtime import creative_exchange, dramatic_control as control, dramatic_hooks, mythos
 
 
 class NativeDramaticControlTests(unittest.TestCase):
@@ -94,7 +94,7 @@ class NativeDramaticControlTests(unittest.TestCase):
 
 
     def test_shared_scenario_pool_provisioning(self):
-        from age_runtime.mythos import dramatic_pools as pools
+        from narrative.runtime import dramatic_pools as pools
 
         sources = pools.load_sources(control.ROOT / "docs")
         for sid in pools.PROFILES:

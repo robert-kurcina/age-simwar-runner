@@ -1,7 +1,7 @@
 """Prospective authored Epic Adventure: scope, crossing, pacing and replay."""
 import json
 import unittest
-from age_runtime.mythos import admission, crucible, mythos, pacing, spatial
+from narrative.runtime import admission, crucible, mythos, pacing, spatial
 
 SID = "the-unflooded-dxd-trial"
 ORIGIN = "Rook Boardinghouse"
@@ -79,7 +79,7 @@ class UnfloodedTests(unittest.TestCase):
     def test_independent_npc_travel_during_pc_fear_and_incapacity(self):
         import copy
         from age_runtime.core import dxd_injury
-        from age_runtime.mythos import fear_behavior
+        from narrative.runtime import fear_behavior
         sid = "the-unflooded-dxd-selective"
         _, rules = mythos.load(sid)
         for mode in ("disordered", "coma", "both"):

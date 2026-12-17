@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import mythos, prime_pilot, prime_composition, prime_semantic_library, prime_library
+from narrative.runtime import mythos, prime_pilot, prime_composition, prime_semantic_library, prime_library
 
 
 class AuthoredSemanticPrimeTests(unittest.TestCase):

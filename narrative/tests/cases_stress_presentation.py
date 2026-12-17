@@ -3,7 +3,7 @@ import copy
 import unittest
 
 from age_runtime.core import dxd_conditions
-from age_runtime.mythos import mythos, projections
+from narrative.runtime import mythos, projections
 
 SID = "second-whistle-dxd-epistemic"
 

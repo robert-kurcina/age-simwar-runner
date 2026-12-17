@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 from datetime import datetime, timedelta
 
-from age_runtime.mythos import mythos, pc_leverage, drama_awards
+from narrative.runtime import mythos, pc_leverage, drama_awards
 
 
 class PCLeverageTests(unittest.TestCase):

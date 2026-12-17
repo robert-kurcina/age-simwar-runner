@@ -5,7 +5,7 @@ import hashlib
 import unittest
 
 from age_runtime.core.configuration_evidence import review_configuration
-from age_runtime.core.runner import digest
+from strategic.runtime.runner import digest
 
 
 class ConfigurationEvidenceTest(unittest.TestCase):

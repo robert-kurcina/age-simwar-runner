@@ -4,7 +4,7 @@ Not an adaptive playthrough. Fixed checks isolate the scenario's opening
 bindings and actual native Stress/physical readiness.
 """
 import unittest
-from age_runtime.mythos import admission, mythos, events
+from narrative.runtime import admission, mythos, events
 from age_runtime.core import dxd_conditions
 
 SID = "second-whistle-dxd-trial"

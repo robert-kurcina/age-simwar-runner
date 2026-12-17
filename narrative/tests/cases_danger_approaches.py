@@ -3,7 +3,7 @@ import copy
 import unittest
 from unittest.mock import patch
 
-from age_runtime.mythos import mythos, beats
+from narrative.runtime import mythos, beats
 
 
 class DangerApproachTests(unittest.TestCase):

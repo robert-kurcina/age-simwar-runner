@@ -1,8 +1,8 @@
 import copy
 import unittest
 from age_runtime.core.participants import bind_factions
-from age_runtime.core.runner import initialize, advance, verify_checkpoint
-from age_runtime.core.observations import observe
+from strategic.runtime.runner import initialize, advance, verify_checkpoint
+from strategic.runtime.observations import observe
 
 def scenario():
     return {"version": 1, "id": "relief", "turn_minutes": 60, "end_minute": 120,

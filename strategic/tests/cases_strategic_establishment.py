@@ -3,10 +3,10 @@ import json
 from pathlib import Path
 import unittest
 
-from age_runtime.core.runner import (initialize, establish_context, digest, verify_checkpoint,
+from strategic.runtime.runner import (initialize, establish_context, digest, verify_checkpoint,
                                      faction_packet, accept_faction_choice, advance)
-from age_runtime.core.observations import observe
-from age_runtime.core.institutional_memory import recall, reminder_index
+from strategic.runtime.observations import observe
+from strategic.runtime.institutional_memory import recall, reminder_index
 
 
 class StrategicEstablishmentTests(unittest.TestCase):

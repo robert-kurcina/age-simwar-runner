@@ -3,7 +3,7 @@ import json
 import unittest
 
 from age_runtime.core import dxd
-from age_runtime.mythos import crucible, mythos, npc_response
+from narrative.runtime import crucible, mythos, npc_response
 from unittest.mock import patch
 
 BASE = "boothbay-integrated-s36-dxd-crucible-xp"

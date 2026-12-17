@@ -1,5 +1,5 @@
 import unittest
-from age_runtime.mythos import mythos, npc_agency
+from narrative.runtime import mythos, npc_agency
 
 
 class AdaptiveAftermathTests(unittest.TestCase):

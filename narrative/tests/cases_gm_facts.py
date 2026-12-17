@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import mythos, narrative_memory, gm_facts
+from narrative.runtime import mythos, narrative_memory, gm_facts
 
 
 SID = "boothbay-integrated-s36"

@@ -3,8 +3,8 @@ import json
 import unittest
 from pathlib import Path
 
-from age_runtime.core.observations import observe
-from age_runtime.core.runner import (
+from strategic.runtime.observations import observe
+from strategic.runtime.runner import (
     initialize, advance, verify_checkpoint, digest, commit_decision,
     faction_packet, accept_faction_choice, negotiate,
 )

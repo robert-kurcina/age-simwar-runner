@@ -6,7 +6,7 @@ from pathlib import Path
 
 from age_runtime.core.scenario_profile import profile
 from age_runtime.core import dxd_character
-from age_runtime.mythos import (mythos, dramatic_pools, dramatic_control,
+from narrative.runtime import (mythos, dramatic_pools, dramatic_control,
                                 private_pacing, creative_exchange, pacing)
 
 FERTILE = "ram-island-fertile-dxd-private-pacing"

@@ -1,6 +1,6 @@
 """Contrasting scripted campaign outcomes; not independent LLM gameplay."""
 import unittest
-from age_runtime.core.runner import initialize, digest, verify_checkpoint
+from strategic.runtime.runner import initialize, digest, verify_checkpoint
 from tests.test_conflagration_drafts import load, choose, decide, finish
 
 

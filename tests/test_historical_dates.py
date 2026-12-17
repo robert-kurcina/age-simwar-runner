@@ -1,6 +1,6 @@
 import unittest
 from datetime import date, timedelta
-from age_runtime.core.source_compiler import checked_date
+from strategic.runtime.source_compiler import checked_date
 
 
 class HistoricalDateTests(unittest.TestCase):

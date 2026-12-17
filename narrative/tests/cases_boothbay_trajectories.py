@@ -1,7 +1,7 @@
 """Phase II causal rehearsal, not literary or independent-player acceptance."""
 import unittest
 
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 
 
 class BoothbayTrajectoryTests(unittest.TestCase):

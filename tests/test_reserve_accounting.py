@@ -1,7 +1,7 @@
 """Synthetic reserve-accounting integration; no historical calibration."""
 import copy
 import unittest
-from age_runtime.core import runner
+from strategic.runtime import runner
 
 
 def scenario():
@@ -89,8 +89,8 @@ class ReserveAccountingTests(unittest.TestCase):
             runner.verify_checkpoint(s, bad)
 
     def test_actor_local_brief_and_pending_warning(self):
-        from age_runtime.core.observations import observe
-        from age_runtime.core.decision_support import decision_brief
+        from strategic.runtime.observations import observe
+        from strategic.runtime.decision_support import decision_brief
         s = scenario()
         s["actors"]["other"] = {"label": "Other", "visible_keys": []}
         state = runner.initialize(s)

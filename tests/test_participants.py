@@ -93,7 +93,7 @@ class ParticipantTests(unittest.TestCase):
 
     def test_narrative_context_initialization_and_private_projection(self):
         from datetime import datetime
-        from age_runtime.mythos import mythos, projections
+        from narrative.runtime import mythos, projections
         for sid in ("boothbay", "castine", "ram-island"):
             with self.subTest(sid=sid):
                 story, rules = mythos.load(sid)

@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 
 
 class SealCandidateTests(unittest.TestCase):
@@ -55,7 +55,7 @@ class SealCandidateTests(unittest.TestCase):
 
 
     def test_float_and_optional_opposition_configuration(self):
-        from age_runtime.mythos import native_float, native_combat_magic, beats
+        from narrative.runtime import native_float, native_combat_magic, beats
         root = Path(__file__).resolve().parents[2] / "narrative/candidates"
         story = json.loads((root / "seal-story-candidate.json").read_text())["story_config"]
         rules = json.loads((root / "seal-rules-candidate.json").read_text())
@@ -75,7 +75,7 @@ class SealCandidateTests(unittest.TestCase):
 
 
     def test_context_reassessment_after_movement_and_dated_change(self):
-        from age_runtime.mythos import contextual_flags
+        from narrative.runtime import contextual_flags
         root = Path(__file__).resolve().parents[2] / "narrative/candidates"
         rules = json.loads((root / "seal-rules-candidate.json").read_text())
         contextual_flags.validate(rules)
@@ -92,7 +92,7 @@ class SealCandidateTests(unittest.TestCase):
 
 
     def test_integrated_item_chain_and_replay(self):
-        from age_runtime.mythos import establishment
+        from narrative.runtime import establishment
         root = Path(__file__).resolve().parents[2] / "narrative/candidates"
         story = json.loads((root / "seal-story-candidate.json").read_text())["story_config"]
         rules = json.loads((root / "seal-rules-candidate.json").read_text())
@@ -142,7 +142,7 @@ class SealCandidateTests(unittest.TestCase):
                 self.fail("No successful item acquisition in bounded deterministic seeds")
 
     def test_integrated_opposition_and_avoidance_replay(self):
-        from age_runtime.mythos import beats
+        from narrative.runtime import beats
         root = Path(__file__).resolve().parents[2] / "narrative/candidates"
         story = json.loads((root / "seal-story-candidate.json").read_text())["story_config"]
         rules = json.loads((root / "seal-rules-candidate.json").read_text())

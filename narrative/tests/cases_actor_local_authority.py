@@ -4,7 +4,7 @@ import json
 import unittest
 
 from age_runtime.core import dxd_conditions, dxd_injury
-from age_runtime.mythos import mythos, fear_behavior, epistemic, crucible
+from narrative.runtime import mythos, fear_behavior, epistemic, crucible
 
 SID = "boothbay-integrated-s36-dxd-crucible-xp"
 

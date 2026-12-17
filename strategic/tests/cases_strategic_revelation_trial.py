@@ -2,9 +2,9 @@ import json
 from pathlib import Path
 import unittest
 
-from age_runtime.interfaces.strategic_revelation_trial import Initiative, draw_wings, visible_basis, opening_for_trial
-from age_runtime.core.runner import initialize, establish_context, digest, verify_checkpoint
-from age_runtime.core.observations import observe
+from strategic.runtime.strategic_revelation_trial import Initiative, draw_wings, visible_basis, opening_for_trial
+from strategic.runtime.runner import initialize, establish_context, digest, verify_checkpoint
+from strategic.runtime.observations import observe
 
 
 class StrategicRevelationTrialTests(unittest.TestCase):

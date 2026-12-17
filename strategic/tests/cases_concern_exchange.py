@@ -4,11 +4,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from age_runtime.core import private_play as play, concern_exchange as concerns
-from age_runtime.core import referee_exchange as referee
-from age_runtime.core.draft_rehearsal import start_rehearsal
-from age_runtime.core.runner import digest
-from age_runtime.interfaces.local_model import resolve_matrix_local, propose_concern
+from strategic.runtime import private_play as play, concern_exchange as concerns
+from strategic.runtime import referee_exchange as referee
+from strategic.runtime.draft_rehearsal import start_rehearsal
+from strategic.runtime.runner import digest
+from strategic.runtime.local_model import resolve_matrix_local, propose_concern
 
 
 class ConcernExchangeTests(unittest.TestCase):
@@ -74,7 +74,7 @@ class ConcernExchangeTests(unittest.TestCase):
         answer = {"packet_id": cp["packet_id"], "assessment": "Conditional opportunity.",
                   "development": command}
         before = digest(first)
-        with patch("age_runtime.interfaces.local_model.complete_json", return_value=answer):
+        with patch("strategic.runtime.local_model.complete_json", return_value=answer):
             reviewed = propose_concern(first, self.prompts, "scripted")["review"]
         self.assertEqual(digest(first), before)
         staged = concerns.confirm(first, cp, answer, reviewed["approval_digest"])
@@ -123,7 +123,7 @@ class ConcernExchangeTests(unittest.TestCase):
         self.assertEqual(cp["contextual_direction"]["revision"], digest(self.session["state"]))
         answer = {"packet_id": cp["packet_id"], "assessment": "Quiet is appropriate.",
                   "development": None}
-        with patch("age_runtime.interfaces.local_model.complete_json", return_value=answer) as infer:
+        with patch("strategic.runtime.local_model.complete_json", return_value=answer) as infer:
             result = propose_concern(self.session, self.prompts, "scripted",
                                      contextual_direction=True)
         self.assertIn("contextual_direction", infer.call_args.args[0])

@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from age_runtime.mythos import mythos, epistemic, improvisation, npc_agency
+from narrative.runtime import mythos, epistemic, improvisation, npc_agency
 
 
 class SpecialistMetaplotTests(unittest.TestCase):

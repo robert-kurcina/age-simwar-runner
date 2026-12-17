@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from age_runtime.mythos import admission, events, mythos, pivoton_experience, crucible_drive
+from narrative.runtime import admission, events, mythos, pivoton_experience, crucible_drive
 from tests.test_demeanor_review import fact, review
 
 SID = "water-at-ediths-door"

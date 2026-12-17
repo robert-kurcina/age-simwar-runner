@@ -4,8 +4,8 @@ import unittest
 from pathlib import Path
 import json
 
-from age_runtime.core import runner
-from age_runtime.core.observations import observe
+from strategic.runtime import runner
+from strategic.runtime.observations import observe
 
 
 class NovelInterventionTests(unittest.TestCase):
@@ -115,7 +115,7 @@ class NovelInterventionTests(unittest.TestCase):
         self.assertEqual(final["values"]["patron_a_free"], 8)
 
     def test_guard_implication_exhaustive_on_bounded_integer_domain(self):
-        from age_runtime.core.novel_interventions import requirement_implies
+        from strategic.runtime.novel_interventions import requirement_implies
         bounds = {"minimum": -2, "maximum": 3}
         values = range(-2, 4)
         rules = [{"comparison": op, "threshold": n}

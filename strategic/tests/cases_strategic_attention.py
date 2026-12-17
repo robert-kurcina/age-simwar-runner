@@ -4,9 +4,9 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from age_runtime.core import runner, strategic_attention as attention
-from age_runtime.core.observations import observe
-from age_runtime.core.strategic_direction import state_only_staff_prompt
+from strategic.runtime import runner, strategic_attention as attention
+from strategic.runtime.observations import observe
+from strategic.runtime.strategic_direction import state_only_staff_prompt
 
 
 class StrategicAttentionTests(unittest.TestCase):

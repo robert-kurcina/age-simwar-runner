@@ -3,9 +3,9 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from age_runtime.core.private_play import inventory, perspectives, start, update, view, verify, briefing
-from age_runtime.core.runner import save, digest
-from age_runtime.core.player_requests import packet, prompt, validate_proposal, confirm
+from strategic.runtime.private_play import inventory, perspectives, start, update, view, verify, briefing
+from strategic.runtime.runner import save, digest
+from strategic.runtime.player_requests import packet, prompt, validate_proposal, confirm
 
 
 class PrivatePlayTest(unittest.TestCase):
@@ -68,7 +68,7 @@ class PrivatePlayTest(unittest.TestCase):
                     "actors": ["relief"], "known_from": "2000-01-01", "source": "Illustrative fixture"}]}
             save(path, catalog)
             session = start(path, "external-relief", "relief", owners)
-            from age_runtime.interfaces.visualization import snapshot, render
+            from strategic.runtime.visualization import snapshot, render
             self.assertEqual(snapshot(session)["map"]["locations"][0]["id"], "local")
             self.assertNotIn("actors", snapshot(session)["map"]["locations"][0])
             self.assertIn("Load interactive map", render(session))
@@ -90,7 +90,7 @@ class PrivatePlayTest(unittest.TestCase):
             from age_runtime.interfaces.image_map import projection as image_projection
             self.assertIsNone(image_projection({"header": {**session["header"], "actor": "other"}}, True))
             self.assertNotIn("Local <reference>", render(session))
-            from age_runtime.interfaces.browser_play import apply as browser_apply, page as browser_page, server as browser_server
+            from strategic.runtime.browser_play import apply as browser_apply, page as browser_page, server as browser_server
             from urllib.request import Request, urlopen
             from urllib.error import HTTPError
             from threading import Thread
@@ -136,7 +136,7 @@ class PrivatePlayTest(unittest.TestCase):
             self.assertEqual(opening["date"], "2000-01-01")
             self.assertNotIn("aid_packages", opening["reports"])
             self.assertNotIn("compiled", opening)
-            from age_runtime.interfaces.narrative import packet as narrative_packet, prompt as narrative_prompt, validate as validate_narrative
+            from strategic.runtime.narrative import packet as narrative_packet, prompt as narrative_prompt, validate as validate_narrative
             narrative = narrative_packet(session)
             unchanged = digest(session)
             self.assertNotIn("aid_packages", narrative["briefing"]["reports"])
@@ -192,7 +192,7 @@ class PrivatePlayTest(unittest.TestCase):
             self.assertEqual(restored["state"]["values"]["restoration_credits"], 0)
             self.assertTrue(view(restored)["complete"])
             # Interactive mode: choose scenario and actor, decline, confirm, save, resume.
-            from age_runtime.interfaces.interactive_play import run
+            from strategic.runtime.interactive_play import run
             interactive = root / "interactive.json"
             output = []
             commands = iter(["1", "1", "deliver_aid", "n", "deliver_aid", "y", "next", "quit"])
@@ -207,7 +207,7 @@ class PrivatePlayTest(unittest.TestCase):
             self.assertTrue(view(final)["complete"])
             self.assertTrue(any("Scenario complete" in line for line in output))
             # Reviewed hypothetical presets change resources and reporting, not canon.
-            from age_runtime.core.private_play import available_presets
+            from strategic.runtime.private_play import available_presets
             entry["presets"] = {"scarce": {"label": "Scarce resources / delayed reports",
                 "reason": "Illustrative stress case", "base_spec_digest": digest(spec),
                 "resources": {"aid_packages": 1},
@@ -223,7 +223,7 @@ class PrivatePlayTest(unittest.TestCase):
             variant = update(variant, "deliver_aid", 2)
             self.assertEqual(variant["state"]["values"]["households_assisted"], 10)
             self.assertEqual(briefing(variant)["reports"]["households_assisted"]["value"], 10)
-            from age_runtime.interfaces.visualization import snapshot, render
+            from strategic.runtime.visualization import snapshot, render
             before_visual = digest(variant)
             visual = snapshot(variant)
             self.assertEqual(len(visual["metrics"]), 1)
@@ -246,7 +246,7 @@ class PrivatePlayTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 start(path, "external-relief", "relief", owners, "scarce")
             # Independent human consent within a single authoritative shared checkpoint.
-            from age_runtime.core.private_play import switch_perspective
+            from strategic.runtime.private_play import switch_perspective
             agreement = copy.deepcopy(spec)
             a = agreement["scenario"]
             a.pop("community_assistance")

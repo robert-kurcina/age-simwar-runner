@@ -1,6 +1,6 @@
 """Regression coverage for terminal accounting ledger identifiers."""
 import unittest
-from age_runtime.core.terminal_debrief import campaign_evidence
+from strategic.runtime.terminal_debrief import campaign_evidence
 
 
 class TerminalLedgerTests(unittest.TestCase):

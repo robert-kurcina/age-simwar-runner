@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from age_runtime.core import dxd_injury
-from age_runtime.mythos import medical, mythos
+from narrative.runtime import medical, mythos
 
 SID = "the-unflooded-dxd-selective-medic"
 REQ = {"medical_treatment": {"npc": "iris", "fact": "fact:clinic_consent", "basis": "Actual accepted care."}}

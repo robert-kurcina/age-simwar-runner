@@ -1,6 +1,6 @@
 import unittest
 import copy
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 from age_runtime.core import dxd_character as c
 
 class DXDCharacterTests(unittest.TestCase):

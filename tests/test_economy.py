@@ -1,8 +1,8 @@
 import copy
 import unittest
-from age_runtime.core.economy import bottleneck
-from age_runtime.core.runner import initialize, advance, verify_checkpoint, submit_request
-from age_runtime.core.observations import observe
+from strategic.runtime.economy import bottleneck
+from strategic.runtime.runner import initialize, advance, verify_checkpoint, submit_request
+from strategic.runtime.observations import observe
 
 def fixture():
     return {"version": 1, "id": "civilian-project-fixture", "turn_minutes": 10080,
@@ -113,7 +113,7 @@ class EconomyTests(unittest.TestCase):
             initialize(s)
 
     def test_critical_decisions_are_advisory_and_replayable(self):
-        from age_runtime.core.runner import commit_decision, digest
+        from strategic.runtime.runner import commit_decision, digest
         s = fixture()
         s["events"], s["constraints"] = [], []
         s["game_length"] = "Short"

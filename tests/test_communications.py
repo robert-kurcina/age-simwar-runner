@@ -3,11 +3,11 @@ import json
 from pathlib import Path
 import unittest
 
-from age_runtime.core.runner import (
+from strategic.runtime.runner import (
     initialize, communicate, assess_proposition, digest, verify_checkpoint, faction_packet,
     accept_faction_choice, advance,
 )
-from age_runtime.core.observations import observe
+from strategic.runtime.observations import observe
 
 
 class CommunicationsTest(unittest.TestCase):
@@ -166,7 +166,7 @@ class CommunicationsTest(unittest.TestCase):
             verify_checkpoint(s, damaged)
 
     def test_directional_delivery_and_recall(self):
-        from age_runtime.core.institutional_memory import recall
+        from strategic.runtime.institutional_memory import recall
         s = json.loads((Path(__file__).resolve().parents[1] /
                         "scenarios/independent-funding-rehearsal.json").read_text())
         s["material_communications"] = True
@@ -220,7 +220,7 @@ class CommunicationsTest(unittest.TestCase):
                 initialize(s)
 
     def test_diplomatic_intention_history_and_private_revisions(self):
-        from age_runtime.core.institutional_memory import recall, reminder_index
+        from strategic.runtime.institutional_memory import recall, reminder_index
         s = json.loads((Path(__file__).resolve().parents[1] /
                         "scenarios/independent-funding-rehearsal.json").read_text())
         s["material_communications"] = True
@@ -272,8 +272,8 @@ class CommunicationsTest(unittest.TestCase):
             verify_checkpoint(s, damaged)
 
     def test_independent_diplomatic_records(self):
-        from age_runtime.core.runner import record_diplomacy
-        from age_runtime.core.institutional_memory import reminder_index
+        from strategic.runtime.runner import record_diplomacy
+        from strategic.runtime.institutional_memory import reminder_index
         s = json.loads((Path(__file__).resolve().parents[1] /
                         "scenarios/independent-funding-rehearsal.json").read_text())
         s.update(material_communications=True, diplomatic_history=True,
@@ -329,7 +329,7 @@ class CommunicationsTest(unittest.TestCase):
             verify_checkpoint(s, damaged)
 
     def test_relationship_assessment_tracks_actual_negotiation_status(self):
-        from age_runtime.core.runner import record_diplomacy, negotiate
+        from strategic.runtime.runner import record_diplomacy, negotiate
         s = json.loads((Path(__file__).resolve().parents[1] /
                         "scenarios/independent-funding-rehearsal.json").read_text())
         s.update(material_communications=True, diplomatic_history=True)

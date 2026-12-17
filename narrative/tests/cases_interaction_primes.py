@@ -5,7 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import interaction_primes as primes, mythos
+from narrative.runtime import interaction_primes as primes, mythos
 
 
 class InteractionPrimeTests(unittest.TestCase):

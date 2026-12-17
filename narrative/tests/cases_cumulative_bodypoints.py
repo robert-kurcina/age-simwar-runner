@@ -3,7 +3,7 @@ import copy
 import unittest
 
 from age_runtime.core import dxd_injury, dxd_hitpoints
-from age_runtime.mythos import mythos, npc_injury
+from narrative.runtime import mythos, npc_injury
 
 LEGACY = "boothbay-integrated-s36-extended"
 CURRENT = "boothbay-integrated-s36-dxd-cumulative"

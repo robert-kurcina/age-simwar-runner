@@ -1,7 +1,7 @@
 """Personal clocks stop for incapacitated actors; independent effects continue."""
 import unittest
 from age_runtime.core import dxd_injury
-from age_runtime.mythos import events
+from narrative.runtime import events
 
 
 class PersonalClockTests(unittest.TestCase):

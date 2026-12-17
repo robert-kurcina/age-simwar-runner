@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 from tools import masked_direction as md
 
 

@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import mythos, prime_pilot, prime_library as lib, prime_decks as decks
+from narrative.runtime import mythos, prime_pilot, prime_library as lib, prime_decks as decks
 
 
 class PrimeDeckTests(unittest.TestCase):

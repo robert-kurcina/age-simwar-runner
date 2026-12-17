@@ -3,13 +3,13 @@ import json
 from pathlib import Path
 import unittest
 
-from age_runtime.core.runner import (
+from strategic.runtime.runner import (
     initialize, advance, verify_checkpoint, faction_packet, accept_faction_choice,
     submit_request, validate,
 )
-from age_runtime.core.private_play import supported
-from age_runtime.core.negotiation import options
-from age_runtime.core.private_continuity import continuity_keys
+from strategic.runtime.private_play import supported
+from strategic.runtime.negotiation import options
+from strategic.runtime.private_continuity import continuity_keys
 
 
 class IndependentFundingTest(unittest.TestCase):

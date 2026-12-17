@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import mythos, role_history
+from narrative.runtime import mythos, role_history
 
 
 class RoleHistoryTests(unittest.TestCase):

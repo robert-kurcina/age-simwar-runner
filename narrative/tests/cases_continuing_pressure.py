@@ -1,7 +1,7 @@
 import copy
 import unittest
 from datetime import datetime, timedelta
-from age_runtime.mythos import mythos, continuing_pressure
+from narrative.runtime import mythos, continuing_pressure
 from tests.test_native_strain import prepare, request, SID
 
 

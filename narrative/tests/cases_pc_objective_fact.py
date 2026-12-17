@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import mythos, player_recap, narrative_memory
+from narrative.runtime import mythos, player_recap, narrative_memory
 
 
 class ObjectiveFactTests(unittest.TestCase):

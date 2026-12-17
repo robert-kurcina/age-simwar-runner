@@ -1,7 +1,7 @@
 import copy
 import unittest
 from age_runtime.core import dxd, dxd_character, dxd_conditions, dxd_zed
-from age_runtime.mythos import dice_allocation, mythos
+from narrative.runtime import dice_allocation, mythos
 
 class ZEDTests(unittest.TestCase):
     def setUp(self):

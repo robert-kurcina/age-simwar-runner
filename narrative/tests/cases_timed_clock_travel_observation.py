@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from age_runtime.mythos import admission, events, mythos
+from narrative.runtime import admission, events, mythos
 
 BASE = "boothbay-integrated-s36-dxd-crucible-xp"
 POLICY = {"timed_clock_observation_policy": "anchored_v1"}

@@ -1,7 +1,7 @@
 """Competing Communion interests, using the existing event and action contracts."""
 import unittest
 
-from age_runtime.mythos import events, fear_cascades, mythos, epistemic
+from narrative.runtime import events, fear_cascades, mythos, epistemic
 
 
 class CommunionResponseTests(unittest.TestCase):

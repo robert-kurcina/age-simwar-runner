@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import mythos, prime_bindings, prime_affordances
+from narrative.runtime import mythos, prime_bindings, prime_affordances
 
 
 class PrimeBindingTests(unittest.TestCase):

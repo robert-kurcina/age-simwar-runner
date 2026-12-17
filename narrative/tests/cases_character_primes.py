@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import character_primes as primes, creative_exchange as creative, mythos, drama_awards
+from narrative.runtime import character_primes as primes, creative_exchange as creative, mythos, drama_awards
 from tests.test_ad_hoc_hooks import opening, fact, request
 
 

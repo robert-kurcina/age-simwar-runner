@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from age_runtime.core import dxd_hitpoints
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 
 
 class TimeSkipTests(unittest.TestCase):

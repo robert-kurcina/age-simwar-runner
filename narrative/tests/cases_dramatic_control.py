@@ -7,7 +7,7 @@ from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
 
-from age_runtime.mythos import dramatic_control as control, mythos
+from narrative.runtime import dramatic_control as control, mythos
 
 TABLE = '\n'.join(f'| {pool}{i:02d} | H01.01 | local scope | danger | Event {pool}{i:02d}. |'
                   for pool in ('U', 'W') for i in range(1, 31))

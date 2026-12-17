@@ -4,8 +4,8 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from age_runtime.core import runner, faction_deliberation as fd
-from age_runtime.core.observations import observe
+from strategic.runtime import runner, faction_deliberation as fd
+from strategic.runtime.observations import observe
 
 
 class FactionDeliberationTests(unittest.TestCase):
@@ -59,7 +59,7 @@ class FactionDeliberationTests(unittest.TestCase):
             delivered.append(actor)
             return self.choice(data, "PRIVATE_PLAN_" + actor)
 
-        with patch("age_runtime.interfaces.local_model.complete_json", side_effect=infer) as call:
+        with patch("strategic.runtime.local_model.complete_json", side_effect=infer) as call:
             trace = fd.collect_local(self.s, self.state, self.actors, player_actor="maris",
                                      player_response=human, model="test")
         self.assertEqual(call.call_count, 3)
@@ -67,7 +67,7 @@ class FactionDeliberationTests(unittest.TestCase):
         self.assertEqual(trace["responses"]["maris"], human)
         self.assertEqual(runner.digest(self.state), before)
         self.assertIn("PRIVATE_PLAN_league", trace["gm_prompt"])
-        with patch("age_runtime.interfaces.local_model.complete_json") as call:
+        with patch("strategic.runtime.local_model.complete_json") as call:
             with self.assertRaises(ValueError):
                 fd.collect_local(self.s, self.state, self.actors, player_actor="maris",
                                  player_response=None, model="test")
@@ -139,7 +139,7 @@ class FactionDeliberationTests(unittest.TestCase):
     def test_inference_failure_and_terminal(self):
         before = runner.digest(self.state)
         human = self.choice(fd.actor_packet(self.s, self.state, "maris"))
-        with patch("age_runtime.interfaces.local_model.complete_json",
+        with patch("strategic.runtime.local_model.complete_json",
                    side_effect=TimeoutError("synthetic")):
             with self.assertRaises(TimeoutError):
                 fd.collect_local(self.s, self.state, self.actors, player_actor="maris",

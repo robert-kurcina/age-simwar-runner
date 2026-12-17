@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos.projections import rendering_contract
+from narrative.runtime.projections import rendering_contract
 
 
 class FearHorrorAffordanceTests(unittest.TestCase):

@@ -2,8 +2,8 @@ import copy
 import json
 import unittest
 from pathlib import Path
-from age_runtime.core.runner import initialize, advance, verify_checkpoint
-from age_runtime.core.observations import observe
+from strategic.runtime.runner import initialize, advance, verify_checkpoint
+from strategic.runtime.observations import observe
 
 class DependentEventsTests(unittest.TestCase):
     def setUp(self):

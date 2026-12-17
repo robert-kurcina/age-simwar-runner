@@ -1,7 +1,7 @@
 """Bounded actual-profile fidelity: assignments, scoped access and composed coverage."""
 import unittest
 
-from age_runtime.mythos import (crucible, mythos, prime_composition, prime_host,
+from narrative.runtime import (crucible, mythos, prime_composition, prime_host,
     prime_pilot, prime_sarnalen, prime_semantic_library)
 
 

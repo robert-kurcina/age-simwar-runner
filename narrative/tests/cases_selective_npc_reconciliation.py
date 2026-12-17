@@ -5,7 +5,7 @@ import unittest
 from datetime import datetime, timedelta
 
 from age_runtime.core import dxd_conditions
-from age_runtime.mythos import crucible, mythos, npc_time
+from narrative.runtime import crucible, mythos, npc_time
 
 SID = "the-unflooded-dxd-selective"
 LEGACY = "the-unflooded-dxd-trial"

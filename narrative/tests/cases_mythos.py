@@ -1,8 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
-import age_runtime.mythos.game as game
-import age_runtime.mythos.mythos as mythos
+import narrative.runtime.game as game
+import narrative.runtime.mythos as mythos
 
 class MythosTrialTests(unittest.TestCase):
     def test_catalog(self):
@@ -606,7 +606,7 @@ class MythosTrialTests(unittest.TestCase):
         mythos.verify(s)
 
     def test_spatial_window_and_terrain_cost(self):
-        from age_runtime.mythos import spatial
+        from narrative.runtime import spatial
         _, rules = mythos.load("boothbay")
         cfg = rules["spatial"]
         docks, cave = "Harbor Docks", "Devil's Throat Sea Caves"
@@ -713,7 +713,7 @@ class MythosTrialTests(unittest.TestCase):
         mythos.verify(s)
 
     def test_supported_spotlight_budgets(self):
-        from age_runtime.mythos import pacing
+        from narrative.runtime import pacing
         _, rules = mythos.load("boothbay")
         for target in (6, 12, 24, 36):
             self.assertEqual(pacing.initial({"target_spotlights": target}, rules["scene"], rules["start_location"])["target"], target)
@@ -814,7 +814,7 @@ class MythosTrialTests(unittest.TestCase):
             self.fail("No forced sleep case")
 
     def test_named_clocks_and_warning_progress(self):
-        from age_runtime.mythos import events
+        from narrative.runtime import events
         s = mythos.initial("boothbay", 42)
         _, rules = mythos.load("boothbay")
         self.assertEqual(events.projection(s, rules)["clocks"], [])
@@ -832,7 +832,7 @@ class MythosTrialTests(unittest.TestCase):
         self.assertEqual(len(s["narrative_events"]["ledger"]), before)
 
     def test_action_clock_eligibility_uses_shared_pre_mark_snapshot(self):
-        from age_runtime.mythos import events
+        from narrative.runtime import events
         _, rules = mythos.load("boothbay")
         trigger = {"action": "observe", "marks": 1}
         first = {"name": "First", "source": "test", "segments": 1,
@@ -857,7 +857,7 @@ class MythosTrialTests(unittest.TestCase):
                 self.assertIn("second_done", state["flags"])
 
     def test_encounter_scope_and_dice(self):
-        from age_runtime.mythos import events
+        from narrative.runtime import events
         _, rules = mythos.load("boothbay")
         for seed in range(100):
             s = mythos.initial("boothbay", seed)
@@ -993,7 +993,7 @@ class MythosTrialTests(unittest.TestCase):
         mythos.verify(elapsed)
 
     def test_social_epistemic_hypotheses_revisions_and_reparation(self):
-        from age_runtime.mythos import epistemic
+        from narrative.runtime import epistemic
         s = mythos.step(mythos.initial("boothbay", 42), "move:Harbor Diner")
         def say(s, speaker, claim, **extra):
             return mythos.dialogue_step(s, {"npc": "eleanor", "speaker": speaker,
@@ -1035,7 +1035,7 @@ class MythosTrialTests(unittest.TestCase):
         mythos.verify(s)
 
     def test_npc_agency_competing_objectives_and_independent_examination(self):
-        from age_runtime.mythos import npc_agency
+        from narrative.runtime import npc_agency
         from age_runtime.core import dxd
         s = mythos.step(mythos.initial("boothbay", 42), "move:Harbor Diner")
         s = mythos.dialogue_step(s, {"npc": "eleanor", "speaker": "pc",
@@ -1073,7 +1073,7 @@ class MythosTrialTests(unittest.TestCase):
 
     def test_npc_testimony_is_private_received_claim_not_direct_observation(self):
         import copy
-        from age_runtime.mythos import epistemic
+        from narrative.runtime import epistemic
         s = mythos.step(mythos.initial("boothbay", 42), "move:Harbor Diner")
         s = mythos.dialogue_step(s, {"npc": "eleanor", "speaker": "pc",
             "claim": "I am looking for your brother.", "stance": "unstated", "intent": "unstated"})
@@ -1342,7 +1342,7 @@ class MythosTrialTests(unittest.TestCase):
         self.assertIn("routine:meal2", {c["id"] for c in cues})
         self.assertNotIn("He often eats at the diner.", str(cues))
         self.assertNotIn("basis", cues[0])
-        from age_runtime.mythos import reminders
+        from narrative.runtime import reminders
         self.assertNotIn("elias", reminders.projection(s, {"elias"}))
         before = copy.deepcopy(s)
         reminders.projection(s, {"eleanor"})
@@ -2319,7 +2319,7 @@ class MythosTrialTests(unittest.TestCase):
             self.assertEqual(seen, {True, False}, action_id)
 
     def test_warning_reconsideration_requires_new_evidence(self):
-        from age_runtime.mythos import continuity
+        from narrative.runtime import continuity
         _, rules = mythos.load("boothbay")
         first = next(a for a in rules["actions"] if a["id"] == "warn_eleanor")
         alternate = next(a for a in rules["actions"] if a["id"] == "warn_from_ecology")
@@ -2512,7 +2512,7 @@ class MythosTrialTests(unittest.TestCase):
         mythos.verify(finished)
 
     def test_preparation_is_scoped_to_success_location_and_evidence(self):
-        from age_runtime.mythos import proposals
+        from narrative.runtime import proposals
         _, rules = mythos.load("boothbay")
         report = next(a for a in rules["actions"] if a["id"] == "report")
         s = mythos.initial("boothbay", 42)
@@ -2538,7 +2538,7 @@ class MythosTrialTests(unittest.TestCase):
         mythos.verify(s)
 
     def test_danger_beat_is_local_and_replayable(self):
-        from age_runtime.mythos import beats
+        from narrative.runtime import beats
         s = mythos.initial("boothbay", 42)
         _, rules = mythos.load("boothbay")
         req = {"action": "beat:inlet_withdrawal", "approach": "careful_footing",
@@ -2568,7 +2568,7 @@ class MythosTrialTests(unittest.TestCase):
         mythos.verify(after)
 
     def test_continuity_carrier_loss_and_independent_route(self):
-        from age_runtime.mythos import continuity
+        from narrative.runtime import continuity
         s = mythos.initial("boothbay", 42)
         _, rules = mythos.load("boothbay")
         self.assertNotIn("narrative_functions", mythos.view(s))
@@ -2596,7 +2596,7 @@ class MythosTrialTests(unittest.TestCase):
         self.assertTrue(any(a["id"] == "inspect_inlet_pattern" for a in mythos.options(s, rules)))
 
     def test_continuity_preserves_established_evidence(self):
-        from age_runtime.mythos import continuity
+        from narrative.runtime import continuity
         s = mythos.initial("boothbay", 42)
         _, rules = mythos.load("boothbay")
         s["flags"].extend(["journal", "tide_clue", "elias_isolated"])
@@ -2697,7 +2697,7 @@ class MythosTrialTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mythos.step(s, request["action"], request)
         self.assertEqual(mythos.digest(s), before)
-        from age_runtime.mythos import nominations
+        from narrative.runtime import nominations
         _, rules = mythos.load("boothbay")
         a = {"id": "read_journal", "test": {"attribute": "KNO", "skill": "Investigate"}}
         n = {"skills": ["Reasoning"], "traits": [], "basis": "Interpret the recorded evidence."}
@@ -2810,7 +2810,7 @@ class MythosTrialTests(unittest.TestCase):
         self.assertEqual(ec.effective_demeanor(s, "burroughs"), -2)
 
     def test_automatic_character_emphasis(self):
-        from age_runtime.mythos import hooks
+        from narrative.runtime import hooks
         s = mythos.initial("boothbay", 42)
         _, rules = mythos.load("boothbay")
         a = next(a for a in rules["actions"] if a["id"] == "speak_burroughs")
@@ -2832,7 +2832,7 @@ class MythosTrialTests(unittest.TestCase):
             hooks.split({"hook": {"id": "invented"}})
 
     def test_disability_emphasis_single_award(self):
-        from age_runtime.mythos import hooks
+        from narrative.runtime import hooks
         s = mythos.initial("boothbay", 42)
         test = {"contextual": [{"name": "[Emotional > Event: War]", "penalty": 1, "dm": 0},
                                {"name": "[Addict > Drunkard]", "penalty": 1, "dm": 0}]}
@@ -2842,7 +2842,7 @@ class MythosTrialTests(unittest.TestCase):
         self.assertEqual(len(s["dxd"]["emphasis_awards"]), 1)
 
     def test_persistent_circumstance_replaces_hook(self):
-        from age_runtime.mythos import hooks
+        from narrative.runtime import hooks
         s = mythos.initial("boothbay", 42)
         _, rules = mythos.load("boothbay")
         a = next(a for a in rules["actions"] if a["id"] == "speak_burroughs")

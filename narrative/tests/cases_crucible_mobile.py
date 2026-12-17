@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 
-from age_runtime.mythos import crucible, mythos
+from narrative.runtime import crucible, mythos
 
 BASE = "boothbay-integrated-s36-dxd-crucible"
 SID = BASE + "-mobile"

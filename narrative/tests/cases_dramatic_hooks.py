@@ -2,7 +2,7 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
-from age_runtime.mythos import dramatic_hooks as hooks
+from narrative.runtime import dramatic_hooks as hooks
 
 
 TABLE = '\n'.join(f'| {pool}{i:02d} | H01.01 | local scope | danger | Event {pool}{i:02d}. |'

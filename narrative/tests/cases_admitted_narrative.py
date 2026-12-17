@@ -3,7 +3,7 @@ import copy
 import json
 import unittest
 from pathlib import Path
-from age_runtime.mythos import mythos, game
+from narrative.runtime import mythos, game
 from age_runtime.core.scenario_profile import profile
 
 

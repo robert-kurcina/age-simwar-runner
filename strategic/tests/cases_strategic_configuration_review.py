@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 import unittest
 
-from age_runtime.core.strategic_configuration_review import audit
-from age_runtime.core.runner import digest
+from strategic.runtime.strategic_configuration_review import audit
+from strategic.runtime.runner import digest
 
 
 class StrategicConfigurationReviewTests(unittest.TestCase):

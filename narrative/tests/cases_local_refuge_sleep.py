@@ -1,7 +1,7 @@
 """Actual alternate lodging, without new state or Safety authority."""
 import copy
 import unittest
-from age_runtime.mythos import mythos, fear_behavior
+from narrative.runtime import mythos, fear_behavior
 
 SID = "those-we-trust-dxd-trial"
 

@@ -3,7 +3,7 @@ import copy
 import unittest
 
 from age_runtime.core import dxd_hitpoints, dxd_injury
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 from tests.test_last_dry_road_native_physical import crossing, local_fact
 
 # Legacy ID, HP capacity, Bodypoint capacity, crossing failure seed,

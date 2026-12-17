@@ -4,9 +4,9 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from age_runtime.core import private_play as play
-from age_runtime.core.draft_rehearsal import start_rehearsal
-from age_runtime.core.runner import digest
+from strategic.runtime import private_play as play
+from strategic.runtime.draft_rehearsal import start_rehearsal
+from strategic.runtime.runner import digest
 
 
 class IndirectAgencyTests(unittest.TestCase):

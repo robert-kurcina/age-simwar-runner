@@ -3,7 +3,7 @@ import copy
 import unittest
 from datetime import datetime, timedelta
 from age_runtime.core import dxd_conditions
-from age_runtime.mythos import mythos, native_adjudication
+from narrative.runtime import mythos, native_adjudication
 
 SID = "boothbay-integrated-s36-dxd-cumulative"
 

@@ -4,8 +4,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from age_runtime.interfaces import strategic_agent_pilot as pilot
-from age_runtime.core import runner
+from strategic.runtime import strategic_agent_pilot as pilot
+from strategic.runtime import runner
 
 
 class StrategicAgentPilotTests(unittest.TestCase):

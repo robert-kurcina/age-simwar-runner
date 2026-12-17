@@ -4,7 +4,7 @@ import copy
 import unittest
 from datetime import datetime
 
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 
 
 class TimeSkipBoundaryQualification(unittest.TestCase):

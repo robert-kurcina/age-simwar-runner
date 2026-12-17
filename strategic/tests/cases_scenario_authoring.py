@@ -4,7 +4,7 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 
-from age_runtime.core.scenario_authoring import review_candidate
+from strategic.runtime.scenario_authoring import review_candidate
 
 ROOT = Path(__file__).resolve().parents[2] / "strategic/scenarios/sh44ser/conflagration"
 

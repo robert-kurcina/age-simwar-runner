@@ -1,7 +1,7 @@
 """Core #242 prospective Narrative implementation, not a gameplay transcript."""
 import copy
 import unittest
-from age_runtime.mythos import mythos, epistemic_shock, adventure_xp
+from narrative.runtime import mythos, epistemic_shock, adventure_xp
 
 SID = "second-whistle-dxd-epistemic"
 LEGACY = "second-whistle-dxd-trial"

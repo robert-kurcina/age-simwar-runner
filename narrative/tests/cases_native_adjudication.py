@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 from age_runtime.core import dxd, dxd_injury
 
 

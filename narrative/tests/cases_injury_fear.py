@@ -2,7 +2,7 @@
 import copy
 import unittest
 from unittest.mock import patch
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 from age_runtime.core import dxd_injury
 
 

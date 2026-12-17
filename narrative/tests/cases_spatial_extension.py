@@ -6,8 +6,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from age_runtime.mythos import mythos, spatial_extension, gm_facts, narrative_memory
-from age_runtime.mythos.role_history import RoleHistory
+from narrative.runtime import mythos, spatial_extension, gm_facts, narrative_memory
+from narrative.runtime.role_history import RoleHistory
 
 
 def fixture(state, known_by=None):

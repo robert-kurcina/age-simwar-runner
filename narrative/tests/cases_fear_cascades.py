@@ -1,5 +1,5 @@
 import unittest
-from age_runtime.mythos import events, fear_cascades
+from narrative.runtime import events, fear_cascades
 
 
 class FearCascadeTests(unittest.TestCase):

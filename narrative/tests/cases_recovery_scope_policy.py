@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from age_runtime.core import opportunity_latitude as latitude
-from age_runtime.mythos import admission, mythos, projections
+from narrative.runtime import admission, mythos, projections
 
 
 class RecoveryScopeTests(unittest.TestCase):

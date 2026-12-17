@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.core.runner import save
-from age_runtime.mythos import gm_facts, mythos, narrative_memory
+from strategic.runtime.runner import save
+from narrative.runtime import gm_facts, mythos, narrative_memory
 
 
 class CompactFactFidelityTests(unittest.TestCase):

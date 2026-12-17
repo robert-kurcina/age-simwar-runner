@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos import mythos, npc_agency, dramatic_direction
+from narrative.runtime import mythos, npc_agency, dramatic_direction
 from age_runtime.core import dxd_conditions, dxd_injury
 
 

@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from age_runtime.mythos import admission, mythos, pattern_admission
+from narrative.runtime import admission, mythos, pattern_admission
 from tests.test_last_dry_road_native_physical import crossing, local_fact
 from tests.test_portable_physical_profiles import PROFILES
 
@@ -123,7 +123,7 @@ class NativeAdmissionBaselineTests(unittest.TestCase):
             self.assertGreater(state['last_result']['fall']['bodypoint_loss'], 0)
             self.assertGreater(state['dxd']['injury']['injury'], 0)
             mythos.verify(state)
-        code = ("import sys; from age_runtime.mythos import mythos; "
+        code = ("import sys; from narrative.runtime import mythos; "
                 "mythos._load_catalog=lambda *a: (_ for _ in ()).throw(AssertionError('catalog drift')); "
                 "mythos.verify(mythos.initial(sys.argv[1],42))")
         subprocess.run([sys.executable, '-c', code, sid], cwd=ROOT, check=True)

@@ -2,10 +2,10 @@ import json
 from pathlib import Path
 import unittest
 
-from age_runtime.core import private_play as play, concern_exchange
-from age_runtime.core.draft_rehearsal import start_rehearsal
-from age_runtime.core.runner import digest
-from age_runtime.interfaces.strategic_trial import paired, run_branch
+from strategic.runtime import private_play as play, concern_exchange
+from strategic.runtime.draft_rehearsal import start_rehearsal
+from strategic.runtime.runner import digest
+from strategic.runtime.strategic_trial import paired, run_branch
 
 
 class StrategicTrialTests(unittest.TestCase):
@@ -57,7 +57,7 @@ class StrategicTrialTests(unittest.TestCase):
         self.assertEqual(digest(self.opening), before)
 
     def test_player_diplomacy_and_combined_consent(self):
-        from age_runtime.core import referee_exchange
+        from strategic.runtime import referee_exchange
         command = {"kind": "propose", "id": "trial-conference",
                    "recipient": "assembly", "permission": "conference_access",
                    "due_minute": 100800}
@@ -88,7 +88,7 @@ class StrategicTrialTests(unittest.TestCase):
             return play.update(session, turns=1)
 
         def consent(session, decision, review, model, base):
-            from age_runtime.interfaces.strategic_trial import player_packet
+            from strategic.runtime.strategic_trial import player_packet
             packet = player_packet(session)
             self.assertNotIn("assembly_available", packet["reports"])
             self.assertEqual(review["orders"], ["prepare_conference"])
@@ -115,7 +115,7 @@ class StrategicTrialTests(unittest.TestCase):
         self.assertEqual(diplomacy["final_checkpoint"]["state"]["values"]["council_conference"], 0)
 
     def test_unresolved_combined_intent_and_invalid_authority(self):
-        from age_runtime.core import referee_exchange
+        from strategic.runtime import referee_exchange
         command = {"kind": "propose", "id": "trial-conference", "recipient": "assembly",
                    "permission": "conference_access", "due_minute": 100800}
         decision = {"intent": "Do something unsupported", "negotiation": command}

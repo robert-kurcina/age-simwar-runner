@@ -3,12 +3,12 @@ import json
 from pathlib import Path
 import unittest
 
-from age_runtime.core.runner import (
+from strategic.runtime.runner import (
     initialize, advance, submit_request, faction_packet, accept_faction_choice,
     verify_checkpoint, validate,
 )
-from age_runtime.core.observations import observe
-from age_runtime.core.private_play import supported, eligible_perspectives
+from strategic.runtime.observations import observe
+from strategic.runtime.private_play import supported, eligible_perspectives
 
 
 class InstitutionalConsentTest(unittest.TestCase):

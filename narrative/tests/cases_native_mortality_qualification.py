@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from age_runtime.core import dxd_injury
-from age_runtime.mythos import beats, mythos
+from narrative.runtime import beats, mythos
 
 
 class NativeMortalityQualification(unittest.TestCase):

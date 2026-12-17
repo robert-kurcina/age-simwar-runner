@@ -3,10 +3,10 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 
-from age_runtime.core.draft_rehearsal import start_rehearsal
-from age_runtime.core.player_requests import planning_packet, planning_prompt, validate_plan
-from age_runtime.core.private_play import record_decision
-from age_runtime.core.runner import digest
+from strategic.runtime.draft_rehearsal import start_rehearsal
+from strategic.runtime.player_requests import planning_packet, planning_prompt, validate_plan
+from strategic.runtime.private_play import record_decision
+from strategic.runtime.runner import digest
 
 ROOT = Path(__file__).resolve().parents[2] / "strategic/scenarios/sh44ser/conflagration/inventory.json"
 SID = "mainlander-ingress-regional-draft"
@@ -60,7 +60,7 @@ class StrategicPlanningTest(unittest.TestCase):
 
 
     def test_early_assistance_vs_refusal_full_rehearsal(self):
-        from age_runtime.core.private_play import (
+        from strategic.runtime.private_play import (
             decision_brief, model_packet, model_choice, pending_factions, update, verify,
         )
 

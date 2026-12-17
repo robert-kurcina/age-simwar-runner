@@ -7,7 +7,7 @@ from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
 
-from age_runtime.mythos import private_pacing as pacing, mythos
+from narrative.runtime import private_pacing as pacing, mythos
 
 
 class PrivatePacingTests(unittest.TestCase):

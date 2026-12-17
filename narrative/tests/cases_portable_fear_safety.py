@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos import admission, fear_behavior, mythos
+from narrative.runtime import admission, fear_behavior, mythos
 from tests.test_boothbay_immediate_fear import fact, adjudicate
 
 

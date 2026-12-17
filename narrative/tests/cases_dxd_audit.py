@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from age_runtime.mythos import dxd_audit as audit
+from narrative.runtime import dxd_audit as audit
 
 PINS = {'core': 'a' * 40, 'scenario': 'b' * 40}
 

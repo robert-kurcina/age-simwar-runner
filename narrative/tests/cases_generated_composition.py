@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from age_runtime.mythos import admission, mythos
+from narrative.runtime import admission, mythos
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -98,7 +98,7 @@ class GeneratedCompositionTests(unittest.TestCase):
         path = self.root / "session.json"
         public = mythos.start(self.sid, path, 42)
         public = mythos.act(path, "wait:10", public["revision"])
-        code = ("from pathlib import Path; from age_runtime.mythos import mythos; "
+        code = ("from pathlib import Path; from narrative.runtime import mythos; "
                 "import sys; p=Path(sys.argv[1]); "
                 "mythos._load_catalog=lambda *a: (_ for _ in ()).throw(AssertionError('catalog drift')); "
                 "v=mythos.inspect(p); mythos.act(p, 'gen_inspect_platform', v['revision']); "

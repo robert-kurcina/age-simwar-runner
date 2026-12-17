@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos import admission, events, mythos
+from narrative.runtime import admission, events, mythos
 
 
 PROFILES = (

@@ -2,7 +2,7 @@
 import copy
 import unittest
 from age_runtime.core import dxd_conditions, dxd_morale
-from age_runtime.mythos import mythos, fear_behavior
+from narrative.runtime import mythos, fear_behavior
 
 SID = "boothbay-integrated-s36-dxd-fear"
 BASE = "boothbay-integrated-s36-dxd-responsive"

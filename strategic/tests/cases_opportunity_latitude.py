@@ -4,9 +4,9 @@ from copy import deepcopy
 from pathlib import Path
 
 from age_runtime.core import opportunity_latitude as latitude
-from age_runtime.core.draft_rehearsal import start_rehearsal
-from age_runtime.core.private_play import verify, briefing, decision_brief
-from age_runtime.core.runner import digest
+from strategic.runtime.draft_rehearsal import start_rehearsal
+from strategic.runtime.private_play import verify, briefing, decision_brief
+from strategic.runtime.runner import digest
 
 ROOT = Path(__file__).resolve().parents[2] / "strategic/scenarios/sh44ser/conflagration/inventory.json"
 SID = "mainlander-ingress-regional-draft"
@@ -57,8 +57,8 @@ class OpportunityLatitudeTest(unittest.TestCase):
 
 
     def test_recovery_assessment_actor_local_and_neutral(self):
-        from age_runtime.core.private_play import pending_factions, model_packet, model_choice, update
-        from age_runtime.core.private_play import record_decision
+        from strategic.runtime.private_play import pending_factions, model_packet, model_choice, update
+        from strategic.runtime.private_play import record_decision
         session = start_rehearsal(ROOT, SID, "fiji")
         initial = digest(session)
         opening = decision_brief(session)["recovery_assessment"]
@@ -121,7 +121,7 @@ class OpportunityLatitudeTest(unittest.TestCase):
         self.assertEqual(terminal["reserve"]["status"], "unconfirmed")
 
     def test_actual_goal_failure_does_not_end_session(self):
-        from age_runtime.core.private_play import pending_factions, model_packet, model_choice, update
+        from strategic.runtime.private_play import pending_factions, model_packet, model_choice, update
         session = start_rehearsal(ROOT, SID, "fiji")
         for _ in range(2):
             for actor in pending_factions(session):
@@ -138,7 +138,7 @@ class OpportunityLatitudeTest(unittest.TestCase):
 
 
     def test_institutional_deadline_and_dependent_objective(self):
-        from age_runtime.core.private_play import pending_factions, model_packet, model_choice, update
+        from strategic.runtime.private_play import pending_factions, model_packet, model_choice, update
         sid = "purge-institutional-draft"
         session = start_rehearsal(ROOT, sid, "fiji")
         opening = decision_brief(session)
@@ -157,7 +157,7 @@ class OpportunityLatitudeTest(unittest.TestCase):
         self.assertFalse(brief["recovery_assessment"]["terminal_failure_established"])
         self.assertEqual(digest(session), before)
         # A different signatory has a separate, still attainable relief objective.
-        from age_runtime.core.observations import observe
+        from strategic.runtime.observations import observe
         scenario = session["header"]["compiled"]["scenario"]
         other = observe(scenario, session["state"], "vanuatu")
         self.assertEqual(other["objective_outcomes"]["local_relief"]["status"], "open")

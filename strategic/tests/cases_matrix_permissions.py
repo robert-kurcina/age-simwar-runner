@@ -4,8 +4,8 @@ import json
 import unittest
 from pathlib import Path
 
-from age_runtime.core import runner, negotiation
-from age_runtime.core.observations import observe
+from strategic.runtime import runner, negotiation
+from strategic.runtime.observations import observe
 
 
 class MatrixPermissionTests(unittest.TestCase):

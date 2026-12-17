@@ -1,6 +1,6 @@
 # Repository organization — staged migration
 
-Status: R0–R4 qualified; R5a–R5c qualified (#948 merged and all gates passed); R5d consolidated architecture candidate; R6 consumer/compatibility closure remains open. Structural maintenance only; no gameplay or research-priority changes.
+Status: R0–R4 qualified; R5 qualified (#949 merged and all gates passed); R6a1 qualified (#950 merged and all gates passed); R6a2 candidate; R6b/c compatibility and closure remain open. Structural maintenance only; no gameplay or research-priority changes.
 
 ## Current problem
 
@@ -259,3 +259,7 @@ PR #948 merged at `ea5122593df662a997276d78971ac46725b8cd25`; all three gates pa
 ### R6a1 canonical audit consumers
 
 PR #949 merged at `53c8e1e9abb37bcae1ba8b5eafe693b8274bef67`; all three gates passed. R5 qualified. [R6a1 record](migration/r6a1-canonical-audit-consumers.md): switch both active source/scenario auditors to canonical imports, preserve shared profile, add permanent audit-consumer and frozen report checks. No runtime/test changes. Candidate CI required. Next migrate ordinary regression consumers, preserving explicit compatibility witnesses.
+
+### R6a2 regression consumer migration
+
+PR #950 merged at `f37098ef5719fcfff10c33b98b21de5df85429ea`; all three gates passed. [R6a2 record](migration/r6a2-canonical-regression-consumers.md): migrate 223 ordinary regression consumers to canonical runtime imports, preserve explicit compatibility witnesses and complete discovery. No runtime or source changes. Candidate CI required; next R6b compatibility/guard disposition, then R6c closure.

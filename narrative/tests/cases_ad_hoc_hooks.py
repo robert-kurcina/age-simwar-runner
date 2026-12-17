@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos import mythos, hooks, pacing, drama_awards
+from narrative.runtime import mythos, hooks, pacing, drama_awards
 
 SID = "seal-beneath-city-dxd-hook-qualification"
 OLD = "seal-beneath-city-dxd-session-qualification"
