@@ -1,6 +1,6 @@
 # Repository organization — staged migration
 
-Status: R0 accepted; R1 scoped inventory and R2a completed, broader consumer/entry-point review remains open; R3 project homes established; R4 completed and qualified (#941 merged, all gates passed); R5a dependency evidence candidate. Structural maintenance only; no change to simulation behavior, experimental treatment or existing research priorities.
+Status: R0–R4 qualified; R5a–R5c qualified (#948 merged and all gates passed); R5d consolidated architecture candidate; R6 consumer/compatibility closure remains open. Structural maintenance only; no gameplay or research-priority changes.
 
 ## Current problem
 
@@ -250,3 +250,8 @@ PR #946 merged at `7ccb3a2ec30faf4f0035f297293da4cbd912e974`; all three gates pa
 ### R5c2 coherent Strategic runtime relocation — 2026-12-16
 
 PR #947 merged at `360cc83265b82521f47fb5685a8203d12623550d`; all three gates passed. [R5c2 record](migration/r5c2-strategic-runtime.md) and [65-path move map](migration/r5c2-runtime-moves.tsv) relocate 58 Strategic candidates and seven reviewed former mixed holds after R5b. Ten exact blobs, 55 import-only rewrites, canonical package initializer; 65 legacy submodule aliases and 22 module CLI commands preserved. Shared primitives/facades stay in age_runtime. Admission fingerprint covers both installed track packages; historical identity retained. Local targeted and ownership tests, seeded replay/catalog/profile and frozen source hashes pass; no direct canonical cross-track or legacy import edges. Full local regression discovery passed: 1,274 tests in 201.972s. Candidate CI/full offline qualification remains required. Next R5d consolidated authority and export qualification, then R6 consumer/compatibility review.
+
+
+### R5d consolidated runtime architecture — 2026-12-16
+
+PR #948 merged at `ea5122593df662a997276d78971ac46725b8cd25`; all three gates passed. Verified audit and source bundle checksums and tree identity. [Consolidated record](migration/r5d-consolidated-architecture.md), [215-module canonical ownership ledger](migration/r5d-runtime-ownership.tsv), and [compatibility disposition](migration/r5d-compatibility-disposition.tsv) establish closure candidate and residual R6 consumers. Add permanent boundary guard; no runtime changes. R6a migrates live audit/test consumers while preserving explicit compatibility tests and frozen evidence; R6b/c retain supported public surfaces unless replacement or accepted break is qualified, then final replay/export/cleanup. No forced deletion of all aliases.

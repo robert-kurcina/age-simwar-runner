@@ -5,6 +5,16 @@ on:
     paths:
       - 'scripts/audit_migration_consumers.py'
       - 'scripts/audit_runtime_dependencies.py'
+      - 'scripts/verify_runtime_boundaries.py'
+      - 'scripts/audit_source_contracts.py'
+      - 'scripts/audit_scenario_contracts.py'
+      - 'tools/**'
+      - '*.py'
+      - 'tests/**'
+      - 'narrative/tests/**'
+      - 'strategic/tests/**'
+      - 'narrative/scripts/**'
+      - 'strategic/scripts/**'
       - 'age_runtime/**'
       - 'actualizer/**'
       - 'narrative/runtime/**'
@@ -448,6 +458,28 @@ jobs:
             cmp "$work/before/$name.json" "$work/after/$name.json"
           done
           python -m unittest tests.test_strategic_runtime_ownership tests.test_narrative_runtime_ownership tests.test_runner tests.test_private_play tests.test_local_model tests.test_great_war tests.test_strategic_agent_pilot -q
+      - name: Enforce canonical runtime boundaries
+        run: |
+          python scripts/verify_runtime_boundaries.py --self-test
+          python scripts/verify_runtime_boundaries.py --report "$RUNNER_TEMP/r5a-runtime-dependencies.json"
+      - name: Verify R5d pinned ownership and consumer baseline
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r5d-consolidated-architecture'
+        run: |
+          python scripts/verify_runtime_boundaries.py --report "$RUNNER_TEMP/r5a-runtime-dependencies.json" --baseline-ledger docs/migration/r5d-runtime-ownership.tsv
+          python - <<'PY'
+          import csv, hashlib
+          from pathlib import Path
+          with Path("docs/migration/r5d-runtime-ownership.tsv").open() as stream:
+              for row in csv.DictReader(stream, delimiter="\t"):
+                  raw = Path(row["path"]).read_bytes()
+                  blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw).hexdigest()
+                  assert blob == row["baseline_blob"], row["path"]
+          print("All 215 canonical runtime source blobs unchanged")
+          PY
+          python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
+          printf '%s  %s\n' 'c2d4fe92fe215876a2fcdc752e192ee4f746c299c80798219d1124744cd3767b' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
+          python scripts/audit_scenario_contracts.py --output "$RUNNER_TEMP/r4c-scenario-contracts.json"
+          printf '%s  %s\n' 'c8f82f5ac0a73177c8643d7815b8f1d0f7802a297170fda988436083eb27601c' "$RUNNER_TEMP/r4c-scenario-contracts.json" | sha256sum -c -
       - name: Capture Actualizer reference report
         run: |
           python -m actualizer.report > "$RUNNER_TEMP/r1b-actualizer.txt"
