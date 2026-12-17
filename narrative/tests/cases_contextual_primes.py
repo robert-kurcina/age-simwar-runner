@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from age_runtime.mythos import contextual_primes as cp, interaction_primes as ip, mythos
+from narrative.runtime import contextual_primes as cp, interaction_primes as ip, mythos
 
 
 def selection(label):

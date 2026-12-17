@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from age_runtime.mythos import mythos, prime_sarnalen as seal, prime_library, prime_composition
+from narrative.runtime import mythos, prime_sarnalen as seal, prime_library, prime_composition
 
 
 class SealPrimeTests(unittest.TestCase):

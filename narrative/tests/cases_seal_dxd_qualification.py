@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 
 SID = "seal-beneath-city-dxd-qualification"
 
@@ -59,7 +59,7 @@ class SealDXDQualificationTests(unittest.TestCase):
         mythos.verify(state)
 
     def test_voluntary_professional_emphasis_and_drama(self):
-        from age_runtime.mythos import drama_awards
+        from narrative.runtime import drama_awards
         state = mythos.initial(SID, 42)
         state = mythos.step(state, "move:Approach")
         state = mythos.step(state, "move:Chamber")

@@ -3,7 +3,7 @@ import copy
 import unittest
 from unittest.mock import patch
 
-from age_runtime.mythos import mythos, dice_allocation, proposals
+from narrative.runtime import mythos, dice_allocation, proposals
 
 
 class CompiledResourcePreviewTests(unittest.TestCase):

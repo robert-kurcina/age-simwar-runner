@@ -6,7 +6,7 @@ import unittest
 from contextlib import closing
 from pathlib import Path
 
-from age_runtime.mythos import (
+from narrative.runtime import (
     creative_exchange, mythos, prime_dramatic_library, prime_host,
     prime_library, prime_pilot, prime_reconciliation, prime_sarnalen,
     prime_semantic_library,

@@ -1,8 +1,8 @@
 """Eight-turn synthetic matrix qualification; not a historical scenario."""
 import unittest
-from age_runtime.core import runner
-from age_runtime.core.observations import observe
-from age_runtime.core.decision_support import decision_brief
+from strategic.runtime import runner
+from strategic.runtime.observations import observe
+from strategic.runtime.decision_support import decision_brief
 
 
 def scenario():

@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos import events, mythos, pattern_compiler
+from narrative.runtime import events, mythos, pattern_compiler
 
 
 def boothbay_binding(rules):
@@ -343,7 +343,7 @@ class RescueInterventionTests(unittest.TestCase):
         self.assertEqual(enter["morale_on_injury"]["kind"], "fear")
 
     def test_local_offer_and_native_resolution(self):
-        from age_runtime.mythos import beats
+        from narrative.runtime import beats
         rules = copy.deepcopy(self.rules)
         generated = pattern_compiler.compile_rescue_beat(self.pattern, self.binding, rules=rules)
         rules["danger_beats"].update(generated)

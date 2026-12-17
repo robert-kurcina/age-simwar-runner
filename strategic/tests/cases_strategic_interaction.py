@@ -4,8 +4,8 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from age_runtime.core import runner, faction_deliberation as fd
-from age_runtime.core import strategic_interaction as gm
+from strategic.runtime import runner, faction_deliberation as fd
+from strategic.runtime import strategic_interaction as gm
 
 
 class StrategicInteractionTests(unittest.TestCase):
@@ -58,7 +58,7 @@ class StrategicInteractionTests(unittest.TestCase):
     def test_direction_control_and_actual_adapter_delivery(self):
         for enabled in (False, True):
             p = self.packet(contextual_direction=enabled)
-            with patch("age_runtime.interfaces.local_model.complete_json",
+            with patch("strategic.runtime.local_model.complete_json",
                        return_value=self.answer(p)) as infer:
                 trace = gm.propose_local(self.s, self.state, self.w, self.r,
                                          model="test", contextual_direction=enabled)
@@ -114,7 +114,7 @@ class StrategicInteractionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             gm.review(self.s, later, self.w, self.r, p, a)
         before = runner.digest(self.state)
-        with patch("age_runtime.interfaces.local_model.complete_json", side_effect=TimeoutError):
+        with patch("strategic.runtime.local_model.complete_json", side_effect=TimeoutError):
             with self.assertRaises(TimeoutError):
                 gm.propose_local(self.s, self.state, self.w, self.r, model="test")
         self.assertEqual(runner.digest(self.state), before)

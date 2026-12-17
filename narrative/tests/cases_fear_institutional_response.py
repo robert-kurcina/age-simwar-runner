@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos import events, fear_cascades, mythos, epistemic
+from narrative.runtime import events, fear_cascades, mythos, epistemic
 
 
 class InstitutionalResponseTests(unittest.TestCase):

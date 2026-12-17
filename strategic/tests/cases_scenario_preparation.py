@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.core.scenario_preparation import prepare
+from strategic.runtime.scenario_preparation import prepare
 
 ROOT = Path(__file__).resolve().parents[2] / "strategic/scenarios/sh44ser/conflagration/inventory.json"
 
@@ -68,7 +68,7 @@ class ScenarioPreparationTests(unittest.TestCase):
 
     def test_roster_distinguishes_candidate_from_bound_actor(self):
         from copy import deepcopy
-        from age_runtime.core.scenario_preparation import roster_review
+        from strategic.runtime.scenario_preparation import roster_review
         catalog = json.loads(ROOT.read_bytes())
         group = next(g for g in catalog["groups"] if g["id"] == "reconstruction")
         entry = group["scenarios"][0]

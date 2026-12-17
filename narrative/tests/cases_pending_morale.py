@@ -1,7 +1,7 @@
 import copy
 import unittest
 from unittest.mock import patch
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 
 
 class PendingMoraleTests(unittest.TestCase):

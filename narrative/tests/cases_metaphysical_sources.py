@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 from pathlib import Path
-from age_runtime.mythos import metaphysical_sources, mythos
+from narrative.runtime import metaphysical_sources, mythos
 
 LIBRARY = json.loads((Path(__file__).resolve().parents[2] / "narrative/frameworks/mythos/fear-metaphysical-sources.json").read_text(encoding="utf-8"))
 

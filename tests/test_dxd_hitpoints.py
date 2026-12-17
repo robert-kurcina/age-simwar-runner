@@ -1,6 +1,6 @@
 import unittest
 from age_runtime.core import dxd_hitpoints as hp, dxd_injury
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 
 
 class HitpointTests(unittest.TestCase):

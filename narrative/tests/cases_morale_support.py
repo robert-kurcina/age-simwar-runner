@@ -1,7 +1,7 @@
 """Native support: authored eligibility, actual availability, separate dice/DM."""
 import copy
 import unittest
-from age_runtime.mythos import mythos, morale_support
+from narrative.runtime import mythos, morale_support
 
 
 class MoraleSupportTests(unittest.TestCase):

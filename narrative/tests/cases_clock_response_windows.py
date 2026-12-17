@@ -1,7 +1,7 @@
 """R1: reviewed local timed consequences return control without rewriting history."""
 import copy
 import unittest
-from age_runtime.mythos import mythos, events
+from narrative.runtime import mythos, events
 
 LEGACY = "boothbay-integrated-s36-extended"
 CURRENT = "boothbay-integrated-s36-dxd-responsive"

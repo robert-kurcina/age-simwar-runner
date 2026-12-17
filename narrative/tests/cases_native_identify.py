@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timedelta
 from unittest.mock import patch
 from age_runtime.core import dxd_conditions
-from age_runtime.mythos import native_identify
+from narrative.runtime import native_identify
 
 
 class IdentifyPilotTests(unittest.TestCase):

@@ -6,11 +6,11 @@ import sys
 import tempfile
 import unittest
 
-from age_runtime.core import private_play as play
-from age_runtime.core.draft_rehearsal import start_rehearsal
-from age_runtime.core.campaign_discovery import discover
-from age_runtime.core.runner import digest, save
-from age_runtime.core.player_requests import packet, confirm
+from strategic.runtime import private_play as play
+from strategic.runtime.draft_rehearsal import start_rehearsal
+from strategic.runtime.campaign_discovery import discover
+from strategic.runtime.runner import digest, save
+from strategic.runtime.player_requests import packet, confirm
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -95,7 +95,7 @@ class PrivateMatrixTests(unittest.TestCase):
                 self.assertEqual(evidence["own_accounted_contributions"], s["matrix_effects"]["patron_a_routes"])
                 self.assertEqual(len(evidence["own_reviewed_orders"]), 1)
                 self.assertNotIn("patron_b_free", evidence["observed_campaign_changes"])
-                from age_runtime.core.staff_briefing import staff_brief
+                from strategic.runtime.staff_briefing import staff_brief
                 debrief = staff_brief(final)
                 self.assertEqual(debrief["terminal"]["campaign_evidence"], evidence)
                 self.assertFalse(debrief["interventions"]["custom_order"]["accepted_as_intent"])

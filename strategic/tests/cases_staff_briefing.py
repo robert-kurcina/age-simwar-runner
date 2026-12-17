@@ -2,7 +2,7 @@
 from copy import deepcopy
 import unittest
 
-from age_runtime.core.staff_briefing import staff_brief
+from strategic.runtime.staff_briefing import staff_brief
 
 
 def opening():

@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from age_runtime.mythos import mythos, player_recap, projections
+from narrative.runtime import mythos, player_recap, projections
 
 
 class NarrativeConsolidationTests(unittest.TestCase):
@@ -80,7 +80,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
             self.assertEqual(recovered["stress"], 2)
 
     def test_voluntary_emphasis_choice_and_replay(self):
-        from age_runtime.mythos import hooks
+        from narrative.runtime import hooks
         story, rules = mythos.load("boothbay")
         rules["voluntary_emphasis"] = True
         rules["automatic_emphasis"] = False
@@ -120,7 +120,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
             self.assertEqual(state, before)
 
     def test_compulsory_fear_retreat_preserves_stress_and_time(self):
-        from age_runtime.mythos import fear_behavior
+        from narrative.runtime import fear_behavior
         from age_runtime.core import dxd_conditions
         story, rules = mythos.load("boothbay")
         rules["compulsory_fear"] = {"safety": {"Harbor Diner": {}}}
@@ -523,7 +523,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
         mythos.verify(mythos.initial("boothbay-expanded", 42))
 
     def test_boothbay_species_encounters_and_safe_alternatives(self):
-        from age_runtime.mythos import beats
+        from narrative.runtime import beats
         story, rules = mythos.load("boothbay-expanded")
         for name in ("glass_kelp", "knuckle_crab", "ravelhound"):
             self.assertEqual(len(story["zoological_context"][name]["encounters"]["modes"]), 3)
@@ -557,7 +557,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
 
     def test_short_local_work_prevents_premature_session_exhaustion(self):
         from datetime import datetime, timedelta
-        from age_runtime.mythos import proposals
+        from narrative.runtime import proposals
         state = mythos.initial("boothbay", 42)
         _, rules = mythos.load("boothbay")
         rules = copy.deepcopy(rules)
@@ -574,7 +574,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertFalse(mythos.has_playable_action(state, rules))
 
     def test_objective_linked_travel_retains_actor_owned_purpose(self):
-        from age_runtime.mythos import npc_agency
+        from narrative.runtime import npc_agency
         state = mythos.initial("boothbay", 42)
         for action in ("talk_eleanor", "visit_elias", "inspect_room", "speak_burroughs"):
             state = mythos.step(state, action)
@@ -620,7 +620,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
         mythos.verify(revised)
 
     def test_npc_travel_requires_explicit_end_of_committed_activity(self):
-        from age_runtime.mythos import npc_time
+        from narrative.runtime import npc_time
         state = mythos.initial("boothbay", 42)
         for action in ("talk_eleanor", "visit_elias", "inspect_room", "speak_burroughs"):
             state = mythos.step(state, action)
@@ -642,7 +642,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
         mythos.verify(traveling)
 
     def test_spent_patrol_approach_does_not_preclude_withdrawal(self):
-        from age_runtime.mythos import beats
+        from narrative.runtime import beats
         _, rules = mythos.load("boothbay")
         state = mythos.initial("boothbay", 42)
         state["location"] = "Lighthouse (Western Point)"
@@ -660,7 +660,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertNotIn(request["action"], {a["action"] for a in beats.available(state, rules)})
 
     def test_intent_authority_is_read_only_and_terminal_aware(self):
-        from age_runtime.mythos import proposals
+        from narrative.runtime import proposals
         for sid in ("boothbay", "castine", "ram-island"):
             with self.subTest(scenario=sid):
                 state = mythos.initial(sid, 42)
@@ -680,7 +680,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertEqual(proposals.intent_authority(state, {})["status"], "asleep")
 
     def test_authored_approach_projection_matches_compiler_constraints(self):
-        from age_runtime.mythos import proposals
+        from narrative.runtime import proposals
         rules = {"gm_proposals": {"example": {"alternate": {"tn": 8}}}}
         action = {"id": "example", "test": {"tn": 7}}
         self.assertEqual(set(proposals.authored_approaches(action, rules)), {"alternate"})
@@ -816,7 +816,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
             mythos.verify(invalid)
 
     def test_resolution_compatibility_wrapper_preserves_test_ledger(self):
-        from age_runtime.mythos import resolution
+        from narrative.runtime import resolution
         state = mythos.initial("boothbay", 42)
         _, rules = mythos.load("boothbay")
         action = next(a for a in rules["actions"] if a["id"] == "inspect_docks")
@@ -910,7 +910,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
 
 
     def test_cross_trial_continuity_and_encounter_guard(self):
-        from age_runtime.mythos import epistemic
+        from narrative.runtime import epistemic
         for sid, npc in (("castine", "martha"), ("ram-island", "matteo")):
             with self.subTest(scenario=sid):
                 state = mythos.initial(sid, 42)
@@ -1006,7 +1006,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
         mythos.verify(interrupted)
 
     def test_coarse_recovery_caps_long_interval_and_preserves_unsafe_stress(self):
-        from age_runtime.mythos import npc_time
+        from narrative.runtime import npc_time
         from age_runtime.core import dxd_conditions
         from datetime import datetime, timedelta
         state = mythos.initial("ram-island", 42)
@@ -1112,7 +1112,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
                 "id": "social:test", "claim": cid, "basis": "Unsupported Test"}})
 
     def test_abstract_rest_partition_invariance_and_duplicate_credit(self):
-        from age_runtime.mythos import npc_time
+        from narrative.runtime import npc_time
         from age_runtime.core import dxd_conditions
         from datetime import datetime, timedelta
         original = mythos.initial("ram-island", 42)
@@ -1141,7 +1141,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertIsNone(whole["npcs"]["matteo"]["activity_plan"])
 
     def test_narrative_routes_distinguish_closed_and_conditional(self):
-        from age_runtime.mythos import continuity
+        from narrative.runtime import continuity
         state = mythos.initial("boothbay", 42)
         _, rules = mythos.load("boothbay")
         state["time"] = "1927-10-14T00:00:00"
@@ -1199,7 +1199,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertEqual(after["narrative_events"]["encounter"]["seconds"], 900)
 
     def test_elapsed_exposure_is_independent_of_activity_partition(self):
-        from age_runtime.mythos import events
+        from narrative.runtime import events
         _, rules = mythos.load("boothbay")
         whole = mythos.initial("boothbay", 42)
         split = copy.deepcopy(whole)
@@ -1228,7 +1228,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
         self.assertEqual(state["narrative_events"]["encounter"]["dice"], 1)
 
     def test_dated_event_validation_rejects_ambiguous_sources(self):
-        from age_runtime.mythos import events
+        from narrative.runtime import events
         _, rules = mythos.load("boothbay")
         event = {"id": "test", "at": rules["start"], "observation": "A notice."}
         events.validate_dated(dict(rules, events=[event]))
@@ -1338,7 +1338,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
     def test_native_variable_local_duration_and_certain_resolution(self):
         from age_runtime.core import dxd
         from datetime import datetime
-        from age_runtime.mythos import proposals
+        from narrative.runtime import proposals
         for seed in range(100):
             state = mythos.step(mythos.initial("boothbay", seed), "inspect_docks")
             if state["discoveries"]:
@@ -1425,7 +1425,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
 
     def test_reviewed_note_task_resumes_without_duration_reroll(self):
         from datetime import datetime, timedelta
-        from age_runtime.mythos import proposals
+        from narrative.runtime import proposals
         story, rules = mythos.load("boothbay")
         rules = copy.deepcopy(rules)
         state = mythos._initial("boothbay", 42, story, rules)
@@ -1460,7 +1460,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
     def test_variable_task_deadline_preserves_elapsed_time_without_completion(self):
         from datetime import datetime, timedelta
         from age_runtime.core import dxd
-        from age_runtime.mythos import proposals
+        from narrative.runtime import proposals
         story, rules = mythos.load("boothbay")
         request = {"action": "local:compose_notes:Harbor Docks",
                    "approach": "compose_notes", "intent": "Organize my investigative notes."}
@@ -1505,7 +1505,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
         mythos.verify(after)
 
     def test_unheld_object_inspection_preserves_custody(self):
-        from age_runtime.mythos import proposals, establishment
+        from narrative.runtime import proposals, establishment
         state = mythos.initial("boothbay", 42)
         state = mythos.establish_step(state, {"details": [{
             "id": "inc:loose_note", "kind": "object", "label": "Loose note",
@@ -1533,7 +1533,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
         mythos.verify(after)
 
     def test_object_inspection_requires_custody_and_preserves_lifecycle(self):
-        from age_runtime.mythos import proposals
+        from narrative.runtime import proposals
         state = mythos.step(mythos.initial("boothbay", 42), "move:Harbor Diner")
         state = mythos.establish_step(state, {"details": [{
             "id": "inc:cup", "kind": "object", "label": "Cup",
@@ -1592,7 +1592,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
             proposals.validate_local(invalid)
 
     def test_functional_consequence_without_physical_destruction(self):
-        from age_runtime.mythos import establishment, proposals, behavior
+        from narrative.runtime import establishment, proposals, behavior
         state = mythos.step(mythos.initial("boothbay", 42), "move:Harbor Diner")
         state = mythos.establish_step(state, {"details": [{
             "id": "inc:watch", "kind": "object", "label": "Pocket watch",
@@ -1642,7 +1642,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
                 function_before="nonfunctional", function_after="operational")})
 
     def test_objective_pursuit_deferral_resumption_and_reconsideration(self):
-        from age_runtime.mythos import npc_agency
+        from narrative.runtime import npc_agency
         state = mythos.step(mythos.initial("boothbay", 42), "move:Harbor Diner")
         goal = {"operation": "create", "id": "goal:marks", "npc": "eleanor",
                 "goal": "Understand the old markings.", "priority": "normal",
@@ -1689,7 +1689,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
         mythos.verify(abandoned)
 
     def test_decision_context_retains_old_shared_consequences(self):
-        from age_runtime.mythos import reminders, emotions, npc_agency
+        from narrative.runtime import reminders, emotions, npc_agency
         state = mythos.step(mythos.initial("boothbay", 42), "move:Harbor Diner")
         state = mythos.dialogue_step(state, {"npc": "eleanor", "speaker": "pc",
             "claim": "I am investigating your brother's disappearance.",
@@ -1741,7 +1741,7 @@ class NarrativeConsolidationTests(unittest.TestCase):
         mythos.verify(state)
 
     def test_discovered_object_consequence_is_not_shared_action_memory(self):
-        from age_runtime.mythos import reminders
+        from narrative.runtime import reminders
         state = mythos.initial("boothbay", 42)
         # Synthetic projection-only fixture: discovery does not identify an actor.
         state["action_observations"] = [{"id": "obs:found", "npc": "eleanor",

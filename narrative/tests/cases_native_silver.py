@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos import mythos, establishment, native_silver
+from narrative.runtime import mythos, establishment, native_silver
 
 SID = "seal-beneath-city-dxd-economic-qualification"
 OLD = "seal-beneath-city-dxd-hook-qualification"

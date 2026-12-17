@@ -1,6 +1,6 @@
 """Real registered Boothbay trajectories, not injected casualty flags."""
 import unittest
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 
 
 class PassengerCollateralTests(unittest.TestCase):

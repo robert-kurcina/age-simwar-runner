@@ -3,9 +3,9 @@ import json
 import unittest
 from pathlib import Path
 
-from age_runtime.core import runner
-from age_runtime.core.observations import observe
-from age_runtime.core.decision_support import matrix_choices
+from strategic.runtime import runner
+from strategic.runtime.observations import observe
+from strategic.runtime.decision_support import matrix_choices
 
 
 class MatrixPermissionGateTests(unittest.TestCase):

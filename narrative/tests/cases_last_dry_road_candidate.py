@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from age_runtime.mythos import mythos, spatial
+from narrative.runtime import mythos, spatial
 
 PATH = Path(__file__).resolve().parents[2] / "narrative/candidates/last-dry-road-configuration.json"
 
@@ -39,7 +39,7 @@ class LastDryRoadCandidateTests(TerminalRehearsalMixin, unittest.TestCase):
 
 
     def test_portrayal_is_authored_scoped_and_non_mechanical(self):
-        from age_runtime.mythos import projections
+        from narrative.runtime import projections
         with patch.object(mythos, "load", self.load):
             state = mythos.initial(self.sid, 17)
             original = copy.deepcopy(state)
@@ -255,7 +255,7 @@ class LastDryRoadCandidateTests(TerminalRehearsalMixin, unittest.TestCase):
 
     def test_environmental_context_is_private_and_rebuildable(self):
         from contextlib import closing
-        from age_runtime.mythos import narrative_memory
+        from narrative.runtime import narrative_memory
         with patch.object(mythos, "load", self.load):
             state = mythos.initial(self.sid, 17)
             for action in ("wait:120", "wait:120"):
@@ -349,7 +349,7 @@ class LastDryRoadCandidateTests(TerminalRehearsalMixin, unittest.TestCase):
         rules = copy.deepcopy(self.rules)
         action = next(a for a in rules["actions"] if a["id"] == "accept_mercer_support")
         action["ameliorative"]["skill"] = "Banter"
-        from age_runtime.mythos import morale_support
+        from narrative.runtime import morale_support
         with self.assertRaises(ValueError):
             morale_support.validate_recovery(rules)
 
@@ -440,7 +440,7 @@ class LastDryRoadReliefTests(TerminalRehearsalMixin, unittest.TestCase):
 
 
     def test_actual_exchange_preparation_and_independent_departure(self):
-        from age_runtime.mythos import agreements
+        from narrative.runtime import agreements
         with patch.object(mythos, "load", self.load):
             for seed in range(1, 41):
                 state = mythos.initial(self.sid, seed)

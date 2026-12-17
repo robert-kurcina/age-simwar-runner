@@ -4,9 +4,9 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from age_runtime.core import runner, faction_deliberation as fd
-from age_runtime.core import strategic_interaction as gm, strategic_settlement as ss
-from age_runtime.core.observations import observe
+from strategic.runtime import runner, faction_deliberation as fd
+from strategic.runtime import strategic_interaction as gm, strategic_settlement as ss
+from strategic.runtime.observations import observe
 
 
 class StrategicSettlementTests(unittest.TestCase):
@@ -138,12 +138,12 @@ class StrategicSettlementTests(unittest.TestCase):
             self.assertNotIn("HUMAN_PRIVATE_REASON", prompt)
             return responses[data["actor"]]
         human = {**responses["ridge"], "reason": "HUMAN_PRIVATE_REASON"}
-        with patch("age_runtime.interfaces.local_model.complete_json", side_effect=infer) as call:
+        with patch("strategic.runtime.local_model.complete_json", side_effect=infer) as call:
             result = ss.collect_local(*args, player_actor="ridge", player_response=human, model="test")
         self.assertEqual(call.call_count, 2)
         self.assertEqual(seen, ["guild", "league"])
         self.assertEqual(result["ridge"], human)
-        with patch("age_runtime.interfaces.local_model.complete_json") as call:
+        with patch("strategic.runtime.local_model.complete_json") as call:
             with self.assertRaises(ValueError):
                 ss.collect_local(*args, player_actor="ridge", player_response=None, model="test")
             call.assert_not_called()

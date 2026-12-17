@@ -5,8 +5,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from age_runtime.core.source_compiler import compile_scenario, compile_variation, stale_dependencies
-from age_runtime.core.runner import initialize, advance, verify_checkpoint, submit_request, digest
+from strategic.runtime.source_compiler import compile_scenario, compile_variation, stale_dependencies
+from strategic.runtime.runner import initialize, advance, verify_checkpoint, submit_request, digest
 
 
 class SourceCompilerTest(unittest.TestCase):
@@ -91,7 +91,7 @@ class SourceCompilerTest(unittest.TestCase):
             compile_scenario(self.spec, self.owners)
 
     def test_variation_preserves_base_and_replays(self):
-        from age_runtime.core.observations import observe
+        from strategic.runtime.observations import observe
         base = compile_scenario(self.spec, self.owners)
         variation = {"version": 1, "id": "limited-budget",
                      "base_digest": digest(self.spec),

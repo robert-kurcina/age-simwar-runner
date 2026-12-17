@@ -3,7 +3,7 @@ import copy
 import unittest
 from unittest.mock import patch
 
-from age_runtime.mythos import mythos, pacing, drama_awards
+from narrative.runtime import mythos, pacing, drama_awards
 
 
 class DramaBoundaryTests(unittest.TestCase):

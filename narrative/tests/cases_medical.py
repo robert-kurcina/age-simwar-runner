@@ -1,7 +1,7 @@
 import unittest
 import copy
 from age_runtime.core import dxd_injury
-from age_runtime.mythos import mythos, medical
+from narrative.runtime import mythos, medical
 
 
 class MedicalTests(unittest.TestCase):

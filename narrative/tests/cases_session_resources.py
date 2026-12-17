@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos import mythos, session_resources
+from narrative.runtime import mythos, session_resources
 from tests.test_seal_dxd_qualification import SID as OLD
 
 SID = "seal-beneath-city-dxd-session-qualification"
@@ -69,7 +69,7 @@ class SessionResourceTests(unittest.TestCase):
         mythos.verify(old)
 
     def test_earned_drama_and_unspent_favor_do_not_carry(self):
-        from age_runtime.mythos import drama_awards
+        from narrative.runtime import drama_awards
         state = mythos.initial(SID, 42)
         state = mythos.step(state, "move:Approach")
         state = mythos.step(state, "move:Chamber")

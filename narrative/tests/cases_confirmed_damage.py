@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos import mythos, confirmed_damage
+from narrative.runtime import mythos, confirmed_damage
 from age_runtime.core import dxd, dxd_damage
 
 SID = "boothbay-integrated-s36-dxd-confirmed-damage"

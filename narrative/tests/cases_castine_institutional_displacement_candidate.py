@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 
 PATH = Path(__file__).resolve().parents[2] / "narrative/candidates/castine-institutional-displacement.json"
 

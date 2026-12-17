@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 
-from age_runtime.mythos import improvisation, mythos, significance
+from narrative.runtime import improvisation, mythos, significance
 
 
 class DramaticSynthesisTests(unittest.TestCase):

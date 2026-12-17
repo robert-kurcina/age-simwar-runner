@@ -126,7 +126,7 @@ class NativeMagicFoundationTests(unittest.TestCase):
 
     def test_opt_in_session_mana_and_projection_replay(self):
         from unittest.mock import patch
-        from age_runtime.mythos import mythos, projections
+        from narrative.runtime import mythos, projections
         story, rules = mythos.load("boothbay")
         # Synthetic integration fixture only, not a registered Sarna Len adventure.
         # Retain existing reviewed activity/actions to exercise shared clock.

@@ -4,7 +4,7 @@ import random
 import unittest
 from unittest.mock import Mock, patch
 
-from age_runtime.mythos import crucible, mythos, vocal_delivery
+from narrative.runtime import crucible, mythos, vocal_delivery
 
 
 SID = "boothbay-integrated-s36-extended"

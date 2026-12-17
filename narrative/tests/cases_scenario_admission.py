@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from age_runtime.mythos import admission, mythos
+from narrative.runtime import admission, mythos
 
 
 class AdmissionTests(unittest.TestCase):

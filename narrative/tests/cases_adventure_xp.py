@@ -1,7 +1,7 @@
 import copy
 import json
 import unittest
-from age_runtime.mythos import crucible, mythos, adventure_xp
+from narrative.runtime import crucible, mythos, adventure_xp
 
 SID = "boothbay-integrated-s36-dxd-pivoton-unrestrained"
 

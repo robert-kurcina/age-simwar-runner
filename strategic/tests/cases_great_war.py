@@ -1,8 +1,8 @@
 import json
 import unittest
 from copy import deepcopy
-from age_runtime.core import great_war as gw
-from age_runtime.core.runner import digest
+from strategic.runtime import great_war as gw
+from strategic.runtime.runner import digest
 
 
 class GreatWarTests(unittest.TestCase):

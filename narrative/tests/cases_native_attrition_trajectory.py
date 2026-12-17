@@ -2,7 +2,7 @@
 import unittest
 
 from age_runtime.core import dxd_conditions, dxd_injury
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 
 
 class NativeAttritionTrajectory(unittest.TestCase):

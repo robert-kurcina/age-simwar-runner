@@ -1,7 +1,7 @@
 """Instruction delivery regression, not a literary quality classifier."""
 import unittest
 
-from age_runtime.mythos import mythos, projections
+from narrative.runtime import mythos, projections
 
 
 class AuthorialProseContractTests(unittest.TestCase):

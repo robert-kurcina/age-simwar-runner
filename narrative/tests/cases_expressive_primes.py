@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import expressive_primes, interaction_primes, semantic_primes, mythos
+from narrative.runtime import expressive_primes, interaction_primes, semantic_primes, mythos
 
 
 class ExpressivePrimeTests(unittest.TestCase):

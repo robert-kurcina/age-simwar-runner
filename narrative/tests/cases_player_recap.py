@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos import mythos, player_recap
+from narrative.runtime import mythos, player_recap
 
 
 class PlayerRecapTests(unittest.TestCase):

@@ -6,10 +6,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from age_runtime.core import private_play as play, referee_exchange as ref
-from age_runtime.core.draft_rehearsal import start_rehearsal
-from age_runtime.core.runner import digest, save
-from age_runtime.interfaces.local_model import propose_referee
+from strategic.runtime import private_play as play, referee_exchange as ref
+from strategic.runtime.draft_rehearsal import start_rehearsal
+from strategic.runtime.runner import digest, save
+from strategic.runtime.local_model import propose_referee
 
 
 class RefereeExchangeTests(unittest.TestCase):
@@ -85,7 +85,7 @@ class RefereeExchangeTests(unittest.TestCase):
 
     def test_local_model_is_read_only(self):
         before = digest(self.session)
-        with patch("age_runtime.interfaces.local_model.complete_json", return_value=self.response):
+        with patch("strategic.runtime.local_model.complete_json", return_value=self.response):
             result = propose_referee(self.session, self.packet["instruction"], "test-model")
         self.assertEqual(result["review"]["status"], "requires_confirmation")
         self.assertEqual(digest(self.session), before)
@@ -137,8 +137,8 @@ class RefereeExchangeTests(unittest.TestCase):
             play.model_inference(session, "patron_b", [0, 0])
 
     def test_local_matrix_cycle_and_failure_atomicity(self):
-        from age_runtime.interfaces.local_model import resolve_matrix_local
-        from age_runtime.interfaces.interactive_play import run
+        from strategic.runtime.local_model import resolve_matrix_local
+        from strategic.runtime.interactive_play import run
         before = digest(self.session)
         seen = []
         def faction(session, actor, model, base):
@@ -172,13 +172,13 @@ class RefereeExchangeTests(unittest.TestCase):
         self.assertTrue(any("Observed change" in line for line in output))
 
     def test_faction_local_recall_and_invalid_response(self):
-        from age_runtime.interfaces.local_model import choose_matrix_faction
+        from strategic.runtime.local_model import choose_matrix_faction
         packet = play.model_inference(self.session, "patron_b")
         recall = {"packet_id": packet["packet_id"], "recall_turns": [0]}
         decision = {"packet_id": packet["packet_id"], "action": None}
-        with patch("age_runtime.interfaces.local_model.complete_json", side_effect=[recall, decision]) as infer:
+        with patch("strategic.runtime.local_model.complete_json", side_effect=[recall, decision]) as infer:
             self.assertEqual(choose_matrix_faction(self.session, "patron_b", "test-model"), decision)
             self.assertEqual(infer.call_count, 2)
-        with patch("age_runtime.interfaces.local_model.complete_json", side_effect=[recall, recall]):
+        with patch("strategic.runtime.local_model.complete_json", side_effect=[recall, recall]):
             with self.assertRaises(ValueError):
                 choose_matrix_faction(self.session, "patron_b", "test-model")

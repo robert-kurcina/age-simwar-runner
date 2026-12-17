@@ -1,6 +1,6 @@
 """Observed trial gaps: actor-known gated paths and actual mobile contacts."""
 import unittest
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 
 SID = "second-whistle-dxd-epistemic"
 

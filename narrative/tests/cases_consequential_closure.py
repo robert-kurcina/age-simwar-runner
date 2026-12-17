@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos import aftermath, mythos
+from narrative.runtime import aftermath, mythos
 
 
 class ConsequentialClosureTests(unittest.TestCase):

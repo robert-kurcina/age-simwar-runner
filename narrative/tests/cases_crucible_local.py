@@ -5,8 +5,8 @@ import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from unittest.mock import patch
 
-from age_runtime.interfaces import crucible_local
-from age_runtime.mythos import crucible, mythos
+from narrative.runtime import crucible_local
+from narrative.runtime import crucible, mythos
 
 
 class CrucibleLocalTests(unittest.TestCase):

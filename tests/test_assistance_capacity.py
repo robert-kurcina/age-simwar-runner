@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import unittest
-from age_runtime.core.runner import initialize, advance, submit_request, verify_checkpoint
+from strategic.runtime.runner import initialize, advance, submit_request, verify_checkpoint
 
 ROOT = Path(__file__).resolve().parents[1]
 

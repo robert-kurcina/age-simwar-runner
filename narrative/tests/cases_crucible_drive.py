@@ -3,8 +3,8 @@ import json
 import unittest
 from unittest.mock import patch
 
-from age_runtime.interfaces import crucible_local
-from age_runtime.mythos import crucible, mythos
+from narrative.runtime import crucible_local
+from narrative.runtime import crucible, mythos
 
 BASE = "boothbay-integrated-s36-dxd-crucible-mobile"
 SID = "boothbay-integrated-s36-dxd-crucible-xp"

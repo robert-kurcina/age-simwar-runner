@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from age_runtime.mythos import dramatic_control as control, dramatic_hooks as hooks, dramatic_pools as pools
+from narrative.runtime import dramatic_control as control, dramatic_hooks as hooks, dramatic_pools as pools
 
 
 def table(prefixes):

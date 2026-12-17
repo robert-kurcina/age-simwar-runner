@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import prime_source_registry as registry
+from narrative.runtime import prime_source_registry as registry
 
 
 class PrimeSourceInventoryTests(unittest.TestCase):

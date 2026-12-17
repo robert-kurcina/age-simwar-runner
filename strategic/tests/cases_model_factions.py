@@ -1,6 +1,6 @@
 import unittest
-from age_runtime.core.runner import initialize, advance, submit_request, faction_packet, accept_faction_choice, verify_checkpoint
-from age_runtime.core.observations import observe
+from strategic.runtime.runner import initialize, advance, submit_request, faction_packet, accept_faction_choice, verify_checkpoint
+from strategic.runtime.observations import observe
 from tests.test_economy import fixture
 
 def scenario():
@@ -208,7 +208,7 @@ class ModelFactionTests(unittest.TestCase):
 
 
     def test_runtime_negotiation_counter_and_settlement(self):
-        from age_runtime.core.runner import negotiate, digest
+        from strategic.runtime.runner import negotiate, digest
         s = scenario()
         s["administrative_reviews_per_turn"] = 2
         s["initial"].update(other_credits=0, other_labor=2, other_stage=0,

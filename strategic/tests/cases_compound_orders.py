@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 import unittest
 
-from age_runtime.core import runner
-from age_runtime.core.observations import observe
+from strategic.runtime import runner
+from strategic.runtime.observations import observe
 
 
 class CompoundOrdersTest(unittest.TestCase):

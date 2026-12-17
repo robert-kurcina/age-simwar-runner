@@ -1,7 +1,7 @@
 """Structural coverage for the Phase III guidance-only treatment."""
 import copy
 import unittest
-from age_runtime.mythos import mythos, projections
+from narrative.runtime import mythos, projections
 
 
 class DramaticRenderingContractTests(unittest.TestCase):

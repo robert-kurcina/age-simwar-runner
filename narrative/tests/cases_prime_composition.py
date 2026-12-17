@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import prime_composition as comp, prime_decks as decks, prime_library as lib
+from narrative.runtime import prime_composition as comp, prime_decks as decks, prime_library as lib
 
 
 def semantic_fixture(n=110):

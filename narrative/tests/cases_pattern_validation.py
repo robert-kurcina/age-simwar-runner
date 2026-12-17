@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos import pattern_validation
+from narrative.runtime import pattern_validation
 
 
 def stage(name, seconds):

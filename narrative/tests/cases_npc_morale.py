@@ -3,7 +3,7 @@ import copy
 import unittest
 
 from age_runtime.core import dxd
-from age_runtime.mythos import mythos, npc_morale, npc_agency
+from narrative.runtime import mythos, npc_morale, npc_agency
 
 SID = "boothbay-integrated-s36-dxd-npc-morale"
 OLD = "boothbay-integrated-s36-dxd-confirmed-damage"

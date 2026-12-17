@@ -3,8 +3,8 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from age_runtime.core.private_play import start, update, briefing, perspectives, model_packet, model_choice, verify, pending_factions, resolve_turn, record_decision
-from age_runtime.core.runner import digest
+from strategic.runtime.private_play import start, update, briefing, perspectives, model_packet, model_choice, verify, pending_factions, resolve_turn, record_decision
+from strategic.runtime.runner import digest
 from tests.test_model_factions import scenario
 
 class PrivateEconomyTests(unittest.TestCase):

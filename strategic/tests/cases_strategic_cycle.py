@@ -4,10 +4,10 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from age_runtime.core import runner, faction_deliberation as fd
-from age_runtime.core import strategic_interaction as gm, strategic_cycle as sc
-from age_runtime.core import strategic_settlement as ss
-from age_runtime.core.observations import observe
+from strategic.runtime import runner, faction_deliberation as fd
+from strategic.runtime import strategic_interaction as gm, strategic_cycle as sc
+from strategic.runtime import strategic_settlement as ss
+from strategic.runtime.observations import observe
 
 
 class StrategicCycleTests(unittest.TestCase):
@@ -191,12 +191,12 @@ class StrategicCycleTests(unittest.TestCase):
         self.assertNotIn("inc:maris", text)
         self.assertNotIn(row["release"]["revision"], text)
         self.assertNotIn("Synthetic immediate announcement.", text)
-        with patch("age_runtime.interfaces.local_model.complete_json",
+        with patch("strategic.runtime.local_model.complete_json",
                    return_value=row["responses"]["league"]) as infer:
             result = sc.collect_local(*args, player_actor="maris", player_response=None, model="test")
         self.assertEqual(result, row["responses"])
         self.assertEqual(infer.call_count, 1)
-        with patch("age_runtime.interfaces.local_model.complete_json") as infer:
+        with patch("strategic.runtime.local_model.complete_json") as infer:
             with self.assertRaises(ValueError):
                 sc.collect_local(*args, player_actor="league", player_response=None, model="test")
             infer.assert_not_called()

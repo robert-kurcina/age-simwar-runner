@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from age_runtime.core.historical_boundary import quarterly_window, validate_opening_boundary
+from strategic.runtime.historical_boundary import quarterly_window, validate_opening_boundary
 
 
 BOUNDARY = Path(__file__).resolve().parents[2] / "strategic/scenarios/great-war-quarterly-boundary.json"

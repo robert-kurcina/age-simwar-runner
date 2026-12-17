@@ -3,7 +3,7 @@ import copy
 import unittest
 from unittest.mock import patch
 
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 
 SID = "seal-beneath-city-dxd-qualification"
 LAMP = "inc:radiance_lamp"

@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos import mythos, proposals, epistemic, improvisation
+from narrative.runtime import mythos, proposals, epistemic, improvisation
 
 
 class CharacterAffordanceTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 """Settlement context is bounded, private and mechanically neutral."""
 import copy
 import unittest
-from age_runtime.mythos import mythos, settlement_activity
+from narrative.runtime import mythos, settlement_activity
 
 
 class SettlementActivityTests(unittest.TestCase):

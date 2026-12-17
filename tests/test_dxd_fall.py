@@ -2,7 +2,7 @@ import copy
 import unittest
 
 from age_runtime.core import dxd_fall, dxd_injury
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 
 SID = "boothbay-integrated-s36-dxd-cumulative"
 

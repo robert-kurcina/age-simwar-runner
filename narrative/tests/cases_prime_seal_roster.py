@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from age_runtime.mythos import mythos, prime_sarnalen as seal, prime_library, prime_composition, prime_affordances
+from narrative.runtime import mythos, prime_sarnalen as seal, prime_library, prime_composition, prime_affordances
 
 
 class SealRosterTests(unittest.TestCase):
@@ -35,7 +35,7 @@ class SealRosterTests(unittest.TestCase):
                 self.assertEqual(cp.read_bytes(),before)
 
     def test_hard_magick_gate_and_fear_exclusion(self):
-        from age_runtime.mythos import prime_pilot
+        from narrative.runtime import prime_pilot
         profile=dict(seal.SCENARIO,capabilities=["ordinary_physical","worked_masonry"])
         for row in seal.dramatic_records():
             card={"id":row["id"],"text":row["text"],"tags":row["metadata"]["tags"],

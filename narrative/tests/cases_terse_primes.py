@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import creative_exchange as creative, dramatic_control as control, mythos, terse_primes
+from narrative.runtime import creative_exchange as creative, dramatic_control as control, mythos, terse_primes
 
 
 class TersePrimeTests(unittest.TestCase):

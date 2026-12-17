@@ -3,7 +3,7 @@ import copy
 import unittest
 from datetime import datetime
 
-from age_runtime.mythos import mythos, npc_agenda
+from narrative.runtime import mythos, npc_agenda
 
 
 class NPCAgendaTests(unittest.TestCase):

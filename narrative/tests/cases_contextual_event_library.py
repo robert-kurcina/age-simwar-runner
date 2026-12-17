@@ -5,7 +5,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-from age_runtime.mythos import dramatic_hooks as hooks
+from narrative.runtime import dramatic_hooks as hooks
 
 TABLE = Path(__file__).resolve().parents[2] / "docs/narrative-v15-fear-contextual-events.md"
 

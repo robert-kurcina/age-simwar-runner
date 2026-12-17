@@ -2,9 +2,9 @@ import copy
 import json
 import unittest
 
-from age_runtime.interfaces import crucible_local
-from age_runtime.mythos import genre
-from age_runtime.mythos import crucible, mythos, pivoton_experience, projections, fictional_scope
+from narrative.runtime import crucible_local
+from narrative.runtime import genre
+from narrative.runtime import crucible, mythos, pivoton_experience, projections, fictional_scope
 
 BASE = "boothbay-integrated-s36-dxd-crucible-xp-response"
 SID = "boothbay-integrated-s36-dxd-pivoton-extreme"

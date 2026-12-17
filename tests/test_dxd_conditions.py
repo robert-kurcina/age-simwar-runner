@@ -194,7 +194,7 @@ class DXDBlockRecoveryTests(unittest.TestCase):
     def test_admission_pins_pc_and_npc_recovery_without_rebinding(self):
         import tempfile
         from unittest.mock import patch
-        from age_runtime.mythos import admission, mythos
+        from narrative.runtime import admission, mythos
         candidate = {"version": 2, "base": "those-we-trust-dxd-trial",
                      "opening": "A fresh Adventure."}
         with tempfile.TemporaryDirectory() as directory, patch.dict(

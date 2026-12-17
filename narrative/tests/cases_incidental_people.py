@@ -2,7 +2,7 @@
 import unittest
 import copy
 
-from age_runtime.mythos import mythos, player_recap
+from narrative.runtime import mythos, player_recap
 
 
 class IncidentalPeopleTests(unittest.TestCase):

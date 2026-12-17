@@ -2,9 +2,9 @@ import json
 from pathlib import Path
 import unittest
 
-from age_runtime.core import runner, institutional_memory
-from age_runtime.core.observations import observe
-from age_runtime.core.strategic_direction import state_only_staff_prompt
+from strategic.runtime import runner, institutional_memory
+from strategic.runtime.observations import observe
+from strategic.runtime.strategic_direction import state_only_staff_prompt
 
 
 class StraitCompactOpeningTests(unittest.TestCase):

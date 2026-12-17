@@ -2,9 +2,9 @@ import json
 from pathlib import Path
 import unittest
 
-from age_runtime.core import runner, referee_exchange, concern_exchange
-from age_runtime.core.strategic_direction import state_only_staff_prompt, STAFF_DIRECTION, GM_DIRECTION
-from age_runtime.interfaces.strategic_revelation_trial import opening_for_trial
+from strategic.runtime import runner, referee_exchange, concern_exchange
+from strategic.runtime.strategic_direction import state_only_staff_prompt, STAFF_DIRECTION, GM_DIRECTION
+from strategic.runtime.strategic_revelation_trial import opening_for_trial
 
 
 class StrategicDirectionTests(unittest.TestCase):
@@ -60,7 +60,7 @@ class StrategicDirectionTests(unittest.TestCase):
         self.assertIn(GM_DIRECTION, concern_exchange.prompt({"test": True}))
 
     def test_dilemma_review_is_opt_in_and_preserves_actor_packet(self):
-        from age_runtime.core.strategic_direction import DILEMMA_DIRECTION
+        from strategic.runtime.strategic_direction import DILEMMA_DIRECTION
         ordinary = state_only_staff_prompt(self.spec, self.state, "meridian", initiative="meridian")
         treatment = state_only_staff_prompt(self.spec, self.state, "meridian",
                                            initiative="meridian", dilemma_review=True)
@@ -79,7 +79,7 @@ class StrategicDirectionTests(unittest.TestCase):
                                     initiative="meridian", dilemma_review=1)
 
     def test_estuary_opening_and_private_preferences(self):
-        from age_runtime.core.observations import observe
+        from strategic.runtime.observations import observe
         root = Path(__file__).resolve().parents[2] / "strategic/scenarios/qualification"
         spec = json.loads((root / "estuary-assurance-state-only.json").read_text())
         opening = json.loads((root / "estuary-assurance-state-only-opening.json").read_text())
@@ -93,7 +93,7 @@ class StrategicDirectionTests(unittest.TestCase):
         self.assertNotIn("inc:board", visible)
 
     def test_stakes_disclosure_common_to_both_treatments(self):
-        from age_runtime.core.strategic_direction import STAKES_DISCLOSURE
+        from strategic.runtime.strategic_direction import STAKES_DISCLOSURE
         before = runner.digest(self.state)
         for enabled in (False, True):
             prompt = state_only_staff_prompt(self.spec, self.state, "meridian",
@@ -110,7 +110,7 @@ class StrategicDirectionTests(unittest.TestCase):
         self.assertEqual(runner.digest(self.state), before)
 
     def test_punctuated_guidance_is_shared_and_not_execution_authority(self):
-        from age_runtime.core.strategic_direction import PUNCTUATED_STAFF, PUNCTUATED_GM
+        from strategic.runtime.strategic_direction import PUNCTUATED_STAFF, PUNCTUATED_GM
         before = runner.digest(self.state)
         for enabled in (False, True):
             text = state_only_staff_prompt(self.spec, self.state, "meridian",
@@ -127,7 +127,7 @@ class StrategicDirectionTests(unittest.TestCase):
 
     def test_punctuated_native_boundary_rehearsal(self):
         # Scripted authority/chronology regression, not an experiential trial.
-        from age_runtime.core.observations import observe
+        from strategic.runtime.observations import observe
         s = self.spec
         state = runner.establish_context(s, self.state, runner.digest(self.state),
             {"details": [{"id": "inc:standing_policy", "kind": "administrative_detail",
@@ -162,8 +162,8 @@ class StrategicDirectionTests(unittest.TestCase):
         self.assertFalse(json.loads(final.split("\n", 1)[1])["orders_allowed"])
 
     def test_qualitative_stakes_common_and_preserves_native_observation(self):
-        from age_runtime.core.strategic_direction import QUALITATIVE_STAKES
-        from age_runtime.core.observations import observe
+        from strategic.runtime.strategic_direction import QUALITATIVE_STAKES
+        from strategic.runtime.observations import observe
         before = runner.digest(self.state)
         for enabled in (False, True):
             prompt = state_only_staff_prompt(self.spec, self.state, "meridian",

@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from age_runtime.interfaces.strategic_trial_cli import main, shortlist
+from strategic.runtime.strategic_trial_cli import main, shortlist
 
 
 class StrategicTrialCLITests(unittest.TestCase):
@@ -35,7 +35,7 @@ class StrategicTrialCLITests(unittest.TestCase):
                 self.assertEqual(kwargs["prompts"][0]["text"], "Earthquake")
                 self.assertFalse(kwargs["approve_concern"]({"assessment": "test"}))
                 return {"classification": "mocked", "opening": opening["state"]["turn"]}
-            with patch("age_runtime.interfaces.strategic_trial_cli.paired", side_effect=fake), patch("builtins.input", return_value="n"):
+            with patch("strategic.runtime.strategic_trial_cli.paired", side_effect=fake), patch("builtins.input", return_value="n"):
                 main(args)
             self.assertEqual(json.loads(out.read_text())["classification"], "mocked")
             with self.assertRaises(SystemExit):

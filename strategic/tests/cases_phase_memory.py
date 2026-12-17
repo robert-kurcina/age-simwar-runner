@@ -4,9 +4,9 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from age_runtime.core.runner import digest, initialize, advance, establish_context, faction_packet, accept_faction_choice, communicate
-from age_runtime.core.private_play import start, verify, briefing, model_packet, institutional_memory
-from age_runtime.core.source_compiler import compile_scenario
+from strategic.runtime.runner import digest, initialize, advance, establish_context, faction_packet, accept_faction_choice, communicate
+from strategic.runtime.private_play import start, verify, briefing, model_packet, institutional_memory
+from strategic.runtime.source_compiler import compile_scenario
 
 
 class PhaseMemoryTests(unittest.TestCase):
@@ -54,7 +54,7 @@ class PhaseMemoryTests(unittest.TestCase):
 
     def transition(self, fixture):
         catalog, group, entry, spec, compiled, previous = fixture
-        with patch("age_runtime.core.private_play.select", return_value=(catalog, group, entry, spec, compiled)):
+        with patch("strategic.runtime.private_play.select", return_value=(catalog, group, entry, spec, compiled)):
             return start("unused", compiled["scenario"]["id"], "central", {}, previous=previous)
 
     def test_actor_scoped_historical_transition(self):

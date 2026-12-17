@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.core.private_play import start, update, model_packet, model_choice, verify, perspectives, pending_factions, switch_perspective, view
-from age_runtime.core.runner import digest, save
+from strategic.runtime.private_play import start, update, model_packet, model_choice, verify, perspectives, pending_factions, switch_perspective, view
+from strategic.runtime.runner import digest, save
 
 
 class StrategicContinuityTest(unittest.TestCase):
@@ -108,7 +108,7 @@ class StrategicContinuityTest(unittest.TestCase):
                 verify(altered)
 
     def test_mismatched_units_or_partial_accounting_rejected(self):
-        from age_runtime.core.private_continuity import continuity_keys
+        from strategic.runtime.private_continuity import continuity_keys
         s = json.loads((Path(__file__).resolve().parents[2] /
                         "scenarios/regional-cooperation-rehearsal.json").read_text())
         for change in ("axis", "owner", "extra"):

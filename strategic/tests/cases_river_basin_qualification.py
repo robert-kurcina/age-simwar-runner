@@ -3,9 +3,9 @@ import json
 from pathlib import Path
 import unittest
 
-from age_runtime.core import private_play as play, concern_exchange as concerns
-from age_runtime.core.draft_rehearsal import start_rehearsal
-from age_runtime.core.runner import digest
+from strategic.runtime import private_play as play, concern_exchange as concerns
+from strategic.runtime.draft_rehearsal import start_rehearsal
+from strategic.runtime.runner import digest
 
 
 class RiverBasinQualificationTests(unittest.TestCase):

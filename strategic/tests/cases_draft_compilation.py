@@ -7,10 +7,10 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from age_runtime.core.draft_compilation import compile_catalog, write_catalog
-from age_runtime.core.source_compiler import parse_json
-from age_runtime.core.private_play import select
-from age_runtime.core.runner import initialize, verify_checkpoint, digest
+from strategic.runtime.draft_compilation import compile_catalog, write_catalog
+from strategic.runtime.source_compiler import parse_json
+from strategic.runtime.private_play import select
+from strategic.runtime.runner import initialize, verify_checkpoint, digest
 
 ROOT = Path(__file__).resolve().parents[2] / "strategic/scenarios/sh44ser/conflagration"
 
@@ -109,9 +109,9 @@ class DraftCompilationTest(unittest.TestCase):
             entry.update(before)
 
     def test_private_offline_openings_review_gate_and_restore(self):
-        from age_runtime.core.private_openings import export, read_package
-        from age_runtime.core.private_play import briefing, pending_factions, resolve_turn
-        from age_runtime.core.runner import faction_packet
+        from strategic.runtime.private_openings import export, read_package
+        from strategic.runtime.private_play import briefing, pending_factions, resolve_turn
+        from strategic.runtime.runner import faction_packet
         group = next(g for g in self.inventory["groups"] if g["id"] == "fallout")
         entry = group["scenarios"][0]
         sid = entry["id"]
@@ -147,12 +147,12 @@ class DraftCompilationTest(unittest.TestCase):
             read_package(out, revision)
 
     def test_offline_full_campaign_openings_and_resumption(self):
-        from age_runtime.core.private_openings import export, read_package
-        from age_runtime.core.private_play import (
+        from strategic.runtime.private_openings import export, read_package
+        from strategic.runtime.private_play import (
             briefing, decision_brief, model_decision_brief, model_choice,
             pending_factions, record_decision, update, verify,
         )
-        from age_runtime.core.runner import save
+        from strategic.runtime.runner import save
         # Only the temporary, explicitly synthetic evidence catalog is reviewed.
         ids = []
         for group in self.inventory["groups"]:
@@ -200,7 +200,7 @@ class DraftCompilationTest(unittest.TestCase):
                 self.assertEqual(verify(session), session)
 
     def test_selective_resource_acquisition(self):
-        from age_runtime.core.resource_acquisition import requirements, verify_resources
+        from strategic.runtime.resource_acquisition import requirements, verify_resources
         real = requirements(ROOT / "inventory.json")
         self.assertEqual(len(real["resources"]), 8)
         self.assertTrue(all(r["owner"] == "robert-kurcina/vault-sh44ser"
@@ -228,7 +228,7 @@ class DraftCompilationTest(unittest.TestCase):
             requirements(self.path)
 
     def test_authenticated_resource_transport_contract(self):
-        from age_runtime.core.github_resources import acquire
+        from strategic.runtime.github_resources import acquire
         calls = []
         def transport(item, token):
             self.assertEqual(token, "synthetic-token")
@@ -255,9 +255,9 @@ class DraftCompilationTest(unittest.TestCase):
                 acquire(self.path, ["synthetic-fixture"], "synthetic-token", invalid)
 
     def test_actual_drafts_rehearse_without_sources(self):
-        from age_runtime.core.draft_rehearsal import start_rehearsal
-        from age_runtime.core.private_play import briefing, decision_brief, pending_factions, model_decision_brief, model_choice, update
-        from age_runtime.core.private_openings import openings
+        from strategic.runtime.draft_rehearsal import start_rehearsal
+        from strategic.runtime.private_play import briefing, decision_brief, pending_factions, model_decision_brief, model_choice, update
+        from strategic.runtime.private_openings import openings
         count = 0
         for group in self.inventory["groups"]:
             for entry in group["scenarios"]:
@@ -282,7 +282,7 @@ class DraftCompilationTest(unittest.TestCase):
         self.assertEqual(count, 25)
 
     def test_rehearsal_refuses_missing_mechanical_values(self):
-        from age_runtime.core.draft_rehearsal import start_rehearsal
+        from strategic.runtime.draft_rehearsal import start_rehearsal
         entry = next(g["scenarios"][0] for g in self.inventory["groups"] if g["scenarios"])
         path = self.catalog / entry["spec"]
         spec = parse_json(path.read_bytes())
@@ -293,8 +293,8 @@ class DraftCompilationTest(unittest.TestCase):
 
 
     def test_explicit_review_packet_and_private_staging(self):
-        from age_runtime.core.reviewed_delivery import review_packet, stage_reviewed
-        from age_runtime.core.private_openings import export, read_package
+        from strategic.runtime.reviewed_delivery import review_packet, stage_reviewed
+        from strategic.runtime.private_openings import export, read_package
         packet = review_packet(self.path, self.owners)
         self.assertEqual(packet["author_review"], "pending")
         self.assertEqual(len(packet["scenarios"]), 7)
@@ -328,7 +328,7 @@ class DraftCompilationTest(unittest.TestCase):
 
 
     def test_private_batch_preparation_and_atomic_failure(self):
-        from age_runtime.core.canonical_batch import prepare
+        from strategic.runtime.canonical_batch import prepare
         import shutil
         other = self.root / "second-catalog"
         shutil.copytree(self.catalog, other)

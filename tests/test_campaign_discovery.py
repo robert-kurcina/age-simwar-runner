@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.core.campaign_discovery import discover
+from strategic.runtime.campaign_discovery import discover
 
 ROOT = Path(__file__).resolve().parents[1] / "strategic/scenarios/sh44ser/conflagration/inventory.json"
 
@@ -49,7 +49,7 @@ class CampaignDiscoveryTests(unittest.TestCase):
 
 
     def test_bundled_catalog_includes_both_draft_campaigns(self):
-        from age_runtime.core.campaign_discovery import bundled_catalog
+        from strategic.runtime.campaign_discovery import bundled_catalog
         campaigns = bundled_catalog()
         self.assertEqual(len(campaigns), 3)
         self.assertEqual(sum(len(c["episodes"]) for c in campaigns), 9)
@@ -63,7 +63,7 @@ class CampaignDiscoveryTests(unittest.TestCase):
 
 
     def test_relocated_manifest_order(self):
-        from age_runtime.core.campaign import bundled_manifest_paths
+        from strategic.runtime.campaign import bundled_manifest_paths
         root = Path(__file__).resolve().parents[1]
         paths = bundled_manifest_paths(root)
         self.assertEqual([p.relative_to(root).as_posix() for p in paths], [
@@ -73,7 +73,7 @@ class CampaignDiscoveryTests(unittest.TestCase):
         ])
 
     def test_relocated_manifest_rejects_legacy_copy(self):
-        from age_runtime.core.campaign import bundled_manifest_paths
+        from strategic.runtime.campaign import bundled_manifest_paths
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for relative in ("campaigns/mythos/campaign.json",

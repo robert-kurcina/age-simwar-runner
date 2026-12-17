@@ -3,7 +3,7 @@ import copy
 import unittest
 
 from age_runtime.core import dxd_hitpoints, dxd_injury
-from age_runtime.mythos import mythos
+from narrative.runtime import mythos
 
 LEGACY = 'last-dry-road-s24'
 CURRENT = 'last-dry-road-s24-dxd-cumulative'

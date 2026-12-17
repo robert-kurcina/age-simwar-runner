@@ -3,7 +3,7 @@ import copy
 import unittest
 from unittest.mock import patch
 from age_runtime.core import dxd_injury
-from age_runtime.mythos import mythos, npc_injury
+from narrative.runtime import mythos, npc_injury
 
 
 class NPCInjuryTests(unittest.TestCase):

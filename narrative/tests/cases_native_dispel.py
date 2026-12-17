@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timedelta
 from unittest.mock import patch
 from age_runtime.core import dxd_conditions, dxd_magic_effects
-from age_runtime.mythos import native_dispel
+from narrative.runtime import native_dispel
 
 
 class DispelPilotTests(unittest.TestCase):

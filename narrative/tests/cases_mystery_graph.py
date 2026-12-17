@@ -1,5 +1,5 @@
 import unittest
-from age_runtime.mythos import mystery_graph
+from narrative.runtime import mystery_graph
 
 class MysteryGraphTests(unittest.TestCase):
     def fixture(self):

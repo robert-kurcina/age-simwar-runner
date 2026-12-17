@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import (creative_exchange, mythos, prime_host as host,
+from narrative.runtime import (creative_exchange, mythos, prime_host as host,
     prime_library as lib, prime_sarnalen as seal, prime_reconciliation as rec,
     prime_pilot, prime_semantic_library, prime_dramatic_library)
 

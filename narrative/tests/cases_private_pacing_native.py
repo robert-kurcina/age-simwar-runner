@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from age_runtime.core.scenario_profile import profile
-from age_runtime.mythos import mythos, private_pacing
+from narrative.runtime import mythos, private_pacing
 
 
 class NativePrivatePacingTests(unittest.TestCase):

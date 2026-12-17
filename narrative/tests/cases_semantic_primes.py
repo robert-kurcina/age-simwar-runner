@@ -2,7 +2,7 @@ import copy
 import unittest
 from unittest.mock import patch
 
-from age_runtime.mythos import creative_exchange as creative, semantic_primes as primes
+from narrative.runtime import creative_exchange as creative, semantic_primes as primes
 
 
 class SemanticPrimeTests(unittest.TestCase):

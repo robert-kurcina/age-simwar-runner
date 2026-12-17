@@ -4,13 +4,13 @@ import json
 from pathlib import Path
 import unittest
 
-from age_runtime.core.runner import (
+from strategic.runtime.runner import (
     initialize, digest, verify_checkpoint, advance, communicate, assess_proposition,
     establish_context, record_diplomacy, commit_decision, faction_packet,
     accept_faction_choice, schedule_development,
 )
-from age_runtime.core.observations import observe
-from age_runtime.core.institutional_memory import recall, reminder_index
+from strategic.runtime.observations import observe
+from strategic.runtime.institutional_memory import recall, reminder_index
 
 
 class GrantInspectionQualification(unittest.TestCase):

@@ -2,10 +2,10 @@
 from pathlib import Path
 import unittest
 
-from age_runtime.core.campaign_discovery import discover
-from age_runtime.core.draft_rehearsal import start_rehearsal
-from age_runtime.core.private_play import pending_factions, model_packet, model_choice, update, verify, record_decision
-from age_runtime.core.runner import digest
+from strategic.runtime.campaign_discovery import discover
+from strategic.runtime.draft_rehearsal import start_rehearsal
+from strategic.runtime.private_play import pending_factions, model_packet, model_choice, update, verify, record_decision
+from strategic.runtime.runner import digest
 
 ROOT = Path(__file__).resolve().parents[2] / "strategic/scenarios/sh44ser/production-accord/inventory.json"
 SID = "production-accord-critical-goods-draft"
@@ -52,9 +52,9 @@ class ProductionAccordTests(unittest.TestCase):
 
     def test_milestone_gates_and_order_independence(self):
         from copy import deepcopy
-        from age_runtime.core.economy import resolve_projects, validate_projects
-        from age_runtime.core.private_play import decision_brief
-        from age_runtime.core.runner import initialize
+        from strategic.runtime.economy import resolve_projects, validate_projects
+        from strategic.runtime.private_play import decision_brief
+        from strategic.runtime.runner import initialize
         opening = start_rehearsal(ROOT, SID, "fiji")
         assessment = next(p for p in decision_brief(opening)["projects"] if p["id"] == "fiji_chassis")
         self.assertTrue(assessment["dependency_blocked"])
@@ -97,10 +97,10 @@ class ProductionAccordTests(unittest.TestCase):
 
     def test_permission_lifecycle_blocks_progress_independently(self):
         from copy import deepcopy
-        from age_runtime.core.economy import resolve_projects, validate_projects
-        from age_runtime.core.negotiation import apply, resolve
-        from age_runtime.core.private_play import decision_brief
-        from age_runtime.core.runner import initialize
+        from strategic.runtime.economy import resolve_projects, validate_projects
+        from strategic.runtime.negotiation import apply, resolve
+        from strategic.runtime.private_play import decision_brief
+        from strategic.runtime.runner import initialize
         opening = start_rehearsal(ROOT, SID, "fiji")
         assessment = next(p for p in decision_brief(opening)["projects"] if p["id"] == "fiji_chassis")
         self.assertTrue(assessment["permission_blocked_next_resolution"])
@@ -146,7 +146,7 @@ class ProductionAccordTests(unittest.TestCase):
 
 
     def test_integrated_industrial_routes(self):
-        from age_runtime.core.private_play import decision_brief
+        from strategic.runtime.private_play import decision_brief
 
         def play(route):
             session = start_rehearsal(ROOT, SID, "fiji")

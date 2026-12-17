@@ -1,7 +1,7 @@
 import copy
 import unittest
 from age_runtime.core import dxd_conditions
-from age_runtime.mythos import native_combat_magic as magic
+from narrative.runtime import native_combat_magic as magic
 
 
 class NarrativeMissilesTests(unittest.TestCase):

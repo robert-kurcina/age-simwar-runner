@@ -3,11 +3,11 @@ import json
 from pathlib import Path
 import unittest
 
-from age_runtime.core.runner import (initialize, negotiate, digest, verify_checkpoint,
+from strategic.runtime.runner import (initialize, negotiate, digest, verify_checkpoint,
                                      faction_packet, accept_faction_choice, advance)
-from age_runtime.core.negotiation import active_permission
-from age_runtime.core.observations import observe
-from age_runtime.core.institutional_memory import recall
+from strategic.runtime.negotiation import active_permission
+from strategic.runtime.observations import observe
+from strategic.runtime.institutional_memory import recall
 
 
 class StrategicPermissionTests(unittest.TestCase):

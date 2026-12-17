@@ -2,9 +2,9 @@ import copy
 import json
 import unittest
 from pathlib import Path
-from age_runtime.core.runner import initialize, advance, verify_checkpoint, submit_request, save
-from age_runtime.core.observations import observe
-from age_runtime.core.actions import register_request, validate_request
+from strategic.runtime.runner import initialize, advance, verify_checkpoint, submit_request, save
+from strategic.runtime.observations import observe
+from strategic.runtime.actions import register_request, validate_request
 
 class RunnerTest(unittest.TestCase):
     def setUp(self):
@@ -324,7 +324,7 @@ class RunnerTest(unittest.TestCase):
         self.assertTrue(json.loads(result.stdout)["valid"])
 
     def test_compare_completed_sessions(self):
-        from age_runtime.core.comparison import compare
+        from strategic.runtime.comparison import compare
         a = initialize(self.s)
         b = submit_request(self.s, a, "library", {"action": "request_room_inspection"})
         for _ in range(2):
@@ -337,7 +337,7 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(result["left"]["milestones"], {"passed": 2, "total": 2})
 
     def test_compare_rejects_incomplete_or_changed_scenario(self):
-        from age_runtime.core.comparison import compare
+        from strategic.runtime.comparison import compare
         a = initialize(self.s)
         b = advance(self.s, advance(self.s, a))
         with self.assertRaisesRegex(ValueError, "completed sessions"):
@@ -368,7 +368,7 @@ class RunnerTest(unittest.TestCase):
                 run_library(bad)
 
     def test_campaign_catalog(self):
-        from age_runtime.core.campaign import load_campaign
+        from strategic.runtime.campaign import load_campaign
         root = Path(__file__).resolve().parents[1] / "campaigns/civic-recovery"
         data = load_campaign(root / "campaign.json")
         entries = [entry for group in data["groups"] for entry in group["scenarios"]]
@@ -382,7 +382,7 @@ class RunnerTest(unittest.TestCase):
             self.assertTrue(all(c["passed"] for c in state["checks"]))
 
     def test_campaign_invalid_references(self):
-        from age_runtime.core.campaign import load_campaign
+        from strategic.runtime.campaign import load_campaign
         import tempfile
         import shutil
         source = Path(__file__).resolve().parents[1] / "campaigns/civic-recovery"
@@ -411,7 +411,7 @@ class RunnerTest(unittest.TestCase):
 
     def test_service_restoration_causal_replay(self):
         import tempfile
-        from age_runtime.core.comparison import compare
+        from strategic.runtime.comparison import compare
         s = json.loads((Path(__file__).resolve().parents[1] / "campaigns/civic-recovery/service-restoration.json").read_text())
         a = initialize(s)
         b = submit_request(s, a, "coordinator", {"action": "restore_service_center"})
@@ -512,7 +512,7 @@ class RunnerTest(unittest.TestCase):
             initialize(s)
 
     def test_campaign_continuity_and_replay(self):
-        from age_runtime.core.continuity import export_transition, verify_transition
+        from strategic.runtime.continuity import export_transition, verify_transition
         root = Path(__file__).resolve().parents[1] / "campaigns/civic-recovery"
         manifest = root / "campaign.json"
         s = json.loads((root / "service-restoration.json").read_text())
@@ -538,7 +538,7 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(initialize(original)["values"]["open_service_centers"], 0)
 
     def test_continuity_rejects_invalid_source_and_tampering(self):
-        from age_runtime.core.continuity import export_transition, verify_transition
+        from strategic.runtime.continuity import export_transition, verify_transition
         root = Path(__file__).resolve().parents[1] / "campaigns/civic-recovery"
         manifest = root / "campaign.json"
         s = json.loads((root / "service-restoration.json").read_text())

@@ -3,9 +3,9 @@ import json
 from pathlib import Path
 import unittest
 
-from age_runtime.core.runner import initialize, communicate, digest, verify_checkpoint, commit_decision
-from age_runtime.core.observations import observe
-from age_runtime.core.institutional_memory import recall, reminder_index
+from strategic.runtime.runner import initialize, communicate, digest, verify_checkpoint, commit_decision
+from strategic.runtime.observations import observe
+from strategic.runtime.institutional_memory import recall, reminder_index
 
 
 class InstitutionalMemoryTest(unittest.TestCase):

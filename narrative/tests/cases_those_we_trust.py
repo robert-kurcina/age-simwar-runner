@@ -1,7 +1,7 @@
 """Those We Trust: prospective native initialization, actor scope and replay."""
 import json
 import unittest
-from age_runtime.mythos import admission, crucible, mythos
+from narrative.runtime import admission, crucible, mythos
 
 SID = "those-we-trust-dxd-trial"
 

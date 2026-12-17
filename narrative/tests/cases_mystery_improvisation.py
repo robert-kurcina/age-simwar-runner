@@ -3,7 +3,7 @@ import json
 import unittest
 
 from age_runtime.core import dxd
-from age_runtime.mythos import improvisation, mythos, epistemic, proposals
+from narrative.runtime import improvisation, mythos, epistemic, proposals
 from unittest.mock import patch
 
 

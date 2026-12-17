@@ -3,8 +3,8 @@ import json
 import unittest
 from pathlib import Path
 
-from age_runtime.core import runner
-from age_runtime.core.causal_compiler import compile_causal_pattern
+from strategic.runtime import runner
+from strategic.runtime.causal_compiler import compile_causal_pattern
 
 
 class CausalCompilerTests(unittest.TestCase):

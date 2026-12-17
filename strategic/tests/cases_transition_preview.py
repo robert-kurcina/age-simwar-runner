@@ -3,10 +3,10 @@ from copy import deepcopy
 from pathlib import Path
 import unittest
 
-from age_runtime.core.draft_rehearsal import start_rehearsal
-from age_runtime.core.private_play import establish_context, pending_factions, model_packet, model_choice, update
-from age_runtime.core.runner import digest
-from age_runtime.core.transition_preview import transition_preview, continue_rehearsal
+from strategic.runtime.draft_rehearsal import start_rehearsal
+from strategic.runtime.private_play import establish_context, pending_factions, model_packet, model_choice, update
+from strategic.runtime.runner import digest
+from strategic.runtime.transition_preview import transition_preview, continue_rehearsal
 
 ROOT = Path(__file__).resolve().parents[2] / "strategic/scenarios/sh44ser/conflagration/inventory.json"
 SOURCE = "mainlander-ingress-regional-draft"
@@ -56,7 +56,7 @@ class TransitionPreviewTests(unittest.TestCase):
 
 
     def test_confirmed_continuation_preserves_target_baseline(self):
-        from age_runtime.core.private_play import briefing, verify
+        from strategic.runtime.private_play import briefing, verify
         previous = self.complete()
         original = digest(previous)
         selectors = [{"kind": "established_context", "id": "inc:fiji_room"}]
@@ -81,8 +81,8 @@ class TransitionPreviewTests(unittest.TestCase):
 
 
     def test_multi_phase_memory_and_independent_model_visibility(self):
-        from age_runtime.core.private_play import briefing, verify
-        from age_runtime.core.transition_preview import model_memory_candidates
+        from strategic.runtime.private_play import briefing, verify
+        from strategic.runtime.transition_preview import model_memory_candidates
         previous = self.complete()
         own = {"kind": "established_context", "id": "inc:fiji_room"}
         other = {"kind": "established_context", "id": "inc:shanter_room"}
@@ -126,7 +126,7 @@ class TransitionPreviewTests(unittest.TestCase):
 
 
     def test_campaign_progression_is_read_only_and_actor_local(self):
-        from age_runtime.core.campaign_discovery import progression
+        from strategic.runtime.campaign_discovery import progression
         opening = start_rehearsal(ROOT, SOURCE, "fiji")
         self.assertFalse(progression(ROOT, opening)["choices"])
         previous = self.complete()
@@ -145,7 +145,7 @@ class TransitionPreviewTests(unittest.TestCase):
         self.assertEqual(digest(previous), before)
 
     def test_progression_without_selected_memory(self):
-        from age_runtime.core.campaign_discovery import progression
+        from strategic.runtime.campaign_discovery import progression
         session = start_rehearsal(ROOT, SOURCE, "fiji")
         for _ in range(4):
             for actor in pending_factions(session):

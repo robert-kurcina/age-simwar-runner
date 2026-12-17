@@ -4,8 +4,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from age_runtime.core.matrix_qualification import choose, run_case
-from age_runtime.core import private_play as play
+from strategic.runtime.matrix_qualification import choose, run_case
+from strategic.runtime import private_play as play
 
 
 class MatrixQualificationTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from age_runtime.mythos import events
+from narrative.runtime import events
 
 
 class DramaticTimingTests(unittest.TestCase):

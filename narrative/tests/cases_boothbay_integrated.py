@@ -8,12 +8,12 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from age_runtime.mythos import game, mythos
+from narrative.runtime import game, mythos
 
 
 class BoothbayIntegratedTests(unittest.TestCase):
     def test_eleanor_search_has_independent_and_preventable_consequences(self):
-        from age_runtime.mythos import events
+        from narrative.runtime import events
         _, rules = mythos.load("boothbay-integrated")
         keys = ("eleanor_search_lead", "eleanor_search_dispatch",
                 "eleanor_search_separation", "eleanor_search_safe_return",
@@ -46,7 +46,7 @@ class BoothbayIntegratedTests(unittest.TestCase):
             self.assertEqual(state["npcs"]["eleanor"]["location"], origin)
 
     def test_croft_recruitment_and_conditional_breach(self):
-        from age_runtime.mythos import events
+        from narrative.runtime import events
         for sid in ("boothbay-expanded", "boothbay-integrated"):
             _, rules = mythos.load(sid)
             actions = {a["id"]: a for a in rules["actions"]}
@@ -84,7 +84,7 @@ class BoothbayIntegratedTests(unittest.TestCase):
             self.assertNotIn("croft_confidence_disclosed", permitted["flags"])
 
     def test_pack_confrontation_preserves_avoidance_and_native_stakes(self):
-        from age_runtime.mythos import beats
+        from narrative.runtime import beats
         from age_runtime.core import dxd_injury
         for sid in ("boothbay-expanded", "boothbay-integrated"):
             _, rules = mythos.load(sid)
@@ -114,7 +114,7 @@ class BoothbayIntegratedTests(unittest.TestCase):
             self.assertFalse(any(x["action"] == key for x in beats.available(state, rules)))
 
     def test_landing_casualties_and_rescue_are_causally_bounded(self):
-        from age_runtime.mythos import events, beats
+        from narrative.runtime import events, beats
         for sid in ("boothbay-expanded", "boothbay-integrated"):
             _, rules = mythos.load(sid)
             keys = ("lower_landing_failure", "landing_crew_rescue", "landing_body_recovery")
@@ -158,7 +158,7 @@ class BoothbayIntegratedTests(unittest.TestCase):
 
     def test_lower_landing_failure_clock_and_prevention(self):
         # Isolate causal clock contract from travel, Tests and unrelated clocks.
-        from age_runtime.mythos import events
+        from narrative.runtime import events
         for sid in ("boothbay-expanded", "boothbay-integrated"):
             with self.subTest(scenario=sid):
                 _, rules = mythos.load(sid)

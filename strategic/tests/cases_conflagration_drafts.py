@@ -3,15 +3,15 @@ import copy
 import unittest
 from pathlib import Path
 
-from age_runtime.core.source_compiler import parse_json
-from age_runtime.core.private_play import inventory, select, supported, eligible_perspectives
-from age_runtime.core.runner import (
+from strategic.runtime.source_compiler import parse_json
+from strategic.runtime.private_play import inventory, select, supported, eligible_perspectives
+from strategic.runtime.runner import (
     initialize, digest, verify_checkpoint, advance, faction_packet,
     accept_faction_choice, commit_decision, communicate, assess_proposition,
     record_diplomacy, schedule_development,
 )
-from age_runtime.core.observations import observe
-from age_runtime.core.institutional_memory import recall
+from strategic.runtime.observations import observe
+from strategic.runtime.institutional_memory import recall
 
 ROOT = Path(__file__).resolve().parents[2] / "strategic/scenarios/sh44ser/conflagration"
 CATALOG = ROOT / "inventory.json"

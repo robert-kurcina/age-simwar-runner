@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from age_runtime.mythos import character_primes, drama_awards, interaction_primes, mythos
+from narrative.runtime import character_primes, drama_awards, interaction_primes, mythos
 
 SID = "seal-beneath-city-dxd-economic-qualification"
 KEY = "professional_accountability"
