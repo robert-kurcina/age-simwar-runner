@@ -1,0 +1,542 @@
+name: R1b migration audit
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/audit_migration_consumers.py'
+      - 'scripts/audit_runtime_dependencies.py'
+      - 'scripts/verify_runtime_boundaries.py'
+      - 'scripts/audit_source_contracts.py'
+      - 'scripts/audit_scenario_contracts.py'
+      - 'tools/**'
+      - '*.py'
+      - 'tests/**'
+      - 'narrative/tests/**'
+      - 'strategic/tests/**'
+      - 'narrative/scripts/**'
+      - 'strategic/scripts/**'
+      - 'age_runtime/**'
+      - 'actualizer/**'
+      - 'narrative/runtime/**'
+      - 'strategic/runtime/**'
+      - 'docs/migration/**'
+      - '.github/workflows/migration-audit.yml'
+permissions:
+  contents: read
+jobs:
+  reference-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scan pinned checkout without retired or private content
+        run: |
+          python scripts/audit_migration_consumers.py --self-test
+          python scripts/audit_migration_consumers.py --reject-legacy-strategic-scenario-paths --output "$RUNNER_TEMP/r1b-consumers.json"
+      - name: Verify R4b source and opening contracts with reviewed navigation paths
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d9-test-ownership-closure'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
+          printf '%s  %s\n' 'c2d4fe92fe215876a2fcdc752e192ee4f746c299c80798219d1124744cd3767b' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
+      - name: Verify R4c Strategic scenario opening contracts
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d9-test-ownership-closure'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/audit_scenario_contracts.py --output "$RUNNER_TEMP/r4c-scenario-contracts.json"
+          printf '%s  %s\n' 'c8f82f5ac0a73177c8643d7815b8f1d0f7802a297170fda988436083eb27601c' "$RUNNER_TEMP/r4c-scenario-contracts.json" | sha256sum -c -
+      - name: Verify Strategic Agent Pilot path repair
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d9-test-ownership-closure'
+        run: python -m unittest tests.test_strategic_agent_pilot -v
+      - name: Verify R4d test ownership and discovery
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r4d9-test-ownership-closure'
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=4127a376dd0584bed51d623692ce0c6c4a06431f
+          git fetch --no-tags --depth=1 origin "$baseline"
+          mkdir -p "$RUNNER_TEMP/r4d-baseline"
+          git archive "$baseline" | tar -xf - -C "$RUNNER_TEMP/r4d-baseline"
+          # Verify exact implementations against the pinned baseline, allowing reviewed fixture-root rebases.
+          python - "$RUNNER_TEMP/r4d-baseline" <<'PY'
+          import csv
+          import sys
+          from pathlib import Path
+          baseline = Path(sys.argv[1])
+          root = Path.cwd()
+          with (root / "docs/migration/r4d8-test-module-map.tsv").open() as stream:
+              prior = {row["old_module"]: row["new_module"] for row in csv.DictReader(stream, delimiter="\t")}
+          with (root / "docs/migration/r4d9-test-module-map.tsv").open() as stream:
+              current = {row["old_module"]: row["new_module"] for row in csv.DictReader(stream, delimiter="\t")}
+          assert len(prior) == 175 and len(current) == 198
+          assert all(current.get(old) == new for old, new in prior.items())
+          for old, new in current.items():
+              if old in prior:
+                  continue
+              before = (baseline / (old.replace(".", "/") + ".py")).read_bytes()
+              after = (root / (new.replace(".", "/") + ".py")).read_bytes()
+              source = b"Path(__file__).resolve().parents[1]"
+              expected = 1 if old in {"tests.test_contextual_event_library", "tests.test_generated_composition", "tests.test_metaphysical_sources", "tests.test_causal_compiler", "tests.test_draft_compilation", "tests.test_scenario_authoring", "tests.test_scenario_preparation", "tests.test_transition_preview", "tests.test_phase_memory", "tests.test_opportunity_latitude"} else 0
+              assert before.count(source) == expected, old
+              before = before.replace(source, b"Path(__file__).resolve().parents[2]")
+              assert before == after, old
+          print("23 relocated implementations verified against pinned baseline")
+          PY
+          python scripts/audit_test_discovery.py --baseline "$RUNNER_TEMP/r4d-baseline" --map docs/migration/r4d9-test-module-map.tsv --inventory "$RUNNER_TEMP/r4d-inventory.json" --output "$RUNNER_TEMP/r4d-discovery.json"
+          python - <<'PY'
+          import csv
+          from collections import Counter
+          from pathlib import Path
+          root = Path.cwd()
+          with (root / "docs/migration/r4d9-test-disposition.tsv").open() as stream:
+              rows = list(csv.DictReader(stream, delimiter="\t"))
+          with (root / "docs/migration/r4d9-test-module-map.tsv").open() as stream:
+              mapped = {row["old_module"]: row["new_module"] for row in csv.DictReader(stream, delimiter="\t")}
+          actual = {"tests." + path.stem for path in (root / "tests").glob("test_*.py")}
+          assert len(rows) == len(actual) == 240
+          assert len({row["original_module"] for row in rows}) == 240
+          assert {row["original_module"] for row in rows} == actual
+          counts = Counter(row["classification"] for row in rows)
+          assert counts == {"track_narrative": 144, "track_strategic": 54, "track_actualizer": 1, "shared_rules": 10, "shared_rules_integration": 7, "shared_engine": 13, "shared_integration": 9, "migration_guard": 2}, counts
+          for row in rows:
+              old, new = row["original_module"], row["canonical_module"]
+              assert row["rationale"].strip()
+              assert new == mapped.get(old, "actualizer.tests.cases" if old == "tests.test_actualizer" else old), row
+              assert (root / (new.replace(".", "/") + ".py")).is_file(), row
+          print("All 240 original root test modules have an explicit disposition:", counts)
+          PY
+          python -m unittest narrative.tests.cases_actor_local_authority narrative.tests.cases_capability_book_projection narrative.tests.cases_clock_response_windows narrative.tests.cases_compiled_resource_previews narrative.tests.cases_contextual_event_library narrative.tests.cases_dxd_audit narrative.tests.cases_generated_composition narrative.tests.cases_masked_direction narrative.tests.cases_metaphysical_sources narrative.tests.cases_pattern_compiler narrative.tests.cases_pattern_validation narrative.tests.cases_role_history narrative.tests.cases_scenario_admission narrative.tests.cases_session_resources narrative.tests.cases_settlement_activity narrative.tests.cases_timed_clock_travel_observation strategic.tests.cases_causal_compiler strategic.tests.cases_draft_compilation strategic.tests.cases_opportunity_latitude strategic.tests.cases_phase_memory strategic.tests.cases_scenario_authoring strategic.tests.cases_scenario_preparation strategic.tests.cases_transition_preview -q
+          python -m unittest tests.test_actor_local_authority tests.test_capability_book_projection tests.test_clock_response_windows tests.test_compiled_resource_previews tests.test_contextual_event_library tests.test_dxd_audit tests.test_generated_composition tests.test_masked_direction tests.test_metaphysical_sources tests.test_pattern_compiler tests.test_pattern_validation tests.test_role_history tests.test_scenario_admission tests.test_session_resources tests.test_settlement_activity tests.test_timed_clock_travel_observation tests.test_causal_compiler tests.test_draft_compilation tests.test_opportunity_latitude tests.test_phase_memory tests.test_scenario_authoring tests.test_scenario_preparation tests.test_transition_preview -q
+      - name: Verify R5b1 persistence extraction and baseline replay
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r5b1-shared-persistence'
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=c938b1b4531cda07711305bebaeb6016190791ac
+          git fetch --no-tags --depth=1 origin "$baseline"
+          work="$(mktemp -d)"
+          mkdir "$work/baseline"
+          git archive "$baseline" | tar -xf - -C "$work/baseline"
+          python - "$work/baseline" <<'PY'
+          import ast
+          from pathlib import Path
+          import sys
+          root = Path(sys.argv[1])
+          def functions(path):
+              source = path.read_text()
+              return {node.name: ast.get_source_segment(source, node)
+                      for node in ast.parse(source).body
+                      if isinstance(node, ast.FunctionDef)}
+          before = functions(root / "age_runtime/core/runner.py")
+          after = functions(Path("age_runtime/core/persistence.py"))
+          assert set(after) == {"digest", "save"}
+          for name in after:
+              assert before[name] == after[name], name
+          assert functions(root / "age_runtime/mythos/mythos.py")["digest"] == functions(Path("age_runtime/mythos/mythos.py"))["digest"]
+          print("Exact persistence bodies and distinct Mythos digest verified")
+          PY
+          cat > "$work/replay.py" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from age_runtime.core import runner
+          from age_runtime.mythos import mythos
+          out = Path(sys.argv[1])
+          out.mkdir()
+          s = json.loads(Path("scenarios/demo.json").read_text())
+          b = runner.advance(s, runner.initialize(s))
+          runner.verify_checkpoint(s, b)
+          runner.save(out / "strategic.json", b)
+          m = mythos.step(mythos.initial("boothbay", 42), "inspect_docks")
+          mythos.verify(m)
+          runner.save(out / "narrative.json", m)
+          print(runner.digest(b), mythos.digest(m))
+          PY
+          (cd "$work/baseline" && PYTHONPATH=. python "$work/replay.py" "$work/before")
+          PYTHONPATH=. python "$work/replay.py" "$work/after"
+          cmp "$work/before/strategic.json" "$work/after/strategic.json"
+          cmp "$work/before/narrative.json" "$work/after/narrative.json"
+          python -m unittest tests.test_persistence tests.test_participants tests.test_configuration_evidence tests.test_chat_handoff tests.test_runner tests.test_mythos -q
+      - name: Verify R5b2 source inputs and baseline replay
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r5b2-shared-source-inputs'
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=bb191e31e993a468e9bdb7c028d045dfdcbdb725
+          git fetch --no-tags --depth=1 origin "$baseline"
+          work="$(mktemp -d)"
+          mkdir "$work/baseline"
+          git archive "$baseline" | tar -xf - -C "$work/baseline"
+          python - "$work/baseline" <<'PY'
+          import ast
+          from pathlib import Path
+          import sys
+          def functions(path):
+              source = path.read_text()
+              return {node.name: ast.get_source_segment(source, node)
+                      for node in ast.parse(source).body if isinstance(node, ast.FunctionDef)}
+          before = functions(Path(sys.argv[1]) / "age_runtime/core/source_compiler.py")
+          after = functions(Path("age_runtime/core/source_inputs.py"))
+          assert set(after) == {"unique_pairs", "parse_json", "git", "read_pinned_source", "resolve_reference", "resolve_evidence"}
+          assert all(before[name] == body for name, body in after.items())
+          remaining = functions(Path("age_runtime/core/source_compiler.py"))
+          assert remaining == {k: v for k, v in before.items() if k not in after}
+          print("Exact source input and remaining compiler bodies verified")
+          PY
+          cat > "$work/replay.py" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from age_runtime.core import runner
+          from age_runtime.mythos import mythos
+          out = Path(sys.argv[1])
+          out.mkdir()
+          s = json.loads(Path("scenarios/demo.json").read_text())
+          b = runner.advance(s, runner.initialize(s))
+          runner.verify_checkpoint(s, b)
+          runner.save(out / "strategic.json", b)
+          m = mythos.step(mythos.initial("boothbay", 42), "inspect_docks")
+          mythos.verify(m)
+          runner.save(out / "narrative.json", m)
+          print(runner.digest(b), mythos.digest(m))
+          PY
+          # Existing unordered dictionary construction makes unseeded raw JSON
+          # byte comparison flaky across processes. Preserve serialization.
+          (cd "$work/baseline" && PYTHONHASHSEED=0 PYTHONPATH=. python "$work/replay.py" "$work/before")
+          PYTHONHASHSEED=0 PYTHONPATH=. python "$work/replay.py" "$work/after"
+          cmp "$work/before/strategic.json" "$work/after/strategic.json"
+          cmp "$work/before/narrative.json" "$work/after/narrative.json"
+          python -m unittest tests.test_source_inputs tests.test_source_compiler tests.test_participants tests.test_configuration_evidence tests.test_setting_intelligence tests.test_local_model tests.test_crucible_local tests.test_faction_context tests.test_historical_dates tests.test_runner tests.test_mythos -q
+      - name: Verify R5b3 catalog and transport boundaries
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r5b3-shared-catalog-transport'
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=25342add154e3c8590a58aae77ab01ca3f9d215d
+          git fetch --no-tags --depth=1 origin "$baseline"
+          work="$(mktemp -d)"
+          mkdir "$work/baseline"
+          git archive "$baseline" | tar -xf - -C "$work/baseline"
+          python - "$work/baseline" <<'PY'
+          import ast
+          from pathlib import Path
+          import sys
+          def definitions(path):
+              source = path.read_text()
+              return {node.name: ast.get_source_segment(source, node)
+                      for node in ast.parse(source).body
+                      if isinstance(node, (ast.FunctionDef, ast.ClassDef))}
+          for old, new, expected in [
+              ("age_runtime/core/campaign.py", "age_runtime/core/campaign_catalog.py", {"bundled_manifest_paths"}),
+              ("age_runtime/interfaces/local_model.py", "age_runtime/interfaces/model_transport.py", {"NoRedirect", "endpoint", "complete_json"}),
+          ]:
+              before = definitions(Path(sys.argv[1]) / old)
+              moved = definitions(Path(new))
+              retained = definitions(Path(old))
+              assert set(moved) == expected
+              assert all(before[name] == body for name, body in moved.items())
+              assert retained == {name: body for name, body in before.items() if name not in moved}
+          print("Exact moved and retained catalog/transport definitions verified")
+          PY
+          cat > "$work/replay.py" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from age_runtime.core import runner
+          from age_runtime.mythos import mythos
+          out = Path(sys.argv[1])
+          out.mkdir()
+          s = json.loads(Path("scenarios/demo.json").read_text())
+          b = runner.advance(s, runner.initialize(s))
+          runner.verify_checkpoint(s, b)
+          runner.save(out / "strategic.json", b)
+          m = mythos.step(mythos.initial("boothbay", 42), "inspect_docks")
+          mythos.verify(m)
+          runner.save(out / "narrative.json", m)
+          print(runner.digest(b), mythos.digest(m))
+          PY
+          (cd "$work/baseline" && PYTHONHASHSEED=0 PYTHONPATH=. python "$work/replay.py" "$work/before" && PYTHONHASHSEED=0 python game.py list > "$work/before/catalog.json" && PYTHONHASHSEED=0 python game.py describe mythos boothbay > "$work/before/profile.json")
+          PYTHONHASHSEED=0 PYTHONPATH=. python "$work/replay.py" "$work/after"
+          PYTHONHASHSEED=0 python game.py list > "$work/after/catalog.json"
+          PYTHONHASHSEED=0 python game.py describe mythos boothbay > "$work/after/profile.json"
+          for name in strategic narrative catalog profile; do
+            cmp "$work/before/$name.json" "$work/after/$name.json"
+          done
+          python -m unittest tests.test_shared_interfaces tests.test_local_model tests.test_campaign_discovery tests.test_scenario_profile tests.test_crucible_local tests.test_referee_exchange tests.test_concern_exchange tests.test_strategic_interaction tests.test_strategic_settlement tests.test_faction_deliberation tests.test_strategic_cycle tests.test_strategic_agent_pilot tests.test_strategic_trial tests.test_runner tests.test_mythos -q
+      - name: Capture R5a runtime dependency evidence
+        run: |
+          python scripts/audit_runtime_dependencies.py --self-test
+          python scripts/audit_runtime_dependencies.py --output "$RUNNER_TEMP/r5a-runtime-dependencies.json"
+      - name: Verify R5a2 baseline runtime ownership ledger
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r5a2-runtime-ownership'
+        run: |
+          python - "$RUNNER_TEMP/r5a-runtime-dependencies.json" <<'PY'
+          import csv
+          import json
+          import sys
+          from collections import Counter
+          from pathlib import Path
+          report = json.loads(Path(sys.argv[1]).read_text())
+          with Path("docs/migration/r5a2-runtime-ownership.tsv").open() as stream:
+              rows = list(csv.DictReader(stream, delimiter="\t"))
+          actual = {row["module"]: row["path"] for row in report["runtime"]}
+          assert len(rows) == len(actual) == 210
+          assert len({row["module"] for row in rows}) == 210
+          assert {row["module"]: row["current_path"] for row in rows} == actual
+          assert all(row["rationale"].strip() for row in rows)
+          counts = Counter(row["disposition"] for row in rows)
+          assert counts == {"actualizer_keep":5,"shared_keep":29,"strategic_candidate":58,"mixed_hold":11,"shared_demo_keep":4,"narrative_candidate":103}, counts
+          assert not report["errors"] and not report["missing_seeds"]
+          assert not any(row["unresolved_internal"] for row in report["python_inventory"].values())
+          print("R5a2 complete baseline disposition:", counts)
+          PY
+      - name: Verify R5c1 coherent Narrative runtime relocation
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r5c1-narrative-runtime'
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=7ccb3a2ec30faf4f0035f297293da4cbd912e974
+          git fetch --no-tags --depth=1 origin "$baseline"
+          work="$(mktemp -d)"
+          mkdir "$work/baseline"
+          git archive "$baseline" | tar -xf - -C "$work/baseline"
+          python - "$work/baseline" "$RUNNER_TEMP/r5a-runtime-dependencies.json" <<'PY'
+          import ast, csv, hashlib, json, sys
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          def blob(raw):
+              return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw).hexdigest()
+          with Path("docs/migration/r5c1-runtime-moves.tsv").open() as stream:
+              rows = list(csv.DictReader(stream, delimiter="\t"))
+          assert len(rows) == 111
+          assert len({r["new_path"] for r in rows}) == 111
+          assert {r["old_path"] for r in rows} == {p.relative_to(root).as_posix() for p in (root / "age_runtime/mythos").iterdir() if p.is_file()} | {"age_runtime/interfaces/crucible_local.py"}
+          assert {r["new_path"] for r in rows} == {p.as_posix() for p in Path("narrative/runtime").iterdir() if p.is_file()}
+          assert sum(r["change"] == "exact" for r in rows) == 30
+          for r in rows:
+              old, new = root / r["old_path"], Path(r["new_path"])
+              before, after = old.read_bytes(), new.read_bytes()
+              assert blob(before) == r["baseline_blob"], r
+              assert blob(after) == r["candidate_blob"], r
+              expected = before.replace(b"age_runtime.mythos", b"narrative.runtime") if old.suffix == ".py" else before
+              if r["change"] == "namespace_and_fingerprint":
+                  assert old.name == "admission.py"
+                  def other_code(raw):
+                      tree = ast.parse(raw)
+                      tree.body = [n for n in tree.body if not isinstance(n, ast.FunctionDef) or n.name != "engine_source"]
+                      return ast.dump(tree, include_attributes=False)
+                  assert other_code(expected) == other_code(after), r
+              else:
+                  assert expected == after, r
+              if old.suffix == ".json":
+                  assert not Path(r["old_path"]).exists(), r
+          report = json.loads(Path(sys.argv[2]).read_text())
+          assert report["counts"]["runtime_modules"] == 214
+          assert sum(r["path"].startswith("narrative/runtime/") for r in report["runtime"]) == 104
+          assert sum(r["category"] == "compatibility" for r in report["python_inventory"].values()) == 104
+          assert not report["errors"] and not report["missing_seeds"]
+          assert not any(r["unresolved_internal"] for r in report["python_inventory"].values())
+          assert not any(e["target"].startswith("age_runtime.mythos") or e["target"] == "age_runtime.interfaces.crucible_local"
+                         for r in report["python_inventory"].values() if r["category"] == "runtime" for e in r["imports"])
+          print("111 moved paths, exact blobs/namespace changes, and canonical graph verified")
+          PY
+          python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
+          printf '%s  %s\n' 'c2d4fe92fe215876a2fcdc752e192ee4f746c299c80798219d1124744cd3767b' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
+          python scripts/audit_scenario_contracts.py --output "$RUNNER_TEMP/r4c-scenario-contracts.json"
+          printf '%s  %s\n' 'c8f82f5ac0a73177c8643d7815b8f1d0f7802a297170fda988436083eb27601c' "$RUNNER_TEMP/r4c-scenario-contracts.json" | sha256sum -c -
+          cat > "$work/replay.py" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from age_runtime.core import runner
+          from age_runtime.mythos import mythos
+          out = Path(sys.argv[1])
+          out.mkdir()
+          s = json.loads(Path("scenarios/demo.json").read_text())
+          b = runner.advance(s, runner.initialize(s))
+          runner.verify_checkpoint(s, b)
+          runner.save(out / "strategic.json", b)
+          m = mythos.step(mythos.initial("boothbay", 42), "inspect_docks")
+          mythos.verify(m)
+          runner.save(out / "narrative.json", m)
+          PY
+          (cd "$work/baseline" && PYTHONHASHSEED=0 PYTHONPATH=. python "$work/replay.py" "$work/before" && PYTHONHASHSEED=0 python game.py list > "$work/before/catalog.json" && PYTHONHASHSEED=0 python game.py describe mythos boothbay > "$work/before/profile.json")
+          PYTHONHASHSEED=0 PYTHONPATH=. python "$work/replay.py" "$work/after"
+          PYTHONHASHSEED=0 python game.py list > "$work/after/catalog.json"
+          PYTHONHASHSEED=0 python game.py describe mythos boothbay > "$work/after/profile.json"
+          for name in strategic narrative catalog profile; do
+            cmp "$work/before/$name.json" "$work/after/$name.json"
+          done
+          python -m unittest tests.test_narrative_runtime_ownership tests.test_native_admission_baseline tests.test_shared_interfaces tests.test_mythos tests.test_crucible_local tests.test_creative_exchange -q
+      - name: Verify R5c2 coherent Strategic runtime relocation
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r5c2-strategic-runtime'
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=360cc83265b82521f47fb5685a8203d12623550d
+          git fetch --no-tags --depth=1 origin "$baseline"
+          work="$(mktemp -d)"
+          mkdir "$work/baseline"
+          git archive "$baseline" | tar -xf - -C "$work/baseline"
+          python - "$work/baseline" "$RUNNER_TEMP/r5a-runtime-dependencies.json" <<'PY'
+          import ast, csv, hashlib, json, re, sys
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          def blob(raw):
+              return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw).hexdigest()
+          with Path("docs/migration/r5c2-runtime-moves.tsv").open() as stream:
+              rows = list(csv.DictReader(stream, delimiter="\t"))
+          assert len(rows) == 65
+          assert len({r["old_path"] for r in rows}) == len({r["new_path"] for r in rows}) == 65
+          assert {r["new_path"] for r in rows} | {"strategic/runtime/__init__.py"} == {p.as_posix() for p in Path("strategic/runtime").glob("*.py")}
+          assert sum(r["change"] == "exact" for r in rows) == 10
+          assert sum(r["cli"] == "true" for r in rows) == 22
+          mapping = {r["old_path"][:-3].replace("/", "."): r["new_path"][:-3].replace("/", ".") for r in rows}
+          full = re.compile(r"(?m)^(\s*(?:from|import) )(" + "|".join(re.escape(n) for n in sorted(mapping)) + r")(?=\s|$)")
+          package = re.compile(r"(?m)^(\s*from )(age_runtime\.(?:core|interfaces))( import\s*(?:\(\s*)?)([A-Za-z_][A-Za-z_0-9]*)")
+          for r in rows:
+              before = (root / r["old_path"]).read_bytes()
+              after = Path(r["new_path"]).read_bytes()
+              assert blob(before) == r["baseline_blob"] and blob(after) == r["candidate_blob"], r
+              expected = full.sub(lambda m: m[1] + mapping[m[2]], before.decode())
+              expected = package.sub(lambda m: m[1] + ("strategic.runtime" if m[2] + "." + m[4] in mapping else m[2]) + m[3] + m[4], expected)
+              assert expected.encode() == after, r
+              assert (before == after) == (r["change"] == "exact"), r
+              # Independently ensure normalization modifies imports, not other AST nodes.
+              def nonimports(raw):
+                  class StripImports(ast.NodeTransformer):
+                      def visit_Import(self, node):
+                          return ast.Pass()
+                      def visit_ImportFrom(self, node):
+                          return ast.Pass()
+                  return ast.dump(StripImports().visit(ast.parse(raw)), include_attributes=False)
+              assert nonimports(before) == nonimports(after), r
+          report = json.loads(Path(sys.argv[2]).read_text())
+          assert report["counts"]["runtime_modules"] == 215
+          assert sum(r["path"].startswith("strategic/runtime/") for r in report["runtime"]) == 66
+          aliases = {r["module"] for r in report["python_inventory"].values() if r["category"] == "compatibility"}
+          assert len(aliases) == 169
+          assert not report["errors"] and not report["missing_seeds"]
+          assert not any(r["unresolved_internal"] for r in report["python_inventory"].values())
+          assert not any(e["target"] in aliases for r in report["python_inventory"].values() if r["category"] == "runtime" for e in r["imports"])
+          assert not any((src.startswith("narrative.runtime") and dst.startswith("strategic.runtime")) or
+                         (src.startswith("strategic.runtime") and dst.startswith("narrative.runtime"))
+                         for src, targets in report["runtime_edges"].items() for dst in targets)
+          assert sorted(map(len, report["runtime_cycle_groups"])) == [2, 2, 2, 2, 3, 16, 17, 28]
+          print("65 moves, exact/import-only parity, and canonical graph verified")
+          PY
+          python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
+          printf '%s  %s\n' 'c2d4fe92fe215876a2fcdc752e192ee4f746c299c80798219d1124744cd3767b' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
+          python scripts/audit_scenario_contracts.py --output "$RUNNER_TEMP/r4c-scenario-contracts.json"
+          printf '%s  %s\n' 'c8f82f5ac0a73177c8643d7815b8f1d0f7802a297170fda988436083eb27601c' "$RUNNER_TEMP/r4c-scenario-contracts.json" | sha256sum -c -
+          cat > "$work/replay.py" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from age_runtime.core import runner
+          from age_runtime.mythos import mythos
+          out = Path(sys.argv[1])
+          out.mkdir()
+          s = json.loads(Path("scenarios/demo.json").read_text())
+          b = runner.advance(s, runner.initialize(s))
+          runner.verify_checkpoint(s, b)
+          runner.save(out / "strategic.json", b)
+          m = mythos.step(mythos.initial("boothbay", 42), "inspect_docks")
+          mythos.verify(m)
+          runner.save(out / "narrative.json", m)
+          PY
+          replay() {
+            local out="$1"
+            PYTHONHASHSEED=0 PYTHONPATH=. python "$work/replay.py" "$out"
+            PYTHONHASHSEED=0 python game.py list > "$out/catalog.json"
+            PYTHONHASHSEED=0 python game.py describe mythos boothbay > "$out/profile.json"
+            PYTHONHASHSEED=0 python game.py describe great-war manafount-rehearsal > "$out/great-war-profile.json"
+            PYTHONHASHSEED=0 python play.py private bundled-catalog > "$out/strategic-catalog.json"
+          }
+          (cd "$work/baseline" && replay "$work/before")
+          replay "$work/after"
+          for name in strategic narrative catalog profile great-war-profile strategic-catalog; do
+            cmp "$work/before/$name.json" "$work/after/$name.json"
+          done
+          python -m unittest tests.test_strategic_runtime_ownership tests.test_narrative_runtime_ownership tests.test_runner tests.test_private_play tests.test_local_model tests.test_great_war tests.test_strategic_agent_pilot -q
+      - name: Enforce canonical runtime boundaries
+        run: |
+          python scripts/verify_runtime_boundaries.py --self-test
+          python scripts/verify_runtime_boundaries.py --report "$RUNNER_TEMP/r5a-runtime-dependencies.json"
+      - name: Verify R5d pinned ownership and consumer baseline
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r5d-consolidated-architecture'
+        run: |
+          python scripts/verify_runtime_boundaries.py --report "$RUNNER_TEMP/r5a-runtime-dependencies.json" --baseline-ledger docs/migration/r5d-runtime-ownership.tsv
+          python - <<'PY'
+          import csv, hashlib
+          from pathlib import Path
+          with Path("docs/migration/r5d-runtime-ownership.tsv").open() as stream:
+              for row in csv.DictReader(stream, delimiter="\t"):
+                  raw = Path(row["path"]).read_bytes()
+                  blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw).hexdigest()
+                  assert blob == row["baseline_blob"], row["path"]
+          print("All 215 canonical runtime source blobs unchanged")
+          PY
+          python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
+          printf '%s  %s\n' 'c2d4fe92fe215876a2fcdc752e192ee4f746c299c80798219d1124744cd3767b' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
+          python scripts/audit_scenario_contracts.py --output "$RUNNER_TEMP/r4c-scenario-contracts.json"
+          printf '%s  %s\n' 'c8f82f5ac0a73177c8643d7815b8f1d0f7802a297170fda988436083eb27601c' "$RUNNER_TEMP/r4c-scenario-contracts.json" | sha256sum -c -
+      - name: Verify canonical audit consumers and frozen reports
+        run: |
+          python - "$RUNNER_TEMP/r5a-runtime-dependencies.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          report = json.loads(Path(sys.argv[1]).read_text())
+          inventory = report["python_inventory"]
+          aliases = {r["module"] for r in inventory.values() if r["category"] == "compatibility"}
+          for path in ("scripts/audit_source_contracts.py", "scripts/audit_scenario_contracts.py"):
+              row = inventory[path]
+              assert not row["unresolved_internal"], path
+              assert not any(e["target"] in aliases for e in row["imports"]), path
+          print("Both active contract auditors use canonical imports")
+          PY
+          python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
+          printf '%s  %s\n' 'c2d4fe92fe215876a2fcdc752e192ee4f746c299c80798219d1124744cd3767b' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
+          python scripts/audit_scenario_contracts.py --output "$RUNNER_TEMP/r4c-scenario-contracts.json"
+          printf '%s  %s\n' 'c8f82f5ac0a73177c8643d7815b8f1d0f7802a297170fda988436083eb27601c' "$RUNNER_TEMP/r4c-scenario-contracts.json" | sha256sum -c -
+      - name: Verify R6a2 regression consumer migration
+        if: github.event_name == 'pull_request' && github.head_ref == 'maintenance/r6a2-canonical-regression-consumers'
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=f37098ef5719fcfff10c33b98b21de5df85429ea
+          git fetch --no-tags --depth=1 origin "$baseline"
+          mkdir -p "$RUNNER_TEMP/r6a2-baseline"
+          git archive "$baseline" | tar -xf - -C "$RUNNER_TEMP/r6a2-baseline"
+          python scripts/audit_test_discovery.py --baseline "$RUNNER_TEMP/r6a2-baseline" --map docs/migration/r4d9-test-module-map.tsv --output "$RUNNER_TEMP/r4d-discovery.json"
+          python - "$RUNNER_TEMP/r5a-runtime-dependencies.json" <<'PYCODE'
+          import csv, hashlib, json, sys
+          from pathlib import Path
+          inventory = json.loads(Path(sys.argv[1]).read_text())["python_inventory"]
+          aliases = {r["module"] for r in inventory.values() if r["category"] == "compatibility"}
+          actual = {path for path, row in inventory.items() if row["category"] == "test"
+                    and any(edge["target"] in aliases for edge in row["imports"])}
+          assert actual == {"tests/test_masked_direction_migration.py", "tests/test_persistence.py",
+                            "tests/test_shared_interfaces.py", "tests/test_source_inputs.py"}, actual
+          with Path("docs/migration/r5d-runtime-ownership.tsv").open() as stream:
+              for row in csv.DictReader(stream, delimiter="\t"):
+                  raw = Path(row["path"]).read_bytes()
+                  blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw).hexdigest()
+                  assert blob == row["baseline_blob"], row["path"]
+          print("Four reviewed legacy regression consumers; all canonical runtime blobs unchanged")
+          PYCODE
+      - name: Capture Actualizer reference report
+        run: |
+          python -m actualizer.report > "$RUNNER_TEMP/r1b-actualizer.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r1b-migration-audit
+          path: |
+            ${{ runner.temp }}/r1b-consumers.json
+            ${{ runner.temp }}/r1b-actualizer.txt
+            ${{ runner.temp }}/r4b-source-contracts.json
+            ${{ runner.temp }}/r4c-scenario-contracts.json
+            ${{ runner.temp }}/r4d-inventory.json
+            ${{ runner.temp }}/r4d-discovery.json
+            ${{ runner.temp }}/r5a-runtime-dependencies.json
+          if-no-files-found: error

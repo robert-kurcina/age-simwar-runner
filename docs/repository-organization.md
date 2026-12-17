@@ -1,6 +1,6 @@
 # Repository organization — staged migration
 
-Status: R0–R4 qualified; R5 qualified (#949 merged and all gates passed); R6a1 qualified (#950 merged and all gates passed); R6a2 candidate; R6b/c compatibility and closure remain open. Structural maintenance only; no gameplay or research-priority changes.
+Status: R0–R4 qualified; R5 qualified (#949 merged and all gates passed); R6a1 qualified (#950 merged and all gates passed); R6a2 qualified (#951 merged and all gates passed); R6b candidate; R6c closure remains open. Structural maintenance only; no gameplay or research-priority changes.
 
 ## Current problem
 
@@ -263,3 +263,8 @@ PR #949 merged at `53c8e1e9abb37bcae1ba8b5eafe693b8274bef67`; all three gates pa
 ### R6a2 regression consumer migration
 
 PR #950 merged at `f37098ef5719fcfff10c33b98b21de5df85429ea`; all three gates passed. [R6a2 record](migration/r6a2-canonical-regression-consumers.md): migrate 223 ordinary regression consumers to canonical runtime imports, preserve explicit compatibility witnesses and complete discovery. No runtime or source changes. Candidate CI required; next R6b compatibility/guard disposition, then R6c closure.
+
+
+### R6b compatibility and migration-gate disposition
+
+PR #951 merged at `d6c4762b9fa7a8fbc48fdbfcd27818428017b933`; remote compare against its head reports no changed files. Local full regression 1,274/1,274 passed, Tests, migration audit and offline bundle all succeeded. [R6b compatibility review](migration/r6b-compatibility.md) and [185-path disposition](migration/r6b-compatibility-disposition.tsv) retain supported aliases, root interfaces, legacy discovery, Masked Direction and frozen E2. Retire 12 branch-only audit steps; preserve original workflow bytes in the Tombstone and all permanent gates. Remove the spurious fixed Narrative runtime module-count constraint while retaining its historical alias witness. Candidate qualification and final R6c replay/discovery/export remain required.

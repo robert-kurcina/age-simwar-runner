@@ -1,4 +1,5 @@
 """Runtime location, identity and source-provenance compatibility."""
+import csv
 import hashlib
 import importlib
 import json
@@ -13,8 +14,13 @@ RUNTIME = ROOT / "narrative" / "runtime"
 
 class NarrativeRuntimeOwnershipTests(unittest.TestCase):
     def test_all_legacy_submodules_alias_canonical_modules(self):
-        names = sorted(p.stem for p in RUNTIME.glob("*.py") if p.stem != "__init__")
-        self.assertEqual(len(names), 103)
+        # The move map identifies historical aliases, not every future runtime module.
+        with (ROOT / "docs/migration/r5c1-runtime-moves.tsv").open() as stream:
+            names = sorted(Path(row["new_path"]).stem for row in csv.DictReader(stream, delimiter="\t")
+                           if row["new_path"].endswith(".py") and
+                           Path(row["new_path"]).stem != "__init__")
+        self.assertEqual(len(names), 103)  # pinned historical map, not runtime size
+        self.assertEqual(len(set(names)), len(names))
         code = """import importlib, sys
 names = sys.argv[2:]
 for name in names:
