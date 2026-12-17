@@ -11,9 +11,10 @@ import sys
 # Direct script execution resolves local project modules.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from age_runtime.mythos import game, mythos, admission
-from age_runtime.core import campaign, play, runner, scenario_profile
-from age_runtime.core.campaign_discovery import bundled_catalog
+from narrative.runtime import game, mythos, admission
+from strategic.runtime import campaign, play, runner
+from age_runtime.core import scenario_profile
+from strategic.runtime.campaign_discovery import bundled_catalog
 
 
 def snapshot():

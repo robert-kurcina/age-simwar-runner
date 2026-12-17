@@ -255,3 +255,7 @@ PR #947 merged at `360cc83265b82521f47fb5685a8203d12623550d`; all three gates pa
 ### R5d consolidated runtime architecture — 2026-12-16
 
 PR #948 merged at `ea5122593df662a997276d78971ac46725b8cd25`; all three gates passed. Verified audit and source bundle checksums and tree identity. [Consolidated record](migration/r5d-consolidated-architecture.md), [215-module canonical ownership ledger](migration/r5d-runtime-ownership.tsv), and [compatibility disposition](migration/r5d-compatibility-disposition.tsv) establish closure candidate and residual R6 consumers. Add permanent boundary guard; no runtime changes. R6a migrates live audit/test consumers while preserving explicit compatibility tests and frozen evidence; R6b/c retain supported public surfaces unless replacement or accepted break is qualified, then final replay/export/cleanup. No forced deletion of all aliases.
+
+### R6a1 canonical audit consumers
+
+PR #949 merged at `53c8e1e9abb37bcae1ba8b5eafe693b8274bef67`; all three gates passed. R5 qualified. [R6a1 record](migration/r6a1-canonical-audit-consumers.md): switch both active source/scenario auditors to canonical imports, preserve shared profile, add permanent audit-consumer and frozen report checks. No runtime/test changes. Candidate CI required. Next migrate ordinary regression consumers, preserving explicit compatibility witnesses.

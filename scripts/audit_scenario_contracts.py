@@ -11,10 +11,10 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from age_runtime.core import great_war, runner
-from age_runtime.core.campaign_discovery import discover
-from age_runtime.core.draft_rehearsal import select_rehearsal, start_rehearsal
-from age_runtime.core.private_play import eligible_perspectives, inventory
+from strategic.runtime import great_war, runner
+from strategic.runtime.campaign_discovery import discover
+from strategic.runtime.draft_rehearsal import select_rehearsal, start_rehearsal
+from strategic.runtime.private_play import eligible_perspectives, inventory
 
 # Keys are stable report identifiers, not physical path strings.
 INVENTORIES = (
