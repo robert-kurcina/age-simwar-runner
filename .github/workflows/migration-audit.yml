@@ -480,6 +480,24 @@ jobs:
           printf '%s  %s\n' 'c2d4fe92fe215876a2fcdc752e192ee4f746c299c80798219d1124744cd3767b' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
           python scripts/audit_scenario_contracts.py --output "$RUNNER_TEMP/r4c-scenario-contracts.json"
           printf '%s  %s\n' 'c8f82f5ac0a73177c8643d7815b8f1d0f7802a297170fda988436083eb27601c' "$RUNNER_TEMP/r4c-scenario-contracts.json" | sha256sum -c -
+      - name: Verify canonical audit consumers and frozen reports
+        run: |
+          python - "$RUNNER_TEMP/r5a-runtime-dependencies.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          report = json.loads(Path(sys.argv[1]).read_text())
+          inventory = report["python_inventory"]
+          aliases = {r["module"] for r in inventory.values() if r["category"] == "compatibility"}
+          for path in ("scripts/audit_source_contracts.py", "scripts/audit_scenario_contracts.py"):
+              row = inventory[path]
+              assert not row["unresolved_internal"], path
+              assert not any(e["target"] in aliases for e in row["imports"]), path
+          print("Both active contract auditors use canonical imports")
+          PY
+          python scripts/audit_source_contracts.py --output "$RUNNER_TEMP/r4b-source-contracts.json"
+          printf '%s  %s\n' 'c2d4fe92fe215876a2fcdc752e192ee4f746c299c80798219d1124744cd3767b' "$RUNNER_TEMP/r4b-source-contracts.json" | sha256sum -c -
+          python scripts/audit_scenario_contracts.py --output "$RUNNER_TEMP/r4c-scenario-contracts.json"
+          printf '%s  %s\n' 'c8f82f5ac0a73177c8643d7815b8f1d0f7802a297170fda988436083eb27601c' "$RUNNER_TEMP/r4c-scenario-contracts.json" | sha256sum -c -
       - name: Capture Actualizer reference report
         run: |
           python -m actualizer.report > "$RUNNER_TEMP/r1b-actualizer.txt"

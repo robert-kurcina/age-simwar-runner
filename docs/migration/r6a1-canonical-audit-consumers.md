@@ -1,0 +1,7 @@
+# R6a1 — canonical contract audit consumers
+
+Baseline `53c8e1e9abb37bcae1ba8b5eafe693b8274bef67`, tree `f008939364d2abbeb7474ab49cbde43d7a3d1db1`. #949 merged; audit 49960585740, Tests 49960585674 and offline bundle 49960585879 all passed. R5d is qualified.
+
+Both active contract auditors now import Narrative/Strategic implementations directly from their canonical homes. The shared scenario_profile import is retained. No executable body, report schema, output path, historical evidence, runtime implementation or test changed. Verify both auditors have no legacy import edges using the existing dependency report, and compare generated source/scenario report SHA-256 values with the frozen R4 baselines. This gate is permanent; it checks report equivalence rather than freezing the number of modules. If a future authorized gameplay/source contract change requires changing these hashes, review and explicitly update the qualification expectation instead of silently accepting drift.
+
+This is the first bounded R6a tranche. No local test execution is claimed; candidate CI must verify the two report hashes, permanent architecture guard, Tests and extracted offline bundle. Next: migrate non-compatibility regression consumers in coherent batches, preserving deliberate legacy imports, patch targets, test discovery and historical evidence. The 227-file R5d test-consumer inventory is a baseline, not a demand to rewrite explicit compatibility tests. No aliases removed.
