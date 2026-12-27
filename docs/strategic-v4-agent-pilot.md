@@ -45,3 +45,26 @@ Feasibility evidence by month 3: at least one actual independently delivered int
 Behavioral evidence (not forced outcomes): independent initiative not supplied by referee/player; materially distinct strategy or competing ambition; actual response to newly observed information; cooperation or refusal with credible reasons; real consequence that changes a later feasible choice; earlier private policy correctly used after fresh inference; GM reminder used or deliberately dismissed; qualitative stakes legible to proxy player; human reviewer identifies a specific memorable decision, credible risk or changed understanding. For each opportunity log observed/not observed/not applicable, evidence IDs and outcome; do not invent events to check a box. If no meaningful independent choice or strategic consequence emerges, H4 remains unsupported in this premise even if technically sound. A single example supports feasibility, not a causal inference.
 
 After this run: compare V4-C (same opening, separately isolated player, competent GM curates opposition, same contextual direction) vs V4-D; common doctrine, model and settings, fair actor information, equivalent review and comparable or explicitly reported unequal compute, independent reviewer blinded where practical. Use multiple matched decision episodes and at least two independent fresh runs per arm as resources allow; do not force matching later choices. A/B anchoring, B/C contextual direction and H1 older-than-routine recall remain separate gates. No new architecture before observing actual failure; no AAA declaration from CI or proxy player self-rating. Human author UAT remains mandatory.
+
+
+## CP.2a persistent pilot (opt-in)
+
+After merged CP.1a/b, run the same frozen opening and V4-D supervision protocol with the journal and scoped Memory Book enabled. This is a distinct persistence feasibility configuration, not a modification of the frozen V4-A–D or H5-D/E comparators. Without `--persistence`, the original prompt path remains the control. An explicit timeout override is a separate recorded configuration choice; use equal settings for a matched comparison.
+
+Start with one committed month on the host running the LM Studio server, then three/six if the evidence warrants it. Performance is not a qualification criterion; the local request timeout can be increased for slower inference without changing the default. Use a new private output path for each run.
+
+```bash
+# From the merged repository; run inside an interactive tmux session if useful.
+curl http://127.0.0.1:1234/v1/models
+python -m age_runtime.interfaces.strategic_agent_pilot \
+  --persistence --model "EXACT_LOADED_MODEL_ID" \
+  --source-revision "$(git rev-parse HEAD)" --timeout-seconds 1800 \
+  --months 1 --output pilot-cp2a-01
+```
+
+For supervised ChatGPT relay use the same `--persistence` switch with the original relay command. The relay does not use the local timeout. Only the current exact role prompt may leave the private referee workspace.
+
+- Separate staff, player/faction, GM review, GM release draft and authorization calls use the exact journaled prompts. Actor prompts receive bounded deterministic restoration of older records omitted from routine context, when available. Staff already receives full actor-local observation; GM-only retrieval is separately scoped. An added record is historical evidence, not a command, prediction, or consent. The helper does not determine semantic relevance or force use.
+- Keep the trusted operator review, explicit independent authorizations, actual time advance and case-specific response windows. Edited GM drafts require a logged reason and native approval. No automatic fallback or rerun of an uncertain dispatch. The local/relay transport and reply are logged in `private-trace.jsonl`; model telemetry unavailable from the transport remains unknown. Prompt byte counts are not token counts.
+- Preserve `working-checkpoint.json`, `roles.sqlite`, the configuration/session ID in the private trace, and settled `month-NN-pair/` backups. The working checkpoint can contain admitted same-minute rounds without an elapsed month; report completed months from actually verified native advances and monthly exports. On interruption do not start a new process over those files or blindly resend. CP.1b's host API permits explicit exact pending-candidate reconciliation against the verified pair. The pilot CLI does not yet implement automatic interrupted-round resume. Keep the complete private output and record the first blocker, not a synthetic continuation.
+- Qualification remains actual independent inference: inspect whether an older retrieved record materially influenced an actor or GM decision, whether material recall was missed, whether changed circumstances/knowledge and consent were interpreted correctly, actual prompt bytes/elapsed calls and operator workload. Do not force an older-history opportunity. A focused synthetic integration test demonstrates delivery and replay, not real model use, experience, or superiority. If the first smoke run is quiet, record it honestly; do not manufacture a successful experiment.
