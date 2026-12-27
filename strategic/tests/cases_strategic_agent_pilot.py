@@ -102,3 +102,243 @@ class StrategicAgentPilotTests(unittest.TestCase):
             self.assertTrue(config["elapsed_time_includes_operator_relay"])
             self.assertEqual(len([row for row in trace if row["kind"] == "inference_output"]), 1)
             self.assertFalse((output / "month-01.json").exists())
+
+    def test_persistence_actual_pilot_path_with_speech_and_native_advance(self):
+        import sqlite3
+        from strategic.runtime import pilot_support
+        from strategic.runtime.role_history import RoleHistory
+        from strategic.runtime.observations import observe
+
+        captured = []
+        boundary = 0
+
+        def canonical(prompt):
+            return prompt.split(pilot_support.RECALL_MARKER, 1)[0].split(
+                "\nActor-local staff advice", 1)[0]
+
+        def infer(prompt, model, base, timeout, *, max_tokens):
+            self.assertEqual(timeout, 1800)
+            captured.append(prompt)
+            if prompt.startswith("Return exactly one JSON object with key briefing"):
+                return {"briefing": "Review actual means and commitments."}
+            if prompt.startswith("Act only as the named faction. Authorize"):
+                packet = json.loads(canonical(prompt).rsplit("\n", 1)[1])
+                return {"packet_id": packet["packet_id"], "approved": True, "reason": "Reviewed."}
+            if prompt.startswith("Act only as the named faction"):
+                packet = json.loads(canonical(prompt).split("\n", 1)[1])
+                actor = packet["actor"]
+                self.assertNotIn("evidence_index", packet)
+                if actor == "ridge" and boundary:
+                    self.assertIn("Private access discussion.", prompt)
+                active = actor == "league" and not boundary
+                return {"packet_id": packet["packet_id"], "intent": "Announce own service." if active else None,
+                        "limits": [], "messages": [{"recipients": ["ridge"],
+                            "claim": "Private access discussion."}] if active else []}
+            if prompt.startswith("Act as trusted Strategic GM. Draft"):
+                packet = json.loads(canonical(prompt).rsplit("\n", 1)[1])
+                if "league" in packet["exchange"]["choices"]:
+                    return {"kind": "unilateral", "actions": {"league": {
+                        "terms": "Announce own service; no borrowing.", "effects": [{
+                            "id": "inc:service", "kind": "administrative_detail", "label": "Service",
+                            "description": "Eastern League announced an independent service.",
+                            "audience": ["league"], "basis": "Synthetic immediate announcement."}]}}}
+                return {"kind": "unilateral", "actions": {}}
+            packet = json.loads(canonical(prompt).rsplit("\n", 1)[1])
+            return {"exchange_id": packet["exchange_id"], "interactions": [],
+                    "actors": {actor: {"disposition": "proposed" if choice["intent"] else "restraint",
+                                       "assessment": "Actual means considered.",
+                                       "proposed_terms": "Announce own service." if choice["intent"] else None,
+                                       "evidence": ["intent:" + actor]}
+                               for actor, choice in packet["choices"].items()}}
+
+        def answer(label):
+            nonlocal boundary
+            if label.startswith("Advance review"):
+                boundary += 1
+                return "round" if boundary == 1 else "advance"
+            if label.startswith("Actors needing"):
+                return '["ridge"]'
+            if label.startswith("Outstanding material"):
+                return "[]"
+            if label.startswith("Basis for safe"):
+                return "All required decisions and received speech reviewed."
+            return "yes"
+
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "private"
+            with patch.object(pilot, "complete_json", side_effect=infer):
+                result = pilot.run("mock", output, months=1, source_revision="test",
+                                   persistence=True, timeout_seconds=1800,
+                                   input_fn=answer, display=lambda _: None)
+            self.assertEqual(result["completed_months"], 1)
+            self.assertEqual(result["working_minute"], 43200)
+            self.assertTrue((output / "month-01-pair/roles.sqlite").is_file())
+            scenario = pilot.read_json(pilot.ROOT / "strategic/scenarios/qualification" / pilot.SCENARIO)
+            state = pilot.read_json(output / "month-01.json")
+            runner.verify_checkpoint(scenario, state)
+            self.assertEqual(state, pilot.read_json(output / "working-checkpoint.json"))
+            self.assertIn("inc:service", observe(scenario, state, "league")["established_context"])
+            self.assertNotIn("inc:service", observe(scenario, state, "maris")["established_context"])
+            journal = RoleHistory(scenario, output / "working-checkpoint.json", output / "roles.sqlite",
+                                  source_revision="test", session_id=result["journal_session"],
+                                  player_actor="maris", pilot_support=True)
+            self.assertEqual(journal.reconcile(), "settled")
+            self.assertNotIn("Private access discussion.", json.dumps(journal.history("player", "maris")))
+            self.assertIn("Private access discussion.", json.dumps(journal.history("faction", "ridge")))
+            with sqlite3.connect(output / "roles.sqlite") as db:
+                rows = db.execute("SELECT prompt,digest,status,phase FROM exchanges").fetchall()
+                self.assertCountEqual([r[0] for r in rows], captured)
+                self.assertTrue(all(r[1] == runner.digest(r[0]) and r[2] == "accepted" for r in rows))
+                self.assertEqual({r[3] for r in rows},
+                                 {"staff", "choice", "referee", "draft", "authorization"})
+                self.assertEqual(db.execute("SELECT kind FROM transitions ORDER BY seq").fetchall(),
+                                 [("round",), ("round",), ("advance",)])
+            trace = [json.loads(line) for line in (output / "private-trace.jsonl").read_text().splitlines()]
+            self.assertEqual([r["prompt"] for r in trace if r["kind"] == "inference_input"], captured)
+            self.assertEqual(len([r for r in trace if r["kind"] == "journal_accepted"]), len(captured))
+            self.assertTrue(all(r["prompt_bytes"] == len(r["prompt"].encode("utf-8"))
+                                for r in trace if r["kind"] == "inference_input"))
+
+    def test_persistence_interrupted_transport_does_not_advance(self):
+        from strategic.runtime.role_history import RoleHistory
+        import sqlite3
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "private"
+            with patch.object(pilot, "complete_json", side_effect=TimeoutError("fixture")) as call:
+                with self.assertRaises(TimeoutError):
+                    pilot.run("mock", output, months=1, source_revision="test", persistence=True,
+                              input_fn=lambda _: "yes", display=lambda _: None)
+            self.assertEqual(call.call_count, 1)
+            result = pilot.read_json(output / "result.json")
+            self.assertEqual(result["completed_months"], 0)
+            self.assertEqual(result["working_minute"], 0)
+            self.assertFalse((output / "month-01.json").exists())
+            with sqlite3.connect(output / "roles.sqlite") as db:
+                row = db.execute("SELECT id,digest,status FROM exchanges WHERE status='dispatching'").fetchone()
+                self.assertIsNotNone(row)
+            scenario = pilot.read_json(pilot.ROOT / "strategic/scenarios/qualification" / pilot.SCENARIO)
+            journal = RoleHistory(scenario, output / "working-checkpoint.json", output / "roles.sqlite",
+                                  source_revision="test", session_id=result["journal_session"],
+                                  player_actor="maris", pilot_support=True)
+            self.assertEqual(journal.receipt(row[0], row[1])["status"], "dispatching")
+            with self.assertRaises(ValueError):
+                journal.dispatch(row[0], row[1])
+
+    def test_fresh_role_delivery_recovers_older_scoped_revision(self):
+        from strategic.runtime import pilot_support, faction_deliberation as fd
+        from strategic.runtime.role_history import RoleHistory
+        from strategic.runtime.observations import observe
+
+        root = pilot.ROOT / "strategic/scenarios/qualification"
+        scenario = pilot.read_json(root / pilot.SCENARIO)
+        initial = pilot.read_json(root / pilot.OPENING)
+        state = runner.initialize(scenario)
+        state = runner.establish_context(scenario, state, runner.digest(state), initial)
+        for n in range(7):
+            state = runner.advance(scenario, state)
+            changes = []
+            for actor, prefix in (("maris", "MARIS"), ("league", "LEAGUE")):
+                identity = "inc:" + actor
+                current = observe(scenario, state, actor)["established_context"][identity]["description"]
+                changes.append({"id": identity, "before": current, "after":
+                                prefix + ("_FIRST_ONLY: Preserve the original inspection commitment."
+                                          if n == 0 else "_REVISION_" + str(n)),
+                                "basis": "Private synthetic review."})
+            state = runner.establish_context(scenario, state, runner.digest(state), {"changes": changes})
+        window = fd.open_window(scenario, state, ["maris", "league", "ridge"])
+        self.assertNotIn("MARIS_FIRST_ONLY", json.dumps(window["packets"]["maris"]))
+        self.assertNotIn("LEAGUE_FIRST_ONLY", json.dumps(window["packets"]["league"]))
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            runner.save(root / "checkpoint.json", state)
+            journal = RoleHistory(scenario, root / "checkpoint.json", root / "roles.sqlite",
+                                  source_revision="test", session_id="older-recall",
+                                  player_actor="maris", pilot_support=True)
+            journal.create()
+            handles = journal.open_round("older", ["maris", "league", "ridge"])
+            self.assertNotIn("maris", handles)  # staff approval must precede player-choice dispatch
+            staff = journal.prepare_staff("older")
+            self.assertIn("MARIS_FIRST_ONLY", staff["prompt"])  # existing full staff observation
+            self.assertNotIn("LEAGUE_FIRST_ONLY", staff["prompt"])
+            self.assertNotIn(pilot_support.RECALL_MARKER, staff["prompt"])
+            brief = journal.request(staff, lambda _: {"briefing": "Review prior commitments."})
+            with self.assertRaises(ValueError):
+                journal.prepare_player_choice("older", "wrong")
+            handles["maris"] = journal.prepare_player_choice("older", runner.digest(brief))
+            self.assertIn("Review prior commitments.", handles["maris"]["prompt"])
+            for actor, prefix, forbidden in (("maris", "MARIS", "LEAGUE"), ("league", "LEAGUE", "MARIS")):
+                def transport(prompt):
+                    base, recall = prompt.split(pilot_support.RECALL_MARKER, 1)
+                    self.assertNotIn(prefix + "_FIRST_ONLY", base)
+                    self.assertIn(prefix + "_FIRST_ONLY", recall)
+                    self.assertNotIn(forbidden + "_FIRST_ONLY", prompt)
+                    return {"packet_id": window["packets"][actor]["packet_id"],
+                            "intent": "Honor " + prefix + "_FIRST_ONLY inspection commitment.",
+                            "limits": [], "messages": []}
+                response = journal.request(handles[actor], transport)
+                self.assertIn(prefix + "_FIRST_ONLY", response["intent"])
+                self.assertIn(prefix + "_FIRST_ONLY", json.dumps(journal.history(
+                    "player" if actor == "maris" else "faction", actor)))
+            self.assertNotIn("FIRST_ONLY", handles["ridge"]["prompt"])
+            self.assertEqual(runner.digest(state), runner.digest(pilot.read_json(root / "checkpoint.json")))
+
+    def test_persistence_relay_exports_journaled_prompt_only(self):
+        import sqlite3
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "private"
+            def answer(label):
+                self.assertIn("Attest fresh isolated chat", label)
+                prompts = list((output / "relay").glob("*-prompt.txt"))
+                self.assertEqual(len(prompts), 1)
+                self.assertIn("faction-bank", prompts[0].name)
+                text = prompts[0].read_text()
+                self.assertNotIn("inc:league", text)
+                with sqlite3.connect(output / "roles.sqlite") as db:
+                    row = db.execute("SELECT prompt,digest FROM exchanges WHERE status='dispatching'").fetchone()
+                    self.assertEqual(row, (text, runner.digest(text)))
+                return "stop"
+            with patch.object(pilot, "complete_json") as local, patch.object(pilot, "endpoint") as endpoint:
+                result = pilot.run("mock relay", output, months=1, source_revision="test",
+                                   persistence=True, backend="chatgpt-relay",
+                                   input_fn=answer, display=lambda _: None)
+            local.assert_not_called()
+            endpoint.assert_not_called()
+            self.assertEqual(result["completed_months"], 0)
+            self.assertEqual(result["status"], "stopped")
+
+    def test_persistent_release_edit_requires_actual_recorded_intervention(self):
+        from strategic.runtime import strategic_cycle as cycle
+        from strategic.runtime.role_history import RoleHistory
+        root = pilot.ROOT / "strategic/scenarios/qualification"
+        scenario = pilot.read_json(root / pilot.SCENARIO)
+        state = runner.initialize(scenario)
+        state = runner.establish_context(scenario, state, runner.digest(state),
+                                          pilot.read_json(root / pilot.OPENING))
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            runner.save(root / "checkpoint.json", state)
+            journal = RoleHistory(scenario, root / "checkpoint.json", root / "roles.sqlite",
+                                  source_revision="test", session_id="edit",
+                                  player_actor="maris", pilot_support=True)
+            journal.create()
+            handle = journal.open_round("edit", ["league"])["league"]
+            packet = json.loads(handle["prompt"].split("\n", 1)[1])
+            journal.request(handle, lambda _: {"packet_id": packet["packet_id"],
+                                              "intent": "Consider own service.", "limits": [], "messages": []})
+            handle = journal.prepare_referee("edit")
+            packet = json.loads(handle["prompt"].rsplit("\n", 1)[1])
+            journal.request(handle, lambda _: {"exchange_id": packet["exchange_id"], "interactions": [],
+                "actors": {"league": {"disposition": "proposed", "assessment": "Review means.",
+                                    "proposed_terms": "Own service.", "evidence": ["intent:league"]}}})
+            handle = journal.prepare_draft("edit")
+            journal.request(handle, lambda _: {"kind": "unilateral", "actions": {}})
+            args = (scenario, state, *journal.round_inputs("edit"))
+            edited = cycle.prepare(*args, {"league": {"terms": "Own reviewed service.", "effects": []}})
+            with self.assertRaises(ValueError):
+                journal.prepare_authorizations("edit", "unilateral", edited, edited["release_id"])
+            handles = journal.prepare_authorizations("edit", "unilateral", edited,
+                                                     edited["release_id"], intervention_reason="Explicit edit.")
+            self.assertEqual(set(handles), {"league"})
+            with self.assertRaises(ValueError):
+                journal.stage_round("edit", "guessed confirmation")
+            self.assertEqual(runner.digest(state), runner.digest(pilot.read_json(root / "checkpoint.json")))
