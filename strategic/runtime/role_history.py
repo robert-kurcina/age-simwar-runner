@@ -341,8 +341,9 @@ class RoleHistory:
             except (ValueError, TypeError) as exc:
                 # Do not persist arbitrary invalid model text/private reasoning.
                 invalid = True
-                if row["phase"] == "choice" and isinstance(exc, fd.ChoiceValidationError):
-                    # Only the validator's fixed field names, counts and reasons
+                if ((row["phase"] == "choice" and isinstance(exc, fd.ChoiceValidationError))
+                        or (row["phase"] == "referee" and isinstance(exc, gm.ReviewValidationError))):
+                    # Only the validator's trusted field names, counts and reasons
                     # reach the private run stop; never echo arbitrary response text.
                     diagnostic = str(exc)
                 db.execute("UPDATE exchanges SET status='invalid_response' WHERE id=?", (identity,))
