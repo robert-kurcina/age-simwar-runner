@@ -466,6 +466,106 @@ class StrategicAgentPilotTests(unittest.TestCase):
             trace = [json.loads(line) for line in (output / "private-trace.jsonl").read_text().splitlines()]
             self.assertTrue(any(r["kind"] == "ferry_manual_input" and r["arithmetic"] == wrong for r in trace))
 
+    def test_h52_model_arithmetic_exact_trace_and_native_receipt(self):
+        import sqlite3
+        from strategic.runtime import ferry_process as ferry
+        base = self.h51_transport()
+        answers = iter([{"capacity": 5, "moved": 5, "queue_after": 5, "obstruction_after": 0},
+                        {"capacity": 4, "moved": 4, "queue_after": 5, "obstruction_after": 0}])
+        def infer(prompt, model, endpoint, timeout, *, max_tokens):
+            if not prompt.startswith("Act as the trusted Strategic GM for a private calculation only."):
+                return base(prompt, model, endpoint, timeout, max_tokens=max_tokens)
+            self.assertEqual(model, "mock")
+            self.assertEqual(max_tokens, 4096)
+            packet = json.loads(prompt.rsplit("\n", 1)[1])
+            self.assertEqual(packet["arm"], "H5-D")
+            self.assertTrue(packet["maintenance_authorized"])
+            self.assertNotIn("weather", packet)
+            self.assertNotIn(json.dumps(list(ferry.WEATHER)), prompt)
+            self.assertNotIn("attention_candidates", packet)
+            self.assertEqual(set(packet), {"scope", "minute", "arm", "queue", "latent_obstruction",
+                                          "current_weather", "maintenance_authorized", "rules"})
+            return next(answers)
+        operator = self.h51_operator()
+        def answer(label):
+            self.assertFalse(label.startswith(("Record actual manual", "Independently calculated ferry")))
+            return operator(label)
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "private"
+            with patch.object(pilot, "complete_json", side_effect=infer):
+                result = pilot.run("mock", output, months=2, source_revision="test",
+                                   persistence=True, ferry_arm="H5-D", ferry_d_source="model",
+                                   input_fn=answer, display=lambda _: None)
+            self.assertEqual(result["completed_months"], 2)
+            self.assertEqual(result["requested_calls"], 22)
+            self.assertEqual(result["ferry_d_source"], "model")
+            trace = [json.loads(line) for line in (output / "private-trace.jsonl").read_text().splitlines()]
+            state = pilot.read_json(output / "month-02.json")
+            scenario = pilot.read_json(output / "scenario.json")
+            runner.verify_checkpoint(scenario, state)
+            self.assertEqual(state["values"], {"ferry_queue": 5, "latent_obstruction": 0})
+            with sqlite3.connect(output / "roles.sqlite") as db:
+                self.assertEqual(db.execute("SELECT count(*) FROM exchanges WHERE status='accepted'").fetchone()[0], 20)
+            for month in (1, 2):
+                dispatch = next(r for r in trace if r["kind"] == "ferry_calculation_dispatch" and r["month"] == month)
+                number = dispatch["call_number"]
+                request = next(r for r in trace if r["kind"] == "inference_input" and r["call_number"] == number)
+                reply = next(r for r in trace if r["kind"] == "inference_output" and r["call_number"] == number)
+                arithmetic = next(r for r in trace if r["kind"] == "ferry_manual_input" and r["month"] == month)
+                review = next(r for r in trace if r["kind"] == "ferry_calculation_reviewed" and r["month"] == month)
+                commit = next(r for r in trace if r["kind"] == "committed_interval" and r["month"] == month)
+                self.assertEqual(request["role"], "gm_ferry_calculation")
+                self.assertEqual(request["prompt_digest"], dispatch["prompt_digest"])
+                self.assertEqual(arithmetic["arithmetic"], reply["response"])
+                self.assertEqual(review["candidate_revision"], commit["review"]["resolved_revision"])
+                self.assertEqual(review["advance_id"], state["ferry_results"][month-1]["manual_receipt"])
+
+    def test_h52_model_arithmetic_fails_closed_without_retry_or_manual_fallback(self):
+        base = self.h51_transport()
+        for mode in ("wrong", "timeout", "invalid_transport"):
+            with self.subTest(mode=mode), TemporaryDirectory() as directory:
+                output = Path(directory) / "private"
+                wrong = {"capacity": 5, "moved": 5, "queue_after": 4, "obstruction_after": 0}
+                def infer(prompt, model, endpoint, timeout, *, max_tokens):
+                    if prompt.startswith("Act as the trusted Strategic GM for a private calculation only."):
+                        if mode == "timeout":
+                            raise TimeoutError("synthetic transport timeout")
+                        if mode == "invalid_transport":
+                            raise ValueError("invalid JSON from transport")
+                        return wrong
+                    return base(prompt, model, endpoint, timeout, max_tokens=max_tokens)
+                operator = self.h51_operator()
+                def answer(label):
+                    self.assertFalse(label.startswith(("Record actual manual", "Independently calculated ferry")))
+                    return operator(label)
+                with patch.object(pilot, "complete_json", side_effect=infer):
+                    kwargs = dict(months=1, source_revision="test", persistence=True, ferry_arm="H5-D",
+                                  ferry_d_source="model", input_fn=answer, display=lambda _: None)
+                    if mode == "wrong":
+                        self.assertEqual(pilot.run("mock", output, **kwargs)["status"], "stopped")
+                    else:
+                        with self.assertRaises(TimeoutError if mode == "timeout" else ValueError):
+                            pilot.run("mock", output, **kwargs)
+                result = pilot.read_json(output / "result.json")
+                self.assertEqual(result["requested_calls"], 11)
+                self.assertEqual(result["completed_months"], 0)
+                state = pilot.read_json(output / "working-checkpoint.json")
+                self.assertFalse(state["ferry_results"])
+                self.assertEqual(state["minute"], 0)
+                self.assertFalse((output / "month-01.json").exists())
+                trace = [json.loads(line) for line in (output / "private-trace.jsonl").read_text().splitlines()]
+                self.assertEqual(sum(r["kind"] == "ferry_calculation_dispatch" for r in trace), 1)
+                self.assertFalse(any(r["kind"] == "ferry_calculation_reviewed" for r in trace))
+
+    def test_h52_model_arithmetic_is_explicit_d_only(self):
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "private"
+            for arm in (None, "H5-E"):
+                with self.assertRaisesRegex(ValueError, "H5-D-only"):
+                    pilot.run("mock", output, source_revision="test", persistence=True,
+                              ferry_arm=arm, ferry_d_source="model")
+                self.assertFalse(output.exists())
+
     def test_h51_interrupted_advance_recovers_without_second_flow(self):
         from strategic.runtime.role_history import RoleHistory
         for at in ("before-save", "after-save"):

@@ -88,3 +88,49 @@ Use `--ferry-arm H5-D --output pilot-h5-d-01` for the separately initialized man
 - D requires the competent GM/referee to supply actual `capacity`, `moved`, `queue_after` and `obstruction_after` from current evidence at the review boundary. Enter the exact independently obtained arithmetic and its actual source/basis at the private operator prompt; it is verified, not corrected. A wrong result stops, retaining actual evidence. The current D input is operator-entered rather than an automatically journaled LLM call; if the operator used an actual isolated GM inference for it, retain that exact prompt, response, model/settings and elapsed time privately. Otherwise label human/manual arithmetic; do not assert equal-compute independent inference. E computes the same transition automatically. Review actual substantive consequences, not raw calculations, in ordinary play.
 - Preserve the private `scenario.json`, `opening-extension.json`, `private-trace.jsonl`, working checkpoint, `roles.sqlite` and paired month exports. Manual arithmetic and authorization receipts are linked to reviewed native progress. The original scenario/opening files are unchanged. CP.1b host reconciliation remains available for an explicitly pending exact candidate; unattended CLI resume is not implemented. At month 6 the weather input tape is exhausted; the 48-month fictional campaign is not thereby terminal. Do not proceed beyond six without separately approved input/extension authority.
 - Actual H5.2 qualification remains open: six verified native months in each arm (or honestly reported earlier stop), actual independent inference/appropriate manual D source, scope and semantic mechanical-opacity review, decision-changing logistics and meaningful follow-through, intervention, surprise, workload and human evaluation. Keep the independent CP.2 fresh-context qualification separate. If the run fails, preserve the first blocker and committed month count; do not equate successful synthetic transport with captivating gameplay.
+
+
+## H5.2 local paired qualification
+
+At merged #961 (`6f863ba0ec6e8d0fd06f0af1feadc30edb1da48e`), the chat execution host could not connect to `127.0.0.1:1234`. No actual role/model inference or paired gameplay was initiated there. Run on the host that can reach LM Studio; the following is the preparation protocol, not evidence of gameplay.
+
+### Precommit and start
+
+1. On the local model host, use a clean checkout of the merged H5.2 run-preparation revision. Record `git rev-parse HEAD`, exact loaded model ID from `curl --fail http://127.0.0.1:1234/v1/models`, LM Studio software version, configured context size, inference settings and hardware. Save these privately before starting either arm. If the endpoint or exact model cannot be verified, stop before creating a gameplay claim. Do not substitute another model/backend.
+2. Use one private tmux session per arm, preferably sequentially on a single local GPU to avoid resource contention. Run from the same checkout; choose unique fresh output directories outside the repository. The operator (human or a Codex referee) must review the private console and approve only supported proposals, not type blanket affirmative responses. The program dispatches all faction, player, staff and GM requests separately to the configured model; a Codex operator must not supply their choices.
+3. Run the same six-month horizon, same model and settings. Below, set `MODEL_ID` to the exact verified ID and `RUN_ROOT` to a new private common parent directory on the local host. Use separate tmux sessions or Codex threads with these same frozen configuration values (do not share the other arm's private evidence with role calls).
+
+Inside the H5-D session (`tmux new-session -s age-h52-d`):
+
+```bash
+umask 077
+python -m age_runtime.interfaces.strategic_agent_pilot \
+  --persistence --ferry-arm H5-D --ferry-d-source model \
+  --model "$MODEL_ID" --source-revision "$(git rev-parse HEAD)" \
+  --timeout-seconds 1800 --months 6 --output "$RUN_ROOT/H5-D"
+```
+
+Inside the independent H5-E session (`tmux new-session -s age-h52-e`), with the same explicit model and source revision:
+
+```bash
+umask 077
+python -m age_runtime.interfaces.strategic_agent_pilot \
+  --persistence --ferry-arm H5-E \
+  --model "$MODEL_ID" --source-revision "$(git rev-parse HEAD)" \
+  --timeout-seconds 1800 --months 6 --output "$RUN_ROOT/H5-E"
+```
+
+Ensure the variables are actually set inside both tmux sessions. The operator chooses whether to run a separate one-month smoke first, with a different run root. Do not combine smoke checkpoints with the independently initialized six-month comparison.
+
+### Referee instructions
+
+- `--ferry-d-source model` is optional and D-only. Instead of asking the operator to enter arithmetic, D makes a separate private calculation-only request to the same model via the selected transport. Its prompt contains the current due inputs, not the future tape or a previous arithmetic answer. Its private fsynced trace binds exact prompt, output, model configuration, call number, candidate revision and subsequent reviewed advance ID. This auxiliary request is not a fabricated faction decision round; normal decision exchanges still use Role History. The native verifier checks the unedited arithmetic, never substitutes it. A timeout, invalid output or wrong result stops the run with evidence. The original operator-input mode remains available as a separately declared control. E cannot use the flag.
+- At each round, inspect the delivered player briefing for actor knowledge, material risks/opportunities, and payment/commitment direction. Inspect the proposed release for feasible intent, proper authority, exact terms, and disclosure. Reject or record any necessary referee intervention; never author another actor's consent. Preserve the actual first blocker on invalid responses, unsupported physical intervention, or unresolvable windows. Do not try alternate model responses until one passes.
+- Advance whenever all real material response windows are settled and the native preview is valid. Do not make up deadlines, complications or vetoes to turn quiet periods into extra rounds, and do not omit genuine triggers merely to reach six months. On `Advance review`, choose advance/round/stop based on actual evidence; enter `[]` only when no relevant free-form response window exists. The native review and explicit confirmation remain necessary. Month 3 is the existing feasibility gate. If a model or authority failure stops play, retain evidence and run the other arm independently on the same merged revision if feasible.
+- Do not direct actors toward any reference maintenance sequence. Do not reveal the latent condition, formula, private trace or another faction/arm's packets to the player. Let actors anticipate, decline, negotiate, mitigate or exploit based on their own information. The experiment is about strategic decision opportunities, not optimizing the native metric.
+
+### Evidence and review
+
+Preserve each complete private output directory and the host preflight record. For each arm report the result status, verified committed months (not detached rounds), first stop/blocker, actual model/backend/context/settings, call counts/elapsed time and operator intervention. Include `result.json`, `private-trace.jsonl`, `scenario.json`, `opening-extension.json`, the monthly native exports and private paired SQLite/checkpoint backups. Check each committed checkpoint's replay and native interval; do not report a same-minute working checkpoint as elapsed time. Use the private `ferry_calculation_dispatch`, `inference_input`, `inference_output`, `ferry_manual_input`, `ferry_calculation_reviewed` and `committed_interval` records to distinguish D calculation attempts, reviewed results and actual committed consequences. D's additional calculation inference is an intentional recorded workload difference, not an equal-compute experiment.
+
+After six committed months in both arms (or an honest premature stop), a separate reviewer should compare specific decisions and their actual next-interval consequences, continuity, discovery/mitigation, information scoping and mechanical opacity, independent player/faction initiative, GM direction, inaction, surprise, and narrative/administrative burden. Identify each example by private month/round and evidence record; record absent opportunities rather than manufacture them. If no material decision or actual elapsed gameplay exists, report no qualified gameplay evidence. Do not treat a synthetic test, arithmetic agreement, or model-player self-assessment as human UAT. Keep full evidence private; only redact/derive safe findings for a public PR. Do not extend the frozen tape or promote H5 before reviewing the actual pair.
