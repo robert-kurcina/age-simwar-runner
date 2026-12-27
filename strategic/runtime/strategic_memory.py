@@ -1,14 +1,14 @@
-"""Experimental actor-local SQLite recall over a verified Strategic checkpoint.
+"""Experimental, separately scoped SQLite recall over a verified Strategic checkpoint.
 
 Trusted host only. Rebuild from native observation, never from model text.
-The database is disposable, contains one actor's knowledge, and grants no
+The database is disposable, contains one actor's knowledge or referee-only evidence, and grants no
 authority or disclosure. The host sends only returned records to inference.
 """
 from copy import deepcopy
 import json
 import sqlite3
 
-from strategic.runtime import runner
+from strategic.runtime import runner, establishment
 from strategic.runtime.institutional_memory import recall
 from strategic.runtime.observations import observe
 
@@ -58,6 +58,68 @@ def _records(observation):
                     identity = entry.get("record_id", entry.get("claim_id"))
                     yield kind, identity, entry["minute"], entry, (counterpart,)
 
+    # Repeated native project/event IDs are qualified by the reported time.
+    for kind, entries in (("project_result", memory["project_results"]),
+                          ("matrix_development", memory.get("matrix_development_history", []))):
+        for entry in entries:
+            yield kind, _history_id(entry), entry["minute"], entry, ()
+    for kind, field in (("stock_account", "stock_accounts"),
+                        ("reserve_account", "reserve_accounts")):
+        for identity, account in observation.get(field, {}).items():
+            yield kind, identity, observation["minute"], account, ()
+
+
+def _history_id(entry):
+    return json.dumps([entry["id"], entry["minute"]], separators=(",", ":"), ensure_ascii=False)
+
+
+def _referee_records(scenario, state):
+    """Only accepted native evidence, as distinct from actor reports or claims.
+
+    Native requests include admitted intent and pending requests, not necessarily
+    fulfilled outcomes. No private future wildcard pool or unaccepted proposals.
+    """
+    for identity, detail in establishment.entities(state).items():
+        yield "establishment", identity, detail["updated_minute"], detail, detail["audience"]
+    for entry in state["requests"]:
+        parties = {entry["actor"]} if entry["actor"] is not None else set()
+        if entry.get("origin") == "communication":
+            msg = entry["communication"]
+            parties.update(msg["recipients"])
+            yield ("communication", msg["id"], entry["minute"],
+                   {"speaker": entry["actor"], "minute": entry["minute"],
+                    "turn": entry["turn"], **msg}, parties)
+        yield "native_request", str(entry["sequence"]), entry["minute"], entry, parties
+    for identity, proposal in state.get("negotiations", {}).items():
+        yield ("proposal", identity, proposal.get("proposed_minute"), proposal,
+               (proposal["proposer"], proposal["recipient"]))
+    for identity, agreement in scenario.get("agreements", {}).items():
+        result = next((row for row in state.get("agreement_results", [])
+                       if row["id"] == identity), None)
+        yield ("agreement", identity, result["minute"] if result else None,
+               {"terms": agreement, "result": result}, agreement["consent"])
+    for identity, event in state.get("generated_events", {}).items():
+        yield "native_development", identity, event["scheduled_minute"], event, ()
+    for kind, entries in (("project_result", state.get("project_results", [])),
+                          ("matrix_development" if "matrix_effects" in scenario else "background_event",
+                           state.get("background_events", []))):
+        for entry in entries:
+            yield kind, _history_id(entry), entry["minute"], entry, (entry["participant"],)
+    for key, value in state["values"].items():
+        yield "world_value", key, state["minute"], {"value": value}, ()
+    for index, entry in enumerate(state["ledger"], 1):
+        yield "native_ledger", str(index), entry["minute"], entry, ()
+    for identity, account in scenario.get("stock_accounts", {}).items():
+        yield ("stock_account", identity, state["minute"],
+               {"definition": account, "balance": state["values"][account["key"]]},
+               (account["owner"],))
+    for identity, account in scenario.get("reserve_accounts", {}).items():
+        yield ("reserve_account", identity, state["minute"],
+               {"definition": account, "available": state["values"][account["available"]],
+                "depleted": state["values"][account["depleted"]],
+                "commitments": {cid: state["values"][key] for cid, key in account["commitments"].items()}},
+               (account["owner"],))
+
 
 class MemoryBook:
     """Single-scope read-only projection; replace it after a checkpoint change.
@@ -72,6 +134,9 @@ class MemoryBook:
         scenario, state = deepcopy(scenario), deepcopy(state)
         runner.verify_checkpoint(scenario, state)
         observation = observe(scenario, state, actor)
+        self._index(scenario, state, actor, _records(observation))
+
+    def _index(self, scenario, state, actor, records):
         self._binding = (runner.digest(scenario), runner.digest(state), actor)
         self._db = sqlite3.connect(":memory:")
         try:
@@ -91,7 +156,7 @@ class MemoryBook:
                 CREATE INDEX chronological_lookup ON records(minute, kind, identity);
             """)
             with self._db:
-                for kind, identity, minute, payload, parties in _records(observation):
+                for kind, identity, minute, payload, parties in records:
                     self._db.execute("INSERT INTO records VALUES (?, ?, ?, ?)",
                                      (kind, identity, minute,
                                       json.dumps(payload, ensure_ascii=False, sort_keys=True)))
@@ -117,7 +182,7 @@ class MemoryBook:
                     (type(at_or_after) is not int or at_or_after < 0))
                 or any(v is not None and (not isinstance(v, str) or not v.strip())
                        for v in (kind, identity, counterpart))
-                or counterpart == actor):
+                or (counterpart is not None and counterpart == actor)):
             raise ValueError("invalid memory search")
         conditions, parameters = [], []
         for field, value in (("kind", kind), ("identity", identity)):
@@ -147,3 +212,19 @@ class MemoryBook:
 
     def __exit__(self, *_):
         self.close()
+
+
+class RefereeMemoryBook(MemoryBook):
+    """Distinct trusted referee projection; never redistribute its raw results.
+
+    There is no actor-selector argument. World values and native requests are
+    explicitly separated from the actor book's reports and observed decisions.
+    """
+
+    def __init__(self, scenario, state):
+        scenario, state = deepcopy(scenario), deepcopy(state)
+        runner.verify_checkpoint(scenario, state)
+        self._index(scenario, state, None, _referee_records(scenario, state))
+
+    def search(self, scenario, state, **filters):
+        return super().search(scenario, state, None, **filters)
