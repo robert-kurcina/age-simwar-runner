@@ -12,6 +12,7 @@ from strategic.runtime.establishment import entities
 from strategic.runtime.inference_context import project
 from strategic.runtime.institutional_memory import reminder_index
 from strategic.runtime.observations import observe
+from strategic.runtime import ferry_process
 
 MAX_ACTORS = 8
 MAX_MESSAGES = 4
@@ -73,6 +74,8 @@ def open_window(scenario, state, actors):
     The window is private; do not forward it to an actor.
     """
     _check(scenario, state)
+    if ferry_process.enabled(scenario) and ferry_process.current_weather(scenario, state) is None:
+        raise ValueError("no precommitted H5 decision interval available")
     if (not isinstance(actors, (list, tuple)) or not 1 <= len(actors) <= MAX_ACTORS
             or any(not isinstance(a, str) or a not in scenario["actors"] for a in actors)
             or len(set(actors)) != len(actors)):
