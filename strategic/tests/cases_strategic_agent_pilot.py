@@ -686,3 +686,177 @@ class StrategicAgentPilotTests(unittest.TestCase):
                 self.assertEqual(journal.commit_pending(), "settled")
                 self.assertEqual(candidate, pilot.read_json(output / "working-checkpoint.json"))
                 runner.verify_checkpoint(scenario, candidate)
+
+    def test_h52_advisory_recovery_commits_actual_speech_and_fresh_player_choice(self):
+        import sqlite3
+        from strategic.runtime import pilot_support, strategic_cycle
+        from strategic.runtime.role_history import RoleHistory
+        from age_runtime.interfaces.model_transport import InvalidModelContent
+
+        for arm in ("H5-D", "H5-E"):
+            with self.subTest(arm=arm), TemporaryDirectory() as directory:
+                boundary = 0
+                calls = []
+                rejected = "Unsupported new agreement binds until month 48."
+                speech = "Please consider our conditional financing proposal."
+                malformed = '{"kind":"unilateral","actions":{'
+                reason = "Unverified staff claim; withhold."
+                output = Path(directory) / "private"
+
+                def infer(prompt, model, base, timeout, *, max_tokens, **options):
+                    calls.append(prompt)
+                    canonical = prompt.split(pilot_support.RECALL_MARKER, 1)[0].split(
+                        "\nUnverified staff advice withheld.", 1)[0]
+                    if prompt.startswith("Return exactly one JSON object with key briefing"):
+                        return {"briefing": rejected}
+                    if prompt.startswith("Act only as the named faction"):
+                        packet = json.loads(canonical.split("\n", 1)[1])
+                        actor = packet["actor"]
+                        self.assertNotIn(rejected, prompt)
+                        self.assertNotIn(reason, prompt)
+                        self.assertNotIn("latent_obstruction", prompt)
+                        if actor == "maris":
+                            self.assertIn("Unverified staff advice withheld.", prompt)
+                            if boundary:
+                                self.assertIn(speech, prompt)
+                        return {"packet_id": packet["packet_id"],
+                                "intent": "Allocate our own crew this interval." if actor == "towns" and not boundary else None,
+                                "limits": [],
+                                "messages": [{"recipients": ["maris"], "claim": speech}]
+                                if actor == "bank" and not boundary else []}
+                    if prompt.startswith("Act as trusted Strategic GM. Draft"):
+                        self.assertEqual(options, {"classify_content": True,
+                                                  "response_format": pilot_support.draft_response_format()})
+                        if not boundary:
+                            raise InvalidModelContent(malformed, json.JSONDecodeError("bad JSON", malformed, len(malformed)), "length")
+                        return {"kind": "unilateral", "actions": {}}
+                    packet = json.loads(canonical.rsplit("\n", 1)[1])
+                    return {"exchange_id": packet["exchange_id"], "interactions": [],
+                            "actors": {a: {"disposition": "proposed" if c["intent"] else
+                                           "communication_only" if c["messages"] else "restraint",
+                                           "assessment": "Actual means considered.",
+                                           "proposed_terms": c["intent"], "evidence": ["intent:" + a] if c["intent"] else []}
+                                       for a, c in packet["choices"].items()}}
+
+                def answer(label):
+                    nonlocal boundary
+                    if label.startswith("Approve actor-local"):
+                        return "omit"
+                    if label.startswith("Reason for withholding"):
+                        return reason
+                    if label.startswith("Release actual speech"):
+                        return "speech"
+                    if label.startswith("Reason for speech-only"):
+                        return "Permit submitted speech only; no commitments."
+                    if label.startswith("Advance review"):
+                        boundary += 1
+                        return "round" if boundary == 1 else "advance"
+                    if label.startswith("Actors needing"):
+                        return '["maris","towns"]'
+                    if label.startswith("Outstanding material"):
+                        return "[]"
+                    if label.startswith("Basis for safe"):
+                        return "Actual speech received and independently considered."
+                    if label.startswith("Record actual manual"):
+                        return "Synthetic manual calculation."
+                    if label.startswith("Independently calculated ferry"):
+                        return '{"capacity":6,"moved":6,"queue_after":4,"obstruction_after":0}'
+                    return "yes"
+
+                prepare = RoleHistory.prepare_authorizations
+                def checked_prepare(journal, round_id, kind, release, approve, **options):
+                    if options["recover_speech_only"]:
+                        inputs = journal.round_inputs(round_id)
+                        state = pilot.read_json(journal.checkpoint)
+                        # Even a valid proposed material initiative cannot enter
+                        # a recovery release without an accepted GM draft.
+                        material = strategic_cycle.prepare(journal.scenario, state, *inputs, {
+                            "towns": {"terms": "Use own crew; forfeits one service slot.",
+                                      "effects": [], "maintenance": True}})
+                        with self.assertRaisesRegex(ValueError, "speech-only recovery"):
+                            prepare(journal, round_id, kind, material, material["release_id"], **options)
+                        with self.assertRaises(ValueError):
+                            prepare(journal, round_id, kind, release, approve)
+                    return prepare(journal, round_id, kind, release, approve, **options)
+                with patch.object(pilot, "complete_json", side_effect=infer), \
+                        patch.object(RoleHistory, "prepare_authorizations", checked_prepare):
+                    result = pilot.run("mock", output, months=1, source_revision="test",
+                                       persistence=True, ferry_arm=arm, advisory_recovery=True,
+                                       structured_draft=True, input_fn=answer, display=lambda _: None)
+                self.assertEqual(result["completed_months"], 1)
+                state = pilot.read_json(output / "month-01.json")
+                scenario = pilot.read_json(output / "scenario.json")
+                runner.verify_checkpoint(scenario, state)
+                self.assertEqual(state["ferry_results"][0]["maintenance"], 0)
+                with sqlite3.connect(output / "roles.sqlite") as db:
+                    rows = db.execute("SELECT kind,record FROM advisory_events ORDER BY rowid").fetchall()
+                    self.assertCountEqual([r[0] for r in rows],
+                                          ["staff_withheld", "draft_invalid_content", "draft_speech_only", "staff_withheld"])
+                    self.assertNotIn(malformed, str(rows))
+                    self.assertEqual(db.execute("SELECT status,raw_response FROM exchanges WHERE phase='draft' ORDER BY seq").fetchall()[0],
+                                     ("invalid_response", None))
+                    self.assertEqual(db.execute("SELECT COUNT(*) FROM exchanges WHERE phase='authorization'").fetchone()[0], 0)
+                    self.assertEqual(db.execute("SELECT COUNT(*) FROM exchanges WHERE phase='staff' AND status='accepted'").fetchone()[0], 2)
+                    self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+                trace = [json.loads(line) for line in (output / "private-trace.jsonl").read_text().splitlines()]
+                self.assertEqual([r["prompt"] for r in trace if r["kind"] == "inference_input"], calls)
+                self.assertEqual(len([r for r in trace if r["kind"] == "inference_failure"]), 1)
+                first = next(r for r in trace if r["kind"] == "detached_round")
+                self.assertEqual(first["row"]["release"]["actions"], {})
+                self.assertEqual(first["row"]["choices"]["bank"]["messages"][0]["claim"], speech)
+
+    def test_h52_malformed_draft_without_speech_or_uncertain_delivery_fails_closed(self):
+        import sqlite3
+        from age_runtime.interfaces.model_transport import InvalidModelContent
+        from strategic.runtime import pilot_support
+
+        for known in (True, False):
+            with self.subTest(known=known), TemporaryDirectory() as directory:
+                output = Path(directory) / "private"
+                base = self.h51_transport()
+
+                def infer(prompt, *args, **kwargs):
+                    if prompt.startswith("Act as trusted Strategic GM. Draft"):
+                        if known:
+                            raise InvalidModelContent("{", ValueError("parse error"))
+                        raise TimeoutError("uncertain delivery")
+                    return base(prompt, *args, **kwargs)
+
+                with patch.object(pilot, "complete_json", side_effect=infer):
+                    with self.assertRaises(InvalidModelContent if known else TimeoutError):
+                        pilot.run("mock", output, months=1, source_revision="test", persistence=True,
+                                  ferry_arm="H5-E", advisory_recovery=True,
+                                  input_fn=lambda _: "yes", display=lambda _: None)
+                result = pilot.read_json(output / "result.json")
+                self.assertEqual(result["completed_months"], 0)
+                with sqlite3.connect(output / "roles.sqlite") as db:
+                    self.assertEqual(db.execute("SELECT status FROM exchanges WHERE phase='draft'").fetchone()[0],
+                                     "invalid_response" if known else "dispatching")
+                    self.assertEqual(db.execute("SELECT COUNT(*) FROM transitions").fetchone()[0], 0)
+                    self.assertEqual(db.execute("SELECT COUNT(*) FROM advisory_events").fetchone()[0],
+                                     1 if known else 0)
+
+    def test_h52_transport_distinguishes_envelope_and_final_content(self):
+        from unittest.mock import MagicMock
+        from age_runtime.interfaces import model_transport as transport
+        from strategic.runtime import pilot_support
+        schema = pilot_support.draft_response_format()
+        def reply(data):
+            opener = MagicMock()
+            opener.open.return_value.__enter__.return_value.read.return_value = data
+            return opener
+        malformed = '{"kind":"unilateral",'
+        envelope = json.dumps({"choices": [{"message": {"content": malformed,
+                                "reasoning_content": "private"}, "finish_reason": "length"}]}).encode()
+        opener = reply(envelope)
+        with patch.object(transport, "build_opener", return_value=opener):
+            with self.assertRaises(transport.InvalidModelContent) as ctx:
+                transport.complete_json("test", "mock", response_format=schema, classify_content=True)
+            self.assertEqual(ctx.exception.diagnostic["finish_reason"], "length")
+            self.assertEqual(ctx.exception.diagnostic["characters"], len(malformed))
+            self.assertNotIn(malformed, str(ctx.exception.diagnostic))
+            self.assertNotIn("private", str(ctx.exception.diagnostic))
+            self.assertEqual(json.loads(opener.open.call_args.args[0].data)["response_format"], schema)
+        with patch.object(transport, "build_opener", return_value=reply(b'{"choices":')):
+            with self.assertRaises(json.JSONDecodeError):
+                transport.complete_json("test", "mock", classify_content=True)
