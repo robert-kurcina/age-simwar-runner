@@ -67,6 +67,8 @@ def _records(observation):
                         ("reserve_account", "reserve_accounts")):
         for identity, account in observation.get(field, {}).items():
             yield kind, identity, observation["minute"], account, ()
+    for entry in observation.get("ferry_service", {}).get("completed_service", []):
+        yield "ferry_service", str(entry["minute"]), entry["minute"], entry, ()
 
 
 def _history_id(entry):
@@ -109,6 +111,8 @@ def _referee_records(scenario, state):
         yield "world_value", key, state["minute"], {"value": value}, ()
     for index, entry in enumerate(state["ledger"], 1):
         yield "native_ledger", str(index), entry["minute"], entry, ()
+    for entry in state.get("ferry_results", []):
+        yield "ferry_result", str(entry["minute"]), entry["minute"], entry, ()
     for identity, account in scenario.get("stock_accounts", {}).items():
         yield ("stock_account", identity, state["minute"],
                {"definition": account, "balance": state["values"][account["key"]]},
