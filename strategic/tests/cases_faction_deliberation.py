@@ -95,6 +95,46 @@ class FactionDeliberationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             fd.gm_exchange(self.s, state, w, r)
 
+    def test_shared_private_prose_budget_preserves_grouped_conditions(self):
+        # Synthetic equivalent of the H5.2 live failure: a 384-character
+        # grouped condition, not a different decision or altered authorization.
+        packet = fd.actor_packet(self.s, self.state, "ridge")
+        limit = ("Keep independent access; preserve reserves; require actual consent. " * 8)[:383] + "."
+        intent = "Develop a cooperative corridor. " * 30
+        response = self.choice(packet, intent.strip(), [limit])
+        self.assertGreater(len(response["intent"]), 800)
+        self.assertEqual(len(limit), 384)
+        self.assertEqual(fd.validate_choice(packet, response), response)
+        w = fd.open_window(self.s, self.state, ["ridge"])
+        review = fd.gm_exchange(self.s, self.state, w, {"ridge": response})
+        self.assertEqual(review["choices"]["ridge"], response)
+        self.assertIn(limit, fd.gm_prompt(review))
+        self.assertNotIn(limit, fd.actor_prompt(fd.actor_packet(self.s, self.state, "maris")))
+        self.assertEqual(fd.validate_choice(packet, self.choice(packet, "A" * 1000, ["B" * 760]))["limits"], ["B" * 760])
+        short = self.choice(packet, "Consider alternatives.\nNo new debt.", ["Consent.\tReserve."] * fd.MAX_LIMITS)
+        self.assertEqual(fd.validate_choice(packet, short), short)
+
+    def test_shared_budget_still_rejects_unsafe_or_oversized_envelopes(self):
+        packet = fd.actor_packet(self.s, self.state, "ridge")
+        cases = [
+            (self.choice(packet, "A" * 1000, ["B" * 761]), r"intent \+ limits: 1761 characters exceeds shared budget 1760"),
+            (self.choice(packet, "A" * 1761), "intent: 1761 characters exceeds 1760"),
+            (self.choice(packet, "Intent", ["a"] * (fd.MAX_LIMITS + 1)), "limits: expected list"),
+            (self.choice(packet, "Intent", ["bad\x00control"]), r"limits\[0\]: disallowed control character"),
+            (self.choice(packet, "Intent", [" "]), r"limits\[0\]: expected nonempty text"),
+            (self.choice(packet, "Intent", messages=[{"recipients": ["maris"], "claim": "x" * 401}]), r"messages\[0\]\.claim: 401 characters exceeds 400"),
+            (self.choice(packet, "Intent", messages=[{"recipients": ["maris"], "claim": "PRIVATE\nMARKER"}]), r"messages\[0\]\.claim: invalid native communication text"),
+            (self.choice(packet, "Intent", messages=[{"recipients": ["maris", "maris"], "claim": "Offer"}]), r"messages\[0\]\.recipients"),
+            ({**self.choice(packet), "packet_id": "stale"}, "packet_id: mismatched faction packet"),
+            ({**self.choice(packet), "approved": True}, "response: expected exactly"),
+        ]
+        for response, reason in cases:
+            with self.subTest(reason=reason), self.assertRaisesRegex(fd.ChoiceValidationError, reason) as caught:
+                fd.validate_choice(packet, response)
+            self.assertNotIn("PRIVATE", str(caught.exception))
+        valid = self.choice(packet, "Intent", messages=[{"recipients": ["maris"], "claim": "x" * 400}])
+        self.assertEqual(fd.validate_choice(packet, valid), valid)
+
     def test_native_speech_stage_does_not_commit_private_intent(self):
         w, r = self.batch()
         review = fd.gm_exchange(self.s, self.state, w, r)
