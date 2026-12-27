@@ -342,3 +342,168 @@ class StrategicAgentPilotTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 journal.stage_round("edit", "guessed confirmation")
             self.assertEqual(runner.digest(state), runner.digest(pilot.read_json(root / "checkpoint.json")))
+
+    def h51_transport(self, approve=True):
+        """Synthetic transport; exercise exact real pilot prompt/receipt path."""
+        from strategic.runtime import ferry_process as ferry, pilot_support
+
+        def infer(prompt, model, base, timeout, *, max_tokens):
+            canonical = prompt.split(pilot_support.RECALL_MARKER, 1)[0].split(
+                "\nActor-local staff advice", 1)[0]
+            self.assertNotIn(json.dumps(list(ferry.WEATHER)), prompt)
+            if prompt.startswith("Return exactly one JSON object with key briefing"):
+                self.assertNotIn("latent_obstruction", prompt)
+                return {"briefing": "Consider dated operational reports and independent obligations."}
+            if prompt.startswith("Act only as the named faction. Authorize"):
+                packet = json.loads(canonical.rsplit("\n", 1)[1])
+                self.assertEqual(packet["actor"], "towns")
+                self.assertIn("crew_allocation", packet)
+                self.assertNotIn("latent_obstruction", prompt)
+                return {"packet_id": packet["packet_id"], "approved": approve,
+                        "reason": "Independent synthetic consent response."}
+            if prompt.startswith("Act only as the named faction"):
+                packet = json.loads(canonical.split("\n", 1)[1])
+                self.assertNotIn("latent_obstruction", prompt)
+                return {"packet_id": packet["packet_id"],
+                        "intent": "Allocate our crew to maintenance." if packet["actor"] == "towns" else None,
+                        "limits": [], "messages": []}
+            if prompt.startswith("Act as trusted Strategic GM. Draft"):
+                self.assertIn("\"maintenance\":true", prompt)
+                self.assertIn("latent_obstruction", prompt)
+                return {"kind": "unilateral", "actions": {"towns": {"terms": "Use our crew; one service slot may be lost.",
+                                                                       "effects": [], "maintenance": True}}}
+            packet = json.loads(canonical.rsplit("\n", 1)[1])
+            self.assertIn("latent_obstruction", packet["evidence_index"]["ferry:current"]["record"])
+            return {"exchange_id": packet["exchange_id"], "interactions": [],
+                    "actors": {a: {"disposition": "proposed" if a == "towns" else "restraint",
+                                   "assessment": "Consider actual service constraints.",
+                                   "proposed_terms": "Use own crew." if a == "towns" else None,
+                                   "evidence": ["intent:towns"] if a == "towns" else []}
+                               for a in packet["choices"]}}
+        return infer
+
+    def h51_operator(self):
+        manual = iter([{"capacity": 5, "moved": 5, "queue_after": 5, "obstruction_after": 0},
+                       {"capacity": 4, "moved": 4, "queue_after": 5, "obstruction_after": 0}])
+
+        def answer(label):
+            if label.startswith("Advance review"):
+                return "advance"
+            if label.startswith("Outstanding material response windows"):
+                return "[]"
+            if label.startswith("Basis for safe next"):
+                return "Synthetic closed response window."
+            if label.startswith("Record actual manual"):
+                return "Tester hand calculation, synthetic fixture."
+            if label.startswith("Independently calculated ferry"):
+                return json.dumps(next(manual))
+            return "yes"
+        return answer
+
+    def test_h51_both_arms_through_journaled_pilot(self):
+        import sqlite3
+        for arm in ("H5-D", "H5-E"):
+            with self.subTest(arm=arm), TemporaryDirectory() as directory:
+                output = Path(directory) / "private"
+                with patch.object(pilot, "complete_json", side_effect=self.h51_transport()):
+                    result = pilot.run("mock", output, months=2, source_revision="test",
+                                       persistence=True, ferry_arm=arm,
+                                       input_fn=self.h51_operator(), display=lambda _: None)
+                self.assertEqual(result["completed_months"], 2)
+                self.assertEqual(result["ferry_arm"], arm)
+                self.assertEqual(result["requested_calls"], 20)
+                self.assertFalse(result["campaign_terminal"])
+                scenario = pilot.read_json(output / "scenario.json")
+                state = pilot.read_json(output / "month-02.json")
+                runner.verify_checkpoint(scenario, state)
+                self.assertEqual(state["values"], {"ferry_queue": 5, "latent_obstruction": 0})
+                self.assertEqual([r["maintenance"] for r in state["ferry_results"]], [1, 1])
+                self.assertEqual(state, pilot.read_json(output / "working-checkpoint.json"))
+                self.assertTrue((output / "month-02-pair").is_dir())
+                trace = [json.loads(line) for line in (output / "private-trace.jsonl").read_text().splitlines()]
+                self.assertEqual(len([r for r in trace if r["kind"] == "ferry_manual_input"]), 2 if arm == "H5-D" else 0)
+                with sqlite3.connect(output / "roles.sqlite") as db:
+                    rows = db.execute("SELECT prompt,digest FROM exchanges WHERE status='accepted'").fetchall()
+                self.assertEqual(len(rows), 20)
+                for r in trace:
+                    if r["kind"] == "inference_input":
+                        self.assertIn((r["prompt"], r["prompt_digest"]), rows)
+
+    def test_h51_pilot_refusal_does_not_authorize_or_advance(self):
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "private"
+            with patch.object(pilot, "complete_json", side_effect=self.h51_transport(False)):
+                result = pilot.run("mock", output, months=1, source_revision="test",
+                                   persistence=True, ferry_arm="H5-E",
+                                   input_fn=self.h51_operator(), display=lambda _: None)
+            self.assertEqual(result["completed_months"], 0)
+            self.assertEqual(result["status"], "stopped")
+            state = pilot.read_json(output / "working-checkpoint.json")
+            self.assertFalse(state["ferry_results"])
+            self.assertFalse(any(r["origin"] == "ferry_maintenance" for r in state["requests"]))
+
+    def test_h51_bad_manual_arithmetic_stops_without_substitution(self):
+        answer = self.h51_operator()
+        wrong = {"capacity": 5, "moved": 5, "queue_after": 4, "obstruction_after": 0}
+
+        def operator(label):
+            if label.startswith("Independently calculated ferry"):
+                return json.dumps(wrong)
+            return answer(label)
+
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "private"
+            with patch.object(pilot, "complete_json", side_effect=self.h51_transport()):
+                result = pilot.run("mock", output, months=1, source_revision="test",
+                                   persistence=True, ferry_arm="H5-D", input_fn=operator,
+                                   display=lambda _: None)
+            self.assertEqual(result["completed_months"], 0)
+            self.assertEqual(result["requested_calls"], 10)
+            self.assertEqual(result["status"], "stopped")
+            state = pilot.read_json(output / "working-checkpoint.json")
+            self.assertFalse(state["ferry_results"])
+            self.assertTrue(any(r["origin"] == "ferry_maintenance" for r in state["requests"]))
+            trace = [json.loads(line) for line in (output / "private-trace.jsonl").read_text().splitlines()]
+            self.assertTrue(any(r["kind"] == "ferry_manual_input" and r["arithmetic"] == wrong for r in trace))
+
+    def test_h51_interrupted_advance_recovers_without_second_flow(self):
+        from strategic.runtime.role_history import RoleHistory
+        for at in ("before-save", "after-save"):
+            with self.subTest(at=at), TemporaryDirectory() as directory:
+                output = Path(directory) / "private"
+                original_commit = RoleHistory.commit_pending
+                original_settle = RoleHistory._settle
+
+                def commit(journal):
+                    candidate = journal.pending_candidate()
+                    if at == "before-save" and candidate["minute"]:
+                        raise TimeoutError("Synthetic interruption before native advance save")
+                    return original_commit(journal)
+
+                def settle(journal, db, pending):
+                    if at == "after-save" and pending["kind"] == "advance":
+                        raise TimeoutError("Synthetic interruption after native advance save")
+                    return original_settle(journal, db, pending)
+
+                with patch.object(pilot, "complete_json", side_effect=self.h51_transport()), \
+                        patch.object(RoleHistory, "commit_pending", commit), \
+                        patch.object(RoleHistory, "_settle", settle):
+                    with self.assertRaises(TimeoutError):
+                        pilot.run("mock", output, months=1, source_revision="test",
+                                  persistence=True, ferry_arm="H5-E",
+                                  input_fn=self.h51_operator(), display=lambda _: None)
+                result = pilot.read_json(output / "result.json")
+                self.assertEqual(result["completed_months"], 0)
+                scenario = pilot.read_json(output / "scenario.json")
+                journal = RoleHistory(scenario, output / "working-checkpoint.json", output / "roles.sqlite",
+                                      source_revision="test", session_id=result["journal_session"],
+                                      player_actor="maris", pilot_support=True)
+                candidate = journal.pending_candidate()
+                self.assertEqual(candidate["minute"], 43200)
+                self.assertEqual(len(candidate["ferry_results"]), 1)
+                self.assertEqual(journal.reconcile(), "pending" if at == "before-save" else "admitted")
+                if at == "before-save":
+                    self.assertEqual(journal.commit_pending(), "admitted")
+                self.assertEqual(journal.commit_pending(), "settled")
+                self.assertEqual(candidate, pilot.read_json(output / "working-checkpoint.json"))
+                runner.verify_checkpoint(scenario, candidate)

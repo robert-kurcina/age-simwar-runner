@@ -14,7 +14,7 @@ from strategic.runtime.economy import validate_projects, resolve_projects, valid
 from strategic.runtime.observations import validate_views, observe
 from strategic.runtime.actions import validate_catalog, register_request, validate_review_capacity, resolve_reviews, validate_service_rule, validate_civic_rules, validate_civic_writer_boundaries, validate_transfers, validate_agreements, agreement_actions, resolve_agreements
 
-from strategic.runtime import negotiation, communications, diplomacy, establishment, event_generator, phase_memory, reserve_accounting, stock_accounting, matrix_effects
+from strategic.runtime import negotiation, communications, diplomacy, establishment, event_generator, phase_memory, reserve_accounting, stock_accounting, matrix_effects, ferry_process
 
 CHECKPOINT_VERSION = 2
 GAME_LENGTHS = {"Short": 6, "Standard": 12, "Extended": 24}
@@ -26,7 +26,7 @@ def validate(s):
     if not isinstance(s, dict):
         raise ValueError("scenario must be an object")
     required = {"version", "id", "turn_minutes", "end_minute", "initial", "events", "constraints"}
-    optional = {"actors", "action_catalog", "administrative_reviews_per_turn", "service_restoration", "community_assistance", "civic_agreement", "assistance_capacity", "dependent_events", "economy_projects", "capacity_actions", "model_factions", "game_length", "resource_transfers", "agreements", "dynamic_negotiation", "funding_reserves", "material_communications", "communication_propositions", "runtime_propositions", "communication_delay_minutes", "diplomatic_history", "strategic_establishment", "permission_terms", "event_templates", "phase_memory", "project_dependencies", "project_permissions", "reserve_accounts", "reserve_actions", "stock_accounts", "stock_actions", "stock_flows", "matrix_properties", "matrix_effects", "matrix_requirements", "matrix_permissions", "dynamic_developments"}
+    optional = {"actors", "action_catalog", "administrative_reviews_per_turn", "service_restoration", "community_assistance", "civic_agreement", "assistance_capacity", "dependent_events", "economy_projects", "capacity_actions", "model_factions", "game_length", "resource_transfers", "agreements", "dynamic_negotiation", "funding_reserves", "material_communications", "communication_propositions", "runtime_propositions", "communication_delay_minutes", "diplomatic_history", "strategic_establishment", "permission_terms", "event_templates", "phase_memory", "project_dependencies", "project_permissions", "reserve_accounts", "reserve_actions", "stock_accounts", "stock_actions", "stock_flows", "matrix_properties", "matrix_effects", "matrix_requirements", "matrix_permissions", "dynamic_developments", "ferry_process"}
     if required - s.keys():
         raise ValueError("missing scenario fields: " + ", ".join(sorted(required - s.keys())))
     if s.keys() - required - optional:
@@ -83,6 +83,7 @@ def validate(s):
     stock_accounting.validate(s)
     matrix_effects.validate(s)
     dynamic_developments.validate(s)
+    ferry_process.validate(s)
     factions = s.get("model_factions", [])
     if not isinstance(factions, list) or any(not isinstance(a, str) or a not in s.get("actors", {}) for a in factions) or len(set(factions)) != len(factions):
         raise ValueError("invalid model faction IDs")
@@ -107,6 +108,8 @@ def initialize(s):
         state["negotiations"] = {}
     if "event_templates" in s:
         state["generated_events"] = {}
+    if ferry_process.enabled(s):
+        state["ferry_results"] = []
     return state
 
 def check_identity(s, state):
@@ -147,6 +150,7 @@ def advance(s, state):
                 reviewed = matrix_effects.eligible_orders(batch, result, reviewed, end)
                 reserve_accounting.resolve(batch, result, end, reviewed)
                 stock_accounting.resolve(batch, result, end, reviewed)
+                ferry_process.resolve(s, result, end)
                 matrix_effects.resolve(batch, result, end, reviewed)
             else:
                 resolve_reviews(s, result, end)
@@ -510,6 +514,10 @@ def verify_checkpoint(s, state):
                 expected = event_generator.append(s, expected, record["development"])
             elif record.get("origin") == "strategic_establishment":
                 expected = establishment.append(s, expected, record["establishment"])
+            elif record.get("origin") == ferry_process.RECORD:
+                expected = ferry_process.append_maintenance(s, expected, record["actor"], record["receipt"])
+            elif record.get("origin") == ferry_process.MANUAL:
+                expected = ferry_process.append_manual(s, expected, record["arithmetic"], record["receipt"])
             elif record.get("origin") == "communication":
                 expected = communications.append(s, expected, record["actor"], record["communication"])
             elif record.get("origin") == "model":

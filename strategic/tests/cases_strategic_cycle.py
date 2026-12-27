@@ -385,3 +385,192 @@ class StrategicCycleTests(unittest.TestCase):
             state = runner.advance(s, state)
             self.assertEqual(state["requests"][-1]["fulfillment"], expected)
             runner.verify_checkpoint(s, state)
+
+    def h51_setup(self, arm="H5-E", weather=None):
+        from strategic.runtime import ferry_process as ferry
+        root = Path(__file__).resolve().parents[2] / "strategic/scenarios/qualification"
+        base = json.loads((root / "strait-compact-s5a.json").read_text())
+        self.s = ferry.derive(base, arm, **({"weather": weather} if weather is not None else {}))
+        self.state = self.initialize()
+        self.state = runner.establish_context(self.s, self.state, runner.digest(self.state),
+                                              ferry.opening_extension(self.opening, self.s))
+
+    def h51_round(self, maintenance=False):
+        return self.round(self.state, sorted(self.s["actors"]),
+                          intents={"towns": "Maintain our channel."} if maintenance else {},
+                          actions={"towns": {"terms": "Allocate our crew; one service slot may be lost.",
+                                      "effects": [], "maintenance": True}} if maintenance else {})
+
+    def h51_advance(self, maintenance=False, manual=None):
+        row = self.h51_round(maintenance)
+        before = runner.digest(self.state)
+        detached = self.stage(self.state, row)
+        self.assertEqual(detached["values"], self.state["values"])
+        self.assertEqual(detached["ferry_results"], self.state["ferry_results"])
+        kwargs = {"required_actors": sorted(self.s["actors"]), "response_windows": [],
+                  "basis": "Synthetic reviewed window.", "ferry_manual": manual}
+        review = sc.review_advance(self.s, self.state, [row], **kwargs)
+        with self.assertRaises(ValueError):
+            sc.confirm_advance(self.s, self.state, [row], **kwargs, advance_id="invalid")
+        self.assertEqual(runner.digest(self.state), before)
+        output = sc.confirm_advance(self.s, self.state, [row], **kwargs, advance_id=review["advance_id"])
+        self.assertEqual(output["resolved_checkpoint"], detached)
+        self.state = output["checkpoint"]
+        runner.verify_checkpoint(self.s, self.state)
+        return self.state["ferry_results"][-1]
+
+    def test_h51_reference_trajectories_and_tape_exhaustion(self):
+        from strategic.runtime import ferry_process as ferry
+        cases = [
+            (None, [], [(4,0),(4,1),(5,2),(7,2),(10,3),(14,3)]),
+            (None, [3,4], [(4,0),(4,1),(6,1),(7,0),(6,1),(6,1)]),
+            ([0]*6, [], [(4,0)]*6),
+            # Crew is actually used even if zero service slots remain.
+            (None, [6], [(4,0),(4,1),(5,2),(7,2),(10,3),(14,2)]),
+        ]
+        for weather, maintenance, expected in cases:
+            with self.subTest(weather=weather, maintenance=maintenance):
+                self.h51_setup(weather=weather)
+                for n, (q, s) in enumerate(expected, 1):
+                    result = self.h51_advance(n in maintenance)
+                    self.assertEqual((result["queue_after"], result["obstruction_after"]), (q, s))
+                    self.assertEqual(self.state["values"], {ferry.Q: q, ferry.S: s})
+                    self.assertEqual(result["maintenance"], int(n in maintenance))
+                    self.assertEqual(result["queue_before"] - result["moved"] + result["arrivals"], q)
+                    self.assertLessEqual(result["moved"], result["capacity"])
+                    self.assertEqual(self.state["minute"], n * 43200)
+                self.assertEqual(len(self.state["ferry_results"]), 6)
+                self.assertEqual(self.s["end_minute"], 48 * 43200)
+                if maintenance == [6]:
+                    self.assertEqual(result["moved"], 0)
+                    self.assertTrue(result["maintenance_receipt"])
+                before = runner.digest(self.state)
+                with self.assertRaisesRegex(ValueError, "no precommitted H5 interval"):
+                    runner.advance(self.s, self.state)
+                with self.assertRaisesRegex(ValueError, "no precommitted H5 decision interval"):
+                    fd.open_window(self.s, self.state, ["towns"])
+                self.assertEqual(runner.digest(self.state), before)
+
+    def test_h51_manual_control_matches_derived_path_without_replacement(self):
+        # Independent reference values: capacity, moved, closing Q/S. No call
+        # to E's preview is used to supply D's manual input.
+        manual_rows = [(6,6,4,0),(5,4,4,1),(2,2,6,1),(3,3,7,0),(5,5,6,1),(4,4,6,1)]
+        from strategic.runtime import ferry_process as ferry
+        observed = {}
+        for arm in ("H5-D", "H5-E"):
+            self.h51_setup(arm)
+            observed[arm] = []
+            for n, values in enumerate(manual_rows, 1):
+                manual = dict(zip(ferry.RESULT_FIELDS, values))
+                if n == 1:
+                    row = self.h51_round()
+                    kwargs = dict(required_actors=sorted(self.s["actors"]), response_windows=[],
+                                  basis="Test manual refusal.")
+                    wrong = {**manual, "moved": 5}
+                    with self.assertRaises(ValueError):
+                        sc.review_advance(self.s, self.state, [row], **kwargs, ferry_manual=wrong)
+                    if arm == "H5-D":
+                        with self.assertRaises(ValueError):
+                            sc.review_advance(self.s, self.state, [row], **kwargs)
+                    else:
+                        with self.assertRaises(ValueError):
+                            sc.review_advance(self.s, self.state, [row], **kwargs, ferry_manual=manual)
+                result = self.h51_advance(n in (3, 4), manual if arm == "H5-D" else None)
+                observed[arm].append(tuple(result[k] for k in ferry.RESULT_FIELDS))
+                self.assertEqual(bool(result["manual_receipt"]), arm == "H5-D")
+            self.assertEqual(observed[arm], manual_rows)
+        self.assertEqual(observed["H5-D"], observed["H5-E"])
+
+    def test_h51_exact_authorization_and_no_overallocation(self):
+        from strategic.runtime import ferry_process as ferry
+        self.h51_setup()
+        row = self.h51_round(True)
+        args = (self.s, self.state, row["window"], row["choices"], row["exchange"], row["proposal"])
+        packet = sc.authorization_packets(*args, row["release"], row["approve"])["towns"]
+        self.assertIn("crew_allocation", packet)
+        self.assertIn("service slot", packet["crew_allocation"]["description"])
+        self.assertNotIn("latent_obstruction", sc.authorization_prompt(packet))
+        self.assertNotIn("current_weather", sc.authorization_prompt(packet))
+        before = runner.digest(self.state)
+        rejected = deepcopy(row)
+        rejected["responses"]["towns"]["approved"] = False
+        with self.assertRaises(ValueError):
+            self.stage(self.state, rejected)
+        self.assertEqual(runner.digest(self.state), before)
+        self.assertIsNone(ferry.allocation(self.state))
+        for actor in ("maris", "towns"):
+            w, c, e, p = self.window(self.state, [actor], intents={actor: "Maintain the channel."})
+            with self.assertRaises(ValueError):
+                sc.prepare(self.s, self.state, w, c, e, p, {actor: {"terms": "Allocate crew.",
+                    "effects": [], "maintenance": True if actor == "maris" else False}})
+        state = self.stage(self.state, row)
+        self.assertEqual(ferry.allocation(state)["receipt"], row["confirmation_id"])
+        self.assertEqual(state["values"], self.state["values"])
+        with self.assertRaises(ValueError):
+            self.stage(state, row)
+        w, c, e, p = self.window(state, ["towns"], intents={"towns": "Add another crew."})
+        with self.assertRaisesRegex(ValueError, "unallocated Towns crew"):
+            sc.prepare(self.s, state, w, c, e, p, {"towns": {"terms": "Allocate again.",
+                       "effects": [], "maintenance": True}})
+        with self.assertRaisesRegex(ValueError, "all six"):
+            sc.review_advance(self.s, self.state, [row], required_actors=["towns"],
+                              response_windows=[], basis="Incomplete round.")
+
+    def test_h51_actor_reports_and_referee_only_material_attention(self):
+        from strategic.runtime import ferry_process as ferry, pilot_support
+        from strategic.runtime.strategic_memory import MemoryBook, RefereeMemoryBook
+        self.h51_setup()
+        # At opening only Towns has a current queue and operating condition.
+        self.assertEqual(observe(self.s, self.state, "maris")["reports"][ferry.Q], {"status": "unknown"})
+        for _ in range(5):
+            self.h51_advance()
+        self.assertEqual(self.state["values"], {ferry.Q: 10, ferry.S: 3})
+        self.assertEqual(observe(self.s, self.state, "maris")["values"][ferry.Q], 7)
+        self.assertEqual(observe(self.s, self.state, "towns")["values"][ferry.Q], 10)
+        self.assertEqual(observe(self.s, self.state, "towns")["ferry_service"]["current_conditions"], "normal")
+        row = self.h51_round()
+        private = row["exchange"]["evidence_index"]["ferry:current"]["record"]
+        self.assertEqual(private["latent_obstruction"], 3)
+        self.assertEqual(private["current_weather"], 0)
+        self.assertTrue(private["attention_candidates"])
+        for prompt in (gm.prompt(row["exchange"]), pilot_support.draft_prompt(row["exchange"],
+                        gm.review(self.s, self.state, row["window"], row["choices"], row["exchange"], row["proposal"]))):
+            self.assertIn("latent_obstruction", prompt)
+            self.assertIn("attention_candidates", prompt)
+            self.assertNotIn(json.dumps(list(ferry.WEATHER)), prompt)
+        for actor, packet in row["window"]["packets"].items():
+            prompt = fd.actor_prompt(packet)
+            for secret in ("latent_obstruction", "attention_candidates", "obstruction_before", "ferry:current"):
+                self.assertNotIn(secret, prompt)
+            self.assertNotIn(json.dumps(list(ferry.WEATHER)), prompt)
+            if actor not in ("maris", "towns"):
+                self.assertNotIn(ferry.Q, prompt)
+            with MemoryBook(self.s, self.state, actor) as book:
+                records = book.search(self.s, self.state, actor, kind="ferry_service")
+                self.assertEqual(len(records), 5 if actor == "towns" else 0)
+                self.assertNotIn("obstruction", json.dumps(records))
+        self.assertNotIn("latent_obstruction", pilot_support.staff_prompt(self.s, self.state, "maris"))
+        with RefereeMemoryBook(self.s, self.state) as book:
+            rows = book.search(self.s, self.state, kind="ferry_result")
+            self.assertEqual(len(rows), 5)
+            self.assertIn("obstruction_after", json.dumps(rows))
+
+    def test_h51_strict_writer_boundary_and_replay_tampering(self):
+        from strategic.runtime import ferry_process as ferry
+        self.h51_setup()
+        for edit in (lambda s: s["actors"]["maris"]["visible_keys"].append(ferry.S),
+                     lambda s: s["events"].append({"id": "competing", "minute": 43200, "key": ferry.S, "delta": 1}),
+                     lambda s: s.update(stock_flows=[{"id": "competing", "minute": 43200, "account": "ferry",
+                                     "kind": "production", "amount": 1, "basis": "Not authorized"}]),
+                     lambda s: s["ferry_process"]["weather"].append(1),
+                     lambda s: s["initial"].update(ferry_queue=7)):
+            candidate = deepcopy(self.s)
+            edit(candidate)
+            with self.assertRaises(ValueError):
+                runner.initialize(candidate)
+        self.h51_advance(True)
+        for field, value in (("moved", 999), ("maintenance", 0), ("obstruction_after", 3)):
+            altered = deepcopy(self.state)
+            altered["ferry_results"][-1][field] = value
+            with self.assertRaisesRegex(ValueError, "deterministic replay"):
+                runner.verify_checkpoint(self.s, altered)

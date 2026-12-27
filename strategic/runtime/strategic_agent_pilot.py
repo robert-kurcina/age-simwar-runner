@@ -17,6 +17,7 @@ from strategic.runtime import (
 from strategic.runtime.communications import text_field
 from strategic.runtime.role_history import RoleHistory
 from strategic.runtime.local_model import complete_json, endpoint
+from strategic.runtime import ferry_process
 
 ROOT = Path(__file__).resolve().parents[2]
 SCENARIO = "strait-compact-s5a.json"
@@ -35,7 +36,7 @@ def read_json(path):
 
 def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         source_revision, backend="local", input_fn=input, display=print,
-        persistence=False, timeout_seconds=120):
+        persistence=False, timeout_seconds=120, ferry_arm=None):
     """Start a new pilot from the frozen opening; no resume of old S5b."""
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model identifier required")
@@ -43,6 +44,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         raise ValueError("pilot horizon must be one to six months")
     if type(persistence) is not bool:
         raise ValueError("explicit persistence flag required")
+    if ferry_arm is not None and (ferry_arm not in ("H5-D", "H5-E") or not persistence):
+        raise ValueError("H5 ferry experiment requires an explicit arm and persistence")
     if type(timeout_seconds) is not int or not 1 <= timeout_seconds <= 86400:
         raise ValueError("timeout must be 1 to 86400 seconds")
     source_revision = text_field(source_revision, 120)
@@ -52,6 +55,10 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         endpoint(base)
     root = ROOT / "strategic/scenarios/qualification"
     scenario, initial = read_json(root / SCENARIO), read_json(root / OPENING)
+    extension = None
+    if ferry_arm is not None:
+        scenario = ferry_process.derive(scenario, ferry_arm)
+        extension = ferry_process.opening_extension(initial, scenario)
     output = Path(output)
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
     trace_path = output / "private-trace.jsonl"
@@ -138,9 +145,13 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
 
     state = runner.initialize(scenario)
     state = runner.establish_context(scenario, state, runner.digest(state), initial)
+    if extension is not None:
+        state = runner.establish_context(scenario, state, runner.digest(state), extension)
+        runner.save(output / "scenario.json", scenario)
+        runner.save(output / "opening-extension.json", extension)
     runner.verify_checkpoint(scenario, state)
     all_actors = sorted(scenario["actors"])
-    log("configuration", arm="V4-D", source_revision=source_revision,
+    log("configuration", arm=ferry_arm or "V4-D", source_revision=source_revision,
         model=model, backend=backend, base=base if backend == "local" else None,
         temperature=0 if backend == "local" else None,
         timeout_seconds=timeout_seconds if backend == "local" else None,
@@ -152,7 +163,10 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         scenario_digest=runner.digest(scenario), opening_digest=runner.digest(initial),
         opening_revision=runner.digest(state), max_rounds=cycle.MAX_ROUNDS,
         operator_role="trusted referee; isolated model is proxy player",
-        token_telemetry="not available from pilot adapter")
+        token_telemetry="not available from pilot adapter",
+        **({"opening_extension_digest": runner.digest(extension),
+            "ferry_manual_source": "trusted referee/operator supplied, verified not corrected"
+                if ferry_arm == "H5-D" else None} if extension is not None else {}))
     runner.save(output / "month-00.json", state)
     if persistence:
         runner.save(working, state)
@@ -281,24 +295,33 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                     windows = json_input("Outstanding material response windows [{due_minute,reason}], [] only if none")
                     basis = text_field(input_fn("Basis for safe next interval: ").strip(), 400)
                     log("advance_inputs", response_windows=windows, basis=basis)
+                    ferry_manual = None
+                    if ferry_arm == "H5-D":
+                        display(json.dumps(ferry_process.referee_view(scenario, candidate),
+                                           ensure_ascii=False, sort_keys=True))
+                        source = text_field(input_fn("Record actual manual adjudicator/model and calculation basis: ").strip(), 400)
+                        ferry_manual = json_input("Independently calculated ferry result {capacity,moved,queue_after,obstruction_after}")
+                        log("ferry_manual_input", source=source, arithmetic=ferry_manual)
                     try:
                         if journal:
                             advance_review = journal.review_advance(
                                 opening, required_actors=all_actors,
-                                response_windows=windows, basis=basis)
+                                response_windows=windows, basis=basis, ferry_manual=ferry_manual)
                         else:
                             advance_review = cycle.review_advance(
                                 scenario, opening, rounds, required_actors=all_actors,
-                                response_windows=windows, basis=basis)
+                                response_windows=windows, basis=basis, ferry_manual=ferry_manual)
                     except ValueError as exc:
                         log("advance_blocked", reason=str(exc))
                         display("Advance blocked: " + str(exc))
+                        if isinstance(exc, ferry_process.ManualArithmeticError):
+                            raise PilotStop("manual ferry arithmetic rejected; preserve evidence, no advance") from exc
                     else:
                         approve("Confirm next native interval", advance_review)
                         if journal:
                             native = journal.stage_advance(
                                 opening, required_actors=all_actors, response_windows=windows,
-                                basis=basis, advance_id=advance_review["advance_id"])
+                                basis=basis, advance_id=advance_review["advance_id"], ferry_manual=ferry_manual)
                             log("journal_staged_advance", month=month, receipt=native)
                             journal.commit_pending()
                             state = read_json(working)
@@ -306,7 +329,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                             result = cycle.confirm_advance(
                                 scenario, opening, rounds, required_actors=all_actors,
                                 response_windows=windows, basis=basis,
-                                advance_id=advance_review["advance_id"])
+                                advance_id=advance_review["advance_id"], ferry_manual=ferry_manual)
                             state = result["checkpoint"]
                         runner.verify_checkpoint(scenario, state)
                         completed = month
@@ -338,7 +361,10 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                   "backend": backend, "requested_calls": call_number,
                   "last_committed_revision": runner.digest(state),
                   "campaign_terminal": state["minute"] >= scenario["end_minute"],
-                  "classification": "experimental V4-D feasibility, not causal or AAA qualification"}
+                  "classification": ("experimental " + ferry_arm + " feasibility, not causal or AAA qualification"
+                                     if ferry_arm else "experimental V4-D feasibility, not causal or AAA qualification")}
+        if ferry_arm:
+            result["ferry_arm"] = ferry_arm
         if journal:
             result.update(persistence="CP.2a", journal_session=journal_session)
             try:
@@ -362,6 +388,8 @@ def main(argv=None):
     parser.add_argument("--months", type=int, default=6, choices=range(1, MAX_MONTHS + 1))
     parser.add_argument("--persistence", action="store_true",
                         help="Opt-in CP.2a journal and scoped historical recall")
+    parser.add_argument("--ferry-arm", choices=("H5-D", "H5-E"),
+                        help="Opt-in six-month H5 experiment; requires persistence")
     parser.add_argument("--timeout-seconds", type=int, default=120,
                         help="Local request timeout; default 120, relay unaffected")
     parser.add_argument("--source-revision", required=True, help="Record the actual checked-out revision")
@@ -369,7 +397,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     result = run(args.model, args.output, base=args.base, months=args.months,
                  source_revision=args.source_revision, backend=args.backend,
-                 persistence=args.persistence, timeout_seconds=args.timeout_seconds)
+                 persistence=args.persistence, timeout_seconds=args.timeout_seconds,
+                 ferry_arm=args.ferry_arm)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "pilot_horizon" else 1
 
