@@ -468,6 +468,46 @@ class StrategicAgentPilotTests(unittest.TestCase):
                 runner.verify_checkpoint(scenario, state)
                 self.assertNotIn(limit, json.dumps(state))  # private condition did not become native truth
 
+    def test_h52_factual_gm_citations_reach_draft_and_authorized_native_advance(self):
+        for arm in ("H5-D", "H5-E"):
+            with self.subTest(arm=arm), TemporaryDirectory() as directory:
+                output = Path(directory) / "private"
+                base = self.h51_transport()
+                def infer(prompt, model, endpoint, timeout, *, max_tokens):
+                    response = base(prompt, model, endpoint, timeout, max_tokens=max_tokens)
+                    if "exchange_id" in response and "actors" in response:
+                        response["actors"]["towns"]["evidence"] = ["detail:inc:ferry_crew"]
+                        response["interactions"] = [{"actors": ["towns", "ridge"],
+                            "assessment": "Consider a possible shared service interest.",
+                            "possible_consequence": "Later discussions, not guaranteed.",
+                            "evidence": ["detail:inc:ferry_service"]}]
+                    if prompt.startswith("Act as trusted Strategic GM. Draft"):
+                        packet = json.loads(prompt.rsplit("\n", 1)[1])
+                        self.assertEqual(packet["review"]["host_choice_bindings"], {
+                            "actors": {"towns": ["intent:towns"]},
+                            "interactions": {"0": ["intent:ridge", "intent:towns"]}})
+                        self.assertIn("identity provenance only", prompt)
+                    if prompt.startswith("Act only as the named faction. Authorize"):
+                        self.assertNotIn("host_choice_bindings", prompt)
+                        self.assertNotIn("intent:ridge", prompt)
+                    return response
+                with patch.object(pilot, "complete_json", side_effect=infer):
+                    result = pilot.run("mock", output, months=1, source_revision="test",
+                                       persistence=True, ferry_arm=arm,
+                                       input_fn=self.h51_operator(), display=lambda _: None)
+                self.assertEqual(result["completed_months"], 1)
+                self.assertEqual(result["requested_calls"], 10)
+                scenario = pilot.read_json(output / "scenario.json")
+                state = pilot.read_json(output / "month-01.json")
+                runner.verify_checkpoint(scenario, state)
+                self.assertEqual(state["ferry_results"][0]["maintenance"], 1)
+                trace = [json.loads(line) for line in (output / "private-trace.jsonl").read_text().splitlines()]
+                original = next(r["response"] for r in trace if r["kind"] == "inference_output" and r["role"] == "gm_interaction")
+                checked = next(r["review"] for r in trace if r["kind"] == "interaction_review")
+                self.assertEqual(original["actors"]["towns"]["evidence"], checked["actors"]["towns"]["evidence"])
+                self.assertNotIn("host_choice_bindings", original)
+                self.assertIn("host_choice_bindings", checked)
+
     def test_h51_pilot_refusal_does_not_authorize_or_advance(self):
         with TemporaryDirectory() as directory:
             output = Path(directory) / "private"
