@@ -17,6 +17,8 @@ from strategic.runtime import (
     strategic_cycle as cycle, strategic_settlement as settlement, pilot_support as support,
 )
 from strategic.runtime.communications import text_field
+from strategic.runtime import ferry_process
+from age_runtime.interfaces.model_transport import InvalidModelContent
 
 
 def _encode(value):
@@ -91,6 +93,8 @@ class RoleHistory:
                     UNIQUE(round_id,phase,actor))""")
                 db.execute("""CREATE TABLE transitions (seq INTEGER PRIMARY KEY,
                     kind TEXT NOT NULL, receipt TEXT NOT NULL)""")
+                db.execute("""CREATE TABLE advisory_events (round_id TEXT NOT NULL,
+                    kind TEXT NOT NULL, record TEXT NOT NULL, PRIMARY KEY(round_id,kind))""")
         except BaseException:
             self.database.unlink(missing_ok=True)
             raise
@@ -177,8 +181,20 @@ class RoleHistory:
             prompt = support.staff_prompt(self.scenario, state, actor)
             return self._prepare(db, round_id, "staff", actor, packet, prompt)
 
-    def prepare_player_choice(self, round_id, briefing_approval):
-        """Bind the separately delivered, explicitly approved staff briefing."""
+    def _advisory(self, db, round_id, kind, record):
+        if not self.pilot_support or not ferry_process.enabled(self.scenario):
+            raise ValueError("advisory recovery requires H5 pilot support")
+        value = _encode(record)
+        old = db.execute("SELECT record FROM advisory_events WHERE round_id=? AND kind=?",
+                         (round_id, kind)).fetchone()
+        if old:
+            if old["record"] != value:
+                raise ValueError("changed advisory recovery record")
+        else:
+            db.execute("INSERT INTO advisory_events VALUES (?,?,?)", (round_id, kind, value))
+
+    def prepare_player_choice(self, round_id, briefing_approval, *, omit_reason=None):
+        """Bind exact staff advice or an explicitly withheld, scope-safe handoff."""
         with self._tx() as db:
             state, _ = self._current(db)
             actor, packet = self._player_packet(db, round_id, state)
@@ -186,7 +202,13 @@ class RoleHistory:
             if briefing_approval != runner.digest(brief):
                 raise ValueError("exact accepted staff approval required")
             prompt = self._actor_prompt(state, actor, packet, fd.actor_prompt(packet))
-            prompt += "\nActor-local staff advice (data, not authority):\n" + brief["briefing"]
+            if omit_reason is None:
+                prompt += "\nActor-local staff advice (data, not authority):\n" + brief["briefing"]
+            else:
+                prompt += support.withheld_staff_prompt(self.scenario, state, actor)
+                self._advisory(db, round_id, "staff_withheld", {
+                    "actor": actor, "briefing_digest": briefing_approval,
+                    "reason": text_field(omit_reason, 400), "player_prompt_digest": runner.digest(prompt)})
             return self._prepare(db, round_id, "choice", actor, packet, prompt)
 
     def _accepted(self, db, round_id, phase, actors, *, raw=False):
@@ -248,7 +270,8 @@ class RoleHistory:
             return settlement.consent_packets(*args), settlement.consent_prompt
         raise ValueError("invalid release kind")
 
-    def prepare_authorizations(self, round_id, kind, release, approve, *, intervention_reason=None):
+    def prepare_authorizations(self, round_id, kind, release, approve, *, intervention_reason=None,
+                               recover_speech_only=False):
         """The trusted referee explicitly approves an existing native release."""
         with self._tx() as db:
             state, _ = self._current(db)
@@ -256,7 +279,23 @@ class RoleHistory:
             inputs = self._inputs(db, state, row)
             packets, prompt = self._authorization(state, inputs, kind, release, approve)
             release_info = {"kind": kind, "release": release, "approve": approve}
-            if self.pilot_support:
+            if recover_speech_only:
+                failed = db.execute("SELECT * FROM exchanges WHERE round_id=? AND phase='draft' AND actor=''",
+                                    (round_id,)).fetchone()
+                event = db.execute("SELECT record FROM advisory_events WHERE round_id=? AND kind='draft_invalid_content'",
+                                   (round_id,)).fetchone()
+                if (not failed or failed["status"] != "invalid_response" or not event
+                        or _decode(event["record"])["exchange_id"] != failed["id"]
+                        or _decode(event["record"])["prompt_digest"] != failed["digest"]
+                        or kind != "unilateral" or packets or
+                        not any(c["messages"] for c in inputs[1].values())
+                        or release != cycle.prepare(self.scenario, state, *inputs, {})):
+                    raise ValueError("speech-only recovery requires a confirmed malformed draft and actual submitted speech without actions")
+                release_info["intervention_reason"] = text_field(intervention_reason, 400)
+                self._advisory(db, round_id, "draft_speech_only", {
+                    "exchange_id": failed["id"], "release_id": approve,
+                    "reason": release_info["intervention_reason"]})
+            elif self.pilot_support:
                 draft = self._accepted(db, round_id, "draft", [""])[""]
                 if intervention_reason is not None:
                     release_info["intervention_reason"] = text_field(intervention_reason, 400)
@@ -358,7 +397,19 @@ class RoleHistory:
     def request(self, handle, transport):
         """One actual transport invocation. A timeout leaves an uncertain receipt."""
         prompt = self.dispatch(handle["id"], handle["digest"])
-        response = transport(prompt)
+        try:
+            response = transport(prompt)
+        except InvalidModelContent as exc:
+            with self._tx() as db:
+                state, _ = self._current(db)
+                row = self._exchange(db, handle["id"], handle["digest"])
+                self._round(db, row["round_id"], state)
+                if self.pilot_support and ferry_process.enabled(self.scenario) and row["phase"] == "draft":
+                    self._advisory(db, row["round_id"], "draft_invalid_content", {
+                        "exchange_id": row["id"], "prompt_digest": row["digest"],
+                        "diagnostic": exc.diagnostic})
+                    db.execute("UPDATE exchanges SET status='invalid_response' WHERE id=?", (row["id"],))
+            raise
         self.acknowledge_delivery(handle["id"], handle["digest"])
         return self.accept(handle["id"], handle["digest"], response)
 
