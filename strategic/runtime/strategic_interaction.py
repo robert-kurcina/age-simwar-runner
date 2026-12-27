@@ -15,6 +15,11 @@ MAX_REFS = 6
 DISPOSITIONS = ("proposed", "blocked", "needs_clarification",
                 "restraint", "communication_only")
 
+
+class ReviewValidationError(ValueError):
+    """Safe field-specific GM response diagnostic; no raw model text."""
+
+
 GUIDANCE = (
     "Act as trusted impartial Strategic GM. Reconcile the independently submitted "
     "choices, not substitute your own faction policies. Evaluate ownership, "
@@ -103,84 +108,130 @@ def prompt(packet):
     )
     guidance += (
         "For every evidence array, copy applicable keys verbatim from this list. "
-        "Keep their prefixes and cite each key at most once per array. A proposed "
-        "actor assessment must include that actor's intent key. "
+        "Keep their prefixes and cite each key at most once per array. "
+        "The intent:<actor> keys identify actual current submitted choices, not background "
+        "detail: keys. For a proposed assessment cite that actor's own intent key, "
+        "and for an interaction cite at least one selected participating actor's intent key. "
+        "Current submitted choice keys by actor: " + json.dumps({
+            a: "intent:" + a for a in sorted(packet["choices"])}) + ". "
+        "Add other relevant facts or claims, without inventing keys. If a nonempty "
+        "evidence array cites only non-intent records, the host binds the applicable "
+        "current submissions separately as identity provenance, not as model citations, "
+        "proof of semantic support, agreement or consent. Explicit intent references "
+        "that cite no required actor or participant are invalid. "
         "Allowed evidence keys: " + json.dumps(sorted(packet["evidence_index"])) + "\n"
     )
     return guidance + json.dumps(packet, ensure_ascii=False, sort_keys=True)
 
 
-def _references(packet, refs, *, required=False):
+def _references(packet, refs, *, field, required=False):
     if (not isinstance(refs, list) or len(refs) > MAX_REFS
             or (required and not refs)
             or any(not isinstance(ref, str) or ref not in packet["evidence_index"]
                    for ref in refs)
             or len(set(refs)) != len(refs)):
-        raise ValueError("invalid GM evidence references")
+        raise ReviewValidationError(field + ": expected distinct known evidence IDs (up to six; nonempty when required)")
     return sorted(refs)
+
+
+def _choice_bindings(packet, refs, actors, field):
+    """Bind actual current choice identity only, never infer evidential support.
+
+    The actor/parties and nonempty model citations have already been checked.
+    A facts/claims-only citation list need not repeat a mechanically known
+    identity. An explicit but misattributed intent list is not repaired.
+    Return only host-added identities, separately from model citations.
+    """
+    current = sorted("intent:" + a for a in actors if a in packet["choices"])
+    if not current:
+        raise ReviewValidationError(field + ": no participating current submission")
+    explicit = {ref for ref in refs if ref.startswith("intent:")}
+    if explicit.intersection(current):
+        return []
+    if explicit:
+        raise ReviewValidationError(field + ": explicit intent references omit the submitting actor or all selected participants")
+    return current
+
+
+def _review_text(value, field, limit=800):
+    try:
+        return text_field(value, limit)
+    except ValueError as exc:
+        if isinstance(value, str) and len(value) > limit:
+            raise ReviewValidationError(f"{field}: {len(value)} characters exceeds {limit}") from exc
+        raise ReviewValidationError(field + ": invalid nonempty text") from exc
 
 
 def review(scenario, state, window, responses, packet, proposal):
     """Validate shape, coverage, grounding references and revision only.
 
-    Semantic plausibility and the authority to execute are NOT certified.
+    Model citations remain unchanged apart from existing canonical ordering.
+    Any deterministic current-choice bindings are explicit host provenance,
+    not additional GM citations. Semantic plausibility and the authority to
+    execute are NOT certified.
     """
     if (not isinstance(packet, dict)
             or packet != exchange(scenario, state, window, responses,
                                   contextual_direction="contextual_direction" in packet)):
-        raise ValueError("stale or altered interaction exchange")
+        raise ReviewValidationError("exchange: stale or altered interaction exchange")
     if (not isinstance(proposal, dict)
             or set(proposal) != {"exchange_id", "actors", "interactions"}
             or proposal["exchange_id"] != packet["exchange_id"]
             or not isinstance(proposal["actors"], dict)
             or set(proposal["actors"]) != set(packet["choices"])):
-        raise ValueError("invalid GM proposal or missing actor assessment")
+        raise ReviewValidationError("proposal: invalid GM proposal or missing actor assessment")
     assessments = {}
+    bindings = {"actors": {}, "interactions": {}}
     for aid, row in sorted(proposal["actors"].items()):
+        field = "actors." + aid  # aid is a verified scenario actor key
         if (not isinstance(row, dict)
                 or set(row) != {"disposition", "assessment", "proposed_terms", "evidence"}
                 or row["disposition"] not in DISPOSITIONS):
-            raise ValueError("invalid actor assessment")
+            raise ReviewValidationError(field + ": invalid actor assessment")
         status = row["disposition"]
         choice = packet["choices"][aid]
         if choice["intent"] is None:
             expected = "communication_only" if choice["messages"] else "restraint"
             if status != expected:
-                raise ValueError("GM cannot substitute an intention for a null choice")
+                raise ReviewValidationError(field + ".disposition: GM cannot substitute an intention for a null choice")
         elif status in ("restraint", "communication_only"):
-            raise ValueError("GM cannot erase a submitted intention")
+            raise ReviewValidationError(field + ".disposition: GM cannot erase a submitted intention")
         terms = row["proposed_terms"]
         if status in ("proposed", "needs_clarification"):
-            terms = text_field(terms, 800)
+            terms = _review_text(terms, field + ".proposed_terms")
         elif terms is not None:
-            raise ValueError("unavailable proposal cannot contain terms")
-        refs = _references(packet, row["evidence"], required=status == "proposed")
-        if status == "proposed" and "intent:" + aid not in refs:
-            raise ValueError("proposed terms must cite the submitting faction")
+            raise ReviewValidationError(field + ".proposed_terms: unavailable proposal cannot contain terms")
+        refs = _references(packet, row["evidence"], field=field + ".evidence", required=status == "proposed")
+        if status == "proposed":
+            bound = _choice_bindings(packet, refs, [aid], field + ".evidence")
+            if bound:
+                bindings["actors"][aid] = bound
         assessments[aid] = {"disposition": status,
-                            "assessment": text_field(row["assessment"], 800),
+                            "assessment": _review_text(row["assessment"], field + ".assessment"),
                             "proposed_terms": terms, "evidence": refs}
     interactions = proposal["interactions"]
     if not isinstance(interactions, list) or len(interactions) > MAX_INTERACTIONS:
-        raise ValueError("invalid interaction list")
+        raise ReviewValidationError("interactions: invalid interaction list")
     normalized = []
-    for row in interactions:
+    for index, row in enumerate(interactions):
+        field = f"interactions[{index}]"
         if not isinstance(row, dict) or set(row) != {
                 "actors", "assessment", "possible_consequence", "evidence"}:
-            raise ValueError("invalid interaction fields")
+            raise ReviewValidationError(field + ": invalid interaction fields")
         parties = row["actors"]
         if (not isinstance(parties, list) or len(parties) < 2
                 or any(not isinstance(a, str) or a not in packet["known_factions"]
                        for a in parties)
                 or len(set(parties)) != len(parties)
                 or not set(parties).intersection(packet["choices"])):
-            raise ValueError("invalid interaction parties")
-        refs = _references(packet, row["evidence"], required=True)
-        if not any("intent:" + a in refs for a in parties):
-            raise ValueError("interaction must cite a participating submitted choice")
+            raise ReviewValidationError(field + ".actors: invalid interaction parties")
+        refs = _references(packet, row["evidence"], field=field + ".evidence", required=True)
+        bound = _choice_bindings(packet, refs, parties, field + ".evidence")
+        if bound:
+            bindings["interactions"][str(index)] = bound
         normalized.append({"actors": sorted(parties),
-                           "assessment": text_field(row["assessment"], 800),
-                           "possible_consequence": text_field(row["possible_consequence"], 800),
+                           "assessment": _review_text(row["assessment"], field + ".assessment"),
+                           "possible_consequence": _review_text(row["possible_consequence"], field + ".possible_consequence"),
                            "evidence": refs})
     # These are affected-party review candidates, not computed consent or
     # automatically scoped consent packets. P1c must prepare and validate those.
@@ -193,6 +244,8 @@ def review(scenario, state, window, responses, packet, proposal):
               "interactions": normalized, "affected_party_candidates": sorted(affected),
               "status": "advisory_only",
               "authority": "No consent, execution, persistence or time advance."}
+    if bindings["actors"] or bindings["interactions"]:
+        result["host_choice_bindings"] = bindings
     return {**result, "review_id": runner.digest(result)}
 
 
