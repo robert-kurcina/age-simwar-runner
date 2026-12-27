@@ -1,0 +1,503 @@
+"""Private durable journal for the approved V4 state-only decision cycle.
+
+One trusted host serializes checkpoint and SQLite operations. Workers receive
+only the prompt, never this database, delivery handle, or raw checkpoint.
+A validated reply is not authority: native reviewed round/advance APIs still
+decide admission. Interrupted delivery is uncertain, not implicit restraint.
+"""
+from contextlib import closing, contextmanager
+from copy import deepcopy
+import json
+import os
+from pathlib import Path
+import sqlite3
+
+from strategic.runtime import (
+    runner, faction_deliberation as fd, strategic_interaction as gm,
+    strategic_cycle as cycle, strategic_settlement as settlement,
+)
+from strategic.runtime.communications import text_field
+
+
+def _encode(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False)
+
+
+def _decode(value):
+    return json.loads(value)
+
+
+def _create_private(path):
+    fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    os.close(fd)
+
+
+class RoleHistory:
+    """Host-only, one scenario/source/session/checkpoint and player identity."""
+
+    def __init__(self, scenario, checkpoint, database, *, source_revision,
+                 session_id, player_actor):
+        self.scenario = deepcopy(scenario)
+        self.checkpoint = Path(checkpoint).resolve()
+        self.database = Path(database).resolve()
+        if self.checkpoint == self.database or (
+                self.checkpoint.exists() and self.database.exists()
+                and self.checkpoint.samefile(self.database)):
+            raise ValueError("distinct private checkpoint and journal paths required")
+        if player_actor not in self.scenario.get("actors", {}):
+            raise ValueError("unknown player faction")
+        self.identity = {
+            "scenario": runner.digest(self.scenario),
+            "source_revision": text_field(source_revision, 120),
+            "session": text_field(session_id, 128),
+            "checkpoint": str(self.checkpoint), "player": player_actor,
+        }
+
+    @contextmanager
+    def _tx(self):
+        with closing(sqlite3.connect(self.database.as_uri() + "?mode=rw", uri=True)) as db:
+            db.row_factory = sqlite3.Row
+            with db:
+                db.execute("BEGIN IMMEDIATE")
+                yield db
+
+    def _state(self, path=None):
+        state = _decode((path or self.checkpoint).read_text(encoding="utf-8"))
+        runner.verify_checkpoint(self.scenario, state)
+        return state
+
+    def create(self):
+        state = self._state()
+        fd._check(self.scenario, state)
+        _create_private(self.database)
+        try:
+            with self._tx() as db:
+                db.execute("CREATE TABLE binding (identity TEXT NOT NULL, revision TEXT NOT NULL, pending TEXT)")
+                db.execute("INSERT INTO binding VALUES (?,?,NULL)",
+                           (_encode(self.identity), runner.digest(state)))
+                db.execute("""CREATE TABLE rounds (seq INTEGER PRIMARY KEY,
+                    id TEXT UNIQUE NOT NULL, window TEXT NOT NULL, revision TEXT NOT NULL,
+                    minute INTEGER NOT NULL, status TEXT NOT NULL, release TEXT, row TEXT, receipt TEXT)""")
+                db.execute("""CREATE TABLE exchanges (seq INTEGER PRIMARY KEY,
+                    id TEXT UNIQUE NOT NULL, round_id TEXT NOT NULL, phase TEXT NOT NULL,
+                    role TEXT NOT NULL, actor TEXT NOT NULL, packet TEXT NOT NULL,
+                    prompt TEXT NOT NULL, digest TEXT NOT NULL, status TEXT NOT NULL,
+                    raw_response TEXT, normalized TEXT,
+                    UNIQUE(round_id,phase,actor))""")
+                db.execute("""CREATE TABLE transitions (seq INTEGER PRIMARY KEY,
+                    kind TEXT NOT NULL, receipt TEXT NOT NULL)""")
+        except BaseException:
+            self.database.unlink(missing_ok=True)
+            raise
+
+    def _current(self, db, *, recover=False):
+        binding = db.execute("SELECT * FROM binding").fetchone()
+        if _decode(binding["identity"]) != self.identity:
+            raise ValueError("journal identity/source mismatch")
+        state = self._state()
+        if not recover and (binding["pending"] is not None
+                            or runner.digest(state) != binding["revision"]):
+            raise ValueError("native transition requires reconciliation")
+        return state, binding
+
+    def _round(self, db, round_id, state):
+        row = db.execute("SELECT * FROM rounds WHERE id=?", (round_id,)).fetchone()
+        if not row or row["status"] != "open" or row["revision"] != runner.digest(state):
+            raise ValueError("unknown, settled or stale decision round")
+        return row
+
+    def _role(self, actor):
+        if actor == "":
+            return "referee"
+        if actor not in self.scenario["actors"]:
+            raise ValueError("unknown faction")
+        return "player" if actor == self.identity["player"] else "faction"
+
+    def _prepare(self, db, round_id, phase, actor, packet, prompt):
+        exchange = runner.digest([self.identity, round_id, phase, actor])
+        digest = runner.digest(prompt)
+        role = self._role(actor)
+        existing = db.execute("SELECT * FROM exchanges WHERE id=?", (exchange,)).fetchone()
+        if existing:
+            if (existing["packet"] != _encode(packet) or existing["prompt"] != prompt
+                    or existing["digest"] != digest or existing["role"] != role):
+                raise ValueError("changed prepared exchange")
+        else:
+            db.execute("""INSERT INTO exchanges(id,round_id,phase,role,actor,packet,prompt,digest,status)
+                VALUES (?,?,?,?,?,?,?,?,'prepared')""",
+                       (exchange, round_id, phase, role, actor, _encode(packet), prompt, digest))
+        return {"id": exchange, "role": role, "actor": actor or None,
+                "prompt": prompt, "digest": digest}
+
+    def open_round(self, round_id, actors):
+        round_id = text_field(round_id, 128)
+        with self._tx() as db:
+            state, _ = self._current(db)
+            window = fd.open_window(self.scenario, state, actors)
+            old = db.execute("SELECT * FROM rounds WHERE id=?", (round_id,)).fetchone()
+            if old:
+                self._round(db, round_id, state)
+                if _decode(old["window"]) != window:
+                    raise ValueError("changed decision window")
+            else:
+                if db.execute("SELECT 1 FROM rounds WHERE status='open'").fetchone():
+                    raise ValueError("settle existing decision round first")
+                db.execute("""INSERT INTO rounds(id,window,revision,minute,status)
+                    VALUES (?,?,?,?,'open')""",
+                           (round_id, _encode(window), window["revision"], state["minute"]))
+            return {a: self._prepare(db, round_id, "choice", a, packet, fd.actor_prompt(packet))
+                    for a, packet in window["packets"].items()}
+
+    def _accepted(self, db, round_id, phase, actors, *, raw=False):
+        rows = db.execute("SELECT * FROM exchanges WHERE round_id=? AND phase=?",
+                          (round_id, phase)).fetchall()
+        if set(actors) != {r["actor"] for r in rows} or any(
+                r["status"] != "accepted" for r in rows):
+            raise ValueError("all exact independently delivered responses required")
+        key = "raw_response" if raw else "normalized"
+        return {r["actor"]: _decode(r[key]) for r in rows}
+
+    def prepare_referee(self, round_id):
+        with self._tx() as db:
+            state, _ = self._current(db)
+            row = self._round(db, round_id, state)
+            window = _decode(row["window"])
+            choices = self._accepted(db, round_id, "choice", window["packets"])
+            packet = gm.exchange(self.scenario, state, window, choices)
+            return self._prepare(db, round_id, "referee", "", packet, gm.prompt(packet))
+
+    def _inputs(self, db, state, row):
+        window = _decode(row["window"])
+        choices = self._accepted(db, row["id"], "choice", window["packets"])
+        proposal = self._accepted(db, row["id"], "referee", [""], raw=True)[""]
+        exchange = gm.exchange(self.scenario, state, window, choices)
+        gm.review(self.scenario, state, window, choices, exchange, proposal)
+        return window, choices, exchange, proposal
+
+    def round_inputs(self, round_id):
+        """Private reviewed inputs for the host's native release design."""
+        with self._tx() as db:
+            state, _ = self._current(db)
+            return self._inputs(db, state, self._round(db, round_id, state))
+
+    def _authorization(self, state, inputs, kind, release, approve):
+        args = (self.scenario, state, *inputs, release, approve)
+        if kind == "unilateral":
+            return cycle.authorization_packets(*args), cycle.authorization_prompt
+        if kind == "settlement":
+            if any(c["messages"] for c in inputs[1].values()):
+                raise ValueError("submitted speech requires a preceding round")
+            return settlement.consent_packets(*args), settlement.consent_prompt
+        raise ValueError("invalid release kind")
+
+    def prepare_authorizations(self, round_id, kind, release, approve):
+        """The trusted referee explicitly approves an existing native release."""
+        with self._tx() as db:
+            state, _ = self._current(db)
+            row = self._round(db, round_id, state)
+            inputs = self._inputs(db, state, row)
+            packets, prompt = self._authorization(state, inputs, kind, release, approve)
+            value = _encode({"kind": kind, "release": release, "approve": approve})
+            if row["release"] is not None and row["release"] != value:
+                raise ValueError("changed approved release")
+            db.execute("UPDATE rounds SET release=? WHERE id=?", (value, round_id))
+            return {a: self._prepare(db, round_id, "authorization", a, p, prompt(p))
+                    for a, p in packets.items()}
+
+    def _exchange(self, db, identity, digest):
+        row = db.execute("SELECT * FROM exchanges WHERE id=?", (identity,)).fetchone()
+        if not row or digest != row["digest"]:
+            raise ValueError("unknown exchange or mismatched delivered prompt")
+        return row
+
+    def dispatch(self, identity, digest):
+        """Persist an attempt before transport; uncertain attempts never resend automatically."""
+        with self._tx() as db:
+            state, _ = self._current(db)
+            row = self._exchange(db, identity, digest)
+            self._round(db, row["round_id"], state)
+            if row["status"] != "prepared":
+                raise ValueError("exchange already attempted; recover receipt instead")
+            db.execute("UPDATE exchanges SET status='dispatching' WHERE id=?", (identity,))
+            return row["prompt"]
+
+    def acknowledge_delivery(self, identity, digest):
+        """Host attests successful exact delivery; not a claim of model comprehension."""
+        with self._tx() as db:
+            state, _ = self._current(db)
+            row = self._exchange(db, identity, digest)
+            self._round(db, row["round_id"], state)
+            if row["status"] not in ("dispatching", "delivered"):
+                raise ValueError("delivery requires a recorded attempt")
+            db.execute("UPDATE exchanges SET status='delivered' WHERE id=?", (identity,))
+
+    def accept(self, identity, digest, response):
+        """Only validated observable output is accepted; retain exact and normalized forms.
+
+        Invalid output from an acknowledged delivery cannot be replaced by a
+        different reply under the same exchange. The referee must reject the
+        round and deliberately open a new one.
+        """
+        invalid = False
+        with self._tx() as db:
+            state, _ = self._current(db)
+            row = self._exchange(db, identity, digest)
+            round_row = self._round(db, row["round_id"], state)
+            if row["status"] == "accepted":
+                if row["raw_response"] != _encode(response):
+                    raise ValueError("accepted response cannot change")
+                return _decode(row["normalized"])
+            if row["status"] != "delivered":
+                raise ValueError("response requires acknowledged exact delivery")
+            packet = _decode(row["packet"])
+            try:
+                value = _encode(response)
+                if row["phase"] == "choice":
+                    normalized = fd.validate_choice(packet, response)
+                elif row["phase"] == "authorization":
+                    normalized = settlement.validate_consent(packet, response)
+                else:
+                    window = _decode(round_row["window"])
+                    choices = self._accepted(db, row["round_id"], "choice", window["packets"])
+                    normalized = gm.review(self.scenario, state, window, choices, packet, response)
+            except (ValueError, TypeError):
+                # Do not persist arbitrary invalid model text/private reasoning.
+                invalid = True
+                db.execute("UPDATE exchanges SET status='invalid_response' WHERE id=?", (identity,))
+            else:
+                db.execute("""UPDATE exchanges SET status='accepted', raw_response=?, normalized=?
+                    WHERE id=?""", (value, _encode(normalized), identity))
+        if invalid:
+            raise ValueError("invalid delivered response; reject round before retry")
+        return normalized
+
+    def request(self, handle, transport):
+        """One actual transport invocation. A timeout leaves an uncertain receipt."""
+        prompt = self.dispatch(handle["id"], handle["digest"])
+        response = transport(prompt)
+        self.acknowledge_delivery(handle["id"], handle["digest"])
+        return self.accept(handle["id"], handle["digest"], response)
+
+    def receipt(self, identity, digest):
+        with self._tx() as db:
+            self._pending(db)
+            row = self._exchange(db, identity, digest)
+            disposition = db.execute("SELECT status FROM rounds WHERE id=?",
+                                     (row["round_id"],)).fetchone()["status"]
+            return {"status": row["status"], "disposition": disposition,
+                    **({"response": _decode(row["raw_response"])}
+                       if row["raw_response"] is not None else {})}
+
+    def history(self, role, actor=None, *, limit=8):
+        """Trusted host query, exact scope only; no private checkpoint binding in output."""
+        actor = "" if actor is None else actor
+        if role != self._role(actor) or type(limit) is not int or not 1 <= limit <= 32:
+            raise ValueError("invalid role scope or history limit")
+        with self._tx() as db:
+            self._current(db)
+            rows = db.execute("""SELECT e.*, r.status AS disposition FROM exchanges e
+                JOIN rounds r ON r.id=e.round_id WHERE e.role=? AND e.actor=?
+                AND e.status IN ('delivered','accepted','invalid_response') ORDER BY e.seq DESC LIMIT ?""",
+                              (role, actor, limit)).fetchall()
+            return [{"phase": r["phase"], "prompt": r["prompt"], "status": r["status"],
+                     "disposition": r["disposition"],
+                     **({"response": _decode(r["raw_response"])}
+                        if r["raw_response"] is not None else {})} for r in reversed(rows)]
+
+    def reject_round(self, round_id, reason):
+        """Refusal/invalidity/uncertain delivery: preserve choices, never infer consent."""
+        reason = text_field(reason, 400)
+        with self._tx() as db:
+            state, _ = self._current(db)
+            self._round(db, round_id, state)
+            db.execute("UPDATE rounds SET status='rejected', receipt=? WHERE id=?",
+                       (_encode({"reason": reason}), round_id))
+
+    def _stage(self, db, state, candidate, kind, receipt, *, round_id=None, row=None):
+        runner.verify_checkpoint(self.scenario, candidate)
+        native = {"before": runner.digest(state), "after": runner.digest(candidate),
+                  "before_minute": state["minute"], "after_minute": candidate["minute"],
+                  "requests_before": runner.digest(state["requests"]),
+                  "requests_after": runner.digest(candidate["requests"]),
+                  "new_requests": candidate["requests"][len(state["requests"]):],
+                  "ledger_before": runner.digest(state["ledger"]),
+                  "ledger_after": runner.digest(candidate["ledger"]),
+                  "new_ledger": candidate["ledger"][len(state["ledger"]):],
+                  "native_receipt": receipt}
+        db.execute("UPDATE binding SET pending=?", (_encode({
+            "kind": kind, "round_id": round_id, "row": row,
+            "receipt": native, "candidate": candidate}),))
+        return deepcopy(native)
+
+    def stage_round(self, round_id, confirmation_id):
+        """Replay exactly the journaled choices, GM proposal and consent; no arbitrary patch."""
+        with self._tx() as db:
+            state, _ = self._current(db)
+            round_row = self._round(db, round_id, state)
+            inputs = self._inputs(db, state, round_row)
+            if round_row["release"] is None:
+                raise ValueError("referee release not approved")
+            release = _decode(round_row["release"])
+            packets, _ = self._authorization(state, inputs, **release)
+            responses = self._accepted(db, round_id, "authorization", packets)
+            window, choices, exchange, proposal = inputs
+            row = {"window": window, "choices": choices, "exchange": exchange,
+                   "proposal": proposal, **release, "responses": responses,
+                   "confirmation_id": confirmation_id}
+            candidate, receipt, _, _ = cycle._resolve_round(self.scenario, state, row)
+            return self._stage(db, state, candidate, "round", receipt, round_id=round_id, row=row)
+
+    def _advance_inputs(self, db, state, opening):
+        runner.verify_checkpoint(self.scenario, opening)
+        if db.execute("SELECT 1 FROM rounds WHERE status='open'").fetchone():
+            raise ValueError("settle open round before advance")
+        rows = db.execute("""SELECT * FROM rounds WHERE minute=? AND status='admitted'
+            ORDER BY seq""", (state["minute"],)).fetchall()
+        if not rows or rows[0]["revision"] != runner.digest(opening):
+            raise ValueError("advance requires journaled month opening and admitted rounds")
+        return [_decode(r["row"]) for r in rows]
+
+    def review_advance(self, opening, *, required_actors, response_windows, basis):
+        with self._tx() as db:
+            state, _ = self._current(db)
+            rounds = self._advance_inputs(db, state, opening)
+            review = cycle.review_advance(self.scenario, opening, rounds,
+                                          required_actors=required_actors,
+                                          response_windows=response_windows, basis=basis)
+            if review["resolved_revision"] != runner.digest(state):
+                raise ValueError("journaled round replay differs from checkpoint")
+            return review
+
+    def stage_advance(self, opening, *, required_actors, response_windows, basis, advance_id):
+        with self._tx() as db:
+            state, _ = self._current(db)
+            rounds = self._advance_inputs(db, state, opening)
+            result = cycle.confirm_advance(self.scenario, opening, rounds,
+                                           required_actors=required_actors,
+                                           response_windows=response_windows, basis=basis,
+                                           advance_id=advance_id)
+            if runner.digest(result["resolved_checkpoint"]) != runner.digest(state):
+                raise ValueError("journaled round replay differs from checkpoint")
+            return self._stage(db, state, result["checkpoint"], "advance", result["review"])
+
+    def _pending(self, db):
+        state, binding = self._current(db, recover=True)
+        pending = _decode(binding["pending"]) if binding["pending"] is not None else None
+        revision = runner.digest(state)
+        if pending is None:
+            if revision != binding["revision"]:
+                raise ValueError("unstaged native checkpoint change")
+        else:
+            receipt = pending["receipt"]
+            runner.verify_checkpoint(self.scenario, pending["candidate"])
+            if (receipt["before"] != binding["revision"]
+                    or runner.digest(pending["candidate"]) != receipt["after"]
+                    or revision not in (receipt["before"], receipt["after"])):
+                raise ValueError("unmatched native transition; restore verified pair")
+        return state, pending
+
+    def pending_candidate(self):
+        """Recover exact authorized detached candidate; never re-infer."""
+        with self._tx() as db:
+            _, pending = self._pending(db)
+            return None if pending is None else deepcopy(pending["candidate"])
+
+    def _settle(self, db, pending):
+        receipt = pending["receipt"]
+        if pending["kind"] == "round":
+            db.execute("""UPDATE rounds SET status='admitted', row=?, receipt=? WHERE id=?""",
+                       (_encode(pending["row"]), _encode(receipt), pending["round_id"]))
+        db.execute("INSERT INTO transitions(kind,receipt) VALUES (?,?)",
+                   (pending["kind"], _encode(receipt)))
+        db.execute("UPDATE binding SET revision=?, pending=NULL", (receipt["after"],))
+
+    def reconcile(self):
+        """Recover a native write that succeeded before SQLite settlement."""
+        with self._tx() as db:
+            state, pending = self._pending(db)
+            if pending is None:
+                return "settled"
+            receipt = pending["receipt"]
+            if receipt["before"] != receipt["after"] == runner.digest(state):
+                self._settle(db, pending)
+                return "admitted"
+            return "pending"
+
+    def commit_pending(self):
+        """Explicit host commit of already reviewed native candidate, never a model action."""
+        with self._tx() as db:
+            state, pending = self._pending(db)
+            if pending is None:
+                return "settled"
+            if runner.digest(state) != pending["receipt"]["after"]:
+                runner.save(self.checkpoint, pending["candidate"])
+                if runner.digest(self._state()) != pending["receipt"]["after"]:
+                    raise ValueError("native save did not establish reviewed candidate")
+            self._settle(db, pending)
+            return "admitted"
+
+    def _settled_pair(self, db):
+        state, _ = self._current(db)
+        if db.execute("SELECT 1 FROM rounds WHERE status='open'").fetchone():
+            raise ValueError("backup requires settled rounds")
+        return state
+
+    def backup(self, directory):
+        """Verified private pair, only at a settled boundary; never overwrite."""
+        directory = Path(directory)
+        with self._tx() as db:
+            state = self._settled_pair(db)
+            directory.mkdir(mode=0o700)
+            checkpoint, database = directory / "checkpoint.json", directory / "roles.sqlite"
+            try:
+                runner.save(checkpoint, state)
+                _create_private(database)
+                # Use a separate reader while this host transaction excludes writers.
+                with closing(sqlite3.connect(self.database.as_uri() + "?mode=ro", uri=True)) as source:
+                    with closing(sqlite3.connect(database)) as target:
+                        source.backup(target)
+                if runner.digest(self._state(checkpoint)) != runner.digest(state):
+                    raise ValueError("backup checkpoint mismatch")
+                with closing(sqlite3.connect(database)) as copy:
+                    binding = copy.execute("SELECT identity,revision,pending FROM binding").fetchone()
+                    if binding != (_encode(self.identity), runner.digest(state), None):
+                        raise ValueError("backup journal binding mismatch")
+            except BaseException:
+                checkpoint.unlink(missing_ok=True)
+                database.unlink(missing_ok=True)
+                directory.rmdir()
+                raise
+        return directory
+
+    def fork(self, directory, checkpoint, database, *, session_id):
+        """Copy a verified settled pair into NEW paths and a distinct session."""
+        directory = Path(directory)
+        target = RoleHistory(self.scenario, checkpoint, database,
+                             source_revision=self.identity["source_revision"],
+                             session_id=session_id, player_actor=self.identity["player"])
+        if target.identity["session"] == self.identity["session"]:
+            raise ValueError("fork requires distinct session identity")
+        state = self._state(directory / "checkpoint.json")
+        with closing(sqlite3.connect((directory / "roles.sqlite").resolve().as_uri()
+                                     + "?mode=ro", uri=True)) as source:
+            binding = source.execute("SELECT identity,revision,pending FROM binding").fetchone()
+            if (binding != (_encode(self.identity), runner.digest(state), None)
+                    or source.execute("SELECT 1 FROM rounds WHERE status='open'").fetchone()):
+                raise ValueError("invalid or mismatched backup pair")
+            _create_private(target.checkpoint)
+            created_db = False
+            try:
+                _create_private(target.database)
+                created_db = True
+                runner.save(target.checkpoint, state)
+                with closing(sqlite3.connect(target.database)) as copy:
+                    source.backup(copy)
+                with target._tx() as db:
+                    db.execute("UPDATE binding SET identity=?", (_encode(target.identity),))
+                    target._settled_pair(db)
+            except BaseException:
+                target.checkpoint.unlink(missing_ok=True)
+                if created_db:
+                    target.database.unlink(missing_ok=True)
+                raise
+        return target
