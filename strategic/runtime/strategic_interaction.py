@@ -8,6 +8,7 @@ from copy import deepcopy
 from strategic.runtime import faction_deliberation as fd, runner, strategic_attention
 from strategic.runtime.communications import text_field
 from strategic.runtime.strategic_direction import GM_DIRECTION
+from strategic.runtime import ferry_process
 
 MAX_INTERACTIONS = 8
 MAX_REFS = 6
@@ -62,6 +63,9 @@ def exchange(scenario, state, window, responses, *, contextual_direction=True):
             evidence["claim:" + message["id"]] = {
                 "kind": "recorded_speech_not_proof", "speaker": record["actor"],
                 "minute": record["minute"], "message": deepcopy(message)}
+    if ferry_process.enabled(scenario):
+        evidence["ferry:current"] = {"kind": "referee_only_current_process",
+                                     "record": ferry_process.referee_view(scenario, state)}
     body = {"revision": original["revision"], "window_id": original["window_id"],
             "choice_review_id": original["review_id"], "minute": original["minute"],
             "choices": original["choices"], "known_factions": sorted(scenario["actors"]),
@@ -78,6 +82,17 @@ def exchange(scenario, state, window, responses, *, contextual_direction=True):
 
 def prompt(packet):
     guidance = GM_DIRECTION + GUIDANCE
+    if "ferry:current" in packet["evidence_index"]:
+        guidance += ("The private ferry evidence includes causal world truth and current weather, "
+                     "not universal faction knowledge. Review the actual scoped reports and service "
+                     "outcomes; never disclose hidden causes, formula, internal thresholds or future "
+                     "inputs. A Towns maintenance intention may be proposed with its material service "
+                     "cost and later effect; it is not fulfillment or permission from another faction. "
+                     "Consider different feasible responses to material operational changes. "
+                     "If a novel physical intervention materially changes the modeled queue, capacity, "
+                     "arrivals or obstruction beyond the supported maintenance allocation, identify "
+                     "the missing authority for review; do not pretend descriptive prose changed the "
+                     "process, fabricate fulfillment or force the player into a reference trajectory.\n")
     if "contextual_direction" in packet:
         guidance += strategic_attention.GUIDANCE + "\n"
     guidance += (
