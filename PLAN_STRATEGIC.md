@@ -6,6 +6,10 @@ The sole active Strategic research plan is now [strategic/PLAN.md](strategic/PLA
 
 [Continue to this section in the canonical plan](strategic/PLAN.md#controlling-strategic-v4--contextual-direction-and-competing-faction-agency--2026-12-02).
 
+## Autonomous World Dynamics — H5 (author approved)
+
+[Continue to this section in the canonical plan](strategic/PLAN.md#autonomous-world-dynamics--h5-author-approved). See the [Strait Compact H5 experiment](strategic/docs/strait-compact-h5-experiment.md).
+
 ## Historical long-horizon anchoring queue — 2026-12-02
 
 [Continue to this section in the canonical plan](strategic/PLAN.md#historical-long-horizon-anchoring-queue--2026-12-02).
