@@ -1,6 +1,6 @@
 # Strait Compact — H5 Autonomous World Dynamics experiment
 
-Status: **DESIGNED — author-approved H5 (2026-12-26), H5.0 preflight and H5.1 native integration implemented/mechanically tested; actual comparative play pending.** This is a synthetic research protocol under the [single active Strategic v4 roadmap](strategic-experience-first.md), not a production scenario, historical calibration, second work queue, or claimed runtime capability. The proposed numeric parameters are illustrative and may be revised before freezing both arms. Preserve all previous experimental artifacts and report negative results.
+Status: **DESIGNED — author-approved H5 (2026-12-26), H5.0 preflight and H5.1 native integration implemented/mechanically tested; first actual pair stopped at faction response validation; corrective rerun pending.** This is a synthetic research protocol under the [single active Strategic v4 roadmap](strategic-experience-first.md), not a production scenario, historical calibration, second work queue, or claimed runtime capability. The proposed numeric parameters are illustrative and may be revised before freezing both arms. Preserve all previous experimental artifacts and report negative results.
 
 ## Question and scope
 
@@ -111,6 +111,29 @@ The merged H5.1 baseline is main `6f863ba0ec6e8d0fd06f0af1feadc30edb1da48e` (#96
 For the local paired run, choose explicitly whether D's competent referee calculation is operator-supplied or produced by a separate stateless calculation-only model request. The new opt-in `--ferry-d-source model` delivers only current private input/rules, no future weather or prior result, with the same model/backend and GM token limit. The private trace records dispatch before inference, exact prompt and response, candidate revision, call and reviewed advance ID; the native receipt and reviewed/confirmed result remain authoritative. This is an auxiliary calculation, not a journaled faction/GM decision round. No operator correction or substitute inference after wrong arithmetic, transport failure or invalid output. D's extra call and review burden are part of the measured architecture difference, not equal compute. Existing default operator D and E unchanged; no scenario, timetable, scope, authority, ordinary decision prompt or rule alterations. 83 focused Strategic tests passed (three new; 80 previous), including two model-transport-double intervals, exact trace/receipt evidence and fail-closed wrong calculation/timeout/invalid transport; Python compilation passed. The frozen fixture blobs remain unchanged. These are mechanical tests, not live inference.
 
 Follow the [matched local run protocol](../../docs/strategic-v4-agent-pilot.md#h52-local-paired-qualification), retaining both private directories. Do not mechanically script maintenance or select known reference trajectories; actual independent decisions and subsequent material consequences are the evidence. Review the first blocker and number of verified committed intervals on both arms; do not infer independent inference or gameplay from test doubles or traces alone. H5.2, CP.2 live qualification and author UAT remain open.
+
+## H5.2 first live pair and response contract repair — 2026-12-27
+
+**Actual attempt:** merged main #962, `90f713d3b7d82678dda055fdc596c3ec5a4cd8f8`. Author-provided private archive `age-h52-90f713d3-pair.zip`, SHA-256 `c883c8fd98d20ff3ac9a3cf410c75e91656a0f7a81a834b3df364f9033bfffcb`. Local `openai/gpt-oss-20b`, LM Studio 0.4.29+2, 32,768-token configured context, temperature 0, 1,800s timeout, sequential tmux sessions on an Apple M5 Pro with 48 GB RAM. Archive preflight, traces, native checkpoints and SQLite journals examined read-only; no private transcript copied into repository.
+
+| Evidence | H5-D | H5-E |
+| --- | ---: | ---: |
+| Actual inference outputs | 6 | 6 |
+| Accepted faction choices | 4 | 4 |
+| Accepted scoped staff briefing | 1 | 1 |
+| Rejected faction choice | 1 | 1 |
+| Inference elapsed seconds (sum) | 42.583 | 34.800 |
+| Verified committed months | 0/6 | 0/6 |
+| Working native minute | 0 | 0 |
+| SQLite integrity check | OK | OK |
+
+All six delivered prompt digests and observable outputs were identical across arms (as expected before any discriminating GM/process exchange). Both player briefings described the ferry report as unavailable/delayed, not actual hidden condition. Five actors supplied distinguishable policies and negotiation messages, but no commitment, enacted result or decision-changing logistics followed. The sixth actor, Towns, was prepared but undispatched; no GM review, consent, ferry calculation or advance occurred. The 384-character grouped private limits entry from Ridge exceeded the prior 240-per-entry cap, despite only 757 characters of combined private intent/limits. The native checkpoint and journal correctly rejected admission, but the envelope was unnecessarily brittle. This is actual opening inference evidence only, not a comparison of H5 dynamics or captivating play.
+
+**Targeted prospective correction:** Private intent and limits are GM-only evidence, not native communications or authorizations. Use a shared hard 1,760-character budget (the existing total of 800 + 4×240), up to eight nonempty conditions, and ordinary paragraph whitespace. Preserve meaningful conditions verbatim apart from existing outer-whitespace normalization; no truncation, semantic rewrite, inferred intent, or alternative sample. Actor prompt and validator agree; native 400-character addressed speech ceiling, up to four messages, explicit recipient scope, packet ID, exact keys, native authority and independent explicit consent remain unchanged. Malformed, oversized or unauthorized output still fails closed. Choice rejection diagnostics in the private stop/trace expose safe field paths and bounds rather than arbitrary model text. Other response schemas are unchanged; this is not a general retry policy. Both arms receive the same prospective prompt contract; the earlier run and original V4 fixtures are retained, not retrospectively rewritten.
+
+**Verification:** All ten actual archived faction replies (including both rejected Ridge replies) revalidated against their original packets without changing private intent or limits; previously accepted normalized choices also matched. No archive checkpoint/database was mutated or reused to continue the game. 87 focused tests passed (four new, 83 previous); synthetic grouped conditions reach Towns and private GM review, remain out of actor/native truth, and permit one verified committed month per arm, with journal acceptance and rejection/duplicate safeguards. Python compilation passed. These are regression and replay-of-input evidence, not fresh inference or promotion.
+
+**Next:** fresh local H5-D/E on one corrected merged source revision, same actual model/settings, independent fresh decisions and separate output directories. Preserve the original 0/6 pair separately. If a new blocker occurs record its field, phase, native authority and whether it is a real semantic issue or avoidable prose/transport limitation; address only supported gaps. Do not force approval, choose a reference maintenance schedule, resume failed journals, or turn mechanical acceptance into gameplay evaluation. H5.2 remains unqualified until real elapsed play and comparison; CP.2 fresh-context qualification and author UAT remain separate.
 
 ## Minimal implementation and qualification order
 

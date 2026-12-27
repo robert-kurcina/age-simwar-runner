@@ -312,6 +312,7 @@ class RoleHistory:
         round and deliberately open a new one.
         """
         invalid = False
+        diagnostic = None
         with self._tx() as db:
             state, _ = self._current(db)
             row = self._exchange(db, identity, digest)
@@ -337,15 +338,20 @@ class RoleHistory:
                     window = _decode(round_row["window"])
                     choices = self._accepted(db, row["round_id"], "choice", window["packets"])
                     normalized = gm.review(self.scenario, state, window, choices, packet, response)
-            except (ValueError, TypeError):
+            except (ValueError, TypeError) as exc:
                 # Do not persist arbitrary invalid model text/private reasoning.
                 invalid = True
+                if row["phase"] == "choice" and isinstance(exc, fd.ChoiceValidationError):
+                    # Only the validator's fixed field names, counts and reasons
+                    # reach the private run stop; never echo arbitrary response text.
+                    diagnostic = str(exc)
                 db.execute("UPDATE exchanges SET status='invalid_response' WHERE id=?", (identity,))
             else:
                 db.execute("""UPDATE exchanges SET status='accepted', raw_response=?, normalized=?
                     WHERE id=?""", (value, _encode(normalized), identity))
         if invalid:
-            raise ValueError("invalid delivered response; reject round before retry")
+            raise ValueError("invalid delivered response; reject round before retry" +
+                             (": " + diagnostic if diagnostic else ""))
         return normalized
 
     def request(self, handle, transport):

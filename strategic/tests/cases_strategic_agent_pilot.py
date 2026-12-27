@@ -429,6 +429,45 @@ class StrategicAgentPilotTests(unittest.TestCase):
                     if r["kind"] == "inference_input":
                         self.assertIn((r["prompt"], r["prompt_digest"]), rows)
 
+    def test_h52_grouped_constraints_pass_full_pilot_in_both_arms(self):
+        # No actual private play text in the repository. This synthetic
+        # transport reproduces the observed envelope size, not live choices.
+        limit = ("Require actual consent; preserve reserves; respect independent access. " * 7)[:383] + "."
+        for arm in ("H5-D", "H5-E"):
+            with self.subTest(arm=arm), TemporaryDirectory() as directory:
+                output = Path(directory) / "private"
+                base = self.h51_transport()
+                reached = []
+                def infer(prompt, model, endpoint, timeout, *, max_tokens):
+                    response = base(prompt, model, endpoint, timeout, max_tokens=max_tokens)
+                    if prompt.startswith("Act only as the named faction") and "intent" in response:
+                        packet = json.loads(prompt.split("\n", 1)[1].split("\nActor-local staff advice", 1)[0])
+                        self.assertNotIn(limit, prompt)
+                        if packet["actor"] == "ridge":
+                            response["intent"] = "Explore negotiated access."
+                            response["limits"] = [limit]
+                        if packet["actor"] == "towns":
+                            reached.append("towns")
+                    elif "exchange_id" in response and "actors" in response:
+                        packet = json.loads(prompt.rsplit("\n", 1)[1])
+                        self.assertEqual(packet["choices"]["ridge"]["limits"], [limit])
+                        response["actors"]["ridge"] = {"disposition": "blocked",
+                            "assessment": "Requires a voluntary counterpart agreement; no agreement has been submitted.",
+                            "proposed_terms": None, "evidence": ["intent:ridge"]}
+                        reached.append("gm")
+                    return response
+                with patch.object(pilot, "complete_json", side_effect=infer):
+                    result = pilot.run("mock", output, months=1, source_revision="test",
+                                       persistence=True, ferry_arm=arm,
+                                       input_fn=self.h51_operator(), display=lambda _: None)
+                self.assertEqual(reached, ["towns", "gm"])
+                self.assertEqual(result["completed_months"], 1)
+                self.assertEqual(result["requested_calls"], 10)
+                state = pilot.read_json(output / "month-01.json")
+                scenario = pilot.read_json(output / "scenario.json")
+                runner.verify_checkpoint(scenario, state)
+                self.assertNotIn(limit, json.dumps(state))  # private condition did not become native truth
+
     def test_h51_pilot_refusal_does_not_authorize_or_advance(self):
         with TemporaryDirectory() as directory:
             output = Path(directory) / "private"

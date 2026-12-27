@@ -200,6 +200,32 @@ class StrategicRoleHistoryTests(unittest.TestCase):
             self.history.history("faction", "maris")
         self.assertEqual(runner.digest(self.state()), runner.digest(self.opening))
 
+    def test_choice_prose_accepted_exactly_and_diagnostic_does_not_allow_retry(self):
+        import sqlite3
+        handles = self.history.open_round("private-prose", ["ridge", "league"])
+        ridge = handles["ridge"]
+        original = self.choice(ridge["prompt"], {"ridge": "Explore negotiated access."}, {})
+        original["limits"] = ["R" * 384]
+        self.assertEqual(self.history.request(ridge, lambda _: original), original)
+        self.assertEqual(self.history.receipt(ridge["id"], ridge["digest"])["response"], original)
+        league = handles["league"]
+        bad = self.choice(league["prompt"], {"league": "Consider an offer."}, {})
+        bad["messages"] = [{"recipients": ["ridge"], "claim": "PRIVATE-SENTINEL" + "x" * 385}]
+        with self.assertRaisesRegex(ValueError, r"invalid delivered response; reject round before retry: messages\[0\]\.claim: 401 characters exceeds 400") as caught:
+            self.history.request(league, lambda _: bad)
+        self.assertNotIn("PRIVATE-SENTINEL", str(caught.exception))
+        self.assertEqual(self.history.receipt(league["id"], league["digest"])["status"], "invalid_response")
+        with self.assertRaises(ValueError):
+            self.history.request(league, lambda _: self.choice(league["prompt"], {}, {}))
+        with self.assertRaises(ValueError):
+            self.history.prepare_referee("private-prose")
+        with sqlite3.connect(self.database) as db:
+            raw, norm = db.execute("SELECT raw_response, normalized FROM exchanges WHERE id=?", (ridge["id"],)).fetchone()
+            self.assertEqual(json.loads(raw), original)
+            self.assertEqual(json.loads(norm), original)
+            self.assertEqual(db.execute("SELECT raw_response, normalized FROM exchanges WHERE id=?", (league["id"],)).fetchone(), (None, None))
+        self.assertEqual(runner.digest(self.state()), runner.digest(self.opening))
+
     def test_refusal_is_not_native_admission(self):
         _, receipt = self.prepare_round(
             "decline", ["league"], intents={"league": "Consider independent service."},
