@@ -1,8 +1,24 @@
 """Shared loopback-only JSON model transport; no session or adjudication imports."""
 import json
+import hashlib
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHandler
 from age_runtime.core.source_inputs import parse_json
+
+
+class InvalidModelContent(ValueError):
+    """A received final message failed strict JSON parsing, not a network timeout.
+
+    Keep only safe forensic metadata, never the malformed text or reasoning
+    fields. An invalid HTTP/API envelope is not a confirmed model reply.
+    """
+    def __init__(self, content, error, finish_reason=None):
+        self.diagnostic = {"kind": "invalid_final_json", "characters": len(content),
+                           "sha256": hashlib.sha256(content.encode("utf-8", errors="surrogatepass")).hexdigest(),
+                           "finish_reason": finish_reason if finish_reason in ("stop", "length", "content_filter", "tool_calls") else None}
+        if isinstance(error, json.JSONDecodeError):
+            self.diagnostic.update(line=error.lineno, column=error.colno, position=error.pos)
+        super().__init__("received model final content was not valid unambiguous JSON")
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -19,13 +35,17 @@ def endpoint(base):
     return base.rstrip("/") + "/chat/completions"
 
 
-def complete_json(message, model, base="http://127.0.0.1:1234/v1", timeout=60, max_tokens=256, *, temperature=0):
+def complete_json(message, model, base="http://127.0.0.1:1234/v1", timeout=60, max_tokens=256, *, temperature=0,
+                  response_format=None, classify_content=False):
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model ID required")
     if type(temperature) not in (int, float) or not 0 <= temperature <= 2:
         raise ValueError("invalid model temperature")
     body = {"model": model, "messages": [{"role": "user", "content": message}],
             "temperature": temperature, "max_tokens": max_tokens, "stream": False}
+    if response_format is not None:
+        # Explicit opt-in only; no automatic provider/settings fallback.
+        body["response_format"] = response_format
     req = Request(endpoint(base), data=json.dumps(body).encode(), method="POST",
                   headers={"Content-Type": "application/json"})
     opener = build_opener(ProxyHandler({}), NoRedirect())
@@ -34,4 +54,13 @@ def complete_json(message, model, base="http://127.0.0.1:1234/v1", timeout=60, m
     if len(raw) > 1048576:
         raise ValueError("model response too large")
     result = parse_json(raw)
-    return parse_json(result["choices"][0]["message"]["content"])
+    choice = result["choices"][0]
+    content = choice["message"]["content"]
+    if not classify_content:
+        return parse_json(content)
+    if not isinstance(content, str):
+        raise ValueError("API envelope missing final text content")
+    try:
+        return parse_json(content)
+    except ValueError as exc:
+        raise InvalidModelContent(content, exc, choice.get("finish_reason")) from None
