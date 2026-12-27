@@ -17,6 +17,7 @@ from strategic.runtime import (
 from strategic.runtime.communications import text_field
 from strategic.runtime.role_history import RoleHistory
 from strategic.runtime.local_model import complete_json, endpoint
+from age_runtime.interfaces.model_transport import InvalidModelContent
 from strategic.runtime import ferry_process
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,7 +37,8 @@ def read_json(path):
 
 def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         source_revision, backend="local", input_fn=input, display=print,
-        persistence=False, timeout_seconds=120, ferry_arm=None, ferry_d_source="operator"):
+        persistence=False, timeout_seconds=120, ferry_arm=None, ferry_d_source="operator",
+        advisory_recovery=False, structured_draft=False):
     """Start a new pilot from the frozen opening; no resume of old S5b."""
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model identifier required")
@@ -48,6 +50,10 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         raise ValueError("H5 ferry experiment requires an explicit arm and persistence")
     if ferry_d_source not in ("operator", "model") or (ferry_d_source == "model" and ferry_arm != "H5-D"):
         raise ValueError("model-supplied arithmetic is an explicit H5-D-only option")
+    if (type(advisory_recovery) is not bool or type(structured_draft) is not bool
+            or (advisory_recovery and (not ferry_arm or not persistence or backend != "local"))
+            or (structured_draft and not advisory_recovery)):
+        raise ValueError("advisory recovery requires local persistent H5; structured draft requires advisory recovery")
     if type(timeout_seconds) is not int or not 1 <= timeout_seconds <= 86400:
         raise ValueError("timeout must be 1 to 86400 seconds")
     source_revision = text_field(source_revision, 120)
@@ -80,12 +86,17 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         nonlocal call_number
         call_number += 1
         start = monotonic()
+        options = {}
+        if advisory_recovery and role == "gm_release_draft":
+            options["classify_content"] = True
+            if structured_draft:
+                options["response_format"] = support.draft_response_format()
         log("inference_input", call_number=call_number, role=role, prompt=prompt,
             backend=backend, max_tokens=limit if backend == "local" else None,
-            prompt_bytes=len(prompt.encode("utf-8")), prompt_digest=runner.digest(prompt))
+            prompt_bytes=len(prompt.encode("utf-8")), prompt_digest=runner.digest(prompt), **options)
         try:
             if backend == "local":
-                result = complete_json(prompt, model, base, timeout_seconds, max_tokens=limit)
+                result = complete_json(prompt, model, base, timeout_seconds, max_tokens=limit, **options)
             else:
                 stem = "%03d-%s" % (call_number, role.replace(":", "-"))
                 prompt_path = relay / (stem + "-prompt.txt")
@@ -109,7 +120,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                 result = read_json(response_path)
         except Exception as exc:
             log("inference_failure", call_number=call_number, role=role, error=str(exc),
-                elapsed_seconds=round(monotonic() - start, 3))
+                elapsed_seconds=round(monotonic() - start, 3),
+                **({"diagnostic": exc.diagnostic} if isinstance(exc, InvalidModelContent) else {}))
             raise
         log("inference_output", call_number=call_number, role=role, response=result,
             elapsed_seconds=round(monotonic() - start, 3))
@@ -188,6 +200,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         inference_independence=("separate stateless loopback requests" if backend == "local"
                                 else "operator-attested separate ChatGPT conversations"),
         elapsed_time_includes_operator_relay=backend == "chatgpt-relay",
+        advisory_recovery=advisory_recovery, structured_draft=structured_draft,
         months=months, actor_ids=all_actors, player=PLAYER,
         scenario_digest=runner.digest(scenario), opening_digest=runner.digest(initial),
         opening_revision=runner.digest(state), max_rounds=cycle.MAX_ROUNDS,
@@ -231,13 +244,31 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                         brief = support.validate_staff(invoke(
                             "player_scoped_staff", brief_input, 2048, staff_handle))
                         text = brief["briefing"]
-                        approve("Approve actor-local player briefing",
-                                {"briefing": text, "actor_packet": packet,
-                                 **({"delivered_staff_prompt": staff_handle["prompt"]}
-                                    if journal else {})})
-                        prompt += "\nActor-local staff advice (data, not authority):\n" + text
+                        briefing_payload = {"briefing": text, "actor_packet": packet,
+                                            **({"delivered_staff_prompt": staff_handle["prompt"]}
+                                               if journal else {})}
+                        omit_reason = None
+                        if advisory_recovery:
+                            display(json.dumps(briefing_payload, ensure_ascii=False, indent=2))
+                            answer = input_fn("Approve actor-local player briefing [yes/omit/stop]: ").strip()
+                            log("operator_review", label="Approve actor-local player briefing",
+                                decision=answer, payload=briefing_payload)
+                            if answer == "omit":
+                                omit_reason = text_field(input_fn("Reason for withholding staff advice: ").strip(), 400)
+                            elif answer != "yes":
+                                raise PilotStop("actor-local player briefing not approved")
+                        else:
+                            approve("Approve actor-local player briefing", briefing_payload)
+                        if omit_reason is not None:
+                            prompt += support.withheld_staff_prompt(scenario, candidate, PLAYER)
+                        else:
+                            prompt += "\nActor-local staff advice (data, not authority):\n" + text
                         if journal:
-                            handle = journal.prepare_player_choice(round_id, runner.digest(brief))
+                            handle = journal.prepare_player_choice(round_id, runner.digest(brief),
+                                                                   omit_reason=omit_reason)
+                        if omit_reason is not None:
+                            log("staff_withheld", reason=omit_reason, briefing_digest=runner.digest(brief),
+                                player_prompt_digest=handle["digest"])
                     choices[actor] = fd.validate_choice(
                         packet, invoke("faction:" + actor, prompt, 2048, handle))
                 exchange = gm.exchange(scenario, candidate, window, choices,
@@ -249,20 +280,37 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                 # Draft a concrete release through a separate private GM call.
                 # The operator can reject or explicitly edit, but must record
                 # any manual intervention and cannot invent faction consent.
-                draft = invoke("gm_release_draft", support.draft_prompt(exchange, reviewed), 4096,
-                               journal.prepare_draft(round_id) if journal else None)
-                display(json.dumps({"review": reviewed, "draft": draft},
-                                   ensure_ascii=False, indent=2))
-                decision = input_fn("Use draft, edit, or stop [yes/edit/stop]: ").strip()
-                log("draft_review", decision=decision, draft=draft)
                 intervention_reason = None
-                if decision == "edit":
-                    draft = json_input("Exact edited release")
-                    reason = input_fn("Reason for referee intervention: ").strip()
-                    intervention_reason = text_field(reason, 400)
-                    log("manual_intervention", reason=intervention_reason, draft=draft)
-                elif decision != "yes":
-                    raise PilotStop("GM release not approved")
+                recover_speech_only = False
+                try:
+                    draft = invoke("gm_release_draft", support.draft_prompt(exchange, reviewed), 4096,
+                                   journal.prepare_draft(round_id) if journal else None)
+                except InvalidModelContent as exc:
+                    if not advisory_recovery or not any(c["messages"] for c in choices.values()):
+                        raise
+                    display(json.dumps({"invalid_draft": exc.diagnostic,
+                                        "submitted_speech": {a: c["messages"] for a, c in choices.items()}},
+                                       indent=2, ensure_ascii=False))
+                    decision = input_fn("Release actual speech only or stop [speech/stop]: ").strip()
+                    if decision != "speech":
+                        raise PilotStop("malformed GM release not recovered")
+                    intervention_reason = text_field(input_fn("Reason for speech-only recovery: ").strip(), 400)
+                    draft = {"kind": "unilateral", "actions": {}}
+                    recover_speech_only = True
+                    log("advisory_recovery", mode="speech_only_invalid_draft",
+                        reason=intervention_reason, diagnostic=exc.diagnostic)
+                else:
+                    display(json.dumps({"review": reviewed, "draft": draft},
+                                       ensure_ascii=False, indent=2))
+                    decision = input_fn("Use draft, edit, or stop [yes/edit/stop]: ").strip()
+                    log("draft_review", decision=decision, draft=draft)
+                    if decision == "edit":
+                        draft = json_input("Exact edited release")
+                        reason = input_fn("Reason for referee intervention: ").strip()
+                        intervention_reason = text_field(reason, 400)
+                        log("manual_intervention", reason=intervention_reason, draft=draft)
+                    elif decision != "yes":
+                        raise PilotStop("GM release not approved")
                 if not isinstance(draft, dict):
                     raise ValueError("invalid GM release draft")
                 args = (scenario, candidate, window, choices, exchange, proposal)
@@ -284,7 +332,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                     raise ValueError("invalid GM release kind/fields")
                 authorization_handles = (journal.prepare_authorizations(
                     round_id, draft["kind"], release, release["release_id"],
-                    intervention_reason=intervention_reason) if journal else {})
+                    intervention_reason=intervention_reason,
+                    recover_speech_only=recover_speech_only) if journal else {})
                 responses = {actor: settlement.validate_consent(
                     packet, invoke("authorization:" + actor, prompt_fn(packet), 1024,
                                    authorization_handles.get(actor)))
@@ -435,6 +484,10 @@ def main(argv=None):
                         help="Opt-in six-month H5 experiment; requires persistence")
     parser.add_argument("--ferry-d-source", choices=("operator", "model"), default="operator",
                         help="H5-D only: obtain arithmetic from a separate private model request instead of operator entry")
+    parser.add_argument("--advisory-recovery", action="store_true",
+                        help="Local persistent H5 only: explicit staff omission and speech-only malformed-draft recovery")
+    parser.add_argument("--structured-draft", action="store_true",
+                        help="Opt-in local JSON schema for GM release drafts; no automatic fallback")
     parser.add_argument("--timeout-seconds", type=int, default=120,
                         help="Local request timeout; default 120, relay unaffected")
     parser.add_argument("--source-revision", required=True, help="Record the actual checked-out revision")
@@ -443,7 +496,8 @@ def main(argv=None):
     result = run(args.model, args.output, base=args.base, months=args.months,
                  source_revision=args.source_revision, backend=args.backend,
                  persistence=args.persistence, timeout_seconds=args.timeout_seconds,
-                 ferry_arm=args.ferry_arm, ferry_d_source=args.ferry_d_source)
+                 ferry_arm=args.ferry_arm, ferry_d_source=args.ferry_d_source,
+                 advisory_recovery=args.advisory_recovery, structured_draft=args.structured_draft)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "pilot_horizon" else 1
 
