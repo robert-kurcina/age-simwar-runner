@@ -103,6 +103,55 @@ class StrategicInteractionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.validate(p, a)
 
+    def test_host_choice_identity_bindings_are_separate_from_model_citations(self):
+        p = self.packet()
+        raw = self.answer(p)
+        explicit = self.validate(p, raw)
+        self.assertNotIn("host_choice_bindings", explicit)
+        raw["actors"]["league"]["evidence"] = ["detail:inc:geography"]
+        raw["interactions"][0]["evidence"] = ["detail:inc:league", "detail:inc:ridge"]
+        # Towns is known but not selected this window: no invented current choice.
+        raw["interactions"][0]["actors"].append("towns")
+        before = deepcopy(raw)
+        state_before = runner.digest(self.state)
+        review = self.validate(p, raw)
+        self.assertEqual(raw, before)
+        self.assertEqual(review["actors"]["league"]["evidence"], ["detail:inc:geography"])
+        self.assertEqual(review["interactions"][0]["evidence"], ["detail:inc:league", "detail:inc:ridge"])
+        self.assertEqual(review["host_choice_bindings"], {
+            "actors": {"league": ["intent:league"]},
+            "interactions": {"0": ["intent:league", "intent:ridge"]}})
+        self.assertEqual(review["status"], "advisory_only")
+        self.assertEqual(review["review_id"], runner.digest({k:v for k,v in review.items() if k != "review_id"}))
+        self.assertEqual(review, self.validate(p, raw))
+        self.assertEqual(runner.digest(self.state), state_before)
+        self.assertIn('"league": "intent:league"', gm.prompt(p))
+        self.assertNotIn("host_choice_bindings", json.dumps(self.w["packets"]["maris"]))
+
+    def test_bindings_do_not_repair_wrong_empty_duplicate_or_invented_citations(self):
+        p = self.packet()
+        for refs in ([], ["intent:maris"], ["detail:inc:unknown"],
+                     ["detail:inc:geography", "detail:inc:geography"]):
+            a = self.answer(p)
+            a["actors"]["league"]["evidence"] = refs
+            with self.subTest(refs=refs), self.assertRaisesRegex(gm.ReviewValidationError, r"actors\.league\.evidence"):
+                self.validate(p, a)
+        for refs in ([], ["intent:maris"], ["detail:inc:unknown"]):
+            a = self.answer(p)
+            a["interactions"][0]["evidence"] = refs
+            with self.subTest(refs=refs), self.assertRaisesRegex(gm.ReviewValidationError, r"interactions\[0\]\.evidence"):
+                self.validate(p, a)
+        a = self.answer(p)
+        a["interactions"][0]["actors"] = ["bank", "towns"]  # neither selected
+        a["interactions"][0]["evidence"] = ["detail:inc:geography"]
+        with self.assertRaisesRegex(gm.ReviewValidationError, r"interactions\[0\]\.actors"):
+            self.validate(p, a)
+        a = self.answer(p)
+        a["actors"]["league"]["evidence"] = ["detail:inc:geography"]
+        a["actors"]["league"]["assessment"] = "x" * 801
+        with self.assertRaisesRegex(gm.ReviewValidationError, r"actors\.league\.assessment: 801 characters exceeds 800"):
+            self.validate(p, a)
+
     def test_stale_tampered_and_failed_inference(self):
         p = self.packet()
         a = self.answer(p)
