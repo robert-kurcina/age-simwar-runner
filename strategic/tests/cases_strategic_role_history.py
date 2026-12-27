@@ -226,6 +226,53 @@ class StrategicRoleHistoryTests(unittest.TestCase):
             self.assertEqual(db.execute("SELECT raw_response, normalized FROM exchanges WHERE id=?", (league["id"],)).fetchone(), (None, None))
         self.assertEqual(runner.digest(self.state()), runner.digest(self.opening))
 
+    def test_gm_host_choice_bindings_auditable_and_no_authority_granted(self):
+        import sqlite3
+        from strategic.runtime import strategic_interaction as gm
+        handles = self.history.open_round("gm-choice-bindings", ["league", "ridge"])
+        for handle in handles.values():
+            self.history.request(handle, lambda p: self.choice(p, {"league": "Explore independent service."}, {}))
+        handle = self.history.prepare_referee("gm-choice-bindings")
+        raw = self.review(handle["prompt"], ["league", "ridge"])
+        raw["actors"]["league"]["evidence"] = ["detail:inc:league"]
+        raw["interactions"][0]["evidence"] = ["detail:inc:league", "detail:inc:ridge"]
+        normalized = self.history.request(handle, lambda _: raw)
+        self.assertEqual(normalized["host_choice_bindings"], {
+            "actors": {"league": ["intent:league"]},
+            "interactions": {"0": ["intent:league", "intent:ridge"]}})
+        self.assertEqual(self.history.receipt(handle["id"], handle["digest"])["response"], raw)
+        with sqlite3.connect(self.database) as db:
+            record = db.execute("SELECT raw_response, normalized FROM exchanges WHERE id=?", (handle["id"],)).fetchone()
+            self.assertEqual(json.loads(record[0]), raw)
+            self.assertEqual(json.loads(record[1]), normalized)
+        window, choices, packet, proposal = self.history.round_inputs("gm-choice-bindings")
+        self.assertEqual(proposal, raw)
+        self.assertEqual(gm.review(self.s, self.state(), window, choices, packet, proposal), normalized)
+        self.assertEqual(runner.digest(self.state()), runner.digest(self.opening))
+        args = (self.s, self.state(), window, choices, packet, proposal)
+        release = cycle.prepare(*args, {"league": {"terms": "Explore independent service.", "effects": []}})
+        packets = cycle.authorization_packets(*args, release, release["release_id"])
+        self.assertNotIn("host_choice_bindings", json.dumps(packets))
+        self.assertNotIn("intent:ridge", json.dumps(packets))
+        # Review/provenance do not admit a native round without actual consent.
+        with self.assertRaises(ValueError):
+            self.history.stage_round("gm-choice-bindings", "not-approved")
+        self.assertEqual(runner.digest(self.state()), runner.digest(self.opening))
+
+    def test_gm_bad_explicit_reference_retains_specific_failure(self):
+        handles = self.history.open_round("gm-wrong-intent", ["league", "ridge"])
+        for handle in handles.values():
+            self.history.request(handle, lambda p: self.choice(p, {"league": "Explore independent service."}, {}))
+        handle = self.history.prepare_referee("gm-wrong-intent")
+        raw = self.review(handle["prompt"])
+        raw["actors"]["league"]["evidence"] = ["intent:ridge"]
+        with self.assertRaisesRegex(ValueError, r"invalid delivered response; reject round before retry: actors\.league\.evidence: explicit intent references"):
+            self.history.request(handle, lambda _: raw)
+        self.assertEqual(self.history.receipt(handle["id"], handle["digest"])["status"], "invalid_response")
+        with self.assertRaises(ValueError):
+            self.history.request(handle, lambda _: self.review(handle["prompt"]))
+        self.assertEqual(runner.digest(self.state()), runner.digest(self.opening))
+
     def test_refusal_is_not_native_admission(self):
         _, receipt = self.prepare_round(
             "decline", ["league"], intents={"league": "Consider independent service."},
