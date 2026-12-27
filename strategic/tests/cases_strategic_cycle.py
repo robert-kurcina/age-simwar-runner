@@ -216,3 +216,172 @@ class StrategicCycleTests(unittest.TestCase):
                 self.stage(self.state, row)
         self.assertEqual(len(calls), 2)
         self.assertEqual(runner.digest(self.state), before)
+
+    def h5_preflight_scenario(self):
+        """In-memory probe only; scheduled flows are NOT H5 recurrence."""
+        original = deepcopy(self.s)
+        s = self.s
+        interval = s["turn_minutes"]
+        s["id"] += "-h5-authority-preflight"
+        s["end_minute"] = 48 * interval
+        s["initial"].update(ferry_queue=6, latent_obstruction=0, service_signal=0)
+        s["actors"]["towns"]["visible_keys"] = ["ferry_queue", "service_signal"]
+        s["actors"]["maris"]["visible_keys"] = ["ferry_queue"]
+        s["actors"]["maris"]["report_delay_minutes"] = {"ferry_queue": interval}
+        s["stock_accounts"] = {"ferry": {"owner": "towns", "key": "ferry_queue", "unit": "lots"}}
+        # Intentionally different second-period counts so actual and delayed
+        # report values differ. Not a modeled ferry, reference trajectory or
+        # frozen experiment arm. Loss is a stand-in for fulfilled movement.
+        s["stock_flows"] = [
+            {"id": f"probe-{kind}-{n}", "account": "ferry", "minute": n * interval,
+             "kind": kind, "amount": amount, "basis": "Synthetic preflight only."}
+            for n, moved in ((1, 6), (2, 2))
+            for kind, amount in (("loss", moved), ("production", 4))]
+        s["events"] = [{"id": "probe-obstruction", "minute": 2 * interval,
+                         "key": "latent_obstruction", "delta": 1}]
+        self.state = self.initialize()
+        return original
+
+    def test_h5_preflight_dated_stock_and_hidden_value_through_actual_cycle(self):
+        from strategic.runtime.strategic_memory import MemoryBook, RefereeMemoryBook
+
+        self.h5_preflight_scenario()
+        actors = sorted(self.s["actors"])
+        initial = deepcopy(self.state)
+        interval = self.s["turn_minutes"]
+        for n, queue, stale, hidden in ((0, 6, None, 0), (1, 4, 6, 0), (2, 6, 4, 1)):
+            self.assertEqual(self.state["minute"], n * interval)
+            self.assertEqual(self.state["values"]["ferry_queue"], queue)
+            self.assertEqual(self.state["values"]["latent_obstruction"], hidden)
+            before = runner.digest(self.state)
+            for actor in actors:
+                packet = fd.actor_packet(self.s, self.state, actor)
+                prompt = fd.actor_prompt(packet)
+                self.assertNotIn("latent_obstruction", prompt)
+                self.assertNotIn("probe-obstruction", prompt)
+                self.assertNotIn("probe-production", prompt)
+                observation = packet["observation"]
+                if actor == "towns":
+                    self.assertEqual(observation["values"]["ferry_queue"], queue)
+                    self.assertEqual(observation["stock_accounts"]["ferry"]["balance"], queue)
+                elif actor == "maris":
+                    report = observation["reports"]["ferry_queue"]
+                    self.assertEqual(report["status"], "unknown" if stale is None else "stale")
+                    self.assertEqual(report.get("value"), stale)
+                    self.assertEqual(observation["stock_accounts"], {})
+                else:
+                    self.assertNotIn("ferry_queue", prompt)
+                with MemoryBook(self.s, self.state, actor) as book:
+                    self.assertEqual(book.search(self.s, self.state, actor,
+                                                 identity="latent_obstruction"), [])
+            with RefereeMemoryBook(self.s, self.state) as book:
+                truth = book.search(self.s, self.state, kind="world_value",
+                                    identity="latent_obstruction")
+                self.assertEqual(truth[0]["record"], {"value": hidden})
+            self.assertEqual(runner.digest(self.state), before)
+            if n == 2:
+                break
+            row = self.round(self.state, actors)
+            detached = self.stage(self.state, row)
+            self.assertEqual(detached["values"], self.state["values"])
+            self.assertEqual(detached["minute"], self.state["minute"])
+            review = self.advance([row], actors)
+            args = (self.s, self.state, [row])
+            kwargs = dict(required_actors=actors, response_windows=[], basis="Reviewed actual windows.")
+            with self.assertRaises(ValueError):
+                sc.confirm_advance(*args, **kwargs, advance_id="altered")
+            self.assertEqual(runner.digest(self.state), before)
+            result = sc.confirm_advance(*args, **kwargs, advance_id=review["advance_id"])
+            self.state = result["checkpoint"]
+            runner.verify_checkpoint(self.s, self.state)
+        self.assertEqual(initial["minute"], 0)
+        self.assertEqual(initial["values"]["ferry_queue"], 6)
+        altered = deepcopy(self.state)
+        altered["values"]["latent_obstruction"] = 0
+        with self.assertRaisesRegex(ValueError, "deterministic replay"):
+            runner.verify_checkpoint(self.s, altered)
+
+    def test_h5_preflight_preserves_writer_and_unknown_condition_guards(self):
+        original = self.h5_preflight_scenario()
+        self.assertEqual(self.s["end_minute"], 48 * self.s["turn_minutes"])
+        self.assertEqual(original["end_minute"], self.s["end_minute"] + 1)
+        bad = deepcopy(self.s)
+        bad["end_minute"] = original["end_minute"]
+        with self.assertRaisesRegex(ValueError, "stock accounting requires complete intervals"):
+            runner.initialize(bad)
+        for operation in ("write_stock", "hidden_guard"):
+            bad = deepcopy(self.s)
+            bad["dependent_events"] = [{
+                "id": "probe-unapproved", "minute": self.s["turn_minutes"],
+                "participant": "towns", "requires": [{
+                    "key": "ferry_queue" if operation == "write_stock" else "latent_obstruction",
+                    "at_least": 1}],
+                "updates": {"ferry_queue" if operation == "write_stock" else "service_signal": -1}}]
+            expected = ("invalid or overlapping stock binding" if operation == "write_stock"
+                        else "condition not currently observable by participant")
+            with self.subTest(operation=operation), self.assertRaisesRegex(ValueError, expected):
+                runner.initialize(bad)
+        before = runner.digest(self.state)
+        with self.assertRaisesRegex(ValueError, "invalid descriptive audience"):
+            runner.establish_context(self.s, self.state, before, {"details": [{
+                "id": "inc:probe_hidden", "kind": "setting_detail", "label": "Obstruction",
+                "description": "An undiscovered condition.", "audience": [],
+                "basis": "Synthetic preflight."}]})
+        self.assertEqual(runner.digest(self.state), before)
+
+    def test_h5_preflight_accounted_matrix_is_not_freeform_cycle_bridge(self):
+        from strategic.runtime.causal_compiler import compile_causal_pattern
+
+        self.h5_preflight_scenario()
+        s = self.s
+        s["action_catalog"] = {"dispatch": {"description": "Dispatch one lot", "actors": ["towns"]}}
+        s["stock_actions"] = {"dispatch": {"source": "ferry", "destination": None,
+                                              "amount": 1, "purpose": "Synthetic stock debit"}}
+        s["matrix_properties"] = {"service_signal": {"minimum": 0, "maximum": 10}}
+        s["matrix_effects"] = {"dispatch": {"service_signal": 1}}
+        s["dynamic_developments"] = True
+        state = self.initialize()
+        runner.verify_checkpoint(s, state)
+        # Only the stock owner is allowed to authorize a catalog debit.
+        with self.assertRaises(ValueError):
+            runner.submit_request(s, state, "maris", {"action": "dispatch"})
+        with self.assertRaisesRegex(ValueError, "requires experimental state-only"):
+            fd.open_window(s, state, ["towns"])
+        # A visible stock is still not a permissible causal compiler guard.
+        stage = {"id": "dsc:probe", "minute": s["turn_minutes"],
+                 "participant": "towns", "requires": [{"key": "ferry_queue", "at_least": 1}],
+                 "updates": {"service_signal": 1}, "after": []}
+        with self.assertRaisesRegex(ValueError, "causal guard must be a bounded non-account condition"):
+            compile_causal_pattern(s, [stage])
+        changed = {**stage, "requires": [{"key": "service_signal", "at_least": 0}],
+                   "updates": {"ferry_queue": -1}}
+        with self.assertRaisesRegex(ValueError, "matrix development may only update bounded matrix conditions"):
+            compile_causal_pattern(s, [changed])
+
+    def test_h5_preflight_reserve_recovery_differs_from_per_interval_crew(self):
+        self.h5_preflight_scenario()
+        s = self.s
+        s["initial"].update(crew_available=1, crew_depleted=0)
+        s["actors"]["towns"]["visible_keys"] += ["crew_available", "crew_depleted"]
+        s["action_catalog"] = {"maintain": {"description": "Use crew this interval", "actors": ["towns"]}}
+        s["reserve_accounts"] = {"crew": {"owner": "towns", "capacity": 1,
+            "available": "crew_available", "depleted": "crew_depleted",
+            "commitments": {}, "recovery": 1}}
+        s["reserve_actions"] = {"maintain": {"account": "crew", "operation": "spend",
+                                              "amount": 1, "commitment": None}}
+        state = self.initialize()
+        w, c, e, p = self.window(state, ["towns"], intents={"towns": "Maintain the channel."})
+        # The current reviewed free-form release cannot carry a catalog order.
+        with self.assertRaisesRegex(ValueError, "unilateral action requires a proposed intention"):
+            sc.prepare(s, state, w, c, e, p, {"towns": {"terms": "Use crew.",
+                        "effects": [], "native_orders": ["maintain"]}})
+        with self.assertRaises(ValueError):
+            runner.submit_request(s, state, "maris", {"action": "maintain"})
+        # Direct native orders are only a mechanical probe here, NOT a way to
+        # bypass the independent faction authorization above. A spend cannot
+        # recover until the following interval, unlike H5's recurrent crew.
+        for expected in ("spent", "allocation_conflict", "spent"):
+            state = runner.submit_request(s, state, "towns", {"action": "maintain"})
+            state = runner.advance(s, state)
+            self.assertEqual(state["requests"][-1]["fulfillment"], expected)
+            runner.verify_checkpoint(s, state)
