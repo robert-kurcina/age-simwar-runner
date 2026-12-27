@@ -15,6 +15,7 @@ from strategic.runtime.communications import text_field
 from strategic.runtime.observations import observe
 from strategic.runtime.inference_context import project
 from strategic.runtime.institutional_memory import reminder_index
+from strategic.runtime import ferry_process
 
 MAX_ROUNDS = 6
 MAX_EFFECTS = 8
@@ -41,10 +42,16 @@ def prepare(scenario, state, window, choices, exchange, proposal, actions):
     seen = set()
     count = 0
     for actor, action in sorted(actions.items()):
+        maintenance = isinstance(action, dict) and "maintenance" in action
+        fields = {"terms", "effects", "maintenance"} if maintenance else {"terms", "effects"}
         if (reviewed["actors"][actor]["disposition"] != "proposed"
                 or not isinstance(action, dict)
-                or set(action) != {"terms", "effects"}):
+                or set(action) != fields):
             raise ValueError("unilateral action requires a proposed intention")
+        if maintenance:
+            if action["maintenance"] is not True:
+                raise ValueError("maintenance requires explicit true allocation")
+            ferry_process.require_maintenance(scenario, state, actor)
         terms = text_field(action["terms"], 360)
         effects = action["effects"]
         if not isinstance(effects, list):
@@ -68,7 +75,8 @@ def prepare(scenario, state, window, choices, exchange, proposal, actions):
             item = deepcopy(effect)
             item["basis"] = text_field(item["basis"], 120)
             entries.append(item)
-        normalized[actor] = {"terms": terms, "effects": entries}
+        normalized[actor] = {"terms": terms, "effects": entries,
+                             **({"maintenance": True} if maintenance else {})}
     body = {"revision": runner.digest(state), "review_id": reviewed["review_id"],
             "actions": normalized,
             "pending": sorted(a for a, row in reviewed["actors"].items()
@@ -100,6 +108,9 @@ def authorization_packets(scenario, state, window, choices, exchange, proposal,
                 "own_choice": deepcopy(exchange["choices"][actor]),
                 "observation": project(observe(scenario, state, actor)),
                 "scope": "actor-local; authorize own initiative only"}
+        if action.get("maintenance"):
+            body["crew_allocation"] = {"description": ferry_process.AUTHORIZATION,
+                                       "interval_end_minute": state["minute"] + scenario["turn_minutes"]}
         packets[actor] = {"packet_id": runner.digest(body), **body}
     return packets
 
@@ -170,6 +181,8 @@ def confirm_round(scenario, state, window, choices, exchange, proposal,
                                         choice_review["review_id"])
     affected = set()
     for actor, action in release["actions"].items():
+        if action.get("maintenance"):
+            candidate = ferry_process.append_maintenance(scenario, candidate, actor, confirmation_id)
         for effect in action["effects"]:
             item = deepcopy(effect)
             item["basis"] = "V4 " + confirmation_id + "; " + item["basis"]
@@ -255,7 +268,7 @@ def _resolve_round(scenario, state, row):
 
 
 def review_advance(scenario, opening, rounds, *, required_actors,
-                   response_windows, basis):
+                   response_windows, basis, ferry_manual=None):
     """Replay a bounded same-minute cycle; preview exactly one native interval.
 
     The referee identifies actual required actors and unresolved narrative
@@ -271,6 +284,10 @@ def review_advance(scenario, opening, rounds, *, required_actors,
             or not isinstance(response_windows, list) or len(response_windows) > 32):
         raise ValueError("invalid bounded cycle inputs")
     basis = text_field(basis, 400)
+    if ferry_process.enabled(scenario) and set(required_actors) != set(scenario["actors"]):
+        raise ValueError("H5 requires all six independent faction decisions")
+    if not ferry_process.enabled(scenario) and ferry_manual is not None:
+        raise ValueError("manual ferry ruling unavailable")
     start = opening["minute"]
     end = min(start + scenario["turn_minutes"], scenario["end_minute"])
     pending = set(required_actors)
@@ -322,13 +339,15 @@ def review_advance(scenario, opening, rounds, *, required_actors,
               "response_windows": deepcopy(response_windows), "basis": basis,
               "start_minute": start, "end_minute": end,
               "status": "requires_referee_confirmation"}
+    if ferry_process.enabled(scenario):
+        review["ferry_result_preview"] = ferry_process.reviewed_preview(scenario, state, ferry_manual)
     return {**review, "advance_id": runner.digest(review)}
 
 
 def confirm_advance(scenario, opening, rounds, *, required_actors,
-                    response_windows, basis, advance_id):
+                    response_windows, basis, advance_id, ferry_manual=None):
     review = review_advance(scenario, opening, rounds, required_actors=required_actors,
-                            response_windows=response_windows, basis=basis)
+                            response_windows=response_windows, basis=basis, ferry_manual=ferry_manual)
     if advance_id != review["advance_id"]:
         raise ValueError("exact advance confirmation required")
     # Replay only recorded operations, not model calls.
@@ -337,8 +356,11 @@ def confirm_advance(scenario, opening, rounds, *, required_actors,
         state, _, _, _ = _resolve_round(scenario, state, row)
     if runner.digest(state) != review["resolved_revision"]:
         raise ValueError("cycle replay differs from reviewed state")
+    resolved = state
+    if ferry_manual is not None:
+        state = ferry_process.append_manual(scenario, state, ferry_manual, advance_id)
     result = runner.advance(scenario, state)
     runner.verify_checkpoint(scenario, result)
     if result["minute"] != review["end_minute"]:
         raise ValueError("unexpected advance boundary")
-    return {"checkpoint": result, "resolved_checkpoint": state, "review": review}
+    return {"checkpoint": result, "resolved_checkpoint": resolved, "review": review}
