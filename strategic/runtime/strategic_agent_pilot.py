@@ -36,7 +36,7 @@ def read_json(path):
 
 def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         source_revision, backend="local", input_fn=input, display=print,
-        persistence=False, timeout_seconds=120, ferry_arm=None):
+        persistence=False, timeout_seconds=120, ferry_arm=None, ferry_d_source="operator"):
     """Start a new pilot from the frozen opening; no resume of old S5b."""
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model identifier required")
@@ -46,6 +46,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         raise ValueError("explicit persistence flag required")
     if ferry_arm is not None and (ferry_arm not in ("H5-D", "H5-E") or not persistence):
         raise ValueError("H5 ferry experiment requires an explicit arm and persistence")
+    if ferry_d_source not in ("operator", "model") or (ferry_d_source == "model" and ferry_arm != "H5-D"):
+        raise ValueError("model-supplied arithmetic is an explicit H5-D-only option")
     if type(timeout_seconds) is not int or not 1 <= timeout_seconds <= 86400:
         raise ValueError("timeout must be 1 to 86400 seconds")
     source_revision = text_field(source_revision, 120)
@@ -113,6 +115,33 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
             elapsed_seconds=round(monotonic() - start, 3))
         return result
 
+    def calculate_ferry(candidate, month, round_no):
+        # This is a private calculation-only exchange after the reviewed
+        # faction round has been admitted, not another decision or consent.
+        # The fsynced trace binds the exact input/output to the native candidate;
+        # do not introduce a synthetic decision round in the Role History.
+        packet = ferry_process.referee_view(scenario, candidate)
+        packet.pop("last_committed_result")  # current calculation inputs only
+        prompt = ("Act as the trusted Strategic GM for a private calculation only. "
+                  "Calculate the current interval independently from the supplied rules "
+                  "and current values. Return exactly a JSON object with these four keys and integer values: "
+                  "capacity, moved, queue_after, obstruction_after. No explanation, "
+                  "future conditions, actor communication or authorization. "
+                  "Do not reuse the last interval's result.\n" +
+                  json.dumps(packet, ensure_ascii=False, sort_keys=True))
+        # Bind dispatch before transport: a failed or uncertain model request
+        # is never replaced by operator arithmetic within this configuration.
+        binding = {"month": month, "round": round_no, "candidate_revision": runner.digest(candidate),
+                   "call_number": call_number + 1, "prompt_digest": runner.digest(prompt)}
+        log("ferry_calculation_dispatch", **binding)
+        arithmetic = call("gm_ferry_calculation", prompt, 4096)
+        log("ferry_manual_input", source="independent calculation-only model request via " + backend,
+            arithmetic=arithmetic, **binding)
+        # Validate before considering an unrelated boundary rejection, so an
+        # incorrect answer cannot vanish into a subsequent round. No correction.
+        ferry_process.reviewed_preview(scenario, candidate, arithmetic)
+        return arithmetic, binding
+
     journal = None
     journal_session = uuid4().hex if persistence else None
     working = output / "working-checkpoint.json"
@@ -165,7 +194,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         operator_role="trusted referee; isolated model is proxy player",
         token_telemetry="not available from pilot adapter",
         **({"opening_extension_digest": runner.digest(extension),
-            "ferry_manual_source": "trusted referee/operator supplied, verified not corrected"
+            "ferry_manual_source": ("independent model calculation, private trace, verified not corrected"
+                if ferry_d_source == "model" else "trusted referee/operator supplied, verified not corrected")
                 if ferry_arm == "H5-D" else None} if extension is not None else {}))
     runner.save(output / "month-00.json", state)
     if persistence:
@@ -296,12 +326,20 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                     basis = text_field(input_fn("Basis for safe next interval: ").strip(), 400)
                     log("advance_inputs", response_windows=windows, basis=basis)
                     ferry_manual = None
+                    calculation_binding = None
                     if ferry_arm == "H5-D":
-                        display(json.dumps(ferry_process.referee_view(scenario, candidate),
-                                           ensure_ascii=False, sort_keys=True))
-                        source = text_field(input_fn("Record actual manual adjudicator/model and calculation basis: ").strip(), 400)
-                        ferry_manual = json_input("Independently calculated ferry result {capacity,moved,queue_after,obstruction_after}")
-                        log("ferry_manual_input", source=source, arithmetic=ferry_manual)
+                        if ferry_d_source == "model":
+                            try:
+                                ferry_manual, calculation_binding = calculate_ferry(candidate, month, round_no)
+                            except ferry_process.ManualArithmeticError as exc:
+                                log("advance_blocked", reason=str(exc))
+                                raise PilotStop("model ferry arithmetic rejected; preserve evidence, no advance") from exc
+                        else:
+                            display(json.dumps(ferry_process.referee_view(scenario, candidate),
+                                               ensure_ascii=False, sort_keys=True))
+                            source = text_field(input_fn("Record actual manual adjudicator/model and calculation basis: ").strip(), 400)
+                            ferry_manual = json_input("Independently calculated ferry result {capacity,moved,queue_after,obstruction_after}")
+                            log("ferry_manual_input", source=source, arithmetic=ferry_manual)
                     try:
                         if journal:
                             advance_review = journal.review_advance(
@@ -317,6 +355,9 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                         if isinstance(exc, ferry_process.ManualArithmeticError):
                             raise PilotStop("manual ferry arithmetic rejected; preserve evidence, no advance") from exc
                     else:
+                        if calculation_binding is not None:
+                            log("ferry_calculation_reviewed", **calculation_binding,
+                                advance_id=advance_review["advance_id"])
                         approve("Confirm next native interval", advance_review)
                         if journal:
                             native = journal.stage_advance(
@@ -365,6 +406,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                                      if ferry_arm else "experimental V4-D feasibility, not causal or AAA qualification")}
         if ferry_arm:
             result["ferry_arm"] = ferry_arm
+        if ferry_arm == "H5-D" and ferry_d_source == "model":
+            result["ferry_d_source"] = "model"
         if journal:
             result.update(persistence="CP.2a", journal_session=journal_session)
             try:
@@ -390,6 +433,8 @@ def main(argv=None):
                         help="Opt-in CP.2a journal and scoped historical recall")
     parser.add_argument("--ferry-arm", choices=("H5-D", "H5-E"),
                         help="Opt-in six-month H5 experiment; requires persistence")
+    parser.add_argument("--ferry-d-source", choices=("operator", "model"), default="operator",
+                        help="H5-D only: obtain arithmetic from a separate private model request instead of operator entry")
     parser.add_argument("--timeout-seconds", type=int, default=120,
                         help="Local request timeout; default 120, relay unaffected")
     parser.add_argument("--source-revision", required=True, help="Record the actual checked-out revision")
@@ -398,7 +443,7 @@ def main(argv=None):
     result = run(args.model, args.output, base=args.base, months=args.months,
                  source_revision=args.source_revision, backend=args.backend,
                  persistence=args.persistence, timeout_seconds=args.timeout_seconds,
-                 ferry_arm=args.ferry_arm)
+                 ferry_arm=args.ferry_arm, ferry_d_source=args.ferry_d_source)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "pilot_horizon" else 1
 
