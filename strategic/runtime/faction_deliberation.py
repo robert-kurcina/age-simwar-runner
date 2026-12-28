@@ -7,7 +7,7 @@ import json
 from copy import deepcopy
 
 from strategic.runtime import runner
-from strategic.runtime.communications import text_field
+from strategic.runtime.communications import text_field, MAX_CLAIM
 from strategic.runtime.establishment import entities
 from strategic.runtime.inference_context import project
 from strategic.runtime.institutional_memory import reminder_index
@@ -21,7 +21,7 @@ MAX_MESSAGES = 4
 # (800 intent + 4 * 240 limits), but let actors allocate it naturally.
 MAX_PRIVATE_PROSE = 1760
 MAX_LIMITS = 8
-MAX_CLAIM = 400  # native communications.text_field limit; do not widen here
+MAX_SPEECH = 1600  # retain the previous four-by-400 total
 
 
 class ChoiceValidationError(ValueError):
@@ -58,8 +58,8 @@ ACTOR_GUIDANCE = (
     "length limit beyond the shared budget. Aim for concise prose, with intent and all "
     "limits together at most 1760 characters. Keep meaningful qualifications intact. "
     "Messages is a list of up to four explicitly authorized communications, "
-    "each exactly recipients (nonempty distinct party IDs) and claim (max 400 "
-    "characters). Speech is not action or consent for another faction. "
+    f"each exactly recipients (nonempty distinct party IDs) and claim (max {MAX_CLAIM} "
+    f"characters each, {MAX_SPEECH} total across claims). Speech is not action or consent for another faction. "
     "Private intent and limits are not automatically transmitted.\n"
 )
 
@@ -155,6 +155,9 @@ def validate_choice(packet, response):
             raise ChoiceValidationError(field + ".recipients: expected distinct authorized faction IDs")
         normalized.append({"recipients": sorted(recipients),
                            "claim": _choice_text(message["claim"], field + ".claim", MAX_CLAIM)})
+    total_speech = sum(len(message["claim"]) for message in messages)
+    if total_speech > MAX_SPEECH:
+        raise ChoiceValidationError(f"messages: {total_speech} characters exceeds shared budget {MAX_SPEECH}")
     return {"packet_id": packet["packet_id"], "intent": intent,
             "limits": limits, "messages": normalized}
 
