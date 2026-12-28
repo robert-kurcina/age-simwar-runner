@@ -103,6 +103,51 @@ class StrategicAgentPilotTests(unittest.TestCase):
             self.assertEqual(len([row for row in trace if row["kind"] == "inference_output"]), 1)
             self.assertFalse((output / "month-01.json").exists())
 
+    def test_tp0_relay_staff_withholding_requires_exact_atomic_reply(self):
+        import sqlite3
+        from strategic.runtime import pilot_support
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "private"
+            calls = []
+            def answer(label):
+                if label.startswith("Approve actor-local"):
+                    return "omit"
+                if label.startswith("Reason for withholding"):
+                    return "Synthetic unverified briefing; withhold."
+                self.assertTrue(label.startswith("Attest fresh isolated chat"))
+                prompt = sorted((output / "relay").glob("*-prompt.txt"))[-1]
+                text = prompt.read_text()
+                calls.append(prompt.name)
+                if "player_scoped_staff" in prompt.name:
+                    response = {"briefing": "STAFF_UNVERIFIED_SENTINEL"}
+                else:
+                    canonical = text.split(pilot_support.RECALL_MARKER, 1)[0]
+                    if "faction-maris" in prompt.name:
+                        self.assertNotIn("STAFF_UNVERIFIED_SENTINEL", text)
+                        # Stop on uncertain delivery; never insert a replacement choice.
+                        return "stop"
+                    packet = json.loads(canonical.split("\n", 1)[1])
+                    response = {"packet_id": packet["packet_id"], "intent": None,
+                                "limits": [], "messages": []}
+                target = prompt.with_name(prompt.name.replace("-prompt.txt", "-response.json"))
+                temp = target.with_suffix(".tmp")
+                temp.write_text(json.dumps(response), encoding="utf-8")
+                self.assertFalse(target.exists())
+                temp.replace(target)
+                return "yes"
+            with patch.object(pilot, "complete_json") as local:
+                result = pilot.run("relay test", output, months=1, source_revision="test",
+                                   backend="chatgpt-relay", persistence=True, ferry_arm="H5-E",
+                                   advisory_recovery=True, material_speech_review=True,
+                                   input_fn=answer, display=lambda _: None)
+                local.assert_not_called()
+            self.assertEqual(result["completed_months"], 0)
+            self.assertEqual(result["status"], "stopped")
+            with sqlite3.connect(output / "roles.sqlite") as db:
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM advisory_events WHERE kind='staff_withheld'").fetchone()[0], 1)
+                self.assertEqual(db.execute("SELECT status FROM exchanges WHERE phase='choice' AND actor='maris'").fetchone()[0], "dispatching")
+            self.assertEqual(len(calls), 5)
+
     def test_persistence_actual_pilot_path_with_speech_and_native_advance(self):
         import sqlite3
         from strategic.runtime import pilot_support
@@ -428,6 +473,54 @@ class StrategicAgentPilotTests(unittest.TestCase):
                 for r in trace:
                     if r["kind"] == "inference_input":
                         self.assertIn((r["prompt"], r["prompt_digest"]), rows)
+
+    def test_tp1_tp2_persistent_both_arms_ordinary_speech_then_elapsed_month(self):
+        import sqlite3
+        from strategic.runtime import pilot_support
+        claim = ("Synthetic discussion only; return to this at a later decision. " * 8)[:427]
+        for arm in ("H5-D", "H5-E"):
+            with self.subTest(arm=arm), TemporaryDirectory() as directory:
+                output = Path(directory) / "private"
+                base = self.h51_transport()
+                operator = self.h51_operator()
+                latest = []
+                def infer(prompt, model, endpoint, timeout, *, max_tokens):
+                    response = base(prompt, model, endpoint, timeout, max_tokens=max_tokens)
+                    if prompt.startswith("Act only as the named faction") and "intent" in response:
+                        packet = json.loads(prompt.split("\n", 1)[1].split(pilot_support.RECALL_MARKER, 1)[0].split("\nActor-local staff advice", 1)[0])
+                        if packet["actor"] == "league":
+                            response["messages"] = [{"recipients": ["ridge"], "claim": claim}]
+                    elif "actors" in response and "exchange_id" in response:
+                        response["actors"]["league"] = {"disposition": "communication_only",
+                            "assessment": "Exploratory discussion.", "proposed_terms": None,
+                            "evidence": ["intent:league"]}
+                    return response
+                def answer(label):
+                    if label.startswith("Ordinary unconsidered speech"):
+                        view = json.loads(latest[-1])
+                        self.assertEqual(len(view["unconsidered_speech"]), 1)
+                        item = view["unconsidered_speech"][0]
+                        self.assertEqual(item["claim"], claim)
+                        return json.dumps([{"id": item["id"], "recipient": item["recipient"],
+                                            "reason": "No material commitment or deadline."}])
+                    return operator(label)
+                with patch.object(pilot, "complete_json", side_effect=infer):
+                    result = pilot.run("mock", output, months=1, source_revision="test",
+                                       persistence=True, ferry_arm=arm, material_speech_review=True,
+                                       input_fn=answer, display=latest.append)
+                self.assertEqual(result["completed_months"], 1)
+                self.assertEqual(result["requested_calls"], 10)
+                with sqlite3.connect(output / "roles.sqlite") as db:
+                    self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+                    receipt = json.loads(db.execute("SELECT receipt FROM transitions WHERE kind='advance'").fetchone()[0])
+                    self.assertEqual(receipt["native_receipt"]["speech_dispositions"][0]["claim"], claim)
+                scenario = pilot.read_json(output / "scenario.json")
+                state = pilot.read_json(output / "month-01.json")
+                runner.verify_checkpoint(scenario, state)
+                self.assertEqual(state["minute"], scenario["turn_minutes"])
+                self.assertEqual(len(state["ferry_results"]), 1)
+                self.assertEqual([r["communication"]["claim"] for r in state["requests"]
+                                  if r["origin"] == "communication"], [claim])
 
     def test_h52_grouped_constraints_pass_full_pilot_in_both_arms(self):
         # No actual private play text in the repository. This synthetic
