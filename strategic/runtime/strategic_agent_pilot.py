@@ -19,6 +19,7 @@ from strategic.runtime.role_history import RoleHistory
 from strategic.runtime.local_model import complete_json, endpoint
 from age_runtime.interfaces.model_transport import InvalidModelContent
 from strategic.runtime import ferry_process, faction_dynamics as afd, role_doctrine as doctrine
+from strategic.runtime import strategic_occurrence as occurrence
 
 ROOT = Path(__file__).resolve().parents[2]
 SCENARIO = "strait-compact-s5a.json"
@@ -40,7 +41,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         persistence=False, timeout_seconds=120, ferry_arm=None, ferry_d_source="operator",
         advisory_recovery=False, structured_draft=False, material_speech_review=False,
         faction_dynamics=False, high_volatility=False, ruthless_npcs=False,
-        nonterminal_refusal=False):
+        nonterminal_refusal=False, independent_occurrences=False):
     """Start a new pilot from the frozen opening; no resume of old S5b."""
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model identifier required")
@@ -64,6 +65,9 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     if type(nonterminal_refusal) is not bool or (nonterminal_refusal and
             (not persistence or not ferry_arm or not material_speech_review)):
         raise ValueError("NR.1 requires persistent H5 and material speech review")
+    if type(independent_occurrences) is not bool or (independent_occurrences and
+            (not persistence or ferry_arm != "H5-E" or not material_speech_review or not nonterminal_refusal)):
+        raise ValueError("IC.1 requires persistent H5-E, material speech review and NR.1")
     treatment = doctrine.identity(high_volatility, ruthless_npcs)
     extreme = high_volatility or ruthless_npcs
     if extreme and (ferry_arm != "H5-E" or not persistence or not material_speech_review):
@@ -84,7 +88,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     scenario, initial = read_json(root / SCENARIO), read_json(root / OPENING)
     extension = None
     if ferry_arm is not None:
-        scenario = ferry_process.derive(scenario, ferry_arm)
+        scenario = ferry_process.derive(scenario, ferry_arm, independent_occurrences=independent_occurrences)
         extension = ferry_process.opening_extension(initial, scenario)
     output = Path(output)
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -217,7 +221,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     runner.verify_checkpoint(scenario, state)
     all_actors = sorted(scenario["actors"])
     arm_name = treatment_name if extreme else "AFD.1" if faction_dynamics else ferry_arm or "V4-D"
-    log("configuration", arm=arm_name + (" + NR.1" if nonterminal_refusal else ""),
+    log("configuration", arm=arm_name + (" + NR.1" if nonterminal_refusal else "") +
+        (" + IC.1" if independent_occurrences else ""),
         source_revision=source_revision,
         model=model, backend=backend, base=base if backend == "local" else None,
         temperature=0 if backend == "local" else None,
@@ -231,6 +236,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         **({"faction_dynamics": afd.identity()} if faction_dynamics else {}),
         **({"role_doctrine": treatment} if extreme else {}),
         **({"refusal_policy": cycle.REFUSAL_POLICY} if nonterminal_refusal else {}),
+        **({"occurrence_policy": ferry_process.OCCURRENCE_POLICY} if independent_occurrences else {}),
         months=months, actor_ids=all_actors, player=PLAYER,
         scenario_digest=runner.digest(scenario), opening_digest=runner.digest(initial),
         opening_revision=runner.digest(state), max_rounds=cycle.MAX_ROUNDS,
@@ -252,6 +258,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         journal.backup(output / "month-00-pair")
     completed = 0
     declined_rounds = 0
+    reviewed_occurrences = 0
+    admitted_occurrences = 0
     status = "pilot_horizon"
     try:
         for month in range(1, months + 1):
@@ -261,6 +269,26 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
             selected = all_actors
             display("Private referee console. Month %d; opening minute %d." %
                     (month, opening["minute"]))
+            if independent_occurrences and month > 1:
+                occurrence_id = "month-%02d-occurrence" % month
+                current = occurrence.packet(scenario, candidate)
+                handle = journal.prepare_occurrence(occurrence_id)
+                response = invoke("gm_independent_occurrence", occurrence.prompt(
+                    current, high_volatility=high_volatility), 2048, handle)
+                receipt = occurrence.review(scenario, candidate, current, response)
+                approve("Confirm independent world occurrence", receipt)
+                native = journal.stage_occurrence(occurrence_id, receipt["confirmation_id"])
+                log("journal_staged_occurrence", round_id=occurrence_id, receipt=native)
+                if journal.commit_pending() != "occurrence":
+                    raise ValueError("independent occurrence did not settle exactly")
+                candidate = read_json(working)
+                runner.verify_checkpoint(scenario, candidate)
+                rounds.append({"kind": "occurrence", "packet": current, "response": response,
+                               "confirmation_id": receipt["confirmation_id"]})
+                reviewed_occurrences += 1
+                admitted_occurrences += int(receipt["occurrence"] is not None)
+                log("occurrence_committed", month=month, receipt=receipt, revision=runner.digest(candidate))
+                runner.save(output / ("month-%02d-occurrence-detached.json" % month), candidate)
             for round_no in range(1, cycle.MAX_ROUNDS + 1):
                 window = fd.open_window(scenario, candidate, selected)
                 log("opening_window", month=month, round=round_no, window=window)
@@ -528,6 +556,11 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
             result["refusal_policy"] = cycle.REFUSAL_POLICY
             result["resolved_declined_rounds"] = declined_rounds
             result["classification"] += "; NR.1 refusal-capable derivative"
+        if independent_occurrences:
+            result.update(occurrence_policy=ferry_process.OCCURRENCE_POLICY,
+                          reviewed_occurrence_boundaries=reviewed_occurrences,
+                          admitted_occurrences=admitted_occurrences)
+            result["classification"] += "; IC.1 independent occurrence derivative"
         if ferry_arm == "H5-D" and ferry_d_source == "model":
             result["ferry_d_source"] = "model"
         if journal:
@@ -571,6 +604,8 @@ def main(argv=None):
                         help="Opt-in AFD-R NPC doctrine; requires --faction-dynamics")
     parser.add_argument("--nonterminal-refusal", action="store_true",
                         help="NR.1: resolve valid declined releases without aborting; persistent H5 with material speech review")
+    parser.add_argument("--independent-occurrences", action="store_true",
+                        help="IC.1: independent external occurrence after elapsed month and funded Towns charter; requires NR.1 H5-E")
     parser.add_argument("--timeout-seconds", type=int, default=120,
                         help="Local request timeout; default 120, relay unaffected")
     parser.add_argument("--source-revision", required=True, help="Record the actual checked-out revision")
@@ -583,7 +618,8 @@ def main(argv=None):
                  advisory_recovery=args.advisory_recovery, structured_draft=args.structured_draft,
                  material_speech_review=args.material_speech_review, faction_dynamics=args.faction_dynamics,
                  high_volatility=args.high_volatility, ruthless_npcs=args.ruthless_npcs,
-                 nonterminal_refusal=args.nonterminal_refusal)
+                 nonterminal_refusal=args.nonterminal_refusal,
+                 independent_occurrences=args.independent_occurrences)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "pilot_horizon" else 1
 

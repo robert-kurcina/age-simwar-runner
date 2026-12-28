@@ -1,6 +1,6 @@
 # V4-P1e — independent faction pilot protocol
 
-**Current runtime checkpoint (NR.1):** follow [RD.1 extreme doctrine](../strategic/PLAN.md#rd1--extreme-doctrine-delivery-v4-p1p2-implementation-checkpoint) and the [NR.1 refusal-capable derivative](../strategic/PLAN.md#nr1--nonterminal-refusal-and-counterproposal-v4-p1tp3-implementation-checkpoint). Explicitly opt in to `--nonterminal-refusal` for valid declined releases to resolve without ending play. Prior controls remain unchanged. Preserve independent authorization, actual response windows and invalid/uncertain fail-closed behavior; independent GM occurrence/material consequence qualification remains pending.
+**Current runtime checkpoint (IC.1):** follow [RD.1 extreme doctrine](../strategic/PLAN.md#rd1--extreme-doctrine-delivery-v4-p1p2-implementation-checkpoint) and the [NR.1 refusal-capable derivative](../strategic/PLAN.md#nr1--nonterminal-refusal-and-counterproposal-v4-p1tp3-implementation-checkpoint). Explicitly opt in to `--nonterminal-refusal` for valid declined releases to resolve without ending play. Prior controls remain unchanged. Preserve independent authorization, actual response windows and invalid/uncertain fail-closed behavior; the [IC.1 derivative](../strategic/PLAN.md#ic1--independent-occurrences-and-material-consequences-v4-p2h5tp3-implementation-checkpoint) adds separately selected independent occurrences and native funded service. Live gameplay qualification remains pending.
 
 Baseline: #606 merged at 77b06ef680994b5a74873deb94614ef892dfdea2; Tests and Chat runtime bundle passed. This protocol qualifies feasibility of V4-D first, not proof of H4 causation or AAA experience. No inference endpoint is available in the chat execution container (loopback refused); run on a host with the explicit local model endpoint. No actual pilot is claimed by this PR.
 
@@ -210,7 +210,7 @@ python -m strategic.runtime.strategic_agent_pilot \
   --months 2 --output "$PRIVATE_EXTREME"
 ```
 
-RD.1 changes actual GM review/draft/attention guidance and assertive staff delivery, plus NPC choice and exact-terms authorization direction; AFD.1 scores and native authority are unchanged. Journal and run records identify the opted-in doctrine; role scope is preserved across isolated calls and forks. Without NR.1, the historical negative-authorization stop policy remains. With NR.1, a legitimate decline resolves the attempted release, not permission to manufacture acceptance. This derivative does not yet establish independent GM-only developments or new native effects. Synthetic dispatch tests do not qualify gameplay.
+RD.1 changes actual GM review/draft/attention guidance and assertive staff delivery, plus NPC choice and exact-terms authorization direction; AFD.1 scores and native authority are unchanged. Journal and run records identify the opted-in doctrine; role scope is preserved across isolated calls and forks. Without NR.1, the historical negative-authorization stop policy remains. With NR.1, a legitimate decline resolves the attempted release, not permission to manufacture acceptance. RD.1 and NR.1 alone do not establish independent GM-only developments or new native effects; opt in to IC.1 below for that bounded bridge. Synthetic dispatch tests do not qualify gameplay.
 
 ### NR.1 refusal-capable progression
 
@@ -219,3 +219,22 @@ Select `--nonterminal-refusal` with `--persistence --ferry-arm H5-D|H5-E --mater
 - For a mixed unilateral batch, even approved actions remain withheld until a genuinely fresh decision and independently reviewed exact release/authorization; never carry over old assent. Fresh authorization prompts with visible refusal notices require material changes before reversing an earlier refusal. An inseparable declined settlement creates no agreement.
 - Choose a fresh actor window for a material counteroffer/alternative, or explicitly review a safe next time interval. Independent factions issue actual communications and decisions; neither the GM nor the operator can invent a counteroffer for them. Normal pending, speech, deadline, replay and bounded-window rules remain; a refusal alone is not a transport failure, assent, or an obligatory further negotiation.
 - The result reports `refusal_policy: NR.1` and `resolved_declined_rounds`. Invalid, incomplete or uncertain replies still fail closed. The existing native 256 establishment-record limit and material authority/semantic referee checks remain. These are synthetic correctness claims pending live gameplay.
+
+
+### IC.1 independently generated occurrences and funded service
+
+Use the same persistent H5-E + material-speech-review + NR.1 configuration and explicitly add `--independent-occurrences`. This is a separately labeled derivative; do not relabel it H5-E control. The combined qualitative/native experience to run next is:
+
+```bash
+python -m strategic.runtime.strategic_agent_pilot \
+  --model "$MODEL" --backend local --source-revision "$(git rev-parse HEAD)" \
+  --persistence --ferry-arm H5-E --material-speech-review --advisory-recovery \
+  --faction-dynamics --high-volatility --ruthless-npcs --nonterminal-refusal \
+  --independent-occurrences --months 2 --output "$PRIVATE_IC1"
+```
+
+The opening remains unchanged narratively. From month two onward, before any fresh actor choice, the private `gm_independent_occurrence` exchange supplies current facts/process and realized occurrence history, never the future tape or fresh faction choices. The referee reviews and explicitly confirms the exact receipt, including no-occurrence responses. Invalid or uncertain output stops before new choices; no hidden repair or fallback. The occurrence is native-journaled, independently established and scoped; the operation is not a player/NPC authorization and cannot bind a party or invent a payment. The result reports `occurrence_policy: IC.1`, `reviewed_occurrence_boundaries` and `admitted_occurrences`.
+
+The bounded native effects are a one-interval change of -3 to +3 ordinary ferry slots and/or an opportunity for an independently authorized Towns charter (10 of its 30 opening credits for up to two additional service slots). The exact current offer, affordability and authorization matter. Only verified stock expenditure at the native advance permits additional charter capacity; refusal or nonpurchase incurs no cost. Ordinary weather, maintenance, queues and cargo continue to resolve natively. No repeated charge or carryover of the occurrence's modifier to a new interval. These quantities are synthetic experiment parameters, not economic estimates. Do not expose private truth, receipts, future conditions, hidden mechanics or another actor's treasury in role prompts or player prose.
+
+Synthetic paired three-month runs established native consequence and persistence, not independent-model experience. Against the same berth closure, one Towns charter obtained four moved lots with 20 credits left; the declined charter moved two with all 30 credits left. Both paths continued to month three. Run the actual independent roles through two committed months; inspect their choices and consequences rather than count event prose, then continue to six if informative. If blocked, record the precise boundary and preserve evidence; the separate free-form probe need not wait. This experiment implements neither a general wildcard pool nor a full economy.

@@ -18,6 +18,7 @@ from strategic.runtime import (
 )
 from strategic.runtime.communications import text_field
 from strategic.runtime import ferry_process, faction_dynamics as afd, role_doctrine as doctrine
+from strategic.runtime import strategic_occurrence as occurrence
 from age_runtime.interfaces.model_transport import InvalidModelContent
 
 
@@ -83,6 +84,10 @@ class RoleHistory:
             self.identity["role_doctrine"] = treatment
         if nonterminal_refusal:
             self.identity["refusal_policy"] = cycle.REFUSAL_POLICY
+        if ferry_process.occurrence_enabled(scenario):
+            if not pilot_support:
+                raise ValueError("IC.1 requires journaled pilot support")
+            self.identity["occurrence_policy"] = ferry_process.OCCURRENCE_POLICY
 
     @contextmanager
     def _tx(self):
@@ -162,10 +167,43 @@ class RoleHistory:
         return {"id": exchange, "role": role, "actor": actor or None,
                 "prompt": prompt, "digest": digest}
 
+    def prepare_occurrence(self, round_id):
+        """One independent referee call before any actual actor decisions."""
+        round_id = text_field(round_id, 128)
+        with self._tx() as db:
+            state, _ = self._current(db)
+            packet = occurrence.packet(self.scenario, state)
+            rows = db.execute("SELECT * FROM rounds WHERE minute=?", (state["minute"],)).fetchall()
+            if rows:
+                if len(rows) != 1 or rows[0]["id"] != round_id or rows[0]["status"] != "open" or _decode(rows[0]["window"]) != packet:
+                    raise ValueError("independent occurrence requires the first fresh boundary exchange")
+            else:
+                db.execute("""INSERT INTO rounds(id,window,revision,minute,status)
+                    VALUES (?,?,?,?,'open')""",
+                    (round_id, _encode(packet), packet["revision"], state["minute"]))
+            return self._prepare(db, round_id, "occurrence", "", packet,
+                                 occurrence.prompt(packet, high_volatility=self.high_volatility))
+
+    def stage_occurrence(self, round_id, confirmation_id):
+        with self._tx() as db:
+            state, _ = self._current(db)
+            row = self._round(db, round_id, state)
+            current = _decode(row["window"])
+            response = self._accepted(db, round_id, "occurrence", [""])[""]
+            event = {"kind": "occurrence", "packet": current, "response": response,
+                     "confirmation_id": confirmation_id}
+            candidate, receipt, _, _ = cycle._resolve_round(self.scenario, state, event)
+            return self._stage(db, state, candidate, "round", receipt, round_id=round_id, row=event)
+
     def open_round(self, round_id, actors):
         round_id = text_field(round_id, 128)
         with self._tx() as db:
             state, _ = self._current(db)
+            if ferry_process.occurrence_enabled(self.scenario) and state["turn"]:
+                if (not ferry_process.occurrence_record(state) or not db.execute(
+                        "SELECT 1 FROM rounds WHERE minute=? AND status='occurrence'",
+                        (state["minute"],)).fetchone()):
+                    raise ValueError("settle reviewed independent occurrence before actor decisions")
             window = fd.open_window(self.scenario, state, actors)
             old = db.execute("SELECT * FROM rounds WHERE id=?", (round_id,)).fetchone()
             if old:
@@ -446,6 +484,10 @@ class RoleHistory:
                     normalized = settlement.validate_consent(packet, response)
                 elif row["phase"] == "staff":
                     normalized = support.validate_staff(response)
+                elif row["phase"] == "occurrence":
+                    if packet != occurrence.packet(self.scenario, state):
+                        raise ValueError("stale independent occurrence delivery")
+                    normalized = occurrence.validate(self.scenario, packet, response)
                 elif row["phase"] == "draft":
                     normalized = support.validate_draft(response)
                 else:
@@ -573,7 +615,7 @@ class RoleHistory:
         runner.verify_checkpoint(self.scenario, opening)
         if db.execute("SELECT 1 FROM rounds WHERE status='open'").fetchone():
             raise ValueError("settle open round before advance")
-        rows = db.execute("""SELECT * FROM rounds WHERE minute=? AND status IN ('admitted','declined')
+        rows = db.execute("""SELECT * FROM rounds WHERE minute=? AND status IN ('admitted','declined','occurrence')
             ORDER BY seq""", (state["minute"],)).fetchall()
         if not rows or rows[0]["revision"] != runner.digest(opening):
             raise ValueError("advance requires journaled month opening and resolved rounds")
@@ -582,7 +624,9 @@ class RoleHistory:
             event = _decode(row["row"])
             declined = event["kind"] in ("declined_unilateral", "declined_settlement")
             if (declined != (row["status"] == "declined")
-                    or (declined and not self.nonterminal_refusal)):
+                    or (declined and not self.nonterminal_refusal)
+                    or ((event["kind"] == "occurrence") != (row["status"] == "occurrence"))
+                    or (event["kind"] == "occurrence" and not ferry_process.occurrence_enabled(self.scenario))):
                 raise ValueError("journaled refusal disposition or policy mismatch")
             result.append(event)
         return result
@@ -637,7 +681,9 @@ class RoleHistory:
         receipt = pending["receipt"]
         status = "admitted"
         if pending["kind"] == "round":
-            status = ("declined" if pending["row"]["kind"].startswith("declined_") else "admitted")
+            kind = pending["row"]["kind"]
+            status = ("occurrence" if kind == "occurrence" else
+                      "declined" if kind.startswith("declined_") else "admitted")
             db.execute("""UPDATE rounds SET status=?, row=?, receipt=? WHERE id=?""",
                        (status, _encode(pending["row"]), _encode(receipt), pending["round_id"]))
         db.execute("INSERT INTO transitions(kind,receipt) VALUES (?,?)",

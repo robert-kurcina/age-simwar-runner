@@ -15,7 +15,7 @@ from strategic.runtime.communications import text_field
 from strategic.runtime.observations import observe
 from strategic.runtime.inference_context import project
 from strategic.runtime.institutional_memory import reminder_index
-from strategic.runtime import ferry_process
+from strategic.runtime import ferry_process, strategic_occurrence as occurrence
 
 MAX_ROUNDS = 6
 MAX_EFFECTS = 8
@@ -95,7 +95,9 @@ def prepare(scenario, state, window, choices, exchange, proposal, actions):
     count = 0
     for actor, action in sorted(actions.items()):
         maintenance = isinstance(action, dict) and "maintenance" in action
-        fields = {"terms", "effects", "maintenance"} if maintenance else {"terms", "effects"}
+        charter = isinstance(action, dict) and "charter" in action
+        fields = {"terms", "effects"} | ({"maintenance"} if maintenance else set()) | (
+            {"charter"} if charter else set())
         if (reviewed["actors"][actor]["disposition"] != "proposed"
                 or not isinstance(action, dict)
                 or set(action) != fields):
@@ -104,6 +106,10 @@ def prepare(scenario, state, window, choices, exchange, proposal, actions):
             if action["maintenance"] is not True:
                 raise ValueError("maintenance requires explicit true allocation")
             ferry_process.require_maintenance(scenario, state, actor)
+        if charter:
+            if action["charter"] is not True:
+                raise ValueError("charter requires explicit true allocation")
+            ferry_process.require_charter(scenario, state, actor)
         terms = text_field(action["terms"], 360)
         effects = action["effects"]
         if not isinstance(effects, list):
@@ -120,7 +126,7 @@ def prepare(scenario, state, window, choices, exchange, proposal, actions):
             if not (is_detail or is_change):
                 raise ValueError("use an existing descriptive detail or change")
             ident = effect["id"]
-            if (not isinstance(ident, str) or ident.startswith((POLICY_PREFIX, REFUSAL_PREFIX))
+            if (not isinstance(ident, str) or ident.startswith((POLICY_PREFIX, REFUSAL_PREFIX, establishment.OCCURRENCE_PREFIX))
                     or ident in seen):
                 raise ValueError("duplicate or reserved effect identity")
             seen.add(ident)
@@ -128,7 +134,8 @@ def prepare(scenario, state, window, choices, exchange, proposal, actions):
             item["basis"] = text_field(item["basis"], 120)
             entries.append(item)
         normalized[actor] = {"terms": terms, "effects": entries,
-                             **({"maintenance": True} if maintenance else {})}
+                             **({"maintenance": True} if maintenance else {}),
+                             **({"charter": True} if charter else {})}
     body = {"revision": runner.digest(state), "review_id": reviewed["review_id"],
             "actions": normalized,
             "pending": sorted(a for a, row in reviewed["actors"].items()
@@ -163,6 +170,9 @@ def authorization_packets(scenario, state, window, choices, exchange, proposal,
         if action.get("maintenance"):
             body["crew_allocation"] = {"description": ferry_process.AUTHORIZATION,
                                        "interval_end_minute": state["minute"] + scenario["turn_minutes"]}
+        if action.get("charter"):
+            body["charter_allocation"] = {"description": ferry_process.CHARTER_AUTHORIZATION,
+                                          "interval_end_minute": state["minute"] + scenario["turn_minutes"]}
         packets[actor] = {"packet_id": runner.digest(body), **body}
     return packets
 
@@ -235,6 +245,8 @@ def confirm_round(scenario, state, window, choices, exchange, proposal,
     for actor, action in release["actions"].items():
         if action.get("maintenance"):
             candidate = ferry_process.append_maintenance(scenario, candidate, actor, confirmation_id)
+        if action.get("charter"):
+            candidate = ferry_process.append_charter(scenario, candidate, actor, confirmation_id)
         for effect in action["effects"]:
             item = deepcopy(effect)
             item["basis"] = "V4 " + confirmation_id + "; " + item["basis"]
@@ -351,6 +363,11 @@ def _speech_recipients(scenario, state, previous_count):
 
 def _resolve_round(scenario, state, row, *, include_speech=True):
     """Use only existing reviewed stage APIs, never arbitrary checkpoint input."""
+    if isinstance(row, dict) and row.get("kind") == "occurrence":
+        if set(row) != {"kind", "packet", "response", "confirmation_id"}:
+            raise ValueError("invalid private occurrence row")
+        result = occurrence.confirm(scenario, state, row["packet"], row["response"], row["confirmation_id"])
+        return result["checkpoint"], result["receipt"], set(), set()
     fields = {"kind", "window", "choices", "exchange", "proposal", "release",
               "approve", "responses", "confirmation_id"}
     if not isinstance(row, dict) or set(row) != fields:
@@ -386,6 +403,16 @@ def _resolve_round(scenario, state, row, *, include_speech=True):
     return candidate, result["receipt"], selected, pending
 
 
+def _valid_round_count(scenario, opening, rounds):
+    if not isinstance(rounds, list) or not rounds:
+        return False
+    required = ferry_process.occurrence_enabled(scenario) and opening["turn"] >= 1
+    positions = [i for i, row in enumerate(rounds) if isinstance(row, dict) and row.get("kind") == "occurrence"]
+    if positions != ([0] if required else []):
+        return False
+    return 1 <= len(rounds) - len(positions) <= MAX_ROUNDS
+
+
 def _replay_cycle(scenario, opening, rounds, required_actors):
     """Resolve only recorded rounds; keep speech separate from material pending decisions."""
     start = opening["minute"]
@@ -404,7 +431,7 @@ def _replay_cycle(scenario, opening, rounds, required_actors):
         previous_count = len(state["requests"])
         state, receipt, selected, new_pending = _resolve_round(
             scenario, state, row, include_speech=False)
-        ident = row["window"]["window_id"]
+        ident = row["packet"]["packet_id"] if row["kind"] == "occurrence" else row["window"]["window_id"]
         if ident in windows:
             raise ValueError("duplicate decision window in cycle")
         windows.add(ident)
@@ -433,7 +460,7 @@ def speech_review_candidates(scenario, opening, rounds, *, required_actors):
     fd._check(scenario, opening)
     if not ferry_process.enabled(scenario):
         raise ValueError("material speech review is limited to the H5 pilot")
-    if (not isinstance(rounds, list) or not 1 <= len(rounds) <= MAX_ROUNDS
+    if (not _valid_round_count(scenario, opening, rounds)
             or not isinstance(required_actors, list)
             or any(not isinstance(a, str) for a in required_actors)
             or sorted(required_actors) != sorted(scenario["actors"])):
@@ -479,7 +506,7 @@ def review_advance(scenario, opening, rounds, *, required_actors,
     This does not change runner.advance or certify arbitrary direct calls safe.
     """
     fd._check(scenario, opening)
-    if (not isinstance(rounds, list) or not 1 <= len(rounds) <= MAX_ROUNDS
+    if (not _valid_round_count(scenario, opening, rounds)
             or not isinstance(required_actors, list)
             or any(not isinstance(a, str) or a not in scenario["actors"] for a in required_actors)
             or len(set(required_actors)) != len(required_actors)

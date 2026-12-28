@@ -614,6 +614,287 @@ class StrategicAgentPilotTests(unittest.TestCase):
             self.assertFalse(state["ferry_results"])
             self.assertFalse(any(r["origin"] == "ferry_maintenance" for r in state["requests"]))
 
+    def test_ic1_actual_independent_occurrence_charter_cost_and_expiry(self):
+        """Three real native intervals, synthetic isolated role responses only."""
+        import sqlite3
+        from strategic.runtime import (ferry_process as ferry, faction_dynamics as afd,
+                                       pilot_support as support, strategic_cycle as cycle,
+                                       strategic_occurrence as occurrence, role_doctrine as doctrine)
+        from strategic.runtime.observations import observe
+        report = "The navigation office closed the auxiliary berth for a month-long inspection."
+        secret = "Private contractor inquiry and confidential survey findings."
+        speech = "The auxiliary berth closure warrants alternative inland routing; discuss access."
+        event = {"label": "Auxiliary berth inspection", "truth": secret, "report": report,
+                 "audience": ["towns", "maris"], "basis": "Independent navigation office inspection.",
+                 "capacity_delta": -3, "charter_offer": True}
+        outcomes = {}
+        for accept in (True, False):
+            with self.subTest(accept=accept), TemporaryDirectory() as directory:
+                output = Path(directory) / "private"
+                occurrence_calls, authorizations, milestones = [], [], []
+                current_minute = [0]
+                round_actors = []
+                staff_count = [0]
+
+                def parse(prompt):
+                    return json.loads(prompt.split(support.RECALL_MARKER, 1)[0].split(
+                        cycle.REFUSAL_MARKER, 1)[0].split(afd.MARKER, 1)[0].split(
+                        "\nActor-local staff advice", 1)[0].splitlines()[-1])
+
+                def infer(prompt, model, base, timeout, *, max_tokens):
+                    if prompt.startswith("Act as independent Strategic world GM"):
+                        packet = parse(prompt)
+                        self.assertIn(doctrine.GM_EXTREME, prompt)
+                        self.assertNotIn("choices", packet)
+                        self.assertNotIn("weather", packet.get("ferry_process", {}))
+                        self.assertNotIn(json.dumps(list(ferry.WEATHER)), prompt)
+                        occurrence_calls.append(packet["minute"])
+                        if packet["minute"] == 86400:
+                            self.assertEqual(packet["prior_occurrences"][0]["truth"], secret)
+                        return {"packet_id": packet["packet_id"],
+                                "occurrence": event if packet["minute"] == 43200 else None}
+                    if prompt.startswith("Return exactly one JSON object with key briefing"):
+                        staff_count[0] += 1
+                        self.assertNotIn(secret, prompt)
+                        self.assertNotIn('"towns_treasury"', prompt)
+                        if staff_count[0] == 2:
+                            self.assertIn(report, prompt)
+                        return {"briefing": "Consider scoped dated reports and independent obligations."}
+                    if prompt.startswith("Act only as the named faction. Authorize"):
+                        packet = parse(prompt)
+                        self.assertEqual(packet["actor"], "towns")
+                        self.assertIn("charter_allocation", packet)
+                        self.assertIn("10", packet["charter_allocation"]["description"])
+                        self.assertIn(doctrine.NPC_RUTHLESS, prompt)
+                        self.assertNotIn(secret, prompt)
+                        authorizations.append(packet["packet_id"])
+                        return {"packet_id": packet["packet_id"], "approved": accept,
+                                "reason": "Own credit expenditure reviewed." if accept else "Preserve own reserve."}
+                    if prompt.startswith("Act only as the named faction"):
+                        packet = parse(prompt)
+                        actor, view = packet["actor"], packet["observation"]
+                        minute = view["minute"]
+                        self.assertNotIn(secret, prompt)
+                        if actor != "towns":
+                            self.assertNotIn('"towns_treasury"', prompt)
+                            self.assertNotIn("Spend 10 of the Towns", prompt)
+                        response = {"packet_id": packet["packet_id"], "intent": None,
+                                    "limits": [], "messages": []}
+                        if minute == 43200 and actor == "towns":
+                            self.assertIn(report, prompt)
+                            self.assertIn(ferry.CHARTER, view["available_requests"])
+                            self.assertTrue(view["ferry_service"]["charter_affordable"])
+                            response["intent"] = "Purchase the independent charter for 10 own credits this interval."
+                        elif minute == 43200 and actor == "maris":
+                            self.assertIn(report, prompt)
+                            response["messages"] = [{"recipients": ["ridge"], "claim": speech}]
+                        elif minute == 86400 and actor == "towns":
+                            self.assertNotIn(ferry.CHARTER, view["available_requests"])
+                            self.assertIsNone(view["ferry_service"]["charter_offer"])
+                            self.assertEqual(view["values"][ferry.TREASURY], 20 if accept else 30)
+                        if actor != "maris":
+                            response["policy_response"] = {"disposition": "adapt" if response["intent"] else "decline",
+                                "reason": "Act on currently observed own means."}
+                        return response
+                    if prompt.startswith("Act as trusted Strategic GM. Draft"):
+                        packet = parse(prompt)["exchange"]
+                        if packet["minute"] == 43200 and "towns" in packet["choices"]:
+                            self.assertIn('"charter":true', prompt)
+                            return {"kind": "unilateral", "actions": {"towns": {
+                                "terms": "Spend 10 own credits for up to two additional slots; no guaranteed crossing.",
+                                "effects": [], "charter": True}}}
+                        return {"kind": "unilateral", "actions": {}}
+                    packet = parse(prompt)
+                    current_minute[0] = packet["minute"]
+                    round_actors.append((packet["minute"], sorted(packet["choices"])))
+                    if packet["minute"] == 43200 and "towns" in packet["choices"]:
+                        self.assertIn(secret, prompt)
+                        self.assertIn("charter_available", prompt)
+                    return {"exchange_id": packet["exchange_id"], "interactions": [],
+                            "actors": {a: {"disposition": "proposed" if c["intent"] else
+                                           ("communication_only" if c["messages"] else "restraint"),
+                                           "assessment": "Review actual means and material exposure.",
+                                           "proposed_terms": "Purchase own external charter." if c["intent"] else None,
+                                           "evidence": ["intent:" + a] if c["intent"] else []}
+                                       for a, c in packet["choices"].items()}}
+
+                def operator(label):
+                    if label.startswith("Advance review"):
+                        if current_minute[0] == 43200 and "towns" in round_actors[-1][1]:
+                            return "round"
+                        return "advance"
+                    if label.startswith("Actors needing a fresh decision"):
+                        return '["ridge"]'
+                    if label.startswith("Ordinary unconsidered speech"):
+                        return "[]"
+                    return self.h51_operator()(label)
+
+                with patch.object(pilot, "complete_json", side_effect=infer):
+                    result = pilot.run("mock", output, months=3, source_revision="test",
+                                       persistence=True, ferry_arm="H5-E", material_speech_review=True,
+                                       faction_dynamics=True, high_volatility=True, ruthless_npcs=True,
+                                       nonterminal_refusal=True, independent_occurrences=True,
+                                       input_fn=operator, display=milestones.append)
+                self.assertEqual(result["completed_months"], 3)
+                self.assertEqual(result["reviewed_occurrence_boundaries"], 2)
+                self.assertEqual(result["admitted_occurrences"], 1)
+                self.assertEqual(result["resolved_declined_rounds"], int(not accept))
+                self.assertEqual(occurrence_calls, [43200, 86400])
+                self.assertEqual(len(authorizations), 1)
+                s0 = pilot.read_json(output / "scenario.json")
+                state = pilot.read_json(output / "month-03.json")
+                month2 = pilot.read_json(output / "month-02.json")
+                opening = pilot.read_json(output / "month-01.json")
+                staged = pilot.read_json(output / "month-02-occurrence-detached.json")
+                runner.verify_checkpoint(s0, state)
+                self.assertEqual(staged["minute"], opening["minute"])
+                self.assertEqual(staged["values"], opening["values"])
+                self.assertEqual(staged["ledger"], opening["ledger"])
+                self.assertTrue(ferry.charter_available(s0, staged))
+                with self.assertRaises(ValueError):
+                    runner.submit_request(s0, staged, "towns", {"action": ferry.CHARTER})
+                with self.assertRaises(ValueError):
+                    ferry.append_charter(s0, staged, "maris", "a" * 64)
+                self.assertEqual(month2["ferry_results"][1]["external_capacity_delta"], -3)
+                self.assertEqual(month2["ferry_results"][1]["charter"], accept)
+                self.assertEqual(month2["ferry_results"][1]["charter_cost"], 10 if accept else 0)
+                self.assertEqual(state["ferry_results"][2]["external_capacity_delta"], 0)
+                self.assertFalse(state["ferry_results"][2]["charter"])
+                self.assertEqual(state["values"][ferry.TREASURY], 20 if accept else 30)
+                debits = [r for r in state["ledger"] if r["key"] == ferry.TREASURY]
+                self.assertEqual([r["delta"] for r in debits], [-10] if accept else [])
+                self.assertEqual(month2["ferry_results"][1]["moved"], 4 if accept else 2)
+                self.assertTrue(any(r.get("communication", {}).get("claim") == speech for r in state["requests"]))
+                for actor in s0["actors"]:
+                    view = observe(s0, staged, actor)
+                    self.assertNotIn(secret, json.dumps(view))
+                    self.assertEqual(report in json.dumps(view), actor in ("maris", "towns"))
+                    self.assertEqual(ferry.TREASURY in view["values"], actor == "towns")
+                with sqlite3.connect(output / "roles.sqlite") as db:
+                    data = db.execute("SELECT status,row FROM rounds WHERE minute=43200 ORDER BY seq").fetchall()
+                    self.assertEqual(data[0][0], "occurrence")
+                    self.assertEqual(data[1][0], "admitted" if accept else "declined")
+                    rows = [json.loads(row) for _, row in data]
+                    self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+                review = cycle.review_advance(s0, opening, rows, required_actors=sorted(s0["actors"]),
+                                              response_windows=[], basis="Reviewed.", deferred_speech=[])
+                replay = cycle.confirm_advance(s0, opening, rows, required_actors=sorted(s0["actors"]),
+                                                response_windows=[], basis="Reviewed.", deferred_speech=[],
+                                                advance_id=review["advance_id"])
+                self.assertEqual(replay["checkpoint"], month2)
+                for wrong in (rows[1:], [rows[0], *rows], [rows[1], rows[0], *rows[2:]]):
+                    with self.assertRaises(ValueError):
+                        cycle.review_advance(s0, opening, wrong, required_actors=sorted(s0["actors"]),
+                                             response_windows=[], basis="Reviewed.", deferred_speech=[])
+                outcomes[accept] = (month2["values"][ferry.Q], month2["values"][ferry.TREASURY])
+        self.assertEqual(outcomes, {True: (4, 20), False: (6, 30)})
+
+    def test_ic1_invalid_or_uncertain_occurrence_stops_before_fresh_choices(self):
+        import sqlite3
+        from strategic.runtime import ferry_process as ferry
+        for fault in ("invalid", "timeout"):
+            with self.subTest(fault=fault), TemporaryDirectory() as directory:
+                output = Path(directory) / "private"
+                ordinary = self.h51_transport(False)
+                def infer(prompt, model, base, timeout, *, max_tokens):
+                    if prompt.startswith("Act as independent Strategic world GM"):
+                        if fault == "timeout":
+                            raise TimeoutError("uncertain occurrence delivery")
+                        return {"packet_id": "wrong", "occurrence": None}
+                    return ordinary(prompt, model, base, timeout, max_tokens=max_tokens)
+                def answer(label):
+                    if label.startswith("Ordinary unconsidered speech"):
+                        return "[]"
+                    return self.h51_operator()(label)
+                with patch.object(pilot, "complete_json", side_effect=infer):
+                    with self.assertRaises(TimeoutError if fault == "timeout" else ValueError):
+                        pilot.run("mock", output, months=2, source_revision="test", persistence=True,
+                                  ferry_arm="H5-E", material_speech_review=True, nonterminal_refusal=True,
+                                  independent_occurrences=True, input_fn=answer, display=lambda _: None)
+                result = pilot.read_json(output / "result.json")
+                self.assertEqual(result["completed_months"], 1)
+                self.assertEqual(result["reviewed_occurrence_boundaries"], 0)
+                self.assertEqual(result["admitted_occurrences"], 0)
+                state = pilot.read_json(output / "working-checkpoint.json")
+                self.assertEqual(state, pilot.read_json(output / "month-01.json"))
+                self.assertFalse(any(r["origin"] == ferry.OCCURRENCE for r in state["requests"]))
+                with sqlite3.connect(output / "roles.sqlite") as db:
+                    self.assertEqual(db.execute("SELECT phase FROM exchanges e JOIN rounds r "
+                        "ON e.round_id=r.id WHERE r.minute=43200").fetchall(), [("occurrence",)])
+
+    def test_ic1_occurrence_scope_authority_and_interrupted_save(self):
+        from copy import deepcopy
+        from strategic.runtime import ferry_process as ferry, strategic_occurrence as occurrence
+        from strategic.runtime.role_history import RoleHistory
+        from strategic.runtime.observations import observe
+        root = pilot.ROOT / "strategic/scenarios/qualification"
+        base, initial = pilot.read_json(root / pilot.SCENARIO), pilot.read_json(root / pilot.OPENING)
+        s = ferry.derive(base, "H5-E", independent_occurrences=True)
+        a = runner.initialize(s)
+        for record in (initial, ferry.opening_extension(initial, s)):
+            a = runner.establish_context(s, a, runner.digest(a), record)
+        with self.assertRaises(ValueError):
+            occurrence.packet(s, a)
+        a = runner.advance(s, a)
+        with self.assertRaises(ValueError):
+            runner.advance(s, a)
+        packet = occurrence.packet(s, a)
+        event = {"label": "Independent news", "truth": "Confidential private occurrence.",
+                 "report": None, "audience": [], "basis": "Not yet known to any institution.",
+                 "capacity_delta": 0, "charter_offer": False}
+        response = {"packet_id": packet["packet_id"], "occurrence": event}
+        for invalid in ({**event, "capacity_delta": 1}, {**event, "charter_offer": True},
+                        {**event, "capacity_delta": True}, {**event, "audience": ["unknown"]},
+                        {**event, "report": "Leaked secret."}):
+            with self.assertRaises(ValueError):
+                occurrence.review(s, a, packet, {"packet_id": packet["packet_id"], "occurrence": invalid})
+        with TemporaryDirectory() as directory:
+            p = Path(directory)
+            runner.save(p / "checkpoint.json", a)
+            opts = dict(source_revision="test", session_id="ic1", player_actor="maris", pilot_support=True,
+                        nonterminal_refusal=True, high_volatility=True)
+            j = RoleHistory(s, p / "checkpoint.json", p / "roles.sqlite", **opts)
+            j.create()
+            with self.assertRaisesRegex(ValueError, "before actor decisions"):
+                j.open_round("premature", ["ridge"])
+            handle = j.prepare_occurrence("world")
+            self.assertEqual(handle, j.prepare_occurrence("world"))
+            with self.assertRaises(ValueError):
+                j.prepare_occurrence("duplicate")
+            j.request(handle, lambda _: response)
+            receipt = occurrence.review(s, a, packet, response)
+            with self.assertRaises(ValueError):
+                j.stage_occurrence("world", "wrong")
+            j.stage_occurrence("world", receipt["confirmation_id"])
+            self.assertEqual(j.reconcile(), "pending")
+            candidate = j.pending_candidate()
+            self.assertEqual(candidate["values"], a["values"])
+            with self.assertRaises(ValueError):
+                runner.establish_context(s, candidate, runner.digest(candidate), {"details": [{
+                    "id": "inc:world_occurrence_fake", "kind": "setting_detail", "label": "Forged",
+                    "description": "Not an occurrence.", "audience": ["maris"], "basis": "Forged."}]})
+            for actor in s["actors"]:
+                self.assertNotIn(event["truth"], json.dumps(observe(s, candidate, actor)))
+            runner.save(p / "checkpoint.json", candidate)
+            j = RoleHistory(s, p / "checkpoint.json", p / "roles.sqlite", **opts)
+            self.assertEqual(j.reconcile(), "occurrence")
+            self.assertEqual(j.reconcile(), "settled")
+            with self.assertRaises(ValueError):
+                j.prepare_occurrence("again")
+            with self.assertRaises(ValueError):
+                runner.submit_request(s, candidate, "towns", {"action": ferry.CHARTER})
+            with self.assertRaises(ValueError):
+                ferry.append_charter(s, candidate, "towns", "a" * 64)
+            altered = deepcopy(candidate)
+            altered["requests"][-1]["occurrence"]["truth"] = "Altered fact."
+            with self.assertRaises(ValueError):
+                runner.verify_checkpoint(s, altered)
+            backup = j.backup(p / "pair")
+            fork = j.fork(backup, p / "fork.json", p / "fork.sqlite", session_id="fork")
+            self.assertEqual(fork.identity["occurrence_policy"], ferry.OCCURRENCE_POLICY)
+            h = fork.open_round("first-real-choice", ["ridge"])["ridge"]
+            self.assertNotIn(event["truth"], h["prompt"])
+
     def test_nr1_refused_maintenance_advances_without_allocation(self):
         import sqlite3
         from strategic.runtime import strategic_cycle as cycle
@@ -1475,7 +1756,8 @@ class StrategicAgentPilotTests(unittest.TestCase):
             p = Path(directory) / "output"
             for options in ({"high_volatility": True}, {"ruthless_npcs": True},
                             {"high_volatility": "yes"}, {"nonterminal_refusal": True},
-                            {"nonterminal_refusal": "yes"},
+                            {"nonterminal_refusal": "yes"}, {"independent_occurrences": True},
+                            {"independent_occurrences": "yes"},
                             {"ruthless_npcs": True, "persistence": True, "ferry_arm": "H5-E",
                              "material_speech_review": True}):
                 with self.subTest(options=options), self.assertRaises(ValueError):

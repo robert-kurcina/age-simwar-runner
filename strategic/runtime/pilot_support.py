@@ -183,6 +183,14 @@ def draft_prompt(exchange, reviewed, *, high_volatility=False):
                       "Surface unsupported material process changes "
                       "for review rather than claiming them through prose. "
                       if "ferry:current" in exchange["evidence_index"] else "")
+    ferry_current = exchange["evidence_index"].get("ferry:current", {}).get("record", {})
+    if ferry_current.get("occurrence_policy") == ferry_process.OCCURRENCE_POLICY:
+        ferry_guidance += ("Only when charter_available is true and Towns actually intends to "
+                           "purchase the offered external charter this interval, use the additional "
+                           "Towns unilateral action JSON field \"charter\":true. Terms must convey "
+                           "10 credits own expense and up to two additional slots, not guaranteed crossings. "
+                           "No other actor can authorize it, no generic stock writes or inferred financing. "
+                           "An independent occurrence has already been reviewed; do not invent another one here. ")
     direction = (doctrine.GM_EXTREME + "Translate actual submitted intentions into consequential, "
                  "feasible exact terms and reviewed effects. Do not reduce a feasible action to "
                  "mere speech or invent an action, consent or new occurrence through this draft. "

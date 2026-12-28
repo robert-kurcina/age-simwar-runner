@@ -328,6 +328,9 @@ def _append_decision(s, state, actor_id, decision_id, intent, action, negotiatio
 
 
 def _append_request(s, state, actor_id, proposal):
+    if (ferry_process.occurrence_enabled(s) and isinstance(proposal, dict)
+            and proposal.get("action") == ferry_process.CHARTER):
+        raise ValueError("charter requires exact independent cycle authorization")
     record = register_request(s, state, actor_id, proposal)
     result = copy.deepcopy(state)
     record["sequence"] = len(result["requests"]) + 1
@@ -514,6 +517,10 @@ def verify_checkpoint(s, state):
                 expected = event_generator.append(s, expected, record["development"])
             elif record.get("origin") == "strategic_establishment":
                 expected = establishment.append(s, expected, record["establishment"])
+            elif record.get("origin") == ferry_process.OCCURRENCE:
+                expected = ferry_process.append_occurrence(s, expected, record["occurrence"], record["receipt"], record["packet_id"])
+            elif record.get("origin") == ferry_process.CHARTER:
+                expected = ferry_process.append_charter(s, expected, record["actor"], record["receipt"])
             elif record.get("origin") == ferry_process.RECORD:
                 expected = ferry_process.append_maintenance(s, expected, record["actor"], record["receipt"])
             elif record.get("origin") == ferry_process.MANUAL:
