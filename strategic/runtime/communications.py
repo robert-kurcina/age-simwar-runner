@@ -1,6 +1,9 @@
 """Material faction statements. Speech is not evidence of objective truth."""
 from copy import deepcopy
 
+# Native speech only; proposition and intention text retain their own limits.
+MAX_CLAIM = 800
+
 
 def text_field(value, limit):
     if not isinstance(value, str) or not value.strip() or len(value) > limit or any(ord(c) < 32 for c in value):
@@ -54,7 +57,7 @@ def append(s, state, actor, command):
     if cid == "authored_access" or (cid.startswith("report:") and any(
             "report_binding" in item for item in s.get("communication_propositions", {}).values())):
         raise ValueError("reserved communication ID")
-    claim = text_field(command["claim"], 400)
+    claim = text_field(command["claim"], MAX_CLAIM)
     recipients = command["recipients"]
     if not isinstance(recipients, list) or not recipients or any(not isinstance(x, str) or x == actor or x not in s["actors"] for x in recipients) or len(set(recipients)) != len(recipients):
         raise ValueError("invalid recipients")
