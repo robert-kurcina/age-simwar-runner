@@ -164,6 +164,8 @@ def observe(s, state, actor_id):
                  "delay": p["delay"], "complications": p["complications"]}
                 for p in s.get("economy_projects", []) if p["participant"] == actor_id]
     requests = available_requests(s, actor_id, state) if state["minute"] < s["end_minute"] else {}
+    if ferry_process.occurrence_enabled(s) and not ferry_process.charter_available(s, state):
+        requests.pop(ferry_process.CHARTER, None)
     pacing = {}
     if "game_length" in s and actor_id not in s.get("model_factions", []):
         from strategic.runtime.runner import GAME_LENGTHS
@@ -292,7 +294,7 @@ def observe(s, state, actor_id):
         "values": values,
         "reports": reports,
         "own_requests": [{k: deepcopy(v) for k, v in r.items() if k != "sequence"}
-                         for r in state["requests"] if r["actor"] == actor_id and r.get("origin") not in ("communication", "assessment", "diplomatic_record", ferry_process.RECORD)],
+                         for r in state["requests"] if r["actor"] == actor_id and r.get("origin") not in ("communication", "assessment", "diplomatic_record", ferry_process.RECORD, ferry_process.CHARTER)],
         "available_requests": requests,
         "objectives": observed_objectives
     }

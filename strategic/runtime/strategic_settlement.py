@@ -9,7 +9,7 @@ import re
 
 from strategic.runtime import runner, strategic_interaction as gm
 from strategic.runtime.communications import text_field
-from strategic.runtime.establishment import entities, REFUSAL_PREFIX
+from strategic.runtime.establishment import entities, REFUSAL_PREFIX, OCCURRENCE_PREFIX
 from strategic.runtime.observations import observe
 from strategic.runtime.inference_context import project
 
@@ -37,7 +37,7 @@ def prepare(scenario, state, window, choices, exchange, proposal, offer):
     ident = offer["id"]
     if (not isinstance(ident, str)
             or not re.fullmatch(r"inc:[a-z][a-z0-9_]{0,63}", ident)
-            or ident.startswith(REFUSAL_PREFIX)
+            or ident.startswith((REFUSAL_PREFIX, OCCURRENCE_PREFIX))
             or ident in entities(state)):
         raise ValueError("invalid or already established settlement identity")
     initiator = offer["initiator"]

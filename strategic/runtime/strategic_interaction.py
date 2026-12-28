@@ -116,6 +116,13 @@ def prompt(packet, *, high_volatility=False):
                      "arrivals or obstruction beyond the supported maintenance allocation, identify "
                      "the missing authority for review; do not pretend descriptive prose changed the "
                      "process, fabricate fulfillment or force the player into a reference trajectory.\n")
+    if packet["evidence_index"].get("ferry:current", {}).get("record", {}).get(
+            "occurrence_policy") == ferry_process.OCCURRENCE_POLICY:
+        guidance += ("An IC.1 external occurrence is an independent admitted boundary fact; "
+                     "distinguish its private truth from actor-visible reports. Towns can independently "
+                     "commit its own available credits for the offered charter, only if currently available; "
+                     "review actual submitted intent and cost/benefit. Never claim expenditure or new "
+                     "capacity before exact authorization and native fulfillment. ")
     if "contextual_direction" in packet:
         guidance += strategic_attention.delivery_guidance(high_volatility) + "\n"
     guidance += (
