@@ -122,7 +122,7 @@ class FactionDeliberationTests(unittest.TestCase):
             (self.choice(packet, "Intent", ["a"] * (fd.MAX_LIMITS + 1)), "limits: expected list"),
             (self.choice(packet, "Intent", ["bad\x00control"]), r"limits\[0\]: disallowed control character"),
             (self.choice(packet, "Intent", [" "]), r"limits\[0\]: expected nonempty text"),
-            (self.choice(packet, "Intent", messages=[{"recipients": ["maris"], "claim": "x" * 401}]), r"messages\[0\]\.claim: 401 characters exceeds 400"),
+            (self.choice(packet, "Intent", messages=[{"recipients": ["maris"], "claim": "x" * 801}]), r"messages\[0\]\.claim: 801 characters exceeds 800"),
             (self.choice(packet, "Intent", messages=[{"recipients": ["maris"], "claim": "PRIVATE\nMARKER"}]), r"messages\[0\]\.claim: invalid native communication text"),
             (self.choice(packet, "Intent", messages=[{"recipients": ["maris", "maris"], "claim": "Offer"}]), r"messages\[0\]\.recipients"),
             ({**self.choice(packet), "packet_id": "stale"}, "packet_id: mismatched faction packet"),
@@ -134,6 +134,25 @@ class FactionDeliberationTests(unittest.TestCase):
             self.assertNotIn("PRIVATE", str(caught.exception))
         valid = self.choice(packet, "Intent", messages=[{"recipients": ["maris"], "claim": "x" * 400}])
         self.assertEqual(fd.validate_choice(packet, valid), valid)
+
+    def test_shared_speech_budget_and_native_claim_stage(self):
+        packet = fd.actor_packet(self.s, self.state, "ridge")
+        msg = lambda n: {"recipients": ["maris"], "claim": "x" * n}
+        valid = self.choice(packet, "Consider an offer.", messages=[msg(427), msg(800), msg(373)])
+        self.assertEqual(fd.validate_choice(packet, valid), valid)
+        invalid = self.choice(packet, "Consider an offer.", messages=[msg(800), msg(800), msg(1)])
+        with self.assertRaisesRegex(fd.ChoiceValidationError, "1601 characters exceeds shared budget 1600"):
+            fd.validate_choice(packet, invalid)
+        w = fd.open_window(self.s, self.state, ["ridge"])
+        r = {"ridge": valid}
+        exchange = fd.gm_exchange(self.s, self.state, w, r)
+        candidate = fd.stage_communications(self.s, self.state, w, r, exchange["review_id"])
+        messages = [x["communication"]["claim"] for x in candidate["requests"] if x["origin"] == "communication"]
+        self.assertEqual(messages, [m["claim"] for m in valid["messages"]])
+        runner.verify_checkpoint(self.s, candidate)
+        with self.assertRaises(ValueError):
+            runner.communicate(self.s, self.state, "ridge", runner.digest(self.state),
+                               {"id": "oversize", **msg(801)})
 
     def test_native_speech_stage_does_not_commit_private_intent(self):
         w, r = self.batch()
