@@ -1,5 +1,7 @@
 # V4-P1e — independent faction pilot protocol
 
+**Current plan audit (after #970):** follow the [canonical #961–970 source audit and execution priorities](../strategic/PLAN.md#source-audit-and-execution-priorities--2026-12-28). The existing pilot does **not** yet deliver the High Volatility or AFD-R doctrine and stops an attempted session on negative authorization. Do not label current ordinary AFD.1 runs as extreme or silently override refusal; the planned narrow derivative distinguishes nonterminal valid refusal from invalid/uncertain delivery, preserves consent and supports actual consequential independent action. Combined extreme free-form gameplay is independent of these runtime changes; leave existing frozen H5/AFD.1 comparisons and flags intact.
+
 Baseline: #606 merged at 77b06ef680994b5a74873deb94614ef892dfdea2; Tests and Chat runtime bundle passed. This protocol qualifies feasibility of V4-D first, not proof of H4 causation or AAA experience. No inference endpoint is available in the chat execution container (loopback refused); run on a host with the explicit local model endpoint. No actual pilot is claimed by this PR.
 
 ## Precommitted parameters
