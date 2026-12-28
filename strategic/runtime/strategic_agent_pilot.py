@@ -18,7 +18,7 @@ from strategic.runtime.communications import text_field
 from strategic.runtime.role_history import RoleHistory
 from strategic.runtime.local_model import complete_json, endpoint
 from age_runtime.interfaces.model_transport import InvalidModelContent
-from strategic.runtime import ferry_process, faction_dynamics as afd
+from strategic.runtime import ferry_process, faction_dynamics as afd, role_doctrine as doctrine
 
 ROOT = Path(__file__).resolve().parents[2]
 SCENARIO = "strait-compact-s5a.json"
@@ -39,7 +39,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         source_revision, backend="local", input_fn=input, display=print,
         persistence=False, timeout_seconds=120, ferry_arm=None, ferry_d_source="operator",
         advisory_recovery=False, structured_draft=False, material_speech_review=False,
-        faction_dynamics=False):
+        faction_dynamics=False, high_volatility=False, ruthless_npcs=False):
     """Start a new pilot from the frozen opening; no resume of old S5b."""
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model identifier required")
@@ -60,6 +60,15 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     if (type(faction_dynamics) is not bool or
             (faction_dynamics and (ferry_arm != "H5-E" or not persistence or not material_speech_review))):
         raise ValueError("AFD requires persistent H5-E and explicit material speech review")
+    treatment = doctrine.identity(high_volatility, ruthless_npcs)
+    extreme = high_volatility or ruthless_npcs
+    if extreme and (ferry_arm != "H5-E" or not persistence or not material_speech_review):
+        raise ValueError("extreme role doctrine requires persistent H5-E and explicit material speech review")
+    if ruthless_npcs and not faction_dynamics:
+        raise ValueError("ruthless NPC doctrine requires AFD.1")
+    treatment_name = ("High Volatility + AFD-R" if high_volatility and ruthless_npcs else
+                      "High Volatility + AFD.1" if high_volatility and faction_dynamics else
+                      "High Volatility" if high_volatility else "AFD-R")
     if type(timeout_seconds) is not int or not 1 <= timeout_seconds <= 86400:
         raise ValueError("timeout must be 1 to 86400 seconds")
     source_revision = text_field(source_revision, 120)
@@ -203,7 +212,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         runner.save(output / "opening-extension.json", extension)
     runner.verify_checkpoint(scenario, state)
     all_actors = sorted(scenario["actors"])
-    log("configuration", arm="AFD.1" if faction_dynamics else ferry_arm or "V4-D", source_revision=source_revision,
+    log("configuration", arm=treatment_name if extreme else "AFD.1" if faction_dynamics else ferry_arm or "V4-D",
+        source_revision=source_revision,
         model=model, backend=backend, base=base if backend == "local" else None,
         temperature=0 if backend == "local" else None,
         timeout_seconds=timeout_seconds if backend == "local" else None,
@@ -214,6 +224,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         advisory_recovery=advisory_recovery, structured_draft=structured_draft,
         material_speech_review=material_speech_review,
         **({"faction_dynamics": afd.identity()} if faction_dynamics else {}),
+        **({"role_doctrine": treatment} if extreme else {}),
         months=months, actor_ids=all_actors, player=PLAYER,
         scenario_digest=runner.digest(scenario), opening_digest=runner.digest(initial),
         opening_revision=runner.digest(state), max_rounds=cycle.MAX_ROUNDS,
@@ -228,7 +239,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         runner.save(working, state)
         journal = RoleHistory(scenario, working, output / "roles.sqlite",
                               source_revision=source_revision, session_id=journal_session,
-                              player_actor=PLAYER, pilot_support=True, faction_dynamics=faction_dynamics)
+                              player_actor=PLAYER, pilot_support=True, faction_dynamics=faction_dynamics,
+                              high_volatility=high_volatility, ruthless_npcs=ruthless_npcs)
         journal.create()
         journal.backup(output / "month-00-pair")
     completed = 0
@@ -252,7 +264,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                     prompt = fd.actor_prompt(packet)
                     handle = handles.get(actor)
                     if actor == PLAYER:
-                        brief_input = support.staff_prompt(scenario, candidate, PLAYER)
+                        brief_input = support.staff_prompt(scenario, candidate, PLAYER,
+                                                           high_volatility=high_volatility)
                         staff_handle = journal.prepare_staff(round_id) if journal else None
                         brief = support.validate_staff(invoke(
                             "player_scoped_staff", brief_input, 2048, staff_handle))
@@ -286,7 +299,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                         packet, invoke("faction:" + actor, prompt, 2048, handle))
                 exchange = gm.exchange(scenario, candidate, window, choices,
                                        contextual_direction=True)
-                proposal = invoke("gm_interaction", gm.prompt(exchange), 4096,
+                proposal = invoke("gm_interaction", gm.prompt(exchange, high_volatility=high_volatility), 4096,
                                   journal.prepare_referee(round_id) if journal else None)
                 reviewed = gm.review(scenario, candidate, window, choices, exchange, proposal)
                 log("interaction_review", review=reviewed)
@@ -296,7 +309,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                 intervention_reason = None
                 recover_speech_only = False
                 try:
-                    draft = invoke("gm_release_draft", support.draft_prompt(exchange, reviewed), 4096,
+                    draft = invoke("gm_release_draft", support.draft_prompt(
+                        exchange, reviewed, high_volatility=high_volatility), 4096,
                                    journal.prepare_draft(round_id) if journal else None)
                 except InvalidModelContent as exc:
                     if not advisory_recovery or not any(c["messages"] for c in choices.values()):
@@ -484,6 +498,10 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         if faction_dynamics:
             result["classification"] = "experimental AFD.1 feasibility, not H5-D/E or causal/AAA qualification"
             result["faction_dynamics"] = afd.identity()
+        if extreme:
+            result["classification"] = ("experimental " + treatment_name +
+                                        " feasibility, not original H5/AFD.1 or causal/AAA qualification")
+            result["role_doctrine"] = treatment
         if ferry_arm == "H5-D" and ferry_d_source == "model":
             result["ferry_d_source"] = "model"
         if journal:
@@ -521,6 +539,10 @@ def main(argv=None):
                         help="Persistent H5 only: explicitly defer ordinary new speech to next decision boundary")
     parser.add_argument("--faction-dynamics", action="store_true",
                         help="Separate AFD.1 NPC policy treatment; requires persistent H5-E and material speech review")
+    parser.add_argument("--high-volatility", action="store_true",
+                        help="Opt-in extreme GM doctrine; persistent H5-E and material speech review")
+    parser.add_argument("--ruthless-npcs", action="store_true",
+                        help="Opt-in AFD-R NPC doctrine; requires --faction-dynamics")
     parser.add_argument("--timeout-seconds", type=int, default=120,
                         help="Local request timeout; default 120, relay unaffected")
     parser.add_argument("--source-revision", required=True, help="Record the actual checked-out revision")
@@ -531,7 +553,8 @@ def main(argv=None):
                  persistence=args.persistence, timeout_seconds=args.timeout_seconds,
                  ferry_arm=args.ferry_arm, ferry_d_source=args.ferry_d_source,
                  advisory_recovery=args.advisory_recovery, structured_draft=args.structured_draft,
-                 material_speech_review=args.material_speech_review, faction_dynamics=args.faction_dynamics)
+                 material_speech_review=args.material_speech_review, faction_dynamics=args.faction_dynamics,
+                 high_volatility=args.high_volatility, ruthless_npcs=args.ruthless_npcs)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "pilot_horizon" else 1
 

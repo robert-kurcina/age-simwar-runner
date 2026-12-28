@@ -8,7 +8,7 @@ from copy import deepcopy
 from strategic.runtime import faction_deliberation as fd, runner, strategic_attention
 from strategic.runtime.communications import text_field
 from strategic.runtime.strategic_direction import GM_DIRECTION
-from strategic.runtime import ferry_process
+from strategic.runtime import ferry_process, role_doctrine as doctrine
 
 MAX_INTERACTIONS = 8
 MAX_REFS = 6
@@ -85,8 +85,26 @@ def exchange(scenario, state, window, responses, *, contextual_direction=True):
     return {"exchange_id": runner.digest(body), **body}
 
 
-def prompt(packet):
-    guidance = GM_DIRECTION + GUIDANCE
+def delivery_exchange(packet, *, high_volatility=False):
+    """Render private advisory text without changing native exchange/evidence IDs."""
+    if not high_volatility or "contextual_direction" not in packet:
+        return packet
+    return {**packet, "contextual_direction": strategic_attention.delivery_projection(
+        packet["contextual_direction"], high_volatility=True)}
+
+
+def prompt(packet, *, high_volatility=False):
+    if type(high_volatility) is not bool:
+        raise ValueError("explicit boolean GM doctrine flag required")
+    direction, guidance = GM_DIRECTION, GUIDANCE
+    if high_volatility:
+        direction = doctrine.GM_EXTREME
+        guidance = doctrine.replace_clause(
+            guidance,
+            "Preserve quiet, cooperation, refusal and earned success; do not manufacture conflict. ",
+            "Actively resolve competing intentions into consequential outcomes; identify bold new "
+            "opportunities for prospective review. Never substitute an NPC or player decision. ")
+    guidance = direction + guidance
     if "ferry:current" in packet["evidence_index"]:
         guidance += ("The private ferry evidence includes causal world truth and current weather, "
                      "not universal faction knowledge. Review the actual scoped reports and service "
@@ -99,7 +117,7 @@ def prompt(packet):
                      "the missing authority for review; do not pretend descriptive prose changed the "
                      "process, fabricate fulfillment or force the player into a reference trajectory.\n")
     if "contextual_direction" in packet:
-        guidance += strategic_attention.GUIDANCE + "\n"
+        guidance += strategic_attention.delivery_guidance(high_volatility) + "\n"
     guidance += (
         "Include all these actor keys in actors: "
         + json.dumps(sorted(packet["choices"]))
@@ -121,7 +139,8 @@ def prompt(packet):
         "that cite no required actor or participant are invalid. "
         "Allowed evidence keys: " + json.dumps(sorted(packet["evidence_index"])) + "\n"
     )
-    return guidance + json.dumps(packet, ensure_ascii=False, sort_keys=True)
+    return guidance + json.dumps(delivery_exchange(packet, high_volatility=high_volatility),
+                                 ensure_ascii=False, sort_keys=True)
 
 
 def _references(packet, refs, *, field, required=False):

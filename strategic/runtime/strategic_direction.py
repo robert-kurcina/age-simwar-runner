@@ -1,6 +1,8 @@
 """Shared Strategic Direction Review guidance, not state or adjudication authority."""
 import json
 
+from strategic.runtime import role_doctrine as doctrine
+
 STAKES_DISCLOSURE = (
     "Stakes disclosure before commitment: make the decision's significance explicit in ordinary "
     "staff language. State what our faction stands to gain, lose or forgo, including the cost of "
@@ -119,7 +121,8 @@ def dilemma_guidance(enabled=False):
     return DILEMMA_DIRECTION if enabled else ""
 
 
-def state_only_staff_prompt(scenario, state, actor, *, initiative, occupied=(), dilemma_review=False):
+def state_only_staff_prompt(scenario, state, actor, *, initiative, occupied=(), dilemma_review=False,
+                            high_volatility=False):
     """Read-only experimental briefing input from a fresh native actor observation.
 
     The caller supplies current scheduling priority and occupied leads, not a GM deck
@@ -143,7 +146,19 @@ def state_only_staff_prompt(scenario, state, actor, *, initiative, occupied=(), 
             "available_management_leads": sorted(
                 {"negotiating", "operations"} - set(occupied)),
             "scope": "Actor-local observation; received claims are not objective truth."}
-    return (STAFF_DIRECTION + dilemma_guidance(dilemma_review) +
+    direction = STAFF_DIRECTION
+    if type(high_volatility) is not bool:
+        raise ValueError("explicit boolean GM doctrine flag required")
+    if high_volatility:
+        # Staff is still actor-local advice, not the source of new developments.
+        direction = doctrine.replace_clause(direction,
+            "Do not force a reversal, comeback, calamity or symmetric outcome. ",
+            "Lead with consequential new circumstances, urgent stakes and distinct feasible choices. ")
+        direction = doctrine.replace_clause(direction,
+            "Allow quiet progress, respite and earned closure. "
+            "Keep optional episode labels subordinate to chronology; no compulsory cliffhanger. ",
+            "Compress routine administration; report material changes, credible deadlines and earned outcomes. ")
+    return (direction + dilemma_guidance(dilemma_review) +
             "Compose a concise staff briefing: current situation, consequential new information "
             "and its basis, implications, and feasible options with costs and conditions. "
             "If orders_allowed is false, give an informational update only (terminal debrief "

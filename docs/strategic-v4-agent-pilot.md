@@ -1,6 +1,6 @@
 # V4-P1e — independent faction pilot protocol
 
-**Current plan audit (after #970):** follow the [canonical #961–970 source audit and execution priorities](../strategic/PLAN.md#source-audit-and-execution-priorities--2026-12-28). The existing pilot does **not** yet deliver the High Volatility or AFD-R doctrine and stops an attempted session on negative authorization. Do not label current ordinary AFD.1 runs as extreme or silently override refusal; the planned narrow derivative distinguishes nonterminal valid refusal from invalid/uncertain delivery, preserves consent and supports actual consequential independent action. Combined extreme free-form gameplay is independent of these runtime changes; leave existing frozen H5/AFD.1 comparisons and flags intact.
+**Current runtime checkpoint (RD.1):** follow the [canonical #961–970 audit and RD.1 checkpoint](../strategic/PLAN.md#rd1--extreme-doctrine-delivery-v4-p1p2-implementation-checkpoint). The pilot now delivers explicitly selected extreme GM and/or NPC doctrine, but still stops an attempted session on negative authorization. Do not label ordinary AFD.1 as extreme or silently override refusal. Combined extreme free-form gameplay remains independent of runtime corrections; preserve the original frozen H5 and AFD.1 comparisons.
 
 Baseline: #606 merged at 77b06ef680994b5a74873deb94614ef892dfdea2; Tests and Chat runtime bundle passed. This protocol qualifies feasibility of V4-D first, not proof of H4 causation or AAA experience. No inference endpoint is available in the chat execution container (loopback refused); run on a host with the explicit local model endpoint. No actual pilot is claimed by this PR.
 
@@ -196,3 +196,17 @@ python -m strategic.runtime.strategic_agent_pilot \
 ```
 
 For the supervised relay use `--backend chatgpt-relay` in both and preflight the same transport. AFD needs no additional model call. Only NPC choice prompts carry the private qualitative direction and the additional `policy_response` disposition/reason contract; agents must return actual independently produced JSON, not host-inserted fields. The role journal records each assessment and exact prompt in the existing private `advisory_events`/exchange tables (kind `afd:<actor>`); raw accepted output retains the disposition, while the native choice and GM review omit that metadata. Do not pass these records to the player, other factions, or printed ordinary gameplay. Compare actual priorities, concrete offers/decisions, adaptations/refusals, confirmed authorizations, and native outcomes at the second boundary. A directive is not an authorization; review feasibility, exact consent and material speech as before. Stop on invalid or uncertain results rather than substituting an NPC choice. A successful mock run does not establish the hypothesis. If both actual short arms reach meaningful decisions, review and extend using the same frozen policy in fresh six-month runs.
+
+
+### RD.1 extreme doctrine (separately labeled derivatives)
+
+On the persistent H5-E material-speech-review path, select `--high-volatility` for the GM treatment; select `--faction-dynamics --ruthless-npcs` for the AFD-R treatment. The combined exploratory arm selects all three flags. Keep all other policies, opening, model and backend fixed for isolated contrasts; keep original H5-D/E and AFD.1 flags unchanged for their controls. Example (for use once the planned nonterminal-refusal correction is available):
+
+```bash
+python -m strategic.runtime.strategic_agent_pilot \
+  --model "$MODEL" --backend local --source-revision "$(git rev-parse HEAD)" \
+  --persistence --ferry-arm H5-E --material-speech-review --advisory-recovery \
+  --faction-dynamics --high-volatility --ruthless-npcs --months 2 --output "$PRIVATE_EXTREME"
+```
+
+RD.1 changes actual GM review/draft/attention guidance and assertive staff delivery, plus NPC choice and exact-terms authorization direction; AFD.1 scores and native authority are unchanged. Journal and run records identify the opted-in doctrine; role scope is preserved across isolated calls and forks. Legitimate negative authorization remains a blocker to a long native experiment until the next correction, not permission to manufacture acceptance. This derivative does not yet establish independent GM-only developments or new native effects. Synthetic dispatch tests do not qualify gameplay.

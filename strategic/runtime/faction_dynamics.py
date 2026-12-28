@@ -9,7 +9,7 @@ The profile and each assessment are private audit material, never player data.
 """
 from copy import deepcopy
 
-from strategic.runtime import runner, ferry_process, faction_deliberation as fd
+from strategic.runtime import runner, ferry_process, faction_deliberation as fd, role_doctrine as doctrine
 from strategic.runtime.observations import observe
 
 VERSION = "AFD.1"
@@ -169,11 +169,13 @@ def assess(scenario, state, actor, *, player):
     return {**body, "assessment_id": runner.digest(body)}
 
 
-def render(assessment):
+def render(assessment, *, ruthless=False):
     """Return only the own-faction qualitative directive, never scores or IDs."""
     selected = next(c for c in assessment["candidates"] if c["id"] == assessment["selected"])
     basis = " ".join(assessment["qualitative_basis"])
-    return (MARKER + "Institutional desire: " + assessment["desire"] +
+    if type(ruthless) is not bool:
+        raise ValueError("explicit boolean NPC doctrine flag required")
+    direction = (MARKER + "Institutional desire: " + assessment["desire"] +
             "\nProtect against: " + assessment["aversion"] +
             "\nCurrent strategic priority: " + selected["agenda"] +
             ("\nKnown considerations: " + basis if basis else "") +
@@ -190,16 +192,24 @@ def render(assessment):
             "Disposition is implement, adapt, or decline; reason is a concise material "
             "explanation (1–400 characters), not private chain-of-thought. "
             "Implement means intending to pursue the priority, not executing it.")
+    if ruthless:
+        direction = doctrine.replace_clause(
+            direction,
+            "You may adapt or decline this direction for a material reason, and may choose "
+            "restraint when warranted. ",
+            doctrine.NPC_RUTHLESS + "If you adapt or decline the selected priority, give the "
+            "material basis and pursue a concrete feasible alternative where one exists. ")
+    return direction
 
 
-def augment_choice(prompt, assessment):
+def augment_choice(prompt, assessment, *, ruthless=False):
     """Replace the four-field envelope instruction, not actor-provided data."""
     original = "Return exactly packet_id, intent, limits, messages."
     replacement = ("Return exactly packet_id, intent, limits, messages, policy_response. "
                    "The private institutional direction below specifies policy_response.")
     if original not in fd.ACTOR_GUIDANCE or not prompt.startswith(fd.ACTOR_GUIDANCE):
         raise ValueError("AFD requires the canonical faction choice prompt")
-    return prompt.replace(original, replacement, 1) + render(assessment)
+    return prompt.replace(original, replacement, 1) + render(assessment, ruthless=ruthless)
 
 
 def validate_response(packet, assessment, response):

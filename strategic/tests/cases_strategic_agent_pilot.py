@@ -956,8 +956,16 @@ class StrategicAgentPilotTests(unittest.TestCase):
 
     def test_afd_actual_persistent_path_two_months(self):
         """Synthetic transport proves policy delivery plus native consent, not live gameplay."""
+        self._afd_path()
+
+    def test_extreme_actual_persistent_path_two_months(self):
+        for high_volatility, ruthless_npcs in ((True, False), (False, True), (True, True)):
+            with self.subTest(high_volatility=high_volatility, ruthless_npcs=ruthless_npcs):
+                self._afd_path(high_volatility=high_volatility, ruthless_npcs=ruthless_npcs)
+
+    def _afd_path(self, *, high_volatility=False, ruthless_npcs=False):
         import sqlite3
-        from strategic.runtime import faction_dynamics as afd, pilot_support
+        from strategic.runtime import faction_dynamics as afd, pilot_support, role_doctrine as doctrine
         seen = []
         with TemporaryDirectory() as directory:
             output = Path(directory) / "private"
@@ -967,12 +975,19 @@ class StrategicAgentPilotTests(unittest.TestCase):
                     "\nActor-local staff advice", 1)[0]
                 if prompt.startswith("Return exactly one JSON object with key briefing"):
                     self.assertNotIn(afd.MARKER, prompt)
+                    self.assertNotIn(doctrine.NPC_RUTHLESS, prompt)
+                    self.assertNotIn(doctrine.GM_EXTREME, prompt)
+                    if high_volatility:
+                        self.assertNotIn("Do not force a reversal", prompt)
+                        self.assertNotIn("no compulsory cliffhanger", prompt)
                     return {"briefing": "Consider only dated reports and own obligations."}
                 if prompt.startswith("Act only as the named faction. Authorize"):
                     packet = json.loads(canonical.rsplit("\n", 1)[1])
                     self.assertEqual(packet["actor"], "towns")
                     self.assertIn("crew_allocation", packet)
                     self.assertNotIn(afd.MARKER, prompt)
+                    self.assertEqual(doctrine.NPC_RUTHLESS in prompt, ruthless_npcs)
+                    self.assertNotIn(doctrine.GM_EXTREME, prompt)
                     return {"packet_id": packet["packet_id"], "approved": True,
                             "reason": "Synthetic independent crew consent."}
                 if prompt.startswith("Act only as the named faction"):
@@ -980,10 +995,14 @@ class StrategicAgentPilotTests(unittest.TestCase):
                     actor = packet["actor"]
                     response = {"packet_id": packet["packet_id"], "intent": None,
                                 "limits": [], "messages": []}
+                    self.assertNotIn(doctrine.GM_EXTREME, prompt)
                     if actor == "maris":
                         self.assertNotIn(afd.MARKER, prompt)
+                        self.assertNotIn(doctrine.NPC_RUTHLESS, prompt)
                         return response
                     self.assertIn(afd.MARKER, prompt)
+                    self.assertEqual(doctrine.NPC_RUTHLESS in prompt, ruthless_npcs)
+                    self.assertEqual("restraint when warranted" in prompt, not ruthless_npcs)
                     mask = prompt.split(afd.MARKER, 1)[1]
                     self.assertNotIn('"score"', mask)
                     self.assertNotIn("assessment_id", mask)
@@ -1005,6 +1024,13 @@ class StrategicAgentPilotTests(unittest.TestCase):
                                                          "reason": "Rough observed conditions; accept lost service time."})
                     return response
                 self.assertNotIn(afd.MARKER, prompt)
+                self.assertNotIn(doctrine.NPC_RUTHLESS, prompt)
+                self.assertEqual(doctrine.GM_EXTREME in prompt, high_volatility)
+                if high_volatility:
+                    for clause in ("Allow quiet periods", "Do not force escalation",
+                                   "quiet progress may be appropriate", "choose quiet or blocked",
+                                   "do not manufacture conflict", "Preserve quiet"):
+                        self.assertNotIn(clause, prompt)
                 if prompt.startswith("Act as trusted Strategic GM. Draft"):
                     # Only the actually submitted Towns initiative reaches the GM.
                     active = seen[-1] == ("towns", 43200, "maintenance")
@@ -1028,9 +1054,13 @@ class StrategicAgentPilotTests(unittest.TestCase):
             with patch.object(pilot, "complete_json", side_effect=infer):
                 result = pilot.run("mock", output, months=2, source_revision="test",
                                    persistence=True, ferry_arm="H5-E", material_speech_review=True,
-                                   faction_dynamics=True, input_fn=answer, display=lambda _: None)
+                                   faction_dynamics=True, high_volatility=high_volatility,
+                                   ruthless_npcs=ruthless_npcs, input_fn=answer, display=lambda _: None)
             self.assertEqual(result["completed_months"], 2)
             self.assertEqual(result["faction_dynamics"], afd.identity())
+            self.assertEqual(result.get("role_doctrine"),
+                             doctrine.identity(high_volatility, ruthless_npcs)
+                             if high_volatility or ruthless_npcs else None)
             self.assertEqual(result["requested_calls"], 19)
             self.assertEqual(len(seen), 10)
             self.assertIn(("towns", 0, "service"), seen)
@@ -1051,6 +1081,85 @@ class StrategicAgentPilotTests(unittest.TestCase):
                         "SELECT raw_response,normalized FROM exchanges WHERE role='faction' AND phase='choice'"):
                     self.assertIn("policy_response", json.loads(raw))
                     self.assertNotIn("policy_response", json.loads(normalized))
+
+    def test_extreme_settlement_scope_refusal_and_fork(self):
+        from strategic.runtime import (faction_dynamics as afd, ferry_process as ferry,
+                                       strategic_interaction as gm, strategic_settlement as settlement,
+                                       pilot_support as support, role_doctrine as doctrine)
+        from strategic.runtime.role_history import RoleHistory
+        root = pilot.ROOT / "strategic/scenarios/qualification"
+        base, initial = pilot.read_json(root / pilot.SCENARIO), pilot.read_json(root / pilot.OPENING)
+        s = ferry.derive(base, "H5-E")
+        a = runner.initialize(s)
+        for record in (initial, ferry.opening_extension(initial, s)):
+            a = runner.establish_context(s, a, runner.digest(a), record)
+        with TemporaryDirectory() as directory:
+            p = Path(directory)
+            runner.save(p / "checkpoint.json", a)
+            identity = dict(source_revision="test", session_id="extreme", player_actor="maris",
+                            pilot_support=True, faction_dynamics=True)
+            args = (s, p / "checkpoint.json", p / "roles.sqlite")
+            j = RoleHistory(*args, **identity, high_volatility=True, ruthless_npcs=True)
+            j.create()
+            with self.assertRaisesRegex(ValueError, "identity/source"):
+                RoleHistory(*args, **identity).reconcile()
+            backup = j.backup(p / "backup")
+            fork = j.fork(backup, p / "fork.json", p / "fork.sqlite", session_id="fork")
+            self.assertEqual(fork.identity["role_doctrine"], doctrine.identity(True, True))
+            self.assertEqual(fork.identity["faction_dynamics"], afd.identity())
+            h = j.open_round("offer", ["ridge"])["ridge"]
+            packet = json.loads(h["prompt"].split(support.RECALL_MARKER, 1)[0].split(afd.MARKER, 1)[0].splitlines()[-1])
+            j.request(h, lambda _: {"packet_id": packet["packet_id"],
+                      "intent": "Negotiate survey cooperation with Maris.", "limits": [], "messages": [],
+                      "policy_response": {"disposition": "adapt", "reason": "Shared survey lowers exposure."}})
+            g = j.prepare_referee("offer")
+            projected = json.loads(g["prompt"].split(support.RECALL_MARKER, 1)[0].splitlines()[-1])
+            self.assertIn(doctrine.GM_EXTREME, g["prompt"])
+            j.request(g, lambda _: {"exchange_id": projected["exchange_id"], "interactions": [],
+                       "actors": {"ridge": {"disposition": "proposed", "assessment": "Survey cooperation.",
+                           "proposed_terms": "Discuss shared survey.", "evidence": ["intent:ridge"]}}})
+            inputs = j.round_inputs("offer")
+            exchange = inputs[2]
+            self.assertEqual(gm.delivery_exchange(exchange, high_volatility=True), projected)
+            self.assertEqual(exchange["exchange_id"], projected["exchange_id"])
+            self.assertEqual(exchange["evidence_index"], projected["evidence_index"])
+            self.assertNotEqual(exchange["contextual_direction"]["disposition"],
+                                projected["contextual_direction"]["disposition"])
+            offer = {"id": "inc:survey_terms", "initiator": "ridge", "parties": ["ridge", "maris"],
+                     "label": "Survey discussion", "terms": "Discuss survey; no work authorized."}
+            j.request(j.prepare_draft("offer"), lambda _: {"kind": "settlement", "offer": offer})
+            release = settlement.prepare(s, a, *inputs, offer)
+            handles = j.prepare_authorizations("offer", "settlement", release, release["release_id"])
+            packets = settlement.consent_packets(s, a, *inputs, release, release["release_id"])
+            responses = {}
+            for actor, handle in handles.items():
+                prompt = handle["prompt"]
+                self.assertEqual(doctrine.NPC_RUTHLESS in prompt, actor == "ridge")
+                self.assertNotIn(doctrine.GM_EXTREME, prompt)
+                self.assertNotIn(afd.MARKER, prompt)
+                self.assertEqual(json.loads(prompt.split(support.RECALL_MARKER, 1)[0].splitlines()[-1]),
+                                 packets[actor])
+                responses[actor] = j.request(handle, lambda _: {
+                    "packet_id": packets[actor]["packet_id"], "approved": actor == "maris",
+                    "reason": "Exact terms reviewed; insufficient return." if actor == "ridge" else "Accept."})
+            receipt = settlement.review_consent(s, a, *inputs, release, release["release_id"], responses)
+            self.assertEqual(receipt["status"], "declined")
+            with self.assertRaises(ValueError):
+                j.stage_round("offer", receipt["confirmation_id"])
+            j.reject_round("offer", "Ridge declined exact terms.")
+            self.assertEqual(pilot.read_json(p / "checkpoint.json"), a)
+            self.assertFalse(j.history("faction", "ridge")[-1]["response"]["approved"])
+
+    def test_extreme_configuration_is_explicit(self):
+        with TemporaryDirectory() as directory:
+            p = Path(directory) / "output"
+            for options in ({"high_volatility": True}, {"ruthless_npcs": True},
+                            {"high_volatility": "yes"},
+                            {"ruthless_npcs": True, "persistence": True, "ferry_arm": "H5-E",
+                             "material_speech_review": True}):
+                with self.subTest(options=options), self.assertRaises(ValueError):
+                    pilot.run("mock", p, source_revision="test", **options)
+                self.assertFalse(p.exists())
 
     def test_afd_controls_and_actor_scope(self):
         from strategic.runtime import faction_dynamics as afd, ferry_process as ferry

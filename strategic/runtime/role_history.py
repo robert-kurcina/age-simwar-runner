@@ -17,7 +17,7 @@ from strategic.runtime import (
     strategic_cycle as cycle, strategic_settlement as settlement, pilot_support as support,
 )
 from strategic.runtime.communications import text_field
-from strategic.runtime import ferry_process, faction_dynamics as afd
+from strategic.runtime import ferry_process, faction_dynamics as afd, role_doctrine as doctrine
 from age_runtime.interfaces.model_transport import InvalidModelContent
 
 
@@ -38,13 +38,22 @@ class RoleHistory:
     """Host-only, one scenario/source/session/checkpoint and player identity."""
 
     def __init__(self, scenario, checkpoint, database, *, source_revision,
-                 session_id, player_actor, pilot_support=False, faction_dynamics=False):
+                 session_id, player_actor, pilot_support=False, faction_dynamics=False,
+                 high_volatility=False, ruthless_npcs=False):
         if type(pilot_support) is not bool:
             raise ValueError("explicit pilot support flag required")
         if type(faction_dynamics) is not bool or (faction_dynamics and not pilot_support):
             raise ValueError("AFD requires journaled pilot support")
         if faction_dynamics:
             afd.require_configuration(scenario, player_actor)
+        treatment = doctrine.identity(high_volatility, ruthless_npcs)
+        if (high_volatility or ruthless_npcs) and (
+                not pilot_support or scenario.get("ferry_process", {}).get("arm") != "H5-E"):
+            raise ValueError("extreme role doctrine requires journaled H5-E")
+        if ruthless_npcs and not faction_dynamics:
+            raise ValueError("ruthless NPC doctrine requires AFD.1")
+        self.high_volatility = high_volatility
+        self.ruthless_npcs = ruthless_npcs
         self.faction_dynamics = faction_dynamics
         self.pilot_support = pilot_support
         self.scenario = deepcopy(scenario)
@@ -66,6 +75,8 @@ class RoleHistory:
             self.identity["pilot_support"] = "CP.2a"
         if faction_dynamics:
             self.identity["faction_dynamics"] = afd.identity()
+        if high_volatility or ruthless_npcs:
+            self.identity["role_doctrine"] = treatment
 
     @contextmanager
     def _tx(self):
@@ -169,7 +180,7 @@ class RoleHistory:
         prompt = self._actor_prompt(state, actor, packet, fd.actor_prompt(packet))
         if self.faction_dynamics and actor != self.identity["player"]:
             assessment = afd.assess(self.scenario, state, actor, player=self.identity["player"])
-            prompt = afd.augment_choice(prompt, assessment)
+            prompt = afd.augment_choice(prompt, assessment, ruthless=self.ruthless_npcs)
             # Record separately from the native packet; it is private policy
             # advice, not world truth or another faction's authorization.
             self._advisory(db, round_id, "afd:" + actor, {
@@ -196,7 +207,8 @@ class RoleHistory:
             state, _ = self._current(db)
             actor, packet = self._player_packet(db, round_id, state)
             # Staff already receives the full scoped observation. Do not duplicate recall.
-            prompt = support.staff_prompt(self.scenario, state, actor)
+            prompt = support.staff_prompt(self.scenario, state, actor,
+                                          high_volatility=self.high_volatility)
             return self._prepare(db, round_id, "staff", actor, packet, prompt)
 
     def _advisory(self, db, round_id, kind, record):
@@ -245,7 +257,7 @@ class RoleHistory:
             window = _decode(row["window"])
             choices = self._accepted(db, round_id, "choice", window["packets"])
             packet = gm.exchange(self.scenario, state, window, choices)
-            prompt = gm.prompt(packet)
+            prompt = gm.prompt(packet, high_volatility=self.high_volatility)
             if self.pilot_support:
                 prompt = support.augment(prompt, support.referee_recall(self.scenario, state),
                                          referee=True)
@@ -274,7 +286,8 @@ class RoleHistory:
             window, choices, exchange, proposal = inputs
             review = gm.review(self.scenario, state, window, choices, exchange, proposal)
             packet = {"exchange": exchange, "review": review}
-            prompt = support.augment(support.draft_prompt(exchange, review),
+            prompt = support.augment(support.draft_prompt(
+                exchange, review, high_volatility=self.high_volatility),
                                      support.referee_recall(self.scenario, state), referee=True)
             return self._prepare(db, round_id, "draft", "", packet, prompt)
 
@@ -331,12 +344,18 @@ class RoleHistory:
                 raise ValueError("changed approved release")
             db.execute("UPDATE rounds SET release=? WHERE id=?", (value, round_id))
             return {a: self._prepare(db, round_id, "authorization", a, p,
-                                     self._actor_prompt(state, a, p, prompt(p)))
+                                     self._authorization_prompt(state, a, p, prompt))
                     for a, p in packets.items()}
+
+    def _authorization_prompt(self, state, actor, packet, prompt_fn):
+        prompt = prompt_fn(packet)
+        if self.ruthless_npcs and actor != self.identity["player"]:
+            prompt = doctrine.ruthless_authorization(prompt)
+        return self._actor_prompt(state, actor, packet, prompt)
 
     def _exchange(self, db, identity, digest):
         row = db.execute("SELECT * FROM exchanges WHERE id=?", (identity,)).fetchone()
-        if not row or digest != row["digest"]:
+        if not row or digest != row["digest"] or runner.digest(row["prompt"]) != digest:
             raise ValueError("unknown exchange or mismatched delivered prompt")
         return row
 
@@ -391,7 +410,8 @@ class RoleHistory:
                             "SELECT record FROM advisory_events WHERE round_id=? AND kind=?",
                             (row["round_id"], "afd:" + row["actor"])).fetchone()
                         expected_prompt = afd.augment_choice(self._actor_prompt(
-                            state, row["actor"], packet, fd.actor_prompt(packet)), assessment)
+                            state, row["actor"], packet, fd.actor_prompt(packet)), assessment,
+                            ruthless=self.ruthless_npcs)
                         expected_record = {"assessment": assessment, "packet_id": packet["packet_id"],
                                            "prompt_digest": runner.digest(expected_prompt)}
                         if (not saved or saved["record"] != _encode(expected_record)
@@ -646,7 +666,8 @@ class RoleHistory:
         target = RoleHistory(self.scenario, checkpoint, database,
                              source_revision=self.identity["source_revision"],
                              session_id=session_id, player_actor=self.identity["player"],
-                             pilot_support=self.pilot_support)
+                             pilot_support=self.pilot_support, faction_dynamics=self.faction_dynamics,
+                             high_volatility=self.high_volatility, ruthless_npcs=self.ruthless_npcs)
         if target.identity["session"] == self.identity["session"]:
             raise ValueError("fork requires distinct session identity")
         state = self._state(directory / "checkpoint.json")

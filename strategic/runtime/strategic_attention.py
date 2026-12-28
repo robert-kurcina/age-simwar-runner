@@ -1,5 +1,6 @@
 """Private, read-only Strategic GM attention. Never an actor observation."""
 import argparse
+from copy import deepcopy
 import json
 from pathlib import Path
 
@@ -168,10 +169,39 @@ def projection(scenario, state, *, boundary, focus=()):
     return packet
 
 
-def review_prompt(scenario, state, *, boundary, focus=()):
+def delivery_guidance(high_volatility=False):
+    from strategic.runtime import role_doctrine as doctrine
+    if not high_volatility:
+        return GUIDANCE
+    return doctrine.replace_clause(
+        GUIDANCE,
+        "Consider opportunities, consequences, anticipation, respite and earned closure. "
+        "No compulsory escalation or invented consent, knowledge, chronology or effects. ",
+        "Seek bold convergence, dramatic changing stakes and consequential independent initiative. "
+        "Do not invent consent, knowledge, chronology or committed effects. ")
+
+
+def delivery_projection(packet, *, high_volatility=False):
+    """Only render the read-only advisory disposition differently; no evidence writes."""
+    if not high_volatility:
+        return packet
+    result = deepcopy(packet)
+    result["disposition"] = ("Consider relevant private evidence and independently changing circumstances."
+                             if result["reminders"] else
+                             "No existing reminder selected; seek new compatible developments for review.")
+    return result
+
+
+def review_prompt(scenario, state, *, boundary, focus=(), high_volatility=False):
     from strategic.runtime.strategic_direction import GM_DIRECTION
-    packet = projection(scenario, state, boundary=boundary, focus=focus)
-    return GM_DIRECTION + GUIDANCE + "\n" + json.dumps(packet, ensure_ascii=False, sort_keys=True)
+    from strategic.runtime import role_doctrine as doctrine
+    if type(high_volatility) is not bool:
+        raise ValueError("explicit boolean GM doctrine flag required")
+    packet = delivery_projection(projection(scenario, state, boundary=boundary, focus=focus),
+                                 high_volatility=high_volatility)
+    direction = doctrine.GM_EXTREME if high_volatility else GM_DIRECTION
+    return direction + delivery_guidance(high_volatility) + "\n" + json.dumps(
+        packet, ensure_ascii=False, sort_keys=True)
 
 
 def main(argv=None):
