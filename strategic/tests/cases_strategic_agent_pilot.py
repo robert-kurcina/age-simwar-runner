@@ -614,6 +614,282 @@ class StrategicAgentPilotTests(unittest.TestCase):
             self.assertFalse(state["ferry_results"])
             self.assertFalse(any(r["origin"] == "ferry_maintenance" for r in state["requests"]))
 
+    def test_nr1_refused_maintenance_advances_without_allocation(self):
+        import sqlite3
+        from strategic.runtime import strategic_cycle as cycle
+        from strategic.runtime.observations import observe
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "private"
+            def answer(label):
+                if label.startswith("Ordinary unconsidered speech"):
+                    return "[]"
+                return self.h51_operator()(label)
+            with patch.object(pilot, "complete_json", side_effect=self.h51_transport(False)):
+                result = pilot.run("mock", output, months=1, source_revision="test",
+                                   persistence=True, ferry_arm="H5-E", material_speech_review=True,
+                                   nonterminal_refusal=True, input_fn=answer, display=lambda _: None)
+            self.assertEqual(result["completed_months"], 1)
+            self.assertEqual(result["resolved_declined_rounds"], 1)
+            self.assertEqual(result["refusal_policy"], cycle.REFUSAL_POLICY)
+            state, scenario = [pilot.read_json(output / path) for path in ("month-01.json", "scenario.json")]
+            runner.verify_checkpoint(scenario, state)
+            self.assertEqual(state["ferry_results"][0]["maintenance"], 0)
+            self.assertFalse(any(r["origin"] == "ferry_maintenance" for r in state["requests"]))
+            for actor in scenario["actors"]:
+                notices = {k: v for k, v in observe(scenario, state, actor)["established_context"].items()
+                           if k.startswith(cycle.REFUSAL_PREFIX)}
+                self.assertEqual(len(notices), 2 if actor == "towns" else 0)
+                if actor == "towns":
+                    self.assertEqual(len({key.rsplit("_", 1)[0] for key in notices}), 1)
+            with sqlite3.connect(output / "roles.sqlite") as db:
+                status, row = db.execute("SELECT status,row FROM rounds").fetchone()
+                self.assertEqual(status, "declined")
+                row = json.loads(row)
+                self.assertEqual(row["kind"], "declined_unilateral")
+                self.assertTrue(row["release"]["actions"]["towns"]["maintenance"])
+                self.assertFalse(row["responses"]["towns"]["approved"])
+                self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+
+    def test_nr1_uncertain_or_invalid_authorization_does_not_continue(self):
+        import sqlite3
+        from strategic.runtime import strategic_cycle as cycle
+        from strategic.runtime.establishment import entities
+        for fault in ("timeout", "malformed"):
+            with self.subTest(fault=fault), TemporaryDirectory() as directory:
+                output = Path(directory) / "private"
+                ordinary = self.h51_transport(False)
+                def infer(prompt, model, base, timeout, *, max_tokens):
+                    if prompt.startswith("Act only as the named faction. Authorize"):
+                        if fault == "timeout":
+                            raise TimeoutError("uncertain transport")
+                        reply = ordinary(prompt, model, base, timeout, max_tokens=max_tokens)
+                        reply["approved"] = "false"  # not an explicit boolean
+                        return reply
+                    return ordinary(prompt, model, base, timeout, max_tokens=max_tokens)
+                with patch.object(pilot, "complete_json", side_effect=infer):
+                    with self.assertRaises(TimeoutError if fault == "timeout" else ValueError):
+                        pilot.run("mock", output, months=1, source_revision="test", persistence=True,
+                                  ferry_arm="H5-E", material_speech_review=True, nonterminal_refusal=True,
+                                  input_fn=self.h51_operator(), display=lambda _: None)
+                result = pilot.read_json(output / "result.json")
+                self.assertEqual(result["status"], "failed")
+                self.assertEqual(result["completed_months"], 0)
+                self.assertEqual(result["resolved_declined_rounds"], 0)
+                state = pilot.read_json(output / "working-checkpoint.json")
+                self.assertEqual(state, pilot.read_json(output / "month-00.json"))
+                self.assertFalse(any(k.startswith(cycle.REFUSAL_PREFIX) for k in entities(state)))
+                with sqlite3.connect(output / "roles.sqlite") as db:
+                    self.assertEqual(db.execute("SELECT count(*) FROM rounds WHERE status='declined'").fetchone()[0], 0)
+                    self.assertEqual(db.execute("SELECT count(*) FROM transitions").fetchone()[0], 0)
+
+    def test_nr1_counteroffer_after_settlement_refusal_and_mixed_batch(self):
+        """Exercise isolated dispatch, fresh choice/consent, genuine speech and replay."""
+        import sqlite3
+        from strategic.runtime import (faction_dynamics as afd, pilot_support as support,
+                                       strategic_cycle as cycle, role_doctrine as doctrine)
+        from strategic.runtime.establishment import entities
+        from strategic.runtime.observations import observe
+
+        for mode in ("settlement", "mixed"):
+            with self.subTest(mode=mode), TemporaryDirectory() as directory:
+                output = Path(directory) / "private"
+                rounds = []
+                auth = []
+                turns = [0]
+                blocked_attempts = []
+                private_reason = "Our treasury cannot carry the entire exposure."
+                initial_terms = "Ridge bears full survey cost; Maris receives report."
+                counter_terms = "Share survey costs equally; specific spending requires later authority."
+                speech = "Ridge proposes equal survey cost sharing; no agreement yet."
+                league_effect = {"id": "inc:east_notice", "kind": "administrative_detail",
+                                 "label": "Eastern notice", "description": "League issued its own service notice.",
+                                 "audience": ["league"], "basis": "Reviewed own notice."}
+                league_action = {"terms": "Announce our own eastern service; no borrowing.",
+                                 "effects": [league_effect]}
+                towns_action = {"terms": "Use our own crew; service slot may be lost.",
+                                "effects": [], "maintenance": True}
+
+                def parse(prompt):
+                    return json.loads(prompt.split(support.RECALL_MARKER, 1)[0].split(
+                        cycle.REFUSAL_MARKER, 1)[0].split(afd.MARKER, 1)[0].split(
+                        "\nActor-local staff advice", 1)[0].splitlines()[-1])
+
+                def infer(prompt, model, base, timeout, *, max_tokens):
+                    n = turns[0]
+                    if prompt.startswith("Return exactly one JSON object with key briefing"):
+                        self.assertNotIn(private_reason, prompt)
+                        return {"briefing": "Review actual scoped notices and obligations."}
+                    if (prompt.startswith("Act only as the named faction. Authorize") or
+                            prompt.startswith("Act only as the named faction. Decide whether")):
+                        packet = parse(prompt)
+                        actor = packet["actor"]
+                        self.assertEqual(doctrine.NPC_RUTHLESS in prompt, actor != "maris")
+                        self.assertEqual(cycle.REFUSAL_MARKER in prompt, n > 0)
+                        if n:
+                            self.assertIn("A withheld prior approval is not current consent", prompt)
+                            self.assertIn("Do not reverse a prior material refusal", prompt)
+                        if mode == "settlement":
+                            self.assertEqual(packet["offer"]["terms"], initial_terms if n == 0 else counter_terms)
+                            approved = not (n == 0 and actor == "ridge")
+                        else:
+                            approved = actor != "towns"
+                            self.assertNotIn(private_reason, prompt)
+                        auth.append((n, actor, packet["packet_id"], approved))
+                        return {"packet_id": packet["packet_id"], "approved": approved,
+                                "reason": "Accept exact terms." if approved else private_reason}
+                    if prompt.startswith("Act only as the named faction"):
+                        packet = parse(prompt)
+                        actor = packet["actor"]
+                        response = {"packet_id": packet["packet_id"], "intent": None,
+                                    "limits": [], "messages": []}
+                        if mode == "settlement":
+                            if n == 0 and actor == "ridge":
+                                response["intent"] = "Seek comprehensive survey cooperation."
+                            elif actor == "ridge":
+                                self.assertIn(private_reason, prompt)
+                                self.assertIn(initial_terms, prompt)
+                                self.assertIn(cycle.REFUSAL_MARKER, prompt)
+                                if n == 1:
+                                    response["messages"] = [{"recipients": ["maris"], "claim": speech}]
+                                else:
+                                    response["intent"] = "Agree only to equal survey cost sharing."
+                            elif actor == "maris" and n == 2:
+                                self.assertIn(speech, prompt)
+                                self.assertIn(initial_terms, prompt)
+                                self.assertNotIn(private_reason, prompt)
+                        else:
+                            if actor == "league":
+                                response["intent"] = "Issue our own service notice."
+                                if n:
+                                    self.assertIn("Own approved initiative withheld", prompt)
+                                    self.assertIn(cycle.REFUSAL_MARKER, prompt)
+                                    self.assertNotIn(private_reason, prompt)
+                            if actor == "towns" and n == 0:
+                                response["intent"] = "Consider crew maintenance."
+                                response["messages"] = [{"recipients": ["guild"], "claim": "Discuss training only."}]
+                            if actor == "guild" and n:
+                                self.assertIn("Discuss training only.", prompt)
+                                self.assertNotIn(private_reason, prompt)
+                                self.assertNotIn(cycle.REFUSAL_MARKER, prompt)
+                        if actor != "maris":
+                            response["policy_response"] = {
+                                "disposition": "adapt" if response["intent"] or response["messages"] else "decline",
+                                "reason": "Pursue our own feasible interest; no extra commitments."}
+                        return response
+                    if prompt.startswith("Act as trusted Strategic GM. Draft"):
+                        if mode == "settlement":
+                            if n == 1:
+                                return {"kind": "unilateral", "actions": {}}
+                            return {"kind": "settlement", "offer": {
+                                "id": "inc:survey_old" if n == 0 else "inc:survey_new",
+                                "initiator": "ridge", "parties": ["ridge", "maris"],
+                                "label": "Survey terms", "terms": initial_terms if n == 0 else counter_terms}}
+                        return {"kind": "unilateral", "actions": {
+                            "league": league_action, **({"towns": towns_action} if n == 0 else {})}}
+                    packet = parse(prompt)
+                    return {"exchange_id": packet["exchange_id"], "interactions": [],
+                            "actors": {a: {"disposition": "proposed" if c["intent"] else
+                                           ("communication_only" if c["messages"] else "restraint"),
+                                           "assessment": "Consider the actual means and exact terms.",
+                                           "proposed_terms": "Own feasible initiative." if c["intent"] else None,
+                                           "evidence": ["intent:" + a] if c["intent"] else []}
+                                       for a, c in packet["choices"].items()}}
+
+                def operator(label):
+                    n = turns[0]
+                    if label.startswith("Advance review"):
+                        rounds.append(n)
+                        if mode == "settlement" and n < 2:
+                            return "round"
+                        return "advance"
+                    if label.startswith("Actors needing a fresh decision"):
+                        turns[0] += 1
+                        return json.dumps((["ridge"] if n == 0 else ["maris", "ridge"])
+                                          if mode == "settlement" else ["guild", "league"])
+                    if label.startswith("Ordinary unconsidered speech"):
+                        return "[]"
+                    return self.h51_operator()(label)
+
+                def display(message):
+                    if message.startswith("Advance blocked:"):
+                        blocked_attempts.append(message)
+
+                with patch.object(pilot, "complete_json", side_effect=infer):
+                    result = pilot.run("mock", output, months=1, source_revision="test",
+                                       persistence=True, ferry_arm="H5-E", material_speech_review=True,
+                                       nonterminal_refusal=True, faction_dynamics=True, high_volatility=True,
+                                       ruthless_npcs=True, input_fn=operator, display=display)
+                self.assertEqual(result["completed_months"], 1)
+                self.assertEqual(result["resolved_declined_rounds"], 1)
+                self.assertEqual(rounds, [0, 1, 2] if mode == "settlement" else [0, 1])
+                scenario = pilot.read_json(output / "scenario.json")
+                state = pilot.read_json(output / "month-01.json")
+                opening = pilot.read_json(output / "month-00.json")
+                refused_state = pilot.read_json(output / "month-01-round-01-detached.json")
+                runner.verify_checkpoint(scenario, state)
+                with sqlite3.connect(output / "roles.sqlite") as db:
+                    data = db.execute("SELECT status,row FROM rounds ORDER BY seq").fetchall()
+                    rows = [json.loads(row) for _, row in data]
+                    self.assertEqual(data[0][0], "declined")
+                    self.assertTrue(all(status == "admitted" for status, _ in data[1:]))
+                    self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+                self.assertEqual(refused_state["values"], opening["values"])
+                self.assertEqual(refused_state["ledger"], opening["ledger"])
+                self.assertEqual(refused_state["minute"], opening["minute"])
+                self.assertTrue(any(k.startswith(cycle.REFUSAL_PREFIX)
+                                    for k in entities(refused_state)))
+                self.assertFalse(any(r["origin"] == "ferry_maintenance" for r in state["requests"]))
+                if mode == "settlement":
+                    self.assertNotIn("inc:survey_old", entities(state))
+                    self.assertNotIn("inc:survey_new", entities(refused_state))
+                    self.assertEqual(entities(state)["inc:survey_new"]["description"], counter_terms)
+                    self.assertEqual(len(auth), 4)
+                    self.assertNotEqual(auth[0][2], auth[2][2])
+                    self.assertTrue(any(r.get("communication", {}).get("claim") == speech
+                                        for r in state["requests"]))
+                    self.assertNotIn(private_reason, json.dumps(observe(scenario, state, "maris")))
+                    self.assertFalse(blocked_attempts)
+                else:
+                    self.assertIn("unresolved faction decisions before advance", blocked_attempts[0])
+                    self.assertIn("league", blocked_attempts[0])
+                    self.assertNotIn("inc:east_notice", entities(refused_state))
+                    self.assertIn("inc:east_notice", entities(state))
+                    league_auth = [a for a in auth if a[1] == "league"]
+                    self.assertEqual(len(league_auth), 2)
+                    self.assertNotEqual(league_auth[0][2], league_auth[1][2])
+                    self.assertTrue(any(r.get("communication", {}).get("claim") == "Discuss training only."
+                                        for r in refused_state["requests"]))
+                # Full cycle replay reproduces the saved result; altered or
+                # duplicated rejection evidence cannot authorize any effect.
+                review = cycle.review_advance(scenario, opening, rows, required_actors=sorted(scenario["actors"]),
+                                              response_windows=[], basis="Reviewed.", deferred_speech=[])
+                replay = cycle.confirm_advance(scenario, opening, rows, required_actors=sorted(scenario["actors"]),
+                                                response_windows=[], basis="Reviewed.", deferred_speech=[],
+                                                advance_id=review["advance_id"])
+                self.assertEqual(replay["checkpoint"], state)
+                from copy import deepcopy
+                for tampered in ("confirmation_id", "missing_reply", "all_approved", "wrong_packet"):
+                    altered = deepcopy(rows[0])
+                    if tampered == "confirmation_id":
+                        altered["confirmation_id"] = "not the receipt"
+                    elif tampered == "missing_reply":
+                        altered["responses"].pop(next(iter(altered["responses"])))
+                    elif tampered == "all_approved":
+                        for response in altered["responses"].values():
+                            response["approved"] = True
+                        from strategic.runtime import strategic_settlement as ss
+                        review_fn = ss.review_consent if mode == "settlement" else cycle.review_round
+                        altered["confirmation_id"] = review_fn(
+                            scenario, opening, altered["window"], altered["choices"], altered["exchange"],
+                            altered["proposal"], altered["release"], altered["approve"],
+                            altered["responses"])["confirmation_id"]
+                    else:
+                        altered["responses"][next(iter(altered["responses"]))]["packet_id"] = "stale"
+                    with self.subTest(tampered=tampered), self.assertRaises(ValueError):
+                        cycle._resolve_round(scenario, opening, altered)
+                with self.assertRaises(ValueError):
+                    cycle._resolve_round(scenario, refused_state, rows[0])
+
     def test_h51_bad_manual_arithmetic_stops_without_substitution(self):
         answer = self.h51_operator()
         wrong = {"capacity": 5, "moved": 5, "queue_after": 4, "obstruction_after": 0}
@@ -1083,9 +1359,16 @@ class StrategicAgentPilotTests(unittest.TestCase):
                     self.assertNotIn("policy_response", json.loads(normalized))
 
     def test_extreme_settlement_scope_refusal_and_fork(self):
+        self._extreme_settlement_scope_refusal_and_fork()
+
+    def test_nr1_refusal_staging_interruption_and_fork(self):
+        self._extreme_settlement_scope_refusal_and_fork(nonterminal_refusal=True)
+
+    def _extreme_settlement_scope_refusal_and_fork(self, *, nonterminal_refusal=False):
         from strategic.runtime import (faction_dynamics as afd, ferry_process as ferry,
                                        strategic_interaction as gm, strategic_settlement as settlement,
-                                       pilot_support as support, role_doctrine as doctrine)
+                                       pilot_support as support, role_doctrine as doctrine,
+                                       strategic_cycle as cycle)
         from strategic.runtime.role_history import RoleHistory
         root = pilot.ROOT / "strategic/scenarios/qualification"
         base, initial = pilot.read_json(root / pilot.SCENARIO), pilot.read_json(root / pilot.OPENING)
@@ -1099,7 +1382,8 @@ class StrategicAgentPilotTests(unittest.TestCase):
             identity = dict(source_revision="test", session_id="extreme", player_actor="maris",
                             pilot_support=True, faction_dynamics=True)
             args = (s, p / "checkpoint.json", p / "roles.sqlite")
-            j = RoleHistory(*args, **identity, high_volatility=True, ruthless_npcs=True)
+            modes = dict(high_volatility=True, ruthless_npcs=True, nonterminal_refusal=nonterminal_refusal)
+            j = RoleHistory(*args, **identity, **modes)
             j.create()
             with self.assertRaisesRegex(ValueError, "identity/source"):
                 RoleHistory(*args, **identity).reconcile()
@@ -1107,6 +1391,8 @@ class StrategicAgentPilotTests(unittest.TestCase):
             fork = j.fork(backup, p / "fork.json", p / "fork.sqlite", session_id="fork")
             self.assertEqual(fork.identity["role_doctrine"], doctrine.identity(True, True))
             self.assertEqual(fork.identity["faction_dynamics"], afd.identity())
+            self.assertEqual(fork.identity.get("refusal_policy"),
+                             cycle.REFUSAL_POLICY if nonterminal_refusal else None)
             h = j.open_round("offer", ["ridge"])["ridge"]
             packet = json.loads(h["prompt"].split(support.RECALL_MARKER, 1)[0].split(afd.MARKER, 1)[0].splitlines()[-1])
             j.request(h, lambda _: {"packet_id": packet["packet_id"],
@@ -1142,19 +1428,54 @@ class StrategicAgentPilotTests(unittest.TestCase):
                 responses[actor] = j.request(handle, lambda _: {
                     "packet_id": packets[actor]["packet_id"], "approved": actor == "maris",
                     "reason": "Exact terms reviewed; insufficient return." if actor == "ridge" else "Accept."})
+                if nonterminal_refusal and len(responses) == 1:
+                    with self.assertRaisesRegex(ValueError, "all exact independently delivered responses required"):
+                        j.stage_declined_round("offer", "incomplete")
             receipt = settlement.review_consent(s, a, *inputs, release, release["release_id"], responses)
             self.assertEqual(receipt["status"], "declined")
             with self.assertRaises(ValueError):
                 j.stage_round("offer", receipt["confirmation_id"])
-            j.reject_round("offer", "Ridge declined exact terms.")
-            self.assertEqual(pilot.read_json(p / "checkpoint.json"), a)
+            if nonterminal_refusal:
+                with self.assertRaisesRegex(ValueError, "exact declined authorization confirmation"):
+                    j.stage_declined_round("offer", "wrong receipt")
+                j.stage_declined_round("offer", receipt["confirmation_id"])
+                self.assertEqual(pilot.read_json(p / "checkpoint.json"), a)
+                # Interruption before native save: pending candidate only;
+                # interruption after save: settle journal once without inference.
+                j = RoleHistory(*args, **identity, **modes)
+                self.assertEqual(j.reconcile(), "pending")
+                pending = j.pending_candidate()
+                runner.verify_checkpoint(s, pending)
+                self.assertEqual(pending["minute"], a["minute"])
+                runner.save(p / "checkpoint.json", pending)
+                j = RoleHistory(*args, **identity, **modes)
+                self.assertEqual(j.reconcile(), "declined")
+                self.assertEqual(j.reconcile(), "settled")
+                self.assertEqual(j.commit_pending(), "settled")
+                self.assertEqual(pilot.read_json(p / "checkpoint.json"), pending)
+                self.assertEqual(j.history("faction", "ridge")[-1]["disposition"], "declined")
+                with self.assertRaises(ValueError):
+                    j.stage_declined_round("offer", receipt["confirmation_id"])
+                backup = j.backup(p / "resolved-backup")
+                fork = j.fork(backup, p / "resolved-fork.json", p / "resolved-fork.sqlite", session_id="resolved-fork")
+                self.assertEqual(fork.identity["refusal_policy"], cycle.REFUSAL_POLICY)
+                self.assertEqual(fork.history("faction", "ridge"), j.history("faction", "ridge"))
+                next_choice = fork.open_round("new-offer", ["ridge"])["ridge"]
+                self.assertIn(cycle.REFUSAL_MARKER, next_choice["prompt"])
+                self.assertIn("insufficient return", next_choice["prompt"])
+            else:
+                with self.assertRaisesRegex(ValueError, "NR.1 refusal continuation not enabled"):
+                    j.stage_declined_round("offer", receipt["confirmation_id"])
+                j.reject_round("offer", "Ridge declined exact terms.")
+                self.assertEqual(pilot.read_json(p / "checkpoint.json"), a)
             self.assertFalse(j.history("faction", "ridge")[-1]["response"]["approved"])
 
     def test_extreme_configuration_is_explicit(self):
         with TemporaryDirectory() as directory:
             p = Path(directory) / "output"
             for options in ({"high_volatility": True}, {"ruthless_npcs": True},
-                            {"high_volatility": "yes"},
+                            {"high_volatility": "yes"}, {"nonterminal_refusal": True},
+                            {"nonterminal_refusal": "yes"},
                             {"ruthless_npcs": True, "persistence": True, "ferry_arm": "H5-E",
                              "material_speech_review": True}):
                 with self.subTest(options=options), self.assertRaises(ValueError):

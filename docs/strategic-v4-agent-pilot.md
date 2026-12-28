@@ -1,6 +1,6 @@
 # V4-P1e — independent faction pilot protocol
 
-**Current runtime checkpoint (RD.1):** follow the [canonical #961–970 audit and RD.1 checkpoint](../strategic/PLAN.md#rd1--extreme-doctrine-delivery-v4-p1p2-implementation-checkpoint). The pilot now delivers explicitly selected extreme GM and/or NPC doctrine, but still stops an attempted session on negative authorization. Do not label ordinary AFD.1 as extreme or silently override refusal. Combined extreme free-form gameplay remains independent of runtime corrections; preserve the original frozen H5 and AFD.1 comparisons.
+**Current runtime checkpoint (NR.1):** follow [RD.1 extreme doctrine](../strategic/PLAN.md#rd1--extreme-doctrine-delivery-v4-p1p2-implementation-checkpoint) and the [NR.1 refusal-capable derivative](../strategic/PLAN.md#nr1--nonterminal-refusal-and-counterproposal-v4-p1tp3-implementation-checkpoint). Explicitly opt in to `--nonterminal-refusal` for valid declined releases to resolve without ending play. Prior controls remain unchanged. Preserve independent authorization, actual response windows and invalid/uncertain fail-closed behavior; independent GM occurrence/material consequence qualification remains pending.
 
 Baseline: #606 merged at 77b06ef680994b5a74873deb94614ef892dfdea2; Tests and Chat runtime bundle passed. This protocol qualifies feasibility of V4-D first, not proof of H4 causation or AAA experience. No inference endpoint is available in the chat execution container (loopback refused); run on a host with the explicit local model endpoint. No actual pilot is claimed by this PR.
 
@@ -200,13 +200,22 @@ For the supervised relay use `--backend chatgpt-relay` in both and preflight the
 
 ### RD.1 extreme doctrine (separately labeled derivatives)
 
-On the persistent H5-E material-speech-review path, select `--high-volatility` for the GM treatment; select `--faction-dynamics --ruthless-npcs` for the AFD-R treatment. The combined exploratory arm selects all three flags. Keep all other policies, opening, model and backend fixed for isolated contrasts; keep original H5-D/E and AFD.1 flags unchanged for their controls. Example (for use once the planned nonterminal-refusal correction is available):
+On the persistent H5-E material-speech-review path, select `--high-volatility` for the GM treatment; select `--faction-dynamics --ruthless-npcs` for the AFD-R treatment. The combined exploratory arm selects all three flags. Keep all other policies, opening, model and backend fixed for isolated contrasts; keep original H5-D/E and AFD.1 flags unchanged for their controls. Example (the separately labeled refusal-capable combined exploratory derivative):
 
 ```bash
 python -m strategic.runtime.strategic_agent_pilot \
   --model "$MODEL" --backend local --source-revision "$(git rev-parse HEAD)" \
   --persistence --ferry-arm H5-E --material-speech-review --advisory-recovery \
-  --faction-dynamics --high-volatility --ruthless-npcs --months 2 --output "$PRIVATE_EXTREME"
+  --faction-dynamics --high-volatility --ruthless-npcs --nonterminal-refusal \
+  --months 2 --output "$PRIVATE_EXTREME"
 ```
 
-RD.1 changes actual GM review/draft/attention guidance and assertive staff delivery, plus NPC choice and exact-terms authorization direction; AFD.1 scores and native authority are unchanged. Journal and run records identify the opted-in doctrine; role scope is preserved across isolated calls and forks. Legitimate negative authorization remains a blocker to a long native experiment until the next correction, not permission to manufacture acceptance. This derivative does not yet establish independent GM-only developments or new native effects. Synthetic dispatch tests do not qualify gameplay.
+RD.1 changes actual GM review/draft/attention guidance and assertive staff delivery, plus NPC choice and exact-terms authorization direction; AFD.1 scores and native authority are unchanged. Journal and run records identify the opted-in doctrine; role scope is preserved across isolated calls and forks. Without NR.1, the historical negative-authorization stop policy remains. With NR.1, a legitimate decline resolves the attempted release, not permission to manufacture acceptance. This derivative does not yet establish independent GM-only developments or new native effects. Synthetic dispatch tests do not qualify gameplay.
+
+### NR.1 refusal-capable progression
+
+Select `--nonterminal-refusal` with `--persistence --ferry-arm H5-D|H5-E --material-speech-review`; use it identically in compared arms. It adds no model calls by itself. On a complete valid declined receipt, confirm *the declined outcome*, not the proposed release. Every original response remains in the private trace and journal, with the round disposition `declined`. No proposed action is executed and no settlement is admitted. Only factual scoped notices of the attempted decision, and the refusing actor's own attributed rationale, are recorded; do not propagate private reasons. Actual independently submitted speech is separate from attempted unilateral action consent.
+
+- For a mixed unilateral batch, even approved actions remain withheld until a genuinely fresh decision and independently reviewed exact release/authorization; never carry over old assent. Fresh authorization prompts with visible refusal notices require material changes before reversing an earlier refusal. An inseparable declined settlement creates no agreement.
+- Choose a fresh actor window for a material counteroffer/alternative, or explicitly review a safe next time interval. Independent factions issue actual communications and decisions; neither the GM nor the operator can invent a counteroffer for them. Normal pending, speech, deadline, replay and bounded-window rules remain; a refusal alone is not a transport failure, assent, or an obligatory further negotiation.
+- The result reports `refusal_policy: NR.1` and `resolved_declined_rounds`. Invalid, incomplete or uncertain replies still fail closed. The existing native 256 establishment-record limit and material authority/semantic referee checks remain. These are synthetic correctness claims pending live gameplay.

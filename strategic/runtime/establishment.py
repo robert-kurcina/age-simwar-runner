@@ -5,6 +5,7 @@ from strategic.runtime.communications import text_field
 
 KINDS = ("setting_detail", "facility_detail", "administrative_detail")
 SOURCE = "referee_session_establishment"
+REFUSAL_PREFIX = "inc:v4_refusal_"
 
 
 def validate(s):
