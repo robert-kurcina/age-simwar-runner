@@ -38,7 +38,7 @@ def read_json(path):
 def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         source_revision, backend="local", input_fn=input, display=print,
         persistence=False, timeout_seconds=120, ferry_arm=None, ferry_d_source="operator",
-        advisory_recovery=False, structured_draft=False):
+        advisory_recovery=False, structured_draft=False, material_speech_review=False):
     """Start a new pilot from the frozen opening; no resume of old S5b."""
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model identifier required")
@@ -51,9 +51,11 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     if ferry_d_source not in ("operator", "model") or (ferry_d_source == "model" and ferry_arm != "H5-D"):
         raise ValueError("model-supplied arithmetic is an explicit H5-D-only option")
     if (type(advisory_recovery) is not bool or type(structured_draft) is not bool
-            or (advisory_recovery and (not ferry_arm or not persistence or backend != "local"))
-            or (structured_draft and not advisory_recovery)):
-        raise ValueError("advisory recovery requires local persistent H5; structured draft requires advisory recovery")
+            or (advisory_recovery and (not ferry_arm or not persistence))
+            or (structured_draft and (not advisory_recovery or backend != "local"))):
+        raise ValueError("advisory recovery requires persistent H5; structured draft requires local advisory recovery")
+    if type(material_speech_review) is not bool or (material_speech_review and not ferry_arm):
+        raise ValueError("material speech review requires persistent H5")
     if type(timeout_seconds) is not int or not 1 <= timeout_seconds <= 86400:
         raise ValueError("timeout must be 1 to 86400 seconds")
     source_revision = text_field(source_revision, 120)
@@ -87,7 +89,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         call_number += 1
         start = monotonic()
         options = {}
-        if advisory_recovery and role == "gm_release_draft":
+        if advisory_recovery and backend == "local" and role == "gm_release_draft":
             options["classify_content"] = True
             if structured_draft:
                 options["response_format"] = support.draft_response_format()
@@ -201,6 +203,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                                 else "operator-attested separate ChatGPT conversations"),
         elapsed_time_includes_operator_relay=backend == "chatgpt-relay",
         advisory_recovery=advisory_recovery, structured_draft=structured_draft,
+        material_speech_review=material_speech_review,
         months=months, actor_ids=all_actors, player=PLAYER,
         scenario_digest=runner.digest(scenario), opening_digest=runner.digest(initial),
         opening_revision=runner.digest(state), max_rounds=cycle.MAX_ROUNDS,
@@ -371,6 +374,15 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                 if action == "stop":
                     raise PilotStop("operator stopped before advance")
                 if action == "advance":
+                    deferred_speech = None
+                    if material_speech_review:
+                        speech_review = cycle.speech_review_candidates(
+                            scenario, opening, rounds, required_actors=all_actors)
+                        display(json.dumps(speech_review, ensure_ascii=False, indent=2))
+                        deferred_speech = json_input(
+                            "Ordinary unconsidered speech to defer to next independent boundary "
+                            "[{id,recipient,reason}], exclude material or uncertain deliveries")
+                        log("speech_disposition_inputs", review=speech_review, deferred=deferred_speech)
                     windows = json_input("Outstanding material response windows [{due_minute,reason}], [] only if none")
                     basis = text_field(input_fn("Basis for safe next interval: ").strip(), 400)
                     log("advance_inputs", response_windows=windows, basis=basis)
@@ -393,11 +405,13 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                         if journal:
                             advance_review = journal.review_advance(
                                 opening, required_actors=all_actors,
-                                response_windows=windows, basis=basis, ferry_manual=ferry_manual)
+                                response_windows=windows, basis=basis, ferry_manual=ferry_manual,
+                                deferred_speech=deferred_speech)
                         else:
                             advance_review = cycle.review_advance(
                                 scenario, opening, rounds, required_actors=all_actors,
-                                response_windows=windows, basis=basis, ferry_manual=ferry_manual)
+                                response_windows=windows, basis=basis, ferry_manual=ferry_manual,
+                                deferred_speech=deferred_speech)
                     except ValueError as exc:
                         log("advance_blocked", reason=str(exc))
                         display("Advance blocked: " + str(exc))
@@ -411,7 +425,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                         if journal:
                             native = journal.stage_advance(
                                 opening, required_actors=all_actors, response_windows=windows,
-                                basis=basis, advance_id=advance_review["advance_id"], ferry_manual=ferry_manual)
+                                basis=basis, advance_id=advance_review["advance_id"], ferry_manual=ferry_manual,
+                                deferred_speech=deferred_speech)
                             log("journal_staged_advance", month=month, receipt=native)
                             journal.commit_pending()
                             state = read_json(working)
@@ -419,7 +434,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                             result = cycle.confirm_advance(
                                 scenario, opening, rounds, required_actors=all_actors,
                                 response_windows=windows, basis=basis,
-                                advance_id=advance_review["advance_id"], ferry_manual=ferry_manual)
+                                advance_id=advance_review["advance_id"], ferry_manual=ferry_manual,
+                                deferred_speech=deferred_speech)
                             state = result["checkpoint"]
                         runner.verify_checkpoint(scenario, state)
                         completed = month
@@ -485,9 +501,11 @@ def main(argv=None):
     parser.add_argument("--ferry-d-source", choices=("operator", "model"), default="operator",
                         help="H5-D only: obtain arithmetic from a separate private model request instead of operator entry")
     parser.add_argument("--advisory-recovery", action="store_true",
-                        help="Local persistent H5 only: explicit staff omission and speech-only malformed-draft recovery")
+                        help="Persistent H5: explicit staff omission; local only: confirmed malformed-draft speech recovery")
     parser.add_argument("--structured-draft", action="store_true",
                         help="Opt-in local JSON schema for GM release drafts; no automatic fallback")
+    parser.add_argument("--material-speech-review", action="store_true",
+                        help="Persistent H5 only: explicitly defer ordinary new speech to next decision boundary")
     parser.add_argument("--timeout-seconds", type=int, default=120,
                         help="Local request timeout; default 120, relay unaffected")
     parser.add_argument("--source-revision", required=True, help="Record the actual checked-out revision")
@@ -497,7 +515,8 @@ def main(argv=None):
                  source_revision=args.source_revision, backend=args.backend,
                  persistence=args.persistence, timeout_seconds=args.timeout_seconds,
                  ferry_arm=args.ferry_arm, ferry_d_source=args.ferry_d_source,
-                 advisory_recovery=args.advisory_recovery, structured_draft=args.structured_draft)
+                 advisory_recovery=args.advisory_recovery, structured_draft=args.structured_draft,
+                 material_speech_review=args.material_speech_review)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "pilot_horizon" else 1
 
