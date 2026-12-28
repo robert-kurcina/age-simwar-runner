@@ -18,7 +18,7 @@ from strategic.runtime.communications import text_field
 from strategic.runtime.role_history import RoleHistory
 from strategic.runtime.local_model import complete_json, endpoint
 from age_runtime.interfaces.model_transport import InvalidModelContent
-from strategic.runtime import ferry_process
+from strategic.runtime import ferry_process, faction_dynamics as afd
 
 ROOT = Path(__file__).resolve().parents[2]
 SCENARIO = "strait-compact-s5a.json"
@@ -38,7 +38,8 @@ def read_json(path):
 def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         source_revision, backend="local", input_fn=input, display=print,
         persistence=False, timeout_seconds=120, ferry_arm=None, ferry_d_source="operator",
-        advisory_recovery=False, structured_draft=False, material_speech_review=False):
+        advisory_recovery=False, structured_draft=False, material_speech_review=False,
+        faction_dynamics=False):
     """Start a new pilot from the frozen opening; no resume of old S5b."""
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model identifier required")
@@ -56,6 +57,9 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         raise ValueError("advisory recovery requires persistent H5; structured draft requires local advisory recovery")
     if type(material_speech_review) is not bool or (material_speech_review and not ferry_arm):
         raise ValueError("material speech review requires persistent H5")
+    if (type(faction_dynamics) is not bool or
+            (faction_dynamics and (ferry_arm != "H5-E" or not persistence or not material_speech_review))):
+        raise ValueError("AFD requires persistent H5-E and explicit material speech review")
     if type(timeout_seconds) is not int or not 1 <= timeout_seconds <= 86400:
         raise ValueError("timeout must be 1 to 86400 seconds")
     source_revision = text_field(source_revision, 120)
@@ -166,9 +170,14 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         if handle is None:
             raise ValueError("persistent inference requires a journaled handle")
         log("journal_handle", role=role, exchange_id=handle["id"], digest=handle["digest"])
-        journal.request(handle, lambda delivered: call(role, delivered, limit))
+        normalized = journal.request(handle, lambda delivered: call(role, delivered, limit))
         receipt = journal.receipt(handle["id"], handle["digest"])
         log("journal_accepted", role=role, exchange_id=handle["id"], digest=handle["digest"])
+        # AFD NPC replies have one explicit private policy disposition; the
+        # journal retains the full reply, and passes only native choice fields
+        # to the existing faction cycle. No rewriting of substantive intent.
+        if faction_dynamics and role.startswith("faction:") and handle["actor"] != PLAYER:
+            return normalized
         return receipt["response"]
 
     def approve(label, payload):
@@ -194,7 +203,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         runner.save(output / "opening-extension.json", extension)
     runner.verify_checkpoint(scenario, state)
     all_actors = sorted(scenario["actors"])
-    log("configuration", arm=ferry_arm or "V4-D", source_revision=source_revision,
+    log("configuration", arm="AFD.1" if faction_dynamics else ferry_arm or "V4-D", source_revision=source_revision,
         model=model, backend=backend, base=base if backend == "local" else None,
         temperature=0 if backend == "local" else None,
         timeout_seconds=timeout_seconds if backend == "local" else None,
@@ -204,6 +213,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         elapsed_time_includes_operator_relay=backend == "chatgpt-relay",
         advisory_recovery=advisory_recovery, structured_draft=structured_draft,
         material_speech_review=material_speech_review,
+        **({"faction_dynamics": afd.identity()} if faction_dynamics else {}),
         months=months, actor_ids=all_actors, player=PLAYER,
         scenario_digest=runner.digest(scenario), opening_digest=runner.digest(initial),
         opening_revision=runner.digest(state), max_rounds=cycle.MAX_ROUNDS,
@@ -218,7 +228,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         runner.save(working, state)
         journal = RoleHistory(scenario, working, output / "roles.sqlite",
                               source_revision=source_revision, session_id=journal_session,
-                              player_actor=PLAYER, pilot_support=True)
+                              player_actor=PLAYER, pilot_support=True, faction_dynamics=faction_dynamics)
         journal.create()
         journal.backup(output / "month-00-pair")
     completed = 0
@@ -471,6 +481,9 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                                      if ferry_arm else "experimental V4-D feasibility, not causal or AAA qualification")}
         if ferry_arm:
             result["ferry_arm"] = ferry_arm
+        if faction_dynamics:
+            result["classification"] = "experimental AFD.1 feasibility, not H5-D/E or causal/AAA qualification"
+            result["faction_dynamics"] = afd.identity()
         if ferry_arm == "H5-D" and ferry_d_source == "model":
             result["ferry_d_source"] = "model"
         if journal:
@@ -506,6 +519,8 @@ def main(argv=None):
                         help="Opt-in local JSON schema for GM release drafts; no automatic fallback")
     parser.add_argument("--material-speech-review", action="store_true",
                         help="Persistent H5 only: explicitly defer ordinary new speech to next decision boundary")
+    parser.add_argument("--faction-dynamics", action="store_true",
+                        help="Separate AFD.1 NPC policy treatment; requires persistent H5-E and material speech review")
     parser.add_argument("--timeout-seconds", type=int, default=120,
                         help="Local request timeout; default 120, relay unaffected")
     parser.add_argument("--source-revision", required=True, help="Record the actual checked-out revision")
@@ -516,7 +531,7 @@ def main(argv=None):
                  persistence=args.persistence, timeout_seconds=args.timeout_seconds,
                  ferry_arm=args.ferry_arm, ferry_d_source=args.ferry_d_source,
                  advisory_recovery=args.advisory_recovery, structured_draft=args.structured_draft,
-                 material_speech_review=args.material_speech_review)
+                 material_speech_review=args.material_speech_review, faction_dynamics=args.faction_dynamics)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "pilot_horizon" else 1
 

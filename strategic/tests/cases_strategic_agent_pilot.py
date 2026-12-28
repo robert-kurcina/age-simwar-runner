@@ -953,3 +953,246 @@ class StrategicAgentPilotTests(unittest.TestCase):
         with patch.object(transport, "build_opener", return_value=reply(b'{"choices":')):
             with self.assertRaises(json.JSONDecodeError):
                 transport.complete_json("test", "mock", classify_content=True)
+
+    def test_afd_actual_persistent_path_two_months(self):
+        """Synthetic transport proves policy delivery plus native consent, not live gameplay."""
+        import sqlite3
+        from strategic.runtime import faction_dynamics as afd, pilot_support
+        seen = []
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "private"
+
+            def infer(prompt, model, base, timeout, *, max_tokens):
+                canonical = prompt.split(afd.MARKER, 1)[0].split(pilot_support.RECALL_MARKER, 1)[0].split(
+                    "\nActor-local staff advice", 1)[0]
+                if prompt.startswith("Return exactly one JSON object with key briefing"):
+                    self.assertNotIn(afd.MARKER, prompt)
+                    return {"briefing": "Consider only dated reports and own obligations."}
+                if prompt.startswith("Act only as the named faction. Authorize"):
+                    packet = json.loads(canonical.rsplit("\n", 1)[1])
+                    self.assertEqual(packet["actor"], "towns")
+                    self.assertIn("crew_allocation", packet)
+                    self.assertNotIn(afd.MARKER, prompt)
+                    return {"packet_id": packet["packet_id"], "approved": True,
+                            "reason": "Synthetic independent crew consent."}
+                if prompt.startswith("Act only as the named faction"):
+                    packet = json.loads(canonical.split("\n", 1)[1])
+                    actor = packet["actor"]
+                    response = {"packet_id": packet["packet_id"], "intent": None,
+                                "limits": [], "messages": []}
+                    if actor == "maris":
+                        self.assertNotIn(afd.MARKER, prompt)
+                        return response
+                    self.assertIn(afd.MARKER, prompt)
+                    mask = prompt.split(afd.MARKER, 1)[1]
+                    self.assertNotIn('"score"', mask)
+                    self.assertNotIn("assessment_id", mask)
+                    self.assertNotIn("latent_obstruction", prompt)
+                    self.assertNotIn(afd.PROFILES["league" if actor != "league" else "bank"]["desire"], mask)
+                    with sqlite3.connect(output / "roles.sqlite") as db:
+                        record = json.loads(db.execute(
+                            "SELECT record FROM advisory_events WHERE kind=? ORDER BY rowid DESC LIMIT 1",
+                            ("afd:" + actor,)).fetchone()[0])
+                    self.assertEqual(record["prompt_digest"], runner.digest(prompt))
+                    self.assertEqual(record["packet_id"], packet["packet_id"])
+                    chosen = record["assessment"]["selected"]
+                    seen.append((actor, packet["observation"]["minute"], chosen))
+                    response["policy_response"] = {"disposition": "decline",
+                                                   "reason": "Synthetic legitimate refusal."}
+                    if actor == "towns" and chosen == "maintenance":
+                        response.update(intent="Allocate our own crew to channel maintenance this interval.",
+                                        policy_response={"disposition": "implement",
+                                                         "reason": "Rough observed conditions; accept lost service time."})
+                    return response
+                self.assertNotIn(afd.MARKER, prompt)
+                if prompt.startswith("Act as trusted Strategic GM. Draft"):
+                    # Only the actually submitted Towns initiative reaches the GM.
+                    active = seen[-1] == ("towns", 43200, "maintenance")
+                    return {"kind": "unilateral", "actions": {
+                        "towns": {"terms": "Use our own crew; service time may be displaced.",
+                                  "effects": [], "maintenance": True}} if active else {}}
+                packet = json.loads(canonical.rsplit("\n", 1)[1])
+                self.assertNotIn("policy_response", json.dumps(packet["choices"]))
+                return {"exchange_id": packet["exchange_id"], "interactions": [],
+                        "actors": {a: {"disposition": "proposed" if c["intent"] else "restraint",
+                                       "assessment": "Consider means.",
+                                       "proposed_terms": "Own crew with service cost." if c["intent"] else None,
+                                       "evidence": ["intent:" + a] if c["intent"] else []}
+                                   for a, c in packet["choices"].items()}}
+
+            def answer(label):
+                if label.startswith("Ordinary unconsidered speech"):
+                    return "[]"
+                return self.h51_operator()(label)
+
+            with patch.object(pilot, "complete_json", side_effect=infer):
+                result = pilot.run("mock", output, months=2, source_revision="test",
+                                   persistence=True, ferry_arm="H5-E", material_speech_review=True,
+                                   faction_dynamics=True, input_fn=answer, display=lambda _: None)
+            self.assertEqual(result["completed_months"], 2)
+            self.assertEqual(result["faction_dynamics"], afd.identity())
+            self.assertEqual(result["requested_calls"], 19)
+            self.assertEqual(len(seen), 10)
+            self.assertIn(("towns", 0, "service"), seen)
+            self.assertIn(("towns", 43200, "maintenance"), seen)
+            state = pilot.read_json(output / "month-02.json")
+            scenario = pilot.read_json(output / "scenario.json")
+            runner.verify_checkpoint(scenario, state)
+            self.assertEqual([r["maintenance"] for r in state["ferry_results"]], [0, 1])
+            self.assertEqual([r["obstruction_after"] for r in state["ferry_results"]], [0, 0])
+            staged = pilot.read_json(output / "month-02-round-01-detached.json")
+            allocated = afd.assess(scenario, staged, "towns", player="maris")
+            self.assertEqual(allocated["selected"], "honor_allocation")
+            self.assertFalse(next(c["available"] for c in allocated["candidates"] if c["id"] == "maintenance"))
+            with sqlite3.connect(output / "roles.sqlite") as db:
+                self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+                self.assertEqual(db.execute("SELECT count(*) FROM advisory_events WHERE kind LIKE 'afd:%'").fetchone()[0], 10)
+                for raw, normalized in db.execute(
+                        "SELECT raw_response,normalized FROM exchanges WHERE role='faction' AND phase='choice'"):
+                    self.assertIn("policy_response", json.loads(raw))
+                    self.assertNotIn("policy_response", json.loads(normalized))
+
+    def test_afd_controls_and_actor_scope(self):
+        from strategic.runtime import faction_dynamics as afd, ferry_process as ferry
+        base = pilot.read_json(pilot.ROOT / "strategic/scenarios/qualification" / pilot.SCENARIO)
+        initial = pilot.read_json(pilot.ROOT / "strategic/scenarios/qualification" / pilot.OPENING)
+
+        def opening(weather):
+            scenario = ferry.derive(base, "H5-E", weather=weather)
+            state = runner.initialize(scenario)
+            for record in (initial, ferry.opening_extension(initial, scenario)):
+                state = runner.establish_context(scenario, state, runner.digest(state), record)
+            return scenario, state
+
+        # Rebuild from independently replayable cases: no future knowledge, no
+        # universal visibility of contemporaneous weather, no policy effect on state.
+        normal, a = opening([0, 0, 0, 0, 0, 0])
+        rough, b = opening([0, 1, 1, 1, 1, 1])
+        future, c = opening([0, 1, 1, 1, 1, 1])
+        before = runner.digest(a)
+        for actor in afd.PROFILES:
+            x = afd.assess(normal, a, actor, player="maris")
+            self.assertEqual(x, afd.assess(normal, a, actor, player="maris"))
+            self.assertEqual(afd.render(x), afd.render(afd.assess(future, c, actor, player="maris")))
+            y = afd.assess(rough, runner.advance(rough, b), actor, player="maris")
+            calm_next = afd.assess(normal, runner.advance(normal, a), actor, player="maris")
+            if actor != "towns":
+                self.assertEqual(afd.render(calm_next), afd.render(y))
+            else:
+                self.assertEqual(x["selected"], "service")
+                self.assertEqual(calm_next["selected"], "service")
+                self.assertEqual(y["selected"], "maintenance")
+                self.assertIn("rough conditions", afd.render(y))
+        self.assertEqual(runner.digest(a), before)
+        with self.assertRaises(ValueError):
+            afd.assess(normal, a, "maris", player="maris")
+        with self.assertRaises(ValueError):
+            afd.require_configuration(ferry.derive(base, "H5-D"), "maris")
+        with TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(ValueError, "AFD requires"):
+                pilot.run("mock", Path(directory) / "private", source_revision="test",
+                          faction_dynamics=True, persistence=True, ferry_arm="H5-D",
+                          material_speech_review=True)
+
+    def test_afd_contact_signal_and_elapsed_time_are_native_scoped(self):
+        from strategic.runtime import faction_dynamics as afd, ferry_process as ferry, faction_deliberation as fd
+        root = pilot.ROOT / "strategic/scenarios/qualification"
+        base, initial = pilot.read_json(root / pilot.SCENARIO), pilot.read_json(root / pilot.OPENING)
+        s = ferry.derive(base, "H5-E")
+        a = runner.initialize(s)
+        for record in (initial, ferry.opening_extension(initial, s)):
+            a = runner.establish_context(s, a, runner.digest(a), record)
+        before = afd.assess(s, a, "bank", player="maris")
+        self.assertEqual(before["selected"], "solicit")
+        # Two messages from the same actual sender are a single contact cue;
+        # no financial commitment is inferred, and the private recipient only sees them.
+        window = fd.open_window(s, a, ["league"])
+        choice = {"league": {"packet_id": window["packets"]["league"]["packet_id"],
+                             "intent": None, "limits": [], "messages": [
+                                 {"recipients": ["bank"], "claim": "Discuss a possible commercial proposal."},
+                                 {"recipients": ["bank"], "claim": "No terms or financing offered."}]}}
+        review = fd.gm_exchange(s, a, window, choice)
+        staged = fd.stage_communications(s, a, window, choice, review["review_id"])
+        after = afd.assess(s, staged, "bank", player="maris")
+        self.assertEqual(after["minute"], before["minute"])
+        self.assertEqual(after["selected"], "underwrite")
+        self.assertEqual(after["candidates"][0]["components"]["correspondence_opportunity"], 1)
+        self.assertEqual(afd.render(afd.assess(s, a, "ridge", player="maris")),
+                         afd.render(afd.assess(s, staged, "ridge", player="maris")))
+        elapsed = runner.advance(s, a)  # synthetic native physical interval, no faction decision claim
+        next_rank = afd.assess(s, elapsed, "bank", player="maris")
+        self.assertEqual(next_rank["candidates"][0]["components"]["elapsed_opportunity_weight"], 1)
+        self.assertEqual(next_rank["selected"], "underwrite")
+
+    def test_afd_response_requires_explicit_policy_disposition_no_substitution(self):
+        from strategic.runtime import faction_dynamics as afd, ferry_process as ferry, faction_deliberation as fd
+        from strategic.runtime.role_history import RoleHistory
+        import sqlite3
+        root = pilot.ROOT / "strategic/scenarios/qualification"
+        base, initial = pilot.read_json(root / pilot.SCENARIO), pilot.read_json(root / pilot.OPENING)
+        s = ferry.derive(base, "H5-E")
+        a = runner.initialize(s)
+        for record in (initial, ferry.opening_extension(initial, s)):
+            a = runner.establish_context(s, a, runner.digest(a), record)
+        with TemporaryDirectory() as directory:
+            p = Path(directory)
+            runner.save(p / "checkpoint.json", a)
+            args = (s, p / "checkpoint.json", p / "roles.sqlite")
+            identity = dict(source_revision="test", session_id="afd", player_actor="maris",
+                            pilot_support=True)
+            j = RoleHistory(*args, **identity, faction_dynamics=True)
+            j.create()
+            handle = j.open_round("choice", ["league"])["league"]
+            self.assertEqual(handle, j.open_round("choice", ["league"])["league"])
+            with self.assertRaisesRegex(ValueError, "identity/source"):
+                RoleHistory(*args, **identity).open_round("choice", ["league"])
+            packet = fd.actor_packet(s, a, "league")
+            raw = {"packet_id": packet["packet_id"], "intent": None, "limits": [], "messages": []}
+            with self.assertRaisesRegex(ValueError, "policy_response"):
+                j.request(handle, lambda _: raw)
+            with self.assertRaises(ValueError):
+                j.request(handle, lambda _: {**raw, "policy_response": {
+                    "disposition": "decline", "reason": "Not affordable."}})
+            self.assertEqual(pilot.read_json(p / "checkpoint.json"), a)
+            with sqlite3.connect(p / "roles.sqlite") as db:
+                self.assertEqual(db.execute("SELECT status FROM exchanges").fetchone()[0], "invalid_response")
+
+    def test_afd_altered_policy_receipt_cannot_bind_actor_response(self):
+        from strategic.runtime import faction_dynamics as afd, ferry_process as ferry, faction_deliberation as fd
+        from strategic.runtime.role_history import RoleHistory
+        import sqlite3
+        root = pilot.ROOT / "strategic/scenarios/qualification"
+        base, initial = pilot.read_json(root / pilot.SCENARIO), pilot.read_json(root / pilot.OPENING)
+        s = ferry.derive(base, "H5-E")
+        a = runner.initialize(s)
+        for record in (initial, ferry.opening_extension(initial, s)):
+            a = runner.establish_context(s, a, runner.digest(a), record)
+        a = runner.advance(s, a)  # synthetic fixture with current rough conditions
+        packet = fd.actor_packet(s, a, "towns")
+        assessment = afd.assess(s, a, "towns", player="maris")
+        self.assertEqual(assessment["selected"], "maintenance")
+        self.assertFalse(ferry.allocation(a))  # a direction is not authorization
+        decline = {"packet_id": packet["packet_id"], "intent": None, "limits": [], "messages": [],
+                   "policy_response": {"disposition": "decline", "reason": "Crew costs outweigh expected benefit."}}
+        self.assertIsNone(afd.validate_response(packet, assessment, decline)["intent"])
+        invalid = {**decline, "policy_response": {"disposition": "implement", "reason": "Will maintain."}}
+        with self.assertRaisesRegex(ValueError, "requires an intention"):
+            afd.validate_response(packet, assessment, invalid)
+        with TemporaryDirectory() as directory:
+            p = Path(directory)
+            runner.save(p / "checkpoint.json", a)
+            j = RoleHistory(s, p / "checkpoint.json", p / "roles.sqlite",
+                            source_revision="test", session_id="afd", player_actor="maris",
+                            pilot_support=True, faction_dynamics=True)
+            j.create()
+            h = j.open_round("choice", ["towns"])["towns"]
+            # Simulated private journal alteration, not a real operator change.
+            with sqlite3.connect(p / "roles.sqlite") as db:
+                record = json.loads(db.execute("SELECT record FROM advisory_events").fetchone()[0])
+                record["assessment"]["selected"] = "service"
+                db.execute("UPDATE advisory_events SET record=?", (json.dumps(record),))
+            with self.assertRaisesRegex(ValueError, "invalid delivered response"):
+                j.request(h, lambda _: decline)
+            self.assertEqual(pilot.read_json(p / "checkpoint.json"), a)
+            with sqlite3.connect(p / "roles.sqlite") as db:
+                self.assertEqual(db.execute("SELECT status FROM exchanges").fetchone()[0], "invalid_response")
