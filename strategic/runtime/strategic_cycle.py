@@ -234,7 +234,7 @@ def _speech_recipients(scenario, state, previous_count):
             if communications.received(scenario, state, record, a)}
 
 
-def _resolve_round(scenario, state, row):
+def _resolve_round(scenario, state, row, *, include_speech=True):
     """Use only existing reviewed stage APIs, never arbitrary checkpoint input."""
     fields = {"kind", "window", "choices", "exchange", "proposal", "release",
               "approve", "responses", "confirmation_id"}
@@ -263,17 +263,101 @@ def _resolve_round(scenario, state, row):
     else:
         raise ValueError("unknown cycle round kind")
     candidate = result["checkpoint"]
-    pending.update(_speech_recipients(scenario, candidate, len(state["requests"])))
+    if include_speech:
+        pending.update(_speech_recipients(scenario, candidate, len(state["requests"])))
     return candidate, result["receipt"], selected, pending
 
 
+def _replay_cycle(scenario, opening, rounds, required_actors):
+    """Resolve only recorded rounds; keep speech separate from material pending decisions."""
+    start = opening["minute"]
+    pending = set(required_actors)
+    # Previously dispatched deliveries at the opening must be considered;
+    # TP.1 only permits deferring new same-minute speech, not opening duties.
+    for record in opening["requests"]:
+        if record.get("origin") == "communication":
+            pending.update(a for a in record["communication"]["recipients"]
+                           if communications.delivery_minute(scenario, record, a) == start)
+    state = opening
+    receipts = []
+    windows = set()
+    speech = {}
+    for row in rounds:
+        previous_count = len(state["requests"])
+        state, receipt, selected, new_pending = _resolve_round(
+            scenario, state, row, include_speech=False)
+        ident = row["window"]["window_id"]
+        if ident in windows:
+            raise ValueError("duplicate decision window in cycle")
+        windows.add(ident)
+        pending = (pending - selected) | new_pending
+        # Selection is actual consideration of earlier delivered speech, not
+        # agreement. Messages delivered by this round have not been seen yet.
+        speech = {key: value for key, value in speech.items() if key[1] not in selected}
+        for record in state["requests"][previous_count:]:
+            if record.get("origin") != "communication":
+                continue
+            message = record["communication"]
+            for actor in message["recipients"]:
+                if communications.received(scenario, state, record, actor):
+                    speech[(message["id"], actor)] = {
+                        "id": message["id"], "recipient": actor,
+                        "sender": record["actor"], "claim": message["claim"],
+                        "delivery_minute": communications.delivery_minute(scenario, record, actor)}
+        receipts.append(receipt)
+        if state["minute"] != start:
+            raise ValueError("resolution round advanced time")
+    return state, receipts, pending, speech
+
+
+def speech_review_candidates(scenario, opening, rounds, *, required_actors):
+    """Private referee view of newly delivered, still unconsidered speech."""
+    fd._check(scenario, opening)
+    if not ferry_process.enabled(scenario):
+        raise ValueError("material speech review is limited to the H5 pilot")
+    if (not isinstance(rounds, list) or not 1 <= len(rounds) <= MAX_ROUNDS
+            or not isinstance(required_actors, list)
+            or any(not isinstance(a, str) for a in required_actors)
+            or sorted(required_actors) != sorted(scenario["actors"])):
+        raise ValueError("invalid H5 speech review inputs")
+    state, _, pending, speech = _replay_cycle(scenario, opening, rounds, required_actors)
+    return {"revision": runner.digest(state), "unresolved_other_actors": sorted(pending),
+            "unconsidered_speech": [speech[key] for key in sorted(speech)]}
+
+
+def _review_speech(scenario, speech, deferred_speech, end):
+    # The trusted referee expressly identifies ordinary messages that may
+    # await the next independently required actor decision. Unclassified or
+    # material speech remains pending. No effect, consent or report is created.
+    if deferred_speech is None:
+        return []
+    if (not ferry_process.enabled(scenario) or not isinstance(deferred_speech, list)
+            or len(deferred_speech) > len(speech)):
+        raise ValueError("invalid H5 speech disposition set")
+    if deferred_speech and end >= scenario["end_minute"]:
+        raise ValueError("no next decision boundary for deferred speech")
+    reviewed = {}
+    for item in deferred_speech:
+        if (not isinstance(item, dict) or set(item) != {"id", "recipient", "reason"}
+                or not isinstance(item["id"], str) or not isinstance(item["recipient"], str)):
+            raise ValueError("invalid speech disposition")
+        key = (item["id"], item["recipient"])
+        if key not in speech or key in reviewed:
+            raise ValueError("speech disposition requires unique unconsidered delivery")
+        reason = text_field(item["reason"], 240)
+        reviewed[key] = {**speech[key], "reason": reason,
+                         "disposition": "ordinary_deferred", "consider_at_minute": end}
+    return [reviewed[key] for key in sorted(reviewed)]
+
+
 def review_advance(scenario, opening, rounds, *, required_actors,
-                   response_windows, basis, ferry_manual=None):
+                   response_windows, basis, ferry_manual=None, deferred_speech=None):
     """Replay a bounded same-minute cycle; preview exactly one native interval.
 
     The referee identifies actual required actors and unresolved narrative
     response windows; these cannot be inferred from free-form descriptions.
-    A native mid-interval delivery blocks this conservative pilot adapter.
+    Only explicitly reviewed ordinary new speech can be deferred in H5.
+    A native mid-interval delivery still blocks this conservative pilot adapter.
     This does not change runner.advance or certify arbitrary direct calls safe.
     """
     fd._check(scenario, opening)
@@ -290,26 +374,11 @@ def review_advance(scenario, opening, rounds, *, required_actors,
         raise ValueError("manual ferry ruling unavailable")
     start = opening["minute"]
     end = min(start + scenario["turn_minutes"], scenario["end_minute"])
-    pending = set(required_actors)
-    # Deliveries at this boundary (including ones dispatched earlier) must
-    # be considered in a fresh window, rather than implicitly ignored.
-    for record in opening["requests"]:
-        if record.get("origin") == "communication":
-            pending.update(a for a in record["communication"]["recipients"]
-                           if communications.delivery_minute(scenario, record, a) == start)
-    state = opening
-    receipts = []
-    windows = set()
-    for row in rounds:
-        state, receipt, selected, new_pending = _resolve_round(scenario, state, row)
-        ident = row["window"]["window_id"]
-        if ident in windows:
-            raise ValueError("duplicate decision window in cycle")
-        windows.add(ident)
-        pending = (pending - selected) | new_pending
-        receipts.append(receipt)
-        if state["minute"] != start:
-            raise ValueError("resolution round advanced time")
+    state, receipts, pending, speech = _replay_cycle(
+        scenario, opening, rounds, required_actors)
+    dispositions = _review_speech(scenario, speech, deferred_speech, end)
+    deferred = {(item["id"], item["recipient"]) for item in dispositions}
+    pending.update(actor for ident, actor in speech if (ident, actor) not in deferred)
     if pending:
         raise ValueError("unresolved faction decisions before advance: " + ", ".join(sorted(pending)))
     # Free-form obligations must be checked by the referee as well as typed
@@ -339,15 +408,18 @@ def review_advance(scenario, opening, rounds, *, required_actors,
               "response_windows": deepcopy(response_windows), "basis": basis,
               "start_minute": start, "end_minute": end,
               "status": "requires_referee_confirmation"}
+    if deferred_speech is not None:
+        review["speech_dispositions"] = dispositions
     if ferry_process.enabled(scenario):
         review["ferry_result_preview"] = ferry_process.reviewed_preview(scenario, state, ferry_manual)
     return {**review, "advance_id": runner.digest(review)}
 
 
 def confirm_advance(scenario, opening, rounds, *, required_actors,
-                    response_windows, basis, advance_id, ferry_manual=None):
+                    response_windows, basis, advance_id, ferry_manual=None, deferred_speech=None):
     review = review_advance(scenario, opening, rounds, required_actors=required_actors,
-                            response_windows=response_windows, basis=basis, ferry_manual=ferry_manual)
+                            response_windows=response_windows, basis=basis, ferry_manual=ferry_manual,
+                            deferred_speech=deferred_speech)
     if advance_id != review["advance_id"]:
         raise ValueError("exact advance confirmation required")
     # Replay only recorded operations, not model calls.
