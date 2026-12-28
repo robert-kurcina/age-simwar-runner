@@ -17,7 +17,7 @@ from strategic.runtime import (
     strategic_cycle as cycle, strategic_settlement as settlement, pilot_support as support,
 )
 from strategic.runtime.communications import text_field
-from strategic.runtime import ferry_process
+from strategic.runtime import ferry_process, faction_dynamics as afd
 from age_runtime.interfaces.model_transport import InvalidModelContent
 
 
@@ -38,9 +38,14 @@ class RoleHistory:
     """Host-only, one scenario/source/session/checkpoint and player identity."""
 
     def __init__(self, scenario, checkpoint, database, *, source_revision,
-                 session_id, player_actor, pilot_support=False):
+                 session_id, player_actor, pilot_support=False, faction_dynamics=False):
         if type(pilot_support) is not bool:
             raise ValueError("explicit pilot support flag required")
+        if type(faction_dynamics) is not bool or (faction_dynamics and not pilot_support):
+            raise ValueError("AFD requires journaled pilot support")
+        if faction_dynamics:
+            afd.require_configuration(scenario, player_actor)
+        self.faction_dynamics = faction_dynamics
         self.pilot_support = pilot_support
         self.scenario = deepcopy(scenario)
         self.checkpoint = Path(checkpoint).resolve()
@@ -59,6 +64,8 @@ class RoleHistory:
         }
         if pilot_support:
             self.identity["pilot_support"] = "CP.2a"
+        if faction_dynamics:
+            self.identity["faction_dynamics"] = afd.identity()
 
     @contextmanager
     def _tx(self):
@@ -154,10 +161,21 @@ class RoleHistory:
                 db.execute("""INSERT INTO rounds(id,window,revision,minute,status)
                     VALUES (?,?,?,?,'open')""",
                            (round_id, _encode(window), window["revision"], state["minute"]))
-            return {a: self._prepare(db, round_id, "choice", a, packet,
-                                     self._actor_prompt(state, a, packet, fd.actor_prompt(packet)))
+            return {a: self._prepare_choice(db, round_id, state, a, packet)
                     for a, packet in window["packets"].items()
                     if not self.pilot_support or a != self.identity["player"]}
+
+    def _prepare_choice(self, db, round_id, state, actor, packet):
+        prompt = self._actor_prompt(state, actor, packet, fd.actor_prompt(packet))
+        if self.faction_dynamics and actor != self.identity["player"]:
+            assessment = afd.assess(self.scenario, state, actor, player=self.identity["player"])
+            prompt = afd.augment_choice(prompt, assessment)
+            # Record separately from the native packet; it is private policy
+            # advice, not world truth or another faction's authorization.
+            self._advisory(db, round_id, "afd:" + actor, {
+                "assessment": assessment, "packet_id": packet["packet_id"],
+                "prompt_digest": runner.digest(prompt)})
+        return self._prepare(db, round_id, "choice", actor, packet, prompt)
 
     def _actor_prompt(self, state, actor, packet, prompt):
         if not self.pilot_support:
@@ -366,7 +384,23 @@ class RoleHistory:
             try:
                 value = _encode(response)
                 if row["phase"] == "choice":
-                    normalized = fd.validate_choice(packet, response)
+                    if self.faction_dynamics and row["actor"] != self.identity["player"]:
+                        assessment = afd.assess(self.scenario, state, row["actor"],
+                                                player=self.identity["player"])
+                        saved = db.execute(
+                            "SELECT record FROM advisory_events WHERE round_id=? AND kind=?",
+                            (row["round_id"], "afd:" + row["actor"])).fetchone()
+                        expected_prompt = afd.augment_choice(self._actor_prompt(
+                            state, row["actor"], packet, fd.actor_prompt(packet)), assessment)
+                        expected_record = {"assessment": assessment, "packet_id": packet["packet_id"],
+                                           "prompt_digest": runner.digest(expected_prompt)}
+                        if (not saved or saved["record"] != _encode(expected_record)
+                                or row["prompt"] != expected_prompt
+                                or row["digest"] != expected_record["prompt_digest"]):
+                            raise ValueError("missing or altered AFD policy assessment")
+                        normalized = afd.validate_response(packet, assessment, response)
+                    else:
+                        normalized = fd.validate_choice(packet, response)
                 elif row["phase"] == "authorization":
                     normalized = settlement.validate_consent(packet, response)
                 elif row["phase"] == "staff":
