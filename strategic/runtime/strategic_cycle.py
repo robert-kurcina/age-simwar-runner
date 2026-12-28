@@ -20,6 +20,58 @@ from strategic.runtime import ferry_process
 MAX_ROUNDS = 6
 MAX_EFFECTS = 8
 POLICY_PREFIX = "inc:v4_policy_"
+REFUSAL_PREFIX = establishment.REFUSAL_PREFIX
+REFUSAL_POLICY = "NR.1"
+REFUSAL_MARKER = "\nRefusal continuation direction:\n"
+REFUSAL_CHOICE_GUIDANCE = (
+    "Recorded refusals are actual decisions, not accepted terms or world effects. "
+    "A recorded reason is the faction's stated rationale, not verified world truth. "
+    "Refusal detail IDs sharing the same release-group segment refer to the same attempted "
+    "release; use them only for linkage, never expose internal identifiers. "
+    "Hold a material refusal until circumstances or terms materially change. "
+    "If a worthwhile alternative exists, choose it or communicate a concrete counteroffer "
+    "in your own messages. New offers require fresh independent consent; do not infer "
+    "an agreement or assume the withheld action was executed. "
+)
+
+
+def _has_refusal_notice(packet):
+    return any(key.startswith(REFUSAL_PREFIX)
+               for key in packet["observation"].get("established_context", {}))
+
+
+def refusal_choice_prompt(packet, prompt):
+    """Only add direction to roles with an actually visible refusal notice."""
+    return (prompt + REFUSAL_MARKER + REFUSAL_CHOICE_GUIDANCE
+            if _has_refusal_notice(packet) else prompt)
+
+
+def refusal_authorization_prompt(packet, prompt):
+    """At exact terms, a prior refusal or withheld approval remains meaningful."""
+    if not _has_refusal_notice(packet):
+        return prompt
+    return (prompt + REFUSAL_MARKER +
+            "Reassess the exact fresh terms. Do not reverse a prior material refusal "
+            "unless changed terms or circumstances overcome its basis. A withheld "
+            "prior approval is not current consent; require actual acceptable exposure. "
+            "If declining, your reason is private, not a transmitted counteroffer.")
+
+
+def refusal_review_prompt(prompt):
+    header, separator, rest = prompt.partition("\n")
+    return (header + " A recorded refusal means no agreement or authorization of the rejected "
+            "release. Private refusal reasons are attributed statements, not world truth or "
+            "authorized speech. Do not disclose them to other actors. Consider actual new "
+            "counteroffers or independently resubmitted initiatives; require fresh exact terms "
+            "and authorization, never resurrect old consent. " + separator + rest)
+
+
+def _refusal_detail(receipt, key, label, description, audience):
+    return {"id": REFUSAL_PREFIX + receipt["confirmation_id"][:20] + "_" + runner.digest(key)[:16],
+            "kind": "administrative_detail", "label": label,
+            "description": description, "audience": sorted(audience),
+            "basis": "Exact reviewed refusal outcome; receipt " + receipt["confirmation_id"]}
+
 
 
 def _policy_id(actor):
@@ -68,7 +120,7 @@ def prepare(scenario, state, window, choices, exchange, proposal, actions):
             if not (is_detail or is_change):
                 raise ValueError("use an existing descriptive detail or change")
             ident = effect["id"]
-            if (not isinstance(ident, str) or ident.startswith(POLICY_PREFIX)
+            if (not isinstance(ident, str) or ident.startswith((POLICY_PREFIX, REFUSAL_PREFIX))
                     or ident in seen):
                 raise ValueError("duplicate or reserved effect identity")
             seen.add(ident)
@@ -226,6 +278,69 @@ def confirm_round(scenario, state, window, choices, exchange, proposal,
             "affected_review": sorted(affected)}
 
 
+def confirm_declined(scenario, state, window, choices, exchange, proposal,
+                     release, approve, responses, confirmation_id, *, kind):
+    """Resolve valid refusal without admitting any proposed action or agreement.
+
+    All authorizations must have actual valid replies and a confirmed decline.
+    Preserve the whole mixed batch; independently submitted speech is separate
+    authority. Only exact, scoped notices of the actual attempted decision and
+    private stated refusal reasons become descriptive records. These are not
+    effects, offers, counteroffers, consent, or evidence that claims are true.
+    """
+    if not ferry_process.enabled(scenario):
+        raise ValueError("NR.1 requires H5")
+    args = (scenario, state, window, choices, exchange, proposal, release, approve, responses)
+    if kind == "unilateral":
+        receipt = review_round(*args)
+    elif kind == "settlement":
+        if any(choice["messages"] for choice in choices.values()):
+            raise ValueError("stage submitted speech in a separate prior window")
+        receipt = ss.review_consent(*args)
+    else:
+        raise ValueError("invalid refusal release kind")
+    if receipt["status"] != "declined" or confirmation_id != receipt["confirmation_id"]:
+        raise ValueError("exact declined authorization confirmation required")
+    review = gm.review(scenario, state, window, choices, exchange, proposal)
+    details = []
+    refused = {actor for actor, response in receipt["responses"].items()
+               if not response["approved"]}
+    withheld = set(receipt["responses"]) - refused
+    if kind == "unilateral":
+        # A mixed batch may contain implicit dependencies. Do not cherry-pick
+        # even if its actions appear independent; require fresh choices/releases.
+        pending = set(release["pending"]) | withheld
+        for actor, action in release["actions"].items():
+            label = ("Own initiative declined; not authorized" if actor in refused else
+                     "Own approved initiative withheld; not implemented")
+            details.append(_refusal_detail(receipt, ["terms", actor], label, action["terms"], [actor]))
+        choice_review = fd.gm_exchange(scenario, state, window, choices)
+        candidate = fd.stage_communications(scenario, state, window, choices,
+                                            choice_review["review_id"])
+    else:
+        offer = release["offer"]
+        # Only the lack of an agreement is shared, not others' votes/reasons.
+        label = "Settlement not agreed: " + ", ".join(offer["parties"])
+        details.append(_refusal_detail(receipt, "offer", label, offer["terms"], offer["parties"]))
+        # An independently proposed other action wasn't settled by this offer.
+        pending = {a for a, assessment in review["actors"].items()
+                   if a != offer["initiator"] and assessment["disposition"] in
+                   ("proposed", "needs_clarification")}
+        candidate = state
+    for actor, response in receipt["responses"].items():
+        if actor in refused:
+            label = ("Own stated reason for declining initiative" if kind == "unilateral" else
+                     "Own stated reason for declining settlement")
+            details.append(_refusal_detail(receipt, ["reason", actor], label,
+                                           response["reason"], [actor]))
+    # Use existing native scoped establishment, never action effects or a new
+    # writer. The H5 six actors imply <=12 details in one declined release.
+    candidate = runner.establish_context(scenario, candidate, runner.digest(candidate),
+                                         {"details": details})
+    runner.verify_checkpoint(scenario, candidate)
+    return {"checkpoint": candidate, "receipt": receipt, "pending": sorted(pending)}
+
+
 def _speech_recipients(scenario, state, previous_count):
     """New same-boundary deliveries warrant fresh actor consideration."""
     return {a for record in state["requests"][previous_count:]
@@ -260,6 +375,9 @@ def _resolve_round(scenario, state, row, *, include_speech=True):
         pending = {a for a, actor in review["actors"].items()
                    if a != initiator and actor["disposition"] in
                    ("proposed", "needs_clarification")}
+    elif row["kind"] in ("declined_unilateral", "declined_settlement"):
+        result = confirm_declined(*args, kind=row["kind"].removeprefix("declined_"))
+        pending = set(result["pending"])
     else:
         raise ValueError("unknown cycle round kind")
     candidate = result["checkpoint"]

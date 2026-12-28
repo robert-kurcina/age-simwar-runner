@@ -39,7 +39,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         source_revision, backend="local", input_fn=input, display=print,
         persistence=False, timeout_seconds=120, ferry_arm=None, ferry_d_source="operator",
         advisory_recovery=False, structured_draft=False, material_speech_review=False,
-        faction_dynamics=False, high_volatility=False, ruthless_npcs=False):
+        faction_dynamics=False, high_volatility=False, ruthless_npcs=False,
+        nonterminal_refusal=False):
     """Start a new pilot from the frozen opening; no resume of old S5b."""
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model identifier required")
@@ -60,6 +61,9 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     if (type(faction_dynamics) is not bool or
             (faction_dynamics and (ferry_arm != "H5-E" or not persistence or not material_speech_review))):
         raise ValueError("AFD requires persistent H5-E and explicit material speech review")
+    if type(nonterminal_refusal) is not bool or (nonterminal_refusal and
+            (not persistence or not ferry_arm or not material_speech_review)):
+        raise ValueError("NR.1 requires persistent H5 and material speech review")
     treatment = doctrine.identity(high_volatility, ruthless_npcs)
     extreme = high_volatility or ruthless_npcs
     if extreme and (ferry_arm != "H5-E" or not persistence or not material_speech_review):
@@ -212,7 +216,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         runner.save(output / "opening-extension.json", extension)
     runner.verify_checkpoint(scenario, state)
     all_actors = sorted(scenario["actors"])
-    log("configuration", arm=treatment_name if extreme else "AFD.1" if faction_dynamics else ferry_arm or "V4-D",
+    arm_name = treatment_name if extreme else "AFD.1" if faction_dynamics else ferry_arm or "V4-D"
+    log("configuration", arm=arm_name + (" + NR.1" if nonterminal_refusal else ""),
         source_revision=source_revision,
         model=model, backend=backend, base=base if backend == "local" else None,
         temperature=0 if backend == "local" else None,
@@ -225,6 +230,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         material_speech_review=material_speech_review,
         **({"faction_dynamics": afd.identity()} if faction_dynamics else {}),
         **({"role_doctrine": treatment} if extreme else {}),
+        **({"refusal_policy": cycle.REFUSAL_POLICY} if nonterminal_refusal else {}),
         months=months, actor_ids=all_actors, player=PLAYER,
         scenario_digest=runner.digest(scenario), opening_digest=runner.digest(initial),
         opening_revision=runner.digest(state), max_rounds=cycle.MAX_ROUNDS,
@@ -240,10 +246,12 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         journal = RoleHistory(scenario, working, output / "roles.sqlite",
                               source_revision=source_revision, session_id=journal_session,
                               player_actor=PLAYER, pilot_support=True, faction_dynamics=faction_dynamics,
-                              high_volatility=high_volatility, ruthless_npcs=ruthless_npcs)
+                              high_volatility=high_volatility, ruthless_npcs=ruthless_npcs,
+                              nonterminal_refusal=nonterminal_refusal)
         journal.create()
         journal.backup(output / "month-00-pair")
     completed = 0
+    declined_rounds = 0
     status = "pilot_horizon"
     try:
         for month in range(1, months + 1):
@@ -367,20 +375,34 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                     for actor, packet in packets.items()}
                 receipt = review_fn(*args, release, release["release_id"], responses)
                 log("authorization_review", receipt=receipt)
+                declined = receipt["status"] == "declined"
                 if receipt["status"] != "ready_for_referee_confirmation":
-                    if journal:
-                        journal.reject_round(round_id, "Authorization declined.")
-                    raise PilotStop("authorization declined; preserve refusal, do not substitute")
-                approve("Confirm exact reviewed round", receipt)
-                if journal:
-                    native = journal.stage_round(round_id, receipt["confirmation_id"])
-                    log("journal_staged_round", round_id=round_id, receipt=native)
-                    journal.commit_pending()
+                    if not (declined and nonterminal_refusal):
+                        if journal:
+                            journal.reject_round(round_id, "Authorization declined.")
+                        raise PilotStop("authorization declined; preserve refusal, do not substitute")
+                    approve("Confirm exact declined outcome", receipt)
+                    native = journal.stage_declined_round(round_id, receipt["confirmation_id"])
+                    log("journal_staged_refusal", round_id=round_id, receipt=native)
+                    if journal.commit_pending() != "declined":
+                        raise ValueError("declined round did not settle exactly")
                     staged = {"checkpoint": read_json(working)}
+                    declined_rounds += 1
+                    log("refusal_resolved", round_id=round_id, receipt=receipt)
+                    display("Exact release declined; no offered action or settlement admitted. "
+                            "Review fresh decisions or a legitimate next time boundary.")
                 else:
-                    staged = confirm_fn(*args, release, release["release_id"], responses,
-                                        receipt["confirmation_id"])
-                row = {"kind": draft["kind"], "window": window, "choices": choices,
+                    approve("Confirm exact reviewed round", receipt)
+                    if journal:
+                        native = journal.stage_round(round_id, receipt["confirmation_id"])
+                        log("journal_staged_round", round_id=round_id, receipt=native)
+                        journal.commit_pending()
+                        staged = {"checkpoint": read_json(working)}
+                    else:
+                        staged = confirm_fn(*args, release, release["release_id"], responses,
+                                            receipt["confirmation_id"])
+                row = {"kind": ("declined_" if declined else "") + draft["kind"],
+                       "window": window, "choices": choices,
                        "exchange": exchange, "proposal": proposal, "release": release,
                        "approve": release["release_id"], "responses": responses,
                        "confirmation_id": receipt["confirmation_id"]}
@@ -502,6 +524,10 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
             result["classification"] = ("experimental " + treatment_name +
                                         " feasibility, not original H5/AFD.1 or causal/AAA qualification")
             result["role_doctrine"] = treatment
+        if nonterminal_refusal:
+            result["refusal_policy"] = cycle.REFUSAL_POLICY
+            result["resolved_declined_rounds"] = declined_rounds
+            result["classification"] += "; NR.1 refusal-capable derivative"
         if ferry_arm == "H5-D" and ferry_d_source == "model":
             result["ferry_d_source"] = "model"
         if journal:
@@ -543,6 +569,8 @@ def main(argv=None):
                         help="Opt-in extreme GM doctrine; persistent H5-E and material speech review")
     parser.add_argument("--ruthless-npcs", action="store_true",
                         help="Opt-in AFD-R NPC doctrine; requires --faction-dynamics")
+    parser.add_argument("--nonterminal-refusal", action="store_true",
+                        help="NR.1: resolve valid declined releases without aborting; persistent H5 with material speech review")
     parser.add_argument("--timeout-seconds", type=int, default=120,
                         help="Local request timeout; default 120, relay unaffected")
     parser.add_argument("--source-revision", required=True, help="Record the actual checked-out revision")
@@ -554,7 +582,8 @@ def main(argv=None):
                  ferry_arm=args.ferry_arm, ferry_d_source=args.ferry_d_source,
                  advisory_recovery=args.advisory_recovery, structured_draft=args.structured_draft,
                  material_speech_review=args.material_speech_review, faction_dynamics=args.faction_dynamics,
-                 high_volatility=args.high_volatility, ruthless_npcs=args.ruthless_npcs)
+                 high_volatility=args.high_volatility, ruthless_npcs=args.ruthless_npcs,
+                 nonterminal_refusal=args.nonterminal_refusal)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "pilot_horizon" else 1
 

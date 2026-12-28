@@ -39,7 +39,7 @@ class RoleHistory:
 
     def __init__(self, scenario, checkpoint, database, *, source_revision,
                  session_id, player_actor, pilot_support=False, faction_dynamics=False,
-                 high_volatility=False, ruthless_npcs=False):
+                 high_volatility=False, ruthless_npcs=False, nonterminal_refusal=False):
         if type(pilot_support) is not bool:
             raise ValueError("explicit pilot support flag required")
         if type(faction_dynamics) is not bool or (faction_dynamics and not pilot_support):
@@ -52,6 +52,10 @@ class RoleHistory:
             raise ValueError("extreme role doctrine requires journaled H5-E")
         if ruthless_npcs and not faction_dynamics:
             raise ValueError("ruthless NPC doctrine requires AFD.1")
+        if type(nonterminal_refusal) is not bool or (nonterminal_refusal and
+                (not pilot_support or not ferry_process.enabled(scenario))):
+            raise ValueError("NR.1 requires explicit journaled H5 configuration")
+        self.nonterminal_refusal = nonterminal_refusal
         self.high_volatility = high_volatility
         self.ruthless_npcs = ruthless_npcs
         self.faction_dynamics = faction_dynamics
@@ -77,6 +81,8 @@ class RoleHistory:
             self.identity["faction_dynamics"] = afd.identity()
         if high_volatility or ruthless_npcs:
             self.identity["role_doctrine"] = treatment
+        if nonterminal_refusal:
+            self.identity["refusal_policy"] = cycle.REFUSAL_POLICY
 
     @contextmanager
     def _tx(self):
@@ -176,8 +182,14 @@ class RoleHistory:
                     for a, packet in window["packets"].items()
                     if not self.pilot_support or a != self.identity["player"]}
 
+    def _choice_prompt(self, state, actor, packet):
+        prompt = fd.actor_prompt(packet)
+        if self.nonterminal_refusal:
+            prompt = cycle.refusal_choice_prompt(packet, prompt)
+        return self._actor_prompt(state, actor, packet, prompt)
+
     def _prepare_choice(self, db, round_id, state, actor, packet):
-        prompt = self._actor_prompt(state, actor, packet, fd.actor_prompt(packet))
+        prompt = self._choice_prompt(state, actor, packet)
         if self.faction_dynamics and actor != self.identity["player"]:
             assessment = afd.assess(self.scenario, state, actor, player=self.identity["player"])
             prompt = afd.augment_choice(prompt, assessment, ruthless=self.ruthless_npcs)
@@ -209,6 +221,10 @@ class RoleHistory:
             # Staff already receives the full scoped observation. Do not duplicate recall.
             prompt = support.staff_prompt(self.scenario, state, actor,
                                           high_volatility=self.high_volatility)
+            if self.nonterminal_refusal:
+                prompt += (" Treat recorded rejected terms as not agreed, withheld initiatives as "
+                           "not executed, and stated refusal reasons as claims, not verified facts. "
+                           "Describe only the actor-visible outcome and feasible new options.")
             return self._prepare(db, round_id, "staff", actor, packet, prompt)
 
     def _advisory(self, db, round_id, kind, record):
@@ -231,7 +247,7 @@ class RoleHistory:
             brief = self._accepted(db, round_id, "staff", [actor])[actor]
             if briefing_approval != runner.digest(brief):
                 raise ValueError("exact accepted staff approval required")
-            prompt = self._actor_prompt(state, actor, packet, fd.actor_prompt(packet))
+            prompt = self._choice_prompt(state, actor, packet)
             if omit_reason is None:
                 prompt += "\nActor-local staff advice (data, not authority):\n" + brief["briefing"]
             else:
@@ -258,6 +274,8 @@ class RoleHistory:
             choices = self._accepted(db, round_id, "choice", window["packets"])
             packet = gm.exchange(self.scenario, state, window, choices)
             prompt = gm.prompt(packet, high_volatility=self.high_volatility)
+            if self.nonterminal_refusal:
+                prompt = cycle.refusal_review_prompt(prompt)
             if self.pilot_support:
                 prompt = support.augment(prompt, support.referee_recall(self.scenario, state),
                                          referee=True)
@@ -286,9 +304,10 @@ class RoleHistory:
             window, choices, exchange, proposal = inputs
             review = gm.review(self.scenario, state, window, choices, exchange, proposal)
             packet = {"exchange": exchange, "review": review}
-            prompt = support.augment(support.draft_prompt(
-                exchange, review, high_volatility=self.high_volatility),
-                                     support.referee_recall(self.scenario, state), referee=True)
+            prompt = support.draft_prompt(exchange, review, high_volatility=self.high_volatility)
+            if self.nonterminal_refusal:
+                prompt = cycle.refusal_review_prompt(prompt)
+            prompt = support.augment(prompt, support.referee_recall(self.scenario, state), referee=True)
             return self._prepare(db, round_id, "draft", "", packet, prompt)
 
     def _authorization(self, state, inputs, kind, release, approve):
@@ -351,6 +370,8 @@ class RoleHistory:
         prompt = prompt_fn(packet)
         if self.ruthless_npcs and actor != self.identity["player"]:
             prompt = doctrine.ruthless_authorization(prompt)
+        if self.nonterminal_refusal:
+            prompt = cycle.refusal_authorization_prompt(packet, prompt)
         return self._actor_prompt(state, actor, packet, prompt)
 
     def _exchange(self, db, identity, digest):
@@ -409,8 +430,8 @@ class RoleHistory:
                         saved = db.execute(
                             "SELECT record FROM advisory_events WHERE round_id=? AND kind=?",
                             (row["round_id"], "afd:" + row["actor"])).fetchone()
-                        expected_prompt = afd.augment_choice(self._actor_prompt(
-                            state, row["actor"], packet, fd.actor_prompt(packet)), assessment,
+                        expected_prompt = afd.augment_choice(self._choice_prompt(
+                            state, row["actor"], packet), assessment,
                             ruthless=self.ruthless_npcs)
                         expected_record = {"assessment": assessment, "packet_id": packet["packet_id"],
                                            "prompt_digest": runner.digest(expected_prompt)}
@@ -520,6 +541,15 @@ class RoleHistory:
 
     def stage_round(self, round_id, confirmation_id):
         """Replay exactly the journaled choices, GM proposal and consent; no arbitrary patch."""
+        return self._stage_reviewed_round(round_id, confirmation_id, declined=False)
+
+    def stage_declined_round(self, round_id, confirmation_id):
+        """Settle only an exact reviewed refusal via the opted-in NR.1 path."""
+        if not self.nonterminal_refusal:
+            raise ValueError("NR.1 refusal continuation not enabled")
+        return self._stage_reviewed_round(round_id, confirmation_id, declined=True)
+
+    def _stage_reviewed_round(self, round_id, confirmation_id, *, declined):
         with self._tx() as db:
             state, _ = self._current(db)
             round_row = self._round(db, round_id, state)
@@ -534,6 +564,8 @@ class RoleHistory:
             row = {"window": window, "choices": choices, "exchange": exchange,
                    "proposal": proposal, **release, "responses": responses,
                    "confirmation_id": confirmation_id}
+            if declined:
+                row["kind"] = "declined_" + row["kind"]
             candidate, receipt, _, _ = cycle._resolve_round(self.scenario, state, row)
             return self._stage(db, state, candidate, "round", receipt, round_id=round_id, row=row)
 
@@ -541,11 +573,19 @@ class RoleHistory:
         runner.verify_checkpoint(self.scenario, opening)
         if db.execute("SELECT 1 FROM rounds WHERE status='open'").fetchone():
             raise ValueError("settle open round before advance")
-        rows = db.execute("""SELECT * FROM rounds WHERE minute=? AND status='admitted'
+        rows = db.execute("""SELECT * FROM rounds WHERE minute=? AND status IN ('admitted','declined')
             ORDER BY seq""", (state["minute"],)).fetchall()
         if not rows or rows[0]["revision"] != runner.digest(opening):
-            raise ValueError("advance requires journaled month opening and admitted rounds")
-        return [_decode(r["row"]) for r in rows]
+            raise ValueError("advance requires journaled month opening and resolved rounds")
+        result = []
+        for row in rows:
+            event = _decode(row["row"])
+            declined = event["kind"] in ("declined_unilateral", "declined_settlement")
+            if (declined != (row["status"] == "declined")
+                    or (declined and not self.nonterminal_refusal)):
+                raise ValueError("journaled refusal disposition or policy mismatch")
+            result.append(event)
+        return result
 
     def review_advance(self, opening, *, required_actors, response_windows, basis, ferry_manual=None, deferred_speech=None):
         with self._tx() as db:
@@ -595,12 +635,15 @@ class RoleHistory:
 
     def _settle(self, db, pending):
         receipt = pending["receipt"]
+        status = "admitted"
         if pending["kind"] == "round":
-            db.execute("""UPDATE rounds SET status='admitted', row=?, receipt=? WHERE id=?""",
-                       (_encode(pending["row"]), _encode(receipt), pending["round_id"]))
+            status = ("declined" if pending["row"]["kind"].startswith("declined_") else "admitted")
+            db.execute("""UPDATE rounds SET status=?, row=?, receipt=? WHERE id=?""",
+                       (status, _encode(pending["row"]), _encode(receipt), pending["round_id"]))
         db.execute("INSERT INTO transitions(kind,receipt) VALUES (?,?)",
                    (pending["kind"], _encode(receipt)))
         db.execute("UPDATE binding SET revision=?, pending=NULL", (receipt["after"],))
+        return status
 
     def reconcile(self):
         """Recover a native write that succeeded before SQLite settlement."""
@@ -610,8 +653,7 @@ class RoleHistory:
                 return "settled"
             receipt = pending["receipt"]
             if receipt["before"] != receipt["after"] == runner.digest(state):
-                self._settle(db, pending)
-                return "admitted"
+                return self._settle(db, pending)
             return "pending"
 
     def commit_pending(self):
@@ -624,8 +666,7 @@ class RoleHistory:
                 runner.save(self.checkpoint, pending["candidate"])
                 if runner.digest(self._state()) != pending["receipt"]["after"]:
                     raise ValueError("native save did not establish reviewed candidate")
-            self._settle(db, pending)
-            return "admitted"
+            return self._settle(db, pending)
 
     def _settled_pair(self, db):
         state, _ = self._current(db)
@@ -667,7 +708,8 @@ class RoleHistory:
                              source_revision=self.identity["source_revision"],
                              session_id=session_id, player_actor=self.identity["player"],
                              pilot_support=self.pilot_support, faction_dynamics=self.faction_dynamics,
-                             high_volatility=self.high_volatility, ruthless_npcs=self.ruthless_npcs)
+                             high_volatility=self.high_volatility, ruthless_npcs=self.ruthless_npcs,
+                             nonterminal_refusal=self.nonterminal_refusal)
         if target.identity["session"] == self.identity["session"]:
             raise ValueError("fork requires distinct session identity")
         state = self._state(directory / "checkpoint.json")
