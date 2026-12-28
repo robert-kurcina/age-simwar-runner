@@ -493,25 +493,26 @@ class RoleHistory:
             raise ValueError("advance requires journaled month opening and admitted rounds")
         return [_decode(r["row"]) for r in rows]
 
-    def review_advance(self, opening, *, required_actors, response_windows, basis, ferry_manual=None):
+    def review_advance(self, opening, *, required_actors, response_windows, basis, ferry_manual=None, deferred_speech=None):
         with self._tx() as db:
             state, _ = self._current(db)
             rounds = self._advance_inputs(db, state, opening)
             review = cycle.review_advance(self.scenario, opening, rounds,
                                           required_actors=required_actors,
-                                          response_windows=response_windows, basis=basis, ferry_manual=ferry_manual)
+                                          response_windows=response_windows, basis=basis, ferry_manual=ferry_manual,
+                                          deferred_speech=deferred_speech)
             if review["resolved_revision"] != runner.digest(state):
                 raise ValueError("journaled round replay differs from checkpoint")
             return review
 
-    def stage_advance(self, opening, *, required_actors, response_windows, basis, advance_id, ferry_manual=None):
+    def stage_advance(self, opening, *, required_actors, response_windows, basis, advance_id, ferry_manual=None, deferred_speech=None):
         with self._tx() as db:
             state, _ = self._current(db)
             rounds = self._advance_inputs(db, state, opening)
             result = cycle.confirm_advance(self.scenario, opening, rounds,
                                            required_actors=required_actors,
                                            response_windows=response_windows, basis=basis,
-                                           advance_id=advance_id, ferry_manual=ferry_manual)
+                                           advance_id=advance_id, ferry_manual=ferry_manual, deferred_speech=deferred_speech)
             if runner.digest(result["resolved_checkpoint"]) != runner.digest(state):
                 raise ValueError("journaled round replay differs from checkpoint")
             return self._stage(db, state, result["checkpoint"], "advance", result["review"])

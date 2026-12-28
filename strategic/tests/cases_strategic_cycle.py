@@ -419,6 +419,91 @@ class StrategicCycleTests(unittest.TestCase):
         runner.verify_checkpoint(self.s, self.state)
         return self.state["ferry_results"][-1]
 
+    def test_tp1_explicit_ordinary_speech_deferral_preserves_material_guards(self):
+        for arm in ("H5-D", "H5-E"):
+            with self.subTest(arm=arm):
+                self.h51_setup(arm=arm)
+                actors = sorted(self.s["actors"])
+                messages = {actor: [{"recipients": [actors[(i + 1) % len(actors)]],
+                                     "claim": "Explore a future discussion, without commitment."}]
+                            for i, actor in enumerate(actors)}
+                row = self.round(self.state, actors, messages=messages)
+                kwargs = dict(required_actors=actors, response_windows=[], basis="Review actual windows.",
+                              ferry_manual={"capacity": 6, "moved": 6, "queue_after": 4,
+                                            "obstruction_after": 0} if arm == "H5-D" else None)
+                before = runner.digest(self.state)
+                view = sc.speech_review_candidates(self.s, self.state, [row], required_actors=actors)
+                self.assertEqual(len(view["unconsidered_speech"]), 6)
+                self.assertEqual(view["unresolved_other_actors"], [])
+                deferred = [{"id": item["id"], "recipient": item["recipient"],
+                             "reason": "Exploratory only; next month's decision is sufficient."}
+                            for item in view["unconsidered_speech"]]
+                for incomplete in (None, [], deferred[:-1]):
+                    with self.assertRaisesRegex(ValueError, "unresolved faction decisions"):
+                        sc.review_advance(self.s, self.state, [row], **kwargs, deferred_speech=incomplete)
+                for bad in (deferred + [deferred[0]], [{**deferred[0], "id": "unknown"}],
+                            [{**deferred[0], "recipient": "outsider"}]):
+                    with self.assertRaisesRegex(ValueError, "unique unconsidered delivery|invalid H5 speech disposition"):
+                        sc.review_advance(self.s, self.state, [row], **kwargs, deferred_speech=bad)
+                urgent = {**kwargs, "response_windows": [{"due_minute": self.s["turn_minutes"],
+                                                          "reason": "Material reply required."}]}
+                with self.assertRaisesRegex(ValueError, "unresolved response window"):
+                    sc.review_advance(self.s, self.state, [row], **urgent, deferred_speech=deferred)
+                # Deferring speech cannot resolve another pending initiative.
+                incomplete = self.round(self.state, actors, messages=messages,
+                                        intents={actors[0]: "Investigate an enterprise."})
+                d = sc.speech_review_candidates(self.s, self.state, [incomplete], required_actors=actors)
+                self.assertIn(actors[0], d["unresolved_other_actors"])
+                dd = [{"id": i["id"], "recipient": i["recipient"], "reason": "Ordinary conversation."}
+                      for i in d["unconsidered_speech"]]
+                with self.assertRaisesRegex(ValueError, "unresolved faction decisions"):
+                    sc.review_advance(self.s, self.state, [incomplete], **kwargs, deferred_speech=dd)
+                # A material admitted effect still requires the affected actor's fresh review.
+                affected = self.round(self.state, actors, messages=messages,
+                    intents={"league": "Announce an independent service."},
+                    actions={"league": {"terms": "Announce a service without borrowing.", "effects": [
+                        {"id": "inc:tp1_notice", "kind": "administrative_detail",
+                         "label": "New service", "description": "League announced a new service.",
+                         "audience": ["league", "ridge"], "basis": "Synthetic independent announcement."}]}})
+                aview = sc.speech_review_candidates(self.s, self.state, [affected], required_actors=actors)
+                self.assertIn("ridge", aview["unresolved_other_actors"])
+                ad = [{"id": i["id"], "recipient": i["recipient"], "reason": "Ordinary conversation."}
+                      for i in aview["unconsidered_speech"]]
+                with self.assertRaisesRegex(ValueError, "unresolved faction decisions.*ridge"):
+                    sc.review_advance(self.s, self.state, [affected], **kwargs, deferred_speech=ad)
+                review = sc.review_advance(self.s, self.state, [row], **kwargs, deferred_speech=deferred)
+                self.assertTrue(all(r["consider_at_minute"] == self.s["turn_minutes"]
+                                    for r in review["speech_dispositions"]))
+                changed = [{**deferred[0], "reason": "Different review basis."}, *deferred[1:]]
+                with self.assertRaisesRegex(ValueError, "exact advance confirmation"):
+                    sc.confirm_advance(self.s, self.state, [row], **kwargs, deferred_speech=changed,
+                                       advance_id=review["advance_id"])
+                result = sc.confirm_advance(self.s, self.state, [row], **kwargs, deferred_speech=deferred,
+                                            advance_id=review["advance_id"])
+                committed = result["checkpoint"]
+                runner.verify_checkpoint(self.s, committed)
+                self.assertEqual(committed["minute"], self.s["turn_minutes"])
+                self.assertEqual(len(committed["ferry_results"]), 1)
+                self.assertEqual(runner.digest(self.state), before)
+                next_window = fd.open_window(self.s, committed, actors)
+                for item in view["unconsidered_speech"]:
+                    self.assertIn(item["id"], json.dumps(next_window["packets"][item["recipient"]]))
+                    outsider = next(a for a in actors if a not in (item["sender"], item["recipient"]))
+                    self.assertNotIn(item["id"], json.dumps(next_window["packets"][outsider]))
+
+    def test_tp1_does_not_defer_speech_already_considered(self):
+        self.h51_setup()
+        actors = sorted(self.s["actors"])
+        row = self.round(self.state, actors,
+                         messages={"league": [{"recipients": ["ridge"], "claim": "Explore later."}]})
+        staged = self.stage(self.state, row)
+        next_row = self.round(staged, ["ridge"])
+        view = sc.speech_review_candidates(self.s, self.state, [row, next_row], required_actors=actors)
+        self.assertEqual(view["unconsidered_speech"], [])
+        review = sc.review_advance(self.s, self.state, [row, next_row],
+                                   required_actors=actors, response_windows=[], basis="Reviewed.")
+        self.assertNotIn("speech_dispositions", review)
+
     def test_h51_reference_trajectories_and_tape_exhaustion(self):
         from strategic.runtime import ferry_process as ferry
         cases = [
