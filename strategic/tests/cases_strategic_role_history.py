@@ -210,8 +210,8 @@ class StrategicRoleHistoryTests(unittest.TestCase):
         self.assertEqual(self.history.receipt(ridge["id"], ridge["digest"])["response"], original)
         league = handles["league"]
         bad = self.choice(league["prompt"], {"league": "Consider an offer."}, {})
-        bad["messages"] = [{"recipients": ["ridge"], "claim": "PRIVATE-SENTINEL" + "x" * 385}]
-        with self.assertRaisesRegex(ValueError, r"invalid delivered response; reject round before retry: messages\[0\]\.claim: 401 characters exceeds 400") as caught:
+        bad["messages"] = [{"recipients": ["ridge"], "claim": "PRIVATE-SENTINEL" + "x" * 785}]
+        with self.assertRaisesRegex(ValueError, r"invalid delivered response; reject round before retry: messages\[0\]\.claim: 801 characters exceeds 800") as caught:
             self.history.request(league, lambda _: bad)
         self.assertNotIn("PRIVATE-SENTINEL", str(caught.exception))
         self.assertEqual(self.history.receipt(league["id"], league["digest"])["status"], "invalid_response")
