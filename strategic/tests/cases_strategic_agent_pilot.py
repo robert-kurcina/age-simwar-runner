@@ -627,9 +627,9 @@ class StrategicAgentPilotTests(unittest.TestCase):
         event = {"label": "Auxiliary berth inspection", "truth": secret, "report": report,
                  "audience": ["towns", "maris"], "basis": "Independent navigation office inspection.",
                  "capacity_delta": -3, "charter_offer": True}
-        outcomes = {}
-        for accept in (True, False):
-            with self.subTest(accept=accept), TemporaryDirectory() as directory:
+        outcomes, final_revisions = {}, {}
+        for compact, accept in ((False, True), (False, False), (True, True), (True, False)):
+            with self.subTest(accept=accept, compact=compact), TemporaryDirectory() as directory:
                 output = Path(directory) / "private"
                 occurrence_calls, authorizations, milestones = [], [], []
                 current_minute = [0]
@@ -641,7 +641,12 @@ class StrategicAgentPilotTests(unittest.TestCase):
                         cycle.REFUSAL_MARKER, 1)[0].split(afd.MARKER, 1)[0].split(
                         "\nActor-local staff advice", 1)[0].splitlines()[-1])
 
-                def infer(prompt, model, base, timeout, *, max_tokens):
+                def infer(prompt, model, base, timeout, *, max_tokens, usage_callback=None):
+                    if compact:
+                        self.assertIsNotNone(usage_callback)
+                        usage_callback({"prompt_tokens": 100, "completion_tokens": 10})
+                    else:
+                        self.assertIsNone(usage_callback)
                     if prompt.startswith("Act as independent Strategic world GM"):
                         packet = parse(prompt)
                         self.assertIn(doctrine.GM_EXTREME, prompt)
@@ -675,6 +680,7 @@ class StrategicAgentPilotTests(unittest.TestCase):
                         actor, view = packet["actor"], packet["observation"]
                         minute = view["minute"]
                         self.assertNotIn(secret, prompt)
+                        self.assertNotIn("evidence_ref", prompt)
                         if actor != "towns":
                             self.assertNotIn('"towns_treasury"', prompt)
                             self.assertNotIn("Spend 10 of the Towns", prompt)
@@ -698,6 +704,10 @@ class StrategicAgentPilotTests(unittest.TestCase):
                         return response
                     if prompt.startswith("Act as trusted Strategic GM. Draft"):
                         packet = parse(prompt)["exchange"]
+                        if compact:
+                            self.assertIn("Runtime-owned establishment records", prompt)
+                            self.assertIn("inc:world_occurrence_", prompt)
+                            self.assertTrue(all(isinstance(c, str) for c in packet["choices"].values()))
                         if packet["minute"] == 43200 and "towns" in packet["choices"]:
                             self.assertIn('"charter":true', prompt)
                             return {"kind": "unilateral", "actions": {"towns": {
@@ -710,13 +720,17 @@ class StrategicAgentPilotTests(unittest.TestCase):
                     if packet["minute"] == 43200 and "towns" in packet["choices"]:
                         self.assertIn(secret, prompt)
                         self.assertIn("charter_available", prompt)
+                    choices = packet["choices"]
+                    if compact:
+                        self.assertIn("Private compact referee packet", prompt)
+                        choices = {a: packet["evidence_index"][ref]["choice"] for a, ref in choices.items()}
                     return {"exchange_id": packet["exchange_id"], "interactions": [],
                             "actors": {a: {"disposition": "proposed" if c["intent"] else
                                            ("communication_only" if c["messages"] else "restraint"),
                                            "assessment": "Review actual means and material exposure.",
                                            "proposed_terms": "Purchase own external charter." if c["intent"] else None,
                                            "evidence": ["intent:" + a] if c["intent"] else []}
-                                       for a, c in packet["choices"].items()}}
+                                       for a, c in choices.items()}}
 
                 def operator(label):
                     if label.startswith("Advance review"):
@@ -733,9 +747,19 @@ class StrategicAgentPilotTests(unittest.TestCase):
                     result = pilot.run("mock", output, months=3, source_revision="test",
                                        persistence=True, ferry_arm="H5-E", material_speech_review=True,
                                        faction_dynamics=True, high_volatility=True, ruthless_npcs=True,
-                                       nonterminal_refusal=True, independent_occurrences=True,
+                                       nonterminal_refusal=True, independent_occurrences=True, compact_context=compact,
                                        input_fn=operator, display=milestones.append)
                 self.assertEqual(result["completed_months"], 3)
+                from strategic.runtime import strategic_interaction as gm
+                self.assertEqual(result.get("context_policy"), gm.COMPACT_POLICY if compact else None)
+                trace = [json.loads(line) for line in (output / "private-trace.jsonl").read_text().splitlines()]
+                actual_prompts = {row["prompt_digest"]: row["prompt"] for row in trace
+                                  if row["kind"] == "inference_input"}
+                if compact:
+                    self.assertTrue(all(row["provider_usage"] == {"prompt_tokens": 100, "completion_tokens": 10}
+                                        for row in trace if row["kind"] == "inference_output"))
+                    self.assertTrue(all(row["parsed_response_bytes"] > 0
+                                        for row in trace if row["kind"] == "inference_output"))
                 self.assertEqual(result["reviewed_occurrence_boundaries"], 2)
                 self.assertEqual(result["admitted_occurrences"], 1)
                 self.assertEqual(result["resolved_declined_rounds"], int(not accept))
@@ -771,11 +795,35 @@ class StrategicAgentPilotTests(unittest.TestCase):
                     self.assertEqual(report in json.dumps(view), actor in ("maris", "towns"))
                     self.assertEqual(ferry.TREASURY in view["values"], actor == "towns")
                 with sqlite3.connect(output / "roles.sqlite") as db:
+                    for phase, packet, prompt, digest in db.execute(
+                            "SELECT phase,packet,prompt,digest FROM exchanges WHERE phase IN ('referee','draft')"):
+                        self.assertEqual(actual_prompts[digest], prompt)
+                        native = json.loads(packet)
+                        if phase == "draft":
+                            native = native["exchange"]
+                        self.assertTrue(all(isinstance(c, dict) for c in native["choices"].values()))
+                    identity = json.loads(db.execute("SELECT identity FROM binding").fetchone()[0])
+                    self.assertEqual(identity.get("context_policy"), gm.COMPACT_POLICY if compact else None)
                     data = db.execute("SELECT status,row FROM rounds WHERE minute=43200 ORDER BY seq").fetchall()
                     self.assertEqual(data[0][0], "occurrence")
                     self.assertEqual(data[1][0], "admitted" if accept else "declined")
                     rows = [json.loads(row) for _, row in data]
                     self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+                if compact:
+                    from strategic.runtime.role_history import RoleHistory
+                    modes = dict(source_revision="test", session_id=result["journal_session"],
+                                 player_actor="maris", pilot_support=True, faction_dynamics=True,
+                                 high_volatility=True, ruthless_npcs=True, nonterminal_refusal=True)
+                    legacy = RoleHistory(s0, output / "working-checkpoint.json",
+                                         output / "roles.sqlite", **modes)
+                    with self.assertRaisesRegex(ValueError, "identity/source mismatch"):
+                        legacy.reconcile()
+                    history = RoleHistory(s0, output / "working-checkpoint.json",
+                                          output / "roles.sqlite", compact_context=True, **modes)
+                    fork = history.fork(output / "month-03-pair", output / "fork.json",
+                                        output / "fork.sqlite", session_id="compact-fork")
+                    self.assertEqual(fork.identity["context_policy"], gm.COMPACT_POLICY)
+                    self.assertEqual(runner.digest(pilot.read_json(output / "fork.json")), runner.digest(state))
                 review = cycle.review_advance(s0, opening, rows, required_actors=sorted(s0["actors"]),
                                               response_windows=[], basis="Reviewed.", deferred_speech=[])
                 replay = cycle.confirm_advance(s0, opening, rows, required_actors=sorted(s0["actors"]),
@@ -786,8 +834,13 @@ class StrategicAgentPilotTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         cycle.review_advance(s0, opening, wrong, required_actors=sorted(s0["actors"]),
                                              response_windows=[], basis="Reviewed.", deferred_speech=[])
-                outcomes[accept] = (month2["values"][ferry.Q], month2["values"][ferry.TREASURY])
-        self.assertEqual(outcomes, {True: (4, 20), False: (6, 30)})
+                outcomes[compact, accept] = (month2["values"][ferry.Q], month2["values"][ferry.TREASURY])
+                final_revisions[compact, accept] = runner.digest(state)
+        for compact in (False, True):
+            self.assertEqual(outcomes[compact, True], (4, 20))
+            self.assertEqual(outcomes[compact, False], (6, 30))
+        for accept in (True, False):
+            self.assertEqual(final_revisions[False, accept], final_revisions[True, accept])
 
     def test_ic1_invalid_or_uncertain_occurrence_stops_before_fresh_choices(self):
         import sqlite3

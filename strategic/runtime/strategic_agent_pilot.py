@@ -41,7 +41,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         persistence=False, timeout_seconds=120, ferry_arm=None, ferry_d_source="operator",
         advisory_recovery=False, structured_draft=False, material_speech_review=False,
         faction_dynamics=False, high_volatility=False, ruthless_npcs=False,
-        nonterminal_refusal=False, independent_occurrences=False):
+        nonterminal_refusal=False, independent_occurrences=False, compact_context=False):
     """Start a new pilot from the frozen opening; no resume of old S5b."""
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model identifier required")
@@ -49,6 +49,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         raise ValueError("pilot horizon must be one to six months")
     if type(persistence) is not bool:
         raise ValueError("explicit persistence flag required")
+    if type(compact_context) is not bool or (compact_context and not persistence):
+        raise ValueError("CP.2b requires explicit persistence")
     if ferry_arm is not None and (ferry_arm not in ("H5-D", "H5-E") or not persistence):
         raise ValueError("H5 ferry experiment requires an explicit arm and persistence")
     if ferry_d_source not in ("operator", "model") or (ferry_d_source == "model" and ferry_arm != "H5-D"):
@@ -110,6 +112,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         call_number += 1
         start = monotonic()
         options = {}
+        usage = {}
         if advisory_recovery and backend == "local" and role == "gm_release_draft":
             options["classify_content"] = True
             if structured_draft:
@@ -119,7 +122,10 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
             prompt_bytes=len(prompt.encode("utf-8")), prompt_digest=runner.digest(prompt), **options)
         try:
             if backend == "local":
-                result = complete_json(prompt, model, base, timeout_seconds, max_tokens=limit, **options)
+                # The optional callback receives numeric provider fields only.
+                result = complete_json(prompt, model, base, timeout_seconds, max_tokens=limit,
+                                       **({"usage_callback": usage.update} if compact_context else {}),
+                                       **options)
             else:
                 stem = "%03d-%s" % (call_number, role.replace(":", "-"))
                 prompt_path = relay / (stem + "-prompt.txt")
@@ -144,10 +150,15 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         except Exception as exc:
             log("inference_failure", call_number=call_number, role=role, error=str(exc),
                 elapsed_seconds=round(monotonic() - start, 3),
-                **({"diagnostic": exc.diagnostic} if isinstance(exc, InvalidModelContent) else {}))
+                **({"diagnostic": exc.diagnostic} if isinstance(exc, InvalidModelContent) else {}),
+                **({"provider_usage": usage or None} if compact_context else {}))
             raise
         log("inference_output", call_number=call_number, role=role, response=result,
-            elapsed_seconds=round(monotonic() - start, 3))
+            elapsed_seconds=round(monotonic() - start, 3),
+            **({"provider_usage": usage or None,
+                "parsed_response_bytes": len(json.dumps(result, ensure_ascii=False, sort_keys=True,
+                                                        allow_nan=False).encode("utf-8"))}
+               if compact_context else {}))
         return result
 
     def calculate_ferry(candidate, month, round_no):
@@ -228,6 +239,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         temperature=0 if backend == "local" else None,
         timeout_seconds=timeout_seconds if backend == "local" else None,
         persistence="CP.2a" if persistence else "control", journal_session=journal_session,
+        **({"context_policy": gm.COMPACT_POLICY} if compact_context else {}),
         inference_independence=("separate stateless loopback requests" if backend == "local"
                                 else "operator-attested separate ChatGPT conversations"),
         elapsed_time_includes_operator_relay=backend == "chatgpt-relay",
@@ -241,7 +253,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         scenario_digest=runner.digest(scenario), opening_digest=runner.digest(initial),
         opening_revision=runner.digest(state), max_rounds=cycle.MAX_ROUNDS,
         operator_role="trusted referee; isolated model is proxy player",
-        token_telemetry="not available from pilot adapter",
+        token_telemetry=("provider-reported when available; relay unavailable" if compact_context
+                         else "not available from pilot adapter"),
         **({"opening_extension_digest": runner.digest(extension),
             "ferry_manual_source": ("independent model calculation, private trace, verified not corrected"
                 if ferry_d_source == "model" else "trusted referee/operator supplied, verified not corrected")
@@ -253,7 +266,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                               source_revision=source_revision, session_id=journal_session,
                               player_actor=PLAYER, pilot_support=True, faction_dynamics=faction_dynamics,
                               high_volatility=high_volatility, ruthless_npcs=ruthless_npcs,
-                              nonterminal_refusal=nonterminal_refusal)
+                              nonterminal_refusal=nonterminal_refusal, compact_context=compact_context)
         journal.create()
         journal.backup(output / "month-00-pair")
     completed = 0
@@ -335,7 +348,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                         packet, invoke("faction:" + actor, prompt, 2048, handle))
                 exchange = gm.exchange(scenario, candidate, window, choices,
                                        contextual_direction=True)
-                proposal = invoke("gm_interaction", gm.prompt(exchange, high_volatility=high_volatility), 4096,
+                proposal = invoke("gm_interaction", None if journal else gm.prompt(
+                    exchange, high_volatility=high_volatility), 4096,
                                   journal.prepare_referee(round_id) if journal else None)
                 reviewed = gm.review(scenario, candidate, window, choices, exchange, proposal)
                 log("interaction_review", review=reviewed)
@@ -345,7 +359,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                 intervention_reason = None
                 recover_speech_only = False
                 try:
-                    draft = invoke("gm_release_draft", support.draft_prompt(
+                    draft = invoke("gm_release_draft", None if journal else support.draft_prompt(
                         exchange, reviewed, high_volatility=high_volatility), 4096,
                                    journal.prepare_draft(round_id) if journal else None)
                 except InvalidModelContent as exc:
@@ -565,6 +579,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
             result["ferry_d_source"] = "model"
         if journal:
             result.update(persistence="CP.2a", journal_session=journal_session)
+            if compact_context:
+                result["context_policy"] = gm.COMPACT_POLICY
             try:
                 working_state = read_json(working)
                 runner.verify_checkpoint(scenario, working_state)
@@ -586,6 +602,8 @@ def main(argv=None):
     parser.add_argument("--months", type=int, default=6, choices=range(1, MAX_MONTHS + 1))
     parser.add_argument("--persistence", action="store_true",
                         help="Opt-in CP.2a journal and scoped historical recall")
+    parser.add_argument("--compact-context", action="store_true",
+                        help="CP.2b: deduplicate private GM evidence without dropping records; requires persistence")
     parser.add_argument("--ferry-arm", choices=("H5-D", "H5-E"),
                         help="Opt-in six-month H5 experiment; requires persistence")
     parser.add_argument("--ferry-d-source", choices=("operator", "model"), default="operator",
@@ -619,7 +637,7 @@ def main(argv=None):
                  material_speech_review=args.material_speech_review, faction_dynamics=args.faction_dynamics,
                  high_volatility=args.high_volatility, ruthless_npcs=args.ruthless_npcs,
                  nonterminal_refusal=args.nonterminal_refusal,
-                 independent_occurrences=args.independent_occurrences)
+                 independent_occurrences=args.independent_occurrences, compact_context=args.compact_context)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "pilot_horizon" else 1
 

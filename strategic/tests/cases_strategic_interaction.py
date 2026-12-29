@@ -42,6 +42,104 @@ class StrategicInteractionTests(unittest.TestCase):
     def validate(self, packet, response):
         return gm.review(self.s, self.state, self.w, self.r, packet, response)
 
+    def test_cp2b_references_preserve_actor_scope_and_canonical_evidence(self):
+        original = self.packet()
+        legacy = gm.delivery_exchange(original)
+        compact = gm.compact_delivery(legacy)
+        self.assertEqual(compact["evidence_index"], legacy["evidence_index"])
+        self.assertEqual(compact["exchange_id"], legacy["exchange_id"])
+        self.assertEqual(legacy, original)
+        self.assertEqual(self.expand_compact(compact), legacy)
+        self.assertIn("Private compact referee packet", gm.prompt(original, compact_context=True))
+        self.assertNotIn("Private compact referee packet", gm.prompt(original))
+        # The compact representation itself is never a native exchange.
+        with self.assertRaises(ValueError):
+            self.validate(compact, self.answer(original))
+        self.assertEqual(self.validate(original, self.answer(original)), self.validate(self.packet(), self.answer(original)))
+
+        # Exact observations are factored; a redacted/older view or nonmatching
+        # report stays inline and cannot be inflated to current private truth.
+        packet = deepcopy(original)
+        obs = packet["observations"]["maris"]
+        ident = "inc:geography"
+        obs["established_context"][ident]["description"] = "Older actor-visible report."
+        ref = "claim:synthetic"
+        packet["evidence_index"][ref] = {"kind": "recorded_speech_not_proof",
+                                         "speaker": "ridge", "minute": 0,
+                                         "message": {"id": "synthetic", "recipients": ["maris"],
+                                                     "claim": "Conditional offer."}}
+        observation = {"id": "synthetic", "recipients": ["maris"], "claim": "Conditional offer.",
+                       "minute": 0, "turn": 0, "speaker": "ridge"}
+        obs["communications"] = [observation, {**observation, "claim": "Actor-specific differing report."}]
+        before = deepcopy(packet)
+        compact = gm.compact_delivery(packet)
+        self.assertEqual(packet, before)
+        view = compact["observations"]["maris"]
+        self.assertEqual(view["communications"][0], {"evidence_ref": ref, "turn": 0})
+        self.assertEqual(view["communications"][1], obs["communications"][1])
+        self.assertEqual(view["established_context"][ident], obs["established_context"][ident])
+        self.assertEqual(self.expand_compact(compact), packet)
+        self.assertNotIn("synthetic", json.dumps(compact["observations"]["league"]))
+
+    @staticmethod
+    def expand_compact(compact):
+        result = deepcopy(compact)
+        evidence = result["evidence_index"]
+        result["choices"] = {actor: evidence[ref]["choice"] for actor, ref in result["choices"].items()}
+        for observation in result["observations"].values():
+            for i, record in enumerate(observation.get("communications", [])):
+                if "evidence_ref" in record:
+                    row = evidence[record["evidence_ref"]]
+                    observation["communications"][i] = {**row["message"], "speaker": row["speaker"],
+                                                        "minute": row["minute"], "turn": record["turn"]}
+            for ident, record in observation.get("established_context", {}).items():
+                if "evidence_ref" in record:
+                    row = evidence[record["evidence_ref"]]["record"]
+                    observation["established_context"][ident] = {k: row[k] for k in record["fields"]}
+        return result
+
+    def test_cp2b_provider_reported_usage_only_numeric_counters(self):
+        from age_runtime.interfaces.model_transport import reported_usage
+        self.assertEqual(reported_usage({}), {})
+        self.assertEqual(reported_usage({"usage": {"prompt_tokens": 123, "completion_tokens": 17,
+                                                    "total_tokens": 140,
+                                                    "prompt_tokens_details": {"cached_tokens": 100, "text": "private"},
+                                                    "completion_tokens_details": {"reasoning_tokens": 5},
+                                                    "output_tokens": True, "input_tokens": -1,
+                                                    "other": "private"}}),
+                         {"prompt_tokens": 123, "completion_tokens": 17, "total_tokens": 140,
+                          "prompt_tokens_details": {"cached_tokens": 100},
+                          "completion_tokens_details": {"reasoning_tokens": 5}})
+
+    def test_cp2b_reserved_effects_are_read_only_and_native_guard_remains(self):
+        from strategic.runtime import strategic_cycle as cycle, establishment, pilot_support
+        packet = self.packet()
+        proposal = self.answer(packet)
+        reviewed = self.validate(packet, proposal)
+        prompt = pilot_support.draft_prompt(packet, reviewed, compact_context=True)
+        for prefix in (cycle.POLICY_PREFIX, cycle.REFUSAL_PREFIX, establishment.OCCURRENCE_PREFIX):
+            self.assertIn(prefix, prompt)
+            effect = {"id": prefix + "test", "kind": "administrative_detail", "label": "Invalid",
+                      "description": "Unsupported duplicate native record.", "audience": ["league"],
+                      "basis": "Test fixture."}
+            with self.assertRaisesRegex(ValueError, "duplicate or reserved effect identity"):
+                cycle.prepare(self.s, self.state, self.w, self.r, packet, proposal,
+                              {"league": {"terms": "Assess own opportunity.", "effects": [effect]}})
+
+    def test_cp2b_transport_usage_callback_keeps_original_response(self):
+        from io import BytesIO
+        from age_runtime.interfaces import model_transport
+        usage = {"prompt_tokens": 10, "completion_tokens": 2,
+                 "completion_tokens_details": {"reasoning_tokens": 1}, "total_tokens": 12}
+        model_envelope = {"choices": [{"message": {"content": '{"ok":true}', "reasoning_content": "not recorded"}}],
+                          "usage": usage}
+        actual = []
+        with patch.object(model_transport, "build_opener") as opener:
+            opener.return_value.open.return_value = BytesIO(json.dumps(model_envelope).encode())
+            response = model_transport.complete_json("fixture", "mock", usage_callback=actual.append)
+        self.assertEqual(response, {"ok": True})
+        self.assertEqual(actual, [usage])
+
     def test_review_is_private_advisory_and_read_only(self):
         before = runner.digest(self.state)
         p = self.packet()

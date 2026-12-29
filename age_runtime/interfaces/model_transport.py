@@ -35,8 +35,29 @@ def endpoint(base):
     return base.rstrip("/") + "/chat/completions"
 
 
+def reported_usage(result):
+    """Return only available nonnegative integer provider usage counters.
+
+    Missing values stay missing; do not derive totals or expose reasoning text.
+    """
+    usage = result.get("usage")
+    if not isinstance(usage, dict):
+        return {}
+    keys = ("prompt_tokens", "completion_tokens", "total_tokens", "input_tokens", "output_tokens")
+    counters = {k: usage[k] for k in keys
+                if type(usage.get(k)) is int and usage[k] >= 0}
+    for key, field in (("prompt_tokens_details", "cached_tokens"),
+                       ("completion_tokens_details", "reasoning_tokens"),
+                       ("input_tokens_details", "cached_tokens"),
+                       ("output_tokens_details", "reasoning_tokens")):
+        detail = usage.get(key)
+        if isinstance(detail, dict) and type(detail.get(field)) is int and detail[field] >= 0:
+            counters[key] = {field: detail[field]}
+    return counters
+
+
 def complete_json(message, model, base="http://127.0.0.1:1234/v1", timeout=60, max_tokens=256, *, temperature=0,
-                  response_format=None, classify_content=False):
+                  response_format=None, classify_content=False, usage_callback=None):
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model ID required")
     if type(temperature) not in (int, float) or not 0 <= temperature <= 2:
@@ -54,6 +75,8 @@ def complete_json(message, model, base="http://127.0.0.1:1234/v1", timeout=60, m
     if len(raw) > 1048576:
         raise ValueError("model response too large")
     result = parse_json(raw)
+    if usage_callback is not None:
+        usage_callback(reported_usage(result))
     choice = result["choices"][0]
     content = choice["message"]["content"]
     if not classify_content:

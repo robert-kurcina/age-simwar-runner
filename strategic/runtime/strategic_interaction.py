@@ -10,6 +10,19 @@ from strategic.runtime.communications import text_field
 from strategic.runtime.strategic_direction import GM_DIRECTION
 from strategic.runtime import ferry_process, role_doctrine as doctrine
 
+COMPACT_POLICY = "CP.2b-referee-refs-v1"
+COMPACT_GUIDANCE = (
+    "Private compact referee packet: choices maps actor to its full submitted choice in "
+    "evidence_index (the choice field); observation communications with evidence_ref refer "
+    "to the indexed message plus its speaker, minute and the explicitly supplied turn. "
+    "Observation established_context entries with evidence_ref refer ONLY to the listed "
+    "fields of that indexed record, not the whole private record. Inline entries remain "
+    "literal actor-visible records. References do not grant access or knowledge: use each "
+    "actor's own observation entries to determine what it actually knows. All evidence_index "
+    "keys remain citable; scope, timestamps and current submissions are unchanged. "
+    "Do not treat private referee facts or recorded claims as universal knowledge.\n"
+)
+
 MAX_INTERACTIONS = 8
 MAX_REFS = 6
 DISPOSITIONS = ("proposed", "blocked", "needs_clarification",
@@ -93,9 +106,62 @@ def delivery_exchange(packet, *, high_volatility=False):
         packet["contextual_direction"], high_volatility=True)}
 
 
-def prompt(packet, *, high_volatility=False):
-    if type(high_volatility) is not bool:
-        raise ValueError("explicit boolean GM doctrine flag required")
+def compact_delivery(packet):
+    """Factor identical evidence in a private GM delivery, not the native exchange.
+
+    Every referenced observation is an exact, explicitly scoped projection.
+    Unsupported or divergent shapes stay inline. No history, evidence IDs,
+    claims, authority or actor knowledge is dropped; this is not a summarizer.
+    """
+    index = packet["evidence_index"]
+    observations = {}
+    for aid, observation in packet["observations"].items():
+        view = deepcopy(observation)
+        if "communications" in view:
+            messages = []
+            for record in view["communications"]:
+                if not isinstance(record, dict) or not isinstance(record.get("id"), str):
+                    messages.append(record)
+                    continue
+                ref = "claim:" + record["id"]
+                evidence = index.get(ref, {})
+                if (evidence.get("kind") == "recorded_speech_not_proof"
+                        and "turn" in record
+                        and record == {**evidence["message"], "speaker": evidence["speaker"],
+                                       "minute": evidence["minute"], "turn": record["turn"]}):
+                    messages.append({"evidence_ref": ref, "turn": record["turn"]})
+                else:
+                    messages.append(record)
+            view["communications"] = messages
+        if "established_context" in view:
+            for ident, record in view["established_context"].items():
+                ref = "detail:" + ident
+                evidence = index.get(ref, {})
+                full = evidence.get("record", {})
+                if (evidence.get("kind") == "established" and isinstance(record, dict)
+                        and all(key in full and full[key] == value for key, value in record.items())):
+                    view["established_context"][ident] = {"evidence_ref": ref, "fields": sorted(record)}
+        observations[aid] = view
+    choices = {}
+    for aid, choice in packet["choices"].items():
+        ref = "intent:" + aid
+        if index.get(ref) != {"kind": "submitted_choice", "actor": aid, "choice": choice}:
+            raise ValueError("compact referee choice does not match indexed submission")
+        choices[aid] = ref
+    return {**packet, "choices": choices, "observations": observations}
+
+
+def prompt_payload(packet, *, high_volatility=False, compact_context=False):
+    """Only the delivered prompt changes; identical native evidence IDs remain."""
+    delivered = delivery_exchange(packet, high_volatility=high_volatility)
+    if compact_context:
+        delivered = compact_delivery(delivered)
+    return delivered
+
+
+def prompt(packet, *, high_volatility=False, compact_context=False):
+    if type(high_volatility) is not bool or type(compact_context) is not bool:
+        raise ValueError("explicit boolean GM doctrine and context flags required")
     direction, guidance = GM_DIRECTION, GUIDANCE
     if high_volatility:
         direction = doctrine.GM_EXTREME
@@ -144,10 +210,16 @@ def prompt(packet, *, high_volatility=False):
         "current submissions separately as identity provenance, not as model citations, "
         "proof of semantic support, agreement or consent. Explicit intent references "
         "that cite no required actor or participant are invalid. "
-        "Allowed evidence keys: " + json.dumps(sorted(packet["evidence_index"])) + "\n"
+        + ("Allowed evidence keys: exactly the keys of evidence_index.\n"
+           if compact_context else
+           "Allowed evidence keys: " + json.dumps(sorted(packet["evidence_index"])) + "\n")
     )
-    return guidance + json.dumps(delivery_exchange(packet, high_volatility=high_volatility),
-                                 ensure_ascii=False, sort_keys=True)
+    if compact_context:
+        guidance = guidance.replace("from this list.", "from evidence_index.")
+        guidance += COMPACT_GUIDANCE
+    return guidance + json.dumps(
+        prompt_payload(packet, high_volatility=high_volatility, compact_context=compact_context),
+        ensure_ascii=False, sort_keys=True, separators=(",", ":") if compact_context else None)
 
 
 def _references(packet, refs, *, field, required=False):
