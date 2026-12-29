@@ -40,7 +40,8 @@ class RoleHistory:
 
     def __init__(self, scenario, checkpoint, database, *, source_revision,
                  session_id, player_actor, pilot_support=False, faction_dynamics=False,
-                 high_volatility=False, ruthless_npcs=False, nonterminal_refusal=False):
+                 high_volatility=False, ruthless_npcs=False, nonterminal_refusal=False,
+                 compact_context=False):
         if type(pilot_support) is not bool:
             raise ValueError("explicit pilot support flag required")
         if type(faction_dynamics) is not bool or (faction_dynamics and not pilot_support):
@@ -56,6 +57,9 @@ class RoleHistory:
         if type(nonterminal_refusal) is not bool or (nonterminal_refusal and
                 (not pilot_support or not ferry_process.enabled(scenario))):
             raise ValueError("NR.1 requires explicit journaled H5 configuration")
+        if type(compact_context) is not bool or (compact_context and not pilot_support):
+            raise ValueError("CP.2b requires journaled pilot support")
+        self.compact_context = compact_context
         self.nonterminal_refusal = nonterminal_refusal
         self.high_volatility = high_volatility
         self.ruthless_npcs = ruthless_npcs
@@ -78,6 +82,8 @@ class RoleHistory:
         }
         if pilot_support:
             self.identity["pilot_support"] = "CP.2a"
+        if compact_context:
+            self.identity["context_policy"] = gm.COMPACT_POLICY
         if faction_dynamics:
             self.identity["faction_dynamics"] = afd.identity()
         if high_volatility or ruthless_npcs:
@@ -311,7 +317,8 @@ class RoleHistory:
             window = _decode(row["window"])
             choices = self._accepted(db, round_id, "choice", window["packets"])
             packet = gm.exchange(self.scenario, state, window, choices)
-            prompt = gm.prompt(packet, high_volatility=self.high_volatility)
+            prompt = gm.prompt(packet, high_volatility=self.high_volatility,
+                               compact_context=self.compact_context)
             if self.nonterminal_refusal:
                 prompt = cycle.refusal_review_prompt(prompt)
             if self.pilot_support:
@@ -342,7 +349,8 @@ class RoleHistory:
             window, choices, exchange, proposal = inputs
             review = gm.review(self.scenario, state, window, choices, exchange, proposal)
             packet = {"exchange": exchange, "review": review}
-            prompt = support.draft_prompt(exchange, review, high_volatility=self.high_volatility)
+            prompt = support.draft_prompt(exchange, review, high_volatility=self.high_volatility,
+                                          compact_context=self.compact_context)
             if self.nonterminal_refusal:
                 prompt = cycle.refusal_review_prompt(prompt)
             prompt = support.augment(prompt, support.referee_recall(self.scenario, state), referee=True)
@@ -755,7 +763,8 @@ class RoleHistory:
                              session_id=session_id, player_actor=self.identity["player"],
                              pilot_support=self.pilot_support, faction_dynamics=self.faction_dynamics,
                              high_volatility=self.high_volatility, ruthless_npcs=self.ruthless_npcs,
-                             nonterminal_refusal=self.nonterminal_refusal)
+                             nonterminal_refusal=self.nonterminal_refusal,
+                             compact_context=self.compact_context)
         if target.identity["session"] == self.identity["session"]:
             raise ValueError("fork requires distinct session identity")
         state = self._state(directory / "checkpoint.json")

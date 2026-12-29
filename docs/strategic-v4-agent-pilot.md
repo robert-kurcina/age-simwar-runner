@@ -72,6 +72,14 @@ For supervised ChatGPT relay use the same `--persistence` switch with the origin
 - Qualification remains actual independent inference: inspect whether an older retrieved record materially influenced an actor or GM decision, whether material recall was missed, whether changed circumstances/knowledge and consent were interpreted correctly, actual prompt bytes/elapsed calls and operator workload. Do not force an older-history opportunity. A focused synthetic integration test demonstrates delivery and replay, not real model use, experience, or superiority. If the first smoke run is quiet, record it honestly; do not manufacture a successful experiment.
 
 
+## CP.2b compact referee context (opt-in)
+
+Add `--compact-context` to an existing `--persistence` invocation (local or supervised relay). This selects `CP.2b-referee-refs-v1` in the journal identity, configuration and result; keep the same explicit mode on reopen/fork. The ordinary control is unchanged. Independent role calls, scoped staff, actual consent, native exchange/review IDs, authority and time advancement are unchanged.
+
+GM review and draft delivery factor exact submitted choices, shared recorded speech and established detail projections into existing evidence-index references; actor-specific differing or older views remain inline. The complete native packet and exact compact delivered prompt remain journaled. The draft explicitly treats runtime-owned policy/refusal/occurrence IDs as read-only; native rejection remains authoritative. Local dispatch logs numeric provider usage only when actually reported (including available cache/reasoning token counts); relay counts remain unknown. Input bytes and parsed-response bytes are not provider token counts. This is lossless delivery factoring, not a semantic history cap or a guarantee of backend context fit. Check the selected backend budget, reserve actual output context and stop rather than truncate essential evidence.
+
+Use a new labeled derivative, check private exact-packet/replay integrity and compare prompt bytes, intervention and call counts alongside consequential gameplay. Do not infer improved agency, better semantic accuracy or longer-horizon qualification from smaller packets alone. See the canonical [CP.2b checkpoint](../strategic/PLAN.md#cp2b--context-and-inference-efficiency-v4-p3p1p2).
+
 ## H5.1 paired ferry pilot (opt-in)
 
 The [H5 experiment](../strategic/docs/strait-compact-h5-experiment.md#h51-native-paired-integration--2026-12-27) now has native rule/role/journal integration. This is a distinct experimental configuration, not the frozen original V4-D, not a gameplay result. On the host with the real LM Studio endpoint and the merged source, use a fresh private directory for each arm. A single interactive tmux session per run is sufficient; continue to require a trusted referee, separate stateless model requests and real actor authorizations.
