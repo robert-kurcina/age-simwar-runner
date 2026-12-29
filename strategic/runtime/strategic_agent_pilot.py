@@ -18,7 +18,7 @@ from strategic.runtime.communications import text_field
 from strategic.runtime.role_history import RoleHistory
 from strategic.runtime.local_model import complete_json, endpoint
 from age_runtime.interfaces.model_transport import InvalidModelContent
-from strategic.runtime import ferry_process, faction_dynamics as afd, role_doctrine as doctrine
+from strategic.runtime import ferry_process, ferry_undertakings, faction_dynamics as afd, role_doctrine as doctrine
 from strategic.runtime import strategic_occurrence as occurrence
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,7 +41,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         persistence=False, timeout_seconds=120, ferry_arm=None, ferry_d_source="operator",
         advisory_recovery=False, structured_draft=False, material_speech_review=False,
         faction_dynamics=False, high_volatility=False, ruthless_npcs=False,
-        nonterminal_refusal=False, independent_occurrences=False, compact_context=False):
+        nonterminal_refusal=False, independent_occurrences=False, compact_context=False,
+        consequential_undertakings=False):
     """Start a new pilot from the frozen opening; no resume of old S5b."""
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model identifier required")
@@ -70,6 +71,9 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     if type(independent_occurrences) is not bool or (independent_occurrences and
             (not persistence or ferry_arm != "H5-E" or not material_speech_review or not nonterminal_refusal)):
         raise ValueError("IC.1 requires persistent H5-E, material speech review and NR.1")
+    if type(consequential_undertakings) is not bool or (consequential_undertakings and
+            (not independent_occurrences or not faction_dynamics)):
+        raise ValueError("AFD.2/TP.3a requires IC.1, AFD.1 and their explicit controls")
     treatment = doctrine.identity(high_volatility, ruthless_npcs)
     extreme = high_volatility or ruthless_npcs
     if extreme and (ferry_arm != "H5-E" or not persistence or not material_speech_review):
@@ -90,7 +94,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     scenario, initial = read_json(root / SCENARIO), read_json(root / OPENING)
     extension = None
     if ferry_arm is not None:
-        scenario = ferry_process.derive(scenario, ferry_arm, independent_occurrences=independent_occurrences)
+        scenario = ferry_process.derive(scenario, ferry_arm, independent_occurrences=independent_occurrences,
+                                        consequential_undertakings=consequential_undertakings)
         extension = ferry_process.opening_extension(initial, scenario)
     output = Path(output)
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -233,7 +238,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     all_actors = sorted(scenario["actors"])
     arm_name = treatment_name if extreme else "AFD.1" if faction_dynamics else ferry_arm or "V4-D"
     log("configuration", arm=arm_name + (" + NR.1" if nonterminal_refusal else "") +
-        (" + IC.1" if independent_occurrences else ""),
+        (" + IC.1" if independent_occurrences else "") +
+        (" + AFD.2/TP.3a" if consequential_undertakings else ""),
         source_revision=source_revision,
         model=model, backend=backend, base=base if backend == "local" else None,
         temperature=0 if backend == "local" else None,
@@ -249,6 +255,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         **({"role_doctrine": treatment} if extreme else {}),
         **({"refusal_policy": cycle.REFUSAL_POLICY} if nonterminal_refusal else {}),
         **({"occurrence_policy": ferry_process.OCCURRENCE_POLICY} if independent_occurrences else {}),
+        **({"undertaking_policy": ferry_undertakings.POLICY} if consequential_undertakings else {}),
         months=months, actor_ids=all_actors, player=PLAYER,
         scenario_digest=runner.digest(scenario), opening_digest=runner.digest(initial),
         opening_revision=runner.digest(state), max_rounds=cycle.MAX_ROUNDS,
@@ -577,6 +584,9 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
             result["classification"] += "; IC.1 independent occurrence derivative"
         if ferry_arm == "H5-D" and ferry_d_source == "model":
             result["ferry_d_source"] = "model"
+        if consequential_undertakings:
+            result["undertaking_policy"] = ferry_undertakings.POLICY
+            result["classification"] += "; AFD.2/TP.3a consequential undertaking derivative"
         if journal:
             result.update(persistence="CP.2a", journal_session=journal_session)
             if compact_context:
@@ -624,6 +634,8 @@ def main(argv=None):
                         help="NR.1: resolve valid declined releases without aborting; persistent H5 with material speech review")
     parser.add_argument("--independent-occurrences", action="store_true",
                         help="IC.1: independent external occurrence after elapsed month and funded Towns charter; requires NR.1 H5-E")
+    parser.add_argument("--consequential-undertakings", action="store_true",
+                        help="AFD.2/TP.3a: consented charter reimbursement and Guild survey; requires IC.1 and AFD.1")
     parser.add_argument("--timeout-seconds", type=int, default=120,
                         help="Local request timeout; default 120, relay unaffected")
     parser.add_argument("--source-revision", required=True, help="Record the actual checked-out revision")
@@ -637,7 +649,8 @@ def main(argv=None):
                  material_speech_review=args.material_speech_review, faction_dynamics=args.faction_dynamics,
                  high_volatility=args.high_volatility, ruthless_npcs=args.ruthless_npcs,
                  nonterminal_refusal=args.nonterminal_refusal,
-                 independent_occurrences=args.independent_occurrences, compact_context=args.compact_context)
+                 independent_occurrences=args.independent_occurrences, compact_context=args.compact_context,
+                 consequential_undertakings=args.consequential_undertakings)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "pilot_horizon" else 1
 

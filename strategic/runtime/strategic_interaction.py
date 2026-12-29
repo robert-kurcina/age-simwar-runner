@@ -189,6 +189,13 @@ def prompt(packet, *, high_volatility=False, compact_context=False):
                      "commit its own available credits for the offered charter, only if currently available; "
                      "review actual submitted intent and cost/benefit. Never claim expenditure or new "
                      "capacity before exact authorization and native fulfillment. ")
+    if packet["evidence_index"].get("ferry:current", {}).get("record", {}).get("consequential_undertakings"):
+        guidance += ("Review the independently submitted concrete reimbursement or inspection intentions against the "
+                     "actual available contract options and respective own means; no invented obligations or "
+                     "generic spending. Previously paid invoices are evidence, not debts. A feasible authorized "
+                     "contract can actually transfer credits or yield a dated finding after elapsed time; "
+                     "propose exact terms and cite ferry:current and the initiating intent. "
+                     "Do not turn a concrete funded undertaking into an endless assessment or force agreement.\n")
     if "contextual_direction" in packet:
         guidance += strategic_attention.delivery_guidance(high_volatility) + "\n"
     guidance += (

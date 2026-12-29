@@ -7,7 +7,7 @@ leave the trusted host. H5-D supplies reviewed arithmetic; H5-E computes it.
 from copy import deepcopy
 from age_runtime.core.persistence import digest
 from strategic.runtime.reserve_accounting import _change
-from strategic.runtime import establishment
+from strategic.runtime import establishment, ferry_undertakings as undertakings
 from strategic.runtime.communications import text_field
 
 
@@ -44,7 +44,7 @@ RULES = ("Private calculation: available slots=max(0, 6-2*obstruction-weather); 
          "The exact condition and arithmetic are referee-only; never infer cause from a delayed report.")
 
 
-def derive(base, arm, *, weather=WEATHER, independent_occurrences=False):
+def derive(base, arm, *, weather=WEATHER, independent_occurrences=False, consequential_undertakings=False):
     """Separate prospective derivative of the exact frozen source, never edit it."""
     if digest(base) != BASE:
         raise ValueError("H5 requires the exact frozen Strait Compact scenario")
@@ -52,6 +52,8 @@ def derive(base, arm, *, weather=WEATHER, independent_occurrences=False):
         raise ValueError("unknown H5 ferry arm")
     if type(independent_occurrences) is not bool or (independent_occurrences and arm != "H5-E"):
         raise ValueError("IC.1 requires a separate H5-E derivative")
+    if type(consequential_undertakings) is not bool or (consequential_undertakings and not independent_occurrences):
+        raise ValueError("AFD.2/TP.3a requires a distinct IC.1 derivative")
     tape = list(weather)
     if len(tape) != 6 or any(type(w) is not int or w not in (0, 1) for w in tape):
         raise ValueError("H5 requires six precommitted weather inputs")
@@ -73,7 +75,16 @@ def derive(base, arm, *, weather=WEATHER, independent_occurrences=False):
         s["action_catalog"] = {CHARTER: {"actors": [OWNER], "description": CHARTER_AUTHORIZATION}}
         s["stock_actions"] = {CHARTER: {"source": TREASURY, "destination": None,
                                          "amount": CHARTER_COST, "purpose": "External ferry charter"}}
+    if consequential_undertakings:
+        undertakings.extend(s)
+        s["action_catalog"][CHARTER]["description"] = charter_authorization(s)
     return s
+
+
+def charter_authorization(scenario):
+    return CHARTER_AUTHORIZATION + (" Share the actual paid charter invoice (month and cost only, no treasury) "
+                                    "with Maris when the purchase is completed; no reimbursement is owed."
+                                    if undertakings.enabled(scenario) else "")
 
 
 def opening_extension(opening, scenario):
@@ -101,6 +112,21 @@ def opening_extension(opening, scenario):
             "The Towns' opening 30 credits are a tracked discretionary balance, not recurring income. "
             "Use the current account, not the opening figure. A confirmed independent external charter "
             "may be available for a limited period; no purchase is implied by availability.", [OWNER]))
+    if undertakings.enabled(scenario):
+        result["details"].extend([
+            detail("inc:charter_invoice_reporting", "Charter purchase reporting",
+                   "For this derivative, exact charter purchases authorize a dated paid invoice report (month and cost only) "
+                   "to Maris on completion. No automatic repayment or obligation. A separately consented five-credit "
+                   "partial reimbursement is supported once per invoice.", ["maris", OWNER]),
+            detail("inc:maris_account", "Tracked Maris account",
+                   "The opening 80 credits and 20-credit reserve are author configuration; use the current account.",
+                   ["maris"]),
+            detail("inc:guild_account", "Tracked Guild account",
+                   "The opening 25 credits are a tracked balance; use the current account.", ["guild"]),
+            detail("inc:channel_inspection", "Independent channel inspection",
+                   "A three-credit Guild-funded independent channel inspection may be agreed with Towns; "
+                   "the actual dated finding is shared only with Guild and Towns.", ["guild", OWNER]),
+        ])
     return result
 
 
@@ -117,8 +143,10 @@ def validate(s):
         return
     cfg = s["ferry_process"]
     if (not isinstance(cfg, dict) or set(cfg) not in ({"arm", "weather"},
-            {"arm", "weather", "occurrence_policy"}) or not isinstance(cfg["weather"], list)
-            or ("occurrence_policy" in cfg and cfg["occurrence_policy"] != OCCURRENCE_POLICY)):
+            {"arm", "weather", "occurrence_policy"}, {"arm", "weather", "occurrence_policy", "undertaking_policy"})
+            or not isinstance(cfg["weather"], list)
+            or ("occurrence_policy" in cfg and cfg["occurrence_policy"] != OCCURRENCE_POLICY)
+            or ("undertaking_policy" in cfg and not undertakings.enabled(s))):
         raise ValueError("invalid H5 process configuration")
     # Strict scenario-local writer boundary. Reconstruct and pin the original
     # before comparing the whole derivative; no alternative writer, exposed
@@ -130,14 +158,14 @@ def validate(s):
         for name in ("action_catalog", "stock_actions"):
             base.pop(name, None)
     base.update(id="strait-compact-s5a-experiment", end_minute=2073601, initial={})
-    for actor in (OWNER, REPORTER):
+    for actor in (OWNER, REPORTER, "guild") if undertakings.enabled(s) else (OWNER, REPORTER):
         profile = base.get("actors", {}).get(actor)
         if not isinstance(profile, dict):
             raise ValueError("H5 requires the frozen owner and report recipient")
         profile.pop("visible_keys", None)
         profile.pop("report_delay_minutes", None)
     if s != derive(base, cfg["arm"], weather=cfg["weather"],
-                   independent_occurrences=occurrence_enabled(s)):
+                   independent_occurrences=occurrence_enabled(s), consequential_undertakings=undertakings.enabled(s)):
         raise ValueError("H5 scenario differs from the pinned process derivative")
 
 
@@ -390,7 +418,7 @@ def actor_view(s, state, actor):
         **({"current_external_service_change_lots": (
                 occurrence_record(state)["occurrence"]["capacity_delta"]
                 if occurrence_record(state) and occurrence_record(state)["occurrence"] else 0),
-            "charter_offer": CHARTER_AUTHORIZATION if (
+            "charter_offer": charter_authorization(s) if (
                 occurrence_record(state) and occurrence_record(state)["occurrence"] and
                 occurrence_record(state)["occurrence"]["charter_offer"]) else None,
             "charter_affordable": state["values"][TREASURY] >= CHARTER_COST,
@@ -419,6 +447,8 @@ def referee_view(s, state):
                       current_towns_treasury=state["values"][TREASURY],
                       charter_available=charter_available(s, state),
                       charter_authorized=bool(charter_allocation(state)))
+    if undertakings.enabled(s):
+        result["consequential_undertakings"] = undertakings.referee_view(s, state)
     if s["ferry_process"]["arm"] == "H5-E":
         candidates = []
         if last and last["queue_after"] > last["queue_before"]:

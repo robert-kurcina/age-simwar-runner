@@ -17,7 +17,7 @@ from strategic.runtime import (
     strategic_cycle as cycle, strategic_settlement as settlement, pilot_support as support,
 )
 from strategic.runtime.communications import text_field
-from strategic.runtime import ferry_process, faction_dynamics as afd, role_doctrine as doctrine
+from strategic.runtime import ferry_process, ferry_undertakings, faction_dynamics as afd, role_doctrine as doctrine
 from strategic.runtime import strategic_occurrence as occurrence
 from age_runtime.interfaces.model_transport import InvalidModelContent
 
@@ -94,6 +94,10 @@ class RoleHistory:
             if not pilot_support:
                 raise ValueError("IC.1 requires journaled pilot support")
             self.identity["occurrence_policy"] = ferry_process.OCCURRENCE_POLICY
+        if ferry_undertakings.enabled(scenario):
+            if not pilot_support or not faction_dynamics or not nonterminal_refusal:
+                raise ValueError("AFD.2/TP.3a requires journaled AFD.1 and NR.1")
+            self.identity["undertaking_policy"] = ferry_undertakings.POLICY
 
     @contextmanager
     def _tx(self):

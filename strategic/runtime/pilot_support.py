@@ -192,6 +192,16 @@ def draft_prompt(exchange, reviewed, *, high_volatility=False, compact_context=F
                            "10 credits own expense and up to two additional slots, not guaranteed crossings. "
                            "No other actor can authorize it, no generic stock writes or inferred financing. "
                            "An independent occurrence has already been reviewed; do not invent another one here. ")
+    if ferry_current.get("consequential_undertakings"):
+        ferry_guidance += ("For this AFD.2/TP.3a derivative an actual proposed eligible contract uses "
+                           "{kind:settlement,offer:{id,initiator,parties,undertaking}}. "
+                           "Copy undertaking exactly from consequential_undertakings.available_contracts "
+                           "in ferry:current; parties must be the exact listed pair, and do NOT supply label or terms "
+                           "(the native contract generates exact reviewed terms). All parties separately authorize. "
+                           "Do not substitute a merely descriptive settlement for an actual proposed executable "
+                           "contract; no implied reimbursement debt, third-party funds or guaranteed repair. "
+                           "The charter authorization also shares its actual paid invoice with Maris on completion. "
+                           "Keep related parties and distinct proposals separate; do not discard submitted speech. ")
     direction = (doctrine.GM_EXTREME + "Translate actual submitted intentions into consequential, "
                  "feasible exact terms and reviewed effects. Do not reduce a feasible action to "
                  "mere speech or invent an action, consent or new occurrence through this draft. "

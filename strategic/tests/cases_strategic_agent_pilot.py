@@ -842,6 +842,211 @@ class StrategicAgentPilotTests(unittest.TestCase):
         for accept in (True, False):
             self.assertEqual(final_revisions[False, accept], final_revisions[True, accept])
 
+    def test_afd2_tp3a_actual_pilot_payment_and_timed_inspection(self):
+        """Synthetic exact role replies, actual native accounting and journaled advance."""
+        import sqlite3
+        from strategic.runtime import (ferry_process as ferry, ferry_undertakings as u,
+                                       faction_dynamics as afd, pilot_support as support,
+                                       strategic_cycle as cycle, strategic_settlement as settlement,
+                                       strategic_interaction as gm)
+        from strategic.runtime.observations import observe
+        event = {"label": "Channel obstruction", "truth": "Private obstruction change.",
+                 "report": "Ferry service disrupted; independent charter offered.", "audience": ["towns"],
+                 "basis": "Synthetic independent operator report.", "capacity_delta": -3, "charter_offer": True}
+        for accept in (True, False):
+            with self.subTest(accept=accept), TemporaryDirectory() as directory:
+                output = Path(directory) / "private"
+                stats = []
+                def parse(prompt):
+                    return json.loads(prompt.split(support.RECALL_MARKER, 1)[0].split(
+                        cycle.REFUSAL_MARKER, 1)[0].split(afd.MARKER, 1)[0].split(
+                        "\nActor-local staff advice", 1)[0].splitlines()[-1])
+
+                def infer(prompt, model, base, timeout, *, max_tokens, usage_callback=None):
+                    if prompt.startswith("Act as independent Strategic world GM"):
+                        data = parse(prompt)
+                        return {"packet_id": data["packet_id"],
+                                "occurrence": event if data["minute"] == 43200 else None}
+                    if prompt.startswith("Return exactly one JSON object with key briefing"):
+                        self.assertNotIn('"channel_condition"', prompt)
+                        self.assertNotIn('"guild_treasury"', prompt)
+                        return {"briefing": "Review the dated scoped information."}
+                    if prompt.startswith("Act only as the named faction. Authorize"):
+                        data = parse(prompt)
+                        self.assertEqual(data["actor"], "towns")
+                        if "charter_allocation" in data:
+                            self.assertIn("Share the actual paid charter invoice", prompt)
+                        else:
+                            self.assertIn("crew_allocation", data)
+                        return {"packet_id": data["packet_id"], "approved": True, "reason": "Actual own allocation terms."}
+                    if prompt.startswith("Act only as the named faction. Decide whether"):
+                        data = parse(prompt)
+                        contract = data["offer"]["undertaking"]
+                        self.assertIn("exact amount", prompt)
+                        stats.append((contract["kind"], data["actor"]))
+                        return {"packet_id": data["packet_id"], "approved": accept or data["actor"] == "towns",
+                                "reason": "Exact terms acceptable." if accept or data["actor"] == "towns"
+                                else "Preserve own resources; decline."}
+                    if prompt.startswith("Act only as the named faction"):
+                        data = parse(prompt)
+                        actor, view = data["actor"], data["observation"]
+                        month = view["minute"] // 43200 + 1
+                        if actor not in ("guild", "towns"):
+                            self.assertNotIn('"channel_condition"', prompt)
+                        if actor not in ("maris", "towns"):
+                            self.assertNotIn('"charter_invoices"', prompt)
+                        if actor != "guild":
+                            self.assertNotIn('"guild_treasury"', prompt)
+                        if actor != "maris":
+                            self.assertNotIn('"maris_treasury"', prompt)
+                        response = {"packet_id": data["packet_id"], "intent": None, "limits": [], "messages": []}
+                        if month == 2 and actor == "towns":
+                            response["intent"] = "Buy offered charter from own funds and share the paid invoice."
+                        if month == 3 and actor == "towns":
+                            self.assertIn({"kind": u.REIMBURSE, "invoice_month": 2},
+                                          view["consequential_undertakings"]["available_contracts"])
+                            response["intent"] = "Request a voluntary five-credit partial contribution from Maris toward our paid month-two invoice."
+                        if month == 4 and actor == "guild":
+                            self.assertIn({"kind": u.INSPECT},
+                                          view["consequential_undertakings"]["available_contracts"])
+                            response["intent"] = "Spend three own credits on the independent channel inspection with Towns permission."
+                        if month == 5 and actor == "towns":
+                            found = view["consequential_undertakings"]["inspection"]
+                            self.assertEqual(bool(found), accept)
+                            if accept:
+                                self.assertEqual(found[0]["status"], "completed")
+                                self.assertEqual(found[0]["finding"]["minute"], 172800)
+                                if found[0]["finding"]["channel_condition"] != "clear":
+                                    response["intent"] = "Use own routine crew for maintenance in light of the dated inspection."
+                        if actor != "maris":
+                            response["policy_response"] = {"disposition": "adapt" if response["intent"] else "decline",
+                                                           "reason": "Act on known institution-specific evidence."}
+                        return response
+                    if prompt.startswith("Act as trusted Strategic GM. Draft"):
+                        data = parse(prompt)["exchange"]
+                        month = data["minute"] // 43200 + 1
+                        self.assertIn("native contract generates exact reviewed terms", prompt)
+                        if month == 2:
+                            return {"kind": "unilateral", "actions": {"towns": {
+                                "terms": "Spend 10 own credits, potential two additional slots; report paid invoice to Maris on completion.",
+                                "effects": [], "charter": True}}}
+                        if month == 3:
+                            return {"kind": "settlement", "offer": {"id": "inc:voluntary_recovery", "initiator": "towns",
+                                     "parties": ["maris", "towns"], "undertaking": {"kind": u.REIMBURSE, "invoice_month": 2}}}
+                        if month == 4:
+                            return {"kind": "settlement", "offer": {"id": "inc:agreed_inspection", "initiator": "guild",
+                                     "parties": ["guild", "towns"], "undertaking": {"kind": u.INSPECT}}}
+                        if month == 5 and accept:
+                            choice = data["evidence_index"]["intent:towns"]["choice"]
+                            if choice["intent"]:
+                                return {"kind": "unilateral", "actions": {"towns": {
+                                    "terms": "Allocate own crew; potential lost service slot.", "effects": [], "maintenance": True}}}
+                        return {"kind": "unilateral", "actions": {}}
+                    data = parse(prompt)
+                    choices = {a: data["evidence_index"][ref]["choice"] for a, ref in data["choices"].items()}
+                    return {"exchange_id": data["exchange_id"], "interactions": [],
+                            "actors": {a: {"disposition": "proposed" if c["intent"] else "restraint",
+                                           "assessment": "Review scoped evidence and actual means.",
+                                           "proposed_terms": c["intent"] if c["intent"] else None,
+                                           "evidence": ["intent:" + a, "ferry:current"] if c["intent"] else []}
+                                       for a, c in choices.items()}}
+
+                with patch.object(pilot, "complete_json", side_effect=infer):
+                    result = pilot.run("mock", output, months=5, source_revision="test", persistence=True,
+                                       ferry_arm="H5-E", material_speech_review=True, faction_dynamics=True,
+                                       high_volatility=True, ruthless_npcs=True, nonterminal_refusal=True,
+                                       independent_occurrences=True, compact_context=True, consequential_undertakings=True,
+                                       input_fn=lambda label: "[]" if label.startswith("Ordinary unconsidered speech") else self.h51_operator()(label),
+                                       display=lambda _: None)
+                self.assertEqual(result["completed_months"], 5)
+                self.assertEqual(result["undertaking_policy"], u.POLICY)
+                self.assertEqual(result["resolved_declined_rounds"], 0 if accept else 2)
+                self.assertEqual(stats, [(u.REIMBURSE, "maris"), (u.REIMBURSE, "towns"),
+                                         (u.INSPECT, "guild"), (u.INSPECT, "towns")])
+                s = pilot.read_json(output / "scenario.json")
+                m2 = pilot.read_json(output / "month-02.json")
+                pending_m3 = pilot.read_json(output / "month-03-round-01-detached.json")
+                m3 = pilot.read_json(output / "month-03.json")
+                pending_m4 = pilot.read_json(output / "month-04-round-01-detached.json")
+                m4 = pilot.read_json(output / "month-04.json")
+                state = pilot.read_json(output / "month-05.json")
+                for checkpoint in (m2, pending_m3, m3, pending_m4, m4, state):
+                    runner.verify_checkpoint(s, checkpoint)
+                self.assertEqual(m2["values"][u.TOWNS], 20)
+                self.assertEqual(pending_m3["values"], m2["values"])
+                self.assertEqual(m3["values"][u.MARIS], 75 if accept else 80)
+                self.assertEqual(m3["values"][u.TOWNS], 25 if accept else 20)
+                self.assertEqual(pending_m4["values"][u.GUILD], 25)
+                self.assertEqual(m4["values"][u.GUILD], 22 if accept else 25)
+                rows = [r for r in state["requests"] if r.get("origin") == u.ORIGIN]
+                self.assertEqual(len(rows), 2 if accept else 0)
+                self.assertEqual(not any(c["id"] == "recover_charter" for c in afd.assess(
+                    s, m3, "towns", player="maris")["candidates"]), accept)
+                for actor in s["actors"]:
+                    view = observe(s, m4, actor)
+                    self.assertEqual("channel_condition" in json.dumps(view), accept and actor in ("guild", "towns"))
+                    self.assertEqual("charter_invoices" in json.dumps(view), actor in ("maris", "towns"))
+                if accept:
+                    self.assertEqual(rows[0]["fulfillment"], "stock_transferred")
+                    self.assertEqual(rows[1]["fulfillment"], "stock_expended")
+                    for row, expected in ((rows[0], [(u.MARIS, -5), (u.TOWNS, 5)]),
+                                          (rows[1], [(u.GUILD, -3)])):
+                        self.assertEqual([(e["key"], e["delta"]) for e in state["ledger"]
+                                          if e["id"] == "stock-request:" + str(row["sequence"]) + ":" + e["key"]], expected)
+
+                    self.assertNotIn("finding", next(r for r in pending_m4["requests"] if r.get("action") == u.INSPECT))
+                    self.assertEqual(rows[1]["finding"]["minute"], 172800)
+                    self.assertEqual(state["ferry_results"][4]["maintenance"], 1)
+                else:
+                    self.assertEqual(state["ferry_results"][4]["maintenance"], 0)
+                for owner, action in (("maris", u.REIMBURSE), ("guild", u.INSPECT)):
+                    with self.assertRaisesRegex(ValueError, "consented settlement"):
+                        runner.submit_request(s, state, owner, {"action": action})
+                with sqlite3.connect(output / "roles.sqlite") as db:
+                    identity = json.loads(db.execute("SELECT identity FROM binding").fetchone()[0])
+                    self.assertEqual(identity["undertaking_policy"], u.POLICY)
+                    self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+                    records = [json.loads(row) for row, in db.execute("SELECT row FROM rounds WHERE status='admitted'")]
+                    if accept:
+                        row = next(r for r in records if r["kind"] == "settlement")
+                        offer = row["release"]["offer"]
+                        self.assertEqual(offer["undertaking"], {"kind": u.REIMBURSE, "invoice_month": 2})
+                        self.assertIn("5 credits", offer["terms"])
+                        prior = pilot.read_json(output / "month-03-occurrence-detached.json")
+                        args = (s, prior, row["window"], row["choices"], row["exchange"], row["proposal"])
+                        # No fictional invoice, changed payer/terms, unconsented party,
+                        # or runtime-owned identity can become a scheduled transfer.
+                        for altered in (
+                                {**offer, "undertaking": {"kind": u.REIMBURSE, "invoice_month": 99}},
+                                {**offer, "parties": ["maris", "ridge", "towns"]},
+                                {**offer, "terms": "Maris pays only 2 credits."},
+                                {**offer, "id": "inc:v4_policy_test"}):
+                            with self.assertRaises(ValueError):
+                                settlement.prepare(*args, altered)
+                        with self.assertRaises(ValueError):
+                            settlement.confirm(*args, row["release"], row["approve"],
+                                               {"towns": row["responses"]["towns"]}, row["confirmation_id"])
+                        denied = {**row["responses"], "maris": {**row["responses"]["maris"], "approved": False}}
+                        with self.assertRaises(ValueError):
+                            settlement.confirm(*args, row["release"], row["approve"], denied, row["confirmation_id"])
+                        with self.assertRaises(ValueError):
+                            settlement.confirm(s, state, row["window"], row["choices"], row["exchange"],
+                                               row["proposal"], row["release"], row["approve"], row["responses"],
+                                               row["confirmation_id"])
+                        self.assertNotIn({"kind": u.REIMBURSE, "invoice_month": 2}, u.options(s, state))
+                        self.assertNotIn({"kind": u.INSPECT}, u.options(s, state))
+                        # Counterpart liquidity is private even if a prospective
+                        # recipient sees a scoped eligible invoice.
+                        low = json.loads(json.dumps(prior))
+                        low["values"][u.MARIS] = 20
+                        self.assertNotIn({"kind": u.REIMBURSE, "invoice_month": 2}, u.options(s, low))
+                        self.assertIn({"kind": u.REIMBURSE, "invoice_month": 2}, u.options(s, low, actor="towns"))
+                        self.assertNotIn(u.MARIS, json.dumps(u.actor_view(s, low, "towns")))
+                        tampered = json.loads(json.dumps(state))
+                        next(r for r in tampered["requests"] if r.get("action") == u.INSPECT)["finding"]["channel_condition"] = "fabricated"
+                        with self.assertRaises(ValueError):
+                            runner.verify_checkpoint(s, tampered)
+
     def test_ic1_invalid_or_uncertain_occurrence_stops_before_fresh_choices(self):
         import sqlite3
         from strategic.runtime import ferry_process as ferry

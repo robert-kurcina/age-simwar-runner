@@ -1,4 +1,4 @@
-"""Private reviewed settlement and actor-local consent; descriptive authority only.
+"""Private reviewed settlement and actor-local consent; descriptive or pinned native undertaking.
 
 A trusted referee explicitly releases concrete terms. No private GM analysis
 is automatically copied to an actor. Consent is not fulfillment.
@@ -7,7 +7,7 @@ import json
 from copy import deepcopy
 import re
 
-from strategic.runtime import runner, strategic_interaction as gm
+from strategic.runtime import runner, strategic_interaction as gm, ferry_undertakings as undertakings
 from strategic.runtime.communications import text_field
 from strategic.runtime.establishment import entities, REFUSAL_PREFIX, OCCURRENCE_PREFIX
 from strategic.runtime.observations import observe
@@ -31,8 +31,24 @@ def prepare(scenario, state, window, choices, exchange, proposal, offer):
     extraction of public terms from private GM assessments.
     """
     review = gm.review(scenario, state, window, choices, exchange, proposal)
-    if not isinstance(offer, dict) or set(offer) != {
-            "id", "initiator", "parties", "label", "terms"}:
+    if not isinstance(offer, dict):
+        raise ValueError("invalid settlement offer")
+    descriptive_fields = {"id", "initiator", "parties", "label", "terms"}
+    contract_fields = {"id", "initiator", "parties", "undertaking"}
+    native = "undertaking" in offer
+    if native:
+        if not undertakings.enabled(scenario) or set(offer) not in (
+                contract_fields, contract_fields | {"label", "terms"}):
+            raise ValueError("invalid native undertaking offer")
+        exact = undertakings.exact_contract(scenario, state, offer["undertaking"])
+        if ("label" in offer and (offer["label"] != exact["label"] or offer["terms"] != exact["terms"])):
+            raise ValueError("changed exact undertaking terms")
+        offer = {**offer, "label": exact["label"], "terms": exact["terms"]}
+        if (not isinstance(offer["parties"], list)
+                or any(not isinstance(a, str) for a in offer["parties"])
+                or sorted(offer["parties"]) != exact["parties"]):
+            raise ValueError("undertaking requires its exact consenting parties")
+    elif set(offer) != descriptive_fields:
         raise ValueError("invalid settlement offer")
     ident = offer["id"]
     if (not isinstance(ident, str)
@@ -40,6 +56,10 @@ def prepare(scenario, state, window, choices, exchange, proposal, offer):
             or ident.startswith((REFUSAL_PREFIX, OCCURRENCE_PREFIX))
             or ident in entities(state)):
         raise ValueError("invalid or already established settlement identity")
+    if native:
+        from strategic.runtime.strategic_cycle import POLICY_PREFIX
+        if ident.startswith(POLICY_PREFIX):
+            raise ValueError("native undertaking cannot create a runtime-owned policy record")
     initiator = offer["initiator"]
     if (not isinstance(initiator, str) or initiator not in review["actors"]
             or review["actors"][initiator]["disposition"] != "proposed"):
@@ -57,7 +77,8 @@ def prepare(scenario, state, window, choices, exchange, proposal, offer):
         raise ValueError("missing related interaction party")
     public = {"id": ident, "initiator": initiator, "parties": sorted(parties),
               "label": text_field(offer["label"], 80),
-              "terms": text_field(offer["terms"], 400)}
+              "terms": text_field(offer["terms"], 400),
+              **({"undertaking": deepcopy(offer["undertaking"])} if native else {})}
     body = {"revision": runner.digest(state), "review_id": review["review_id"],
             "offer": public, "minute": state["minute"],
             "scope": "private release review; not consent or execution"}
@@ -94,7 +115,12 @@ def consent_packets(scenario, state, window, choices, exchange, proposal,
 
 
 def consent_prompt(packet):
-    return CONSENT_GUIDANCE + json.dumps(packet, ensure_ascii=False, sort_keys=True)
+    guidance = CONSENT_GUIDANCE
+    if "undertaking" in packet["offer"]:
+        guidance += ("The released native contract describes the exact amount, parties, scope and due boundary. "
+                     "If all parties authorize, it will be committed for actual accounting at that boundary; "
+                     "this is not a completed payment, inspection, agreement on other terms or automatic consent.\n")
+    return guidance + json.dumps(packet, ensure_ascii=False, sort_keys=True)
 
 
 def validate_consent(packet, response):
@@ -143,7 +169,9 @@ def review_consent(scenario, state, window, choices, exchange, proposal,
         r["approved"] for r in accepted.values()) else "declined"
     result = {"revision": release["revision"], "release_id": release["release_id"],
               "responses": accepted, "status": status,
-              "authority": "Descriptive agreement only; no mechanical effect or fulfillment."}
+              "authority": ("Exact native undertaking scheduled for due-boundary accounting only; "
+                            "not fulfilled." if "undertaking" in release["offer"] else
+                            "Descriptive agreement only; no mechanical effect or fulfillment.")}
     return {**result, "confirmation_id": runner.digest(result)}
 
 
@@ -154,7 +182,8 @@ def confirm(scenario, state, window, choices, exchange, proposal, release,
     Native establishment records agreed terms and a provenance digest; the
     receipt must be retained with the private referee trace. Native replay
     verifies the recorded operation, not semantic feasibility or signatures.
-    No time advance, communication, transfer, automatic fulfillment or file save.
+    An opt-in exact native undertaking additionally schedules a stock request;
+    no time advance, immediate transfer, automatic fulfillment or file save.
     """
     receipt = review_consent(scenario, state, window, choices, exchange, proposal,
                              release, approve_release, responses)
@@ -165,10 +194,13 @@ def confirm(scenario, state, window, choices, exchange, proposal, release,
     command = {"details": [{"id": offer["id"], "kind": "administrative_detail",
                             "label": offer["label"], "description": offer["terms"],
                             "audience": offer["parties"],
-                            "basis": "Consented descriptive agreement; receipt "
+                            "basis": ("Consented native undertaking; receipt " if "undertaking" in offer else
+                                      "Consented descriptive agreement; receipt ")
                                      + receipt["confirmation_id"] + "; review "
                                      + release["review_id"]}]}
     candidate = runner.establish_context(scenario, state, release["revision"], command)
+    if "undertaking" in offer:
+        candidate = undertakings.append(scenario, candidate, offer, receipt["confirmation_id"])
     runner.verify_checkpoint(scenario, candidate)
     return {"checkpoint": candidate, "receipt": receipt,
             "release": deepcopy(release), "command": command}
