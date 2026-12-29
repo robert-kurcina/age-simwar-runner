@@ -108,6 +108,14 @@ def exact_contract(s, state, contract):
     """Validate a selected available option; derive exact disclosable terms."""
     if not isinstance(contract, dict) or contract not in options(s, state):
         raise ValueError("undertaking requires eligible invoice/inspection, own funds and unused authority")
+    return contract_terms(contract)
+
+
+def contract_terms(contract):
+    """Fixed public contract language; does not assess eligibility or rival means."""
+    if (not isinstance(contract, dict) or contract.get("kind") not in ACTIONS
+            or set(contract) != ({"kind", "invoice_month"} if contract.get("kind") == REIMBURSE else {"kind"})):
+        raise ValueError("invalid undertaking contract")
     if contract["kind"] == REIMBURSE:
         if type(contract["invoice_month"]) is not int:
             raise ValueError("invoice month must be an integer")

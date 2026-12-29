@@ -263,3 +263,23 @@ The opening remains unchanged narratively. From month two onward, before any fre
 The bounded native effects are a one-interval change of -3 to +3 ordinary ferry slots and/or an opportunity for an independently authorized Towns charter (10 of its 30 opening credits for up to two additional service slots). The exact current offer, affordability and authorization matter. Only verified stock expenditure at the native advance permits additional charter capacity; refusal or nonpurchase incurs no cost. Ordinary weather, maintenance, queues and cargo continue to resolve natively. No repeated charge or carryover of the occurrence's modifier to a new interval. These quantities are synthetic experiment parameters, not economic estimates. Do not expose private truth, receipts, future conditions, hidden mechanics or another actor's treasury in role prompts or player prose.
 
 Synthetic paired three-month runs established native consequence and persistence, not independent-model experience. Against the same berth closure, one Towns charter obtained four moved lots with 20 credits left; the declined charter moved two with all 30 credits left. Both paths continued to month three. Run the actual independent roles through two committed months; inspect their choices and consequences rather than count event prose, then continue to six if informative. If blocked, record the precise boundary and preserve evidence; the separate free-form probe need not wait. This experiment implements neither a general wildcard pool nor a full economy.
+
+
+## Simulation-first Treatment C (SF-C.1)
+
+See the [canonical plan](../strategic/PLAN.md#simulation-first-inference-on-demand--author-approved). The opt-in uses the **same** AFD.2/TP.3a scenario/opening as B. Keep the model, context, weather, occurrence policy, GM doctrine, player and time controls matched; add only the independent policy routing flag for C. Example using the existing supervised relay (or use the documented verified local model backend):
+
+```bash
+python -m strategic.runtime.strategic_agent_pilot \
+  --backend chatgpt-relay --model YOUR_MODEL --months 2 \
+  --source-revision "$(git rev-parse HEAD)" --output PRIVATE_NEW_PATH \
+  --persistence --ferry-arm H5-E --material-speech-review \
+  --faction-dynamics --nonterminal-refusal --independent-occurrences \
+  --compact-context --consequential-undertakings --simulation-first
+```
+
+Use a different new private directory and omit only `--simulation-first` for B. Keep optional high-volatility/ruthless-NPC flags consistent across arms if used. Extend to six on actual successful decision episodes; do not infer quality from fewer calls alone.
+
+Treatment C evaluates known Towns/Guild decisions and exact authorizations from own scoped observations before dispatch. Bank/League/Ridge initial and noncovered ambitions, new scoped facts/speech, active open-ended intentions and periodic review remain independent model routes. All player decisions and independent occurrence proposals remain model/operator exchanges as in the comparator. Completely modeled, speech-free rounds can use deterministic review/draft; noncovered choices/speech require the independent GM. Release, authorization, operator review, refusal continuation, pending-party review, SQLite binding and native advance remain required. If a native settlement is unaffordable or unavailable, the routine referee blocks its release privately, not inventing debt or refusal. For distinct pending initiatives select the actual unresolved actor(s) for another substantive round; never pretend a proposal was fulfilled. No automatic retry/substitution after attempted inference.
+
+The private trace records `simulation_route` for each exchange, with policy identity, mode (script/model), exact script response and scope/reason; only actual requests emit `inference_input/output`. Result includes `scripted_exchanges`, `model_routes`, and actual `requested_calls`. Journal history/receipts label decision source. Do not forward the private route records, policy thresholds, rival state or mechanical prompts to the player. The synthetic six-month fixtures (27 model requests + 38 script exchanges each) verify material effects and deliberate refusal, not live inference savings or gameplay.

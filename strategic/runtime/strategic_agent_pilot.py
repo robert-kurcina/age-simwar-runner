@@ -1,7 +1,8 @@
 """Private, interactive V4-D pilot; loopback calls or supervised ChatGPT relay.
 
-The operator is a trusted referee, NOT the player. No unattended approval,
-fallback choices, synthetic results, or automatic economic adjudication.
+The operator is a trusted referee, NOT the player. No unattended referee
+approval, fallback choices or synthetic results. Explicit Treatment C policy
+routes are distinct from model deliveries; native accounting remains authoritative.
 """
 import argparse
 import json
@@ -19,7 +20,7 @@ from strategic.runtime.role_history import RoleHistory
 from strategic.runtime.local_model import complete_json, endpoint
 from age_runtime.interfaces.model_transport import InvalidModelContent
 from strategic.runtime import ferry_process, ferry_undertakings, faction_dynamics as afd, role_doctrine as doctrine
-from strategic.runtime import strategic_occurrence as occurrence
+from strategic.runtime import strategic_occurrence as occurrence, simulation_first as sf
 
 ROOT = Path(__file__).resolve().parents[2]
 SCENARIO = "strait-compact-s5a.json"
@@ -42,7 +43,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         advisory_recovery=False, structured_draft=False, material_speech_review=False,
         faction_dynamics=False, high_volatility=False, ruthless_npcs=False,
         nonterminal_refusal=False, independent_occurrences=False, compact_context=False,
-        consequential_undertakings=False):
+        consequential_undertakings=False, simulation_first=False):
     """Start a new pilot from the frozen opening; no resume of old S5b."""
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model identifier required")
@@ -74,6 +75,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     if type(consequential_undertakings) is not bool or (consequential_undertakings and
             (not independent_occurrences or not faction_dynamics)):
         raise ValueError("AFD.2/TP.3a requires IC.1, AFD.1 and their explicit controls")
+    if type(simulation_first) is not bool or (simulation_first and not consequential_undertakings):
+        raise ValueError("Treatment C requires consequential undertakings and their explicit controls")
     treatment = doctrine.identity(high_volatility, ruthless_npcs)
     extreme = high_volatility or ruthless_npcs
     if extreme and (ferry_arm != "H5-E" or not persistence or not material_speech_review):
@@ -104,6 +107,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     if backend == "chatgpt-relay":
         relay.mkdir(mode=0o700)
     call_number = 0
+    scripted_counts = {}
+    model_route_counts = {}
 
     def log(kind, **fields):
         with trace_path.open("a", encoding="utf-8") as stream:
@@ -203,6 +208,17 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         if handle is None:
             raise ValueError("persistent inference requires a journaled handle")
         log("journal_handle", role=role, exchange_id=handle["id"], digest=handle["digest"])
+        if simulation_first:
+            route = journal.resolve_simulation(handle)
+            log("simulation_route", role=role, exchange_id=handle["id"], route=route)
+            if route["mode"] == "script":
+                phase = route["phase"]
+                scripted_counts[phase] = scripted_counts.get(phase, 0) + 1
+                # No model request, no relay file or attestation. Exact
+                # independently evaluated output is already journaled.
+                return route["normalized"] if phase == "choice" else route["response"]
+            phase = route["phase"]
+            model_route_counts[phase] = model_route_counts.get(phase, 0) + 1
         normalized = journal.request(handle, lambda delivered: call(role, delivered, limit))
         receipt = journal.receipt(handle["id"], handle["digest"])
         log("journal_accepted", role=role, exchange_id=handle["id"], digest=handle["digest"])
@@ -239,7 +255,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     arm_name = treatment_name if extreme else "AFD.1" if faction_dynamics else ferry_arm or "V4-D"
     log("configuration", arm=arm_name + (" + NR.1" if nonterminal_refusal else "") +
         (" + IC.1" if independent_occurrences else "") +
-        (" + AFD.2/TP.3a" if consequential_undertakings else ""),
+        (" + AFD.2/TP.3a" if consequential_undertakings else "") +
+        (" + Treatment C" if simulation_first else ""),
         source_revision=source_revision,
         model=model, backend=backend, base=base if backend == "local" else None,
         temperature=0 if backend == "local" else None,
@@ -256,6 +273,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         **({"refusal_policy": cycle.REFUSAL_POLICY} if nonterminal_refusal else {}),
         **({"occurrence_policy": ferry_process.OCCURRENCE_POLICY} if independent_occurrences else {}),
         **({"undertaking_policy": ferry_undertakings.POLICY} if consequential_undertakings else {}),
+        **({"simulation_first": sf.identity(), "decision_delivery": "scripted scoped policy or explicit independent inference route"}
+           if simulation_first else {}),
         months=months, actor_ids=all_actors, player=PLAYER,
         scenario_digest=runner.digest(scenario), opening_digest=runner.digest(initial),
         opening_revision=runner.digest(state), max_rounds=cycle.MAX_ROUNDS,
@@ -273,7 +292,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                               source_revision=source_revision, session_id=journal_session,
                               player_actor=PLAYER, pilot_support=True, faction_dynamics=faction_dynamics,
                               high_volatility=high_volatility, ruthless_npcs=ruthless_npcs,
-                              nonterminal_refusal=nonterminal_refusal, compact_context=compact_context)
+                              nonterminal_refusal=nonterminal_refusal, compact_context=compact_context,
+                              simulation_first=simulation_first)
         journal.create()
         journal.backup(output / "month-00-pair")
     completed = 0
@@ -587,6 +607,10 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         if consequential_undertakings:
             result["undertaking_policy"] = ferry_undertakings.POLICY
             result["classification"] += "; AFD.2/TP.3a consequential undertaking derivative"
+        if simulation_first:
+            result.update(simulation_first=sf.identity(), scripted_exchanges=scripted_counts,
+                          model_routes=model_route_counts)
+            result["classification"] += "; simulation-first Treatment C, not live qualification"
         if journal:
             result.update(persistence="CP.2a", journal_session=journal_session)
             if compact_context:
@@ -636,6 +660,8 @@ def main(argv=None):
                         help="IC.1: independent external occurrence after elapsed month and funded Towns charter; requires NR.1 H5-E")
     parser.add_argument("--consequential-undertakings", action="store_true",
                         help="AFD.2/TP.3a: consented charter reimbursement and Guild survey; requires IC.1 and AFD.1")
+    parser.add_argument("--simulation-first", action="store_true",
+                        help="Treatment C: execute scoped modeled NPC policy and routine releases; independent inference on exceptions")
     parser.add_argument("--timeout-seconds", type=int, default=120,
                         help="Local request timeout; default 120, relay unaffected")
     parser.add_argument("--source-revision", required=True, help="Record the actual checked-out revision")
@@ -650,7 +676,7 @@ def main(argv=None):
                  high_volatility=args.high_volatility, ruthless_npcs=args.ruthless_npcs,
                  nonterminal_refusal=args.nonterminal_refusal,
                  independent_occurrences=args.independent_occurrences, compact_context=args.compact_context,
-                 consequential_undertakings=args.consequential_undertakings)
+                 consequential_undertakings=args.consequential_undertakings, simulation_first=args.simulation_first)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "pilot_horizon" else 1
 
