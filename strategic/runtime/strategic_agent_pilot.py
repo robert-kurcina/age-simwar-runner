@@ -257,7 +257,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         (" + IC.1" if independent_occurrences else "") +
         (" + AFD.2/TP.3a" if consequential_undertakings else "") +
         (" + Treatment C" if simulation_first else ""),
-        source_revision=source_revision,
+        source_revision=source_revision, temporal_intent_policy=fd.TEMPORAL_INTENT_POLICY,
         model=model, backend=backend, base=base if backend == "local" else None,
         temperature=0 if backend == "local" else None,
         timeout_seconds=timeout_seconds if backend == "local" else None,
@@ -579,6 +579,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         raise
     finally:
         result = {"status": status, "completed_months": completed,
+                  "temporal_intent_policy": fd.TEMPORAL_INTENT_POLICY,
                   "backend": backend, "requested_calls": call_number,
                   "last_committed_revision": runner.digest(state),
                   "campaign_terminal": state["minute"] >= scenario["end_minute"],

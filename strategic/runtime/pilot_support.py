@@ -121,6 +121,9 @@ def augment(prompt, records, *, referee=False):
         guidance += "These records do not extend the native allowed evidence-index keys."
     else:
         guidance += "If material, explain their effect in your existing intent or limits."
+        if any(record.get("kind") == "own_deferred_objective" for record in records):
+            guidance += (" Reconsider your own deferred objective: submit a current initiative only if warranted; "
+                         "update deferred_intent, explicitly clear it with null, or omit to retain it. No new authority.")
     return prompt + RECALL_MARKER + guidance + "\n" + _json(records)
 
 
@@ -214,7 +217,7 @@ def draft_prompt(exchange, reviewed, *, high_volatility=False, compact_context=F
         "{kind:settlement,offer:{id,initiator,parties,label,terms}}. "
         "Use quoted JSON keys/strings, and every unilateral action must include effects "
         "(use [] for no authorized descriptive effects). Only proposed actors may have "
-        "actions; empty actions is valid for speech/restraint and unresolved "
+        "actions; empty actions is valid for speech/restraint/deferred objectives, and unresolved "
         "intentions stay pending. Terms max 360, describing material exposure, "
         "not future fulfillment. Effects are existing native detail "
         "{id,kind,label,description,audience,basis} or change {id,before,after,basis}; "

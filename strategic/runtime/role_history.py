@@ -86,6 +86,7 @@ class RoleHistory:
             "source_revision": text_field(source_revision, 120),
             "session": text_field(session_id, 128),
             "checkpoint": str(self.checkpoint), "player": player_actor,
+            "temporal_intent_policy": fd.TEMPORAL_INTENT_POLICY,
         }
         if pilot_support:
             self.identity["pilot_support"] = "CP.2a"
@@ -239,14 +240,39 @@ class RoleHistory:
                     for a, packet in window["packets"].items()
                     if not self.pilot_support or a != self.identity["player"]}
 
-    def _choice_prompt(self, state, actor, packet):
+    def _deferred_objective(self, db, actor):
+        """Latest explicit own update from a settled round, never a rival or open reply.
+
+        Legacy/absent fields and scripted choices without an update do not
+        erase an objective. Explicit null does. A record is not authority.
+        """
+        rows = db.execute("""SELECT e.normalized, r.minute FROM exchanges e
+            JOIN rounds r ON r.id=e.round_id
+            WHERE e.actor=? AND e.phase='choice' AND e.status='accepted'
+            AND r.status IN ('admitted','declined') ORDER BY e.seq DESC""", (actor,))
+        for row in rows:
+            choice = _decode(row["normalized"])
+            if "deferred_intent" in choice:
+                if choice["deferred_intent"] is None:
+                    return None
+                return {"kind": "own_deferred_objective", "minute": row["minute"],
+                        "consider_at_minute": row["minute"] + self.scenario["turn_minutes"],
+                        "objective": choice["deferred_intent"],
+                        "basis": "Your own independently submitted, nonexecuting objective; no consent, fulfillment or new authority."}
+        return None
+
+    def _choice_prompt(self, db, state, actor, packet):
         prompt = fd.actor_prompt(packet)
         if self.nonterminal_refusal:
             prompt = cycle.refusal_choice_prompt(packet, prompt)
-        return self._actor_prompt(state, actor, packet, prompt)
+        deferred = self._deferred_objective(db, actor)
+        # Same marker as existing scoped recall, but always include the exact
+        # bounded latest deferred objective, even if ordinary recall is full.
+        records = support.actor_recall(self.scenario, state, actor, packet["observation"]) if self.pilot_support else []
+        return support.augment(prompt, ([deferred] if deferred else []) + records)
 
     def _prepare_choice(self, db, round_id, state, actor, packet):
-        prompt = self._choice_prompt(state, actor, packet)
+        prompt = self._choice_prompt(db, state, actor, packet)
         if self.faction_dynamics and actor != self.identity["player"]:
             assessment = afd.assess(self.scenario, state, actor, player=self.identity["player"])
             prompt = afd.augment_choice(prompt, assessment, ruthless=self.ruthless_npcs)
@@ -304,7 +330,7 @@ class RoleHistory:
             brief = self._accepted(db, round_id, "staff", [actor])[actor]
             if briefing_approval != runner.digest(brief):
                 raise ValueError("exact accepted staff approval required")
-            prompt = self._choice_prompt(state, actor, packet)
+            prompt = self._choice_prompt(db, state, actor, packet)
             if omit_reason is None:
                 prompt += "\nActor-local staff advice (data, not authority):\n" + brief["briefing"]
             else:
@@ -461,6 +487,13 @@ class RoleHistory:
         latest = ({**records[0], "active_unmodeled_intent": records[0]["mode"] == "model" and
                    _decode(rows[0]["normalized"])["intent"] is not None} if records else None)
         last_exception = next((r["minute"] for r in records if r["mode"] == "model"), None)
+        deferred = self._deferred_objective(db, actor)
+        if latest is not None and deferred is not None:
+            # At most once per native boundary for the scheduled review.
+            # New scoped material evidence may independently reopen it sooner.
+            latest["deferred_revisit_minute"] = max(
+                deferred["minute"], last_exception if last_exception is not None else deferred["minute"]
+            ) + self.scenario["turn_minutes"]
         return latest, last_exception
 
     def resolve_simulation(self, handle):
@@ -593,7 +626,7 @@ class RoleHistory:
                             "SELECT record FROM advisory_events WHERE round_id=? AND kind=?",
                             (row["round_id"], "afd:" + row["actor"])).fetchone()
                         expected_prompt = afd.augment_choice(self._choice_prompt(
-                            state, row["actor"], packet), assessment,
+                            db, state, row["actor"], packet), assessment,
                             ruthless=self.ruthless_npcs)
                         expected_record = {"assessment": assessment, "packet_id": packet["packet_id"],
                                            "prompt_digest": runner.digest(expected_prompt)}

@@ -216,7 +216,7 @@ def render(assessment, *, ruthless=False):
             "restraint when warranted. No directive authorizes expenditure, performance or "
             "another faction's consent. Do not communicate the private direction, scores or "
             "mechanism; communicate only your own legitimate policy and offers. "
-            "For this NPC decision only, return the normal four fields plus "
+            "For this NPC decision only, return the normal choice fields (including optional deferred_intent) plus "
             "policy_response, an object exactly {disposition, reason}. "
             "Disposition is implement, adapt, or decline; reason is a concise material "
             "explanation (1–400 characters), not private chain-of-thought. "
@@ -244,7 +244,7 @@ def augment_choice(prompt, assessment, *, ruthless=False):
 def validate_response(packet, assessment, response):
     """Keep exact policy response in private journal; return native choice only."""
     expected = {"packet_id", "intent", "limits", "messages", "policy_response"}
-    if not isinstance(response, dict) or set(response) != expected:
+    if not isinstance(response, dict) or set(response) not in (expected, expected | {"deferred_intent"}):
         raise fd.ChoiceValidationError("AFD response: expected normal choice and policy_response")
     policy = response["policy_response"]
     if (not isinstance(policy, dict) or set(policy) != {"disposition", "reason"}
@@ -254,6 +254,6 @@ def validate_response(packet, assessment, response):
     native = fd.validate_choice(packet, {k: deepcopy(v) for k, v in response.items()
                                         if k != "policy_response"})
     if (policy["disposition"] == "implement" and native["intent"] is None
-            and assessment["selected"] not in ("preserve", "preserve_coverage", "honor_allocation", "service")):
-        raise fd.ChoiceValidationError("policy_response: active implementation requires an intention; adapt or decline otherwise")
+            and not native["messages"] and assessment["selected"] not in ("preserve", "preserve_coverage", "honor_allocation", "service")):
+        raise fd.ChoiceValidationError("policy_response: active implementation requires an intention for this boundary or actual authorized speech; adapt or decline otherwise")
     return native
