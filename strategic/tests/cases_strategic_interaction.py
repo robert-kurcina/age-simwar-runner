@@ -42,6 +42,36 @@ class StrategicInteractionTests(unittest.TestCase):
     def validate(self, packet, response):
         return gm.review(self.s, self.state, self.w, self.r, packet, response)
 
+    def test_tp1c_deferred_objective_is_not_execution_authority(self):
+        from strategic.runtime import strategic_cycle as cycle
+        self.r["guild"]["deferred_intent"] = "Seek access for a future funded survey."
+        packet = self.packet()
+        proposal = self.answer(packet)
+        proposal["actors"]["guild"]["disposition"] = "deferred"
+        self.validate(packet, proposal)
+        altered = deepcopy(proposal)
+        altered["actors"]["guild"].update(disposition="proposed", proposed_terms="Fund a survey now.")
+        with self.assertRaisesRegex(ValueError, "cannot substitute"):
+            self.validate(packet, altered)
+        altered = deepcopy(proposal)
+        altered["actors"]["league"].update(disposition="deferred", proposed_terms=None)
+        with self.assertRaisesRegex(ValueError, "cannot erase"):
+            self.validate(packet, altered)
+        with self.assertRaises(ValueError):
+            cycle.prepare(self.s, self.state, self.w, self.r, packet, proposal,
+                          {"guild": {"terms": "Fund a survey now.", "effects": []}})
+        # The optional field does not expand the original private prose budget.
+        response = deepcopy(self.r["guild"])
+        response["deferred_intent"] = "x" * fd.MAX_PRIVATE_PROSE
+        response["limits"] = ["No expenditure."]
+        with self.assertRaisesRegex(ValueError, "shared budget"):
+            fd.validate_choice(self.w["packets"]["guild"], response)
+        legacy = deepcopy(self.r["guild"])
+        del legacy["deferred_intent"]
+        self.assertNotIn("deferred_intent", fd.validate_choice(self.w["packets"]["guild"], legacy))
+        response = {**legacy, "deferred_intent": None}
+        self.assertIsNone(fd.validate_choice(self.w["packets"]["guild"], response)["deferred_intent"])
+
     def test_cp2b_references_preserve_actor_scope_and_canonical_evidence(self):
         original = self.packet()
         legacy = gm.delivery_exchange(original)

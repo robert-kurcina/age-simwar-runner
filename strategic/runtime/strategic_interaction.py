@@ -26,7 +26,7 @@ COMPACT_GUIDANCE = (
 MAX_INTERACTIONS = 8
 MAX_REFS = 6
 DISPOSITIONS = ("proposed", "blocked", "needs_clarification",
-                "restraint", "communication_only")
+                "restraint", "communication_only", "deferred")
 
 
 class ReviewValidationError(ValueError):
@@ -45,8 +45,11 @@ GUIDANCE = (
     "all surrounding prose. Actors is an object with "
     "exactly one entry per selected faction: disposition, assessment, proposed_terms, "
     "evidence. Disposition is proposed, blocked, needs_clarification, restraint, "
-    "or communication_only. Use restraint or communication_only only for null "
-    "intent, and communication_only if that faction submitted speech. "
+    "communication_only, or deferred. Only a non-null immediate intent may be proposed, "
+    "blocked or need clarification. For null intent use deferred if deferred_intent is non-null "
+    "(even with messages), otherwise communication_only if speech was submitted, otherwise "
+    "restraint. Deferred objectives request no execution and are retained privately; "
+    "never convert them into material proposals or dismiss genuine immediate initiatives. "
     "Assessment is concise text (max 800 characters). Proposed_terms is a "
     "nonempty string (max 800) only for proposed or needs_clarification, otherwise null. "
     "Describe material limits, resource exposure, prerequisites and unresolved "
@@ -296,10 +299,10 @@ def review(scenario, state, window, responses, packet, proposal):
         status = row["disposition"]
         choice = packet["choices"][aid]
         if choice["intent"] is None:
-            expected = "communication_only" if choice["messages"] else "restraint"
+            expected = fd.idle_disposition(choice)
             if status != expected:
                 raise ReviewValidationError(field + ".disposition: GM cannot substitute an intention for a null choice")
-        elif status in ("restraint", "communication_only"):
+        elif status in ("restraint", "communication_only", "deferred"):
             raise ReviewValidationError(field + ".disposition: GM cannot erase a submitted intention")
         terms = row["proposed_terms"]
         if status in ("proposed", "needs_clarification"):

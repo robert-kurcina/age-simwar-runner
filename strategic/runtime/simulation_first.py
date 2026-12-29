@@ -93,6 +93,9 @@ def choice(packet, view, interval, previous=None, last_exception_minute=None):
     # Novel player/counterparty communication and actually changed scoped
     # facts can invalidate routine assumptions. All new received speech is
     # eligible for exception; do not infer its meaning from keywords.
+    if (previous and previous.get("deferred_revisit_minute") is not None
+            and view["minute"] >= previous["deferred_revisit_minute"]):
+        return model("Actor-owned deferred objective is due for independent reconsideration.")
     if previous and previous.get("active_unmodeled_intent"):
         return model("An independently submitted open-ended initiative needs continuation or explicit reconsideration; do not erase it.")
     if (previous is None and seen["incoming"]) or (previous and seen != previous["signals"]):
@@ -167,9 +170,10 @@ def routine_review(exchange, plans):
         blocked = bool(action and action.get("contract") and action["contract"] not in available)
         # Private referee feasibility is not recipient knowledge. Do not
         # release a contract the runtime cannot construct or invent refusal.
-        actors[actor] = {"disposition": "blocked" if blocked else "proposed" if action else "restraint",
+        actors[actor] = {"disposition": "blocked" if blocked else "proposed" if action else fd.idle_disposition(chosen),
                          "assessment": "Exact contract cannot be released at this boundary; no consent or exposure implied." if blocked
                          else "Exact modeled initiative; still requires authorization." if action
+                         else "Explicitly deferred own objective; no immediate initiative." if chosen.get("deferred_intent") is not None
                          else "Explicit submitted restraint; no new initiative.",
                          "proposed_terms": action["terms"] if action and not blocked else None,
                          "evidence": ["intent:" + actor, "ferry:current"] if action else ["intent:" + actor]}

@@ -130,6 +130,162 @@ class SimulationFirstTests(unittest.TestCase):
                 self.assertNotIn("guild_treasury", json.dumps(observe(scenario, states[6], "maris")))
                 print("C synthetic", "accept" if accept else "refuse", result["requested_calls"], result["scripted_exchanges"])
 
+    def test_tp1c_paired_six_month_actual_pilot(self):
+        """Synthetic independent transport, not live inference or a gameplay result."""
+        counts = {}
+        objective = "Assess a future lending facility against audited collateral; do not pledge credit."
+        for simulation in (False, True):
+            with self.subTest(simulation=simulation), TemporaryDirectory() as directory:
+                out = Path(directory) / "run"
+                calls, revisits, displayed, prompt_bytes = [], [], {}, []
+                def choices(exchange):
+                    return {a: exchange["evidence_index"][c]["choice"] if isinstance(c, str) else c
+                            for a, c in exchange["choices"].items()}
+                def infer(prompt, *args, **kwargs):
+                    prompt_bytes.append(len(prompt.encode("utf-8")))
+                    if prompt.startswith("Act as independent Strategic world GM"):
+                        data = parse(prompt)
+                        calls.append("occurrence")
+                        return {"packet_id": data["packet_id"],
+                                "occurrence": EVENT if data["minute"] == 43200 else None}
+                    if prompt.startswith("Return exactly one JSON object with key briefing"):
+                        calls.append("staff")
+                        return {"briefing": "Review the current scoped reports."}
+                    if prompt.startswith(("Act only as the named faction. Decide whether",
+                                          "Act only as the named faction. Authorize or reject")):
+                        data = parse(prompt)
+                        calls.append("authorization")
+                        return {"packet_id": data["packet_id"], "approved": True,
+                                "reason": "Exact limited terms acceptable in the synthetic fixture."}
+                    if prompt.startswith("Act only as the named faction"):
+                        data = parse(prompt)
+                        actor, minute = data["actor"], data["observation"]["minute"]
+                        calls.append("choice")
+                        if actor != "bank":
+                            self.assertNotIn(objective, prompt)
+                        response = {"packet_id": data["packet_id"], "intent": None,
+                                    "limits": [], "messages": []}
+                        if actor == "bank":
+                            if minute == 0:
+                                response["deferred_intent"] = objective
+                            elif minute <= 3 * 43200:
+                                self.assertIn(objective, prompt)
+                                revisits.append(minute)
+                                if minute == 3 * 43200:
+                                    response["deferred_intent"] = None
+                            else:
+                                self.assertNotIn(objective, prompt)
+                            if minute in (0, 2 * 43200):
+                                response["messages"] = [{"recipients": ["maris"],
+                                    "claim": "Please share audited proposals when available; no credit pledged."}]
+                        elif actor in ("guild", "towns"):
+                            plan = sf.choice(data, data["observation"], 43200)
+                            self.assertEqual(plan["mode"], "script")
+                            response = plan["response"]
+                        if actor != "maris":
+                            response["policy_response"] = {
+                                "disposition": "implement" if response["intent"] or response["messages"] else "decline",
+                                "reason": "Synthetic scoped policy choice, no inferred counterparty consent."}
+                        return response
+                    if "Act as trusted impartial Strategic GM" in prompt:
+                        data = parse(prompt)
+                        calls.append("referee")
+                        return {"exchange_id": data["exchange_id"], "actors": {
+                            a: {"disposition": "proposed" if c["intent"] else fd.idle_disposition(c),
+                                "assessment": "Review actual submitted initiative or no immediate action.",
+                                "proposed_terms": c["intent"], "evidence": ["intent:" + a]}
+                            for a, c in choices(data).items()}, "interactions": []}
+                    if prompt.startswith("Act as trusted Strategic GM. Draft"):
+                        data = parse(prompt)
+                        calls.append("draft")
+                        exchange = data["exchange"]
+                        submitted = choices(exchange)
+                        # Admit speech before any distinct bilateral contract.
+                        if any(c["messages"] for c in submitted.values()):
+                            return {"kind": "unilateral", "actions": {}}
+                        for a, c in submitted.items():
+                            if not c["intent"]:
+                                continue
+                            terms = c["intent"]
+                            for kind, expected in (("charter", sf.CHARTER_TERMS),
+                                                   ("maintenance", ferry.AUTHORIZATION)):
+                                if terms == expected:
+                                    return {"kind": "unilateral", "actions": {
+                                        a: {"terms": terms, "effects": [], kind: True}}}
+                            for contract in exchange["evidence_index"]["ferry:current"]["record"]["consequential_undertakings"]["available_contracts"]:
+                                exact = u.contract_terms(contract)
+                                if exact["terms"] == terms:
+                                    return {"kind": "settlement", "offer": {
+                                        "id": "inc:tp1c_" + runner.digest([exchange["exchange_id"], contract])[:24],
+                                        "initiator": a, "parties": exact["parties"], "undertaking": contract}}
+                            self.fail("unexpected immediate initiative: " + terms)
+                        return {"kind": "unilateral", "actions": {}}
+                    self.fail("unexpected fixture prompt " + prompt[:120])
+
+                def display(value):
+                    try:
+                        displayed["last"] = json.loads(value)
+                    except (TypeError, ValueError):
+                        pass
+
+                def operator(label):
+                    if label.startswith("Advance review"):
+                        # Native release explicitly records omitted current initiatives.
+                        trace = [json.loads(x) for x in (out / "private-trace.jsonl").read_text().splitlines()]
+                        row = next(r["row"] for r in reversed(trace) if r["kind"] == "detached_round")
+                        if row["kind"] == "unilateral":
+                            pending = row["release"]["pending"]
+                        else:
+                            pending = [a for a, x in row["proposal"]["actors"].items()
+                                       if x["disposition"] in ("proposed", "needs_clarification")
+                                       and a != row["release"]["offer"]["initiator"]]
+                        displayed["pending"] = pending
+                        return "round" if pending else "advance"
+                    if label.startswith("Actors needing a fresh decision"):
+                        return json.dumps(displayed["pending"])
+                    if label.startswith("Ordinary unconsidered speech"):
+                        self.assertEqual(displayed["last"]["unresolved_other_actors"], [])
+                        return json.dumps([{"id": x["id"], "recipient": x["recipient"],
+                            "reason": "Ordinary solicitation, no current commitment or deadline."}
+                            for x in displayed["last"]["unconsidered_speech"]])
+                    if label.startswith("Outstanding material response windows"):
+                        return "[]"
+                    if label.startswith("Basis for safe next"):
+                        return "All actual material initiatives resolved; ordinary solicitation deferred."
+                    return "yes"
+
+                with patch.object(pilot, "complete_json", side_effect=infer):
+                    result = pilot.run("fixture", out, months=6, source_revision="TP.1c-fixture",
+                        persistence=True, ferry_arm="H5-E", material_speech_review=True,
+                        faction_dynamics=True, nonterminal_refusal=True, independent_occurrences=True,
+                        consequential_undertakings=True, compact_context=True, simulation_first=simulation,
+                        input_fn=operator, display=display)
+                self.assertEqual(result["completed_months"], 6)
+                self.assertEqual(result["requested_calls"], len(calls))
+                self.assertEqual(revisits, [43200, 86400, 129600])
+                states = [pilot.read_json(out / ("month-%02d.json" % m)) for m in range(7)]
+                scenario = pilot.read_json(out / "scenario.json")
+                for index, state in enumerate(states):
+                    runner.verify_checkpoint(scenario, state)
+                    self.assertEqual(state["minute"], index * 43200)
+                self.assertEqual(states[1]["values"][u.GUILD], 22)
+                self.assertEqual(states[2]["values"][u.TOWNS], 20)
+                self.assertEqual(states[3]["values"][u.MARIS], 75)
+                self.assertEqual(states[3]["values"][u.TOWNS], 25)
+                self.assertEqual(len(states[6]["ferry_results"]), 6)
+                with sqlite3.connect(out / "roles.sqlite") as db:
+                    self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+                    self.assertEqual(json.loads(db.execute("SELECT identity FROM binding").fetchone()[0])[
+                        "temporal_intent_policy"], fd.TEMPORAL_INTENT_POLICY)
+                # Identity receipts may differ between treatments; compare actual physical outcomes.
+                outcomes = [{k: v for k, v in row.items() if not k.endswith("_receipt")}
+                            for row in states[-1]["ferry_results"]]
+                counts[simulation] = (len(calls), states[-1]["values"], outcomes)
+                print("TP.1c", "C" if simulation else "B", "six months", len(calls), "prompt bytes", sum(prompt_bytes), result.get("scripted_exchanges", {}))
+        self.assertEqual(set(counts), {False, True})
+        self.assertLess(counts[True][0], counts[False][0])
+        self.assertEqual(counts[True][1:], counts[False][1:])
+
     def test_c_unknown_input_routes_before_transport_and_exact_scopes(self):
         scenario, state = opening()
         guild = fd.actor_packet(scenario, state, "guild")
