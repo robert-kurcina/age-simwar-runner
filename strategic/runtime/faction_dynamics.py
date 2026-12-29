@@ -9,7 +9,7 @@ The profile and each assessment are private audit material, never player data.
 """
 from copy import deepcopy
 
-from strategic.runtime import runner, ferry_process, faction_deliberation as fd, role_doctrine as doctrine
+from strategic.runtime import runner, ferry_process, ferry_undertakings, faction_deliberation as fd, role_doctrine as doctrine
 from strategic.runtime.observations import observe
 
 VERSION = "AFD.1"
@@ -131,6 +131,29 @@ def _rank(view, interval):
         candidates.append({"id": ident, "agenda": agenda, "available": available,
                            "score": sum(components.values()) if available else None,
                            "components": components, "contacts": contacts})
+    # AFD.2 is selected by the pinned derivative, not a change to AFD.1
+    # profiles or its ordinary treatment. Use only actor-local invoices,
+    # affordability, actual queue evidence and explicitly available contracts.
+    opportunities = view.get("consequential_undertakings", {}).get("available_contracts", [])
+    if actor == "towns":
+        invoices = [c["invoice_month"] for c in opportunities if c["kind"] == ferry_undertakings.REIMBURSE]
+        if invoices:
+            treasury = view["values"].get(ferry_undertakings.TOWNS)
+            components = {"recovery_value": 6, "liquidity_exposure": 3 if type(treasury) is int
+                          and treasury <= 20 else 0, "counterparty_uncertainty": -1}
+            candidates.append({"id": "recover_charter", "agenda":
+                "Seek actual partial reimbursement of an eligible paid charter invoice; negotiate an exact "
+                "five-credit contribution without assuming a debt, Maris funds or new rights. "
+                "Consider whether the recovery is worth prioritizing over service or maintenance.",
+                "available": True, "score": sum(components.values()), "components": components, "contacts": []})
+    elif actor == "guild" and any(c["kind"] == ferry_undertakings.INSPECT for c in opportunities):
+        components = {"independent_service_information": 7, "own_cost_exposure": -2,
+                      "elapsed_opportunity_weight": time_pressure}
+        candidates.append({"id": "inspect_channel", "agenda":
+            "Consider funding the three-credit independent channel inspection, with Towns' exact permission, "
+            "to obtain actual dated condition evidence for future paid service opportunities. "
+            "Compare the expenditure against keeping your scarce credits for other work.",
+            "available": True, "score": sum(components.values()), "components": components, "contacts": []})
     # Stable profile order resolves exact ties. No random draw, hidden state
     # or missed-model-response fallback decides the actor's action.
     selected = max((c for c in candidates if c["available"]), key=lambda c: c["score"])
@@ -139,9 +162,15 @@ def _rank(view, interval):
         reasons.append("Recent correspondence from " +
                        ", ".join(a for a, _ in selected["contacts"]) +
                        " warrants considering its actual content, not presumed consent.")
-    if selected["components"]["elapsed_opportunity_weight"]:
+    if selected["components"].get("elapsed_opportunity_weight"):
         reasons.append("Elapsed time reduces the remaining opportunity; "
                        "review what can be made concrete now, without assuming prior failure.")
+    if selected["id"] == "recover_charter":
+        reasons.append("An actual shared paid charter invoice remains eligible for a partial contribution. "
+                       "Recovery is not owed and the counterpart's means are unknown.")
+    elif selected["id"] == "inspect_channel":
+        reasons.append("The own affordable inspection could establish actual condition evidence after a full interval; "
+                       "the result and consent are not yet established.")
     if actor == "towns":
         if rough:
             reasons.append("Your own ferry crews observe rough conditions.")

@@ -11,7 +11,7 @@ from strategic.runtime.establishment import view as established_context
 from strategic.runtime.event_generator import view as development_view
 from strategic.runtime.dynamic_developments import descriptions as dynamic_descriptions
 from strategic.runtime.phase_memory import view as historical_view
-from strategic.runtime import ferry_process
+from strategic.runtime import ferry_process, ferry_undertakings
 
 def validate_views(s):
     for actor in s.get("actors", {}).values():
@@ -166,6 +166,10 @@ def observe(s, state, actor_id):
     requests = available_requests(s, actor_id, state) if state["minute"] < s["end_minute"] else {}
     if ferry_process.occurrence_enabled(s) and not ferry_process.charter_available(s, state):
         requests.pop(ferry_process.CHARTER, None)
+    if ferry_undertakings.enabled(s):
+        # Contract-only actions are not directly executable request choices.
+        for action in ferry_undertakings.ACTIONS:
+            requests.pop(action, None)
     pacing = {}
     if "game_length" in s and actor_id not in s.get("model_factions", []):
         from strategic.runtime.runner import GAME_LENGTHS
@@ -274,6 +278,7 @@ def observe(s, state, actor_id):
               "basis": "Authored contributions require successful accounting; independent opposition and bounds may change the net outcome."}
     observation = {
         **ferry_process.actor_view(s, state, actor_id),
+        **ferry_undertakings.actor_view(s, state, actor_id),
         **({"matrix": matrix} if "matrix_effects" in s else {}),
         **({"stock_accounts": stocks} if "stock_accounts" in s else {}),
         **({"reserve_accounts": reserves} if "reserve_accounts" in s else {}),
@@ -294,7 +299,7 @@ def observe(s, state, actor_id):
         "values": values,
         "reports": reports,
         "own_requests": [{k: deepcopy(v) for k, v in r.items() if k != "sequence"}
-                         for r in state["requests"] if r["actor"] == actor_id and r.get("origin") not in ("communication", "assessment", "diplomatic_record", ferry_process.RECORD, ferry_process.CHARTER)],
+                         for r in state["requests"] if r["actor"] == actor_id and r.get("origin") not in ("communication", "assessment", "diplomatic_record", ferry_process.RECORD, ferry_process.CHARTER, ferry_undertakings.ORIGIN)],
         "available_requests": requests,
         "objectives": observed_objectives
     }

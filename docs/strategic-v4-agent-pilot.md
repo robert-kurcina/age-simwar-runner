@@ -80,6 +80,23 @@ GM review and draft delivery factor exact submitted choices, shared recorded spe
 
 Use a new labeled derivative, check private exact-packet/replay integrity and compare prompt bytes, intervention and call counts alongside consequential gameplay. Do not infer improved agency, better semantic accuracy or longer-horizon qualification from smaller packets alone. See the canonical [CP.2b checkpoint](../strategic/PLAN.md#cp2b--context-and-inference-efficiency-v4-p3p1p2).
 
+## AFD.2 / TP.3a native undertakings (opt-in)
+
+The [canonical plan](../strategic/PLAN.md#tp3-and-later-causal-progression) extends the IC.1 derivative, not the frozen H5-E or AFD.1 control. Select a new private output, the verified checked-out source, and the same independent inference protocol. Example for a local smoke (use the actual verified loaded model):
+
+```bash
+python -m age_runtime.interfaces.strategic_agent_pilot \
+  --model "EXACT_LOADED_MODEL_ID" --source-revision "$(git rev-parse HEAD)" \
+  --persistence --compact-context --ferry-arm H5-E --material-speech-review \
+  --faction-dynamics --nonterminal-refusal --independent-occurrences \
+  --consequential-undertakings --high-volatility --ruthless-npcs \
+  --months 2 --timeout-seconds 1800 --output pilot-afd2-tp3a-private
+```
+
+For ChatGPT relay add `--backend chatgpt-relay` and use the actual independently relayed model label. Keep CP.2b and extreme doctrine consistent across compared treatments; neither is required for this contract capability. Charter purchases are still optional; actual paid invoices are shared only with the two parties under the exact purchase authorization. A separate five-credit partial reimbursement requires both parties' independent approval and a real eligible invoice; a three-credit one-time Guild inspection requires Guild and Towns approval, and its dated condition finding is scoped to them. A fresh or reviewed release without native undertaking terms remains descriptive only. Native stock accounting resolves at elapsed interval end; an approve/decline response or scheduled commitment is not completed work.
+
+For the GM model only, a native contract uses the existing settlement draft with offer fields `id, initiator, parties, undertaking`. Choose an actual offered contract from the current private referee evidence; the runner constructs and displays exact terms for independent consent without rewriting the faction's submitted intentions. Never use a bare stock request for these actions. No script auto-accepts a payment or inspection. Neither an unused option nor a refused settlement creates a new obligation. The journal binds the derivative and retains every accepted/declined reply, native record and due-boundary result. Preserve the opening, archived IC.1 run and private evidence; compare with independent live choices rather than requiring either contract to occur. Do not repeat routine negotiations just to exercise the mechanism.
+
 ## H5.1 paired ferry pilot (opt-in)
 
 The [H5 experiment](../strategic/docs/strait-compact-h5-experiment.md#h51-native-paired-integration--2026-12-27) now has native rule/role/journal integration. This is a distinct experimental configuration, not the frozen original V4-D, not a gameplay result. On the host with the real LM Studio endpoint and the merged source, use a fresh private directory for each arm. A single interactive tmux session per run is sufficient; continue to require a trusted referee, separate stateless model requests and real actor authorizations.

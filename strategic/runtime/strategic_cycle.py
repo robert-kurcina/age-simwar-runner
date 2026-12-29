@@ -15,7 +15,7 @@ from strategic.runtime.communications import text_field
 from strategic.runtime.observations import observe
 from strategic.runtime.inference_context import project
 from strategic.runtime.institutional_memory import reminder_index
-from strategic.runtime import ferry_process, strategic_occurrence as occurrence
+from strategic.runtime import ferry_process, ferry_undertakings, strategic_occurrence as occurrence
 
 MAX_ROUNDS = 6
 MAX_EFFECTS = 8
@@ -171,7 +171,7 @@ def authorization_packets(scenario, state, window, choices, exchange, proposal,
             body["crew_allocation"] = {"description": ferry_process.AUTHORIZATION,
                                        "interval_end_minute": state["minute"] + scenario["turn_minutes"]}
         if action.get("charter"):
-            body["charter_allocation"] = {"description": ferry_process.CHARTER_AUTHORIZATION,
+            body["charter_allocation"] = {"description": ferry_process.charter_authorization(scenario),
                                           "interval_end_minute": state["minute"] + scenario["turn_minutes"]}
         packets[actor] = {"packet_id": runner.digest(body), **body}
     return packets
@@ -557,6 +557,8 @@ def review_advance(scenario, opening, rounds, *, required_actors,
         review["speech_dispositions"] = dispositions
     if ferry_process.enabled(scenario):
         review["ferry_result_preview"] = ferry_process.reviewed_preview(scenario, state, ferry_manual)
+    if ferry_undertakings.enabled(scenario):
+        review["due_undertakings"] = ferry_undertakings.pending(scenario, state)
     return {**review, "advance_id": runner.digest(review)}
 
 
