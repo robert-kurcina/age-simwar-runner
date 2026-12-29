@@ -18,7 +18,8 @@ from strategic.runtime import (
 )
 from strategic.runtime.communications import text_field
 from strategic.runtime import ferry_process, ferry_undertakings, faction_dynamics as afd, role_doctrine as doctrine
-from strategic.runtime import strategic_occurrence as occurrence
+from strategic.runtime import strategic_occurrence as occurrence, simulation_first as sf
+from strategic.runtime.observations import observe
 from age_runtime.interfaces.model_transport import InvalidModelContent
 
 
@@ -41,7 +42,7 @@ class RoleHistory:
     def __init__(self, scenario, checkpoint, database, *, source_revision,
                  session_id, player_actor, pilot_support=False, faction_dynamics=False,
                  high_volatility=False, ruthless_npcs=False, nonterminal_refusal=False,
-                 compact_context=False):
+                 compact_context=False, simulation_first=False):
         if type(pilot_support) is not bool:
             raise ValueError("explicit pilot support flag required")
         if type(faction_dynamics) is not bool or (faction_dynamics and not pilot_support):
@@ -59,6 +60,12 @@ class RoleHistory:
             raise ValueError("NR.1 requires explicit journaled H5 configuration")
         if type(compact_context) is not bool or (compact_context and not pilot_support):
             raise ValueError("CP.2b requires journaled pilot support")
+        if type(simulation_first) is not bool or (simulation_first and
+                (not pilot_support or not faction_dynamics or not nonterminal_refusal)):
+            raise ValueError("Treatment C requires journaled AFD.2/TP.3a and NR.1")
+        if simulation_first:
+            sf.require_configuration(scenario, player_actor)
+        self.simulation_first = simulation_first
         self.compact_context = compact_context
         self.nonterminal_refusal = nonterminal_refusal
         self.high_volatility = high_volatility
@@ -94,6 +101,8 @@ class RoleHistory:
             if not pilot_support:
                 raise ValueError("IC.1 requires journaled pilot support")
             self.identity["occurrence_policy"] = ferry_process.OCCURRENCE_POLICY
+        if simulation_first:
+            self.identity["simulation_first"] = sf.identity()
         if ferry_undertakings.enabled(scenario):
             if not pilot_support or not faction_dynamics or not nonterminal_refusal:
                 raise ValueError("AFD.2/TP.3a requires journaled AFD.1 and NR.1")
@@ -328,6 +337,8 @@ class RoleHistory:
             if self.pilot_support:
                 prompt = support.augment(prompt, support.referee_recall(self.scenario, state),
                                          referee=True)
+            if self.simulation_first:
+                prompt += sf.referee_hint(self._simulation_plans(db, round_id))
             return self._prepare(db, round_id, "referee", "", packet, prompt)
 
     def _inputs(self, db, state, row):
@@ -358,6 +369,8 @@ class RoleHistory:
             if self.nonterminal_refusal:
                 prompt = cycle.refusal_review_prompt(prompt)
             prompt = support.augment(prompt, support.referee_recall(self.scenario, state), referee=True)
+            if self.simulation_first:
+                prompt += sf.referee_hint(self._simulation_plans(db, round_id))
             return self._prepare(db, round_id, "draft", "", packet, prompt)
 
     def _authorization(self, state, inputs, kind, release, approve):
@@ -430,6 +443,100 @@ class RoleHistory:
             raise ValueError("unknown exchange or mismatched delivered prompt")
         return row
 
+    def _simulation_plans(self, db, round_id):
+        rows = db.execute("""SELECT e.actor, a.record FROM exchanges e
+                JOIN advisory_events a ON a.round_id=e.round_id AND a.kind='simulation:'||e.id
+                WHERE e.round_id=? AND e.phase='choice' AND e.status='accepted'""",
+                          (round_id,)).fetchall()
+        return {r["actor"]: _decode(r["record"]) for r in rows}
+
+    def _simulation_choice_history(self, db, round_row, actor):
+        rows = db.execute("""SELECT a.record, e.normalized FROM exchanges e
+                JOIN rounds r ON r.id=e.round_id
+                JOIN advisory_events a ON a.round_id=e.round_id AND a.kind='simulation:'||e.id
+                WHERE e.actor=? AND e.phase='choice' AND e.status='accepted'
+                AND r.seq<? AND r.status IN ('admitted','declined')
+                ORDER BY e.seq DESC""", (actor, round_row["seq"])).fetchall()
+        records = [_decode(r["record"]) for r in rows]
+        latest = ({**records[0], "active_unmodeled_intent": records[0]["mode"] == "model" and
+                   _decode(rows[0]["normalized"])["intent"] is not None} if records else None)
+        last_exception = next((r["minute"] for r in records if r["mode"] == "model"), None)
+        return latest, last_exception
+
+    def resolve_simulation(self, handle):
+        """Route one exact exchange before transport; atomically journal script output.
+
+        A deterministic result is neither a delivered prompt nor a model reply.
+        Never substitute for an attempted/invalid inference. The saved route
+        and independent response retain their original scope and source.
+        """
+        if not self.simulation_first:
+            raise ValueError("simulation-first route unavailable")
+        with self._tx() as db:
+            state, _ = self._current(db)
+            row = self._exchange(db, handle["id"], handle["digest"])
+            round_row = self._round(db, row["round_id"], state)
+            kind = "simulation:" + row["id"]
+            saved = db.execute("SELECT record FROM advisory_events WHERE round_id=? AND kind=?",
+                               (row["round_id"], kind)).fetchone()
+            if saved:
+                plan = _decode(saved["record"])
+                if plan["mode"] == "script" and row["status"] == "accepted":
+                    if row["raw_response"] != _encode(plan["response"]):
+                        raise ValueError("altered scripted response")
+                    return {**plan, "normalized": _decode(row["normalized"])}
+                if plan["mode"] != "model" or row["status"] != "prepared":
+                    raise ValueError("simulation exchange already attempted; preserve receipt")
+                return plan
+            if row["status"] != "prepared":
+                raise ValueError("cannot replace attempted exchange with a script")
+            phase, actor, packet = row["phase"], row["actor"], _decode(row["packet"])
+            plans = self._simulation_plans(db, row["round_id"])
+            window = choices = None
+            if actor == self.identity["player"] or phase == "occurrence":
+                plan = {"mode": "model", "reason": "Player/GM-owned interpretive exchange, not NPC policy authority."}
+            elif phase == "choice":
+                previous, last_exception = self._simulation_choice_history(db, round_row, actor)
+                plan = sf.choice(packet, observe(self.scenario, state, actor),
+                                 self.scenario["turn_minutes"], previous, last_exception)
+            elif phase == "authorization":
+                info = _decode(round_row["release"])
+                own_plan = plans.get(actor)
+                # For an off-window party, prior unmodeled deliberation is not
+                # automatic approval. Current scoped exact contract policy may
+                # decide only its own modeled authority.
+                previous, _ = self._simulation_choice_history(db, round_row, actor)
+                plan = sf.authorization(packet, observe(self.scenario, state, actor),
+                                        own_plan, info["release"], previous=previous)
+            elif phase == "referee":
+                window = _decode(round_row["window"])
+                choices = self._accepted(db, row["round_id"], "choice", window["packets"])
+                response = sf.routine_review(packet, plans)
+                plan = ({"mode": "script", "reason": "Complete known action set; native review still required.",
+                         "response": response} if response is not None else
+                        {"mode": "model", "reason": "Open-ended initiative or speech requires LLM GM interpretation."})
+            elif phase == "draft":
+                review_row = db.execute("SELECT id FROM exchanges WHERE round_id=? AND phase='referee'",
+                                        (row["round_id"],)).fetchone()
+                source = db.execute("SELECT record FROM advisory_events WHERE round_id=? AND kind=?",
+                                    (row["round_id"], "simulation:" + review_row["id"])).fetchone()
+                if source and _decode(source["record"])["mode"] == "script":
+                    plan = {"mode": "script", "reason": "Exact known release; preserve any pending independent initiatives.",
+                            "response": sf.routine_draft(packet["exchange"], plans, packet["review"])}
+                else:
+                    plan = {"mode": "model", "reason": "Independently interpreted interaction requires open-ended release review."}
+            else:
+                raise ValueError("unknown simulation exchange phase")
+            plan = {**plan, "policy": sf.identity(), "packet_digest": runner.digest(packet),
+                    "phase": phase, "actor": actor, "revision": runner.digest(state)}
+            if plan["mode"] == "script":
+                normalized = sf.validate_script(phase, packet, plan["response"], self.scenario, state,
+                                               window=window, choices=choices)
+                db.execute("""UPDATE exchanges SET status='accepted', raw_response=?, normalized=?
+                    WHERE id=?""", (_encode(plan["response"]), _encode(normalized), row["id"]))
+            self._advisory(db, row["round_id"], kind, plan)
+            return {**plan, **({"normalized": normalized} if plan["mode"] == "script" else {})}
+
     def dispatch(self, identity, digest):
         """Persist an attempt before transport; uncertain attempts never resend automatically."""
         with self._tx() as db:
@@ -438,6 +545,11 @@ class RoleHistory:
             self._round(db, row["round_id"], state)
             if row["status"] != "prepared":
                 raise ValueError("exchange already attempted; recover receipt instead")
+            if self.simulation_first:
+                route = db.execute("SELECT record FROM advisory_events WHERE round_id=? AND kind=?",
+                                   (row["round_id"], "simulation:" + row["id"])).fetchone()
+                if not route or _decode(route["record"])["mode"] != "model":
+                    raise ValueError("Treatment C requires a recorded independent inference route")
             db.execute("UPDATE exchanges SET status='dispatching' WHERE id=?", (identity,))
             return row["prompt"]
 
@@ -548,7 +660,13 @@ class RoleHistory:
             row = self._exchange(db, identity, digest)
             disposition = db.execute("SELECT status FROM rounds WHERE id=?",
                                      (row["round_id"],)).fetchone()["status"]
-            return {"status": row["status"], "disposition": disposition,
+            source = {}
+            if self.simulation_first:
+                route = db.execute("SELECT record FROM advisory_events WHERE round_id=? AND kind=?",
+                                   (row["round_id"], "simulation:" + row["id"])).fetchone()
+                if route:
+                    source = {"decision_source": _decode(route["record"])["mode"]}
+            return {"status": row["status"], "disposition": disposition, **source,
                     **({"response": _decode(row["raw_response"])}
                        if row["raw_response"] is not None else {})}
 
@@ -563,10 +681,19 @@ class RoleHistory:
                 JOIN rounds r ON r.id=e.round_id WHERE e.role=? AND e.actor=?
                 AND e.status IN ('delivered','accepted','invalid_response') ORDER BY e.seq DESC LIMIT ?""",
                               (role, actor, limit)).fetchall()
-            return [{"phase": r["phase"], "prompt": r["prompt"], "status": r["status"],
-                     "disposition": r["disposition"],
-                     **({"response": _decode(r["raw_response"])}
-                        if r["raw_response"] is not None else {})} for r in reversed(rows)]
+            result = []
+            for r in reversed(rows):
+                source = {}
+                if self.simulation_first:
+                    route = db.execute("SELECT record FROM advisory_events WHERE round_id=? AND kind=?",
+                                       (r["round_id"], "simulation:" + r["id"])).fetchone()
+                    if route:
+                        source = {"decision_source": _decode(route["record"])["mode"]}
+                result.append({"phase": r["phase"], "prompt": r["prompt"], "status": r["status"],
+                               "disposition": r["disposition"], **source,
+                               **({"response": _decode(r["raw_response"])}
+                                  if r["raw_response"] is not None else {})})
+            return result
 
     def reject_round(self, round_id, reason):
         """Refusal/invalidity/uncertain delivery: preserve choices, never infer consent."""
@@ -768,7 +895,7 @@ class RoleHistory:
                              pilot_support=self.pilot_support, faction_dynamics=self.faction_dynamics,
                              high_volatility=self.high_volatility, ruthless_npcs=self.ruthless_npcs,
                              nonterminal_refusal=self.nonterminal_refusal,
-                             compact_context=self.compact_context)
+                             compact_context=self.compact_context, simulation_first=self.simulation_first)
         if target.identity["session"] == self.identity["session"]:
             raise ValueError("fork requires distinct session identity")
         state = self._state(directory / "checkpoint.json")
