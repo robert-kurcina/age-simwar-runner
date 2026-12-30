@@ -43,7 +43,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         advisory_recovery=False, structured_draft=False, material_speech_review=False,
         faction_dynamics=False, high_volatility=False, ruthless_npcs=False,
         nonterminal_refusal=False, independent_occurrences=False, compact_context=False,
-        consequential_undertakings=False, simulation_first=False, headworks_assessment=False):
+        consequential_undertakings=False, simulation_first=False, headworks_assessment=False,
+        autonomous_progression=False):
     """Start a new pilot from the frozen opening; no resume of old S5b."""
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model identifier required")
@@ -63,6 +64,9 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         raise ValueError("advisory recovery requires persistent H5; structured draft requires local advisory recovery")
     if type(material_speech_review) is not bool or (material_speech_review and not ferry_arm):
         raise ValueError("material speech review requires persistent H5")
+    if type(autonomous_progression) is not bool or (autonomous_progression and
+            (ferry_arm != "H5-E" or not persistence or not material_speech_review)):
+        raise ValueError("TP.1e targeted progression requires persistent H5-E and material speech review")
     if (type(faction_dynamics) is not bool or
             (faction_dynamics and (ferry_arm != "H5-E" or not persistence or not material_speech_review))):
         raise ValueError("AFD requires persistent H5-E and explicit material speech review")
@@ -270,6 +274,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         elapsed_time_includes_operator_relay=backend == "chatgpt-relay",
         advisory_recovery=advisory_recovery, structured_draft=structured_draft,
         material_speech_review=material_speech_review,
+        **({"progression_policy": cycle.PROGRESSION_POLICY} if autonomous_progression else {}),
         **({"faction_dynamics": afd.identity()} if faction_dynamics else {}),
         **({"role_doctrine": treatment} if extreme else {}),
         **({"refusal_policy": cycle.REFUSAL_POLICY} if nonterminal_refusal else {}),
@@ -304,6 +309,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     reviewed_occurrences = 0
     admitted_occurrences = 0
     status = "pilot_horizon"
+    targeted_rounds = 0
     try:
         for month in range(1, months + 1):
             opening = state
@@ -388,6 +394,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                 # any manual intervention and cannot invent faction consent.
                 intervention_reason = None
                 recover_speech_only = False
+                preflight = None
+                preflight_approved = False
                 try:
                     draft = invoke("gm_release_draft", None if journal else support.draft_prompt(
                         exchange, reviewed, high_volatility=high_volatility), 4096,
@@ -407,10 +415,24 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                     log("advisory_recovery", mode="speech_only_invalid_draft",
                         reason=intervention_reason, diagnostic=exc.diagnostic)
                 else:
-                    display(json.dumps({"review": reviewed, "draft": draft},
+                    preflight_error = None
+                    if autonomous_progression:
+                        try:
+                            preflight = journal.preflight_draft(round_id)
+                        except ValueError as exc:
+                            preflight_error = str(exc)
+                        log("release_preflight", round_id=round_id, release=preflight,
+                            error=preflight_error)
+                    display(json.dumps({"review": reviewed, "draft": draft,
+                                        **({"native_release": preflight, "preflight_error": preflight_error}
+                                           if autonomous_progression else {})},
                                        ensure_ascii=False, indent=2))
-                    decision = input_fn("Use draft, edit, or stop [yes/edit/stop]: ").strip()
-                    log("draft_review", decision=decision, draft=draft)
+                    label = ("Use draft and explicitly release exact native terms, edit, or stop"
+                             if autonomous_progression else "Use draft, edit, or stop")
+                    decision = input_fn(label + " [yes/edit/stop]: ").strip()
+                    log("draft_review", decision=decision, draft=draft,
+                        **({"release_id": preflight["release_id"] if preflight else None}
+                           if autonomous_progression else {}))
                     if decision == "edit":
                         draft = json_input("Exact edited release")
                         reason = input_fn("Reason for referee intervention: ").strip()
@@ -418,18 +440,26 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                         log("manual_intervention", reason=intervention_reason, draft=draft)
                     elif decision != "yes":
                         raise PilotStop("GM release not approved")
+                    elif autonomous_progression:
+                        if preflight is None:
+                            raise PilotStop("native preflight rejected; edit with recorded basis or stop")
+                        preflight_approved = True
+                        log("exact_release_approved", round_id=round_id,
+                            release_id=preflight["release_id"])
                 if not isinstance(draft, dict):
                     raise ValueError("invalid GM release draft")
                 args = (scenario, candidate, window, choices, exchange, proposal)
                 if draft.get("kind") == "unilateral" and set(draft) == {"kind", "actions"}:
-                    release = cycle.prepare(*args, draft["actions"])
-                    approve("Release independently authorized terms", release)
+                    release = (preflight if preflight_approved else support.preflight_release(*args, draft))
+                    if not preflight_approved:
+                        approve("Release independently authorized terms", release)
                     packets = cycle.authorization_packets(*args, release, release["release_id"])
                     prompt_fn = cycle.authorization_prompt
                     review_fn, confirm_fn = cycle.review_round, cycle.confirm_round
                 elif draft.get("kind") == "settlement" and set(draft) == {"kind", "offer"}:
-                    release = settlement.prepare(*args, draft["offer"])
-                    approve("Release exact settlement terms", release)
+                    release = (preflight if preflight_approved else support.preflight_release(*args, draft))
+                    if not preflight_approved:
+                        approve("Release exact settlement terms", release)
                     packets = settlement.consent_packets(*args, release, release["release_id"])
                     prompt_fn = settlement.consent_prompt
                     review_fn, confirm_fn = settlement.review_consent, settlement.confirm
@@ -485,8 +515,13 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                             candidate)
 
                 # Explicit boundary review: no inference or new events during replay.
-                action = input_fn("Advance review, another round, or stop [advance/round/stop]: ").strip()
-                log("boundary_choice", decision=action)
+                # In the opt-in pacing mode, try the existing native advance
+                # after every reviewed round. No independent actor is selected by
+                # guesswork or by parsing an exception string.
+                action = ("advance" if autonomous_progression else
+                          input_fn("Advance review, another round, or stop [advance/round/stop]: ").strip())
+                log("boundary_choice", decision=action,
+                    **({"route": "native_progression"} if autonomous_progression else {}))
                 if action == "stop":
                     raise PilotStop("operator stopped before advance")
                 if action == "advance":
@@ -495,11 +530,12 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                         speech_review = cycle.speech_review_candidates(
                             scenario, opening, rounds, required_actors=all_actors)
                         display(json.dumps(speech_review, ensure_ascii=False, indent=2))
-                        deferred_speech = json_input(
-                            "Ordinary unconsidered speech to defer to next independent boundary "
-                            "[{id,recipient,reason, optional script_safe:true only if no new decision-relevant evidence, "
-                            "terms, risk or obligation; or settled_by:confirmation_id only if exactly considered "
-                            "by this same-round consent}], exclude other material or uncertain deliveries")
+                        deferred_speech = ([] if autonomous_progression and not speech_review["unconsidered_speech"]
+                            else json_input(
+                                "Ordinary unconsidered speech to defer to next independent boundary "
+                                "[{id,recipient,reason, optional script_safe:true only if no new decision-relevant evidence, "
+                                "terms, risk or obligation; or settled_by:confirmation_id only if exactly considered "
+                                "by this same-round consent}], exclude other material or uncertain deliveries"))
                         log("speech_disposition_inputs", review=speech_review, deferred=deferred_speech)
                     windows = json_input("Outstanding material response windows [{due_minute,reason}], [] only if none")
                     basis = text_field(input_fn("Basis for safe next interval: ").strip(), 400)
@@ -535,6 +571,18 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                         display("Advance blocked: " + str(exc))
                         if isinstance(exc, ferry_process.ManualArithmeticError):
                             raise PilotStop("manual ferry arithmetic rejected; preserve evidence, no advance") from exc
+                        if autonomous_progression:
+                            if not isinstance(exc, cycle.PendingDecisions):
+                                raise PilotStop("native boundary needs explicit referee resolution; no automatic reroute") from exc
+                            if round_no == cycle.MAX_ROUNDS:
+                                raise PilotStop("bounded round limit reached; preserve unresolved decisions") from exc
+                            if exc.revision != runner.digest(candidate):
+                                raise PilotStop("pending-decision route does not bind current checkpoint") from exc
+                            selected = list(exc.actors)
+                            targeted_rounds += 1
+                            log("targeted_decision_route", month=month, after_round=round_no,
+                                revision=runner.digest(candidate), actors=selected)
+                            continue
                     else:
                         if calculation_binding is not None:
                             log("ferry_calculation_reviewed", **calculation_binding,
@@ -588,6 +636,9 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                   "campaign_terminal": state["minute"] >= scenario["end_minute"],
                   "classification": ("experimental " + ferry_arm + " feasibility, not causal or AAA qualification"
                                      if ferry_arm else "experimental V4-D feasibility, not causal or AAA qualification")}
+        if autonomous_progression:
+            result["progression_policy"] = cycle.PROGRESSION_POLICY
+            result["targeted_decision_rounds"] = targeted_rounds
         if ferry_arm:
             result["ferry_arm"] = ferry_arm
         if faction_dynamics:
@@ -670,6 +721,8 @@ def main(argv=None):
                         help="TP.1d: separate synthetic Ridge assessment/maintenance derivative; requires consequential undertakings")
     parser.add_argument("--simulation-first", action="store_true",
                         help="Treatment C: execute scoped modeled NPC policy and routine releases; independent inference on exceptions")
+    parser.add_argument("--autonomous-progression", action="store_true",
+                        help="TP.1e: preflight exact release and route only native unresolved actors; persistent H5-E with material speech review")
     parser.add_argument("--timeout-seconds", type=int, default=120,
                         help="Local request timeout; default 120, relay unaffected")
     parser.add_argument("--source-revision", required=True, help="Record the actual checked-out revision")
@@ -685,7 +738,8 @@ def main(argv=None):
                  nonterminal_refusal=args.nonterminal_refusal,
                  independent_occurrences=args.independent_occurrences, compact_context=args.compact_context,
                  consequential_undertakings=args.consequential_undertakings, simulation_first=args.simulation_first,
-                 headworks_assessment=args.headworks_assessment)
+                 headworks_assessment=args.headworks_assessment,
+                 autonomous_progression=args.autonomous_progression)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "pilot_horizon" else 1
 

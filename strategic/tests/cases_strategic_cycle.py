@@ -469,8 +469,10 @@ class StrategicCycleTests(unittest.TestCase):
                 self.assertIn("ridge", aview["unresolved_other_actors"])
                 ad = [{"id": i["id"], "recipient": i["recipient"], "reason": "Ordinary conversation."}
                       for i in aview["unconsidered_speech"]]
-                with self.assertRaisesRegex(ValueError, "unresolved faction decisions.*ridge"):
+                with self.assertRaisesRegex(sc.PendingDecisions, "unresolved faction decisions.*ridge") as blocked:
                     sc.review_advance(self.s, self.state, [affected], **kwargs, deferred_speech=ad)
+                self.assertEqual(blocked.exception.actors, ("ridge",))
+                self.assertEqual(blocked.exception.revision, aview["revision"])
                 review = sc.review_advance(self.s, self.state, [row], **kwargs, deferred_speech=deferred)
                 self.assertTrue(all(r["consider_at_minute"] == self.s["turn_minutes"]
                                     for r in review["speech_dispositions"]))

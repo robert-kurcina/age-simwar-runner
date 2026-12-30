@@ -18,6 +18,16 @@ from strategic.runtime.institutional_memory import reminder_index
 from strategic.runtime import ferry_process, ferry_undertakings, strategic_occurrence as occurrence
 
 MAX_ROUNDS = 6
+PROGRESSION_POLICY = "TP.1e-targeted-boundary-v1"
+
+
+class PendingDecisions(ValueError):
+    """Exact unresolved actors from native replay; never an assent instruction."""
+    def __init__(self, actors, revision):
+        self.actors = tuple(sorted(actors))
+        self.revision = revision
+        super().__init__("unresolved faction decisions before advance: " + ", ".join(self.actors))
+
 MAX_EFFECTS = 8
 POLICY_PREFIX = "inc:v4_policy_"
 REFUSAL_PREFIX = establishment.REFUSAL_PREFIX
@@ -540,7 +550,7 @@ def review_advance(scenario, opening, rounds, *, required_actors,
     deferred = {(item["id"], item["recipient"]) for item in dispositions}
     pending.update(actor for ident, actor in speech if (ident, actor) not in deferred)
     if pending:
-        raise ValueError("unresolved faction decisions before advance: " + ", ".join(sorted(pending)))
+        raise PendingDecisions(pending, runner.digest(state))
     # Free-form obligations must be checked by the referee as well as typed
     # native reminders. A deadline at interval end may expire before response.
     for item in response_windows:

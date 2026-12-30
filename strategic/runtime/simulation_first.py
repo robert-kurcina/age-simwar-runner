@@ -215,7 +215,7 @@ def routine_draft(exchange, plans, review):
     exact = u.contract_terms(contract)
     # Stable scoped settlement identity per exact offer and revision; a
     # declined attempt creates no agreement and may not silently reopen.
-    ident = "inc:sf_" + runner.digest([exchange["exchange_id"], actor, contract])[:32]
+    ident = settlement.undertaking_identity(exchange, actor, contract)
     return {"kind": "settlement", "offer": {"id": ident, "initiator": actor,
             "parties": exact["parties"], "undertaking": contract}}
 

@@ -50,6 +50,54 @@ class StrategicAgentPilotTests(unittest.TestCase):
             self.assertEqual(result["last_committed_revision"], runner.digest(state))
             self.assertTrue((output / "private-trace.jsonl").is_file())
 
+    def test_tp1e_does_not_route_an_unattributed_due_window_or_advance(self):
+        from strategic.runtime import pilot_support
+        for refuse_release in (False, True):
+            with self.subTest(refuse_release=refuse_release), TemporaryDirectory() as directory:
+                out = Path(directory) / "private"
+                calls = []
+                def infer(prompt, *args, **kwargs):
+                    calls.append(prompt)
+                    if prompt.startswith("Return exactly one JSON object with key briefing"):
+                        return {"briefing": "Current evidence only."}
+                    if prompt.startswith("Act as trusted Strategic GM. Draft"):
+                        return {"kind": "unilateral", "actions": {}}
+                    data = json.loads(prompt.split(pilot_support.RECALL_MARKER, 1)[0].split(
+                        "\nActor-local staff advice", 1)[0].splitlines()[-1])
+                    if prompt.startswith("Act only as the named faction"):
+                        return {"packet_id": data["packet_id"], "intent": None, "limits": [], "messages": []}
+                    return {"exchange_id": data["exchange_id"], "interactions": [],
+                            "actors": {actor: {"disposition": "restraint", "assessment": "Quiet.",
+                                                "proposed_terms": None, "evidence": []}
+                                       for actor in data["choices"]}}
+                def answer(label):
+                    if label.startswith("Use draft and explicitly release"):
+                        return "stop" if refuse_release else "yes"
+                    if label.startswith("Outstanding material response windows"):
+                        return json.dumps([{"due_minute": 43200, "reason": "Unresolved exact prior obligation."}])
+                    if label.startswith("Basis for safe next"):
+                        return "A due response window still needs explicit review."
+                    self.assertFalse(label.startswith(("Actors needing", "Advance review", "Confirm next native interval")))
+                    return "yes"
+                with patch.object(pilot, "complete_json", side_effect=infer):
+                    result = pilot.run("fixture", out, months=1, source_revision="test",
+                        persistence=True, ferry_arm="H5-E", material_speech_review=True,
+                        autonomous_progression=True, input_fn=answer, display=lambda _: None)
+                self.assertEqual(result["status"], "stopped")
+                self.assertEqual(result["completed_months"], 0)
+                self.assertEqual(result["targeted_decision_rounds"], 0)
+                self.assertEqual(len(calls), 9)
+                self.assertFalse((out / "month-01.json").exists())
+                trace = [json.loads(line) for line in (out / "private-trace.jsonl").read_text().splitlines()]
+                self.assertEqual(sum(r["kind"] == "exact_release_approved" for r in trace),
+                                 0 if refuse_release else 1)
+                self.assertFalse(any(r["kind"] == "committed_interval" for r in trace))
+                self.assertFalse(any(r["kind"] == "targeted_decision_route" for r in trace))
+                if not refuse_release:
+                    self.assertTrue(any(r["kind"] == "advance_blocked" and "response window" in r["reason"] for r in trace))
+                runner.verify_checkpoint(pilot.read_json(out / "scenario.json"),
+                                         pilot.read_json(out / "working-checkpoint.json"))
+
     def test_inference_failure_retains_opening_not_a_false_advance(self):
         with TemporaryDirectory() as directory:
             output = Path(directory) / "private"
