@@ -43,7 +43,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         advisory_recovery=False, structured_draft=False, material_speech_review=False,
         faction_dynamics=False, high_volatility=False, ruthless_npcs=False,
         nonterminal_refusal=False, independent_occurrences=False, compact_context=False,
-        consequential_undertakings=False, simulation_first=False):
+        consequential_undertakings=False, simulation_first=False, headworks_assessment=False):
     """Start a new pilot from the frozen opening; no resume of old S5b."""
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model identifier required")
@@ -75,6 +75,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     if type(consequential_undertakings) is not bool or (consequential_undertakings and
             (not independent_occurrences or not faction_dynamics)):
         raise ValueError("AFD.2/TP.3a requires IC.1, AFD.1 and their explicit controls")
+    if type(headworks_assessment) is not bool or (headworks_assessment and not consequential_undertakings):
+        raise ValueError("TP.1d headworks requires consequential undertakings")
     if type(simulation_first) is not bool or (simulation_first and not consequential_undertakings):
         raise ValueError("Treatment C requires consequential undertakings and their explicit controls")
     treatment = doctrine.identity(high_volatility, ruthless_npcs)
@@ -98,7 +100,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     extension = None
     if ferry_arm is not None:
         scenario = ferry_process.derive(scenario, ferry_arm, independent_occurrences=independent_occurrences,
-                                        consequential_undertakings=consequential_undertakings)
+                                        consequential_undertakings=consequential_undertakings, headworks_assessment=headworks_assessment)
         extension = ferry_process.opening_extension(initial, scenario)
     output = Path(output)
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -273,6 +275,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         **({"refusal_policy": cycle.REFUSAL_POLICY} if nonterminal_refusal else {}),
         **({"occurrence_policy": ferry_process.OCCURRENCE_POLICY} if independent_occurrences else {}),
         **({"undertaking_policy": ferry_undertakings.POLICY} if consequential_undertakings else {}),
+        **({"headworks_policy": ferry_undertakings.HEADWORKS_POLICY} if headworks_assessment else {}),
         **({"simulation_first": sf.identity(), "decision_delivery": "scripted scoped policy or explicit independent inference route"}
            if simulation_first else {}),
         months=months, actor_ids=all_actors, player=PLAYER,
@@ -425,8 +428,6 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                     prompt_fn = cycle.authorization_prompt
                     review_fn, confirm_fn = cycle.review_round, cycle.confirm_round
                 elif draft.get("kind") == "settlement" and set(draft) == {"kind", "offer"}:
-                    if any(choice["messages"] for choice in choices.values()):
-                        raise ValueError("submitted speech requires a preceding round")
                     release = settlement.prepare(*args, draft["offer"])
                     approve("Release exact settlement terms", release)
                     packets = settlement.consent_packets(*args, release, release["release_id"])
@@ -496,7 +497,9 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                         display(json.dumps(speech_review, ensure_ascii=False, indent=2))
                         deferred_speech = json_input(
                             "Ordinary unconsidered speech to defer to next independent boundary "
-                            "[{id,recipient,reason}], exclude material or uncertain deliveries")
+                            "[{id,recipient,reason, optional script_safe:true only if no new decision-relevant evidence, "
+                            "terms, risk or obligation; or settled_by:confirmation_id only if exactly considered "
+                            "by this same-round consent}], exclude other material or uncertain deliveries")
                         log("speech_disposition_inputs", review=speech_review, deferred=deferred_speech)
                     windows = json_input("Outstanding material response windows [{due_minute,reason}], [] only if none")
                     basis = text_field(input_fn("Basis for safe next interval: ").strip(), 400)
@@ -608,6 +611,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         if consequential_undertakings:
             result["undertaking_policy"] = ferry_undertakings.POLICY
             result["classification"] += "; AFD.2/TP.3a consequential undertaking derivative"
+        if headworks_assessment:
+            result["headworks_policy"] = ferry_undertakings.HEADWORKS_POLICY
         if simulation_first:
             result.update(simulation_first=sf.identity(), scripted_exchanges=scripted_counts,
                           model_routes=model_route_counts)
@@ -661,6 +666,8 @@ def main(argv=None):
                         help="IC.1: independent external occurrence after elapsed month and funded Towns charter; requires NR.1 H5-E")
     parser.add_argument("--consequential-undertakings", action="store_true",
                         help="AFD.2/TP.3a: consented charter reimbursement and Guild survey; requires IC.1 and AFD.1")
+    parser.add_argument("--headworks-assessment", action="store_true",
+                        help="TP.1d: separate synthetic Ridge assessment/maintenance derivative; requires consequential undertakings")
     parser.add_argument("--simulation-first", action="store_true",
                         help="Treatment C: execute scoped modeled NPC policy and routine releases; independent inference on exceptions")
     parser.add_argument("--timeout-seconds", type=int, default=120,
@@ -677,7 +684,8 @@ def main(argv=None):
                  high_volatility=args.high_volatility, ruthless_npcs=args.ruthless_npcs,
                  nonterminal_refusal=args.nonterminal_refusal,
                  independent_occurrences=args.independent_occurrences, compact_context=args.compact_context,
-                 consequential_undertakings=args.consequential_undertakings, simulation_first=args.simulation_first)
+                 consequential_undertakings=args.consequential_undertakings, simulation_first=args.simulation_first,
+                 headworks_assessment=args.headworks_assessment)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "pilot_horizon" else 1
 

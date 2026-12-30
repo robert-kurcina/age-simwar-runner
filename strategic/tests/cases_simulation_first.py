@@ -1,5 +1,6 @@
 """Treatment C: actual pilot, pure scoped decisions, and source/authority controls."""
 import json
+from copy import deepcopy
 from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
@@ -20,10 +21,11 @@ EVENT = {"label": "Independent carrier withdrawal", "truth": "Private carrier wi
          "capacity_delta": -3, "charter_offer": True}
 
 
-def opening():
+def opening(*, headworks_assessment=False):
     root = pilot.ROOT / "strategic/scenarios/qualification"
     original, initial = pilot.read_json(root / pilot.SCENARIO), pilot.read_json(root / pilot.OPENING)
-    scenario = ferry.derive(original, "H5-E", independent_occurrences=True, consequential_undertakings=True)
+    scenario = ferry.derive(original, "H5-E", independent_occurrences=True, consequential_undertakings=True,
+                            headworks_assessment=headworks_assessment)
     state = runner.initialize(scenario)
     state = runner.establish_context(scenario, state, runner.digest(state), initial)
     state = runner.establish_context(scenario, state, runner.digest(state), ferry.opening_extension(initial, scenario))
@@ -131,6 +133,12 @@ class SimulationFirstTests(unittest.TestCase):
                 print("C synthetic", "accept" if accept else "refuse", result["requested_calls"], result["scripted_exchanges"])
 
     def test_tp1c_paired_six_month_actual_pilot(self):
+        self._paired_six_month_actual_pilot(tp1d=False)
+
+    def test_tp1d_paired_six_month_actual_pilot(self):
+        self._paired_six_month_actual_pilot(tp1d=True)
+
+    def _paired_six_month_actual_pilot(self, tp1d):
         """Synthetic independent transport, not live inference or a gameplay result."""
         counts = {}
         objective = "Assess a future lending facility against audited collateral; do not pledge credit."
@@ -178,10 +186,31 @@ class SimulationFirstTests(unittest.TestCase):
                             if minute in (0, 2 * 43200):
                                 response["messages"] = [{"recipients": ["maris"],
                                     "claim": "Please share audited proposals when available; no credit pledged."}]
+                        elif tp1d and actor == "ridge":
+                            if minute == 0:
+                                response["deferred_intent"] = "Reconsider owned headworks assessment next interval."
+                            elif minute in (43200, 86400):
+                                contract = {"kind": u.ASSESS if minute == 43200 else u.REPAIR}
+                                self.assertIn(contract, data["observation"]["consequential_undertakings"]["available_contracts"])
+                                if minute == 43200:
+                                    self.assertNotIn("headworks_service_units", data["observation"]["values"])
+                                    response["deferred_intent"] = None
+                                else:
+                                    self.assertEqual(data["observation"]["consequential_undertakings"]["headworks"][0]["finding"]["available_service_units"], 2)
+                                response["intent"] = u.contract_terms(contract)["terms"]
+                        elif tp1d and actor == "maris":
+                            if minute == 0:
+                                response["messages"] = [{"recipients": ["guild"], "claim": "Thank you for your prior public service reports; no commitments or new information."}]
+                            elif minute == 86400:
+                                response["messages"] = [{"recipients": ["towns"], "claim": "Please consider only the exact partial reimbursement of the paid charter invoice."}]
                         elif actor in ("guild", "towns"):
-                            plan = sf.choice(data, data["observation"], 43200)
+                            view = data["observation"]
+                            plan = sf.choice(data, view, 43200,
+                                             {"signals": sf._signals(view)} if tp1d else None)
                             self.assertEqual(plan["mode"], "script")
                             response = plan["response"]
+                            if tp1d and actor == "guild" and minute == 0:
+                                response["messages"] = [{"recipients": ["towns"], "claim": "Request exact permission for the three-credit independent inspection only."}]
                         if actor != "maris":
                             response["policy_response"] = {
                                 "disposition": "implement" if response["intent"] or response["messages"] else "decline",
@@ -201,9 +230,11 @@ class SimulationFirstTests(unittest.TestCase):
                         exchange = data["exchange"]
                         submitted = choices(exchange)
                         # Admit speech before any distinct bilateral contract.
-                        if any(c["messages"] for c in submitted.values()):
+                        if not tp1d and any(c["messages"] for c in submitted.values()):
                             return {"kind": "unilateral", "actions": {}}
-                        for a, c in submitted.items():
+                        # In TP.1d, prioritize the existing charter/maintenance
+                        # before the new Ridge assessment, then settle pending Ridge.
+                        for a, c in sorted(submitted.items(), key=lambda item: (item[0] == "ridge", item[0])):
                             if not c["intent"]:
                                 continue
                             terms = c["intent"]
@@ -246,7 +277,12 @@ class SimulationFirstTests(unittest.TestCase):
                     if label.startswith("Ordinary unconsidered speech"):
                         self.assertEqual(displayed["last"]["unresolved_other_actors"], [])
                         return json.dumps([{"id": x["id"], "recipient": x["recipient"],
-                            "reason": "Ordinary solicitation, no current commitment or deadline."}
+                            "reason": "Ordinary solicitation, no current commitment or deadline.",
+                            **({"settled_by": x["settlement_consideration"]["confirmation_id"]}
+                               if tp1d and x.get("settlement_consideration") and
+                               x["claim"] in ("Request exact permission for the three-credit independent inspection only.",
+                                              "Please consider only the exact partial reimbursement of the paid charter invoice.")
+                               else {"script_safe": True} if tp1d and x["recipient"] == "guild" else {})}
                             for x in displayed["last"]["unconsidered_speech"]])
                     if label.startswith("Outstanding material response windows"):
                         return "[]"
@@ -255,11 +291,11 @@ class SimulationFirstTests(unittest.TestCase):
                     return "yes"
 
                 with patch.object(pilot, "complete_json", side_effect=infer):
-                    result = pilot.run("fixture", out, months=6, source_revision="TP.1c-fixture",
+                    result = pilot.run("fixture", out, months=6, source_revision="TP.1d-fixture" if tp1d else "TP.1c-fixture",
                         persistence=True, ferry_arm="H5-E", material_speech_review=True,
                         faction_dynamics=True, nonterminal_refusal=True, independent_occurrences=True,
                         consequential_undertakings=True, compact_context=True, simulation_first=simulation,
-                        input_fn=operator, display=display)
+                        headworks_assessment=tp1d, input_fn=operator, display=display)
                 self.assertEqual(result["completed_months"], 6)
                 self.assertEqual(result["requested_calls"], len(calls))
                 self.assertEqual(revisits, [43200, 86400, 129600])
@@ -273,6 +309,23 @@ class SimulationFirstTests(unittest.TestCase):
                 self.assertEqual(states[3]["values"][u.MARIS], 75)
                 self.assertEqual(states[3]["values"][u.TOWNS], 25)
                 self.assertEqual(len(states[6]["ferry_results"]), 6)
+                if tp1d:
+                    self.assertEqual([states[m]["values"][u.RIDGE] for m in range(4)], [55, 55, 53, 41])
+                    self.assertEqual([states[m]["values"][u.SERVICE] for m in range(4)], [2, 2, 2, 3])
+                    self.assertNotIn(u.SERVICE, observe(scenario, states[0], "ridge")["values"])
+                    for actor in ("bank", "maris", "towns", "guild", "league"):
+                        self.assertNotIn("headworks_service_units", json.dumps(observe(scenario, states[6], actor)))
+                        self.assertNotIn("ridge_treasury", json.dumps(observe(scenario, states[6], actor)))
+                    trace = [json.loads(x) for x in (out / "private-trace.jsonl").read_text().splitlines()]
+                    mixed = [r["row"] for r in trace if r["kind"] == "detached_round" and r["row"]["kind"] == "settlement" and any(c["messages"] for c in r["row"]["choices"].values())]
+                    self.assertTrue(mixed, "actual journal must execute mixed speech and settlement")
+                    with sqlite3.connect(out / "roles.sqlite") as journal_db:
+                        advances = [json.loads(r[0])["native_receipt"] for r in journal_db.execute(
+                            "SELECT receipt FROM transitions WHERE kind='advance'")]
+                    self.assertTrue(any(d["disposition"] == "settlement_considered"
+                                        for a in advances for d in a.get("speech_dispositions", [])))
+                    for message in ("Thank you for your prior public service reports; no commitments or new information.",):
+                        self.assertEqual(sum(r.get("communication", {}).get("claim") == message for r in states[6]["requests"]), 1)
                 with sqlite3.connect(out / "roles.sqlite") as db:
                     self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
                     self.assertEqual(json.loads(db.execute("SELECT identity FROM binding").fetchone()[0])[
@@ -281,10 +334,133 @@ class SimulationFirstTests(unittest.TestCase):
                 outcomes = [{k: v for k, v in row.items() if not k.endswith("_receipt")}
                             for row in states[-1]["ferry_results"]]
                 counts[simulation] = (len(calls), states[-1]["values"], outcomes)
-                print("TP.1c", "C" if simulation else "B", "six months", len(calls), "prompt bytes", sum(prompt_bytes), result.get("scripted_exchanges", {}))
+                print("TP.1d" if tp1d else "TP.1c", "C" if simulation else "B", "six months", len(calls), "prompt bytes", sum(prompt_bytes), result.get("scripted_exchanges", {}))
         self.assertEqual(set(counts), {False, True})
         self.assertLess(counts[True][0], counts[False][0])
         self.assertEqual(counts[True][1:], counts[False][1:])
+
+    def _native_settlement(self, scenario, state, actor, contract, *, message=None):
+        from strategic.runtime import strategic_interaction as gm, strategic_settlement as ss
+        window = fd.open_window(scenario, state, [actor])
+        choice = {"packet_id": window["packets"][actor]["packet_id"],
+                  "intent": u.contract_terms(contract)["terms"], "limits": [],
+                  "messages": [message] if message else []}
+        choices = {actor: choice}
+        exchange = gm.exchange(scenario, state, window, choices)
+        proposal = {"exchange_id": exchange["exchange_id"], "actors": {
+            actor: {"disposition": "proposed", "assessment": "Exact limited native action.",
+                    "proposed_terms": choice["intent"], "evidence": ["intent:" + actor]}},
+                    "interactions": ([{"actors": [actor, "league"],
+                        "assessment": "Separate prospective commercial conversation.",
+                        "possible_consequence": "No right or commitment created by the inspection.",
+                        "evidence": ["intent:" + actor]}] if actor == "guild" else [])}
+        args = (scenario, state, window, choices, exchange, proposal)
+        offer = {"id": "inc:test_native_" + contract["kind"], "initiator": actor,
+                 "parties": u.contract_terms(contract)["parties"], "undertaking": contract}
+        release = ss.prepare(*args, offer)
+        return args, release, ss.consent_packets(*args, release, release["release_id"])
+
+    def test_tp1d_mixed_settlement_scope_stale_refusal_exactly_once(self):
+        from strategic.runtime import strategic_settlement as ss
+        scenario, state = opening(headworks_assessment=True)
+        message = {"recipients": ["towns"], "claim": "Request inspection permission only."}
+        args, release, packets = self._native_settlement(
+            scenario, state, "guild", {"kind": u.INSPECT}, message=message)
+        self.assertIn(message["claim"], json.dumps(packets["towns"]["observation"]))
+        self.assertNotIn(message["claim"], json.dumps(observe(scenario, state, "towns")))
+        responses = {a: {"packet_id": p["packet_id"], "approved": True,
+                         "reason": "Synthetic assent."} for a, p in packets.items()}
+        call = (*args, release, release["release_id"])
+        receipt = ss.review_consent(*call, responses)
+        res = ss.confirm(*call, responses, receipt["confirmation_id"])["checkpoint"]
+        runner.verify_checkpoint(scenario, res)
+        self.assertEqual(res["minute"], state["minute"])
+        self.assertEqual(res["values"][u.GUILD], 25)
+        self.assertEqual(sum(r.get("communication", {}).get("claim") == message["claim"]
+                             for r in res["requests"]), 1)
+        self.assertEqual(len(u.pending(scenario, res)), 1)
+        with self.assertRaises(ValueError):
+            ss.confirm(scenario, res, *call[2:], responses, receipt["confirmation_id"])
+        declined = deepcopy(responses)
+        declined["towns"]["approved"] = False
+        refusal = ss.review_consent(*call, declined)
+        stopped = cycle.confirm_declined(*call, declined, refusal["confirmation_id"], kind="settlement")["checkpoint"]
+        runner.verify_checkpoint(scenario, stopped)
+        self.assertEqual(sum(r.get("communication", {}).get("claim") == message["claim"]
+                             for r in stopped["requests"]), 1)
+        self.assertEqual(u.pending(scenario, stopped), [])
+        self.assertEqual(runner.advance(scenario, stopped)["values"][u.GUILD], 25)
+        self.assertNotIn(message["claim"], json.dumps(observe(scenario, res, "maris")))
+
+    def test_tp1d_assessment_prerequisite_owner_scope_and_tampering(self):
+        from strategic.runtime import strategic_settlement as ss
+        old, _ = opening()
+        self.assertFalse(u.headworks_enabled(old))
+        self.assertNotIn(u.RIDGE, old["initial"])
+        scenario, state = opening(headworks_assessment=True)
+        self.assertNotIn(u.SERVICE, observe(scenario, state, "ridge")["values"])
+        self.assertEqual(u.options(scenario, state, actor="ridge"), [{"kind": u.ASSESS}])
+        with self.assertRaises(ValueError):
+            u.exact_contract(scenario, state, {"kind": u.REPAIR})
+        with self.assertRaises(ValueError):
+            runner.submit_request(scenario, state, "ridge", {"action": u.ASSESS})
+        args, release, packets = self._native_settlement(scenario, state, "ridge", {"kind": u.ASSESS})
+        self.assertEqual(set(packets), {"ridge"})
+        self.assertNotIn("headworks_service_units", json.dumps(packets))
+        consent = {"ridge": {"packet_id": packets["ridge"]["packet_id"], "approved": True, "reason": "Assessment approved."}}
+        call = (*args, release, release["release_id"])
+        receipt = ss.review_consent(*call, consent)
+        pending = ss.confirm(*call, consent, receipt["confirmation_id"])["checkpoint"]
+        self.assertEqual(pending["values"][u.RIDGE], 55)
+        self.assertEqual(u.options(scenario, pending, actor="ridge"), [])
+        self.assertNotIn("finding", u.actor_view(scenario, pending, "ridge")["consequential_undertakings"]["headworks"][0])
+        actual = runner.advance(scenario, pending)
+        runner.verify_checkpoint(scenario, actual)
+        self.assertEqual(actual["values"][u.RIDGE], 53)
+        self.assertEqual(actual["values"][u.SERVICE], 2)
+        self.assertEqual(u.options(scenario, actual, actor="ridge"), [{"kind": u.REPAIR}])
+        self.assertNotIn("available_service_units", json.dumps(observe(scenario, actual, "maris")))
+        corrupt = deepcopy(actual)
+        corrupt["values"][u.SERVICE] = 3
+        with self.assertRaises(ValueError):
+            runner.verify_checkpoint(scenario, corrupt)
+
+    def test_tp1d_routine_speech_is_opt_in_and_periodically_reconsidered(self):
+        scenario, state = opening()
+        view = observe(scenario, state, "guild")
+        packet = fd.actor_packet(scenario, state, "guild")
+        interval = scenario["turn_minutes"]
+        original = sf.choice(packet, view, interval)
+        new = deepcopy(view)
+        new["communications"].append({"id": "routine_notice", "speaker": "maris"})
+        new["minute"] = interval
+        self.assertEqual(sf.choice(packet, new, interval, original)["mode"], "model")
+        self.assertEqual(sf.choice(packet, new, interval, original, routine_speech=["unrelated"])["mode"], "model")
+        routed = sf.choice(packet, new, interval, original, routine_speech=["routine_notice"])
+        self.assertEqual(routed["mode"], "script")
+        self.assertEqual(routed["uninterpreted_ordinary"], {"routine_notice": interval})
+        new["minute"] = 3 * interval
+        self.assertEqual(sf.choice(packet, new, interval, routed)["mode"], "model")
+        pending = {**original, "active_unmodeled_intent": True}
+        self.assertEqual(sf.choice(packet, new, interval, pending, routine_speech=["routine_notice"])["mode"], "model")
+        speech = {("routine_notice", "guild"): {"id": "routine_notice", "recipient": "guild",
+                  "sender": "maris", "claim": "Acknowledged.", "delivery_minute": 0}}
+        disposition = {"id": "routine_notice", "recipient": "guild", "reason": "No new material effect.", "script_safe": True}
+        self.assertTrue(cycle._review_speech(scenario, speech, [disposition], interval)[0]["script_safe"])
+        with self.assertRaises(ValueError):
+            cycle._review_speech(scenario, speech, [{**disposition, "script_safe": "true"}], interval)
+        with self.assertRaises(ValueError):
+            cycle._review_speech(scenario, speech, [{**disposition, "recipient": "bank"}], interval)
+        considered = {"id": "routine_notice", "recipient": "guild", "reason": "Exact scope considered.",
+                      "settled_by": "receipt"}
+        with self.assertRaises(ValueError):
+            cycle._review_speech(scenario, speech, [considered], interval)
+        speech[("routine_notice", "guild")]["settlement_consideration"] = {
+            "confirmation_id": "receipt", "status": "declined", "offer": {"parties": ["maris", "guild"]}}
+        self.assertEqual(cycle._review_speech(scenario, speech, [considered], interval)[0]["disposition"],
+                         "settlement_considered")
+        with self.assertRaises(ValueError):
+            cycle._review_speech(scenario, speech, [{**considered, "settled_by": "other"}], interval)
 
     def test_c_unknown_input_routes_before_transport_and_exact_scopes(self):
         scenario, state = opening()

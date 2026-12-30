@@ -22,7 +22,7 @@ MAX_MESSAGES = 4
 MAX_PRIVATE_PROSE = 1760
 MAX_LIMITS = 8
 MAX_SPEECH = 1600  # retain the previous four-by-400 total
-TEMPORAL_INTENT_POLICY = "TP.1c"
+TEMPORAL_INTENT_POLICY = "TP.1d"
 
 
 class ChoiceValidationError(ValueError):
@@ -102,7 +102,14 @@ def actor_packet(scenario, state, actor):
 
 
 def actor_prompt(packet):
-    return ACTOR_GUIDANCE + json.dumps(packet, ensure_ascii=False, sort_keys=True)
+    guidance = ACTOR_GUIDANCE
+    if "exact_headworks_terms" in packet["observation"].get("consequential_undertakings", {}):
+        guidance += ("Ridge may choose an available exact owned headworks assessment or assessed maintenance "
+                     "instead of repeatedly asking other factions for unmeasured engineering facts. "
+                     "Choose and authorize the actual scope, expense and elapsed work only if it serves "
+                     "your interests. The assessment is not repair and the unknown condition stays unknown "
+                     "until the dated finding. You may refuse or pursue another feasible initiative.\n")
+    return guidance + json.dumps(packet, ensure_ascii=False, sort_keys=True)
 
 
 def open_window(scenario, state, actors):
