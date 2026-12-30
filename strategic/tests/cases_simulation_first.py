@@ -138,10 +138,15 @@ class SimulationFirstTests(unittest.TestCase):
     def test_tp1d_paired_six_month_actual_pilot(self):
         self._paired_six_month_actual_pilot(tp1d=True)
 
-    def _paired_six_month_actual_pilot(self, tp1d):
+    def test_tp1e_paired_six_month_targeted_progression(self):
+        self._paired_six_month_actual_pilot(tp1d=True, tp1e=True)
+
+    def _paired_six_month_actual_pilot(self, tp1d, tp1e=False):
         """Synthetic independent transport, not live inference or a gameplay result."""
         counts = {}
         objective = "Assess a future lending facility against audited collateral; do not pledge credit."
+        material_claim = "Maris must decide before this interval ends whether to release its financial records; otherwise this offer lapses."
+        refusal_claim = "Maris declines to release its financial records; the offer may lapse without any commitment."
         for simulation in (False, True):
             with self.subTest(simulation=simulation), TemporaryDirectory() as directory:
                 out = Path(directory) / "run"
@@ -186,6 +191,8 @@ class SimulationFirstTests(unittest.TestCase):
                             if minute in (0, 2 * 43200):
                                 response["messages"] = [{"recipients": ["maris"],
                                     "claim": "Please share audited proposals when available; no credit pledged."}]
+                                if tp1e and minute == 0:
+                                    response["messages"].append({"recipients": ["maris"], "claim": material_claim})
                         elif tp1d and actor == "ridge":
                             if minute == 0:
                                 response["deferred_intent"] = "Reconsider owned headworks assessment next interval."
@@ -200,7 +207,10 @@ class SimulationFirstTests(unittest.TestCase):
                                 response["intent"] = u.contract_terms(contract)["terms"]
                         elif tp1d and actor == "maris":
                             if minute == 0:
-                                response["messages"] = [{"recipients": ["guild"], "claim": "Thank you for your prior public service reports; no commitments or new information."}]
+                                if tp1e and material_claim in json.dumps(data["observation"]):
+                                    response["messages"] = [{"recipients": ["bank"], "claim": refusal_claim}]
+                                else:
+                                    response["messages"] = [{"recipients": ["guild"], "claim": "Thank you for your prior public service reports; no commitments or new information."}]
                             elif minute == 86400:
                                 response["messages"] = [{"recipients": ["towns"], "claim": "Please consider only the exact partial reimbursement of the paid charter invoice."}]
                         elif actor in ("guild", "towns"):
@@ -247,7 +257,8 @@ class SimulationFirstTests(unittest.TestCase):
                                 exact = u.contract_terms(contract)
                                 if exact["terms"] == terms:
                                     return {"kind": "settlement", "offer": {
-                                        "id": "inc:tp1c_" + runner.digest([exchange["exchange_id"], contract])[:24],
+                                        **({"id": "missing_prefix"} if tp1e and contract["kind"] == u.INSPECT
+                                            else {} if tp1e else {"id": "inc:tp1c_" + runner.digest([exchange["exchange_id"], contract])[:24]}),
                                         "initiator": a, "parties": exact["parties"], "undertaking": contract}}
                             self.fail("unexpected immediate initiative: " + terms)
                         return {"kind": "unilateral", "actions": {}}
@@ -260,7 +271,23 @@ class SimulationFirstTests(unittest.TestCase):
                         pass
 
                 def operator(label):
+                    if label.startswith("Use draft and explicitly release"):
+                        self.assertTrue(tp1e)
+                        if displayed["last"]["preflight_error"]:
+                            original = displayed["last"]["draft"]
+                            self.assertEqual(original["offer"]["id"], "missing_prefix")
+                            edited = deepcopy(original)
+                            del edited["offer"]["id"]
+                            displayed["edit"] = edited
+                            return "edit"
+                        self.assertIsNotNone(displayed["last"]["native_release"])
+                        return "yes"
+                    if label.startswith("Exact edited release"):
+                        return json.dumps(displayed["edit"])
+                    if label.startswith("Reason for referee intervention"):
+                        return "Remove invalid administrative ID; native generator supplies it without changing terms."
                     if label.startswith("Advance review"):
+                        self.assertFalse(tp1e, "native pacing must not ask for a manual boundary choice")
                         # Native release explicitly records omitted current initiatives.
                         trace = [json.loads(x) for x in (out / "private-trace.jsonl").read_text().splitlines()]
                         row = next(r["row"] for r in reversed(trace) if r["kind"] == "detached_round")
@@ -273,9 +300,11 @@ class SimulationFirstTests(unittest.TestCase):
                         displayed["pending"] = pending
                         return "round" if pending else "advance"
                     if label.startswith("Actors needing a fresh decision"):
+                        self.assertFalse(tp1e, "native pacing must not ask for a manually selected actor")
                         return json.dumps(displayed["pending"])
                     if label.startswith("Ordinary unconsidered speech"):
-                        self.assertEqual(displayed["last"]["unresolved_other_actors"], [])
+                        if not tp1e:
+                            self.assertEqual(displayed["last"]["unresolved_other_actors"], [])
                         return json.dumps([{"id": x["id"], "recipient": x["recipient"],
                             "reason": "Ordinary solicitation, no current commitment or deadline.",
                             **({"settled_by": x["settlement_consideration"]["confirmation_id"]}
@@ -283,7 +312,8 @@ class SimulationFirstTests(unittest.TestCase):
                                x["claim"] in ("Request exact permission for the three-credit independent inspection only.",
                                               "Please consider only the exact partial reimbursement of the paid charter invoice.")
                                else {"script_safe": True} if tp1d and x["recipient"] == "guild" else {})}
-                            for x in displayed["last"]["unconsidered_speech"]])
+                            for x in displayed["last"]["unconsidered_speech"]
+                            if not tp1e or x["claim"] != material_claim])
                     if label.startswith("Outstanding material response windows"):
                         return "[]"
                     if label.startswith("Basis for safe next"):
@@ -291,11 +321,12 @@ class SimulationFirstTests(unittest.TestCase):
                     return "yes"
 
                 with patch.object(pilot, "complete_json", side_effect=infer):
-                    result = pilot.run("fixture", out, months=6, source_revision="TP.1d-fixture" if tp1d else "TP.1c-fixture",
+                    result = pilot.run("fixture", out, months=6, source_revision="TP.1e-fixture" if tp1e else "TP.1d-fixture" if tp1d else "TP.1c-fixture",
                         persistence=True, ferry_arm="H5-E", material_speech_review=True,
                         faction_dynamics=True, nonterminal_refusal=True, independent_occurrences=True,
                         consequential_undertakings=True, compact_context=True, simulation_first=simulation,
-                        headworks_assessment=tp1d, input_fn=operator, display=display)
+                        headworks_assessment=tp1d, autonomous_progression=tp1e,
+                        input_fn=operator, display=display)
                 self.assertEqual(result["completed_months"], 6)
                 self.assertEqual(result["requested_calls"], len(calls))
                 self.assertEqual(revisits, [43200, 86400, 129600])
@@ -326,6 +357,31 @@ class SimulationFirstTests(unittest.TestCase):
                                         for a in advances for d in a.get("speech_dispositions", [])))
                     for message in ("Thank you for your prior public service reports; no commitments or new information.",):
                         self.assertEqual(sum(r.get("communication", {}).get("claim") == message for r in states[6]["requests"]), 1)
+                if tp1e:
+                    routes = [r for r in trace if r["kind"] == "targeted_decision_route"]
+                    self.assertTrue(routes)
+                    self.assertEqual(result["targeted_decision_rounds"], len(routes))
+                    self.assertEqual(routes[0]["month"], 1)
+                    self.assertIn("maris", routes[0]["actors"])
+                    self.assertNotIn("bank", routes[0]["actors"])
+                    self.assertEqual(result["progression_policy"], cycle.PROGRESSION_POLICY)
+                    for claim in (material_claim, refusal_claim):
+                        self.assertEqual(sum(r.get("communication", {}).get("claim") == claim
+                                             for r in states[6]["requests"]), 1)
+                    failed = [r for r in trace if r["kind"] == "release_preflight" and r["error"]]
+                    self.assertEqual(len(failed), 1)
+                    self.assertIn("settlement identity", failed[0]["error"])
+                    self.assertEqual(sum(r["kind"] == "manual_intervention" for r in trace), 1)
+                    self.assertTrue(any(r["kind"] == "exact_release_approved" for r in trace))
+                    with sqlite3.connect(out / "roles.sqlite") as db:
+                        replies = [json.loads(r[0]) for r in db.execute(
+                            "SELECT raw_response FROM exchanges WHERE phase='draft' AND raw_response IS NOT NULL")]
+                    self.assertTrue(any(r.get("offer", {}).get("id") == "missing_prefix" for r in replies))
+                    self.assertTrue(any(row["release"]["offer"]["id"].startswith("inc:sf_")
+                                        for row in mixed))
+                    print("TP.1e targeted routes", [r["actors"] for r in routes],
+                          "manual operator inputs", sum(r["kind"] in ("operator_review", "operator_input", "draft_review")
+                                                        for r in trace))
                 with sqlite3.connect(out / "roles.sqlite") as db:
                     self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
                     self.assertEqual(json.loads(db.execute("SELECT identity FROM binding").fetchone()[0])[
@@ -334,7 +390,7 @@ class SimulationFirstTests(unittest.TestCase):
                 outcomes = [{k: v for k, v in row.items() if not k.endswith("_receipt")}
                             for row in states[-1]["ferry_results"]]
                 counts[simulation] = (len(calls), states[-1]["values"], outcomes)
-                print("TP.1d" if tp1d else "TP.1c", "C" if simulation else "B", "six months", len(calls), "prompt bytes", sum(prompt_bytes), result.get("scripted_exchanges", {}))
+                print("TP.1e" if tp1e else "TP.1d" if tp1d else "TP.1c", "C" if simulation else "B", "six months", len(calls), "prompt bytes", sum(prompt_bytes), result.get("scripted_exchanges", {}))
         self.assertEqual(set(counts), {False, True})
         self.assertLess(counts[True][0], counts[False][0])
         self.assertEqual(counts[True][1:], counts[False][1:])
@@ -359,6 +415,36 @@ class SimulationFirstTests(unittest.TestCase):
                  "parties": u.contract_terms(contract)["parties"], "undertaking": contract}
         release = ss.prepare(*args, offer)
         return args, release, ss.consent_packets(*args, release, release["release_id"])
+
+    def test_tp1e_native_generated_id_preflight_and_exact_scope(self):
+        from strategic.runtime import strategic_settlement as ss
+        scenario, state = opening(headworks_assessment=True)
+        contract = {"kind": u.INSPECT}
+        args, legacy, _ = self._native_settlement(scenario, state, "guild", contract)
+        before = runner.digest(state)
+        draft = {"kind": "settlement", "offer": {"initiator": "guild", "parties": ["towns", "guild"],
+                                                  "undertaking": contract}}
+        original = deepcopy(draft)
+        release = support.preflight_release(*args, draft)
+        self.assertEqual(release["offer"]["id"], ss.undertaking_identity(args[4], "guild", contract))
+        self.assertEqual(release["offer"]["terms"], legacy["offer"]["terms"])
+        self.assertEqual(release, support.preflight_release(*args, draft))
+        self.assertEqual(release, ss.prepare(*args, release["offer"]))
+        self.assertEqual(draft, original)
+        self.assertEqual(runner.digest(state), before)
+        self.assertEqual(u.pending(scenario, state), [])
+        for changed in ({"id": "malformed"}, {"id": None}, {"parties": ["guild"]},
+                        {"initiator": "towns"}, {"label": "Wrong label", "terms": "Wrong terms"},
+                        {"undertaking": {"kind": u.REPAIR}}):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                support.preflight_release(*args, {"kind": "settlement", "offer": {**draft["offer"], **changed}})
+        with self.assertRaises(ValueError):
+            ss.consent_packets(*args, release, "unapproved")
+        packets = ss.consent_packets(*args, release, release["release_id"])
+        self.assertEqual(set(packets), {"guild", "towns"})
+        with self.assertRaises(ValueError):
+            ss.review_consent(*args, release, release["release_id"], {})
+        self.assertEqual(runner.digest(state), before)
 
     def test_tp1d_mixed_settlement_scope_stale_refusal_exactly_once(self):
         from strategic.runtime import strategic_settlement as ss

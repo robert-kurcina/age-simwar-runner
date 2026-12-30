@@ -399,6 +399,22 @@ class RoleHistory:
                 prompt += sf.referee_hint(self._simulation_plans(db, round_id))
             return self._prepare(db, round_id, "draft", "", packet, prompt)
 
+    def preflight_draft(self, round_id):
+        """Host-only exact accepted-draft preview before release or consent.
+
+        Reconstruct from the current journal and native validators. The raw
+        accepted model reply is not mutated, and no operator approval is
+        implied. An edited release still needs explicit recorded intervention.
+        """
+        if not self.pilot_support:
+            raise ValueError("pilot draft exchange unavailable")
+        with self._tx() as db:
+            state, _ = self._current(db)
+            row = self._round(db, round_id, state)
+            inputs = self._inputs(db, state, row)
+            draft = self._accepted(db, round_id, "draft", [""])[""]
+            return support.preflight_release(self.scenario, state, *inputs, draft)
+
     def _authorization(self, state, inputs, kind, release, approve):
         args = (self.scenario, state, *inputs, release, approve)
         if kind == "unilateral":
@@ -438,9 +454,7 @@ class RoleHistory:
                     release_info["intervention_reason"] = text_field(intervention_reason, 400)
                 else:
                     args = (self.scenario, state, *inputs)
-                    expected = (cycle.prepare(*args, draft["actions"])
-                                if draft["kind"] == "unilateral"
-                                else settlement.prepare(*args, draft["offer"]))
+                    expected = support.preflight_release(*args, draft)
                     if draft["kind"] != kind or expected != release:
                         raise ValueError("changed draft requires recorded referee intervention")
             elif intervention_reason is not None:
@@ -831,10 +845,15 @@ class RoleHistory:
         with self._tx() as db:
             state, _ = self._current(db)
             rounds = self._advance_inputs(db, state, opening)
-            review = cycle.review_advance(self.scenario, opening, rounds,
-                                          required_actors=required_actors,
-                                          response_windows=response_windows, basis=basis, ferry_manual=ferry_manual,
-                                          deferred_speech=deferred_speech)
+            try:
+                review = cycle.review_advance(self.scenario, opening, rounds,
+                                              required_actors=required_actors,
+                                              response_windows=response_windows, basis=basis, ferry_manual=ferry_manual,
+                                              deferred_speech=deferred_speech)
+            except cycle.PendingDecisions as exc:
+                if exc.revision != runner.digest(state):
+                    raise ValueError("journaled pending-decision replay differs from checkpoint") from exc
+                raise
             if review["resolved_revision"] != runner.digest(state):
                 raise ValueError("journaled round replay differs from checkpoint")
             return review

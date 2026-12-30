@@ -9,7 +9,7 @@ from strategic.runtime.inference_context import project
 from strategic.runtime.observations import observe
 from strategic.runtime.strategic_direction import state_only_staff_prompt
 from strategic.runtime.strategic_memory import MemoryBook, RefereeMemoryBook
-from strategic.runtime import ferry_process, role_doctrine as doctrine, strategic_cycle as cycle
+from strategic.runtime import ferry_process, role_doctrine as doctrine, strategic_cycle as cycle, strategic_settlement as settlement
 from strategic.runtime import establishment
 from strategic.runtime.strategic_interaction import COMPACT_GUIDANCE, prompt_payload
 
@@ -197,10 +197,10 @@ def draft_prompt(exchange, reviewed, *, high_volatility=False, compact_context=F
                            "An independent occurrence has already been reviewed; do not invent another one here. ")
     if ferry_current.get("consequential_undertakings"):
         ferry_guidance += ("For this AFD.2/TP.3a derivative an actual proposed eligible contract uses "
-                           "{kind:settlement,offer:{id,initiator,parties,undertaking}}. "
+                           "{kind:settlement,offer:{initiator,parties,undertaking}}. "
                            "Copy undertaking exactly from consequential_undertakings.available_contracts "
-                           "in ferry:current; parties must be the exact listed consenting actors, and do NOT supply label or terms "
-                           "(the native contract generates exact reviewed terms). All parties separately authorize. "
+                           "in ferry:current; parties must be the exact listed consenting actors. Do NOT supply id, label or terms "
+                           "(the native contract generates exact reviewed terms; the runtime generates the identifier). All parties separately authorize. "
                            "Do not substitute a merely descriptive settlement for an actual proposed executable "
                            "contract; no implied reimbursement debt, third-party funds or guaranteed repair. "
                            "The charter authorization also shares its actual paid invoice with Maris on completion. "
@@ -268,3 +268,17 @@ def validate_draft(draft):
                 and isinstance(draft["offer"], dict))):
         return draft
     raise ValueError("invalid GM release kind/fields")
+
+
+def preflight_release(scenario, state, window, choices, exchange, proposal, draft):
+    """Read-only native release preparation; no consent, admission or correction.
+
+    Return the exact release for trusted referee review, including generated
+    native contract identity/terms. Explicit malformed IDs or altered terms
+    are rejected, never repaired silently.
+    """
+    draft = validate_draft(draft)
+    args = (scenario, state, window, choices, exchange, proposal)
+    if draft["kind"] == "unilateral":
+        return cycle.prepare(*args, draft["actions"])
+    return settlement.prepare(*args, draft["offer"])

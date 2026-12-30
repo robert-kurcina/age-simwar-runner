@@ -23,6 +23,11 @@ CONSENT_GUIDANCE = (
 )
 
 
+def undertaking_identity(exchange, initiator, contract):
+    """Stable runtime-owned identity for an exact pinned contract attempt."""
+    return "inc:sf_" + runner.digest([exchange["exchange_id"], initiator, contract])[:32]
+
+
 def prepare(scenario, state, window, choices, exchange, proposal, offer):
     """Validate a trusted referee-authored, explicitly disclosable offer.
 
@@ -38,13 +43,20 @@ def prepare(scenario, state, window, choices, exchange, proposal, offer):
     contract_fields = {"id", "initiator", "parties", "undertaking"}
     native = "undertaking" in offer
     if native:
-        if not undertakings.enabled(scenario) or set(offer) not in (
-                contract_fields, contract_fields | {"label", "terms"}):
+        # An omitted identifier is administrative, not authority; let the
+        # runtime generate it. Explicit supplied IDs retain strict validation
+        # for previously journaled releases and historical treatment replay.
+        fields = set(offer)
+        if not undertakings.enabled(scenario) or fields not in (
+                contract_fields, contract_fields | {"label", "terms"},
+                contract_fields - {"id"}, (contract_fields - {"id"}) | {"label", "terms"}):
             raise ValueError("invalid native undertaking offer")
         exact = undertakings.exact_contract(scenario, state, offer["undertaking"])
         if ("label" in offer and (offer["label"] != exact["label"] or offer["terms"] != exact["terms"])):
             raise ValueError("changed exact undertaking terms")
         offer = {**offer, "label": exact["label"], "terms": exact["terms"]}
+        if "id" not in offer:
+            offer["id"] = undertaking_identity(exchange, offer["initiator"], offer["undertaking"])
         if (not isinstance(offer["parties"], list)
                 or any(not isinstance(a, str) for a in offer["parties"])
                 or sorted(offer["parties"]) != exact["parties"]):
