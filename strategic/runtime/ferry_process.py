@@ -44,7 +44,7 @@ RULES = ("Private calculation: available slots=max(0, 6-2*obstruction-weather); 
          "The exact condition and arithmetic are referee-only; never infer cause from a delayed report.")
 
 
-def derive(base, arm, *, weather=WEATHER, independent_occurrences=False, consequential_undertakings=False):
+def derive(base, arm, *, weather=WEATHER, independent_occurrences=False, consequential_undertakings=False, headworks_assessment=False):
     """Separate prospective derivative of the exact frozen source, never edit it."""
     if digest(base) != BASE:
         raise ValueError("H5 requires the exact frozen Strait Compact scenario")
@@ -54,6 +54,8 @@ def derive(base, arm, *, weather=WEATHER, independent_occurrences=False, consequ
         raise ValueError("IC.1 requires a separate H5-E derivative")
     if type(consequential_undertakings) is not bool or (consequential_undertakings and not independent_occurrences):
         raise ValueError("AFD.2/TP.3a requires a distinct IC.1 derivative")
+    if type(headworks_assessment) is not bool or (headworks_assessment and not consequential_undertakings):
+        raise ValueError("TP.1d headworks requires consequential undertakings")
     tape = list(weather)
     if len(tape) != 6 or any(type(w) is not int or w not in (0, 1) for w in tape):
         raise ValueError("H5 requires six precommitted weather inputs")
@@ -78,6 +80,8 @@ def derive(base, arm, *, weather=WEATHER, independent_occurrences=False, consequ
     if consequential_undertakings:
         undertakings.extend(s)
         s["action_catalog"][CHARTER]["description"] = charter_authorization(s)
+    if headworks_assessment:
+        undertakings.extend_headworks(s)
     return s
 
 
@@ -127,6 +131,9 @@ def opening_extension(opening, scenario):
                    "A three-credit Guild-funded independent channel inspection may be agreed with Towns; "
                    "the actual dated finding is shared only with Guild and Towns.", ["guild", OWNER]),
         ])
+    if undertakings.headworks_enabled(scenario):
+        result["details"].append(detail("inc:ridge_headworks_account", "Headworks assessment authority",
+            "Ridge has a tracked opening 55-credit treasury. It can commission one owned headworks assessment for 2 credits using its major undertaking capacity for one month. The actual service condition is not yet measured; any supported repair option is available only after the dated finding.", ["ridge"]))
     return result
 
 
@@ -143,10 +150,12 @@ def validate(s):
         return
     cfg = s["ferry_process"]
     if (not isinstance(cfg, dict) or set(cfg) not in ({"arm", "weather"},
-            {"arm", "weather", "occurrence_policy"}, {"arm", "weather", "occurrence_policy", "undertaking_policy"})
+            {"arm", "weather", "occurrence_policy"}, {"arm", "weather", "occurrence_policy", "undertaking_policy"},
+            {"arm", "weather", "occurrence_policy", "undertaking_policy", "headworks_policy"})
             or not isinstance(cfg["weather"], list)
             or ("occurrence_policy" in cfg and cfg["occurrence_policy"] != OCCURRENCE_POLICY)
-            or ("undertaking_policy" in cfg and not undertakings.enabled(s))):
+            or ("undertaking_policy" in cfg and not undertakings.enabled(s))
+            or ("headworks_policy" in cfg and not undertakings.headworks_enabled(s))):
         raise ValueError("invalid H5 process configuration")
     # Strict scenario-local writer boundary. Reconstruct and pin the original
     # before comparing the whole derivative; no alternative writer, exposed
@@ -158,14 +167,18 @@ def validate(s):
         for name in ("action_catalog", "stock_actions"):
             base.pop(name, None)
     base.update(id="strait-compact-s5a-experiment", end_minute=2073601, initial={})
-    for actor in (OWNER, REPORTER, "guild") if undertakings.enabled(s) else (OWNER, REPORTER):
+    actors = (OWNER, REPORTER, "guild") if undertakings.enabled(s) else (OWNER, REPORTER)
+    if undertakings.headworks_enabled(s):
+        actors += ("ridge",)
+    for actor in actors:
         profile = base.get("actors", {}).get(actor)
         if not isinstance(profile, dict):
             raise ValueError("H5 requires the frozen owner and report recipient")
         profile.pop("visible_keys", None)
         profile.pop("report_delay_minutes", None)
     if s != derive(base, cfg["arm"], weather=cfg["weather"],
-                   independent_occurrences=occurrence_enabled(s), consequential_undertakings=undertakings.enabled(s)):
+                   independent_occurrences=occurrence_enabled(s), consequential_undertakings=undertakings.enabled(s),
+                   headworks_assessment=undertakings.headworks_enabled(s)):
         raise ValueError("H5 scenario differs from the pinned process derivative")
 
 

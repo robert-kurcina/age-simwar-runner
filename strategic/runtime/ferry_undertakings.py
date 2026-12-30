@@ -12,7 +12,35 @@ POLICY = "AFD.2-TP.3a"
 ORIGIN = "ferry_undertaking"
 REIMBURSE = "charter_reimbursement"
 INSPECT = "guild_channel_inspection"
-ACTIONS = (REIMBURSE, INSPECT)
+HEADWORKS_POLICY = "TP.1d-headworks"
+ASSESS = "ridge_headworks_assessment"
+REPAIR = "ridge_headworks_maintenance"
+ACTIONS = (REIMBURSE, INSPECT, ASSESS, REPAIR)
+RIDGE = "ridge_treasury"
+SERVICE = "headworks_service_units"
+ASSESS_COST = 2
+REPAIR_COST = 12
+SERVICE_TARGET = 3
+
+
+def headworks_enabled(s):
+    return enabled(s) and s["ferry_process"].get("headworks_policy") == HEADWORKS_POLICY
+
+
+def extend_headworks(s):
+    """Separate bounded synthetic fact-book model, not evidence about a real site."""
+    s["id"] += "-tp1d"
+    s["ferry_process"]["headworks_policy"] = HEADWORKS_POLICY
+    s["initial"].update({RIDGE: 55, SERVICE: 2})
+    s["actors"]["ridge"]["visible_keys"] = [RIDGE]
+    s["stock_accounts"][RIDGE] = {"owner": "ridge", "key": RIDGE, "unit": "credits"}
+    for action, amount, description in (
+            (ASSESS, ASSESS_COST, "One-time Ridge-owned headworks condition survey"),
+            (REPAIR, REPAIR_COST, "One-time Ridge-owned scoped headworks maintenance")):
+        s["action_catalog"][action] = {"actors": ["ridge"], "description": description}
+        s["stock_actions"][action] = {"source": RIDGE, "destination": None,
+                                      "amount": amount, "purpose": description}
+
 MARIS = "maris_treasury"
 GUILD = "guild_treasury"
 TOWNS = "towns_treasury"
@@ -101,6 +129,15 @@ def options(s, state, *, actor=None):
     if actor in (None, "guild", "towns") and not _records(state, INSPECT):
         if actor == "towns" or _affordable(s, state, INSPECT):
             result.append({"kind": INSPECT})
+    if headworks_enabled(s) and actor in (None, "ridge"):
+        assessments = _records(state, ASSESS)
+        repairs = _records(state, REPAIR)
+        if not assessments and _affordable(s, state, ASSESS):
+            result.append({"kind": ASSESS})
+        if (assessments and assessments[-1].get("finding", {}).get("maintenance_eligible")
+                and not repairs and state["values"][SERVICE] < SERVICE_TARGET
+                and _affordable(s, state, REPAIR)):
+            result.append({"kind": REPAIR})
     return result
 
 
@@ -124,6 +161,12 @@ def contract_terms(contract):
                 "terms": (f"Maris pays the Towns {REIMBURSE_AMOUNT} credits at this interval's end toward "
                           f"the actual paid charter invoice for month {month}. Partial contribution only; "
                           "no outstanding debt, additional funds, exclusivity, future obligation or service guarantee.")}
+    if contract["kind"] == ASSESS:
+        return {"parties": ["ridge"], "payer": "ridge", "label": "Headworks condition assessment",
+                "terms": "Ridge spends 2 of its own credits and its major undertaking capacity this interval on a one-time headworks condition assessment. At completion Ridge receives a dated finding and any supported maintenance option. No repair, outside labor, funding or new access is authorized."}
+    if contract["kind"] == REPAIR:
+        return {"parties": ["ridge"], "payer": "ridge", "label": "Scoped headworks maintenance",
+                "terms": "Ridge spends 12 of its own credits and its major undertaking capacity this interval on the assessed headworks maintenance package. Restore one modeled service unit at completion. No third-party labor, new water allocation, access rights, or ferry capacity is included."}
     return {"parties": ["guild", "towns"], "payer": "guild", "label": "Guild-funded channel inspection",
             "terms": ("Guild spends 3 of its own credits at this interval's end for a one-time independent "
                       "channel inspection. Towns permits the inspection only; no routine crew allocation, "
@@ -165,7 +208,21 @@ def resolve(s, state, end):
             expected = "stock_transferred" if action == REIMBURSE else "stock_expended"
             if row.get("fulfillment") != expected or row.get("reviewed_minute") != end:
                 raise ValueError("consented undertaking requires actual native accounting at the due boundary")
-            if action == INSPECT:
+            if action == ASSESS:
+                units = state["values"][SERVICE]
+                row["finding"] = {"minute": end, "available_service_units": units,
+                                  "normal_service_units": SERVICE_TARGET,
+                                  "maintenance_eligible": units < SERVICE_TARGET,
+                                  "basis": "Paid owner assessment: synthetic modeled pumping service; no independent water rights or ferry effect."}
+            elif action == REPAIR:
+                from strategic.runtime.reserve_accounting import _change
+                if state["values"][SERVICE] >= SERVICE_TARGET:
+                    raise ValueError("headworks repair no longer eligible")
+                _change(state, end, "headworks-repair:" + str(row["sequence"]), SERVICE, 1)
+                row["finding"] = {"minute": end, "available_service_units": state["values"][SERVICE],
+                                  "normal_service_units": SERVICE_TARGET,
+                                  "basis": "Completed paid scoped maintenance; no guaranteed distribution, new water entitlement or ferry effect."}
+            elif action == INSPECT:
                 from strategic.runtime import ferry_process
                 condition = ("clear", "minor obstruction", "substantial obstruction", "severe obstruction")[
                     state["values"][ferry_process.S]]
@@ -175,7 +232,7 @@ def resolve(s, state, end):
 
 
 def actor_view(s, state, actor):
-    if not enabled(s) or actor not in ("maris", "towns", "guild"):
+    if not enabled(s) or actor not in (("maris", "towns", "guild", "ridge") if headworks_enabled(s) else ("maris", "towns", "guild")):
         return {}
     view = {"available_contracts": options(s, state, actor=actor),
             "availability_basis": "Own eligible options or scoped proposals; counterpart means and consent are not known or assured. "
@@ -190,6 +247,13 @@ def actor_view(s, state, actor):
                                "status": "completed" if "finding" in r else "authorized_pending",
                                **({"finding": deepcopy(r["finding"])} if "finding" in r else {})}
                               for r in _records(state, INSPECT)]
+    if actor == "ridge":
+        view["exact_headworks_terms"] = [{"undertaking": c, **contract_terms(c)} for c in view["available_contracts"]]
+        view["headworks"] = [{"kind": action, "authorized_minute": r["minute"],
+                             "cost_credits": s["stock_actions"][action]["amount"],
+                             "status": "completed" if "finding" in r else "authorized_pending",
+                             **({"finding": deepcopy(r["finding"])} if "finding" in r else {})}
+                            for action in (ASSESS, REPAIR) for r in _records(state, action)]
     return {"consequential_undertakings": view}
 
 
@@ -200,6 +264,9 @@ def referee_view(s, state):
             "actual_invoices": invoices(s, state),
             "inspection": actor_view(s, state, "guild")["consequential_undertakings"]["inspection"],
             "private_credits": {k: state["values"][k] for k in (MARIS, GUILD, TOWNS)},
+            **({"headworks": actor_view(s, state, "ridge")["consequential_undertakings"]["headworks"],
+                "headworks_private_truth": state["values"][SERVICE],
+                "ridge_private_credits": state["values"][RIDGE]} if headworks_enabled(s) else {}),
             "contract_terms": [{"undertaking": c, **exact_contract(s, state, c)} for c in options(s, state)]}
 
 

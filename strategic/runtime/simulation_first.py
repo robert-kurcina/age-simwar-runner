@@ -9,13 +9,13 @@ from strategic.runtime import ferry_process as ferry, ferry_undertakings as u
 from strategic.runtime import faction_deliberation as fd, strategic_settlement as settlement, establishment
 from strategic.runtime import strategic_interaction as gm, strategic_cycle as cycle, runner
 
-VERSION = "SF-C.1"
+VERSION = "SF-C.2"
 CHARTER_TERMS = ("Spend 10 Towns credits on the offered charter this interval: up to two extra slots, "
                  "crossings depend on cargo. Share only the actual paid invoice (month and cost) with Maris at completion. "
                  "No reimbursement owed, third-party funds or new rights.")
 UNMODELED = ("bank", "league", "ridge")
 # Authored, synthetic institutional preferences, not physical/financial facts.
-POLICY = {"version": VERSION, "unmodeled_review_intervals": 2,
+POLICY = {"version": VERSION, "unmodeled_review_intervals": 2, "ordinary_speech_review_intervals": 2,
           "towns_charter_reserve": 10, "towns_recovery_threshold": 20,
           "towns_charter_queue": 4, "guild_inspection_minimum_remaining": 10,
           "maintenance_severity": ["substantial obstruction", "severe obstruction", "minor obstruction"],
@@ -53,7 +53,8 @@ def _signals(view):
                         for key, row in view["established_context"].items()
                         if not key.startswith((cycle.POLICY_PREFIX, cycle.REFUSAL_PREFIX))
                         and row["description"] not in known
-                        and (actor in UNMODELED or not key.startswith(establishment.OCCURRENCE_PREFIX))}}
+                        and (actor in UNMODELED or not key.startswith(establishment.OCCURRENCE_PREFIX))},
+            **({"headworks": runner.digest(contracts["headworks"])} if actor == "ridge" and "headworks" in contracts else {})}
 
 
 def _refused(view, terms, *, current_only=False):
@@ -73,7 +74,7 @@ def _choice(packet, intent=None, limits=()):
         "intent": intent, "limits": list(limits), "messages": []})
 
 
-def choice(packet, view, interval, previous=None, last_exception_minute=None):
+def choice(packet, view, interval, previous=None, last_exception_minute=None, *, routine_speech=()):
     """One explicit policy choice or a *pre-dispatch* independent-inference route.
 
     Previous is a private journal record for this faction only, not another
@@ -84,25 +85,40 @@ def choice(packet, view, interval, previous=None, last_exception_minute=None):
         raise ValueError("script choices require own NPC observation")
     seen = _signals(view)
     basis = {"signals": seen, "minute": view["minute"]}
+    # Only explicitly reviewed immaterial deliveries may be handled without
+    # spontaneous inference. Retain their identities for periodic review.
+    ordinary = dict((previous or {}).get("uninterpreted_ordinary", {}))
+    old_incoming = set((previous or {}).get("signals", {}).get("incoming", []))
+    new_incoming = set(seen["incoming"]) - old_incoming
+    routine = new_incoming & set(routine_speech) if previous else set()
+    for ident in routine:
+        ordinary[ident] = view["minute"]
+
     def model(reason):
         return {**basis, "mode": "model", "reason": reason}
     def script(reason, action=None):
         intent = action["terms"] if action else None
         return {**basis, "mode": "script", "reason": reason, "action": action,
+                **({"uninterpreted_ordinary": ordinary} if ordinary else {}),
                 "response": _choice(packet, intent, (reason,))}
-    # Novel player/counterparty communication and actually changed scoped
-    # facts can invalidate routine assumptions. All new received speech is
-    # eligible for exception; do not infer its meaning from keywords.
+    # Only exact reviewed immaterial speech is exempted. Changed scoped
+    # facts, pending intentions and unreviewed deliveries require interpretation.
     if (previous and previous.get("deferred_revisit_minute") is not None
             and view["minute"] >= previous["deferred_revisit_minute"]):
         return model("Actor-owned deferred objective is due for independent reconsideration.")
     if previous and previous.get("active_unmodeled_intent"):
         return model("An independently submitted open-ended initiative needs continuation or explicit reconsideration; do not erase it.")
-    if (previous is None and seen["incoming"]) or (previous and seen != previous["signals"]):
-        return model("New actually received speech or changed scoped institutional facts; independent interpretation required.")
+    if (new_incoming - routine or (previous and (seen["details"] != previous["signals"]["details"]
+                             or seen.get("headworks") != previous["signals"].get("headworks")))
+            or (previous and old_incoming - set(seen["incoming"]))):
+        return model("New unreviewed/material speech or changed scoped institutional facts; independent interpretation required.")
+    if any(view["minute"] - queued >= POLICY["ordinary_speech_review_intervals"] * interval
+           for queued in ordinary.values()):
+        return model("Periodic independent review of previously reviewed routine correspondence.")
+
     if actor in UNMODELED:
         if last_exception_minute is None:
-            return model("Initial independent ambition review: native competitive investment/lending/water authority is not modeled.")
+            return model("Initial independent ambition review: broader competitive investment/lending/water authority remains unmodeled.")
         if view["minute"] - last_exception_minute >= POLICY["unmodeled_review_intervals"] * interval:
             return model("Periodic independent reconsideration of the unmodeled institutional ambition; no new external deadline implied.")
         return script("No changed scoped opportunity since the last independent review; retain resources pending new evidence.")
@@ -219,6 +235,12 @@ def authorization(packet, view, own_plan, release, *, previous=None):
                     "approved": approved, "reason": reason})}
     def model(reason):
         return {"mode": "model", "reason": reason}
+    # Consent observes just-delivered speech from this same reviewed window.
+    # Do not reuse the earlier policy choice if a party has new speech to interpret.
+    if "observation" in packet and set(
+            r["id"] for r in packet["observation"].get("communications", [])
+            if r["speaker"] != actor) - set(_signals(view)["incoming"]):
+        return model("New scoped speech delivered with the offer requires independent consent interpretation.")
     if own_plan is None and (previous is None or previous.get("active_unmodeled_intent")
                              or _signals(view) != previous["signals"]):
         return model("Off-window affected party needs independent review of new scoped evidence.")

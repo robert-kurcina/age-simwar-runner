@@ -199,6 +199,14 @@ def prompt(packet, *, high_volatility=False, compact_context=False):
                      "contract can actually transfer credits or yield a dated finding after elapsed time; "
                      "propose exact terms and cite ferry:current and the initiating intent. "
                      "Do not turn a concrete funded undertaking into an endless assessment or force agreement.\n")
+    if packet["evidence_index"].get("ferry:current", {}).get("record", {}).get(
+            "consequential_undertakings", {}).get("headworks") is not None:
+        guidance += ("Ridge has a modeled owner-funded headworks assessment, followed by a separately authorized "
+                     "maintenance option only after a dated assessment. The private condition is not actor knowledge. "
+                     "Use exact available contracts if the submitted initiative authorizes that scope; otherwise record "
+                     "the blocker or request a materially necessary clarification, never invent a repair or consent. "
+                     "An unsupported immediate repair cannot become a survey without Ridge's independent authorization. "
+                     "A Ridge-authorized assessment is feasible now and yields evidence after elapsed time.\n")
     if "contextual_direction" in packet:
         guidance += strategic_attention.delivery_guidance(high_volatility) + "\n"
     guidance += (

@@ -404,8 +404,6 @@ class RoleHistory:
         if kind == "unilateral":
             return cycle.authorization_packets(*args), cycle.authorization_prompt
         if kind == "settlement":
-            if any(c["messages"] for c in inputs[1].values()):
-                raise ValueError("submitted speech requires a preceding round")
             return settlement.consent_packets(*args), settlement.consent_prompt
         raise ValueError("invalid release kind")
 
@@ -451,8 +449,10 @@ class RoleHistory:
             if row["release"] is not None and row["release"] != value:
                 raise ValueError("changed approved release")
             db.execute("UPDATE rounds SET release=? WHERE id=?", (value, round_id))
+            prompt_state = (settlement.stage_speech(self.scenario, state, *inputs[:2])
+                            if kind == "settlement" else state)
             return {a: self._prepare(db, round_id, "authorization", a, p,
-                                     self._authorization_prompt(state, a, p, prompt))
+                                     self._authorization_prompt(prompt_state, a, p, prompt))
                     for a, p in packets.items()}
 
     def _authorization_prompt(self, state, actor, packet, prompt_fn):
@@ -477,7 +477,7 @@ class RoleHistory:
         return {r["actor"]: _decode(r["record"]) for r in rows}
 
     def _simulation_choice_history(self, db, round_row, actor):
-        rows = db.execute("""SELECT a.record, e.normalized FROM exchanges e
+        rows = db.execute("""SELECT a.record, e.normalized, r.row AS admitted_row FROM exchanges e
                 JOIN rounds r ON r.id=e.round_id
                 JOIN advisory_events a ON a.round_id=e.round_id AND a.kind='simulation:'||e.id
                 WHERE e.actor=? AND e.phase='choice' AND e.status='accepted'
@@ -486,6 +486,17 @@ class RoleHistory:
         records = [_decode(r["record"]) for r in rows]
         latest = ({**records[0], "active_unmodeled_intent": records[0]["mode"] == "model" and
                    _decode(rows[0]["normalized"])["intent"] is not None} if records else None)
+        if latest and latest["active_unmodeled_intent"]:
+            prior = _decode(rows[0]["admitted_row"])
+            # Resolved exact native initiatives do not remain open-ended.
+            if prior["kind"] == "settlement" and prior["release"]["offer"]["initiator"] == actor and (
+                    "undertaking" in prior["release"]["offer"]):
+                latest["active_unmodeled_intent"] = False
+            elif prior["kind"] == "unilateral" and any(
+                    prior["release"]["actions"].get(actor, {}).get(k) for k in ("charter", "maintenance")):
+                latest["active_unmodeled_intent"] = False
+            elif prior["proposal"]["actors"][actor]["disposition"] == "blocked":
+                latest["active_unmodeled_intent"] = False
         last_exception = next((r["minute"] for r in records if r["mode"] == "model"), None)
         deferred = self._deferred_objective(db, actor)
         if latest is not None and deferred is not None:
@@ -495,6 +506,18 @@ class RoleHistory:
                 deferred["minute"], last_exception if last_exception is not None else deferred["minute"]
             ) + self.scenario["turn_minutes"]
         return latest, last_exception
+
+    def _routine_speech(self, db, state, actor):
+        # Exact last committed advance receipt, never an uncommitted or foreign delivery.
+        row = db.execute("SELECT receipt FROM transitions WHERE kind='advance' ORDER BY seq DESC LIMIT 1").fetchone()
+        if row is None:
+            return ()
+        receipt = _decode(row["receipt"])
+        if receipt["after_minute"] != state["minute"]:
+            return ()
+        return tuple(item["id"] for item in receipt["native_receipt"].get("speech_dispositions", [])
+                     if item["recipient"] == actor and item.get("script_safe") is True
+                     and item["consider_at_minute"] == state["minute"])
 
     def resolve_simulation(self, handle):
         """Route one exact exchange before transport; atomically journal script output.
@@ -531,7 +554,8 @@ class RoleHistory:
             elif phase == "choice":
                 previous, last_exception = self._simulation_choice_history(db, round_row, actor)
                 plan = sf.choice(packet, observe(self.scenario, state, actor),
-                                 self.scenario["turn_minutes"], previous, last_exception)
+                                 self.scenario["turn_minutes"], previous, last_exception,
+                                 routine_speech=self._routine_speech(db, state, actor))
             elif phase == "authorization":
                 info = _decode(round_row["release"])
                 own_plan = plans.get(actor)

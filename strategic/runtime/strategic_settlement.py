@@ -7,7 +7,7 @@ import json
 from copy import deepcopy
 import re
 
-from strategic.runtime import runner, strategic_interaction as gm, ferry_undertakings as undertakings
+from strategic.runtime import runner, strategic_interaction as gm, ferry_undertakings as undertakings, faction_deliberation as fd
 from strategic.runtime.communications import text_field
 from strategic.runtime.establishment import entities, REFUSAL_PREFIX, OCCURRENCE_PREFIX
 from strategic.runtime.observations import observe
@@ -26,8 +26,9 @@ CONSENT_GUIDANCE = (
 def prepare(scenario, state, window, choices, exchange, proposal, offer):
     """Validate a trusted referee-authored, explicitly disclosable offer.
 
-    One proposed actor and any related interaction parties must be included.
-    Extra required parties may be named by the referee. No automatic
+    Descriptive agreements require related interaction parties. Pinned native
+    contracts have their exact mechanically affected parties; unrelated
+    discussions neither add rights nor demand consent to that contract. No automatic
     extraction of public terms from private GM assessments.
     """
     review = gm.review(scenario, state, window, choices, exchange, proposal)
@@ -70,9 +71,10 @@ def prepare(scenario, state, window, choices, exchange, proposal, offer):
             or len(set(parties)) != len(parties)):
         raise ValueError("invalid settlement parties")
     required = {initiator}
-    for interaction in review["interactions"]:
-        if initiator in interaction["actors"]:
-            required.update(interaction["actors"])
+    if not native:
+        for interaction in review["interactions"]:
+            if initiator in interaction["actors"]:
+                required.update(interaction["actors"])
     if not required <= set(parties):
         raise ValueError("missing related interaction party")
     public = {"id": ident, "initiator": initiator, "parties": sorted(parties),
@@ -94,6 +96,16 @@ def _released(scenario, state, window, choices, exchange, proposal, release, app
     return release["offer"]
 
 
+def stage_speech(scenario, state, window, choices):
+    """Deterministic detached delivery of exact submissions, including valid refusal.
+
+    Consent is requested against the scoped resulting observation. This is not a
+    separately committed round; the original review and release stay revision-bound.
+    """
+    choice_review = fd.gm_exchange(scenario, state, window, choices)
+    return fd.stage_communications(scenario, state, window, choices, choice_review["review_id"])
+
+
 def consent_packets(scenario, state, window, choices, exchange, proposal,
                     release, approve_release):
     """Only exact released terms and each actor's own evidence/intent.
@@ -103,11 +115,12 @@ def consent_packets(scenario, state, window, choices, exchange, proposal,
     """
     offer = _released(scenario, state, window, choices, exchange, proposal,
                       release, approve_release)
+    delivered = stage_speech(scenario, state, window, choices)
     result = {}
     for actor in offer["parties"]:
         own = exchange["choices"].get(actor)
         body = {"actor": actor, "offer": deepcopy(offer),
-                "observation": project(observe(scenario, state, actor)),
+                "observation": project(observe(scenario, delivered, actor)),
                 "own_choice": deepcopy(own),
                 "scope": "actor-local; proposal only, no implied consent"}
         result[actor] = {"packet_id": runner.digest(body), **body}
@@ -198,7 +211,8 @@ def confirm(scenario, state, window, choices, exchange, proposal, release,
                                       "Consented descriptive agreement; receipt ")
                                      + receipt["confirmation_id"] + "; review "
                                      + release["review_id"]}]}
-    candidate = runner.establish_context(scenario, state, release["revision"], command)
+    delivered = stage_speech(scenario, state, window, choices)
+    candidate = runner.establish_context(scenario, delivered, runner.digest(delivered), command)
     if "undertaking" in offer:
         candidate = undertakings.append(scenario, candidate, offer, receipt["confirmation_id"])
     runner.verify_checkpoint(scenario, candidate)

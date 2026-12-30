@@ -306,8 +306,6 @@ def confirm_declined(scenario, state, window, choices, exchange, proposal,
     if kind == "unilateral":
         receipt = review_round(*args)
     elif kind == "settlement":
-        if any(choice["messages"] for choice in choices.values()):
-            raise ValueError("stage submitted speech in a separate prior window")
         receipt = ss.review_consent(*args)
     else:
         raise ValueError("invalid refusal release kind")
@@ -338,7 +336,7 @@ def confirm_declined(scenario, state, window, choices, exchange, proposal,
         pending = {a for a, assessment in review["actors"].items()
                    if a != offer["initiator"] and assessment["disposition"] in
                    ("proposed", "needs_clarification")}
-        candidate = state
+        candidate = ss.stage_speech(scenario, state, window, choices)
     for actor, response in receipt["responses"].items():
         if actor in refused:
             label = ("Own stated reason for declining initiative" if kind == "unilateral" else
@@ -380,10 +378,7 @@ def _resolve_round(scenario, state, row, *, include_speech=True):
         result = confirm_round(*args)
         pending = set(result["receipt"]["pending"]) | set(result["affected_review"])
     elif row["kind"] == "settlement":
-        # P1c is a distinct voluntary agreement stage. Speech must have been
-        # actually sent in earlier windows; never drop it in this branch.
-        if any(choice["messages"] for choice in row["choices"].values()):
-            raise ValueError("stage submitted speech in a separate prior window")
+        # Exact settlement includes the original independently submitted speech.
         result = ss.confirm(*args)
         review = gm.review(scenario, state, row["window"], row["choices"],
                            row["exchange"], row["proposal"])
@@ -445,10 +440,19 @@ def _replay_cycle(scenario, opening, rounds, required_actors):
             message = record["communication"]
             for actor in message["recipients"]:
                 if communications.received(scenario, state, record, actor):
-                    speech[(message["id"], actor)] = {
+                    delivery = {
                         "id": message["id"], "recipient": actor,
                         "sender": record["actor"], "claim": message["claim"],
                         "delivery_minute": communications.delivery_minute(scenario, record, actor)}
+                    if row["kind"] in ("settlement", "declined_settlement"):
+                        offer = row["release"]["offer"]
+                        if {actor, record["actor"]} <= set(offer["parties"]):
+                            # Exact same-round scoped consent includes this delivery.
+                            # Semantic coverage is a separate explicit referee review.
+                            delivery["settlement_consideration"] = {
+                                "confirmation_id": receipt["confirmation_id"],
+                                "status": receipt["status"], "offer": deepcopy(offer)}
+                    speech[(message["id"], actor)] = delivery
         receipts.append(receipt)
         if state["minute"] != start:
             raise ValueError("resolution round advanced time")
@@ -471,27 +475,38 @@ def speech_review_candidates(scenario, opening, rounds, *, required_actors):
 
 
 def _review_speech(scenario, speech, deferred_speech, end):
-    # The trusted referee expressly identifies ordinary messages that may
-    # await the next independently required actor decision. Unclassified or
-    # material speech remains pending. No effect, consent or report is created.
+    # Ordinary speech may await a legitimate next decision. A delivery scoped
+    # to exact same-round consent may separately be marked actually considered
+    # by that exact response. Neither classification invents consent or effect.
     if deferred_speech is None:
         return []
     if (not ferry_process.enabled(scenario) or not isinstance(deferred_speech, list)
             or len(deferred_speech) > len(speech)):
         raise ValueError("invalid H5 speech disposition set")
-    if deferred_speech and end >= scenario["end_minute"]:
-        raise ValueError("no next decision boundary for deferred speech")
     reviewed = {}
     for item in deferred_speech:
-        if (not isinstance(item, dict) or set(item) != {"id", "recipient", "reason"}
+        if (not isinstance(item, dict) or set(item) not in ({"id", "recipient", "reason"},
+                    {"id", "recipient", "reason", "script_safe"},
+                    {"id", "recipient", "reason", "settled_by"})
+                or ("script_safe" in item and type(item["script_safe"]) is not bool)
                 or not isinstance(item["id"], str) or not isinstance(item["recipient"], str)):
             raise ValueError("invalid speech disposition")
         key = (item["id"], item["recipient"])
         if key not in speech or key in reviewed:
             raise ValueError("speech disposition requires unique unconsidered delivery")
         reason = text_field(item["reason"], 240)
-        reviewed[key] = {**speech[key], "reason": reason,
-                         "disposition": "ordinary_deferred", "consider_at_minute": end}
+        if "settled_by" in item:
+            exact = speech[key].get("settlement_consideration")
+            if not exact or item["settled_by"] != exact["confirmation_id"]:
+                raise ValueError("speech consideration requires exact same-round party consent receipt")
+            reviewed[key] = {**speech[key], "reason": reason,
+                             "disposition": "settlement_considered"}
+        else:
+            if end >= scenario["end_minute"]:
+                raise ValueError("no next decision boundary for deferred speech")
+            reviewed[key] = {**speech[key], "reason": reason,
+                             "disposition": "ordinary_deferred", "consider_at_minute": end,
+                             **({"script_safe": True} if item.get("script_safe") is True else {})}
     return [reviewed[key] for key in sorted(reviewed)]
 
 
@@ -501,7 +516,7 @@ def review_advance(scenario, opening, rounds, *, required_actors,
 
     The referee identifies actual required actors and unresolved narrative
     response windows; these cannot be inferred from free-form descriptions.
-    Only explicitly reviewed ordinary new speech can be deferred in H5.
+    Only explicitly reviewed ordinary or exactly considered speech can clear the H5 delivery gate.
     A native mid-interval delivery still blocks this conservative pilot adapter.
     This does not change runner.advance or certify arbitrary direct calls safe.
     """
