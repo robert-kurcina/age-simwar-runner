@@ -8,12 +8,25 @@ from copy import deepcopy
 from strategic.runtime import faction_deliberation as fd, runner, strategic_attention
 from strategic.runtime.communications import text_field
 from strategic.runtime.strategic_direction import GM_DIRECTION
-from strategic.runtime import ferry_process
+from strategic.runtime import ferry_process, role_doctrine as doctrine
+
+COMPACT_POLICY = "CP.2b-referee-refs-v1"
+COMPACT_GUIDANCE = (
+    "Private compact referee packet: choices maps actor to its full submitted choice in "
+    "evidence_index (the choice field); observation communications with evidence_ref refer "
+    "to the indexed message plus its speaker, minute and the explicitly supplied turn. "
+    "Observation established_context entries with evidence_ref refer ONLY to the listed "
+    "fields of that indexed record, not the whole private record. Inline entries remain "
+    "literal actor-visible records. References do not grant access or knowledge: use each "
+    "actor's own observation entries to determine what it actually knows. All evidence_index "
+    "keys remain citable; scope, timestamps and current submissions are unchanged. "
+    "Do not treat private referee facts or recorded claims as universal knowledge.\n"
+)
 
 MAX_INTERACTIONS = 8
 MAX_REFS = 6
 DISPOSITIONS = ("proposed", "blocked", "needs_clarification",
-                "restraint", "communication_only")
+                "restraint", "communication_only", "deferred")
 
 
 class ReviewValidationError(ValueError):
@@ -32,8 +45,11 @@ GUIDANCE = (
     "all surrounding prose. Actors is an object with "
     "exactly one entry per selected faction: disposition, assessment, proposed_terms, "
     "evidence. Disposition is proposed, blocked, needs_clarification, restraint, "
-    "or communication_only. Use restraint or communication_only only for null "
-    "intent, and communication_only if that faction submitted speech. "
+    "communication_only, or deferred. Only a non-null immediate intent may be proposed, "
+    "blocked or need clarification. For null intent use deferred if deferred_intent is non-null "
+    "(even with messages), otherwise communication_only if speech was submitted, otherwise "
+    "restraint. Deferred objectives request no execution and are retained privately; "
+    "never convert them into material proposals or dismiss genuine immediate initiatives. "
     "Assessment is concise text (max 800 characters). Proposed_terms is a "
     "nonempty string (max 800) only for proposed or needs_clarification, otherwise null. "
     "Describe material limits, resource exposure, prerequisites and unresolved "
@@ -85,8 +101,79 @@ def exchange(scenario, state, window, responses, *, contextual_direction=True):
     return {"exchange_id": runner.digest(body), **body}
 
 
-def prompt(packet):
-    guidance = GM_DIRECTION + GUIDANCE
+def delivery_exchange(packet, *, high_volatility=False):
+    """Render private advisory text without changing native exchange/evidence IDs."""
+    if not high_volatility or "contextual_direction" not in packet:
+        return packet
+    return {**packet, "contextual_direction": strategic_attention.delivery_projection(
+        packet["contextual_direction"], high_volatility=True)}
+
+
+def compact_delivery(packet):
+    """Factor identical evidence in a private GM delivery, not the native exchange.
+
+    Every referenced observation is an exact, explicitly scoped projection.
+    Unsupported or divergent shapes stay inline. No history, evidence IDs,
+    claims, authority or actor knowledge is dropped; this is not a summarizer.
+    """
+    index = packet["evidence_index"]
+    observations = {}
+    for aid, observation in packet["observations"].items():
+        view = deepcopy(observation)
+        if "communications" in view:
+            messages = []
+            for record in view["communications"]:
+                if not isinstance(record, dict) or not isinstance(record.get("id"), str):
+                    messages.append(record)
+                    continue
+                ref = "claim:" + record["id"]
+                evidence = index.get(ref, {})
+                if (evidence.get("kind") == "recorded_speech_not_proof"
+                        and "turn" in record
+                        and record == {**evidence["message"], "speaker": evidence["speaker"],
+                                       "minute": evidence["minute"], "turn": record["turn"]}):
+                    messages.append({"evidence_ref": ref, "turn": record["turn"]})
+                else:
+                    messages.append(record)
+            view["communications"] = messages
+        if "established_context" in view:
+            for ident, record in view["established_context"].items():
+                ref = "detail:" + ident
+                evidence = index.get(ref, {})
+                full = evidence.get("record", {})
+                if (evidence.get("kind") == "established" and isinstance(record, dict)
+                        and all(key in full and full[key] == value for key, value in record.items())):
+                    view["established_context"][ident] = {"evidence_ref": ref, "fields": sorted(record)}
+        observations[aid] = view
+    choices = {}
+    for aid, choice in packet["choices"].items():
+        ref = "intent:" + aid
+        if index.get(ref) != {"kind": "submitted_choice", "actor": aid, "choice": choice}:
+            raise ValueError("compact referee choice does not match indexed submission")
+        choices[aid] = ref
+    return {**packet, "choices": choices, "observations": observations}
+
+
+def prompt_payload(packet, *, high_volatility=False, compact_context=False):
+    """Only the delivered prompt changes; identical native evidence IDs remain."""
+    delivered = delivery_exchange(packet, high_volatility=high_volatility)
+    if compact_context:
+        delivered = compact_delivery(delivered)
+    return delivered
+
+
+def prompt(packet, *, high_volatility=False, compact_context=False):
+    if type(high_volatility) is not bool or type(compact_context) is not bool:
+        raise ValueError("explicit boolean GM doctrine and context flags required")
+    direction, guidance = GM_DIRECTION, GUIDANCE
+    if high_volatility:
+        direction = doctrine.GM_EXTREME
+        guidance = doctrine.replace_clause(
+            guidance,
+            "Preserve quiet, cooperation, refusal and earned success; do not manufacture conflict. ",
+            "Actively resolve competing intentions into consequential outcomes; identify bold new "
+            "opportunities for prospective review. Never substitute an NPC or player decision. ")
+    guidance = direction + guidance
     if "ferry:current" in packet["evidence_index"]:
         guidance += ("The private ferry evidence includes causal world truth and current weather, "
                      "not universal faction knowledge. Review the actual scoped reports and service "
@@ -98,8 +185,36 @@ def prompt(packet):
                      "arrivals or obstruction beyond the supported maintenance allocation, identify "
                      "the missing authority for review; do not pretend descriptive prose changed the "
                      "process, fabricate fulfillment or force the player into a reference trajectory.\n")
+    if packet["evidence_index"].get("ferry:current", {}).get("record", {}).get(
+            "occurrence_policy") == ferry_process.OCCURRENCE_POLICY:
+        guidance += ("An IC.1 external occurrence is an independent admitted boundary fact; "
+                     "distinguish its private truth from actor-visible reports. Towns can independently "
+                     "commit its own available credits for the offered charter, only if currently available; "
+                     "review actual submitted intent and cost/benefit. Never claim expenditure or new "
+                     "capacity before exact authorization and native fulfillment. ")
+    if packet["evidence_index"].get("ferry:current", {}).get("record", {}).get("consequential_undertakings"):
+        guidance += ("Review the independently submitted concrete reimbursement or inspection intentions against the "
+                     "actual available contract options and respective own means; no invented obligations or "
+                     "generic spending. Previously paid invoices are evidence, not debts. A feasible authorized "
+                     "contract can actually transfer credits or yield a dated finding after elapsed time; "
+                     "propose exact terms and cite ferry:current and the initiating intent. "
+                     "Do not turn a concrete funded undertaking into an endless assessment or force agreement.\n")
+    if packet["evidence_index"].get("ferry:current", {}).get("record", {}).get(
+            "consequential_undertakings", {}).get("headworks") is not None:
+        guidance += ("Ridge has a modeled owner-funded headworks assessment, followed by a separately authorized "
+                     "maintenance option only after a dated assessment. The private condition is not actor knowledge. "
+                     "Use exact available contracts if the submitted initiative authorizes that scope; otherwise record "
+                     "the blocker or request a materially necessary clarification, never invent a repair or consent. "
+                     "An unsupported immediate repair cannot become a survey without Ridge's independent authorization. "
+                     "A Ridge-authorized assessment is feasible now and yields evidence after elapsed time.\n")
     if "contextual_direction" in packet:
-        guidance += strategic_attention.GUIDANCE + "\n"
+        guidance += strategic_attention.delivery_guidance(high_volatility) + "\n"
+    if any("exact_order_id" in c for c in packet["choices"].values()):
+        guidance += ("An actor selecting exact_order_id has explicitly authorized only the copied exact "
+                     "native terms in its intent. If feasible and that exact scope is supported, copy "
+                     "its intent verbatim as proposed_terms; otherwise block or request clarification. "
+                     "No new conditions, counterpart consent, unrelated rights or fulfillment are implied. "
+                     "Do not treat similar free-form proposals as authorization.\n")
     guidance += (
         "Include all these actor keys in actors: "
         + json.dumps(sorted(packet["choices"]))
@@ -119,9 +234,16 @@ def prompt(packet):
         "current submissions separately as identity provenance, not as model citations, "
         "proof of semantic support, agreement or consent. Explicit intent references "
         "that cite no required actor or participant are invalid. "
-        "Allowed evidence keys: " + json.dumps(sorted(packet["evidence_index"])) + "\n"
+        + ("Allowed evidence keys: exactly the keys of evidence_index.\n"
+           if compact_context else
+           "Allowed evidence keys: " + json.dumps(sorted(packet["evidence_index"])) + "\n")
     )
-    return guidance + json.dumps(packet, ensure_ascii=False, sort_keys=True)
+    if compact_context:
+        guidance = guidance.replace("from this list.", "from evidence_index.")
+        guidance += COMPACT_GUIDANCE
+    return guidance + json.dumps(
+        prompt_payload(packet, high_volatility=high_volatility, compact_context=compact_context),
+        ensure_ascii=False, sort_keys=True, separators=(",", ":") if compact_context else None)
 
 
 def _references(packet, refs, *, field, required=False):
@@ -191,10 +313,10 @@ def review(scenario, state, window, responses, packet, proposal):
         status = row["disposition"]
         choice = packet["choices"][aid]
         if choice["intent"] is None:
-            expected = "communication_only" if choice["messages"] else "restraint"
+            expected = fd.idle_disposition(choice)
             if status != expected:
                 raise ReviewValidationError(field + ".disposition: GM cannot substitute an intention for a null choice")
-        elif status in ("restraint", "communication_only"):
+        elif status in ("restraint", "communication_only", "deferred"):
             raise ReviewValidationError(field + ".disposition: GM cannot erase a submitted intention")
         terms = row["proposed_terms"]
         if status in ("proposed", "needs_clarification"):

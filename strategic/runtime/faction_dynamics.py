@@ -9,7 +9,7 @@ The profile and each assessment are private audit material, never player data.
 """
 from copy import deepcopy
 
-from strategic.runtime import runner, ferry_process, faction_deliberation as fd
+from strategic.runtime import runner, ferry_process, ferry_undertakings, faction_deliberation as fd, role_doctrine as doctrine
 from strategic.runtime.observations import observe
 
 VERSION = "AFD.1"
@@ -131,6 +131,29 @@ def _rank(view, interval):
         candidates.append({"id": ident, "agenda": agenda, "available": available,
                            "score": sum(components.values()) if available else None,
                            "components": components, "contacts": contacts})
+    # AFD.2 is selected by the pinned derivative, not a change to AFD.1
+    # profiles or its ordinary treatment. Use only actor-local invoices,
+    # affordability, actual queue evidence and explicitly available contracts.
+    opportunities = view.get("consequential_undertakings", {}).get("available_contracts", [])
+    if actor == "towns":
+        invoices = [c["invoice_month"] for c in opportunities if c["kind"] == ferry_undertakings.REIMBURSE]
+        if invoices:
+            treasury = view["values"].get(ferry_undertakings.TOWNS)
+            components = {"recovery_value": 6, "liquidity_exposure": 3 if type(treasury) is int
+                          and treasury <= 20 else 0, "counterparty_uncertainty": -1}
+            candidates.append({"id": "recover_charter", "agenda":
+                "Seek actual partial reimbursement of an eligible paid charter invoice; negotiate an exact "
+                "five-credit contribution without assuming a debt, Maris funds or new rights. "
+                "Consider whether the recovery is worth prioritizing over service or maintenance.",
+                "available": True, "score": sum(components.values()), "components": components, "contacts": []})
+    elif actor == "guild" and any(c["kind"] == ferry_undertakings.INSPECT for c in opportunities):
+        components = {"independent_service_information": 7, "own_cost_exposure": -2,
+                      "elapsed_opportunity_weight": time_pressure}
+        candidates.append({"id": "inspect_channel", "agenda":
+            "Consider funding the three-credit independent channel inspection, with Towns' exact permission, "
+            "to obtain actual dated condition evidence for future paid service opportunities. "
+            "Compare the expenditure against keeping your scarce credits for other work.",
+            "available": True, "score": sum(components.values()), "components": components, "contacts": []})
     # Stable profile order resolves exact ties. No random draw, hidden state
     # or missed-model-response fallback decides the actor's action.
     selected = max((c for c in candidates if c["available"]), key=lambda c: c["score"])
@@ -139,9 +162,15 @@ def _rank(view, interval):
         reasons.append("Recent correspondence from " +
                        ", ".join(a for a, _ in selected["contacts"]) +
                        " warrants considering its actual content, not presumed consent.")
-    if selected["components"]["elapsed_opportunity_weight"]:
+    if selected["components"].get("elapsed_opportunity_weight"):
         reasons.append("Elapsed time reduces the remaining opportunity; "
                        "review what can be made concrete now, without assuming prior failure.")
+    if selected["id"] == "recover_charter":
+        reasons.append("An actual shared paid charter invoice remains eligible for a partial contribution. "
+                       "Recovery is not owed and the counterpart's means are unknown.")
+    elif selected["id"] == "inspect_channel":
+        reasons.append("The own affordable inspection could establish actual condition evidence after a full interval; "
+                       "the result and consent are not yet established.")
     if actor == "towns":
         if rough:
             reasons.append("Your own ferry crews observe rough conditions.")
@@ -169,11 +198,13 @@ def assess(scenario, state, actor, *, player):
     return {**body, "assessment_id": runner.digest(body)}
 
 
-def render(assessment):
+def render(assessment, *, ruthless=False):
     """Return only the own-faction qualitative directive, never scores or IDs."""
     selected = next(c for c in assessment["candidates"] if c["id"] == assessment["selected"])
     basis = " ".join(assessment["qualitative_basis"])
-    return (MARKER + "Institutional desire: " + assessment["desire"] +
+    if type(ruthless) is not bool:
+        raise ValueError("explicit boolean NPC doctrine flag required")
+    direction = (MARKER + "Institutional desire: " + assessment["desire"] +
             "\nProtect against: " + assessment["aversion"] +
             "\nCurrent strategic priority: " + selected["agenda"] +
             ("\nKnown considerations: " + basis if basis else "") +
@@ -185,27 +216,39 @@ def render(assessment):
             "restraint when warranted. No directive authorizes expenditure, performance or "
             "another faction's consent. Do not communicate the private direction, scores or "
             "mechanism; communicate only your own legitimate policy and offers. "
-            "For this NPC decision only, return the normal four fields plus "
+            "For this NPC decision only, return the normal choice fields (including optional deferred_intent) plus "
             "policy_response, an object exactly {disposition, reason}. "
             "Disposition is implement, adapt, or decline; reason is a concise material "
             "explanation (1–400 characters), not private chain-of-thought. "
             "Implement means intending to pursue the priority, not executing it.")
+    if ruthless:
+        direction = doctrine.replace_clause(
+            direction,
+            "You may adapt or decline this direction for a material reason, and may choose "
+            "restraint when warranted. ",
+            doctrine.NPC_RUTHLESS + "If you adapt or decline the selected priority, give the "
+            "material basis and pursue a concrete feasible alternative where one exists. ")
+    return direction
 
 
-def augment_choice(prompt, assessment):
+def augment_choice(prompt, assessment, *, ruthless=False):
     """Replace the four-field envelope instruction, not actor-provided data."""
     original = "Return exactly packet_id, intent, limits, messages."
     replacement = ("Return exactly packet_id, intent, limits, messages, policy_response. "
                    "The private institutional direction below specifies policy_response.")
     if original not in fd.ACTOR_GUIDANCE or not prompt.startswith(fd.ACTOR_GUIDANCE):
         raise ValueError("AFD requires the canonical faction choice prompt")
-    return prompt.replace(original, replacement, 1) + render(assessment)
+    direction = render(assessment, ruthless=ruthless)
+    if "Optional exact_order_id:" in prompt.partition("\n{")[0]:
+        direction += "\nThe optional exact_order_id remains available under its exact authorization conditions."
+    return prompt.replace(original, replacement, 1) + direction
 
 
 def validate_response(packet, assessment, response):
     """Keep exact policy response in private journal; return native choice only."""
     expected = {"packet_id", "intent", "limits", "messages", "policy_response"}
-    if not isinstance(response, dict) or set(response) != expected:
+    optional = {"deferred_intent"} | ({"exact_order_id"} if "exact_orders" in packet else set())
+    if not isinstance(response, dict) or not expected <= set(response) <= expected | optional:
         raise fd.ChoiceValidationError("AFD response: expected normal choice and policy_response")
     policy = response["policy_response"]
     if (not isinstance(policy, dict) or set(policy) != {"disposition", "reason"}
@@ -215,6 +258,6 @@ def validate_response(packet, assessment, response):
     native = fd.validate_choice(packet, {k: deepcopy(v) for k, v in response.items()
                                         if k != "policy_response"})
     if (policy["disposition"] == "implement" and native["intent"] is None
-            and assessment["selected"] not in ("preserve", "preserve_coverage", "honor_allocation", "service")):
-        raise fd.ChoiceValidationError("policy_response: active implementation requires an intention; adapt or decline otherwise")
+            and not native["messages"] and assessment["selected"] not in ("preserve", "preserve_coverage", "honor_allocation", "service")):
+        raise fd.ChoiceValidationError("policy_response: active implementation requires an intention for this boundary or actual authorized speech; adapt or decline otherwise")
     return native

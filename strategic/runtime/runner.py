@@ -14,7 +14,7 @@ from strategic.runtime.economy import validate_projects, resolve_projects, valid
 from strategic.runtime.observations import validate_views, observe
 from strategic.runtime.actions import validate_catalog, register_request, validate_review_capacity, resolve_reviews, validate_service_rule, validate_civic_rules, validate_civic_writer_boundaries, validate_transfers, validate_agreements, agreement_actions, resolve_agreements
 
-from strategic.runtime import negotiation, communications, diplomacy, establishment, event_generator, phase_memory, reserve_accounting, stock_accounting, matrix_effects, ferry_process
+from strategic.runtime import negotiation, communications, diplomacy, establishment, event_generator, phase_memory, reserve_accounting, stock_accounting, matrix_effects, ferry_process, ferry_undertakings
 
 CHECKPOINT_VERSION = 2
 GAME_LENGTHS = {"Short": 6, "Standard": 12, "Extended": 24}
@@ -151,6 +151,7 @@ def advance(s, state):
                 reserve_accounting.resolve(batch, result, end, reviewed)
                 stock_accounting.resolve(batch, result, end, reviewed)
                 ferry_process.resolve(s, result, end)
+                ferry_undertakings.resolve(s, result, end)
                 matrix_effects.resolve(batch, result, end, reviewed)
             else:
                 resolve_reviews(s, result, end)
@@ -328,6 +329,12 @@ def _append_decision(s, state, actor_id, decision_id, intent, action, negotiatio
 
 
 def _append_request(s, state, actor_id, proposal):
+    if (ferry_process.occurrence_enabled(s) and isinstance(proposal, dict)
+            and proposal.get("action") == ferry_process.CHARTER):
+        raise ValueError("charter requires exact independent cycle authorization")
+    if (ferry_undertakings.enabled(s) and isinstance(proposal, dict)
+            and proposal.get("action") in ferry_undertakings.ACTIONS):
+        raise ValueError("undertaking requires exact independently consented settlement")
     record = register_request(s, state, actor_id, proposal)
     result = copy.deepcopy(state)
     record["sequence"] = len(result["requests"]) + 1
@@ -514,6 +521,12 @@ def verify_checkpoint(s, state):
                 expected = event_generator.append(s, expected, record["development"])
             elif record.get("origin") == "strategic_establishment":
                 expected = establishment.append(s, expected, record["establishment"])
+            elif record.get("origin") == ferry_process.OCCURRENCE:
+                expected = ferry_process.append_occurrence(s, expected, record["occurrence"], record["receipt"], record["packet_id"])
+            elif record.get("origin") == ferry_process.CHARTER:
+                expected = ferry_process.append_charter(s, expected, record["actor"], record["receipt"])
+            elif record.get("origin") == ferry_undertakings.ORIGIN:
+                expected = ferry_undertakings.append(s, expected, record["offer"], record["receipt"])
             elif record.get("origin") == ferry_process.RECORD:
                 expected = ferry_process.append_maintenance(s, expected, record["actor"], record["receipt"])
             elif record.get("origin") == ferry_process.MANUAL:

@@ -5,6 +5,9 @@ from strategic.runtime.communications import text_field
 
 KINDS = ("setting_detail", "facility_detail", "administrative_detail")
 SOURCE = "referee_session_establishment"
+REFUSAL_PREFIX = "inc:v4_refusal_"
+OCCURRENCE_ORIGIN = "ferry_occurrence"
+OCCURRENCE_PREFIX = "inc:world_occurrence_"
 
 
 def validate(s):
@@ -17,7 +20,7 @@ def entities(state):
     """Fold immutable, ordered referee records; not a second state store."""
     result = {}
     for record in state["requests"]:
-        if record.get("origin") != "strategic_establishment":
+        if record.get("origin") not in ("strategic_establishment", OCCURRENCE_ORIGIN):
             continue
         command = record["establishment"]
         for item in command.get("details", []):
@@ -44,7 +47,7 @@ def view(s, state, actor):
             for eid, entity in entities(state).items() if actor in entity["audience"]}
 
 
-def append(s, state, command):
+def append(s, state, command, *, occurrence=False):
     if not s.get("strategic_establishment") or state["minute"] >= s["end_minute"]:
         raise ValueError("strategic establishment unavailable")
     if not isinstance(command, dict) or set(command) not in ({"details"}, {"changes"}):
@@ -53,7 +56,7 @@ def append(s, state, command):
     items = command[kind]
     if not isinstance(items, list) or not 1 <= len(items) <= 12:
         raise ValueError("establish or change 1 to 12 details per batch")
-    prior = [r for r in state["requests"] if r.get("origin") == "strategic_establishment"]
+    prior = [r for r in state["requests"] if r.get("origin") in ("strategic_establishment", OCCURRENCE_ORIGIN)]
     if sum(len(next(iter(r["establishment"].values()))) for r in prior) + len(items) > 256:
         raise ValueError("strategic establishment record limit")
     current = entities(state)
@@ -68,6 +71,8 @@ def append(s, state, command):
         eid = item["id"]
         if not isinstance(eid, str) or not re.fullmatch(r"inc:[a-z][a-z0-9_]{0,63}", eid):
             raise ValueError("invalid incidental identity")
+        if eid.startswith(OCCURRENCE_PREFIX) and not occurrence:
+            raise ValueError("occurrence reports require reviewed occurrence authority")
         if eid in seen:
             raise ValueError("duplicate detail in batch")
         seen.add(eid)
