@@ -20,7 +20,7 @@ from strategic.runtime.role_history import RoleHistory
 from strategic.runtime.local_model import complete_json, endpoint
 from age_runtime.interfaces.model_transport import InvalidModelContent
 from strategic.runtime import ferry_process, ferry_undertakings, faction_dynamics as afd, role_doctrine as doctrine
-from strategic.runtime import strategic_occurrence as occurrence, simulation_first as sf
+from strategic.runtime import strategic_occurrence as occurrence, simulation_first as sf, exact_transactions as tx
 
 ROOT = Path(__file__).resolve().parents[2]
 SCENARIO = "strait-compact-s5a.json"
@@ -44,7 +44,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         faction_dynamics=False, high_volatility=False, ruthless_npcs=False,
         nonterminal_refusal=False, independent_occurrences=False, compact_context=False,
         consequential_undertakings=False, simulation_first=False, headworks_assessment=False,
-        autonomous_progression=False):
+        autonomous_progression=False, exact_transactions=False):
     """Start a new pilot from the frozen opening; no resume of old S5b."""
     if not isinstance(model, str) or not model.strip():
         raise ValueError("explicit model identifier required")
@@ -67,6 +67,9 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
     if type(autonomous_progression) is not bool or (autonomous_progression and
             (ferry_arm != "H5-E" or not persistence or not material_speech_review)):
         raise ValueError("TP.1e targeted progression requires persistent H5-E and material speech review")
+    if type(exact_transactions) is not bool or (exact_transactions and
+            (not autonomous_progression or not consequential_undertakings)):
+        raise ValueError("TP.1e.2 requires targeted progression and native undertakings")
     if (type(faction_dynamics) is not bool or
             (faction_dynamics and (ferry_arm != "H5-E" or not persistence or not material_speech_review))):
         raise ValueError("AFD requires persistent H5-E and explicit material speech review")
@@ -275,6 +278,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         advisory_recovery=advisory_recovery, structured_draft=structured_draft,
         material_speech_review=material_speech_review,
         **({"progression_policy": cycle.PROGRESSION_POLICY} if autonomous_progression else {}),
+        **({"exact_transactions": tx.POLICY} if exact_transactions else {}),
         **({"faction_dynamics": afd.identity()} if faction_dynamics else {}),
         **({"role_doctrine": treatment} if extreme else {}),
         **({"refusal_policy": cycle.REFUSAL_POLICY} if nonterminal_refusal else {}),
@@ -301,7 +305,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                               player_actor=PLAYER, pilot_support=True, faction_dynamics=faction_dynamics,
                               high_volatility=high_volatility, ruthless_npcs=ruthless_npcs,
                               nonterminal_refusal=nonterminal_refusal, compact_context=compact_context,
-                              simulation_first=simulation_first)
+                              simulation_first=simulation_first, exact_transactions=exact_transactions)
         journal.create()
         journal.backup(output / "month-00-pair")
     completed = 0
@@ -339,7 +343,7 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                 log("occurrence_committed", month=month, receipt=receipt, revision=runner.digest(candidate))
                 runner.save(output / ("month-%02d-occurrence-detached.json" % month), candidate)
             for round_no in range(1, cycle.MAX_ROUNDS + 1):
-                window = fd.open_window(scenario, candidate, selected)
+                window = fd.open_window(scenario, candidate, selected, exact_transactions=exact_transactions)
                 log("opening_window", month=month, round=round_no, window=window)
                 choices = {}
                 round_id = "month-%02d-round-%02d" % (month, round_no)
@@ -389,123 +393,137 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
                                   journal.prepare_referee(round_id) if journal else None)
                 reviewed = gm.review(scenario, candidate, window, choices, exchange, proposal)
                 log("interaction_review", review=reviewed)
-                # Draft a concrete release through a separate private GM call.
-                # The operator can reject or explicitly edit, but must record
-                # any manual intervention and cannot invent faction consent.
-                intervention_reason = None
-                recover_speech_only = False
-                preflight = None
-                preflight_approved = False
-                try:
-                    draft = invoke("gm_release_draft", None if journal else support.draft_prompt(
-                        exchange, reviewed, high_volatility=high_volatility), 4096,
-                                   journal.prepare_draft(round_id) if journal else None)
-                except InvalidModelContent as exc:
-                    if not advisory_recovery or not any(c["messages"] for c in choices.values()):
-                        raise
-                    display(json.dumps({"invalid_draft": exc.diagnostic,
-                                        "submitted_speech": {a: c["messages"] for a, c in choices.items()}},
-                                       indent=2, ensure_ascii=False))
-                    decision = input_fn("Release actual speech only or stop [speech/stop]: ").strip()
-                    if decision != "speech":
-                        raise PilotStop("malformed GM release not recovered")
-                    intervention_reason = text_field(input_fn("Reason for speech-only recovery: ").strip(), 400)
-                    draft = {"kind": "unilateral", "actions": {}}
-                    recover_speech_only = True
-                    log("advisory_recovery", mode="speech_only_invalid_draft",
-                        reason=intervention_reason, diagnostic=exc.diagnostic)
-                else:
-                    preflight_error = None
-                    if autonomous_progression:
-                        try:
-                            preflight = journal.preflight_draft(round_id)
-                        except ValueError as exc:
-                            preflight_error = str(exc)
-                        log("release_preflight", round_id=round_id, release=preflight,
-                            error=preflight_error)
-                    display(json.dumps({"review": reviewed, "draft": draft,
-                                        **({"native_release": preflight, "preflight_error": preflight_error}
-                                           if autonomous_progression else {})},
-                                       ensure_ascii=False, indent=2))
-                    label = ("Use draft and explicitly release exact native terms, edit, or stop"
-                             if autonomous_progression else "Use draft, edit, or stop")
-                    decision = input_fn(label + " [yes/edit/stop]: ").strip()
-                    log("draft_review", decision=decision, draft=draft,
-                        **({"release_id": preflight["release_id"] if preflight else None}
-                           if autonomous_progression else {}))
-                    if decision == "edit":
-                        draft = json_input("Exact edited release")
-                        reason = input_fn("Reason for referee intervention: ").strip()
-                        intervention_reason = text_field(reason, 400)
-                        log("manual_intervention", reason=intervention_reason, draft=draft)
-                    elif decision != "yes":
-                        raise PilotStop("GM release not approved")
-                    elif autonomous_progression:
-                        if preflight is None:
-                            raise PilotStop("native preflight rejected; edit with recorded basis or stop")
-                        preflight_approved = True
-                        log("exact_release_approved", round_id=round_id,
-                            release_id=preflight["release_id"])
-                if not isinstance(draft, dict):
-                    raise ValueError("invalid GM release draft")
-                args = (scenario, candidate, window, choices, exchange, proposal)
-                if draft.get("kind") == "unilateral" and set(draft) == {"kind", "actions"}:
-                    release = (preflight if preflight_approved else support.preflight_release(*args, draft))
-                    if not preflight_approved:
-                        approve("Release independently authorized terms", release)
-                    packets = cycle.authorization_packets(*args, release, release["release_id"])
-                    prompt_fn = cycle.authorization_prompt
-                    review_fn, confirm_fn = cycle.review_round, cycle.confirm_round
-                elif draft.get("kind") == "settlement" and set(draft) == {"kind", "offer"}:
-                    release = (preflight if preflight_approved else support.preflight_release(*args, draft))
-                    if not preflight_approved:
-                        approve("Release exact settlement terms", release)
-                    packets = settlement.consent_packets(*args, release, release["release_id"])
-                    prompt_fn = settlement.consent_prompt
-                    review_fn, confirm_fn = settlement.review_consent, settlement.confirm
-                else:
-                    raise ValueError("invalid GM release kind/fields")
-                authorization_handles = (journal.prepare_authorizations(
-                    round_id, draft["kind"], release, release["release_id"],
-                    intervention_reason=intervention_reason,
-                    recover_speech_only=recover_speech_only) if journal else {})
-                responses = {actor: settlement.validate_consent(
-                    packet, invoke("authorization:" + actor, prompt_fn(packet), 1024,
-                                   authorization_handles.get(actor)))
-                    for actor, packet in packets.items()}
-                receipt = review_fn(*args, release, release["release_id"], responses)
-                log("authorization_review", receipt=receipt)
-                declined = receipt["status"] == "declined"
-                if receipt["status"] != "ready_for_referee_confirmation":
-                    if not (declined and nonterminal_refusal):
-                        if journal:
-                            journal.reject_round(round_id, "Authorization declined.")
-                        raise PilotStop("authorization declined; preserve refusal, do not substitute")
-                    approve("Confirm exact declined outcome", receipt)
-                    native = journal.stage_declined_round(round_id, receipt["confirmation_id"])
-                    log("journal_staged_refusal", round_id=round_id, receipt=native)
-                    if journal.commit_pending() != "declined":
-                        raise ValueError("declined round did not settle exactly")
+                batch = journal.preflight_exact_batch(round_id) if exact_transactions else None
+                if batch is not None:
+                    # Exact independent authorizations already exist in the accepted
+                    # choices. No new draft or synthetic model assent is required.
+                    approve("Confirm exact independently authorized native batch", batch)
+                    staged_batch = journal.stage_exact_batch(
+                        round_id, batch["release"]["release_id"], batch["receipt"]["confirmation_id"])
+                    row = staged_batch["row"]
+                    log("journal_staged_round", round_id=round_id, receipt=staged_batch["receipt"])
+                    log("exact_batch_confirmed", round_id=round_id, receipt=batch["receipt"])
+                    if journal.commit_pending() != "admitted":
+                        raise ValueError("exact batch did not settle exactly")
                     staged = {"checkpoint": read_json(working)}
-                    declined_rounds += 1
-                    log("refusal_resolved", round_id=round_id, receipt=receipt)
-                    display("Exact release declined; no offered action or settlement admitted. "
-                            "Review fresh decisions or a legitimate next time boundary.")
                 else:
-                    approve("Confirm exact reviewed round", receipt)
-                    if journal:
-                        native = journal.stage_round(round_id, receipt["confirmation_id"])
-                        log("journal_staged_round", round_id=round_id, receipt=native)
-                        journal.commit_pending()
-                        staged = {"checkpoint": read_json(working)}
+                    # Draft a concrete release through a separate private GM call.
+                    # The operator can reject or explicitly edit, but must record
+                    # any manual intervention and cannot invent faction consent.
+                    intervention_reason = None
+                    recover_speech_only = False
+                    preflight = None
+                    preflight_approved = False
+                    try:
+                        draft = invoke("gm_release_draft", None if journal else support.draft_prompt(
+                            exchange, reviewed, high_volatility=high_volatility), 4096,
+                                       journal.prepare_draft(round_id) if journal else None)
+                    except InvalidModelContent as exc:
+                        if not advisory_recovery or not any(c["messages"] for c in choices.values()):
+                            raise
+                        display(json.dumps({"invalid_draft": exc.diagnostic,
+                                            "submitted_speech": {a: c["messages"] for a, c in choices.items()}},
+                                           indent=2, ensure_ascii=False))
+                        decision = input_fn("Release actual speech only or stop [speech/stop]: ").strip()
+                        if decision != "speech":
+                            raise PilotStop("malformed GM release not recovered")
+                        intervention_reason = text_field(input_fn("Reason for speech-only recovery: ").strip(), 400)
+                        draft = {"kind": "unilateral", "actions": {}}
+                        recover_speech_only = True
+                        log("advisory_recovery", mode="speech_only_invalid_draft",
+                            reason=intervention_reason, diagnostic=exc.diagnostic)
                     else:
-                        staged = confirm_fn(*args, release, release["release_id"], responses,
-                                            receipt["confirmation_id"])
-                row = {"kind": ("declined_" if declined else "") + draft["kind"],
-                       "window": window, "choices": choices,
-                       "exchange": exchange, "proposal": proposal, "release": release,
-                       "approve": release["release_id"], "responses": responses,
-                       "confirmation_id": receipt["confirmation_id"]}
+                        preflight_error = None
+                        if autonomous_progression:
+                            try:
+                                preflight = journal.preflight_draft(round_id)
+                            except ValueError as exc:
+                                preflight_error = str(exc)
+                            log("release_preflight", round_id=round_id, release=preflight,
+                                error=preflight_error)
+                        display(json.dumps({"review": reviewed, "draft": draft,
+                                            **({"native_release": preflight, "preflight_error": preflight_error}
+                                               if autonomous_progression else {})},
+                                           ensure_ascii=False, indent=2))
+                        label = ("Use draft and explicitly release exact native terms, edit, or stop"
+                                 if autonomous_progression else "Use draft, edit, or stop")
+                        decision = input_fn(label + " [yes/edit/stop]: ").strip()
+                        log("draft_review", decision=decision, draft=draft,
+                            **({"release_id": preflight["release_id"] if preflight else None}
+                               if autonomous_progression else {}))
+                        if decision == "edit":
+                            draft = json_input("Exact edited release")
+                            reason = input_fn("Reason for referee intervention: ").strip()
+                            intervention_reason = text_field(reason, 400)
+                            log("manual_intervention", reason=intervention_reason, draft=draft)
+                        elif decision != "yes":
+                            raise PilotStop("GM release not approved")
+                        elif autonomous_progression:
+                            if preflight is None:
+                                raise PilotStop("native preflight rejected; edit with recorded basis or stop")
+                            preflight_approved = True
+                            log("exact_release_approved", round_id=round_id,
+                                release_id=preflight["release_id"])
+                    if not isinstance(draft, dict):
+                        raise ValueError("invalid GM release draft")
+                    args = (scenario, candidate, window, choices, exchange, proposal)
+                    if draft.get("kind") == "unilateral" and set(draft) == {"kind", "actions"}:
+                        release = (preflight if preflight_approved else support.preflight_release(*args, draft))
+                        if not preflight_approved:
+                            approve("Release independently authorized terms", release)
+                        packets = cycle.authorization_packets(*args, release, release["release_id"])
+                        prompt_fn = cycle.authorization_prompt
+                        review_fn, confirm_fn = cycle.review_round, cycle.confirm_round
+                    elif draft.get("kind") == "settlement" and set(draft) == {"kind", "offer"}:
+                        release = (preflight if preflight_approved else support.preflight_release(*args, draft))
+                        if not preflight_approved:
+                            approve("Release exact settlement terms", release)
+                        packets = settlement.consent_packets(*args, release, release["release_id"])
+                        prompt_fn = settlement.consent_prompt
+                        review_fn, confirm_fn = settlement.review_consent, settlement.confirm
+                    else:
+                        raise ValueError("invalid GM release kind/fields")
+                    authorization_handles = (journal.prepare_authorizations(
+                        round_id, draft["kind"], release, release["release_id"],
+                        intervention_reason=intervention_reason,
+                        recover_speech_only=recover_speech_only) if journal else {})
+                    responses = {actor: settlement.validate_consent(
+                        packet, invoke("authorization:" + actor, prompt_fn(packet), 1024,
+                                       authorization_handles.get(actor)))
+                        for actor, packet in packets.items()}
+                    receipt = review_fn(*args, release, release["release_id"], responses)
+                    log("authorization_review", receipt=receipt)
+                    declined = receipt["status"] == "declined"
+                    if receipt["status"] != "ready_for_referee_confirmation":
+                        if not (declined and nonterminal_refusal):
+                            if journal:
+                                journal.reject_round(round_id, "Authorization declined.")
+                            raise PilotStop("authorization declined; preserve refusal, do not substitute")
+                        approve("Confirm exact declined outcome", receipt)
+                        native = journal.stage_declined_round(round_id, receipt["confirmation_id"])
+                        log("journal_staged_refusal", round_id=round_id, receipt=native)
+                        if journal.commit_pending() != "declined":
+                            raise ValueError("declined round did not settle exactly")
+                        staged = {"checkpoint": read_json(working)}
+                        declined_rounds += 1
+                        log("refusal_resolved", round_id=round_id, receipt=receipt)
+                        display("Exact release declined; no offered action or settlement admitted. "
+                                "Review fresh decisions or a legitimate next time boundary.")
+                    else:
+                        approve("Confirm exact reviewed round", receipt)
+                        if journal:
+                            native = journal.stage_round(round_id, receipt["confirmation_id"])
+                            log("journal_staged_round", round_id=round_id, receipt=native)
+                            journal.commit_pending()
+                            staged = {"checkpoint": read_json(working)}
+                        else:
+                            staged = confirm_fn(*args, release, release["release_id"], responses,
+                                                receipt["confirmation_id"])
+                    row = {"kind": ("declined_" if declined else "") + draft["kind"],
+                           "window": window, "choices": choices,
+                           "exchange": exchange, "proposal": proposal, "release": release,
+                           "approve": release["release_id"], "responses": responses,
+                           "confirmation_id": receipt["confirmation_id"]}
                 rounds.append(row)
                 candidate = staged["checkpoint"]
                 runner.verify_checkpoint(scenario, candidate)
@@ -639,6 +657,8 @@ def run(model, output, *, base="http://127.0.0.1:1234/v1", months=6,
         if autonomous_progression:
             result["progression_policy"] = cycle.PROGRESSION_POLICY
             result["targeted_decision_rounds"] = targeted_rounds
+        if exact_transactions:
+            result["exact_transactions"] = tx.POLICY
         if ferry_arm:
             result["ferry_arm"] = ferry_arm
         if faction_dynamics:
@@ -723,6 +743,8 @@ def main(argv=None):
                         help="Treatment C: execute scoped modeled NPC policy and routine releases; independent inference on exceptions")
     parser.add_argument("--autonomous-progression", action="store_true",
                         help="TP.1e: preflight exact release and route only native unresolved actors; persistent H5-E with material speech review")
+    parser.add_argument("--exact-transactions", action="store_true",
+                        help="TP.1e.2: explicit packet-bound exact orders and compatible native settlement batches")
     parser.add_argument("--timeout-seconds", type=int, default=120,
                         help="Local request timeout; default 120, relay unaffected")
     parser.add_argument("--source-revision", required=True, help="Record the actual checked-out revision")
@@ -739,7 +761,7 @@ def main(argv=None):
                  independent_occurrences=args.independent_occurrences, compact_context=args.compact_context,
                  consequential_undertakings=args.consequential_undertakings, simulation_first=args.simulation_first,
                  headworks_assessment=args.headworks_assessment,
-                 autonomous_progression=args.autonomous_progression)
+                 autonomous_progression=args.autonomous_progression, exact_transactions=args.exact_transactions)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "pilot_horizon" else 1
 
