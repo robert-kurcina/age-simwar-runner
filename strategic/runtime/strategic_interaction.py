@@ -209,6 +209,12 @@ def prompt(packet, *, high_volatility=False, compact_context=False):
                      "A Ridge-authorized assessment is feasible now and yields evidence after elapsed time.\n")
     if "contextual_direction" in packet:
         guidance += strategic_attention.delivery_guidance(high_volatility) + "\n"
+    if any("exact_order_id" in c for c in packet["choices"].values()):
+        guidance += ("An actor selecting exact_order_id has explicitly authorized only the copied exact "
+                     "native terms in its intent. If feasible and that exact scope is supported, copy "
+                     "its intent verbatim as proposed_terms; otherwise block or request clarification. "
+                     "No new conditions, counterpart consent, unrelated rights or fulfillment are implied. "
+                     "Do not treat similar free-form proposals as authorization.\n")
     guidance += (
         "Include all these actor keys in actors: "
         + json.dumps(sorted(packet["choices"]))
