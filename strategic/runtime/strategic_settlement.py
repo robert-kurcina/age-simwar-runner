@@ -77,6 +77,9 @@ def prepare(scenario, state, window, choices, exchange, proposal, offer):
     if (not isinstance(initiator, str) or initiator not in review["actors"]
             or review["actors"][initiator]["disposition"] != "proposed"):
         raise ValueError("settlement requires a proposed initiating intention")
+    order = fd.selected_exact_order(window, choices, initiator)
+    if order and (not native or offer["undertaking"] != order["undertaking"]):
+        raise ValueError("typed exact initiative cannot be substituted for different settlement terms")
     parties = offer["parties"]
     if (not isinstance(parties, list) or not parties
             or any(not isinstance(a, str) or a not in scenario["actors"] for a in parties)
@@ -118,6 +121,51 @@ def stage_speech(scenario, state, window, choices):
     return fd.stage_communications(scenario, state, window, choices, choice_review["review_id"])
 
 
+def choice_authorizations(window, choices, proposal, offer):
+    """Only independently submitted typed exact orders can replace repeated consent.
+
+    A free-form intention (however similar), more/changed terms, or same-window
+    speech involving the party must still obtain actual fresh authorization.
+    The exact offer is separately native-preflighted and the GM/referee must
+    explicitly review it. The returned evidence is not a synthetic reply.
+    """
+    if "undertaking" not in offer:
+        return {}
+    result = {}
+    for actor in offer["parties"]:
+        order = fd.selected_exact_order(window, choices, actor)
+        assessment = proposal["actors"].get(actor, {})
+        if (not order or order["undertaking"] != offer["undertaking"]
+                or order["terms"] != offer["terms"] or order["parties"] != offer["parties"]
+                or assessment.get("disposition") != "proposed"
+                or assessment.get("proposed_terms") != offer["terms"]):
+            continue
+        if any(sender == actor or actor in message["recipients"]
+               for sender, choice in choices.items() for message in choice["messages"]):
+            continue
+        result[actor] = {"order_id": order["order_id"], "packet_id": choices[actor]["packet_id"],
+                         "choice_digest": runner.digest(choices[actor]), "due_minute": order["due_minute"]}
+    return result
+
+
+def resolved_typed_actors(window, choices, proposal, offer):
+    """A settled exact order resolves only that actor's single typed initiative.
+
+    A separate later exact consent response may have considered new deliveries;
+    material speech is still explicitly reviewed by the cycle. Free-form
+    co-submitters and any other initiating scope remain unresolved.
+    """
+    result = set()
+    for actor in offer["parties"]:
+        order = fd.selected_exact_order(window, choices, actor)
+        if (order and offer.get("undertaking") == order["undertaking"]
+                and offer["terms"] == order["terms"]
+                and proposal["actors"].get(actor, {}).get("disposition") == "proposed"
+                and proposal["actors"][actor]["proposed_terms"] == offer["terms"]):
+            result.add(actor)
+    return result
+
+
 def consent_packets(scenario, state, window, choices, exchange, proposal,
                     release, approve_release):
     """Only exact released terms and each actor's own evidence/intent.
@@ -129,7 +177,10 @@ def consent_packets(scenario, state, window, choices, exchange, proposal,
                       release, approve_release)
     delivered = stage_speech(scenario, state, window, choices)
     result = {}
+    preauthorized = choice_authorizations(window, choices, proposal, offer)
     for actor in offer["parties"]:
+        if actor in preauthorized:
+            continue
         own = exchange["choices"].get(actor)
         body = {"actor": actor, "offer": deepcopy(offer),
                 "observation": project(observe(scenario, delivered, actor)),
@@ -192,8 +243,10 @@ def review_consent(scenario, state, window, choices, exchange, proposal,
     accepted = {a: validate_consent(packets[a], responses[a]) for a in sorted(packets)}
     status = "ready_for_referee_confirmation" if all(
         r["approved"] for r in accepted.values()) else "declined"
+    exact = choice_authorizations(window, choices, proposal, release["offer"])
     result = {"revision": release["revision"], "release_id": release["release_id"],
               "responses": accepted, "status": status,
+              **({"choice_authorizations": exact} if exact else {}),
               "authority": ("Exact native undertaking scheduled for due-boundary accounting only; "
                             "not fulfilled." if "undertaking" in release["offer"] else
                             "Descriptive agreement only; no mechanical effect or fulfillment.")}
@@ -215,6 +268,21 @@ def confirm(scenario, state, window, choices, exchange, proposal, release,
     if (receipt["status"] != "ready_for_referee_confirmation"
             or confirmation_id != receipt["confirmation_id"]):
         raise ValueError("settlement declined or not explicitly confirmed")
+    delivered = stage_speech(scenario, state, window, choices)
+    return _admit_consented(scenario, delivered, release, receipt)
+
+
+def _admit_consented(scenario, delivered, release, receipt):
+    """Internal writer for a verified complete consent receipt, including a batch.
+
+    Only call after exact native review and explicit referee confirmation.
+    Reuses the existing establishment and undertaking authorities.
+    """
+    if (receipt.get("status") != "ready_for_referee_confirmation"
+            or receipt.get("release_id") != release["release_id"]
+            or receipt.get("confirmation_id") != runner.digest(
+                {k: v for k, v in receipt.items() if k != "confirmation_id"})):
+        raise ValueError("invalid verified consent receipt")
     offer = release["offer"]
     command = {"details": [{"id": offer["id"], "kind": "administrative_detail",
                             "label": offer["label"], "description": offer["terms"],
@@ -223,7 +291,6 @@ def confirm(scenario, state, window, choices, exchange, proposal, release,
                                       "Consented descriptive agreement; receipt ")
                                      + receipt["confirmation_id"] + "; review "
                                      + release["review_id"]}]}
-    delivered = stage_speech(scenario, state, window, choices)
     candidate = runner.establish_context(scenario, delivered, runner.digest(delivered), command)
     if "undertaking" in offer:
         candidate = undertakings.append(scenario, candidate, offer, receipt["confirmation_id"])
