@@ -104,6 +104,8 @@ def prepare(scenario, state, window, choices, exchange, proposal, actions):
     seen = set()
     count = 0
     for actor, action in sorted(actions.items()):
+        if fd.selected_exact_order(window, choices, actor):
+            raise ValueError("typed exact settlement initiative cannot be replaced by unilateral action")
         maintenance = isinstance(action, dict) and "maintenance" in action
         charter = isinstance(action, dict) and "charter" in action
         fields = {"terms", "effects"} | ({"maintenance"} if maintenance else set()) | (
@@ -343,8 +345,9 @@ def confirm_declined(scenario, state, window, choices, exchange, proposal,
         label = "Settlement not agreed: " + ", ".join(offer["parties"])
         details.append(_refusal_detail(receipt, "offer", label, offer["terms"], offer["parties"]))
         # An independently proposed other action wasn't settled by this offer.
+        closed = {offer["initiator"]} | ss.resolved_typed_actors(window, choices, proposal, offer)
         pending = {a for a, assessment in review["actors"].items()
-                   if a != offer["initiator"] and assessment["disposition"] in
+                   if a not in closed and assessment["disposition"] in
                    ("proposed", "needs_clarification")}
         candidate = ss.stage_speech(scenario, state, window, choices)
     for actor, response in receipt["responses"].items():
@@ -392,11 +395,17 @@ def _resolve_round(scenario, state, row, *, include_speech=True):
         result = ss.confirm(*args)
         review = gm.review(scenario, state, row["window"], row["choices"],
                            row["exchange"], row["proposal"])
-        initiator = row["release"]["offer"]["initiator"]
+        offer = row["release"]["offer"]
+        closed = {offer["initiator"]} | ss.resolved_typed_actors(
+            row["window"], row["choices"], row["proposal"], offer)
         # Consent to one agreement does not resolve another strategic intent.
         pending = {a for a, actor in review["actors"].items()
-                   if a != initiator and actor["disposition"] in
+                   if a not in closed and actor["disposition"] in
                    ("proposed", "needs_clarification")}
+    elif row["kind"] == "exact_batch":
+        from strategic.runtime import exact_transactions
+        result = exact_transactions.confirm(*args)
+        pending = set(result["receipt"]["pending"])
     elif row["kind"] in ("declined_unilateral", "declined_settlement"):
         result = confirm_declined(*args, kind=row["kind"].removeprefix("declined_"))
         pending = set(result["pending"])
