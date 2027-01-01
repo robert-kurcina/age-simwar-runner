@@ -98,9 +98,21 @@ def choice(packet, view, interval, previous=None, last_exception_minute=None, *,
         return {**basis, "mode": "model", "reason": reason}
     def script(reason, action=None):
         intent = action["terms"] if action else None
+        response = _choice(packet, intent, (reason,))
+        # In the opt-in exact-order window a modeled NPC may explicitly
+        # authorize its own selected pinned contract now. The action-specific
+        # selection above already checks scoped eligibility, reserve and prior
+        # refusal; later same-window speech still requires fresh consent.
+        # No counterparty authority, arbitrary new terms or player choice.
+        if action and action.get("contract") and actor in ("towns", "guild"):
+            order = next((o for o in packet.get("exact_orders", [])
+                          if o["undertaking"] == action["contract"] and o["terms"] == intent), None)
+            if order:
+                response = fd.validate_choice(packet, {**response, "limits": [],
+                                                       "exact_order_id": order["order_id"]})
         return {**basis, "mode": "script", "reason": reason, "action": action,
                 **({"uninterpreted_ordinary": ordinary} if ordinary else {}),
-                "response": _choice(packet, intent, (reason,))}
+                "response": response}
     # Only exact reviewed immaterial speech is exempted. Changed scoped
     # facts, pending intentions and unreviewed deliveries require interpretation.
     if (previous and previous.get("deferred_revisit_minute") is not None

@@ -238,13 +238,17 @@ def augment_choice(prompt, assessment, *, ruthless=False):
                    "The private institutional direction below specifies policy_response.")
     if original not in fd.ACTOR_GUIDANCE or not prompt.startswith(fd.ACTOR_GUIDANCE):
         raise ValueError("AFD requires the canonical faction choice prompt")
-    return prompt.replace(original, replacement, 1) + render(assessment, ruthless=ruthless)
+    direction = render(assessment, ruthless=ruthless)
+    if "Optional exact_order_id:" in prompt.partition("\n{")[0]:
+        direction += "\nThe optional exact_order_id remains available under its exact authorization conditions."
+    return prompt.replace(original, replacement, 1) + direction
 
 
 def validate_response(packet, assessment, response):
     """Keep exact policy response in private journal; return native choice only."""
     expected = {"packet_id", "intent", "limits", "messages", "policy_response"}
-    if not isinstance(response, dict) or set(response) not in (expected, expected | {"deferred_intent"}):
+    optional = {"deferred_intent"} | ({"exact_order_id"} if "exact_orders" in packet else set())
+    if not isinstance(response, dict) or not expected <= set(response) <= expected | optional:
         raise fd.ChoiceValidationError("AFD response: expected normal choice and policy_response")
     policy = response["policy_response"]
     if (not isinstance(policy, dict) or set(policy) != {"disposition", "reason"}
