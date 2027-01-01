@@ -18,7 +18,7 @@ from strategic.runtime import (
 )
 from strategic.runtime.communications import text_field
 from strategic.runtime import ferry_process, ferry_undertakings, faction_dynamics as afd, role_doctrine as doctrine
-from strategic.runtime import strategic_occurrence as occurrence, simulation_first as sf
+from strategic.runtime import strategic_occurrence as occurrence, simulation_first as sf, exact_transactions as tx
 from strategic.runtime.observations import observe
 from age_runtime.interfaces.model_transport import InvalidModelContent
 
@@ -42,7 +42,7 @@ class RoleHistory:
     def __init__(self, scenario, checkpoint, database, *, source_revision,
                  session_id, player_actor, pilot_support=False, faction_dynamics=False,
                  high_volatility=False, ruthless_npcs=False, nonterminal_refusal=False,
-                 compact_context=False, simulation_first=False):
+                 compact_context=False, simulation_first=False, exact_transactions=False):
         if type(pilot_support) is not bool:
             raise ValueError("explicit pilot support flag required")
         if type(faction_dynamics) is not bool or (faction_dynamics and not pilot_support):
@@ -65,6 +65,10 @@ class RoleHistory:
             raise ValueError("Treatment C requires journaled AFD.2/TP.3a and NR.1")
         if simulation_first:
             sf.require_configuration(scenario, player_actor)
+        if type(exact_transactions) is not bool or (exact_transactions and
+                (not pilot_support or not ferry_undertakings.enabled(scenario) or not nonterminal_refusal)):
+            raise ValueError("TP.1e.2 requires journaled native undertakings and NR.1")
+        self.exact_transactions = exact_transactions
         self.simulation_first = simulation_first
         self.compact_context = compact_context
         self.nonterminal_refusal = nonterminal_refusal
@@ -102,6 +106,8 @@ class RoleHistory:
             if not pilot_support:
                 raise ValueError("IC.1 requires journaled pilot support")
             self.identity["occurrence_policy"] = ferry_process.OCCURRENCE_POLICY
+        if exact_transactions:
+            self.identity["exact_transactions"] = tx.POLICY
         if simulation_first:
             self.identity["simulation_first"] = sf.identity()
         if ferry_undertakings.enabled(scenario):
@@ -224,7 +230,7 @@ class RoleHistory:
                         "SELECT 1 FROM rounds WHERE minute=? AND status='occurrence'",
                         (state["minute"],)).fetchone()):
                     raise ValueError("settle reviewed independent occurrence before actor decisions")
-            window = fd.open_window(self.scenario, state, actors)
+            window = fd.open_window(self.scenario, state, actors, exact_transactions=self.exact_transactions)
             old = db.execute("SELECT * FROM rounds WHERE id=?", (round_id,)).fetchone()
             if old:
                 self._round(db, round_id, state)
@@ -381,6 +387,42 @@ class RoleHistory:
             state, _ = self._current(db)
             return self._inputs(db, state, self._round(db, round_id, state))
 
+    def preflight_exact_batch(self, round_id):
+        """Read-only exact batch proposal derived from actual journaled choices and review."""
+        if not self.exact_transactions:
+            raise ValueError("exact transactions not enabled")
+        with self._tx() as db:
+            state, _ = self._current(db)
+            inputs = self._inputs(db, state, self._round(db, round_id, state))
+            release = tx.prepare(self.scenario, state, *inputs)
+            return None if release is None else {
+                "release": release,
+                "receipt": tx.review(self.scenario, state, *inputs, release, release["release_id"], {})}
+
+    def stage_exact_batch(self, round_id, release_id, confirmation_id):
+        """Explicit referee-approved batch; no generated model reply or duplicate speech."""
+        if not self.exact_transactions:
+            raise ValueError("exact transactions not enabled")
+        with self._tx() as db:
+            state, _ = self._current(db)
+            record = self._round(db, round_id, state)
+            if record["release"] is not None or db.execute(
+                    "SELECT 1 FROM exchanges WHERE round_id=? AND phase IN ('draft','authorization')",
+                    (round_id,)).fetchone():
+                raise ValueError("existing release/delivery requires normal resolution")
+            window, choices, exchange, proposal = self._inputs(db, state, record)
+            release = tx.prepare(self.scenario, state, window, choices, exchange, proposal)
+            if release is None or release["release_id"] != release_id:
+                raise ValueError("stale or unapproved exact batch")
+            row = {"kind": "exact_batch", "window": window, "choices": choices, "exchange": exchange,
+                   "proposal": proposal, "release": release, "approve": release_id,
+                   "responses": {}, "confirmation_id": confirmation_id}
+            candidate, receipt, _, _ = cycle._resolve_round(self.scenario, state, row)
+            db.execute("UPDATE rounds SET release=? WHERE id=?", (
+                _encode({"kind": "exact_batch", "release": release, "approve": release_id}), round_id))
+            native = self._stage(db, state, candidate, "round", receipt, round_id=round_id, row=row)
+            return {"row": row, "receipt": native}
+
     def prepare_draft(self, round_id):
         if not self.pilot_support:
             raise ValueError("pilot draft exchange unavailable")
@@ -503,8 +545,13 @@ class RoleHistory:
         if latest and latest["active_unmodeled_intent"]:
             prior = _decode(rows[0]["admitted_row"])
             # Resolved exact native initiatives do not remain open-ended.
-            if prior["kind"] == "settlement" and prior["release"]["offer"]["initiator"] == actor and (
-                    "undertaking" in prior["release"]["offer"]):
+            if prior["kind"] == "settlement" and "undertaking" in prior["release"]["offer"] and (
+                    prior["release"]["offer"]["initiator"] == actor
+                    or actor in settlement.resolved_typed_actors(prior["window"], prior["choices"],
+                                                              prior["proposal"], prior["release"]["offer"])):
+                latest["active_unmodeled_intent"] = False
+            elif prior["kind"] == "exact_batch" and any(
+                    actor in item["offer"]["parties"] for item in prior["release"]["releases"]):
                 latest["active_unmodeled_intent"] = False
             elif prior["kind"] == "unilateral" and any(
                     prior["release"]["actions"].get(actor, {}).get(k) for k in ("charter", "maintenance")):
@@ -836,7 +883,8 @@ class RoleHistory:
             if (declined != (row["status"] == "declined")
                     or (declined and not self.nonterminal_refusal)
                     or ((event["kind"] == "occurrence") != (row["status"] == "occurrence"))
-                    or (event["kind"] == "occurrence" and not ferry_process.occurrence_enabled(self.scenario))):
+                    or (event["kind"] == "occurrence" and not ferry_process.occurrence_enabled(self.scenario))
+                    or (event["kind"] == "exact_batch" and not self.exact_transactions)):
                 raise ValueError("journaled refusal disposition or policy mismatch")
             result.append(event)
         return result
@@ -971,7 +1019,8 @@ class RoleHistory:
                              pilot_support=self.pilot_support, faction_dynamics=self.faction_dynamics,
                              high_volatility=self.high_volatility, ruthless_npcs=self.ruthless_npcs,
                              nonterminal_refusal=self.nonterminal_refusal,
-                             compact_context=self.compact_context, simulation_first=self.simulation_first)
+                             compact_context=self.compact_context, simulation_first=self.simulation_first,
+                             exact_transactions=self.exact_transactions)
         if target.identity["session"] == self.identity["session"]:
             raise ValueError("fork requires distinct session identity")
         state = self._state(directory / "checkpoint.json")
